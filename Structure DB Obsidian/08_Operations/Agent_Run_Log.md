@@ -1211,3 +1211,9 @@ No push, PR, merge or deployment.
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-28 | IMP-WEB-02 / S10 | Claude Code | #37 (merged) | Draft, created after this records commit (see task note) | vault records only (receipt, S10 report and summary, PR package, task note, status, logs) | State and tree identity verified; public-safety scan clean; suites reused from S9/S6/S5; [[2026-11-28_IMP-WEB-02_S10_Report]] | Owner acceptance recorded; receipt; one push and one Draft PR | `53d01265962059655764f8d65be5b71329e600c4` (code, unchanged) |
 One normal push and one Draft PR under the one-time Owner-login exception. No merge, Ready for Review or deployment.
+
+## 2026-11-28 — DPT-PLAN-011 / S2
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-28 | DPT-PLAN-011 / S2 | Claude Code (`aeca52c3`) + 3 read-only web-fetch sub-agents (public docs) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: APP decision brief, APP-03 contract proposal, task note, S2 report and summary, logs | packet and 9/9 annex hashes; web tree identity; preview GET; validator, links, changed paths, sensitive scan, `git diff --check` (task note S2) | PROPOSED; no decision answered | local commit (recorded by the next session) |
+No push, PR, merge, install or runtime change.

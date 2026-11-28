@@ -884,3 +884,6 @@ Code `3b93945`, `53d0126`: `app/global-not-found.tsx`; proxy locale header from 
 
 ## 2026-11-28 — IMP-WEB-02 S10
 No code change. Records: final receipt [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]], S10 report and summary, final Draft PR package (Owner title), task note (Owner acceptance, Notes deferral, publication scope), status, index, backlog and logs. Branch pushed once and one Draft PR opened under the one-time authorization. [[IMP-WEB-02_Frontend_V1_1]]
+
+## 2026-11-28 — DPT-PLAN-011 S2
+Docs only (planning amendment proposal). New [[Post_PR30_APP_Decision_Brief]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]]; DPT-PLAN-011 task note: post-merge record of PR #31, S2 session; new topic folders `Reports/DPT-PLAN-011/` and `Summaries/DPT-PLAN-011/`. Frozen packet and annexes unchanged; `web/` unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

@@ -566,3 +566,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - It expires once the push and the PR are done.
 - **Owner-login exception (Hybrid GitHub workflow, 2026-11-21):** no agent publishing identity exists. The instruction said not to assume a credential exception, so the agent asked; the Owner confirmed in the session "Yes, my login, this push only". The exception is limited to this repository, branch, push and Draft PR. `AGENT_CREDENTIAL_REQUIRED` stays open for later publications.
 - The `globalNotFound` conditions of the S9 entry stand; the mock-slug handling is not the live-data route-resolution contract. [[IMP-WEB-02_Frontend_V1_1]], [[2026-11-28_IMP-WEB-02_S10_Report]]
+
+## 2026-11-28 — DPT-PLAN-011 S2: APP decision preparation (nothing accepted)
+
+- **Prepared, not answered:** [[Post_PR30_APP_Decision_Brief]] for APP-01 to APP-07 of POST30-ODP-1 r1 (SHA-256 `e828e094…ed27c`, verified with 9/9 annexes). All 15 rows stay PROPOSED / UNANSWERED; nothing OWNER-ACCEPTED.
+- **PROPOSED planning amendment:** APP-03 `SEPARATE-UI-SERVER(new contract)` with [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]] (POST30-APP03-SUS-1, `62a60760…d54c`): the accepted Next.js V1.1 frontend as a presentation-only UI server; the Python read service is the sole authority; live 404 decided before streaming; LR-08 mechanism open. This differs from the packet recommendation `APP03-COHOSTED-MINIMAL`.
+- **FastAPI** remains an evaluated candidate (no version selected); a strict pre-parse layer and explicit connection lifecycle are required mitigations.
+- **Discrepancy flagged:** DATA-01, DATA-04 and SEQ-01 stay inside the U01 BatchA gate, not the IMP-WEB-02 packet's suggested order. Operational / implementation authorization: NONE. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

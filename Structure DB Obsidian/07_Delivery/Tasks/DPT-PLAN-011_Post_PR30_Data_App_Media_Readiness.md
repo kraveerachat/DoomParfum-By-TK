@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: READY FOR REVIEW
 owner: human-owner
-updated: 2026-11-17
+updated: 2026-11-28
 tags: [doomparfum, planning, data-review, application, media-rights]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 planning_pr: 31
@@ -42,6 +42,7 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | Session | Purpose | State | Evidence |
 |---|---|---|---|
 | S1 | Post-PR30 baseline, A/B/C planning, integrated review and delivery | ACCEPTANCE PENDING | Actual preflight and subsequent exact-checkpoint evidence recorded during execution |
+| S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
 
 ## Remaining / next action
 
@@ -58,3 +59,36 @@ Actual [Draft PR31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) is
 ## Planning-readiness receipt and Draft delivery checkpoint — 2026-11-17
 
 Actual [PR31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) remains OPEN/DRAFT; source review `53555db12f179c490ef5d4adfb7eadde62af0a58`, pre-receipt publication `5c576366ecf3041570d765934ee401d76c0bcece`. P30-INT-001 resolved by81/0focused independent checks; original416review and failures retained. POST30-ODP-1 revision1 SHA256`e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c` frozen for review only, all15decisions PROPOSED/UNANSWERED. Sole new receipt [[2026-11-17_191342_DPT-PLAN-011_Post_PR30_Readiness_Planning]], SHA256`ff729f01e7403e4cdfa57566b7b3d0be9b839f4b181bcf5c1563a0e75bc83e21`;26oldreceipts unchanged. [[Post_PR30_File_Manifest.json]] records all33paths. Current planning task is READY FOR REVIEW after agent-side source/docs gates; final metadata parity and exact ZIP verification follow outside frozen artifacts. No future archive PASS or Owner acceptance is inferred. Historical249NOTRERUN, currentDBNOTREVALIDATED, no acquisition/implementation/Production/merge.
+
+## Post-merge record — added 2026-11-28 (S2)
+
+GitHub shows [PR #31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) **MERGED** on 2026-11-17T14:02:10Z, merge commit `183f1d857d83b64819762a2237c908fb95e36cb4`, head `c9e99f073616adf38bcc9a72f40af82294074b14`. The two sections above describe the state before that merge and are kept unchanged. The merge accepted the planning documents only: all 15 POST30-ODP-1 decisions remain **PROPOSED / UNANSWERED**, and the frozen packet SHA-256 `e828e094…ed27c` still matches the current `main` bytes (verified in S2).
+
+## Session 2026-11-28 S2 — APP decision preparation and APP-03 SEPARATE-UI-SERVER contract proposal
+
+- **Session:** Claude Code `aeca52c3-529a-41df-a2d5-900da7b960b6`, `claude-opus-5-5`. Owner instruction "DoomParfum By TK — Post-PR38 Security and Backend Preparation", Workstream B: preparation only.
+- **Intake:** class A for the decision brief (DPT-PLAN-011 decision preparation); class C for the APP-03 "new contract" (planning amendment, docs only). One successor docs-only Planning branch `plan/post30-app-decision-preparation` from `origin/main` `a926385dee376cb3172ce756cbe16e77dfc589ad`, isolated worktree. No task ID allocated. Kept separate from the DPT-GATE-012 security branch.
+- **Do-not-touch:** the frozen packet and its nine annexes; `web/`; Docker and the running preview; database; matching and ETL; PR #8; the primary checkout.
+
+**Work performed**
+1. Verified the packet hash and 9/9 annex hashes against [Post_PR30_Packet_Freeze.json](../../08_Operations/Test_Evidence/Post_PR30_Packet_Freeze.json); PR #38 merged with `web/` tree = accepted candidate `53d0126`; preview healthy (not rebuilt).
+2. Re-read primary documentation for FastAPI, Pydantic, psycopg 3 and Next.js (three read-only web-fetch sub-agents; public pages only).
+3. Wrote [[Post_PR30_APP_Decision_Brief]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]] (POST30-APP03-SUS-1, SHA-256 `62a60760d1e6978b3942b3211f33b454721c16cb9e54cd6f953d325c413dd54c`).
+4. Findings S2-F1 to S2-F6 (S2 report §5): stale PR #31 status here; the IMP-WEB-02 packet's order for DATA-01/DATA-04/SEQ-01 versus the U01 BatchA gate; ADR route IDs versus V1.1 paths and slug versus UUID; framework validation gaps; mock CSP `form-action 'none'`; client-side fixture filtering.
+
+**Decisions:** none accepted. Proposed APP-03 option `SEPARATE-UI-SERVER(new contract)`; APP-01, -02, -04, -05, -06, -07 keep the packet recommendations.
+
+**Tests & evidence:** (1) Packet POST30-ODP-1 r1 = `e828e094…ed27c` on `a926385` and 9/9 annexes equal to the freeze manifest (`git show | sha256sum`). (2) PR #38 MERGED; `web/` tree of `a926385` = `53d0126` = `be5cea26…`; preview GET `/` 200 with `private, no-store`, `/th/perfume/nope` 404 (read-only; not rebuilt). (3) `python database/validate_docs.py` (no `--task`): clean `main` baseline 2; this branch 44 = the same 2 + 41 pre-existing `.json` wiki-link errors (36 in the shared logs, 5 in this note's 2026-11-17 sections, all present on `main`) + 1 pre-existing `Tool_Usage_Log.md: missing owner`. **0 new errors** after converting this session's own `.json` links to relative links and adding missing frontmatter. (4) Session check script: changed paths = the 9 expected; no packet, annex, `web/`, receipt or `database/` path; `git diff --cached --check` clean; 1 line replaced (frontmatter `updated`); added wiki links 11/11 resolve; abbreviated hashes match; sensitive-content scan 0 hits.
+
+**Not executed:** runtime, framework, dependency, Docker, database or browser tests; independent review of the brief and contract.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-28_DPT-PLAN-011_S2_Report.md` | S2 | `e1f20240fcc88dcfb44f73c14110cdb5b5a2a8806f59f3f6d5f4991d201b465f` (9288 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-28_DPT-PLAN-011_S2_Summary.md` | S2 | `8ec53e14bb82611585cad3004f1f4b21517aa28b94b91ba9ed907fc8a85f3f4a` (1176 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Next action:** the Owner answers each APP row separately in the packet format; an APP-03 answer for SEPARATE-UI-SERVER binds SUS-1 by the SHA-256 above. Publication of this branch needs a separate authorization and identity.
