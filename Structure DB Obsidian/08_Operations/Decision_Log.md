@@ -573,3 +573,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **PROPOSED planning amendment:** APP-03 `SEPARATE-UI-SERVER(new contract)` with [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]] (POST30-APP03-SUS-1, `62a60760…d54c`): the accepted Next.js V1.1 frontend as a presentation-only UI server; the Python read service is the sole authority; live 404 decided before streaming; LR-08 mechanism open. This differs from the packet recommendation `APP03-COHOSTED-MINIMAL`.
 - **FastAPI** remains an evaluated candidate (no version selected); a strict pre-parse layer and explicit connection lifecycle are required mitigations.
 - **Discrepancy flagged:** DATA-01, DATA-04 and SEQ-01 stay inside the U01 BatchA gate, not the IMP-WEB-02 packet's suggested order. Operational / implementation authorization: NONE. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-29 — DPT-PLAN-011 S3: Owner APP decisions recorded; APP-03 revision requested
+
+- **Owner decisions (exact wording in [[Post_PR30_Owner_Decision_Register]], register revision 1):** APP-01, APP-02, APP-04, APP-05, APP-06, APP-07 ACCEPT-DESIGN, each with operational / implementation authorization NONE. APP-03 REQUEST-REVISION of POST30-APP03-SUS-1 (`62a60760…d54c`), scope SUS-IR-01 to SUS-IR-06; **APP-03 NOT ACCEPTED**. DATA-01 to DATA-05, MEDIA-01, MEDIA-02 and SEQ-01 UNANSWERED. Directions: evaluate LR-08-B; keep Notes. Decision time NOT CONFIRMED (chat instruction, provisional); no signature.
+- **Prepared, not accepted:** SUS-1 revision 2 (`077238c7…5f3b`), POST30-STACK-ADR-1, POST30-U03-CONTRACT-1. No implementation authorized. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

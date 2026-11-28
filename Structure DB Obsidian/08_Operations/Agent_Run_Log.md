@@ -1217,3 +1217,9 @@ One normal push and one Draft PR under the one-time Owner-login exception. No me
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-28 | DPT-PLAN-011 / S2 | Claude Code (`aeca52c3`) + 3 read-only web-fetch sub-agents (public docs) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: APP decision brief, APP-03 contract proposal, task note, S2 report and summary, logs | packet and 9/9 annex hashes; web tree identity; preview GET; validator, links, changed paths, sensitive scan, `git diff --check` (task note S2) | PROPOSED; no decision answered | local commit (recorded by the next session) |
 No push, PR, merge, install or runtime change.
+
+## 2026-11-29 — DPT-PLAN-011 / S3
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-29 | DPT-PLAN-011 / S3 | Claude Code (`aeca52c3`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: decision register, SUS-1 r2, stack ADR, U03 contract, task note, S3 report and summary, logs | frozen-byte and hash checks; package metadata from primary sources; validator, links, decision consistency, sensitive scan, `git diff --check` (task note S3) | Decisions recorded; contracts PROPOSED | local commit (recorded by the next session) |
+No push, PR, install, database or runtime action.

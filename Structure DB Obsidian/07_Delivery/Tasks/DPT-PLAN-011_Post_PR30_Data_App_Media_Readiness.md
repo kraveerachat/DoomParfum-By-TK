@@ -43,6 +43,7 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 |---|---|---|---|
 | S1 | Post-PR30 baseline, A/B/C planning, integrated review and delivery | ACCEPTANCE PENDING | Actual preflight and subsequent exact-checkpoint evidence recorded during execution |
 | S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
+| S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
 
 ## Remaining / next action
 
@@ -92,3 +93,29 @@ GitHub shows [PR #31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) 
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
 
 **Next action:** the Owner answers each APP row separately in the packet format; an APP-03 answer for SEPARATE-UI-SERVER binds SUS-1 by the SHA-256 above. Publication of this branch needs a separate authorization and identity.
+
+## Session 2026-11-29 S3 — Owner APP decisions, SUS-1 revision 2, stack ADR and U03 contract
+
+- **Session:** Claude Code `aeca52c3-529a-41df-a2d5-900da7b960b6`, `claude-opus-5-5`. Owner instruction "Owner APP Decisions, Targeted SUS-1 Revision and U03 Contract Preparation": documentation and contract preparation only. The requested design commands were not run (protected scope).
+- **Intake:** class A on the existing branch `plan/post30-app-decision-preparation` (start `c8bed26`, base `a926385`); no new task, branch or ID.
+
+**Owner decisions recorded** in [[Post_PR30_Owner_Decision_Register]] (register revision 1), not in the frozen packet: APP-01, APP-02, APP-04, APP-05, APP-06, APP-07 **ACCEPT-DESIGN** (authorization NONE); APP-03 **REQUEST-REVISION** of SUS-1 revision 1 (`62a60760…d54c`), **NOT ACCEPTED**; DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01 **UNANSWERED** (DATA-01, DATA-04, SEQ-01 inside the U01 BatchA gate). Directions: evaluate LR-08-B; keep Notes and its design. Decision time NOT CONFIRMED; recorded 2026-11-28T16:52Z.
+
+**Work performed:** SUS-1 revision 2 [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r2]] (`077238c79b722b35d204ff7cf036c1fd4f62bcfbbca7c8e88dc432a28bfd5f3b`); stack ADR [[Post_PR30_Backend_Stack_ADR]] (`150201b74f1f37d3671630e0d5e411cdd835209570e03eb4234a4cbf5ec8bb23`); U03 contract [[Post_PR30_U03_Application_Principal_Contract]] (`c0bcfe72c766841b5e8d52dd18ddc69638f69c6403ae10be62041cbff22736e8`). Static reading of migrations 001–008: every read policy targets only `dpt_runtime, dpt_curator` (47), plus 15 for `dpt_anonymous`; FORCE RLS on 47 tables; no default privileges; no LOGIN role. Live database NOT REVALIDATED.
+
+**Decisions:** none made by the agent; normative tensions N-1 to N-4 listed for the Owner (S3 report §5).
+
+**Tests & evidence:** (1) Frozen bytes: POST30-ODP-1 r1 `e828e094…ed27c` and 9/9 annexes match the freeze manifest; SUS-1 revision 1 still `62a60760…d54c`; decision brief `48d734d7…ae53` unchanged. (2) Revision 2 built by exact section replacement; §1 and §6 byte-identical to revision 1, §17 identical apart from trailing whitespace. (3) Decision consistency script: register 15 rows = 6 ACCEPT-DESIGN / 1 REQUEST-REVISION / 8 UNANSWERED with every exact option code; revision 2 defines APP03-T01..T34 and every reference to them in the U03 contract and stack ADR resolves; SUS-IR-01..06, LR-01..08, AT-01..10, LO-01..10 and SP-01..08 present; U03-T01..T23, U03-D1..D9, ST-D1..D7 present; the nine reused P30-SEC IDs named. (4) Static policy count re-derived from migrations: 47 SELECT to `dpt_runtime,dpt_curator`, 15 SELECT to `dpt_anonymous`, 47 each INSERT/UPDATE/DELETE to `dpt_writer` (203). (5) `python database/validate_docs.py`: 44 = 2 baseline stale-source notices + 41 pre-existing `.json` wiki links (shared logs and this note's 2026-11-17 sections) + 1 pre-existing `Tool_Usage_Log` owner field; **0 new**. (6) Session check script against `c8bed26`: 11 expected paths only; no packet, annex, `web/`, receipt or `database/` path; `git diff --cached --check` clean; 0 lines removed; 13 added wiki links resolve; abbreviated hashes match (one value from the security branch supplied explicitly); sensitive-content scan 0 hits.
+
+**Not executed:** installation, runtime, database, container, browser or LR-08-B spike; independent review of the new documents.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-29_DPT-PLAN-011_S3_Report.md` | S3 | `9e4c62546b70b3460a559f014539e2ceaadde0b362de02b329a3934b9884216f` (8517 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-29_DPT-PLAN-011_S3_Summary.md` | S3 | `dbfae3a7d121dea38f45a5a91eeda0789b6bde7228fbfca1b6b7582764a92566` (1206 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S2 checkpoint is `c8bed26`.
+
+**Next action:** Owner review of SUS-1 revision 2 (§16), the stack ADR (§4) and the U03 contract (§11); a separate implementation authorization only after those.

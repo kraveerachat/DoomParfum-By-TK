@@ -105,3 +105,6 @@ git (state, tree identity, outgoing-range safety scan, `diff --check`, one norma
 
 ## 2026-11-28 — DPT-PLAN-011 S2 tools
 git (worktree add, show, ls-tree, local commit); gh CLI read-only; sha256sum over Git blobs; curl GET of the local preview (read-only); three web-fetch sub-agents reading public FastAPI, Pydantic, psycopg and Next.js documentation (no project data sent). No design skill, install, dependency manifest, hook, MCP, connector, Docker or client-setting change. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-29 — DPT-PLAN-011 S3 tools
+git (local commit); gh CLI read-only; sha256sum; Python scripts making read-only public requests to PyPI JSON, python.org, the Python developer guide, GitHub release pages, psycopg documentation, Debian package pages, Docker Hub tag metadata and postgresql.org (no project data sent). The requested `/impeccable`, `/ui-craft` and `/ui-ux-pro-max:brand` commands were not run (protected scope). No install, manifest, hook, MCP, connector, Docker or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
