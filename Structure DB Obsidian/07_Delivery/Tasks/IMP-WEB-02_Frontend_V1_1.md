@@ -198,6 +198,18 @@ State: CLOSED. Agent: Claude Code. Class A. Start records `519ee3f` (code `53d01
 - Git: records commit follows; push and Draft PR after it.
 - Next: Owner reviews the Draft PR on GitHub, marks it Ready and merges, or requests corrections. Next development: [[IMP-WEB-02_Next_Slice_Decision_Packet]] (separate authorization).
 
+#### S10 publication result (LOCAL_ONLY / NOT_PUSHED reconciliation)
+
+Recorded after the authorized publication; this entry is not on GitHub.
+- Push: one normal push of `feat/frontend-v1-1-design-upgrade`, a new remote branch at `8b8dd2fd68463e3aaf9badc58ab3c10060566e75`, exit 0.
+- PR: [PR #38](https://github.com/kraveerachat/DoomParfum-By-TK/pull/38), "feat(web): finalize bilingual luxury frontend V1.1 (IMP-WEB-02)".
+- Verified read-only on GitHub, 2026-11-28:
+  - OPEN, Draft `true`, merged `false`, no auto-merge.
+  - Base `main`; head `feat/frontend-v1-1-design-upgrade` at `8b8dd2f`.
+  - 23 commits, identical to `3e87027..8b8dd2f`; 257 files (web 87, vault 169, `PRODUCT.md`), identical to the local range.
+  - The body equals the package body. The remote `web/` tree `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c` equals the reviewed candidate `53d0126`. Remote `main` is still `3e87027`.
+- The one-time publication authority and the Owner-login exception are consumed. This entry, and any later local record, needs fresh Owner authorization before it is pushed.
+
 ## Reports
 
 | File | Session | SHA-256 (LF bytes) | Classification |
