@@ -578,3 +578,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Owner decisions (exact wording in [[Post_PR30_Owner_Decision_Register]], register revision 1):** APP-01, APP-02, APP-04, APP-05, APP-06, APP-07 ACCEPT-DESIGN, each with operational / implementation authorization NONE. APP-03 REQUEST-REVISION of POST30-APP03-SUS-1 (`62a60760…d54c`), scope SUS-IR-01 to SUS-IR-06; **APP-03 NOT ACCEPTED**. DATA-01 to DATA-05, MEDIA-01, MEDIA-02 and SEQ-01 UNANSWERED. Directions: evaluate LR-08-B; keep Notes. Decision time NOT CONFIRMED (chat instruction, provisional); no signature.
 - **Prepared, not accepted:** SUS-1 revision 2 (`077238c7…5f3b`), POST30-STACK-ADR-1, POST30-U03-CONTRACT-1. No implementation authorized. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S4: Owner design directions recorded; corrected candidates prepared
+
+- **Owner directions (exact wording in [[Post_PR30_Owner_Decision_Register]] §6, register revision 2):** ST-D1 to ST-D7 and U03-D1 to U03-D9 accepted as design directions; identity provider direction self-hosted OIDC, Keycloak as primary evaluation candidate. Not given: exact-contract acceptance, installation, implementation, push, PR, database access, real-data binding. APP-03 stays REQUEST-REVISION / NOT ACCEPTED; DATA, MEDIA and SEQ rows unchanged. Decision time NOT CONFIRMED (chat instruction, provisional).
+- **Prepared, not accepted:** SUS-1 revision 3 (`e6a4cf75…83b1`), POST30-STACK-ADR-1 revision 2 (`ed089af5…a3a1`), POST30-U03-CONTRACT-1 revision 2 (`6fbcfa74…dbe3`); consolidated decision list in the register §7. No decision made by the agent. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

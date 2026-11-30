@@ -43,7 +43,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 |---|---|---|---|
 | S1 | Post-PR30 baseline, A/B/C planning, integrated review and delivery | ACCEPTANCE PENDING | Actual preflight and subsequent exact-checkpoint evidence recorded during execution |
 | S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
-| S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
+| S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY (`39acbbd`) | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
+| S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
 
 ## Remaining / next action
 
@@ -119,3 +120,38 @@ GitHub shows [PR #31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) 
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S2 checkpoint is `c8bed26`.
 
 **Next action:** Owner review of SUS-1 revision 2 (§16), the stack ADR (§4) and the U03 contract (§11); a separate implementation authorization only after those.
+
+## Session 2026-11-30 S4 — targeted SUS-1 and U03 corrections, Keycloak evaluation, dependency and advisory verification
+
+- **Session:** Claude Code `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`, `claude-opus-5-5`. Owner instruction "Final Targeted Application Contract Corrections and Keycloak Evaluation": documentation, technical research and static contract preparation only.
+- **Intake:** class A on the existing branch `plan/post30-app-decision-preparation` (start `39acbbd`, base `a926385`); no new task, branch or ID. Remote verified read-only: `origin/main` `a926385`, PR #38 MERGED, no PR or remote branch for this branch, PR #8 preserved. DPT-GATE-012 untouched.
+
+**Owner direction recorded** in [[Post_PR30_Owner_Decision_Register]] §6 (register revision 2), exact Thai wording, three states kept separate: ST-D1 to ST-D7 and U03-D1 to U03-D9 as design directions; self-hosted OIDC, Keycloak as primary evaluation candidate. No exact-contract acceptance; no installation, implementation, push, PR, database access or real-data binding. APP rows unchanged (6 / 1 / 8).
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 3 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]] | `e6a4cf75d0da95f778baa7595c8b0b404cbd0bc66a298eac8080f89d7c4e83b1` |
+| POST30-STACK-ADR-1 revision 2 | [[Post_PR30_Backend_Stack_ADR_r2]] | `ed089af50b063351ab12e2f729015f8c8bfe82b162aa56bf686cdf2f08f7a3a1` |
+| POST30-U03-CONTRACT-1 revision 2 | [[Post_PR30_U03_Application_Principal_Contract_r2]] | `6fbcfa74db479ea1519d1f3ccbca192d41f949d6fee9824399e1c770820cdbe3` |
+| Owner decision register revision 2 | [[Post_PR30_Owner_Decision_Register]] | `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84` |
+
+Findings: SUS-IR-01, SUS-IR-02, SUS-IR-05 (Keycloak topology), U03-IR-01 to U03-IR-03 ADDRESSED IN PROPOSED TEXT; SUS-IR-03, -04, -06 carried forward; UP-G1 (UI publication check placement) BLOCKED pending demonstration; Keycloak runtime behaviour and effective database privileges NOT VERIFIED. N-1 to N-4 classified in SUS-1 r3 §20. Consolidated decision list: register §7 (stages A to D).
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** (1) Frozen bytes: POST30-ODP-1 r1 and 9/9 annexes match the freeze manifest on Git LF bytes and are unchanged in the working tree; freeze manifest unchanged. (2) Earlier candidates byte-identical: SUS-1 r1 `62a60760…d54c`, r2 `077238c7…5f3b`, stack ADR r1 `150201b7…bb23`, U03 r1 `c0bcfe72…e8`, decision brief `48d734d7…ae53`. (3) Section identity: SUS-1 r3 §1, §6–§10B, §12, §17 identical to r2; U03 r2 §2, §3, §6, §7 intro, §7.1–§7.3, §10 identical to r1 (each matches its change map). (4) Cross-references: APP03-T01..T50 defined; every APP03 test the U03 contract reuses exists; AT-01..AT-15, PV-01..PV-18, KC-D1..KC-D7 consistent; every `D-`/`B-`/`C-` reference used is defined in register §7; register §3 still 6 ACCEPT-DESIGN / 1 REQUEST-REVISION / 8 UNANSWERED. (5) Research: exact-release metadata and advisory queries (OSV, GitHub Advisory Database with positive controls, PyPI, Keycloak advisories and release notes, PostgreSQL security page, Debian tracker), tag-pinned source checks (Next.js v16.4.6, Starlette 1.10.0, FastAPI 0.165.0, Authlib v1.9.10, joserfc 1.8.0, Keycloak 26.8.2); no runtime test. (6) `python database/validate_docs.py`: 44 errors = 41 pre-existing `.json` wiki links + 1 pre-existing `Tool_Usage_Log` owner field + 2 baseline stale-source notices; **0 new**; 20/20 frontmatters parsed; 0 secret candidates. (7) Changed paths: 11, all under `Structure DB Obsidian/`; none in `web/`, `database/`, receipts, test evidence or the packet. (8) Wiki links in changed files: all resolve. (9) Sensitive-content scan of added lines: 0 hits. (10) `git diff --check`: clean.
+
+**Not executed:** installation, image pull, container, Keycloak, database connection, live revalidation, LR-08-B or UP-G1 spike, runtime tests, independent review.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Report.md` | S4 | `df6ffd350b6469d5381ac31fafa152d202c26d28876b7c44c17345e5aba9763f` (16237 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Summary.md` | S4 | `eef24e0e47f23ba65f40a6f4729c33041a833d81a2510f17b9866c879ae8990d` (1571 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S3 checkpoint is `39acbbd`.
+
+**Next action:** the independent application-contract review (prompt in the S4 report §10; not commissioned), then the Owner's stage-A decisions of register §7. Implementation, provisioning and live revalidation each need their own authorization.

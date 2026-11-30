@@ -1223,3 +1223,10 @@ No push, PR, merge, install or runtime change.
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-29 | DPT-PLAN-011 / S3 | Claude Code (`aeca52c3`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: decision register, SUS-1 r2, stack ADR, U03 contract, task note, S3 report and summary, logs | frozen-byte and hash checks; package metadata from primary sources; validator, links, decision consistency, sensitive scan, `git diff --check` (task note S3) | Decisions recorded; contracts PROPOSED | local commit (recorded by the next session) |
 No push, PR, install, database or runtime action.
+
+## 2026-11-30 — DPT-PLAN-011 / S4
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | DPT-PLAN-011 / S4 | Claude Code (`86cba1eb`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r3, stack ADR r2, U03 contract r2, register r2, task note, S4 report and summary, logs | frozen-byte and hash checks; exact-release metadata and advisory queries (OSV, GHSA DB, PyPI, Keycloak, PostgreSQL, Debian); section identity, cross-reference and decision consistency; validator baseline; sensitive scan; `git diff --check` (task note S4) | Directions recorded; candidates PROPOSED | local commit (recorded by the next session) |
+
+S3's local commit, left unrecorded above, is `39acbbd` (verified 2026-11-30). No push, PR, install, database, container or runtime action.

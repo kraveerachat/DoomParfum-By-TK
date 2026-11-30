@@ -890,3 +890,6 @@ Docs only (planning amendment proposal). New [[Post_PR30_APP_Decision_Brief]] an
 
 ## 2026-11-29 — DPT-PLAN-011 S3
 Docs only. New [[Post_PR30_Owner_Decision_Register]], [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r2]] (revision 1 kept unchanged), [[Post_PR30_Backend_Stack_ADR]], [[Post_PR30_U03_Application_Principal_Contract]]; task note S3; S3 report and summary. Frozen packet and annexes, decision brief, `web/` and `database/` unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S4
+Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]], [[Post_PR30_Backend_Stack_ADR_r2]], [[Post_PR30_U03_Application_Principal_Contract_r2]] (earlier revisions kept unchanged); register revision 2 appended to [[Post_PR30_Owner_Decision_Register]]; task note S4; S4 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

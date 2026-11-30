@@ -1,0 +1,296 @@
+---
+id: POST30-STACK-ADR-1
+revision: 2
+supersedes_candidate: "POST30-STACK-ADR-1 revision 1, SHA-256 150201b74f1f37d3671630e0d5e411cdd835209570e03eb4234a4cbf5ec8bb23 (file Post_PR30_Backend_Stack_ADR.md, kept unchanged)"
+project: DoomParfum By TK
+type: adr_proposal
+status: proposed
+owner: human-owner
+updated: 2026-11-30
+timezone: Asia/Bangkok
+tags: [doomparfum, application, backend, fastapi, keycloak, oidc, adr, public-safe]
+source_of_truth: "../../README.md"
+---
+
+# Pinned backend, authentication, driver and identity-provider ADR — POST30-STACK-ADR-1, revision 2 (PROPOSED)
+
+> [!WARNING]
+> **PROPOSED — candidate pins and an evaluation only.** Revision 2 revises revision 1 (kept unchanged in [[Post_PR30_Backend_Stack_ADR]]) under the Owner's direction of 2026-11-30 (recorded in [[Post_PR30_Owner_Decision_Register]], register revision 2): directions ST-D1 to ST-D7 accepted as **design directions**, self-hosted OIDC with **Keycloak** as the primary evaluation candidate, and exact dependency-compatibility and security-advisory verification. A direction is not acceptance of an exact stack. Nothing here is selected or installed: no package, Java runtime, Keycloak, image, container, network, volume, realm, client, user, credential, key or certificate was installed, pulled, built, created or generated, and no database was contacted. Every pin below is a **recommended candidate** until the Owner accepts this exact revision. **Operational / implementation authorization: NONE.**
+
+Prepared in DPT-PLAN-011 S4 by Claude Code session `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`. Evidence retrieved 2026-11-30 between 07:40 and 08:27 UTC by read-only public requests that sent no project data: PyPI JSON metadata of each exact release; the OSV API (`/v1/query` per exact package and version, and per package for history); the GitHub Advisory Database REST API (`GET /advisories?affects=<package>@<version>`); Keycloak's repository security advisories, release pages and tag-pinned source at `26.8.2`; Keycloak's server, reverse-proxy, hostname, management, database, container, sizing and administration guides; quay.io and Docker Hub tag metadata; python.org's release API and release-cycle data; the PostgreSQL versioning and security pages and release notes; Debian package and security-tracker pages; psycopg's installation and change-log pages; and tag-pinned source of FastAPI `0.165.0`, Starlette `1.10.0`, Uvicorn release notes, Authlib `v1.9.10`, joserfc `1.8.0` and Next.js `v16.4.6`. Companion documents: [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]] (SUS-1 revision 3), [[Post_PR30_U03_Application_Principal_Contract_r2]] (U03 contract revision 2), [[Post_PR30_Principal_and_Authorization_Plan]], [[Post_PR30_First_Readonly_Web_Slice_ADR]].
+
+## 1. Owner directions and their state
+
+Three states are kept separate throughout: **direction** (recorded), **exact-contract acceptance** (not given), **operational authorization** (NONE).
+
+| ID | Owner direction (2026-11-30) | This revision's exact recommendation | Exact acceptance | Operational authorization |
+|---|---|---|---|---|
+| ST-D1 | CPython 3.14.10 | CPython **3.14.10** (§3) | Not given | NONE |
+| ST-D2 | Self-hosted OIDC; evaluate Keycloak | Keycloak **26.8.2**, image digest in §7.1; configuration decisions KC-D1 to KC-D7 | Not given | NONE |
+| ST-D3 | L2: system libpq ≥ 17 in the Linux container | Debian 13 `libpq5 17.12-0+deb13u1` with the pure-Python psycopg implementation (§4.2); Windows native: decision ST-D3W (§4.5) | Not given | NONE |
+| ST-D4 | S2S-A: runtime-mounted random bearer credential over a protected internal channel | S2S-A bearer **inside** TLS on the UI → service hop (ST-D4a, §4.7) | Not given | NONE |
+| ST-D5 | In-memory, single authoritative service instance | Exactly one service process; restart ends every session and transaction (§4.8) | Not given | NONE |
+| ST-D6 | Keep the mandatory OpenTelemetry API only | `opentelemetry-api` **exactly 1.45.2** (patched), FastAPI native telemetry disabled explicitly (§4.3) | Not given | NONE |
+| ST-D7 | Evaluate Uvicorn 0.54.0 and 0.55.0 | Uvicorn **0.54.0** (§4.4) | Not given | NONE |
+
+## 2. Recommended candidate set (revision 2)
+
+Recommendation codes: **RETAIN** (revision 1 candidate kept), **REPLACE** (changed, with reason), **BLOCKED** (cannot be used as is), **NOT VERIFIED** (evidence missing).
+
+| Component | Revision 1 candidate | Revision 2 recommendation | Code |
+|---|---|---|---|
+| Python runtime | CPython 3.14.10 | CPython 3.14.10 | RETAIN |
+| Web framework | FastAPI 0.165.0 | FastAPI 0.165.0, native telemetry disabled (§4.3) | RETAIN |
+| ASGI toolkit (transitive) | Starlette 1.10.0 | Starlette 1.10.0, through the lock only | RETAIN |
+| Validation | Pydantic 2.14.4 + pydantic-core 2.50.5 | Same | RETAIN |
+| ASGI server | Uvicorn 0.54.0 (0.55.0 not evaluated) | Uvicorn 0.54.0, `h11` protocol, one worker, no extras (§4.4) | RETAIN |
+| PostgreSQL driver | psycopg 3.3.9 + psycopg-binary 3.3.9 | psycopg 3.3.9, **pure-Python implementation** with the system libpq; no `binary` or `c` extra in the Linux runtime | REPLACE (binary package removed under ST-D3 L2) |
+| libpq | Bundled in psycopg-binary (L1) or Debian `libpq5` (L2) | Debian 13 `libpq5 17.12-0+deb13u1` (L2) | REPLACE (L2 per direction) |
+| OIDC library | Authlib 1.9.10 + joserfc 1.8.0 + cryptography 50.0.2 | Same, for primitives only; every §4B rule of SUS-1 r3 enforced by the service (§4.6) | RETAIN |
+| OIDC back-channel HTTP client | Not identified in revision 1 | Python standard library `urllib.request` with a hardened opener (ST-D8, §4.6) | NEW decision |
+| Async runtime | anyio 4.16.0 | Same | RETAIN |
+| Telemetry API | `opentelemetry-api>=1.44.0` (FastAPI floor) | **Exactly 1.45.2**; a lock resolving anything lower is BLOCKED (§3A) | REPLACE (security pin) |
+| Container base | `python:3.14.10-slim-trixie` | Same, by index digest `sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604` (tag last pushed 2026-11-27T23:08Z) | RETAIN |
+| Session handling | In-memory, single instance | Same (ST-D5) | RETAIN |
+| Service-to-service | S2S-A (recommended) or S2S-B mTLS | S2S-A inside server-authenticated TLS (ST-D4a) | RETAIN + decision |
+| Identity provider | UNSELECTED | Keycloak 26.8.2 (§7) | NEW candidate |
+| Keycloak database | — | Dedicated PostgreSQL instance (KC-D2, §7.4) | NEW candidate |
+| DoomParfum PostgreSQL | PostgreSQL 16 (live NOT REVALIDATED) | Major 16 retained; **minimum 16.16** required; the last recorded local server is **16.15** (§4.9) | **BLOCKED** for provisioning and live integration until upgraded and revalidated under separate authorization |
+
+## 3. Exact-release evidence
+
+Published dates are the earliest file upload time on PyPI (UTC) unless noted. "Advisories" lists the exact-version result of OSV and of the GitHub Advisory Database (GHSA DB) and the PyPI `vulnerabilities` field; "none applicable" means **no published advisory affecting this exact version was found in those sources on 2026-11-30**, not that the release has no vulnerabilities.
+
+| Component | Exact version | Published | Source | Runtime compatibility | Declared constraints | Advisories (exact version) | Patched-version note | Unresolved transitive | Code |
+|---|---|---|---|---|---|---|---|---|---|
+| CPython | 3.14.10 | 2026-10-25 (python.org) | python.org release API; release-cycle data | 3.14 **bugfix**, end of life 2030-10; newest 3.14 release at retrieval | — | No exact-version feed checked for CPython: python/cpython repository advisories API returned none; no PSF announcement list checked | No later 3.14 release exists | — | RETAIN; advisory status **NOT VERIFIED** (limited coverage) |
+| FastAPI | 0.165.0 | 2026-11-18T19:15Z | pypi.org/project/fastapi/0.165.0 | `>=3.11`; classifiers 3.11–3.15 | starlette≥1.6.0, anyio≥4.1.0, pydantic≥2.9.0, typing-extensions≥4.8.0, typing-inspection≥0.4.2, annotated-doc≥0.0.2, opentelemetry-api≥1.44.0 | None applicable (3 historical, all fixed ≤ 0.109.1) | — | The OTel floor admits vulnerable versions (§3A) | RETAIN |
+| Starlette | 1.10.0 | 2026-10-24T15:04Z | pypi | `>=3.11`; 3.11–3.15 | anyio<5,≥4.0.0 | None applicable (20 historical, latest fixed 0.49.1) | — | — | RETAIN |
+| Pydantic | 2.14.4 | 2026-11-19T12:57Z | pypi | `>=3.10`; 3.10–3.15 | pydantic-core==2.50.5, annotated-types≥0.6.0, typing-extensions≥4.16.0, typing-inspection≥0.4.4 | None applicable (4 historical, fixed ≤ 2.4.0) | — | — | RETAIN |
+| pydantic-core | 2.50.5 | 2026-11-19T12:53Z | pypi | `>=3.10`; 3.10–3.14 | typing-extensions≥4.16.0 | None found (no history) | — | — | RETAIN |
+| Uvicorn | 0.54.0 | 2026-09-25T06:52Z | pypi; GitHub release `0.54.0` | `>=3.10`; 3.10–3.14 | click≥7.0, h11≥0.8 | None applicable (4 historical, fixed 0.11.7) | — | h11 must resolve to ≥ 0.16.0 (h11 advisory GHSA-vqfr-h8mv-ghfj fixed in 0.16.0) | RETAIN (recommended) |
+| Uvicorn | 0.55.0 | 2026-11-28T13:03Z | pypi; GitHub release `0.55.0` | `>=3.11`; 3.11–3.15 | click≥7.0, h11≥0.8 | None applicable | — | As above | Not recommended (§4.4) |
+| psycopg | 3.3.9 | 2026-11-12T08:58Z | pypi; psycopg news | `>=3.10`; 3.10–3.15 | typing-extensions (py<3.13), tzdata (Windows) | None found | — | Needs a libpq ≥ 17 shared library on the system (L2) | RETAIN (pure Python) |
+| psycopg-binary | 3.3.9 | 2026-11-12T08:58Z | pypi | wheels incl. `win_amd64`, manylinux | — | None found | Bundled libpq version **NOT VERIFIED**; last documented Windows bump is libpq 16.4 (psycopg 3.2.4) | — | REPLACE in Linux runtime; Windows use per ST-D3W |
+| System libpq | Debian 13 `libpq5 17.12-0+deb13u1` | Debian trixie (PostgreSQL 17.12 released 2026-11-12 with 16.16) | packages.debian.org, security-tracker.debian.org | trixie = the base image's distribution | — | Debian tracker lists the 2026 PostgreSQL CVEs as resolved in this version; 17.12 is the current 17 minor | libpq client CVEs (e.g. CVE-2026-6477, fixed 17.10) are fixed | — | RETAIN (L2) |
+| Authlib | 1.9.10 | 2026-11-20T09:31Z | pypi; tag `v1.9.10` source | `>=3.10`; 3.10–3.14 | cryptography≥45.0.1, joserfc≥1.6.8 | None applicable (40 historical, latest fixed 1.9.1) | — | Its httpx client integration needs `httpx`, which is not a declared dependency (§4.6) | RETAIN (primitives only) |
+| joserfc | 1.8.0 | 2026-11-03T10:45Z | pypi; tag `1.8.0` source | `>=3.11`; 3.11–3.15 | cryptography≥45.0.1 | None applicable (10 historical, latest fixed 1.7.6) | — | — | RETAIN |
+| cryptography | 50.0.2 | 2026-09-30T14:43Z | pypi | `>=3.9` (excl. 3.9.0/3.9.1); abi3 wheels | cffi≥2.0.0 | None applicable (42 historical, latest fixed 50.0.0) | — | cffi 2.1.1 → pycparser 3.12 | RETAIN |
+| anyio | 4.16.0 | 2026-11-01T11:20Z | pypi | `>=3.10`; 3.10–3.15 | idna≥2.8 | None applicable (6 historical, latest fixed 4.14.2) | — | — | RETAIN |
+| opentelemetry-api | 1.45.2 | 2026-10-29T17:29Z | pypi | `>=3.10` | typing-extensions≥4.5.0 | None applicable at 1.45.2. **1.44.0 is affected** by GHSA-xcq7-p3pf-p88h (unbounded `tracestate` parsing, fixed 1.45.1) and GHSA-mf5v-w3w3-f6cg (quadratic `traceparent` parsing, fixed 1.45.2) | Patched in 1.45.2 | — | RETAIN at exactly 1.45.2 |
+| Transitive set | annotated-doc 0.0.7; annotated-types 0.8.0; typing-extensions 4.16.0; typing-inspection 0.4.5; idna 3.20; click 8.5.1; h11 0.16.0; cffi 2.1.1; pycparser 3.12; tzdata 2026.6 (Windows only) | 2025-04-24 to 2026-11-18 | pypi | All allow 3.14 | — | None applicable for any exact version (OSV and GHSA DB) | idna 3.20 includes the 2026 fix (3.15); h11 0.16.0 includes its fix | — | RETAIN as lock candidates |
+| Container base | `python:3.14.10-slim-trixie` index digest `sha256:f57c4c23…0a604` | Tag last pushed 2026-11-27T23:08Z | Docker Hub tag API | Multi-architecture (incl. amd64, arm64) | — | OS packages inside the image **NOT SCANNED** (no image pulled) | Tags are re-pushed when Debian updates | — | RETAIN; advisory status **NOT VERIFIED** |
+| Keycloak | 26.8.2 | 2026-11-05T16:00Z (GitHub release) | GitHub releases; keycloak.org guides; tag-pinned source | Official image runs OpenJDK 21 (26.8 release notes) | PostgreSQL 14.x–18.x supported, 18 tested (database guide) | None applicable (§7.1) | Current patch of the only maintained stream | Embedded Java dependencies not enumerated | RETAIN as candidate (KC-D1) |
+| Keycloak image | `quay.io/keycloak/keycloak:26.8.2` manifest-list digest `sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3` | Tag last modified 2026-11-19T07:42Z (after the release: a rebuild) | quay.io tag API | — | — | OS packages and Java libraries inside **NOT SCANNED** | `26.8` and `latest` pointed to the same digest at retrieval | — | Candidate; advisory status of image contents **NOT VERIFIED** |
+| PostgreSQL (DoomParfum) | 16.16 minimum | 16.16 released 2026-11-12; 16 supported to 2028-11-09 | postgresql.org versioning, security, release notes | — | — | 16.15 is affected by the CVEs fixed in 16.16, including CVE-2026-120154 (`INSERT … ON CONFLICT` reads rows despite row security), CVE-2026-116327 (security-barrier analysis exposes hidden values), CVE-2026-116311 (`DROP OWNED` can remove restrictive policies), CVE-2026-116316 (security-restricted operations create types in `pg_temp`) and several authenticated code-execution issues | Fixed in 16.16 | — | **BLOCKED** at 16.15; requires ≥ 16.16 |
+| PostgreSQL image (disposable tests, Keycloak DB candidate) | `postgres:16.16-trixie` digest `sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a` | Last pushed 2026-11-26T22:07Z | Docker Hub | — | — | Image contents **NOT SCANNED** | Alternatives observed: `17.12-trixie` `sha256:97fb5337…a1a9`, `18.7-trixie` `sha256:64c8b0d3…9328` | — | Candidate |
+
+### 3A. Advisory-check method, coverage and limits
+
+- **Sources and coverage.** For every Python package and exact version above: OSV `/v1/query` (which aggregates the PyPA advisory database and GitHub-reviewed advisories), the GHSA DB REST API, and PyPI's `vulnerabilities` field. For Keycloak: the keycloak/keycloak repository security advisories (all published, most recent 2026-11-19), OSV `Maven` queries for nine `org.keycloak` artifacts at 26.8.2, 26.8.1 and 26.7.5, the GHSA DB for four artifacts at 26.8.2, and the 26.8.1 and 26.8.2 release notes' security-fix lists. For PostgreSQL: the postgresql.org security page (every 2026 entry affecting 16) and the Debian security tracker for `postgresql-17`.
+- **Positive controls (the method detects advisories):** GHSA DB returned GHSA-mf5v-w3w3-f6cg and GHSA-xcq7-p3pf-p88h for `opentelemetry-api@1.44.0`, and GHSA-4gv3-mc9p-5wqc for `org.keycloak:keycloak-services@26.7.1`.
+- **Resolved data artefact:** OSV reports GHSA-jgwc-jh89-rpgq (Keycloak proxy-header denial of service) for `keycloak-quarkus-server` 26.8.2 because one of its OSV ranges has no fixed event. The source advisory's ranges are `< 24.0.9` and `>= 25.0.0, < 26.0.6` (patched 26.0.6); the GHSA DB does not list 26.8.2. Classified **not applicable**, recorded rather than dropped.
+- **Not covered (NOT VERIFIED):** operating-system packages and Java libraries inside the Python, Keycloak and PostgreSQL images (no image was pulled or scanned); CPython beyond the release list and repository advisories; advisories published after 2026-11-30T08:27Z. **Runtime compatibility was not tested for any component.** Every pin must be re-verified at implementation authorization (recorded as B-2 in the register's consolidated list).
+- **Interpretation.** No candidate has an applicable unresolved advisory in the checked sources, with two exceptions that change the recommendation: `opentelemetry-api` must be exactly 1.45.2 (anything FastAPI's floor would otherwise allow below it is BLOCKED), and the DoomParfum PostgreSQL server must be ≥ 16.16.
+
+## 4. Compatibility findings
+
+### 4.1 Candidate dependency closure (derived from declared metadata; **not** a lock file)
+
+For CPython 3.14 on Linux, the declared requirements of the candidates are satisfied by exactly these 20 distributions: annotated-doc 0.0.7, annotated-types 0.8.0, anyio 4.16.0, authlib 1.9.10, cffi 2.1.1, click 8.5.1, cryptography 50.0.2, fastapi 0.165.0, h11 0.16.0, idna 3.20, joserfc 1.8.0, opentelemetry-api 1.45.2, psycopg 3.3.9, pycparser 3.12, pydantic 2.14.4, pydantic-core 2.50.5, starlette 1.10.0, typing-extensions 4.16.0, typing-inspection 0.4.5, uvicorn 0.54.0. Markers that do not apply on 3.14: `exceptiongroup` (< 3.11), the `typing-extensions` markers of Starlette, cryptography and psycopg (< 3.11 / < 3.13; typing-extensions is still required by Pydantic). On Windows, psycopg adds `tzdata` 2026.6. This list was derived by hand from each release's metadata; **no resolver was run and no lock file exists**. The implementation task must produce a hash-pinned lock (`--require-hashes`, `--no-deps` install from it) and compare it with this list; any difference is reviewed, never silently accepted.
+
+### 4.2 libpq route L2 (exact future installation method; not executed)
+
+1. Base: `python:3.14.10-slim-trixie@sha256:f57c4c23…0a604` (index digest, re-verified at implementation).
+2. Install the shared library only: `apt-get install --no-install-recommends libpq5=17.12-0+deb13u1` from Debian trixie (with `trixie-security`), with no `-dev` package and no compiler in the runtime image. For a reproducible rebuild, the apt sources point at a fixed `snapshot.debian.org` timestamp recorded with the build, because superseded versions leave the normal mirrors after a security update.
+3. Install `psycopg==3.3.9` without extras from the hash-pinned lock; set `PSYCOPG_IMPL=python` so that import **fails** if the pure-Python implementation over the system libpq is not the one in use (psycopg installation guide).
+4. At start-up, fail closed unless `psycopg.pq.__impl__ == "python"` and `psycopg.pq.version() >= 170000` (U03-T23); libpq ≥ 17 is what makes `cancel_safe()` non-blocking (psycopg 3.2.1 notes) and is required by a psycopg 3.3.6 fix.
+5. Alternative not recommended: `psycopg[c]` built from source against `libpq-dev` 17.12 in a separate build stage (faster, but adds a compiler stage and build-time dependencies). The pure-Python implementation's lower speed is not material for a single-owner pilot.
+
+### 4.3 OpenTelemetry API (ST-D6)
+
+- FastAPI 0.165.0 ships native telemetry (`fastapi/telemetry/`). Its configuration defaults to tracing, metrics and logs **on** (`fastapi/applications.py` lines 1040–1052), but `NativeTelemetry.enabled()` is true only when a provider is passed or a non-default global provider is installed (`fastapi/telemetry/_asgi.py` lines 174–198). With the API package alone, the global providers stay the default proxies, the middleware is bypassed (`applications.py` lines 1219–1225), and `propagate.extract()` on incoming headers (`_asgi.py` line 299) is never reached. Environment auto-configuration runs only with `FASTAPI_OTEL_AUTO_CONFIGURE=true` or `auto_configure=True` (`fastapi/telemetry/_runtime.py` lines 91–98), and then imports the OpenTelemetry SDK and OTLP exporters.
+- **Contract (candidate):** construct the application with `telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False}`; install no OpenTelemetry SDK, exporter or instrumentation package; start-up fails if `FASTAPI_OTEL_AUTO_CONFIGURE` or any `OTEL_*` variable is set, or if `opentelemetry.sdk` is importable; pin `opentelemetry-api==1.45.2`. Even though the 2026 parsing advisories are not reachable in this configuration, the pin removes them from the dependency graph (U03-T21 amended).
+- Fallback if the Owner rejects any telemetry package: FastAPI 0.163.x, which loses the 0.164.0 body-limit feature (the service enforces its own caps regardless). Not recommended.
+
+### 4.4 Uvicorn 0.54.0 versus 0.55.0 (ST-D7)
+
+| Aspect | 0.54.0 | 0.55.0 |
+|---|---|---|
+| Published | 2026-09-25 | 2026-11-28 (two days before this evaluation) |
+| Python | `>=3.10`, classifiers to 3.14 | `>=3.11`, classifiers to 3.15 |
+| Advisories | None applicable | None applicable |
+| Changes (release notes) | HTTP/2 trailers and `103 Early Hints` in the experimental, opt-in `zttp` HTTP/2 implementation | Drops 3.10, adds 3.15; removes a 40 ms keep-alive delay that occurs only with `--workers` or `--reload`; WebSocket handshake and denial fixes; HTTP/2 `zttp` fixes; access log now prints the raw request target as sent; `httptools` header whitespace stripping; CLI validation fixes; version taken from Git tags for source builds |
+| Relevance to this service | None of its changes is used | None of its fixes applies to a single-worker, HTTP/1.1, `h11`, no-WebSocket, no-reload, access-log-disabled private service; the access-log change only increases what a log could contain |
+| Lifecycle behaviour | No lifespan or shutdown change noted in either release's notes | Same |
+
+**Recommendation: Uvicorn 0.54.0**, run as `uvicorn --http h11 --loop asyncio --workers 1 --lifespan on --no-access-log` (no `[standard]` extras, so neither `uvloop` nor `httptools` is installed). It has two months of field exposure, satisfies every requirement, and the newer release offers no fix this service needs. Re-evaluate at implementation authorization. Uvicorn's own limit options (concurrency, keep-alive, header sizes) remain **NOT VERIFIED** and no contract requirement relies on them; the service enforces POST30-READ-BUDGET-1 itself.
+
+### 4.5 Windows native development (ST-D3W; requirement retained, not dropped)
+
+- The Owner's L2 direction applies to the Linux container. Windows has no system libpq; the pure-Python implementation would need a separately installed PostgreSQL client DLL.
+- psycopg-binary's Windows wheels bundle libpq from vcpkg; the last documented bump is **libpq 16.4** (psycopg 3.2.4), and the version inside 3.3.9 is **NOT VERIFIED** without an install. If it is < 17, U03-T23 fails closed on Windows and `cancel_safe()` loses its non-blocking guarantee.
+- psycopg requires a selector event loop on Windows (U03-T22, retained).
+- **Decision ST-D3W (options, recommendation first):** **W1** — the service is supported only in the Linux container (Docker Desktop on the Owner's Windows host); native Windows runs are refused at start-up, and U03-T22 becomes "native start-up refuses with a clear message" while U03-T23 stays mandatory in the container; **W2** — native Windows for development only, allowed only after an authorized install proves `psycopg.pq.version() >= 170000` from the bundled binary (selector loop enforced); **W3** — native Windows with the pure-Python implementation and a separately installed PostgreSQL ≥ 17 client library (extra manual dependency, custody and patching). No acceptance requirement is removed by any option; W1 changes U03-T22's expected observation only after the Owner accepts it.
+
+### 4.6 OIDC library boundary and HTTP client (ST-D8)
+
+- Authlib 1.9.10's `IDToken.validate_auth_time` checks only that `auth_time` exists when `max_age` is passed and that it is an `int` or `float` (`authlib/oidc/core/claims.py` lines 62–67); it does not reject stale, future or boolean values, and its `validate()` uses `leeway=0` unless told otherwise. SUS-1 r3 §4B PV-05 to PV-08 therefore make those checks the service's own.
+- Authlib's ready-made clients (`authlib/integrations/httpx_client`, `starlette_client`) need `httpx`, which is neither an Authlib dependency nor in the candidate set. The contract uses only Authlib's protocol primitives and joserfc's verification with an explicit algorithm list.
+- **Decision ST-D8 (options, recommendation first):** **H1** — the standard library's `urllib.request` with a dedicated opener: no `ProxyHandler` from the environment, a redirect handler that refuses every redirect, an `SSLContext` loading only the pinned local CA file with host-name checking, connect and total timeouts (2 s / 5 s), a read cap of 65536 bytes, run off the event loop through anyio's thread offload; no new dependency. **H2** — `httpx` (adds httpx, httpcore, certifi and their dependencies; **NOT EVALUATED**: versions and advisories not checked in this session).
+
+### 4.7 Service-to-service authentication and channel protection (ST-D4, ST-D4a)
+
+- S2S-A as directed: a 32-byte random bearer credential, runtime-mounted as a read-only file in the UI server and the service, compared in constant time, refused if absent or wrong before any operation; it identifies the calling component, **never** a subject, and grants no application authority (SUS-1 r3 §3 item 2).
+- A private Docker bridge network is **not** transport encryption. The hop carries every user's session secret and private responses. **ST-D4a (options, recommendation first):** **P1** — server-authenticated TLS on the UI → service hop with a certificate from the same local CA (the service's Uvicorn listener with a mounted key, or a TLS sidecar), with the bearer credential inside it; **P2** — mutual TLS (S2S-B) instead of the bearer; **P3** — plaintext on an isolated single-host internal network, as an explicit Owner-accepted residual for the pilot only. P1 meets the "protected internal service channel" requirement with the directed S2S-A mechanism; P3 does not meet it and needs explicit acceptance.
+
+### 4.8 Session store (ST-D5)
+
+Exactly one service process: Uvicorn `--workers 1`, no process manager spawning replicas, and start-up refuses any multi-worker configuration, because the publication-commit invariant (SUS-1 r3 §11) relies on one in-process lock per session. Restart or crash ends every application session and every authentication transaction (fail-safe; U03-T07). Memory bounds come from the U03 caps (sessions ≤ 3 per subject, approved subjects = 1 for the pilot, transactions ≤ 64, leases ≤ 8 in flight); exact values are fixed in the U03 contract revision 2 §14. Redis, a session table and multi-instance authority remain out of scope.
+
+### 4.9 DoomParfum PostgreSQL foundation
+
+The repository's most recent recorded server version is **PostgreSQL 16.15** (`IMP-P1-01_Implementation_Evidence.md`, captured 2026-11-11; `database/evidence/schema_inventory.json`). 16.16 (2026-11-12) fixes the advisories listed in §3, several of which concern row security, security-barrier views, temporary-schema objects and authenticated code execution: exactly the controls U03 and U05 depend on. The live server is **NOT REVALIDATED** in this session. Consequences: the disposable U03 test database must be ≥ 16.16; provisioning (U03 PR-6) and live integration are **BLOCKED** until the foundation is upgraded to ≥ 16.16 and revalidated, each under its own operational authorization (register list, stage C). No upgrade is proposed or authorized here.
+
+### 4.10 Reproducibility
+
+Container images are pinned by digest, never by tag (tags were observed being re-pushed: the Python tag on 2026-11-27, the Keycloak `26.8.2` tag on 2026-11-19 after its 2026-11-05 release). Debian packages use a recorded snapshot timestamp. Python packages use a hash-pinned lock installed with `--require-hashes --no-deps`. The image digests in this document are observations to be re-verified at implementation; none was pulled.
+
+## 5. Compatibility assessment carried from revision 1
+
+Revision 1 §3 rows remain valid except where §4 above supersedes them: Python support (now resolved: all candidates support 3.14; the observed Windows host's Python 3.11.9 still does not match), Windows event loop (retained, §4.5), libpq (superseded by §4.2 and §4.5), cancellation and transaction handling (retained), validation limits and the strict pre-parse layer (retained), body limits (retained), ASGI server limits (still **NOT VERIFIED**), OIDC library (superseded by §4.6), proxy headers (retained: the service trusts no forwarded headers).
+
+## 6. Advisories that shape configuration
+
+| Advisory family | Fixed in | Why it matters here |
+|---|---|---|
+| Keycloak CVE-2026-11800 (JWT algorithm confusion, GHSA-j97h-3f8r-mrjr) | 26.6.4 | Supports the single-algorithm rule PV-04 on both sides |
+| Keycloak CVE-2026-107124 (session takeover through an injected `id_token_hint` at logout) | 26.8.2 | Provider-side logout stays an unselected option (AT-13, KC-D3) |
+| Keycloak CVE-2026-97175 (unverified identity-provider e-mail auto-linking) | 26.8.2 | No identity brokering, no linking by e-mail (KC-D7) |
+| Keycloak 2026 dynamic-client-registration, SAML and fine-grained-admin advisories (many) | 26.7.1–26.8.2 | Dynamic client registration, SAML and delegated administration are not used and stay disabled (KC-D3, KC-D7) |
+| PostgreSQL 16.16 set | 16.16 | §4.9 |
+| opentelemetry-api parsing advisories | 1.45.1 / 1.45.2 | §4.3 |
+
+## 7. Keycloak evaluation — self-hosted OIDC (documentation research only)
+
+### 7.1 Candidate release
+
+| Item | Finding | Evidence status |
+|---|---|---|
+| Recommended release | **Keycloak 26.8.2**, published 2026-11-05T16:00Z; stream 26.8 (26.8.0 on 2026-10-01, 26.8.1 on 2026-10-13) | Verified (GitHub releases) |
+| Support and maintenance | Keycloak's `SECURITY.md`: fixes go to the current `major.minor` (lower-severity ones possibly only to the next); long-term support exists only in the separate Red Hat build. 26.7.5 (2026-09-30) was the last 26.7 release before 26.8.0. 26.8.2 is therefore the only maintained line, not merely the newest | Verified (repository) |
+| Security fixes | 26.8.1 lists 22 entries under "Security fixes" (19 with CVE identifiers); 26.8.2 lists 33, all with CVE identifiers (authentication, OIDC, SAML, dynamic client registration, administration, a bundled Brotli decoder). Keycloak's fix rate is high, so a patch obligation is part of choosing it (KC-D1) | Verified (release notes) |
+| Outstanding advisories | None applicable to 26.8.2 in the repository advisories (the most recent, GHSA-6qm4-x97f-55fh, critical, 2026-11-19, affects up to 26.7.1 only), OSV (one artefact, §3A) or GHSA DB | Verified within §3A coverage |
+| Official image | `quay.io/keycloak/keycloak:26.8.2`, manifest-list digest `sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3` (last modified 2026-11-19T07:42Z) | Observed; per-architecture manifests **NOT VERIFIED** |
+| Runtime and Java | The server container image "continues to use OpenJDK 21 for now to support FIPS mode" (26.8 release notes); Keycloak also supports OpenJDK 25 outside the image. No Java installation is needed on the host | Verified (release notes); image base details **NOT VERIFIED** |
+| Supported databases | PostgreSQL 18.x, 17.x, 16.x, 15.x, 14.x; tested 18 (database guide) | Verified |
+| Production mode | `start` (production) with a prior `build` stage and `start --optimized`; development mode (`start-dev`, with its file-based default database) is **never** used for live private data | Verified (container and production guides) |
+| Preview and experimental features | 26.8.0 adds several preview or experimental features (verifiable credentials, OID4VP, Shared Signals, parameterized scopes, token-exchange delegation). Preview features are disabled by default; none is needed and none may be enabled | Verified (release notes, features guide) |
+| Upgrade and rollback | Candidate assumption: an upgrade migrates Keycloak's database schema forward, so a rollback means restoring the pre-upgrade database backup together with the previous image digest. Every upgrade is preceded by a backup of Keycloak's database. Zero-downtime patch updates exist (26.8 release notes) but are not needed for one instance | Forward-only migration **NOT VERIFIED** in the guide text this session; rollback procedure is this ADR's proposal |
+| Resources | Keycloak's sizing guide: base memory about 1250 MB per instance (including realm caches and 10,000 cached sessions), 70 % of the container limit used as heap plus about 300 MB non-heap. For one owner, a memory limit of about 1.4 GB and one virtual CPU is the candidate; Keycloak's own PostgreSQL adds a small instance | Guide verified; pilot figures are estimates, **NOT VERIFIED** |
+
+### 7.2 Protocol compatibility
+
+| Requirement | Keycloak 26.8.2 | Evidence status | Contract use |
+|---|---|---|---|
+| Authorization-code flow, `response_mode=query` | Standard OIDC endpoints under `/realms/{realm}/protocol/openid-connect/` | Documented | AT-03, PV-01 |
+| PKCE S256 | Per-client attribute `pkce.code.challenge.method` (`OIDCConfigAttributes.java` line 64) | Source-verified at tag; runtime **NOT VERIFIED** | Set to `S256` (required) |
+| One exact callback | "Valid Redirect URIs": exact, case-sensitive matching; wildcards are allowed only at the end; client policy executor `secure-redirect-uris-enforcer` can forbid wildcards | Documented | One exact URI, no wildcard, executor enabled (KC-D3) |
+| Confidential client | Client authentication with a secret or signed JWT | Documented | PV-17, KC-D3 |
+| `state`, `nonce` | Standard; `nonce` echoed in the ID token | OIDC Core; runtime **NOT VERIFIED** | AT-05, PV-12 |
+| `max_age`, `auth_time` | `max_age` request parameter handled (`OIDCLoginProtocol.MAX_AGE_PARAM`, `AuthorizationEndpoint`); `AUTH_TIME` session note set at authentication (`AuthenticationManager.java` lines 1072–1078) | Source-present; enforcement and `auth_time` emission **NOT VERIFIED** at runtime | PV-02, PV-05 |
+| ID-token signing algorithm | Per-client `id.token.signed.response.alg` (`OIDCConfigAttributes.java` line 51); realm default algorithm configurable | Source-verified; default value **NOT VERIFIED** | Set explicitly to the KC-D4 value |
+| Issuer and audience | Issuer `https://<host>/realms/<realm>`; ID-token `aud` = client identifier | Documented / OIDC Core | PV-09, PV-10 |
+| Authorization-response issuer (RFC 9207) | Added by default unless `exclude.issuer.from.auth.response` is set (upgrading guide; `OIDCLoginProtocol.java` lines 267–268) | Documented and source-verified | Required (PV-09) |
+| `session_state` | Always added to the authorization response; the exclusion switch is deprecated (`OIDCLoginProtocol.java` lines 263–265) | Source-verified | Accepted and ignored (AT-14) |
+| JWKS and rotation | `/protocol/openid-connect/certs` returns the realm's enabled public keys; several keys can be enabled for verification | Documented | PV-16 |
+| Token types | `TokenUtil`: ID-token type `ID`, access-token JWT type `at+jwt`, logout token `logout+jwt` | Source constants verified; emitted values **NOT VERIFIED** | PV-03 |
+| Refresh tokens | Per-client `use.refresh.tokens` (`OIDCConfigAttributes.java` line 79) | Source-verified | Off (KC-D3) |
+| Expiry and revocation | Keycloak token lifespans and SSO idle/max settings are Keycloak's own; DoomParfum never uses Keycloak tokens after the callback, so their revocation does not affect the application session | Documented | Application session is the authority (§7.3) |
+| Account switching and reauthentication | `prompt=login` forces re-authentication | OIDC Core; Keycloak behaviour **NOT VERIFIED** | AT-13 |
+| Keycloak session vs DoomParfum session | Independent. Keycloak's release notes describe "persistent user sessions" stored in its database; whether they are on by default in 26.8.2 is **NOT VERIFIED**. The DoomParfum session ends on service restart regardless | Partly documented | AT-13, ST-D5 |
+| Provider logout | RP-initiated logout (`end_session_endpoint`), front-channel and back-channel logout per client | Documented; behaviour **NOT VERIFIED** | Not used in the pilot; application-local logout only (LO-01); KC-D3 |
+
+### 7.3 Three separate layers
+
+| Layer | Holder | Rule |
+|---|---|---|
+| A. Authentication | Keycloak | Proves that an end user authenticated recently, as the subject `sub` of the pinned issuer. Nothing more is taken from it |
+| B. Application session and authorization | The Python service | Issues its own opaque session after §4B validation, looks up the Owner-approved, versioned, immutable binding (issuer, `sub`) → application actor → LOGIN → allowed scopes, and decides every authorization |
+| C. Database authority | PostgreSQL, through the genuine per-subject LOGIN | Enforces grants and row security for that LOGIN only |
+
+Keycloak realm roles, client roles, groups, e-mail addresses, usernames and any other claim **never** become database authority or an input to the binding. There is no public registration, no automatic enrolment and no account linking. Keycloak can hold the single pilot user as a **local** user with a password and a second factor (one-time passwords and WebAuthn/passkeys are documented in its administration guide) without any external identity provider; neither is enabled or configured here (KC-D7).
+
+### 7.4 Keycloak storage boundary
+
+| Option | Isolation | Backup | Resource contention | Blast radius | Complexity |
+|---|---|---|---|---|---|
+| **K1 — dedicated PostgreSQL instance for Keycloak** (recommended) | Separate server process, data directory, superuser, `pg_hba` and network (`kc_db_internal`); no shared catalog or role namespace with DoomParfum | Independent dump and restore; Keycloak rollback does not touch DoomParfum data | Separate memory and connections | A Keycloak or Keycloak-database compromise does not reach DoomParfum's roles, policies or data | One more small container |
+| K2 — separate database and principal on the DoomParfum server | Shared cluster: roles are cluster-wide, the superuser and `pg_hba` are shared, `CONNECT`/`TEMPORARY` defaults apply to every database unless revoked, and a PostgreSQL vulnerability affects both | One cluster backup holds both; restoring one affects the other's availability | Shared memory, connections and I/O | Larger: Keycloak's principal becomes a role in the same cluster as the application LOGINs | Fewer containers, more privilege review |
+
+**Recommendation K1.** It keeps the identity store out of the DoomParfum cluster entirely and adds only one small container. Its major version is decision KC-D2: 16.16 (recommended, so that one PostgreSQL major is patched across the pilot) or 17.12 / 18.7 (18 is Keycloak's tested version). Neither the DoomParfum database, its schemas, `dpt_catalogue_reader`, nor any per-subject credential is ever used by Keycloak.
+
+### 7.5 Browser versus back-channel reachability
+
+- The browser needs the Keycloak **login origin** (top-level navigation only). The read service needs **discovery, the key set and the token endpoint**. These are different needs; satisfying the first never requires exposing the read service or either database.
+- Candidate arrangement (SUS-1 r3 §13): a separate identity host name on the same loopback TLS terminator; one canonical issuer URL set with Keycloak's full-URL `hostname` option and strict hostname handling; the read service reaches the same issuer URL through an internal network alias to the terminator, validating TLS against the pinned local CA; the terminator forwards only `/realms/<pilot realm>/`, `/resources/` and `/.well-known/`, never `/admin/` or `/realms/master/`; Keycloak trusts forwarded headers only from the terminator (`proxy-headers` with `proxy-trusted-addresses`; its guide calls address trust weak, so network isolation is primary).
+- A path prefix under the application origin is not used (issuer and discovery behaviour behind a prefix **NOT VERIFIED**, and it would mix provider pages and cookies into the application origin).
+- Administration: the admin console and admin API are reachable only through a separate loopback-only route (for example Keycloak's `hostname-admin` with a loopback-only listener), never from the identity origin (KC-D6). Health checks use Keycloak's management interface (port 9000 by default, `health-enabled`), reachable only on the internal network.
+- Egress: Keycloak, its database and the read service need no Internet access in this topology (no SMTP, no external identity provider); they sit only on internal-only networks.
+
+### 7.6 Smallest viable configuration concept (no file generated)
+
+One Keycloak instance in production mode from an optimized build of the pinned image; one dedicated PostgreSQL instance; one pilot realm separate from the administrative realm; one confidential OIDC client for the read service (standard flow only; implicit, direct-access grants, device, CIBA, service accounts, token exchange and dynamic client registration off; PKCE S256 required; one exact redirect URI; refresh tokens off; RFC 9207 `iss` kept; explicit ID-token algorithm); registration, identity brokering, user federation and e-mail off; brute-force detection on; one local user for the Owner with a second factor. Signing-key rotation: add a new realm key, make it active, keep the previous key enabled for verification for at least the ID-token lifetime plus the 60-second key-set refresh interval, then disable it. Administrative credential custody: the bootstrap administrator Keycloak creates is temporary by design; it is replaced by a permanent administrator with a second factor and then removed; credentials are held by the operator only. Recovery after restart: Keycloak keeps its configuration (and, if persistent user sessions are enabled, its own user sessions) in its database; DoomParfum sessions do not survive a restart of the read service. Backup: a dump of Keycloak's database before every upgrade and on a schedule (KC-D1), plus a secret-free realm configuration export kept privately, never in this repository. Least privilege: non-root container user, dropped capabilities, `no-new-privileges`, bounded memory and PIDs; whether the image supports a read-only root filesystem with a writable data volume is **NOT VERIFIED**. Patch process: watch Keycloak releases and repository advisories; apply a security release within the KC-D1 window after a backup.
+
+No realm file, client configuration, credential, certificate, key or account identifier is generated by this document.
+
+### 7.7 Outcome
+
+**Recommended candidate:** Keycloak **26.8.2**, `quay.io/keycloak/keycloak@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3` (re-verified at implementation), with a dedicated PostgreSQL instance (K1). Selecting Keycloak as a design direction does **not** establish any provider configuration or acceptance. Minimum remaining decisions for an exact provider contract:
+
+| ID | Decision | Options (recommendation first) |
+|---|---|---|
+| KC-D1 | Release, digest and patch obligation | 26.8.2 at the digest above; security releases applied within 14 days after a backup / another window |
+| KC-D2 | Keycloak database | K1 dedicated instance on PostgreSQL 16.16 / K1 on 17.12 or 18.7 / K2 shared server; plus the Keycloak database credential custody mechanism (CLI, environment, configuration file or Java KeyStore; a mounted-file mechanism is **NOT VERIFIED**) |
+| KC-D3 | Client profile | Confidential, `client_secret_basic`, standard flow only, PKCE S256 required, one exact redirect URI with the secure-redirect-URI executor, refresh tokens off, no provider logout in the pilot / `private_key_jwt`; RP-initiated logout |
+| KC-D4 | ID-token signing algorithm | RS256 only / PS256 only / ES256 only |
+| KC-D5 | Terminator → Keycloak hop | Re-encryption to Keycloak's TLS listener / plaintext on an isolated network as an accepted residual |
+| KC-D6 | Administration access | Loopback-only administration route, administrative realm never routed from the identity origin, temporary bootstrap administrator removed, permanent administrator with a second factor / other |
+| KC-D7 | Pilot realm policy | Registration, brokering, federation and e-mail off; local user with password plus TOTP or WebAuthn; brute-force detection on / other second factor or none |
+
+## 8. Choices that remain (revision 2)
+
+Shared decisions are listed once in the consolidated list of [[Post_PR30_Owner_Decision_Register]] §7, where each has one coordinated reference. The table below maps this ADR's identifiers to them.
+
+| ADR ID | State | Coordinated reference |
+|---|---|---|
+| ST-D1, ST-D3, ST-D5, ST-D6, ST-D7 | Direction recorded; exact pin recommended above | D-STACK (one acceptance of this revision covers them) |
+| ST-D2 | Direction recorded; Keycloak 26.8.2 recommended | D-KC-A (KC-D1, KC-D3, KC-D4; stage A) and D-KC-C (KC-D2, KC-D5, KC-D6, KC-D7; stage C) |
+| ST-D3W | Open | D-WIN |
+| ST-D4 / ST-D4a | Direction recorded / channel protection open | D-S2S |
+| ST-D8 | Open | D-HTTP |
+| PostgreSQL ≥ 16.16 | Requirement; upgrade is operational | D-PG (stage C) |
+| Re-verification at implementation | Requirement | B-2 (stage B) |
+
+## 9. Revision 1 → revision 2 change map
+
+| Section | Change |
+|---|---|
+| Frontmatter, title, warning | Revision 2 identity; supersession of revision 1 by reference; Owner direction; identity provider added to the title |
+| §1 | New: Owner directions and their three states |
+| §2 | Candidate table rewritten with recommendation codes; psycopg-binary removed from the Linux runtime; libpq L2; OTel exact pin; HTTP client; Keycloak; Keycloak database; PostgreSQL 16.16 minimum |
+| §3, §3A | Exact-release evidence re-verified on 2026-11-30 with advisory columns; new advisory-method section |
+| §4 | New compatibility findings (closure, L2 method, telemetry, Uvicorn, Windows, OIDC library and HTTP client, S2S channel, session store, PostgreSQL foundation, reproducibility) |
+| §5 | Revision 1 §3 carried with supersessions noted |
+| §6 | New: advisories that shape configuration |
+| §7 | New: Keycloak evaluation |
+| §8 | Revision 1 §4 choices replaced by states and coordinated references |
+| §9, §10 | This map; acceptance template updated |
+
+## 10. Acceptance of this ADR
+
+Acceptance would bind the exact versions and configuration directions above (or the Owner's alternatives) as the U03 implementation stack and the provider candidate. It would install nothing; installation, a lock file, container builds and any Keycloak instance belong to separately authorized tasks, and every pin is re-verified against its release page and advisories at that time.
+
+**Exact wording template — NOT an answer:**
+
+> Contract: POST30-STACK-ADR-1 revision 2 at SHA-256 <value from the session report>. Disposition: <ACCEPT-DESIGN / REQUEST-REVISION / DEFER>. Choices: D-STACK <…>, D-KC-A (KC-D1 <…>, KC-D3 <…>, KC-D4 <…>), D-WIN <…>, D-S2S <…>, D-HTTP <…>. Operational / implementation authorization: NONE in this design reply. Date/time and Owner reference: <Owner supplied>.

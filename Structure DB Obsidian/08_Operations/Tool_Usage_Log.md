@@ -108,3 +108,6 @@ git (worktree add, show, ls-tree, local commit); gh CLI read-only; sha256sum ove
 
 ## 2026-11-29 — DPT-PLAN-011 S3 tools
 git (local commit); gh CLI read-only; sha256sum; Python scripts making read-only public requests to PyPI JSON, python.org, the Python developer guide, GitHub release pages, psycopg documentation, Debian package pages, Docker Hub tag metadata and postgresql.org (no project data sent). The requested `/impeccable`, `/ui-craft` and `/ui-ux-pro-max:brand` commands were not run (protected scope). No install, manifest, hook, MCP, connector, Docker or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S4 tools
+git (local commit); gh CLI read-only (PR state, GitHub Advisory Database, Keycloak releases and repository advisories, code search, tag refs); sha256sum; Python scripts making read-only public requests (PyPI JSON, OSV API, python.org, Docker Hub and quay.io tag metadata, keycloak.org guides, tag-pinned source on raw.githubusercontent.com, postgresql.org, Debian, psycopg documentation) with a generic client name; no project data sent. No package, Java runtime, Keycloak, image, container, hook, MCP, connector or database action. Frontend design tools not applicable. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
