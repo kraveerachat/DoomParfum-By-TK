@@ -588,3 +588,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Owner directions (register revision 3 §8, [[Post_PR30_Owner_Decision_Register]]):** D-STACK retain; D-HTTP H1 (conditional); D-WIN W1; D-S2S P1; D-KC-A retain with a critical-advisory clause; D-PUBLIC no global revoke in this remediation; E7 T2; E2 single global admission key with rolling windows; E6 in-memory audit ring only; APP-03 stays REQUEST-REVISION. Design directions only; decision time NOT CONFIRMED.
 - **S4 review intake:** Codex review (verdicts BLOCKED / CONDITIONAL / BLOCKED; 4 HIGH, 5 MEDIUM, 1 LOW) recorded from the Owner's statement; report not available, integrity NOT VERIFIED. **Prepared, not accepted:** SUS-1 r4 (`5bc49ea9…97d0`), stack ADR r3 (`8b9ea19e…70d3`), U03 r3 (`abd969ae…afb8`). **Unresolved:** raw-credential least-privilege conflict blocks live provisioning (C-PUBLIC-H). [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6: S5 delta review intake
+
+- **No Owner decision.** The Owner supplied the S5 delta review and the S4 review without instruction text; the agent prepared targeted corrections under the recorded directions (register revision 4 §11, [[Post_PR30_Owner_Decision_Register]]). APP-03 stays REQUEST-REVISION; counts 6 / 1 / 8 unchanged.
+- **Review intake:** S5 delta review (Codex; SUS-1 r4 BLOCKED, ADR r3 CONDITIONAL, U03 r3 BLOCKED; 8 findings) `57599f2f…b7ef` VERIFIED; S4 review `15c039f4…e5d3` now VERIFIED. **Prepared, not accepted:** SUS-1 r5 (`335dc52a…c751`), stack ADR r4 (`cf7437e5…e791`), U03 r4 (`b42e3470…ca6d`). **Unresolved:** UP-G1 and U06 controlled enqueue (live private UI BLOCKED); C-PUBLIC-H (live provisioning BLOCKED). [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

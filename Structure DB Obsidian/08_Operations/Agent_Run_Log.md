@@ -1237,3 +1237,10 @@ S3's local commit, left unrecorded above, is `39acbbd` (verified 2026-11-30). No
 | 2026-11-30 | DPT-PLAN-011 / S5 | Claude Code (`86cba1eb`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r4, stack ADR r3, U03 r3, register r3, task note, S5 report and summary, logs | frozen and candidate hashes; prior-revision preservation; section identity; cross-references and gate references; links; validator baseline; sensitive scan; `git diff --check` (task note S5) | S4 findings addressed in proposed text; U06/UP-G1 and live provisioning BLOCKED | local commit (recorded by the next session) |
 
 S4's local commit is `c62e296` (verified 2026-11-30). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S6
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S6 | Claude Code (`829b0cf5`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4, task note, S6 report and summary, logs | review-report hashes; predecessor and frozen hashes; section identity; test, rule, gate and link references; validator baseline; `git diff --check` (task note S6) | S5 delta findings addressed in proposed text; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
+
+S5's local commit is `5ebfa5a` (verified 2026-11-30). No push, PR, install, database, container or runtime action.

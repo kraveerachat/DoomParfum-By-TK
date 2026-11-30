@@ -45,7 +45,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
 | S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY (`39acbbd`) | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
 | S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY (`c62e296`) | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
-| S5 | 2026-11-30: bounded remediation of the S4 application-contract review (S4-01..S4-10); SUS-1 revision 4; stack ADR revision 3; U03 contract revision 3; register revision 3 | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-30 S5" below; [[2026-11-30_DPT-PLAN-011_S5_Report]] |
+| S5 | 2026-11-30: bounded remediation of the S4 application-contract review (S4-01..S4-10); SUS-1 revision 4; stack ADR revision 3; U03 contract revision 3; register revision 3 | PROPOSED; LOCAL_ONLY (`5ebfa5a`) | Section "Session 2026-11-30 S5" below; [[2026-11-30_DPT-PLAN-011_S5_Report]] |
+| S6 | 2026-12-01: S5 delta-review intake (both review reports VERIFIED); targeted corrections in SUS-1 revision 5, stack ADR revision 4, U03 contract revision 4; register revision 4 | PROPOSED; LOCAL_ONLY | Section "Session 2026-12-01 S6" below; [[2026-12-01_DPT-PLAN-011_S6_Report]] |
 
 ## Remaining / next action
 
@@ -192,3 +193,38 @@ S4-01..S4-10 matrix: S5 report §4. All ADDRESSED IN PROPOSED TEXT for their U03
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S4 checkpoint is `c62e296`.
 
 **Next action:** fresh non-author delta review (handoff in the S5 report §8; not commissioned), then the Owner's stage-A decisions (register r3 §9). C-PUBLIC-H must be resolved before any live provisioning.
+
+## Session 2026-12-01 S6 — targeted corrections after the S5 delta review
+
+- **Session:** Claude Code `829b0cf5-24d6-49b7-8493-202f117714f6`, `claude-opus-5-5` (same model family as every candidate author; author work, not review). Started 2026-11-30, recorded 2026-12-01 (Asia/Bangkok).
+- **Instruction basis:** the Owner supplied the S5 delta review and the S4 review reports **without instruction text**; the session prepared the review's own smallest corrections. This is the agent's inference, not an Owner decision (register r4 §11.1).
+- **Intake:** class A on `plan/post30-app-decision-preparation` (start `5ebfa5a`, clean; base `a926385`); no new task or branch. Security branch untouched.
+- **Review input:** S5 delta review (Codex, GPT-6 family, session `01a22ce4-002a-70c1-887b-2ce46c793e61`; SUS-1 r4 BLOCKED, ADR r3 CONDITIONAL, U03 r3 BLOCKED; 8 material findings, static), SHA-256 `57599f2fb9971c997e6f121a0a469b865d977f7cf24c4b171a60109ff42bb7ef` (25066 B) **VERIFIED**; S4 review `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` (29358 B) now **VERIFIED**. Intake record: register r4 §11.
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 5 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]] | `335dc52ab5405252c1a01ed19fa5818274d79e6f3b3fee57fed158a78c73c751` |
+| POST30-STACK-ADR-1 revision 4 | [[Post_PR30_Backend_Stack_ADR_r4]] | `cf7437e5084a45caad5c2d73d24741ccee9a3305afb8a343d4d6ce5be902e791` |
+| POST30-U03-CONTRACT-1 revision 4 | [[Post_PR30_U03_Application_Principal_Contract_r4]] | `b42e34703533feca22aca6bb64441ba286b02f7fa5100a3fb419ae23fe96ca6d` |
+| Owner decision register revision 4 | [[Post_PR30_Owner_Decision_Register]] | `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697` |
+
+Delta findings 1–8 matrix: S6 report §4. Single-step revocation with the validity predicate and controlled enqueue in one step (revision 4's barrier and Δ_UI withdrawn); publication records reserved before carriage; activation with the database server as currency authority and an R7 final fence; sign-in tombstones, final predicate and cookie neutrality; one cache rule; failed-attempt budget at callback admission; privilege oracle and allowlists; AnyIO GHSA-g36m-r6gw-cj73 and CPython CVE-2026-119170 kept under explicit conditions (no pin change). **BLOCKED:** UP-G1 (UI handoff ordering across the process boundary; candidates M1, M2, none selected), U06 controlled enqueue, and live provisioning (C-PUBLIC-H). Staged gates: register r4 §12.
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** both review reports hashed; predecessor bindings and frozen packet on Git LF bytes; section-by-section identity against each change map; APP03-T01..T75 and U03-T01..T46 defined; rule and gate references resolve; all wiki links resolve; `python database/validate_docs.py` 44 errors = recorded baseline (no new error); LF-only files; `git diff --check` clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_Report.md` | S6 | `57cf4b87c830d3e8d1aa000676ca4f15188ca4f2f41a3f2cb9f6997b3129ab51` (14896 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_Summary.md` | S6 | `fafe2e89fdbacffb8adeb6137009f861b1851dbb4d9596f877f6aa4502090286` (1818 B) | PUBLIC_SAFE |
+
+**Not executed:** installation, containers, Keycloak, database access, operator procedures, spikes, runtime tests, the re-review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S5 checkpoint is `5ebfa5a`.
+
+**Next action:** non-author re-review of the S6 hashes (handoff in the S6 report §8; not commissioned), then the Owner's stage-A decisions (register r4 §12). The live private UI stays blocked until UP-G1 and the U06 controlled enqueue are demonstrated; C-PUBLIC-H must be resolved before any live provisioning.

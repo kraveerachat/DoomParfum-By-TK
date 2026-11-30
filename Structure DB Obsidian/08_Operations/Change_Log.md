@@ -896,3 +896,6 @@ Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]], [[Po
 
 ## 2026-11-30 — DPT-PLAN-011 S5
 Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]], [[Post_PR30_Backend_Stack_ADR_r3]], [[Post_PR30_U03_Application_Principal_Contract_r3]] (earlier revisions kept unchanged); register revision 3 appended to [[Post_PR30_Owner_Decision_Register]]; task note S5; S5 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6
+Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]], [[Post_PR30_Backend_Stack_ADR_r4]], [[Post_PR30_U03_Application_Principal_Contract_r4]] (earlier revisions kept unchanged); register revision 4 appended to [[Post_PR30_Owner_Decision_Register]]; task note S6; S6 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

@@ -114,3 +114,6 @@ git (local commit); gh CLI read-only (PR state, GitHub Advisory Database, Keyclo
 
 ## 2026-11-30 — DPT-PLAN-011 S5 tools
 git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks. No network research was repeated; no package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 tools
+git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks; two standard web searches and one web-fetch subagent to verify the AnyIO and CPython advisories cited by the review. No package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
