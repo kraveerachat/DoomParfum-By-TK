@@ -3,7 +3,7 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 2
+register_revision: 3
 owner: human-owner
 updated: 2026-11-30
 timezone: Asia/Bangkok
@@ -11,10 +11,10 @@ tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 2)
+# POST30-ODP-1 — Owner decision register (current: register revision 3)
 
 > [!NOTE]
-> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten.
+> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`.
 
 > [!IMPORTANT]
 > **A record of Owner decisions, separate from the frozen packet.** [[Post_PR30_Owner_Decision_Packet]] (POST30-ODP-1 revision 1) and its nine normative annexes are frozen and unchanged; their text still reads "PROPOSED / UNANSWERED" because it records the proposal as reviewed. This register records what the Owner decided afterwards. Where the two differ, the packet is the proposal history and this register is the decision record. No signature or authenticated authorization artifact exists for these decisions; none is claimed.
@@ -172,6 +172,7 @@ Operational / implementation authorization for every row: **NONE**.
 |---|---|---|
 | 1 | 2026-11-28 | First record of Owner dispositions for APP-01 to APP-07 and the two additional directions |
 | 2 | 2026-11-30 | Owner design directions ST-D1 to ST-D7, U03-D1 to U03-D9 and the Keycloak evaluation (§6); consolidated decision list for SUS-1 r3, stack ADR r2 and U03 contract r2 (§7). No packet row changes status |
+| 3 | 2026-11-30 | S5: Owner directions for remediating the S4 review (§8); S4 review intake record (§8.3); staged gate list A to D (§9); clarifications (§10). No packet row changes status |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -262,3 +263,93 @@ One coordinated reference per decision; where the stack ADR, SUS-1 and the U03 c
 | U07 | LR-08-B spike and its decision; UP-G1 spike (UI publication check placement); the C4 window value; sign-in page, settings and EN/TH string approval; editorial content for live Home and Notes; the live CSP `form-action` change |
 
 Not in this list: DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01 (unanswered packet rows; DATA-01, DATA-04, SEQ-01 inside the U01 BatchA gate) and everything in DPT-GATE-012.
+
+## 8. Register revision 3 — Owner directions for the S4 review remediation (2026-11-30)
+
+### 8.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Channel | Owner instruction "DPT-PLAN-011 S5: Bounded S4 Review Remediation", supplied through the agent chat: a provisional workflow instruction, not authenticated authority |
+| Exact Owner decision time | **NOT CONFIRMED** |
+| Recorded by | Claude Code session `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`, DPT-PLAN-011 S5 |
+| Candidates the directions refer to (verified on Git LF bytes at `c62e296` before use) | SUS-1 r3 `e6a4cf75d0da95f778baa7595c8b0b404cbd0bc66a298eac8080f89d7c4e83b1`; stack ADR r2 `ed089af50b063351ab12e2f729015f8c8bfe82b162aa56bf686cdf2f08f7a3a1`; U03 r2 `6fbcfa74db479ea1519d1f3ccbca192d41f949d6fee9824399e1c770820cdbe3`; register r2 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84` |
+| Scope | Design directions for preparing revised contracts only; **not** exact acceptance and **not** operational authorization. No installation, implementation, database access, publication or real-data operation |
+
+### 8.2 Directions recorded (each: direction recorded; exact acceptance not given; operational authorization NONE)
+
+| Ref | Owner direction (wording from the S5 instruction, condensed only where marked …) |
+|---|---|
+| D-STACK | "Retain the existing candidate architecture and package pins unless a newly verified applicable advisory or incompatibility requires an explicit replacement recommendation." |
+| D-HTTP | "H1 remains preferred: hardened standard-library urllib. It remains conditional on an enforceable deadline and bounded worker-resource contract." |
+| D-WIN | "W1 — Linux container-only backend runtime. Windows remains the development host through Docker Desktop. Native Windows backend execution is outside the supported runtime scope." |
+| D-S2S | "P1 — server-authenticated TLS plus runtime-mounted bearer credential. The service credential grants no application-subject authority. No plaintext fallback." |
+| D-KC-A | "Retain the evaluated Keycloak 26.8.2 candidate and recorded digest, subject to re-verification. Confidential client, client_secret_basic, authorization-code flow, PKCE S256, one exact callback, RS256 only, refresh tokens off." … "Critical applicable advisories must not be ignored merely because the proposed routine patch window has not elapsed." |
+| D-PUBLIC | "Do not introduce a global PUBLIC revoke in this remediation. However, the decision not to revoke PUBLIC globally is not acceptance of arbitrary credential-level write capabilities." |
+| E7 | "Prefer T2 — operator-controlled backend termination." |
+| E2 | "Use an explicit single global subject-independent authentication admission key for the loopback single-owner pilot." "Preserve the frozen rolling 60-second read limit." |
+| E6 | "Audit events remain in a bounded in-memory ring only. No persistent audit store and no audit-event emission to container stdout/stderr." |
+| APP-03 | "Remain REQUEST-REVISION / NOT ACCEPTED." … "Do not accept a weaker pre-publication revocation residual." |
+
+Unchanged: APP-01, APP-02, APP-04, APP-05, APP-06, APP-07 ACCEPT-DESIGN; APP-03 REQUEST-REVISION / NOT ACCEPTED; DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01 UNANSWERED (DATA-01, DATA-04, SEQ-01 inside the U01 BatchA gate). Counts 6 / 1 / 8.
+
+### 8.3 S4 application-contract review — intake record (sanitized; not the original)
+
+| Item | Value |
+|---|---|
+| Reviewer and date | Codex, 2026-11-30 (as stated by the Owner) |
+| Provenance (as stated by the Owner) | A bounded non-author technical review conducted in an existing conversation, not a fresh clean-room session; independence from every earlier contribution was **not** established; it must not be described as unconditional clean-session independence; it is **not** DPT-GATE-012 / U01 G-IND |
+| Integrity binding (Owner-supplied) | Normalized SHA-256 `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3`, 29358 UTF-8 bytes (normalization: report heading through the final implementation paragraph, LF line endings, trailing whitespace removed per line, one terminal LF; separator and integrity footer excluded) |
+| Verification by the S5 author | **NOT VERIFIED**: the report was not supplied with the instruction and no matching file was found in the repository checkouts. The reviewer's original wording is therefore not reproduced here; this record is not the reviewer artifact |
+| Verdicts (as stated) | SUS-1 r3 **BLOCKED**; stack ADR r2 **CONDITIONAL**; U03 r2 **BLOCKED** |
+| Findings (as stated) | S4-01 HIGH, S4-02 MEDIUM, S4-03 HIGH, S4-04 HIGH, S4-05 HIGH, S4-06 MEDIUM, S4-07 MEDIUM, S4-08 MEDIUM, S4-09 MEDIUM, S4-10 LOW (4 HIGH, 5 MEDIUM, 1 LOW); all static; no runtime test executed |
+| Handling | None downgraded or closed. Corrections prepared in SUS-1 r4, stack ADR r3, U03 r3; disposition matrix in the DPT-PLAN-011 S5 report. Closure requires a fresh non-author review |
+
+## 9. Current staged gate list (register revision 3; supersedes §7 for current use)
+
+Directions already recorded (§6.3, §8.2) are not asked again; what remains is exact acceptance, an authorization, a demonstration, or a genuinely open item. Mapping of the §7 references still cited in unchanged sections of earlier text: D-U03 → A-1; D-STACK, D-WIN, D-S2S, D-HTTP → A-2; D-KC-A → A-3; D-PUBLIC → C-PUBLIC-H (direction: no global revoke in this remediation); D-APP03 → D/U07; D-PG → C-PG; B-1, B-2, C-REVAL, C-PROV, D-KC-C, D-TLS unchanged.
+
+### A. U03 exact design acceptance
+
+| Ref | Item |
+|---|---|
+| A-1 | Exact acceptance of POST30-U03-CONTRACT-1 **revision 3**: the §5A activation model, §5B primitive, §5C publication records, §5D audit custody, §6A admission, §6B back-channel contract, §7.6 G1 inventory and G3 residual list, and the §14 values E1 to E8 and E15 to E18 |
+| A-2 | Exact acceptance of POST30-STACK-ADR-1 **revision 3** (pins retained; W1; P1; H1 under its conditional contract) |
+| A-3 | Exact acceptance of the Keycloak items KC-D1 (with the critical-advisory clause), KC-D3, KC-D4 |
+| A-4 | Confirmation of the two interpretations U03's primitive relies on: SUS-1 r4 §20 N-5 (revocation barrier) and N-6 (publication handle as internal transport metadata) |
+
+### B. Disposable U03 implementation authorization
+
+| Ref | Item |
+|---|---|
+| B-1 | Separate implementation authorization (U03 r3 §13 template): task ID, branch, exact files (E9), isolated dependency installation, containers, a disposable PostgreSQL ≥ 16.16 (E11), the synthetic test issuer (E10), a throw-away test CA (E12). **Live PostgreSQL maintenance is not a prerequisite** |
+| B-2 | Re-verification of every pin, digest and advisory at authorization time, and acceptance of the produced hash-pinned lock (E13) |
+| B-3 | H1 demonstration inside the disposable implementation (U03-T42); if BLOCKED, a separate decision to evaluate H1a |
+
+### C. Live provisioning and PostgreSQL maintenance (each its own operational authorization)
+
+| Ref | Item |
+|---|---|
+| C-PG | Upgrade of the DoomParfum PostgreSQL server from the last recorded 16.15 to ≥ 16.16, then revalidation |
+| C-REVAL | Read-only live revalidation (U03-D9 direction), including `pg_hba` restriction of application LOGINs to the DoomParfum database |
+| C-PUBLIC-H | **Blocker:** the raw-credential residuals R-2 (`TEMPORARY`) and R-3 (large-object writes) conflict with the frozen least-privilege requirement (U03 r3 §7.6). Resolve by a separately reviewed `PUBLIC`-hardening migration amendment (with a blast-radius assessment) or by the frozen annex's own amendment procedure |
+| D-KC-C | Keycloak infrastructure: KC-D2, KC-D5, KC-D6, KC-D7; creation of the real instance, realm, client and the Owner's account |
+| D-TLS | TLS terminator component, local CA, application and identity host names, canonical origin |
+| C-PROV | Provisioning of the Owner's LOGIN, credential, `dpt.users` row, private scope, issuer/`sub` binding and the first activation record |
+
+### D. Deferred U05 / U06 / U07 obligations (not decided now)
+
+| Unit | Items |
+|---|---|
+| U05 | Narrow read policies and grants for the group in its own migration; catalogue repository; revoke-on-create for new functions |
+| U06 | Demonstration of actual bounded enqueue coordination through the ASGI server (**BLOCKED / NOT DEMONSTRATED**), rights and selection epochs and expiry, backpressure, the 100 ms bound in the real path, the publication-handle transport binding, cursors and read response caps |
+| U07 | UP-G1 spike (UI publication within the confirmation deadline, **BLOCKED**); the Δ_UI measurement; the LR-08-B spike and its decision; the APP-03 disposition for SUS-1 r4 with confirmation of N-1 to N-6 and the C5 / LO-07 / UI-server-boundary residuals (no pre-publication window is offered); sign-in, settings and EN/TH approvals; editorial content for live Home and Notes; the live CSP `form-action` change |
+
+Not in this list: DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01, and everything in DPT-GATE-012.
+
+## 10. Additive clarifications (register revision 3; earlier text unchanged)
+
+1. §3's APP-03 note ("revised candidate … revision 2, awaiting Owner review") is historical. The current candidate is SUS-1 **revision 4**; revisions 1 to 3 are superseded and none is accepted.
+2. §4's links to [[Post_PR30_Backend_Stack_ADR]] and [[Post_PR30_U03_Application_Principal_Contract]] name revision 1 of each, as prepared then. The current candidates are [[Post_PR30_Backend_Stack_ADR_r3]] and [[Post_PR30_U03_Application_Principal_Contract_r3]].
+3. §6.4 lists the candidates prepared under the 2026-11-30 direction (SUS-1 r3, stack ADR r2, U03 r2); they are superseded by SUS-1 r4, stack ADR r3 and U03 r3 ([[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]]), whose hashes are published in the S5 report and task note, never inside the documents.
+4. §7 remains as recorded; for current use, §9 replaces it. D-HTTP, D-WIN, D-S2S and D-PUBLIC from §7 now carry recorded directions (§8.2); the static counts quoted in earlier candidates (for example "30 SECURITY DEFINER functions") are refined in U03 r3 §7.1 (37 declaration statements, 35 distinct signatures, 30 / 29 definer), with the disposable catalog inventory as the authoritative installed-state oracle.

@@ -111,3 +111,6 @@ git (local commit); gh CLI read-only; sha256sum; Python scripts making read-only
 
 ## 2026-11-30 — DPT-PLAN-011 S4 tools
 git (local commit); gh CLI read-only (PR state, GitHub Advisory Database, Keycloak releases and repository advisories, code search, tag refs); sha256sum; Python scripts making read-only public requests (PyPI JSON, OSV API, python.org, Docker Hub and quay.io tag metadata, keycloak.org guides, tag-pinned source on raw.githubusercontent.com, postgresql.org, Debian, psycopg documentation) with a generic client name; no project data sent. No package, Java runtime, Keycloak, image, container, hook, MCP, connector or database action. Frontend design tools not applicable. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S5 tools
+git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks. No network research was repeated; no package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

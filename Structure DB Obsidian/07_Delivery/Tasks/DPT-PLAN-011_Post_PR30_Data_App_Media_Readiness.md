@@ -44,7 +44,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | S1 | Post-PR30 baseline, A/B/C planning, integrated review and delivery | ACCEPTANCE PENDING | Actual preflight and subsequent exact-checkpoint evidence recorded during execution |
 | S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
 | S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY (`39acbbd`) | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
-| S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
+| S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY (`c62e296`) | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
+| S5 | 2026-11-30: bounded remediation of the S4 application-contract review (S4-01..S4-10); SUS-1 revision 4; stack ADR revision 3; U03 contract revision 3; register revision 3 | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-30 S5" below; [[2026-11-30_DPT-PLAN-011_S5_Report]] |
 
 ## Remaining / next action
 
@@ -155,3 +156,39 @@ Findings: SUS-IR-01, SUS-IR-02, SUS-IR-05 (Keycloak topology), U03-IR-01 to U03-
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S3 checkpoint is `39acbbd`.
 
 **Next action:** the independent application-contract review (prompt in the S4 report §10; not commissioned), then the Owner's stage-A decisions of register §7. Implementation, provisioning and live revalidation each need their own authorization.
+
+## Session 2026-11-30 S5 — bounded remediation of the S4 application-contract review
+
+- **Session:** Claude Code `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`, `claude-opus-5-5` (author of the S4 candidates; this is author remediation, not review). Owner instruction "DPT-PLAN-011 S5: Bounded S4 Review Remediation": documentation remediation only.
+- **Intake:** class A on `plan/post30-app-decision-preparation` (start `c62e296`, clean; base `a926385`); no new task or branch. Security branch `a19257a` untouched.
+- **Review input:** S4 review by Codex (2026-11-30; verdicts SUS-1 r3 BLOCKED, stack ADR r2 CONDITIONAL, U03 r2 BLOCKED; 4 HIGH, 5 MEDIUM, 1 LOW; static). The report was **not available** to this session; its normalized SHA-256 `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` (29358 B) is **NOT VERIFIED**. Provenance as stated by the Owner (existing conversation, independence not established, not G-IND). Intake record: register r3 §8.3.
+
+**Owner directions recorded** (register r3 §8.2; directions only): D-STACK retain, D-HTTP H1 conditional, D-WIN W1, D-S2S P1, D-KC-A retain with critical-advisory clause, D-PUBLIC no global revoke now, E7 T2, E2 global key with rolling windows, E6 in-memory ring only; APP-03 REQUEST-REVISION.
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 4 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]] | `5bc49ea9172bc02a87a6ab3af492ec83a5a15743b385c20de2f534523f7d97d0` |
+| POST30-STACK-ADR-1 revision 3 | [[Post_PR30_Backend_Stack_ADR_r3]] | `8b9ea19ec6e4415781edcb41e53f66c3124014b5dabd9a832a7d0d9eda2d70d3` |
+| POST30-U03-CONTRACT-1 revision 3 | [[Post_PR30_U03_Application_Principal_Contract_r3]] | `abd969ae3460589acffa19d7f114b1e34e8ffd86fb5a776bf0e6bc18996aafb8` |
+| Owner decision register revision 3 | [[Post_PR30_Owner_Decision_Register]] | `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc` |
+
+S4-01..S4-10 matrix: S5 report §4. All ADDRESSED IN PROPOSED TEXT for their U03 scope; **BLOCKED:** U06 actual-enqueue demonstration and UP-G1 (not demonstrated), and live provisioning (raw-credential `TEMPORARY`/large-object residuals vs the frozen least-privilege rule, C-PUBLIC-H). The C4 pre-publication residual of SUS-1 r3 is withdrawn. Staged gates: register r3 §9 (A U03 acceptance, B disposable implementation, C live provisioning and PostgreSQL maintenance, D deferred U05/U06/U07).
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** (1) Frozen POST30-ODP-1 r1 + 9 annexes 10/10 on Git LF bytes; working tree and freeze manifest unchanged. (2) Prior revisions preserved 8/8 (SUS-1 r1–r3, ADR r1–r2, U03 r1–r2, decision brief). (3) Successors assembled with exact-match assertions; unchanged sections byte-identical as listed in each change map. (4) Cross-references: APP03-T01..T67 defined and every APP03 test U03 r3 cites exists; AT-16..AT-19, PV-19..PV-26, UP-01..UP-05/UP-G1 present; every stage reference (A-1..A-4, B-1..B-3, C-PG, C-REVAL, C-PUBLIC-H, C-PROV, D-KC-C, D-TLS) defined in register §9; §7 → §9 reference map added; register §3 counts unchanged (6/1/8). (5) All wiki links in the four candidates resolve. (6) `python database/validate_docs.py`: 44 errors = 41 pre-existing `.json` wiki links + 1 pre-existing `Tool_Usage_Log` owner field + 2 baseline stale-source notices; **0 new**; 25/25 frontmatters; 0 secret candidates. (7) Changed paths 11, all in the vault; no `web/`, `database/`, receipt, test-evidence or packet path. (8) Register diff removes only its frontmatter revision line, title and note line (no decision row). (9) Sensitive scan of added lines: 0 hits. (10) `git diff --check`: clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Report.md` | S5 | `69a2512aa5520dc9ae30a047f8a2d464a417b59923465747a9f3e84ef6df8b3d` (15832 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Summary.md` | S5 | `81dbdcc72c8dbcf1595bafa8ca31cd4c183cfa2252596aa710cba31789a87aa8` (1662 B) | PUBLIC_SAFE |
+
+**Not executed:** installation, containers, Keycloak, database access, operator procedures, spikes, runtime tests, the delta review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S4 checkpoint is `c62e296`.
+
+**Next action:** fresh non-author delta review (handoff in the S5 report §8; not commissioned), then the Owner's stage-A decisions (register r3 §9). C-PUBLIC-H must be resolved before any live provisioning.
