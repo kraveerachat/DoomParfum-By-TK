@@ -120,3 +120,6 @@ git (local commit); sha256; Python scripts in the session scratch area (outside 
 
 ## 2026-12-01 — DPT-PLAN-011 S6 r2 tools
 git (local, one commit); gh read-only (repository visibility; PR list for the branch: none); Python scripts in the session scratch area (outside the repository) for hashing, exact-match edits and static checks; context-mode fetch-and-index for the primary AnyIO advisory and PSF CPython announcement (CVE.org page not loaded); `python database/validate_docs.py`. A web-fetch subagent was attempted twice and not run (auto mode could not review it because a hook rewrites Agent inputs). No package, image, container, Keycloak, hook, MCP configuration, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S7 tools
+git (fetch, rev-parse, log, diff, show, worktree; local commits only); gh read-only (PR #38 state, PR lists for the local branches: none, repository visibility); sha256 and Python scripts in the session scratch area (outside the repository) for hashing, the freeze-manifest check, the historical-commit sensitive scan and reference checks; `find` searches for the missing S6 audit; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.

@@ -1251,3 +1251,10 @@ S5's local commit is `5ebfa5a` (verified 2026-11-30). No push, PR, install, data
 | 2026-12-01 | DPT-PLAN-011 / S6 r2 | Claude Code (`374f7fd7`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14), two SANITIZED review records, task note, S6 r2 report and summary, logs | review-original hashes; predecessor, frozen and 9/9 annex hashes; reference and link checks; validator 44 = baseline; sensitive scan 0; `git diff --check` (S6 r2 report §11) | Formal S6 instruction applied: pre-instruction candidates completed in place; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
 
 Start HEAD `ca287ce` (the instruction expected its parent `5ebfa5a`; no reset). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S7 (integrated Part 1 completion)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S7 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: register r5 (§15), task note (S7 and completion matrix), Project_Status, Backlog, Dependency_Based_Implementation_Roadmap, logs, S7 report and summary | ref/ancestry checks; candidate, packet and 10/10 freeze hashes; S6 audit NOT FOUND; historical-commit sensitive scan 0/10; reference and link checks; validate_docs; `git diff --check` | PARTIAL: Batch 1 BLOCKED (audit not received); Batches 2 and 3 done | recorded by the next session |
+
+Start HEAD `868e3e7`. The IMP-WEB-02 post-merge records (scope B) were prepared in the same session on a separate local docs-only branch from `origin/main`; see the S7 report §8. No push, PR, install, database, container or runtime action.

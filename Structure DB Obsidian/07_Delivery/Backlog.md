@@ -480,3 +480,15 @@ Next development (not allocated): smallest real-data read-only slice P30-U03 →
 | IMP-WEB-02 | IMPLEMENT | Draft, created after the S10 records commit (number in the task note) | `feat/frontend-v1-1-design-upgrade` | #37 / `3e87027` | Owner-accepted; receipt written; agent verified; human review PENDING | Owner: review on GitHub, Ready for Review, merge |
 
 Next development (not allocated): smallest real-data read-only slice P30-U03 → U05 → U06 → U07; ordered Owner decisions in [[IMP-WEB-02_Next_Slice_Decision_Packet]] (U01 r14 security review first). Needs separate Owner authorization.
+
+## 2026-12-01 — Current workstreams after PR #38 (DPT-PLAN-011 S7)
+
+The rows above are history. Current state:
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| IMP-WEB-02 | IMPLEMENT | #38 **MERGED** 2026-11-28 (`a926385`) | `feat/frontend-v1-1-design-upgrade` | #37 / `3e87027` | CLOSED for the accepted mock V1.1 scope; post-merge records prepared locally on a separate docs-only branch (scope B) | Owner: authorize publication of the post-merge records |
+| DPT-PLAN-011 | PLAN (successor to #31) | NOT CREATED | `plan/post30-app-decision-preparation` | `a926385` | PROPOSED candidates SUS-1 r5, stack ADR r4, U03 r4; register r5 (11 ACCEPT-DESIGN / 1 REQUEST-REVISION / 3 UNANSWERED); S6 audit not received, corrections not made | Owner: supply the S6 audit; then Batch 1, non-author review, Stage A |
+| DPT-GATE-012 | SECURITY DOCS (successor to #32) | NOT CREATED | `docs/dpt-gate-012-u01-continuation` | `a926385` | Separate gated lane; route PROPOSED / CONDITIONAL / NOT EFFECTIVE; G-IND NOT SATISFIED | Owner: route decision and reviewer commissioning |
+
+P30-U01 to P30-U13 stay aliases, not allocated task IDs, all IMPLEMENTATION BLOCKED. Completion matrix: [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]] (S7).

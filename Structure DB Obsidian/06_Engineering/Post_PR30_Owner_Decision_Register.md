@@ -3,7 +3,7 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 4
+register_revision: 5
 owner: human-owner
 updated: 2026-12-01
 timezone: Asia/Bangkok
@@ -11,10 +11,10 @@ tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 4)
+# POST30-ODP-1 — Owner decision register (current: register revision 5)
 
 > [!NOTE]
-> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`.
+> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`.
 
 > [!IMPORTANT]
 > **A record of Owner decisions, separate from the frozen packet.** [[Post_PR30_Owner_Decision_Packet]] (POST30-ODP-1 revision 1) and its nine normative annexes are frozen and unchanged; their text still reads "PROPOSED / UNANSWERED" because it records the proposal as reviewed. This register records what the Owner decided afterwards. Where the two differ, the packet is the proposal history and this register is the decision record. No signature or authenticated authorization artifact exists for these decisions; none is claimed.
@@ -175,6 +175,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 3 | 2026-11-30 | S5: Owner directions for remediating the S4 review (§8); S4 review intake record (§8.3); staged gate list A to D (§9); clarifications (§10). No packet row changes status |
 | 4 | 2026-12-01 | S6: intake of the S5 delta review and verification of both review reports (§11); staged gate list for SUS-1 r5, stack ADR r4 and U03 r4 (§12); clarifications (§13). No new Owner direction; no packet row changes status |
 | 4 (S6 formal pass) | 2026-12-01 | The Owner's formal S6 instruction recorded after the pre-instruction pass (§14): routing discrepancy, review provenance, sanitized review records, directions, conformance completion of the same candidate revisions, and gate-list amendments. No packet row changes status |
+| 5 | 2026-12-01 | S7: Owner design-only dispositions ACCEPT-DESIGN for DATA-02, DATA-03, DATA-05, MEDIA-01 and MEDIA-02 (§15); label reconciliation with the canonical-field annex; current 15-row status (11 ACCEPT-DESIGN, 1 REQUEST-REVISION, 3 UNANSWERED); S6 audit not received, integrity NOT VERIFIED |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -473,3 +474,159 @@ Retained: the existing Next.js V1.1; the Python/FastAPI/psycopg architecture; th
 | A-4 | N-5 and N-6 as in SUS-1 r5 at its final hash; the publication-record states are named exactly |
 | Exact unresolved normative conflict (U07, not a U03 blocker) | The frozen principal plan step 8 ("Publish UI only if session/view/request generation is still current") and immediate invalidation at the authority cannot be shown to hold across the separate-UI-server process boundary by a point-in-time confirmation (SUS-1 r5 UP-03). Either a mechanism under UP-G1 demonstrates it, which may change the §2 topology (M1) and needs its own review, or the live private UI stays BLOCKED, or the frozen requirement is amended through its own procedure. No amendment is proposed |
 | Exact unresolved normative conflict (live, not disposable) | C-PUBLIC-H: `PUBLIC` defaults give a raw LOGIN temporary-object and large-object write capability against the frozen least-privilege rule (U03 r4 §7.6) |
+
+## 15. Register revision 5 — DPT-PLAN-011 S7: five Data/Media design decisions (appended 2026-12-01)
+
+§1 to §14 are unchanged. §3 stays as the register revision 1 history; §15.5 is the current status of the 15 rows.
+
+### 15.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Channel | Owner instruction "DoomParfum By TK — DPT-PLAN-011 S7: Integrated Part 1 Completion", submitted through the agent chat on 2026-12-01. It states that the five dispositions below "are explicit Owner design-only decisions upon submission of this instruction" and that all operational and implementation authorizations are NONE. Under the project's rules a chat message is a provisional workflow instruction, not authenticated authority |
+| Packet | POST30-ODP-1 revision 1, SHA-256 `e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c` (supplied by the Owner in the instruction). Verified on Git LF bytes at branch HEAD `868e3e7` and at `origin/main` `a926385`; [Post_PR30_Packet_Freeze.json](../08_Operations/Test_Evidence/Post_PR30_Packet_Freeze.json) 10/10 entries match (packet and the nine annexes) at both refs |
+| Exact Owner decision time | **NOT CONFIRMED** (the instruction carries no timestamp). The only available time is the session recording date, 2026-12-01 (Asia/Bangkok) |
+| Signature | None exists; none is claimed |
+| Recorded by | Claude Code session `11fe5941-700e-40ec-8c7c-e3819f8b793a` (Claude Opus 5.5), DPT-PLAN-011 S7. Recording is author work, not review |
+
+### 15.2 Decisions — Owner's exact wording
+
+Each block reproduces the Owner's submitted text.
+
+#### DATA-02
+
+> Disposition:
+> ACCEPT-DESIGN DATA02-EXPLICIT-IDENTITY-EDITION
+>
+> Exact scope:
+> Source keys, ordinals and names are not canonical IDs or sufficient edition evidence. Require independently reviewed exact identity, edition, concentration, field meaning and existing allowlisted target. NOT_DEFINED remains unmapped.
+>
+> No alias acceptance, new field definition, canonical merge, source acquisition or database write.
+
+#### DATA-03
+
+> Disposition:
+> ACCEPT-DESIGN DATA03-SELECTED-USE-GATE
+>
+> Exact scope:
+> Future projection requires reviewed selected-field provenance, genuine authorized scope and current source, field, action and audience rights.
+>
+> Source URL or catalogue visibility is insufficient.
+>
+> Private evidence remains private.
+>
+> No selection, source grant, data access, display operation or real-data binding is authorized.
+
+#### DATA-05
+
+> Disposition:
+> ACCEPT-DESIGN DATA05-PRESERVE-HOLDS-VERSIONED
+>
+> Exact scope:
+> Preserve 43 normalization proposals, 44 holds and all independent Khamrah conflicts.
+>
+> Every future normalization, alias equivalence, conflict resolution, hold release or eligibility change requires exact per-item versioned evidence, an approved transition task and tests.
+>
+> No mutation or release is authorized.
+
+#### MEDIA-01
+
+> Disposition:
+> ACCEPT-DESIGN MEDIA01-VERIFY-PAIR-METADATA
+>
+> Exact scope:
+> Metadata-only preparation for exactly B1-MEDIA-021 and B1-MEDIA-022, including creator and authority, exact original file version, locator, license and terms, subject and proposed method.
+>
+> Preserve the 23-lead inventory.
+>
+> No binary request, storage, canonical association, display, derivative, redistribution, contact or actual acquisition task.
+
+#### MEDIA-02
+
+> Disposition:
+> ACCEPT-DESIGN MEDIA02-PREREQUISITES-NO-INTAKE
+>
+> Exact scope:
+> Future intake requires a separately approved exact task/version/hash, original files, rights evidence, permitted operations and audiences, bounded request and payload limits, retention and backup policy, reviewer, tests and recovery.
+>
+> No acquisition or media operation is authorized.
+
+Operational / implementation authorization for all five: **NONE**.
+
+### 15.3 Label and semantic reconciliation (both frozen artifacts unchanged)
+
+The instruction required a comparison of the packet options with the older option labels in the canonical-field annex ([[Post_PR30_Canonical_Field_Review_Packet]], section "Proposed human review record and exact Owner choices") before recording. Both are frozen and hashed in the packet; neither is edited.
+
+| Row | Packet and decisions-JSON label (recorded) | Older annex label | Semantic comparison | Result |
+|---|---|---|---|---|
+| DATA-02 | `DATA02-EXPLICIT-IDENTITY-EDITION` | `DATA02-EVIDENCE-FIRST` | Both: a source key, name or concentration string does not verify entity or edition; missing identity evidence blocks mapping; acquisition and canonical writes need separate approval. The Owner's scope adds field meaning, an existing allowlisted target, NOT_DEFINED unmapped and no alias acceptance, new field definition or canonical merge. These additions narrow the design and match the annex's own identity section ("Do not invent those columns"; no alias equivalence accepted) | COMPATIBLE; no material conflict |
+| DATA-03 | `DATA03-SELECTED-USE-GATE` | `DATA03-SELECTED-USE-GATED` | Both require a reviewed selection, exact provenance and current source/field/action/audience rights, and grant no operation. The annex wording also names a "genuine nonadmin principal"; the Owner's wording says "genuine authorized scope". The principal requirement is not removed: it stays in force through APP-04 (ACCEPT-DESIGN, §2) and annex operation M6. The annex also names cache operations; none is granted (authorizations NONE; APP-07 no-store) | COMPATIBLE; no material conflict |
+| DATA-05 | `DATA05-PRESERVE-HOLDS-VERSIONED` | `DATA05-PRESERVE-REVIEW` | Both preserve 43 proposals, 44 holds and the Khamrah alternatives and approve no alias, winner or release. The annex also names taxonomy and repeated-list promotion; both fall under the Owner's "every future normalization … requires …" and "No mutation or release is authorized" | COMPATIBLE; no material conflict |
+| MEDIA-01, MEDIA-02 | `MEDIA01-VERIFY-PAIR-METADATA`, `MEDIA02-PREREQUISITES-NO-INTAKE` | None: [[Post_PR30_Media_Rights_Readiness]] uses only "MEDIA-01 metadata-only verify or defer; MEDIA-02 no intake approval" and keeps the 23-lead inventory | Same semantics; no competing label | COMPATIBLE |
+
+The recorded label is the packet's, because the packet's Owner reply form binds the packet. The annex labels are historical aliases only. **No decision is held pending for a semantic conflict.**
+
+### 15.4 Dependency conditions (packet "Dependencies" fields; "partial approvals affect only their dependencies")
+
+| Row | Packet dependencies | Current state | Effect |
+|---|---|---|---|
+| DATA-02 | DATA-01; existing allowlist and field definitions; evidence for the exact five records | DATA-01 UNANSWERED; evidence not reviewed | Design recorded. P30-U02 contract work that relies on the DATA-01 review process stays gated by DATA-01 |
+| DATA-03 | DATA-01; DATA-02; APP-04; exact source/use and writer/read contracts | DATA-01 UNANSWERED; DATA-02 and APP-04 ACCEPT-DESIGN; contracts absent | Design recorded; no projection contract can be accepted before DATA-01 |
+| DATA-05 | DATA-01; DATA-02; a future normalization/conflict transition contract | DATA-01 UNANSWERED; contract absent | Design recorded; every transition stays blocked |
+| MEDIA-01 | Retained evidence; a named reviewer and an exact bounded verification task | Neither exists | Design recorded; the verification task needs its own approval |
+| MEDIA-02 | MEDIA-01; APP-04; exact file/use/method/byte/request/deadline/retention/recovery approval | MEDIA-01 and APP-04 ACCEPT-DESIGN; approval absent | Design recorded; no intake |
+
+### 15.5 Current status of the 15 packet rows (supersedes the §3 table for current use)
+
+| Row | Status | Source |
+|---|---|---|
+| APP-01 | **ACCEPT-DESIGN** `APP01-C-PYTHON-SEPARATE` | §2 |
+| APP-02 | **ACCEPT-DESIGN** `APP02-EVALUATE-FASTAPI` | §2 |
+| APP-03 | **REQUEST-REVISION**, **NOT ACCEPTED**; current candidate SUS-1 revision 5 (`29fec125…f01e`) under review | §2, §13, §14 |
+| APP-04 | **ACCEPT-DESIGN** `APP04-PER-SUBJECT-LOGIN-CLEAN` | §2 |
+| APP-05 | **ACCEPT-DESIGN** `APP05-READONLY-CATALOGUE-DETAIL` | §2 |
+| APP-06 | **ACCEPT-DESIGN** `APP06-READ-V1-BOUNDS` | §2 |
+| APP-07 | **ACCEPT-DESIGN** `APP07-NOSTORE-NOOFFLINE` | §2 |
+| DATA-01 | UNANSWERED; inside the U01 BatchA gate (DPT-GATE-012) | §3 |
+| DATA-02 | **ACCEPT-DESIGN** `DATA02-EXPLICIT-IDENTITY-EDITION` | §15.2 |
+| DATA-03 | **ACCEPT-DESIGN** `DATA03-SELECTED-USE-GATE` | §15.2 |
+| DATA-04 | UNANSWERED; inside the U01 BatchA gate | §3 |
+| DATA-05 | **ACCEPT-DESIGN** `DATA05-PRESERVE-HOLDS-VERSIONED` | §15.2 |
+| MEDIA-01 | **ACCEPT-DESIGN** `MEDIA01-VERIFY-PAIR-METADATA` | §15.2 |
+| MEDIA-02 | **ACCEPT-DESIGN** `MEDIA02-PREREQUISITES-NO-INTAKE` | §15.2 |
+| SEQ-01 | UNANSWERED; inside the U01 BatchA gate | §3 |
+
+**Counts:** 11 ACCEPT-DESIGN (APP-01, -02, -04, -05, -06, -07; DATA-02, -03, -05; MEDIA-01, -02); 1 REQUEST-REVISION (APP-03, NOT ACCEPTED); 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Total 15. Human field dispositions are unchanged: 43 DEFER, 3 UNKNOWN, 0 ACCEPT. Exact Stage-A acceptance of U03, the stack ADR and the provider items stays pending (§12, §14.4).
+
+### 15.6 What these five decisions unlock, and what they do not
+
+| Unlocked (text preparation only) | Not unlocked |
+|---|---|
+| Drafting the DATA-02/03/05 parts of a P30-U02 contract checklist and the P30-U04/U10 dependency notes, all still gated by DATA-01 | Any human field acceptance, alias acceptance, field definition, canonical merge, selection, normalization, conflict resolution, hold release, eligibility change or database write |
+| Drafting a metadata-only verification task proposal for exactly B1-MEDIA-021 and B1-MEDIA-022 (P30-U08 preparation) | Any binary request, download, storage, canonical association, display, derivative, redistribution, contact, acquisition task or media operation |
+| Listing MEDIA-02 intake prerequisites for a later separately approved task | Any intake, source grant, data access, display operation or real-data binding |
+
+### 15.7 Smallest remaining Data/Media contract checklist (built only from the frozen annexes)
+
+| Unit (DAG prerequisites) | Still needed before its contract can be accepted | Annex source |
+|---|---|---|
+| P30-U01 (none) | Owner answers to DATA-01 and DATA-04 (U01 BatchA, protected; not collected here); a named human reviewer; the append-only review record of the annex section "Proposed human review record" | Canonical-field annex; packet DATA-01, DATA-04 |
+| P30-U02 (U01) | DATA-01; reviewed house/product/edition/material evidence for the five records; a `house_id` → `brand_id` crosswalk; per-field meaning and existing allowlisted target; the NOT_DEFINED list; the DATA-02 negative tests; the DATA-03 selected-use proof; the DATA-05 per-item versioned record format | Annex "Identity, semantics and completeness dependencies"; packet test lines |
+| P30-U04 (U01, U02, U03) | Accepted U01, U02 and U03 contracts; operation rows M1 to M5 with their authority, provenance and rollback; a separate exact Owner task | Annex "Future transition design" M1–M5 |
+| P30-U08 (U02, U03, U04) | A named reviewer and a bounded metadata-only verification task for B1-MEDIA-021/022 (creator and authority, exact original file version, locator, license and terms, subject, proposed method); the MEDIA-01 evidence-completeness tests; a later separate intake task carrying every MEDIA-02 prerequisite | Media annex; packet MEDIA-01, MEDIA-02 |
+| P30-U09, P30-U10, P30-U11 | Deferred until their upstream units are accepted | Gate map, dependency model |
+
+### 15.8 S6 delta review and Part 1 audit — intake status (NOT RECEIVED)
+
+The S7 instruction cites a review file "DPT-PLAN-011_S6_Delta_Review_and_Part1_Audit.md" in the Owner's download folder: full raw file 30845 bytes, SHA-256 `2d8df15f8707cd88d2d26f7a285bf23db201a750f8d0c9eb42af7a48d8e42998`; Part A normalized 9449 bytes, SHA-256 `d08ebf0e9d9c31cf63667dded93ba6f69ddc1010cca29865774195aaa290e2dc`. The Owner describes the reviewer as Codex session `01a22ce4-002a-70c1-887b-2ce46c793e61`, a continuation of S5, not a fresh clean-session independent closure review.
+
+On 2026-12-01 the file was **not present** at the given path, and a search of the Owner's user profile found no file of 30845 bytes or with that name. Integrity is **NOT VERIFIED** and its content was not read. Under the instruction ("If the supplied audit differs, stop affected work and report the mismatch"), the Batch 1 corrections were **not made**: SUS-1 r5, U03 r4 and stack ADR r4 are unchanged, and no successor revision exists. The four correction groups are recorded only as the instruction names them, unverified and open:
+
+| Group | Severity (as stated by the Owner) | Targets (as stated) |
+|---|---|---|
+| Publication state and oracle consistency | MEDIUM | U03 §5B, O-PUB, I-PUB, §5C PH-7/8/10; affected SUS tests |
+| Rotation freshness and final fencing | HIGH | U03 §5A, E18, §7.4; authentication and admission predicates |
+| Authentication terminal-state ownership | HIGH | SUS AT-05/08/16/17; U03 I-AUTH A-1/A-2 |
+| Provider key identity and cache deadline | MEDIUM | SUS PV-24/27; U03 BC-5/7 |
+
+The instruction also lists items not to reopen (the disposable privilege oracle, failed-attempt admission accounting, memory-only audit, function-inventory precision, the H1 conditional contract and the existing advisory conditions). They are not reopened here; their closure level is whatever the unverified audit records and is not asserted by this register. Stage-A items A-1 and A-4 (§12, §14.4) cannot be decided on the current candidates until these groups are corrected and reviewed.
