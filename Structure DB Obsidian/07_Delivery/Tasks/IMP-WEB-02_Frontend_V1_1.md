@@ -15,6 +15,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
+- **Current state (2026-12-01, S11):** [PR #38](https://github.com/kraveerachat/DoomParfum-By-TK/pull/38) **MERGED** by the Owner on 2026-11-28T11:48:57Z, merge commit `a926385dee376cb3172ce756cbe16e77dfc589ad`, head `8b8dd2fd68463e3aaf9badc58ab3c10060566e75` (verified read-only on GitHub, 2026-12-01). The accepted scope is the mock-only bilingual V1.1 baseline. Post-merge records: this S11 entry, on a docs-only branch from that merge (LOCAL_ONLY until authorized). The State and Implementation PR bullets below record the S10 pre-merge state and are kept as history.
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Gate C of the Owner's A, B, C order.
 - State: AGENT VERIFIED / HUMAN REVIEW PENDING (S10: Owner final acceptance recorded, single receipt written, one Draft PR authorized; the Owner reviews and merges). The Owner answered CP4 (2026-11-26); S2 built the selections and ran CP5 and an independent review; S3 (2026-11-27) ran the design commands, fixed two alignment defects and reran CP5; S4 (2026-11-27) obtained the independent review, fixed its two contract deviations and verified final candidate `c3f9688` (delta reviews PASS). S5 (2026-11-28) ran the A11 Docker drills with the Owner's authorization: PASS. S6 (2026-11-28) applied the Owner-approved Thai review (159 kept, 33 replaced) on candidate `253bf48`; independent review PASS; A05 deferred by the Owner for this stage. S7 (2026-11-28) found that every 404 document is sent without server `lang` and is empty without scripting (DPT-PLAN-013 4.2/V01 not met); no correction fits the approved design, so it waits for an Owner decision. S8 (2026-11-28): the Owner accepted the visual design as the initial frontend baseline; the Owner's Notes screenshot shows no unwanted outline (observation; exact Win+Shift+S sequence not confirmed). S9 (2026-11-28): with the Owner's bounded authorization, the 404 documents were fixed with experimental `globalNotFound` (Next.js 16.4.6, local mock only); final candidate `53d0126`, independent review PASS, preview restored on image `568cc3b3…`. S10 (2026-11-28): the Owner accepted Frontend V1.1 as the initial mock baseline and explicitly deferred the physical Notes shortcut check (NOT RUN / OWNER-DEFERRED, not PASS); final receipt [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]]; one-time publication (one push, one Draft PR, Owner-login exception).
 - Experimental dependency: `experimental.globalNotFound` (Owner-authorized S9 for the pinned Next.js 16.4.6 and the local mock only). **Reassess compatibility before any framework upgrade, live data or production deployment.**
@@ -62,6 +63,7 @@ CP0 baseline · CP1 foundation and specimen · CP2 routing spike, localization, 
 | S8 | Owner visual acceptance, closeout preparation, next-development handoff | CLOSED | Visual ACCEPTED; 404 decision open; no code change | code `253bf485d40a9e4367db8968cf0d0d59faf8f127` (unchanged); records `763b678` | [[2026-11-28_IMP-WEB-02_S8_Report]] |
 | S9 | Authorized 404 correction, regression, review, preview restore, closeout, next-slice packet | CLOSED | 404 fixed; PASS agent side; review CONDITIONAL then PASS; ACCEPTANCE PENDING (Notes test, publication) | code `53d01265962059655764f8d65be5b71329e600c4`; records `519ee3f` | [[2026-11-28_IMP-WEB-02_S9_Report]] |
 | S10 | Owner final acceptance, receipt, public-safety review, one-time publication | CLOSED | Accepted by the Owner; receipt written; Draft PR authorized; human review and merge PENDING | code `53d01265962059655764f8d65be5b71329e600c4` (unchanged); records commit follows | [[2026-11-28_IMP-WEB-02_S10_Report]] |
+| S11 | Post-merge records reconciliation (docs only; DPT-PLAN-011 S7 session, delivery scope B) | CLOSED | PR #38 MERGED recorded; historical `fa4c312` entry carried unchanged; receipt untouched | code unchanged (`web/` tree `be5cea26…`); branch `docs/imp-web-02-post-merge-records` from `a926385`; records commit follows | [[2026-12-01_IMP-WEB-02_S11_Report]] |
 
 ### Session S1 — CP0 to CP4
 
@@ -210,6 +212,20 @@ Recorded after the authorized publication; this entry is not on GitHub.
   - The body equals the package body. The remote `web/` tree `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c` equals the reviewed candidate `53d0126`. Remote `main` is still `3e87027`.
 - The one-time publication authority and the Owner-login exception are consumed. This entry, and any later local record, needs fresh Owner authorization before it is pushed.
 
+#### S11 post-merge record — added 2026-12-01
+
+The S10 publication result above was written on 2026-11-28 before the merge (original local commit `fa4c3128b699c811bec7ef369b93682b1e78fbde`, never pushed). It is carried here unchanged as history by a cherry-pick with provenance onto this docs-only branch; its "OPEN, Draft" and "Remote `main` is still `3e87027`" lines describe that earlier moment.
+
+Verified read-only on GitHub and in Git, 2026-12-01:
+- PR #38 state `MERGED`, `mergedAt` 2026-11-28T11:48:57Z, merge commit `a926385dee376cb3172ce756cbe16e77dfc589ad` (parents `3e87027`, `8b8dd2f`), head `8b8dd2fd68463e3aaf9badc58ab3c10060566e75`.
+- The tree of `a926385` equals the tree of `8b8dd2f` (`709be06a…`), and its `web/` tree is `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c`, equal to the reviewed candidate `53d0126`. `origin/main` is `a926385`.
+- Accepted scope unchanged: the mock-only bilingual V1.1 baseline (S10). Open items unchanged: the physical Notes shortcut check NOT RUN / OWNER-DEFERRED; A05 PARTIAL (deferred); experimental `globalNotFound` must be reassessed before any framework upgrade, live data or deployment.
+- The single receipt [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]] is unchanged (DEVELOPMENT_WORKFLOW §3.3 step 10).
+
+Delivery: branch `docs/imp-web-02-post-merge-records` from `a926385`, docs only (this note, the S11 report and summary). `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; publishing needs fresh Owner authorization and an authorized publishing identity. Excluded: the untracked `CP4.zip` in the original worktree, all build and test artifacts, and every `web/` file.
+
+Next development is unchanged and separately gated: [[IMP-WEB-02_Next_Slice_Decision_Packet]]; current integrated status in [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]] (S7), on its own planning branch.
+
 ## Reports
 
 | File | Session | SHA-256 (LF bytes) | Classification |
@@ -254,5 +270,7 @@ Recorded after the authorized publication; this entry is not on GitHub.
 | [[2026-11-28_IMP-WEB-02_S10_Summary]] | S10 | `6ecfc96d7055122e3da28e84abfe0916d64267664ab1f44e29cd69c8a1ac5c0f` | PUBLIC_SAFE |
 | [[IMP-WEB-02_Draft_PR_Package]] (final) | S10 | `f4224b18fefd4c066b1f3b68a3224ffe41e0011aa9e991daba6061b1ee4fd34b` | PUBLIC_SAFE |
 | [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]] (final receipt) | S10 | `60870cf31d0f98409d9165103410db6aabfe0a4381cfbc3754d9cc9356489a99` | PUBLIC_SAFE |
+| [[2026-12-01_IMP-WEB-02_S11_Report]] | S11 | `369fc86ca135a35a0fc387bf317bc18362a1730ad19b2bc5ec1c6b08c381917b` | PUBLIC_SAFE |
+| [[2026-12-01_IMP-WEB-02_S11_Summary]] | S11 | `adb3b47eedea61fb77bed43cc7511fb62a504d0eb8b86b02271cd4b690c2884f` | PUBLIC_SAFE |
 
 Owner packets: [[IMP-WEB-02_CP4_Owner_Review]], [[IMP-WEB-02_Translation_Review]] (CP4); [[IMP-WEB-02_CP5_Translation_Review]] (CP5). Final receipt (S10): [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]].
