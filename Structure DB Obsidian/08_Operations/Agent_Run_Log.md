@@ -1258,3 +1258,10 @@ Start HEAD `ca287ce` (the instruction expected its parent `5ebfa5a`; no reset). 
 | 2026-12-01 | DPT-PLAN-011 / S7 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: register r5 (§15), task note (S7 and completion matrix), Project_Status, Backlog, Dependency_Based_Implementation_Roadmap, logs, S7 report and summary | ref/ancestry checks; candidate, packet and 10/10 freeze hashes; S6 audit NOT FOUND; historical-commit sensitive scan 0/10; reference and link checks; validate_docs; `git diff --check` | PARTIAL: Batch 1 BLOCKED (audit not received); Batches 2 and 3 done | recorded by the next session |
 
 Start HEAD `868e3e7`. The IMP-WEB-02 post-merge records (scope B) were prepared in the same session on a separate local docs-only branch from `origin/main`; see the S7 report §8. No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S7 r2 (Batch 1 resumed)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S7 r2 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r5, SUS-1 r6 (new), register r6 (§16), SANITIZED S6 review record, task note, Project_Status, logs, S7 r2 report and summary | S6 review bindings MATCH; frozen and historical bytes; table and reference checks; sensitive scan; validate_docs; `git diff --check` | PROPOSED; pending fresh non-author review | recorded by the next session |
+
+Start HEAD `fcd9215`. No push, PR, install, database, container or runtime action.

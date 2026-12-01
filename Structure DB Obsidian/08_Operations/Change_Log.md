@@ -905,3 +905,6 @@ Docs only. In-place completion of the unreviewed pre-instruction candidates [[Po
 
 ## 2026-12-01 — DPT-PLAN-011 S7
 Docs only. Register revision 5 appended to [[Post_PR30_Owner_Decision_Register]] (§15: five Data/Media ACCEPT-DESIGN rows, label reconciliation, current 15-row status, S6 audit intake status). S7 session and integrated Part 1 completion matrix in [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]. Current-status entries added to [[Project_Status]], [[Backlog]] and [[Dependency_Based_Implementation_Roadmap]] (history unchanged). SUS-1 r5, stack ADR r4, U03 r4, the frozen packet, its annexes and every receipt unchanged. New: [[2026-12-01_DPT-PLAN-011_S7_Report]], [[2026-12-01_DPT-PLAN-011_S7_Summary]].
+
+## 2026-12-01 — DPT-PLAN-011 S7 r2
+Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r5]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r6]] (U03 r4, SUS-1 r5 and every earlier revision unchanged; stack ADR r4 retained); register revision 6 §16 appended to [[Post_PR30_Owner_Decision_Register]]; [[2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED]]; task-note S7 r2 section and six matrix rows; one Project_Status entry; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]], [[2026-12-01_DPT-PLAN-011_S7_r2_Summary]].

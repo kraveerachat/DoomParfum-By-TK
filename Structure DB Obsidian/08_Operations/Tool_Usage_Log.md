@@ -123,3 +123,6 @@ git (local, one commit); gh read-only (repository visibility; PR list for the br
 
 ## 2026-12-01 — DPT-PLAN-011 S7 tools
 git (fetch, rev-parse, log, diff, show, worktree; local commits only); gh read-only (PR #38 state, PR lists for the local branches: none, repository visibility); sha256 and Python scripts in the session scratch area (outside the repository) for hashing, the freeze-manifest check, the historical-commit sensitive scan and reference checks; `find` searches for the missing S6 audit; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-01 — DPT-PLAN-011 S7 r2 tools
+git (local, one commit); sha256 and Python scripts in the session scratch area (outside the repository) for the Part A normalization, exact-match edits, table and reference checks, preservation and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No web research, package, image, container, hook, MCP, database or credential action.
