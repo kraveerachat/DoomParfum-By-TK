@@ -14,7 +14,7 @@ source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 # POST30-ODP-1 — Owner decision register (current: register revision 4)
 
 > [!NOTE]
-> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`.
+> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`.
 
 > [!IMPORTANT]
 > **A record of Owner decisions, separate from the frozen packet.** [[Post_PR30_Owner_Decision_Packet]] (POST30-ODP-1 revision 1) and its nine normative annexes are frozen and unchanged; their text still reads "PROPOSED / UNANSWERED" because it records the proposal as reviewed. This register records what the Owner decided afterwards. Where the two differ, the packet is the proposal history and this register is the decision record. No signature or authenticated authorization artifact exists for these decisions; none is claimed.
@@ -174,6 +174,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 2 | 2026-11-30 | Owner design directions ST-D1 to ST-D7, U03-D1 to U03-D9 and the Keycloak evaluation (§6); consolidated decision list for SUS-1 r3, stack ADR r2 and U03 contract r2 (§7). No packet row changes status |
 | 3 | 2026-11-30 | S5: Owner directions for remediating the S4 review (§8); S4 review intake record (§8.3); staged gate list A to D (§9); clarifications (§10). No packet row changes status |
 | 4 | 2026-12-01 | S6: intake of the S5 delta review and verification of both review reports (§11); staged gate list for SUS-1 r5, stack ADR r4 and U03 r4 (§12); clarifications (§13). No new Owner direction; no packet row changes status |
+| 4 (S6 formal pass) | 2026-12-01 | The Owner's formal S6 instruction recorded after the pre-instruction pass (§14): routing discrepancy, review provenance, sanitized review records, directions, conformance completion of the same candidate revisions, and gate-list amendments. No packet row changes status |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -434,3 +435,41 @@ Not in this list: DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01, and everything
 1. The current candidates are SUS-1 **revision 5** ([[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]]), stack ADR **revision 4** ([[Post_PR30_Backend_Stack_ADR_r4]]) and U03 contract **revision 4** ([[Post_PR30_U03_Application_Principal_Contract_r4]]). SUS-1 r1 to r4, stack ADR r1 to r3 and U03 r1 to r3 are superseded and none is accepted; their hashes are published in the session reports and task note, never inside the documents themselves.
 2. §8.3's integrity row and §10's references to the revision 3/4 candidates are historical; §11.3 records the verification, and item 1 above names the current candidates.
 3. §9 remains as recorded; for current use, §12 replaces it. Revision 4 of SUS-1 offered A-4 a "revocation barrier" interpretation; it is withdrawn in revision 5.
+
+## 14. S6 formal instruction and conformance pass (register revision 4, appended 2026-12-01)
+
+§11 to §13 are unchanged. This section records what the S6 formal pass added.
+
+### 14.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Channel | Owner instruction "DPT-PLAN-011 S6: Bounded Delta Review Closure", submitted through the agent chat on 2026-12-01. Under the project's rules a chat message is a provisional workflow instruction, not authenticated authority. It authorizes preparation of corrections only. It grants no exact acceptance and no implementation, installation, database, GitHub or production authority |
+| Exact Owner decision time | **NOT CONFIRMED** (the instruction carries no timestamp) |
+| Recorded by | Claude Code session `374f7fd7-2d9a-4f19-8653-bd633b12fa89` (Claude Opus 5.5), DPT-PLAN-011 S6 formal pass. Same model family as every candidate author, so this is **author work**, not review |
+| Routing discrepancy | The instruction expected HEAD `5ebfa5aea893667117a862c9a2011a672b371a14`. The observed HEAD was `ca287ce300e8b01c848ef72a228394485b4cbd05`, its direct child: the pre-instruction S6 pass of §11.1, local and never pushed or reviewed. Handling: no reset and no history rewrite. The pre-instruction candidates were completed **in place, under the same revision labels** the instruction names (SUS-1 r5, stack ADR r4, U03 r4, register r4). Their pre-instruction bytes stay in Git at `ca287ce`: SUS-1 r5 draft `335dc52ab5405252c1a01ed19fa5818274d79e6f3b3fee57fed158a78c73c751`, stack ADR r4 draft `cf7437e5084a45caad5c2d73d24741ccee9a3305afb8a343d4d6ce5be902e791`, U03 r4 draft `b42e34703533feca22aca6bb64441ba286b02f7fa5100a3fb419ae23fe96ca6d`, register r4 draft `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`. They are superseded before any review and are not review targets. The final hashes are published in the S6 r2 report and the task note, never inside the documents. The pre-instruction S6 report and summary stay unchanged (DEVELOPMENT_WORKFLOW §4.7 item 2); the S6 r2 records name them |
+| Inputs verified (Git LF bytes) | SUS-1 r4 `5bc49ea9…d7d0`, stack ADR r3 `8b9ea19e…70d3`, U03 r3 `abd969ae…afb8`, register r3 `0e8ece05…93cc` (all at `5ebfa5a` and unchanged at HEAD); frozen POST30-ODP-1 r1 `e828e094…d27c`; 9/9 annexes match the freeze manifest at HEAD and at `main` `a926385` |
+
+### 14.2 Review evidence and provenance (appended; historical text unchanged)
+
+| Item | Value |
+|---|---|
+| S4 review r1 | 29358 bytes, SHA-256 `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3`: **VERIFIED** again in this pass. Bounded non-author Codex review in an existing conversation |
+| S5 delta review | 25066 bytes, SHA-256 `57599f2fb9971c997e6f121a0a469b865d977f7cf24c4b171a60109ff42bb7ef`: **VERIFIED** again in this pass. Codex, GPT-6 family, session `01a22ce4-002a-70c1-887b-2ce46c793e61`. Its session history establishes new-session status and non-authorship of the reviewed candidates. Independence from every contribution outside that record is **not** established |
+| S5 author and the S4 artifact | The S5 remediation session (Claude Code `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`) did **not** have the original S4 report when it worked; its "NOT VERIFIED" binding (§8.3) was accurate then and stays as history. The later verifications (§11.3 and this pass) are appended evidence and do not rewrite that report |
+| G-IND | Neither review satisfies DPT-GATE-012 / U01 G-IND |
+| Sanitized records | Two SANITIZED review records are in `08_Operations/Reports/DPT-PLAN-011/`, one per review. Each carries the original's hash and provenance and its own different hash. Neither claims to be the original. The originals stay as Owner-supplied historical inputs outside the repository. No new copy was made in `Downloads`, and no private vault holds them for DPT-PLAN-011: `PRIVATE_EVIDENCE_NOT_PUBLISHED` |
+
+### 14.3 Directions recorded (formal S6 §4; direction recorded, exact acceptance not given, operational authorization NONE)
+
+Retained: the existing Next.js V1.1; the Python/FastAPI/psycopg architecture; the self-hosted Keycloak direction; W1 (Linux-container-only backend runtime); P1 (TLS plus service bearer); T2 (operator-only backend termination); a single authoritative service process; the global authentication admission key; rolling rate limits; memory-only audit; a genuine per-subject PostgreSQL LOGIN. **Withdrawn:** every pre-publication revocation grace period. The frozen security requirements are not weakened. C-PUBLIC-H stays **BLOCKED** for live provisioning, with a separately reviewed security-hardening migration preferred later; neither that migration nor a global revoke is authorized now. H1 stays conditional on B-3, and no HTTP-client replacement is authorized. No normative amendment is authorized. Counts unchanged: 6 ACCEPT-DESIGN / 1 REQUEST-REVISION (APP-03, NOT ACCEPTED) / 8 UNANSWERED (DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01).
+
+### 14.4 Gate-list amendments (§12 stays current; these refine it)
+
+| Ref | Amendment |
+|---|---|
+| A-1 | The U03 r4 text to accept also includes §5B O-PUB, §5C record states and PH-10, §5A marker custody, §5E interleavings, §6A AD-4 accounting and AD-11, and §6B BC-7, at the final hash |
+| A-2 | The AnyIO exclusion and CPython non-FIPS conditions now rest on primary advisories (stack ADR r4 §3A). The outcomes if they cannot be met are stated (§4.6, §8) |
+| A-4 | N-5 and N-6 as in SUS-1 r5 at its final hash; the publication-record states are named exactly |
+| Exact unresolved normative conflict (U07, not a U03 blocker) | The frozen principal plan step 8 ("Publish UI only if session/view/request generation is still current") and immediate invalidation at the authority cannot be shown to hold across the separate-UI-server process boundary by a point-in-time confirmation (SUS-1 r5 UP-03). Either a mechanism under UP-G1 demonstrates it, which may change the §2 topology (M1) and needs its own review, or the live private UI stays BLOCKED, or the frozen requirement is amended through its own procedure. No amendment is proposed |
+| Exact unresolved normative conflict (live, not disposable) | C-PUBLIC-H: `PUBLIC` defaults give a raw LOGIN temporary-object and large-object write capability against the frozen least-privilege rule (U03 r4 §7.6) |

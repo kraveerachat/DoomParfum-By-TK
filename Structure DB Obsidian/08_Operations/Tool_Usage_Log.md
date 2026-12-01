@@ -117,3 +117,6 @@ git (local commit); sha256; Python scripts in the session scratch area (outside 
 
 ## 2026-12-01 — DPT-PLAN-011 S6 tools
 git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks; two standard web searches and one web-fetch subagent to verify the AnyIO and CPython advisories cited by the review. No package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 r2 tools
+git (local, one commit); gh read-only (repository visibility; PR list for the branch: none); Python scripts in the session scratch area (outside the repository) for hashing, exact-match edits and static checks; context-mode fetch-and-index for the primary AnyIO advisory and PSF CPython announcement (CVE.org page not loaded); `python database/validate_docs.py`. A web-fetch subagent was attempted twice and not run (auto mode could not review it because a hook rewrites Agent inputs). No package, image, container, Keycloak, hook, MCP configuration, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

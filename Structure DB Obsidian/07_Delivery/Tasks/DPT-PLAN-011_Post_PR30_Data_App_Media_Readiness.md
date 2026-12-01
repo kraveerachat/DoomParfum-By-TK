@@ -46,7 +46,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY (`39acbbd`) | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
 | S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY (`c62e296`) | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
 | S5 | 2026-11-30: bounded remediation of the S4 application-contract review (S4-01..S4-10); SUS-1 revision 4; stack ADR revision 3; U03 contract revision 3; register revision 3 | PROPOSED; LOCAL_ONLY (`5ebfa5a`) | Section "Session 2026-11-30 S5" below; [[2026-11-30_DPT-PLAN-011_S5_Report]] |
-| S6 | 2026-12-01: S5 delta-review intake (both review reports VERIFIED); targeted corrections in SUS-1 revision 5, stack ADR revision 4, U03 contract revision 4; register revision 4 | PROPOSED; LOCAL_ONLY | Section "Session 2026-12-01 S6" below; [[2026-12-01_DPT-PLAN-011_S6_Report]] |
+| S6 | 2026-12-01: S5 delta-review intake (both review reports VERIFIED); targeted corrections in SUS-1 revision 5, stack ADR revision 4, U03 contract revision 4; register revision 4 | Pre-instruction pass; LOCAL_ONLY (`ca287ce`); candidate drafts superseded by S6 r2 | Section "Session 2026-12-01 S6" below; [[2026-12-01_DPT-PLAN-011_S6_Report]] |
+| S6 r2 | 2026-12-01: formal S6 instruction ("Bounded Delta Review Closure"); gap audit and in-place completion of SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14); SANITIZED S4/S5 review records | PROPOSED; LOCAL_ONLY | Section "Session 2026-12-01 S6 r2" below; [[2026-12-01_DPT-PLAN-011_S6_r2_Report]] |
 
 ## Remaining / next action
 
@@ -228,3 +229,42 @@ Delta findings 1–8 matrix: S6 report §4. Single-step revocation with the vali
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S5 checkpoint is `5ebfa5a`.
 
 **Next action:** non-author re-review of the S6 hashes (handoff in the S6 report §8; not commissioned), then the Owner's stage-A decisions (register r4 §12). The live private UI stays blocked until UP-G1 and the U06 controlled enqueue are demonstrated; C-PUBLIC-H must be resolved before any live provisioning.
+
+*(Added by S6 r2:)* The S6 checkpoint above is `ca287ce300e8b01c848ef72a228394485b4cbd05`. Its candidate hashes are superseded by S6 r2, before any review. Its next action is replaced by S6 r2's.
+
+## Session 2026-12-01 S6 r2 — formal S6 instruction: bounded delta-review closure
+
+- **Session:** Claude Code `374f7fd7-2d9a-4f19-8653-bd633b12fa89`, `claude-opus-5-5` (author work, not review). 2026-12-01 (Asia/Bangkok).
+- **Instruction:** Owner instruction "DPT-PLAN-011 S6: Bounded Delta Review Closure" (provisional chat instruction; register r4 §14.1). Scope: targeted documentation remediation; one local checkpoint; DPT-PLAN-011 records only.
+- **Routing:** the instruction expected HEAD `5ebfa5a`; the observed HEAD was `ca287ce` (pre-instruction S6 pass, local, unreviewed). Clean tree; base `a926385`; no remote branch; no PR. No reset. The pre-instruction candidates were completed in place under the same labels, and their draft hashes are recorded as superseded.
+- **Review originals:** S4 r1 29358 B `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` and S5 delta 25066 B `57599f2fb9971c997e6f121a0a469b865d977f7cf24c4b171a60109ff42bb7ef`: **MATCH**. The S5 remediation author did not have the S4 artifact at that time (history unchanged). Neither review is G-IND.
+
+**Candidates (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) | Superseded pre-instruction draft |
+|---|---|---|---|
+| POST30-APP03-SUS-1 revision 5 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]] | `29fec12550ee3e8f92c2d030d166fbe7f21e240b333d63e0617cfc8f8d4af01e` | `335dc52a…c751` |
+| POST30-STACK-ADR-1 revision 4 | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | `cf7437e5…e791` |
+| POST30-U03-CONTRACT-1 revision 4 | [[Post_PR30_U03_Application_Principal_Contract_r4]] | `373da5369d34a2bb30f9e963cae8c296d3390b7694d608d165dcd94d8e8e0a73` | `b42e3470…a6d` |
+| Owner decision register revision 4 | [[Post_PR30_Owner_Decision_Register]] | `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8` | `748d2094…0697` |
+
+**Work performed (S6f):** exact publication-record states and transitions (U03 §5C); marker authenticity and custody (§5A); shared oracle O-PUB (§5B), used by every affected U03 and APP03 test; deterministic interleavings I-PUB, I-ROT, I-AUTH, I-ADM (§5E, U03-T47); refresh ownership (BC-7, PV-24 (h)); failed-attempt accounting and four separate limits (AD-4, AD-11); LO-12 wording; AnyIO GHSA-g36m-r6gw-cj73 and CPython CVE-2026-119170 verified at primary sources, with fallback statements and no pin change; register §14. Disposition matrix and conflicts: S6 r2 report §4 and §6.
+
+**Decisions:** none by the Owner beyond the recorded directions; the in-place routing is an agent decision (register r4 §14.1).
+
+**Tests & evidence (static only):** originals hashed; predecessors, frozen packet and 9/9 annexes on Git LF bytes; reference checks (tests, PH/AD/BC/PV/AT rules, §5E rows) and wiki links resolve; `python database/validate_docs.py` 44 errors = baseline, 0 new, secret-pattern candidates 0; sensitive scan 0 matches; LF-only; `git diff --check` clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_r2_Report.md` | S6 r2 | `825fad420725b9011106bca63095544ea3aab15c12314656495f5c4534761256` (22080 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_r2_Summary.md` | S6 r2 | `2f316cf4a2bede89598d05125f2be94012057fbb2b2ff42dfcb2b873f3ec2426` (1773 B) | PUBLIC_SAFE |
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Review_r1_SANITIZED.md` | S4 review record | `b3df3960132210205a32c2304b42823544704196d8b2e2375bbabf56d8779cc2` (6129 B); original `15c039f4…e5d3` | SANITIZED |
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Delta_Review_SANITIZED.md` | S5 review record | `7c51cd50f9d09ee1d934c56574fed2e51956a991edeae3d35b3e80a041deb003` (7019 B); original `57599f2f…b7ef` | SANITIZED |
+
+**Not executed:** installation, package resolution, images, containers, Keycloak, database, SQL, migrations, operator procedures, runtime or interleaving tests, the re-review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session.
+
+**Next action:** a fresh non-author delta review of the S6 r2 hashes (handoff in the S6 r2 report §9; not commissioned), then Stage A (register r4 §12 as refined by §14.4). Live private UI BLOCKED (UP-G1, U06); live provisioning BLOCKED (C-PUBLIC-H).

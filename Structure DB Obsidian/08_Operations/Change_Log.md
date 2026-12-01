@@ -899,3 +899,6 @@ Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]], [[Po
 
 ## 2026-12-01 — DPT-PLAN-011 S6
 Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]], [[Post_PR30_Backend_Stack_ADR_r4]], [[Post_PR30_U03_Application_Principal_Contract_r4]] (earlier revisions kept unchanged); register revision 4 appended to [[Post_PR30_Owner_Decision_Register]]; task note S6; S6 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 r2 (formal pass)
+Docs only. In-place completion of the unreviewed pre-instruction candidates [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]], [[Post_PR30_Backend_Stack_ADR_r4]], [[Post_PR30_U03_Application_Principal_Contract_r4]] (S6f changes listed in each "S6 formal map"); register §14 appended to [[Post_PR30_Owner_Decision_Register]]; new [[2026-11-30_DPT-PLAN-011_S4_Review_r1_SANITIZED]], [[2026-11-30_DPT-PLAN-011_S5_Delta_Review_SANITIZED]], [[2026-12-01_DPT-PLAN-011_S6_r2_Report]] and its summary; task note S6 r2. Earlier revisions, the pre-instruction S6 report and summary, the frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]

@@ -1244,3 +1244,10 @@ S4's local commit is `c62e296` (verified 2026-11-30). No push, PR, install, data
 | 2026-12-01 | DPT-PLAN-011 / S6 | Claude Code (`829b0cf5`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4, task note, S6 report and summary, logs | review-report hashes; predecessor and frozen hashes; section identity; test, rule, gate and link references; validator baseline; `git diff --check` (task note S6) | S5 delta findings addressed in proposed text; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
 
 S5's local commit is `5ebfa5a` (verified 2026-11-30). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S6 r2 (formal pass)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S6 r2 | Claude Code (`374f7fd7`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14), two SANITIZED review records, task note, S6 r2 report and summary, logs | review-original hashes; predecessor, frozen and 9/9 annex hashes; reference and link checks; validator 44 = baseline; sensitive scan 0; `git diff --check` (S6 r2 report §11) | Formal S6 instruction applied: pre-instruction candidates completed in place; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
+
+Start HEAD `ca287ce` (the instruction expected its parent `5ebfa5a`; no reset). No push, PR, install, database, container or runtime action.
