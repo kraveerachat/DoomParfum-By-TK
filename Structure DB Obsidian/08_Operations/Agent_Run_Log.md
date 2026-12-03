@@ -1265,3 +1265,10 @@ Start HEAD `868e3e7`. The IMP-WEB-02 post-merge records (scope B) were prepared 
 | 2026-12-01 | DPT-PLAN-011 / S7 r2 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r5, SUS-1 r6 (new), register r6 (§16), SANITIZED S6 review record, task note, Project_Status, logs, S7 r2 report and summary | S6 review bindings MATCH; frozen and historical bytes; table and reference checks; sensitive scan; validate_docs; `git diff --check` | PROPOSED; pending fresh non-author review | recorded by the next session |
 
 Start HEAD `fcd9215`. No push, PR, install, database, container or runtime action.
+
+## 2026-12-03 — DPT-PLAN-011 / S8 (bounded Part 1 closure)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | DPT-PLAN-011 / S8 | Claude Code (`1735d64a`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r6, SUS-1 r7 (new), register r7 (§17), task note, Project_Status, Backlog, Roadmap, Dependency_Based_Implementation_Roadmap, logs, S8 report and summary | refs and ancestry; candidate and 10/10 frozen hashes; final-review file NOT FOUND (NOT VERIFIED); table, ID, reference, frozen-quote and wiki checks; static walkthroughs (not tests); sensitive scan; validate_docs; `git diff --check` | PROPOSED; A-2/A-3 ACCEPT-DESIGN recorded; pending narrow non-author review | recorded by the next session |
+
+Start HEAD `b6b6445`. No push, PR, install, database, container or runtime action.

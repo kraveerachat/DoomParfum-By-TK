@@ -355,6 +355,17 @@ PR30 offline preview is Owner-merged at4f23cbc858dd818b149674342bfa504e78930088;
 
 All15POST30choices PROPOSED/UNANSWERED; no framework/provider/version selected or implementation started. Preserve Cart, buying sources, manual Ordered, purchase history, physical Collection, Dashboard, deferred spending analytics and future research-assistance roadmap. Source/asset/role/schema/Production permissions remain separate; PR8 stays blocked.
 
+### 2026-12-03 — DPT-PLAN-011 Part 1 current pointer (supersedes the paragraph above for current use; history unchanged)
+
+The statement that all 15 POST30 choices are PROPOSED/UNANSWERED and that no framework or provider is selected is historical (2026-11-17). Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** 11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION (NOT ACCEPTED), and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** the stack ADR revision 4 and Keycloak KC-D1, KC-D3 and KC-D4 are ACCEPT-DESIGN (A-2, A-3; register revision 7 §17). Nothing is installed, provisioned or authorized.
+- **Pending:** the U03 contract revision 6 (A-1) and SUS-1 revision 7 (A-4) wait for a narrow non-author delta review.
+- **Still blocked:** U06 actual enqueue, U07 UP-G1, live provisioning (C-PUBLIC-H) and every P30 unit's implementation.
+
+Current per-unit status: the S8 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]]; unit ordering: [[Dependency_Based_Implementation_Roadmap]] and the frozen [[Post_PR30_Dependency_and_Gate_Map]].
+
 ## 2026-11-26 — Mock frontend V1.1 sequence
 
 V1 merged (PR #36). Next for the mock frontend: [[DPT-PLAN-013_Frontend_V1_1_Design_Upgrade]] merged by the Owner, then one implementation task with checkpoints CP0 to CP5. Independent of the matching, database, PR #8 and U01 sequences, and it unlocks none of them.

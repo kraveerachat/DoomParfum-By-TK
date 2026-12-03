@@ -908,3 +908,6 @@ Docs only. Register revision 5 appended to [[Post_PR30_Owner_Decision_Register]]
 
 ## 2026-12-01 — DPT-PLAN-011 S7 r2
 Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r5]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r6]] (U03 r4, SUS-1 r5 and every earlier revision unchanged; stack ADR r4 retained); register revision 6 §16 appended to [[Post_PR30_Owner_Decision_Register]]; [[2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED]]; task-note S7 r2 section and six matrix rows; one Project_Status entry; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]], [[2026-12-01_DPT-PLAN-011_S7_r2_Summary]].
+
+## 2026-12-03 — DPT-PLAN-011 S8
+Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r6]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r7]] (U03 r5, SUS-1 r6 and every earlier revision unchanged; stack ADR r4 retained); register revision 7 §17 appended to [[Post_PR30_Owner_Decision_Register]]; task-note S8 section and five matrix rows; current-status corrections in [[Backlog]] (DPT-PLAN-011 row), [[Roadmap]] (dated pointer) and [[Dependency_Based_Implementation_Roadmap]] (additive line); one Project_Status entry; [[2026-12-03_DPT-PLAN-011_S8_Report]], [[2026-12-03_DPT-PLAN-011_S8_Summary]].

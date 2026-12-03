@@ -12,6 +12,19 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-03 — DPT-PLAN-011 S8: bounded Part 1 closure (author side)
+
+Supersedes the candidate and Stage A statements of the S7 r2 entry below, which stays as history.
+
+- **Final review:** the Part 1 final review's file was not available, so its binding is NOT VERIFIED. Its stated findings were corrected: G1 (SUS terminal-state rules), G2 (bootstrap verification and the repeated-fence anchor) and G3 (start-with-tombstone transition and callback revocation authority).
+- **Candidates (PROPOSED, local only):** **U03 r6** `a2cb8539…2a69` and **SUS-1 r7** `c163c057…41f3`.
+- **Owner design-only decisions:** **A-2 ACCEPT-DESIGN** (stack ADR r4 `4ba92094…e380`, unchanged) and **A-3 ACCEPT-DESIGN** (Keycloak KC-D1, KC-D3, KC-D4), recorded in register r7 §17. Operational and implementation authorization: NONE.
+- **Pending:** A-1, A-4 and the APP-03 disposition (REQUEST-REVISION). DATA-01, DATA-04 and SEQ-01 stay UNANSWERED in U01 BatchA.
+- **Still blocked:** C-PUBLIC-H, U06 actual enqueue and UP-G1.
+- **Next:** a narrow non-author delta review (prepared, not commissioned).
+
+[[2026-12-03_DPT-PLAN-011_S8_Report]]
+
 ## 2026-12-01 — DPT-PLAN-011 S7 r2: application corrections from the verified S6 review
 
 Supersedes the candidate and S6-audit statements of the S7 entry below, which stay as history. The S6 review was re-supplied and both bindings **VERIFIED**. Its four correction groups are applied in **U03 r5** `391d0acb…279b` and **SUS-1 r6** `abdf39c9…32e4` (PROPOSED, local only). Stack ADR r4 `4ba92094…e380` is retained, and register revision 6 §16 refines Stage A. Decisions are unchanged (11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION, DATA-01/DATA-04/SEQ-01 UNANSWERED). Next: a fresh non-author final review (prepared, not commissioned), then Stage A. C-PUBLIC-H, U06 real enqueue and UP-G1 stay BLOCKED. [[2026-12-01_DPT-PLAN-011_S7_r2_Report]]

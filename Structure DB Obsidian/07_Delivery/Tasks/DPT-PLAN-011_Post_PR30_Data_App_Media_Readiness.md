@@ -49,7 +49,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | S6 | 2026-12-01: S5 delta-review intake (both review reports VERIFIED); targeted corrections in SUS-1 revision 5, stack ADR revision 4, U03 contract revision 4; register revision 4 | Pre-instruction pass; LOCAL_ONLY (`ca287ce`); candidate drafts superseded by S6 r2 | Section "Session 2026-12-01 S6" below; [[2026-12-01_DPT-PLAN-011_S6_Report]] |
 | S6 r2 | 2026-12-01: formal S6 instruction ("Bounded Delta Review Closure"); gap audit and in-place completion of SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14); SANITIZED S4/S5 review records | PROPOSED; LOCAL_ONLY (`868e3e7`) | Section "Session 2026-12-01 S6 r2" below; [[2026-12-01_DPT-PLAN-011_S6_r2_Report]] |
 | S7 | 2026-12-01: integrated Part 1 completion. Batch 1 (S6 audit corrections) STOPPED: audit file not received; Batch 2: five Data/Media ACCEPT-DESIGN rows recorded (register r5 §15); Batch 3: status reconciliation, Part 1 completion matrix, delivery scopes | PARTIAL (Batch 1 BLOCKED); LOCAL_ONLY (`fcd9215`) | Section "Session 2026-12-01 S7" below; [[2026-12-01_DPT-PLAN-011_S7_Report]] |
-| S7 r2 | 2026-12-01: S7 Batch 1 resumed with the re-supplied S6 review (both bindings VERIFIED); SUS-1 revision 6 and U03 revision 5; stack ADR revision 4 retained; register revision 6 (§16); SANITIZED S6 review record; updated final-review handoff | PROPOSED; LOCAL_ONLY | Section "Session 2026-12-01 S7 r2" below; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]] |
+| S7 r2 | 2026-12-01: S7 Batch 1 resumed with the re-supplied S6 review (both bindings VERIFIED); SUS-1 revision 6 and U03 revision 5; stack ADR revision 4 retained; register revision 6 (§16); SANITIZED S6 review record; updated final-review handoff | PROPOSED; LOCAL_ONLY (`b6b6445`) | Section "Session 2026-12-01 S7 r2" below; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]] |
+| S8 | 2026-12-03: bounded Part 1 closure: final-review findings G1 to G3 corrected in U03 revision 6 and SUS-1 revision 7 (review file NOT VERIFIED); Owner A-2 and A-3 ACCEPT-DESIGN recorded (register revision 7 §17); Backlog and Roadmap current pointers; narrow delta-review handoff | PROPOSED; LOCAL_ONLY | Section "Session 2026-12-03 S8" below; [[2026-12-03_DPT-PLAN-011_S8_Report]] |
 
 ## Remaining / next action
 
@@ -293,10 +294,10 @@ Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending fin
 | ID | Verified status | Completed work | Remaining exact decision | Blocking gate / owner | Unit | Scope | Evidence | Class |
 |---|---|---|---|---|---|---|---|---|
 | APP-01, -02, -04, -05, -06, -07 | ACCEPT-DESIGN | Recorded (register r1 §2) | None at design level | — | U03, U05, U06, U07 | A | Register §2, §15.5 | COMPLETE |
-| APP-03 / SUS-1 r6 | REQUEST-REVISION; NOT ACCEPTED; *(S7 r2)* r6 `abdf39c9…32e4` | r2–r6 prepared; S6 groups G3, G4 and the SUS side of G1 corrected (S7 r2) | Fresh non-author review of r6, then the APP-03 disposition and A-4 | Reviewer → Owner | U07 (U03 parts) | A | S7 r2 report; register §16 | REVIEW |
-| POST30-U03-CONTRACT-1 r5 | PROPOSED *(S7 r2)* `391d0acb…279b` | r1–r5 prepared; S6 groups G1, G2 and the U03 sides of G3 and G4 corrected (S7 r2) | Fresh non-author review of r5, then A-1 | Reviewer → Owner | U03 | A | S7 r2 report; register §16 | REVIEW |
-| POST30-STACK-ADR-1 r4 | PROPOSED `4ba92094…e380` (retained in S7 r2: no normative change needed) | r1–r4 prepared | Non-author review, then A-2 | Reviewer → Owner | U03, U06 | A | S6 r2 report §4; register §16.3 | REVIEW |
-| Stage A (A-1 to A-4) | Pending | Gate list recorded (register §12, §14.4; *(S7 r2)* refined in §16.4 for U03 r5 and SUS-1 r6) | Exact acceptance of U03 r5, ADR r4, KC-D1/D3/D4, N-5/N-6 with AT-20 and PV-27 | Owner, after review | U03 | A | Register §16.4 | OWNER |
+| APP-03 / SUS-1 r6 *(S8: r7)* | REQUEST-REVISION; NOT ACCEPTED; *(S7 r2)* r6 `abdf39c9…32e4`; *(S8)* r7 `c163c057…41f3` | r2–r6 prepared; S6 groups G3, G4 and the SUS side of G1 corrected (S7 r2); *(S8)* final-review G1 (§11 rules 2 and 4) and G3 (AT-06, AT-20 T2a) corrected | *(S8)* Narrow non-author delta review of r7, then the APP-03 disposition and A-4 | Reviewer → Owner | U07 (U03 parts) | A | S8 report; register §17 | REVIEW |
+| POST30-U03-CONTRACT-1 r5 *(S8: r6)* | PROPOSED *(S7 r2)* `391d0acb…279b`; *(S8)* r6 `a2cb8539…2a69` | r1–r5 prepared; S6 groups G1, G2 and the U03 sides of G3 and G4 corrected (S7 r2); *(S8)* final-review G1, G2 (bootstrap promotion, repeated-fence anchor) and the U03 side of G3 corrected | *(S8)* Narrow non-author delta review of r6, then A-1 | Reviewer → Owner | U03 | A | S8 report; register §17 | REVIEW |
+| POST30-STACK-ADR-1 r4 | PROPOSED `4ba92094…e380` (retained in S7 r2: no normative change needed); *(S8)* **ACCEPT-DESIGN** (A-2), unchanged | r1–r4 prepared | *(S8)* None at design level; B-2 re-verification and B-3 H1 demonstration stay with Stage B | — | U03, U06 | A | Register §17.3, §17.4 | COMPLETE |
+| Stage A (A-1 to A-4) | Pending; *(S8)* A-2 and A-3 ACCEPT-DESIGN; A-1 and A-4 pending | Gate list recorded (register §12, §14.4; *(S7 r2)* refined in §16.4 for U03 r5 and SUS-1 r6; *(S8)* §17.8 for U03 r6 and SUS-1 r7) | *(S8)* Exact acceptance of U03 r6 (A-1) and N-5/N-6 with AT-20 (incl. T2a), AT-06 and PV-27 in SUS-1 r7 (A-4) | Owner, after review | U03 | A | Register §17.8 | OWNER |
 | Stage B (B-1 to B-3) | Not authorized | Templates in U03 r4 §13 | Disposable U03 implementation authorization; pin/advisory re-verification; H1 demonstration | Owner | U03 | Later task | Register §12 | LATER |
 | Stage C (C-PG, C-REVAL, C-PUBLIC-H, D-KC-C, D-TLS, C-PROV) | Not authorized; C-PUBLIC-H BLOCKED | Requirements stated | Each its own operational authorization; C-PUBLIC-H needs a separately reviewed hardening migration | Owner + operator | U03 (live) | Later task | Register §12 | EXTERNAL |
 | U06 controlled enqueue | BLOCKED / NOT DEMONSTRATED | Requirement stated | Demonstration in the real path | Later implementation | U06 | Later task | Register §12 D | LATER |
@@ -307,7 +308,7 @@ Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending fin
 | Human field dispositions | 43 DEFER / 3 UNKNOWN / 0 ACCEPT | Preserved | Per-claim human review under DATA-01 | DATA-01 | U01 | — | Canonical-field annex | EXTERNAL |
 | P30-U01 (prereq: none) | PROPOSED / IMPLEMENTATION BLOCKED | Packet rows | DATA-01, DATA-04 | U01 BatchA | U01 | — | Dependency model | EXTERNAL |
 | P30-U02 (U01) | Same | DATA-02/03/05 design | U01; checklist register §15.7 | DATA-01 | U02 | — | Dependency model | EXTERNAL |
-| P30-U03 (none; independent of U01 and APP-03) | Same; *(S7 r2)* contract r5 awaiting review | Contract r1–r5 | Review; Stage A; B-1 | Reviewer, Owner | U03 | A | U03 r5 | REVIEW |
+| P30-U03 (none; independent of U01 and APP-03) | Same; *(S7 r2)* contract r5 awaiting review; *(S8)* contract r6 awaiting the narrow review; stack and KC-D1/D3/D4 ACCEPT-DESIGN | Contract r1–r6 | Review; A-1; B-1 | Reviewer, Owner | U03 | A | U03 r6 | REVIEW |
 | P30-U04 (U01, U02, U03) | Same | — | Upstream contracts; M1–M5 task | Upstream | U04 | — | Dependency model | LATER |
 | P30-U05 (U03, U04) | Same | APP-05 design | Upstream; U05 grants and policies | Upstream | U05 | — | Dependency model | LATER |
 | P30-U06 (U05) | Same | APP-06 design | Upstream; controlled enqueue | Upstream | U06 | — | Dependency model | LATER |
@@ -373,3 +374,43 @@ Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending fin
 **Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session.
 
 **Next action:** the Owner commissions the fresh non-author final review (S7 r2 report §8); then Stage A.
+
+## Session 2026-12-03 S8 — bounded Part 1 closure
+
+- **Session:** Claude Code `1735d64a-7d7f-4637-a596-f79f0a1387dd`, `claude-opus-5-5` (author work, not review). 2026-12-03 (Asia/Bangkok).
+- **Instruction:** "DoomParfum By TK — DPT-PLAN-011 S8: Bounded Part 1 Closure" (provisional chat instruction; register r7 §17.1). It covers the G1 to G3 corrections, the Backlog and Roadmap pointers, the A-2/A-3 recording, the successors, the narrow handoff and one local checkpoint.
+- **Start state:** HEAD `b6b64452ad1b677140c2cf69ab89097a35940db4` (the S7 r2 commit), clean; `origin/main` `a926385` (ancestor); scope B `25b4bdd` and scope C `a19257a` unchanged; no remote branch, no PR; PR #8 Draft and unchanged.
+- **Bindings:** U03 r5, SUS-1 r6, stack ADR r4 and register r6 MATCH; frozen packet and 9 annexes 10/10 at HEAD, at `origin/main` and in the working tree.
+- **Part 1 final review:** expected 14585 B `7ecbbf00…aa26`. **NOT FOUND** at the expected location: ORIGINAL_FINAL_REVIEW_NOT_VERIFIED. Provenance as reported: fresh Codex session, GPT-6 family, non-author, no S4–S6 participation, no session ID supplied. Not G-IND. The corrections use the findings stated in the instruction.
+
+**Work performed:**
+- **G1:** SUS-1 r7 §11 rules 2 and 4, LO-02 and LO-03; U03 r6 T-1, O-PUB, PH-10, P-13 and P-14.
+- **G2:** U03 r6 bootstrap verification, atomic promotion and ordinary admission (§5A item 5, §7.4), and the R7 window anchored at the latest effective `NOLOGIN`. Also R-k, R-l, R-n, R-o to R-q, §8 and E18.
+- **G3:** SUS-1 r7 AT-06, AT-11 (e), AT-16 and AT-20 (rules (c) and (d), rows T2a and T3); U03 r6 A-2, A-11, A-17 and A-18.
+- **Tests (SPECIFIED / NOT RUN):** U03-T33, T37, T44, T45, T47 and APP03-T53, T56, T69, T71, T78 amended.
+- **Decisions:** register r7 §17 records the A-2 and A-3 ACCEPT-DESIGN after a binding and semantic check (MATCH).
+- **Status records:** the Backlog row was corrected in place with a dated note; the Roadmap got a dated pointer and the dependency roadmap an additive line; five matrix rows were updated (above); the narrow delta-review handoff is in the S8 report §9.
+
+**Candidates:**
+
+| Candidate | File | SHA-256 (LF) | Bytes |
+|---|---|---|---|
+| POST30-U03-CONTRACT-1 revision 6 (PROPOSED) | [[Post_PR30_U03_Application_Principal_Contract_r6]] | `a2cb85391b4cb638a76d046d474e97f161aabcca481dc48d35ac74728fd22a69` | 169394 |
+| POST30-APP03-SUS-1 revision 7 (PROPOSED) | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r7]] | `c163c05777eb59e00ce9691967369823583a470f64389d297522b65d23d241f3` | 173320 |
+| POST30-STACK-ADR-1 revision 4 (retained; A-2 ACCEPT-DESIGN) | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | 59340 |
+| Owner decision register revision 7 | [[Post_PR30_Owner_Decision_Register]] | `448c534e7040a72904185612155f4c5e24908f96a68e906f70f3181c0a38d019` | 74582 |
+
+**Part 1 status:** the 31 rows are kept. Class totals are COMPLETE 6, REVIEW 3, OWNER 2, EXTERNAL 7, LATER 12, EXCLUDED 1; the stack ADR row moved REVIEW → COMPLETE. Decisions: packet rows 11 ACCEPT-DESIGN / 1 REQUEST-REVISION (APP-03) / 3 UNANSWERED (DATA-01, DATA-04, SEQ-01 in U01 BatchA); Stage A: A-2 and A-3 ACCEPT-DESIGN, A-1 and A-4 pending. The protected gates are unchanged: C-PUBLIC-H BLOCKED; U06 actual enqueue BLOCKED / NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; G-IND NOT SATISFIED; Q-F PENDING; U01 0/169.
+
+**Tests & evidence (static only):** S8 report §12.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-03_DPT-PLAN-011_S8_Report.md` | S8 | `833bcd139871539ab17dc93b92e86a1af4a27cba68210d0d48ac0ce301fff1a3` (27214 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-03_DPT-PLAN-011_S8_Summary.md` | S8 | `2efc9158250972834dbdee20ed82ddbffda36f4f50bd64fb0bab169cf6a70ff6` (1695 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session.
+
+**Next action:** the Owner commissions the narrow non-author delta review (S8 report §9). Then come A-1, A-4 and the APP-03 disposition, and the publication authority for scopes A and B.
