@@ -12,6 +12,20 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-04 — DPT-PLAN-011 S9: consolidated Part 1 closure and delivery preparation (author side)
+
+Supersedes the candidate and next-action statements of the S8 entry below, which stays as history.
+
+- **Reviews:** the S8 focused review (10361 B) and, later, the Part 1 final review (14585 B) are both VERIFIED by hash. The S8 entry's NOT VERIFIED statement is historical.
+- **Candidates (PROPOSED, local only):** **U03 r7** `af867de6…b076` and **SUS-1 r8** `e6f613a1…8b62`; they correct the S8 focused review's G1 (T-4 against the live-record rule), G2 (one R7 window rule, W-R7) and G3 (complete AT-20: evaluation order, missing evidence, start effects, provider denial), and bring the stack decision status up to date. Stack ADR r4 unchanged; G4 unchanged.
+- **Decisions:** none new. A-2 and A-3 stay ACCEPT-DESIGN. Proposed, unanswered texts for A-1, A-4 and APP-03 are in register r8 §18.5. Packet rows 11 / 1 / 3.
+- **Delivery preparation:** Scope A and Scope B Draft PR titles and bodies are prepared but not published; publication needs fresh Owner authority and an authorized publishing identity.
+- **Validator erratum:** the committed S8 checkpoint shows 62 diagnostics, not 60; S8 added 2 (register r8 §18.6).
+- **Still blocked:** C-PUBLIC-H, U06 actual enqueue, UP-G1; G-IND NOT SATISFIED; U01 0/169.
+- **Next:** a focused independent review of the two new hashes (S9 report §8), then A-1, A-4 and APP-03.
+
+[[2026-12-04_DPT-PLAN-011_S9_Report]]
+
 ## 2026-12-03 — DPT-PLAN-011 S8: bounded Part 1 closure (author side)
 
 Supersedes the candidate and Stage A statements of the S7 r2 entry below, which stays as history.

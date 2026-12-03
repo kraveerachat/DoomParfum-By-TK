@@ -3,18 +3,18 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 7
+register_revision: 8
 owner: human-owner
-updated: 2026-12-03
+updated: 2026-12-04
 timezone: Asia/Bangkok
 tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 7)
+# POST30-ODP-1 — Owner decision register (current: register revision 8)
 
 > [!NOTE]
-> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`.
+> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**).
 
 > [!IMPORTANT]
 > **A record of Owner decisions, separate from the frozen packet.** [[Post_PR30_Owner_Decision_Packet]] (POST30-ODP-1 revision 1) and its nine normative annexes are frozen and unchanged; their text still reads "PROPOSED / UNANSWERED" because it records the proposal as reviewed. This register records what the Owner decided afterwards. Where the two differ, the packet is the proposal history and this register is the decision record. No signature or authenticated authorization artifact exists for these decisions; none is claimed.
@@ -178,6 +178,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 5 | 2026-12-01 | S7: Owner design-only dispositions ACCEPT-DESIGN for DATA-02, DATA-03, DATA-05, MEDIA-01 and MEDIA-02 (§15); label reconciliation with the canonical-field annex; current 15-row status (11 ACCEPT-DESIGN, 1 REQUEST-REVISION, 3 UNANSWERED); S6 audit not received, integrity NOT VERIFIED |
 | 6 | 2026-12-01 | S7 Batch 1 (§16): the re-supplied S6 review VERIFIED (both bindings); SUS-1 revision 6 and U03 revision 5 prepared (PROPOSED); stack ADR revision 4 retained; Stage A refined. No new Owner decision; no packet row changes status (11 / 1 / 3) |
 | 7 | 2026-12-03 | S8 (§17): Part 1 final review intake (original NOT VERIFIED: file not available); Owner design-only ACCEPT-DESIGN for Stage A **A-2** (POST30-STACK-ADR-1 revision 4) and **A-3** (KC-D1, KC-D3, KC-D4); U03 revision 6 and SUS-1 revision 7 prepared (PROPOSED); A-1 and A-4 pending. No packet row changes status (11 / 1 / 3); A-2 and A-3 are contract-level Stage A decisions, not packet rows |
+| 8 | 2026-12-04 | S9 (§18): the S8 focused review VERIFIED (10361 B, `5da9117c…3bb`) and the Part 1 final review VERIFIED later (14585 B, `7ecbbf00…aa26`); U03 revision 7 and SUS-1 revision 8 prepared (PROPOSED); stack ADR revision 4 retained; proposed texts for A-1, A-4 and APP-03 (not answers). No Owner decision recorded; packet rows unchanged (11 / 1 / 3) |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -797,3 +798,90 @@ U03 revision 5 and SUS-1 revision 6 are unchanged in their own files. G4 is not 
 | A-4 | Confirmation of N-6 and review of N-5 in POST30-APP03-SUS-1 **revision 7** at its S8 hash (N-5 and N-6 unchanged), together with AT-20 (including T2a), AT-06 (r7) and PV-27 | Pending the corrected-contract review; then the APP-03 disposition |
 
 §12 B, C and D are unchanged, including §16.4's C-PROV addition. Protected gates: C-PUBLIC-H **BLOCKED** for live provisioning; U06 actual enqueue **BLOCKED / NOT DEMONSTRATED**; U07 UP-G1 **BLOCKED**; LR-08-B pending; T2 operator-only. A-1 and A-4 wait for the narrow delta review prepared in the S8 report (not commissioned).
+
+## 18. Register revision 8 — DPT-PLAN-011 S9: S8 focused review intake, corrected candidates and proposed remaining decision texts (appended 2026-12-04)
+
+§1 to §17 are unchanged. §17.2's **ORIGINAL_FINAL_REVIEW_NOT_VERIFIED** stays as the S8 author's historical intake record; §18.2 adds the later verification as new evidence.
+
+### 18.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Channel | Owner instruction "DoomParfum By TK — S9 Consolidated Part 1 Closure and Delivery Preparation", submitted through the agent chat on 2026-12-04 (Asia/Bangkok, session date). Under the project's rules a chat message is a provisional workflow instruction, not authenticated authority |
+| Owner decisions in this revision | **None.** A-2 and A-3 stay exactly as §17.3 records them and are not repeated |
+| Recorded by | Claude Code session `1735d64a-7d7f-4637-a596-f79f0a1387dd` (Claude Opus 5.5), S9, continuing the S8 session. Author work, not review |
+| Start state | Branch HEAD `aecc07a9c21d28eeefca00564a3cceac31c01947`, clean, parent `b6b64452ad1b677140c2cf69ab89097a35940db4`; base and `origin/main` `a926385dee376cb3172ce756cbe16e77dfc589ad`; frontend follow-up `25b4bdd` and security `a19257a` unchanged; the remote holds neither delivery branch; the only open PR is #8 (Draft, unrelated) |
+
+### 18.2 Review evidence intake
+
+| Report | Expected binding (canonical body, UTF-8, LF, one terminal LF, excluding the integrity footer) | Observed by the S9 author (2026-12-04) | Integrity |
+|---|---|---|---|
+| S8 focused review of `aecc07a` | 10361 bytes, SHA-256 `5da9117caaccea531985b0631cbdfd01f417e0193f09d48dd61232fb709cd3bb` | The supplied attachment and the copy at the Owner's stated input location (path not published) are byte-identical and match | **VERIFIED** |
+| Part 1 final review (the report §17.2 could not find) | 14585 bytes, SHA-256 `7ecbbf005a88bc7fdc8c70c9fdb65b1a5870c085a839596f121efcaa7578aa26` | Now present at the Owner's stated input location and matching | **VERIFIED later**: by the S8 reviewer and again by the S9 author |
+
+| Item | Value |
+|---|---|
+| Reviewer of the S8 focused review | An isolated Codex reviewer identified as `/root/s8_fresh_reviewer`, commissioned with no inherited conversation; author of none of the candidates; no part in S4 to S8; reported as satisfying the S8 §9 clean-session requirements. Its exact serving model and separate session UUID were unavailable; none is recorded or invented |
+| Coordination | The continuing parent chat session coordinated and summarized the findings; it had also performed the preceding Part 1 review. This qualification is kept; no stronger provenance is claimed |
+| Classification | A focused non-author review of application contracts. **Not** DPT-GATE-012 / U01 G-IND |
+| Custody | Both originals stay outside the repository, with the Owner. This session did not verify any private-vault retention (**PRIVATE_RETENTION_NOT_VERIFIED**). Only this sanitized summary, with hashes, is in the repository; no local path, reviewer chat text or raw report is copied |
+| Sanitized findings | G1 MEDIUM, partially resolved (U03 §5B T-4 against the cancellation row and O-PUB P3). G2 partially resolved (R7, E18 and U03-T45 kept R1 (a) timing; two equality boundaries; the restart row omitted the repeated R7). G3 MEDIUM, partially resolved (missing or unmatched callback evidence and overlapping admission rows; start session and cookie effects and refused starts; provider denial before T3). G4 preserved. Current-status contradictions MEDIUM (U03 preamble, §4 PR-2, PR-4; SUS AT-G1). Validator totals 58, 60 and 62 (§18.6) |
+| Verdicts in the review | U03 r6 / A-1 **BLOCKED**; SUS-1 r7 / A-4 **BLOCKED**; stack ADR r4 **ACCEPT-DESIGN as recorded**; Scope A **BLOCKED** pending corrections, evidence reconciliation, successor review, A-1, A-4 and APP-03; Scope B **CONDITIONAL** (docs-only readiness at the unchanged head, subject to fresh publication authority and an authorized publishing identity) |
+
+### 18.3 Corrected candidates (PROPOSED, not accepted)
+
+| Candidate | File | Corrected findings | Git LF bytes, SHA-256 |
+|---|---|---|---|
+| POST30-U03-CONTRACT-1 revision 7 | [[Post_PR30_U03_Application_Principal_Contract_r7]] | G1 (T-4, O-PUB, PH-10, P-13, P-15), G2 (W-R7 and its references, R-r), G3 U03 side (A-18 to A-20), current decision status (§4 PR-2, PR-4) | 186912 bytes, `af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076` |
+| POST30-APP03-SUS-1 revision 8 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]] | G3 (AT-05, AT-06, AT-08, AT-11, AT-14, AT-20 rules (f), (g), rows T0, T14 and amended rows), G1 oracle alignment (APP03-T56), current decision status (AT-G1) | 189043 bytes, `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62` |
+| POST30-STACK-ADR-1 revision 4 | [[Post_PR30_Backend_Stack_ADR_r4]] | None; retained unchanged; A-2 ACCEPT-DESIGN | 59340 bytes, `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` |
+
+U03 revisions 1 to 6 and SUS-1 revisions 1 to 7 are unchanged in their own files. G4 is not reopened. No frozen amendment is made or needed. Every rule and test in the candidates is **SPECIFIED / NOT RUN**.
+
+### 18.4 Decision status (no change in this revision)
+
+| Item | State |
+|---|---|
+| A-1 (POST30-U03-CONTRACT-1) | Pending a focused independent review of **revision 7** at the §18.3 hash, then the Owner's exact disposition |
+| A-2 (POST30-STACK-ADR-1 revision 4) | **ACCEPT-DESIGN** (§17.3); implementation conditions B-1, B-2 (including the non-FIPS check) and B-3 remain |
+| A-3 (KC-D1, KC-D3, KC-D4) | **ACCEPT-DESIGN** (§17.3); digest re-verification and D-KC-C remain |
+| A-4 (N-5 and N-6 of POST30-APP03-SUS-1, with AT-20, AT-06 and PV-27) | Pending a focused independent review of **revision 8** at the §18.3 hash, then the Owner's exact disposition |
+| APP-03 | **REQUEST-REVISION / NOT ACCEPTED**; a separate disposition after A-4 |
+| DATA-01, DATA-04, SEQ-01 | **UNANSWERED**, inside U01 BatchA |
+
+Packet-row counts are unchanged: **11 ACCEPT-DESIGN** (APP-01, APP-02, APP-04 to APP-07, DATA-02, DATA-03, DATA-05, MEDIA-01, MEDIA-02), **1 REQUEST-REVISION** (APP-03), **3 UNANSWERED** (DATA-01, DATA-04, SEQ-01). A-1 to A-4 are Stage A contract-level items, not packet rows.
+
+### 18.5 Proposed Owner decision texts — NOT answers
+
+These are proposed texts for the Owner to use, change or reject. None is an Owner decision, and none should be submitted before the focused review of §18.3's hashes has reported.
+
+**A-1 (proposed):**
+
+> Decision A-1. Contract: POST30-U03-CONTRACT-1 revision 7, SHA-256 af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076. Disposition: <ACCEPT-DESIGN / REQUEST-REVISION / DEFER>. Basis: the focused independent review of this exact hash, report SHA-256 <value>, reviewer <identity and independence statement>. Scope if accepted: the whole contract as design, including the §14 exact values, §5A (currency fence items 1 to 5, W-R7, R1 to R8), §5B T-1 to T-6 and O-PUB, §5C PH-1 to PH-12, §5E I-PUB, I-ROT, I-AUTH and I-ADM, §6A and §6B. Not authorized by this decision: implementation (B-1), any migration, provisioning (PR-6), live revalidation (PR-7), the PostgreSQL upgrade (PR-8), any C-PROV operator procedure, or live provisioning while C-PUBLIC-H is BLOCKED. Operational / implementation authorization: NONE. Date/time and Owner reference: <Owner supplied>.
+
+**A-4 (proposed):**
+
+> Decision A-4. Contract: POST30-APP03-SUS-1 revision 8, SHA-256 e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62. N-6 (publication handle as internal service-to-UI metadata, not an envelope field): <CONFIRM / REQUEST-REVISION>. N-5 (immediate invalidation reading): <ACCEPT / REQUEST-REVISION>. Together with AT-20 (rules (a) to (g), rows T0 to T14 including T2a), AT-06 and PV-27: <ACCEPT-DESIGN / REQUEST-REVISION>. Basis: the focused independent review of this exact hash, report SHA-256 <value>. This decision does not decide APP-03. Operational / implementation authorization: NONE. Date/time and Owner reference: <Owner supplied>.
+
+**APP-03 (proposed, separate, after A-4):**
+
+> Packet: POST30-ODP-1, revision 1, SHA-256 e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c. Decision ID: APP-03. Disposition and exact option: <ACCEPT-DESIGN SEPARATE-UI-SERVER with contract POST30-APP03-SUS-1 revision 8 at SHA-256 e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62 / REQUEST-REVISION / DEFER>. Residuals (SUS-1 §16 item 2): the UI server's confidentiality-boundary residual, C5 and LO-07: <accepted / not accepted>. Exact design scope / modifications: <Owner supplied>. Operational / implementation authorization: NONE in this design reply. Date/time and Owner reference: <Owner supplied>.
+
+**Residual implementation gates that none of these texts removes:** U06 actual controlled enqueue **BLOCKED / NOT DEMONSTRATED**; U07 UP-G1 **BLOCKED**; LR-08-B pending; B-1 (disposable U03 implementation authority), B-2 (dependency, digest, lock, advisory, usage and non-FIPS re-verification), B-3 (H1 demonstration); C-PUBLIC-H **BLOCKED** for live provisioning; C-REVAL, D-KC-C, D-TLS and C-PROV; PostgreSQL maintenance (≥ 16.16, PR-8); the N-6 transport binding in U06; T2 operator-only.
+
+**Recommended order:** focused review of both hashes → A-1 and A-4 → APP-03 → separately, any B-stage authority.
+
+### 18.6 Validator erratum for S8 (appended; the S8 report is unchanged)
+
+The S8 report §12 said the documentation validator reported 60 diagnostics, 58 pre-existing plus 2 historical Roadmap `.json` links newly in scope, and that S8 added 0. That is wrong for the committed S8 checkpoint `aecc07a`: the validator reports **62** there (reproduced by the S8 reviewer and by the S9 author). The 2 further diagnostics come from the two `.json` wiki-link examples that the S8 report quoted inside inline code, which the validator scans. So S8 **introduced 2 diagnostics**; its claims that every wiki link resolved and that it added 0 diagnostics are corrected here. Exact-checkpoint totals for S9 are in the S9 report.
+
+### 18.7 Current Stage A list (refines §17.8; earlier text unchanged)
+
+| Ref | Item | State |
+|---|---|---|
+| A-1 | Exact acceptance of POST30-U03-CONTRACT-1 **revision 7** at `af867de6…b076`: everything in §17.8 A-1, plus W-R7, §5B T-4 (r7), PH-10 as the controlling record definition, and §5E P-15, R-r, A-18 to A-20 | Pending the focused review of revision 7 |
+| A-2 | Exact acceptance of POST30-STACK-ADR-1 revision 4 | **ACCEPT-DESIGN** (§17.3) |
+| A-3 | Keycloak KC-D1 (with the critical-advisory clause), KC-D3, KC-D4 | **ACCEPT-DESIGN** (§17.3) |
+| A-4 | Confirmation of N-6 and review of N-5 in POST30-APP03-SUS-1 **revision 8** at `e6f613a1…8b62`, with AT-20 (rules (a) to (g), T0 to T14 including T2a), AT-06 and PV-27 | Pending the focused review of revision 8; then the APP-03 disposition |
+
+§12 B, C and D are unchanged. Protected gates: C-PUBLIC-H **BLOCKED** for live provisioning; U06 actual enqueue **BLOCKED / NOT DEMONSTRATED**; U07 UP-G1 **BLOCKED**; LR-08-B pending; T2 operator-only; G-IND **NOT SATISFIED**; Q-F **PENDING**; U01 BatchA unauthorized; U01 acceptance 0/169.

@@ -355,6 +355,18 @@ PR30 offline preview is Owner-merged at4f23cbc858dd818b149674342bfa504e78930088;
 
 All15POST30choices PROPOSED/UNANSWERED; no framework/provider/version selected or implementation started. Preserve Cart, buying sources, manual Ordered, purchase history, physical Collection, Dashboard, deferred spending analytics and future research-assistance roadmap. Source/asset/role/schema/Production permissions remain separate; PR8 stays blocked.
 
+### 2026-12-04 — DPT-PLAN-011 Part 1 current pointer (supersedes the 2026-12-03 pointer below for current use; history unchanged)
+
+Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** unchanged: 11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION (NOT ACCEPTED), and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** A-2 (stack ADR revision 4) and A-3 (Keycloak KC-D1, KC-D3, KC-D4) ACCEPT-DESIGN, as on 2026-12-03.
+- **Pending:** the U03 contract **revision 7** (A-1) and SUS-1 **revision 8** (A-4) wait for a focused independent review of their exact hashes (register revision 8 §18.3); proposed decision texts are in register revision 8 §18.5.
+- **Delivery:** Scope A (this planning branch) and Scope B (frontend post-merge records) have prepared Draft PR texts; neither is pushed or opened.
+- **Still blocked:** U06 actual enqueue, U07 UP-G1, live provisioning (C-PUBLIC-H) and every P30 unit's implementation.
+
+Current per-unit status: the S9 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]].
+
 ### 2026-12-03 — DPT-PLAN-011 Part 1 current pointer (supersedes the paragraph above for current use; history unchanged)
 
 The statement that all 15 POST30 choices are PROPOSED/UNANSWERED and that no framework or provider is selected is historical (2026-11-17). Current state, local and unpublished on `plan/post30-app-decision-preparation`:

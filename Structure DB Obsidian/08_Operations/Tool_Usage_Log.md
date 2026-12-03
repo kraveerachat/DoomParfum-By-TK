@@ -129,3 +129,6 @@ git (local, one commit); sha256 and Python scripts in the session scratch area (
 
 ## 2026-12-03 — DPT-PLAN-011 S8 tools
 git (rev-parse, status, diff, show, ls-remote read-only, worktree list; one local commit); gh read-only (open PR list, PR #8 state); sha256 and Python scripts in the session scratch area (outside the repository) for the freeze-manifest check, reference updates, table, ID, cross-reference, frozen-quote and wiki checks, and the sensitive scan; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-04 — DPT-PLAN-011 S9 tools
+git (rev-parse, status, diff, show, log, ls-remote read-only; one local commit); gh read-only (open PR list); sha256 and Python scripts in the session scratch area (outside the repository) for review-file and freeze-manifest hashes, table, ID, cross-reference, frozen-quote and wiki checks, the history and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (read-only). No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
