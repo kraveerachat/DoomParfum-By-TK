@@ -12,6 +12,19 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-04 — DPT-PLAN-011 S10: Part 1 final Owner decisions and documentation closeout
+
+Supersedes the decision, candidate and next-action statements of the S9 entry below, which stays as history.
+
+- **Review:** the S9 focused review (18619 B, `d939102b…cc67`) is VERIFIED and imported as a sanitized record. Provenance: non-author, non-isolated (author memory inherited, same model family), not G-IND. Content verdicts: U03 r7 and SUS-1 r8 READY FOR DESIGN ACCEPTANCE; no material contradiction; three LOW wording findings resolved in register r9 §19.4.
+- **Eligibility:** the S9 handoff requires a non-author reviewer (met); isolation and a different model family are stated preferences. The Owner relies on the review as advisory evidence (register r9 §19.3).
+- **Owner decisions (design only):** **A-1** U03 r7 `af867de6…b076` and **A-4** SUS-1 r8 `e6f613a1…8b62` ACCEPT-DESIGN as one coordinated set; **APP-03** ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 r8 (N-1 to N-6 confirmed; confidentiality-boundary, C5 and LO-07 residuals accepted as defined). A-2 and A-3 unchanged. Packet rows **12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED**.
+- **Implementation:** NOT STARTED; no operational or implementation authorization.
+- **Still blocked or open:** B-1 to B-3; C-PUBLIC-H; C-REVAL, D-KC-C, D-TLS, C-PROV; PostgreSQL ≥ 16.16; U05 grants and policies; U06 actual transport NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; SUS-1 §16 items 4 and 5; DATA-01, DATA-04, SEQ-01 in U01 BatchA; G-IND NOT SATISFIED; Q-F PENDING; U01 0/169.
+- **Next:** Owner publication authority and an authorized publishing identity for Scope A and Scope B (proposed instructions in the S10 report).
+
+[[2026-12-04_DPT-PLAN-011_S10_Report]]
+
 ## 2026-12-04 — DPT-PLAN-011 S9: consolidated Part 1 closure and delivery preparation (author side)
 
 Supersedes the candidate and next-action statements of the S8 entry below, which stays as history.

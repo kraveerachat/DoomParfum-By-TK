@@ -132,3 +132,6 @@ git (rev-parse, status, diff, show, ls-remote read-only, worktree list; one loca
 
 ## 2026-12-04 — DPT-PLAN-011 S9 tools
 git (rev-parse, status, diff, show, log, ls-remote read-only; one local commit); gh read-only (open PR list); sha256 and Python scripts in the session scratch area (outside the repository) for review-file and freeze-manifest hashes, table, ID, cross-reference, frozen-quote and wiki checks, the history and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (read-only). No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-04 — DPT-PLAN-011 S10 tools
+git (rev-parse, status, diff, show, log, ls-files, ls-remote, fetch read-only; one local commit); gh read-only (open PR list, PR states); sha256 and Python scripts in the session scratch area (outside the repository) for the review-original and freeze hashes, line-ending-preserving edits, the matrix recount and the history and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (read-only). No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.

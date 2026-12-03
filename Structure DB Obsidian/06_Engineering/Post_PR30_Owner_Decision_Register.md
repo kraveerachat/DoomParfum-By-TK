@@ -3,7 +3,7 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 8
+register_revision: 9
 owner: human-owner
 updated: 2026-12-04
 timezone: Asia/Bangkok
@@ -11,10 +11,10 @@ tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 8)
+# POST30-ODP-1 — Owner decision register (current: register revision 9)
 
 > [!NOTE]
-> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**).
+> Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**). Register revision 9 adds §19 (DPT-PLAN-011 S10: intake of the S9 focused review, the reviewer-eligibility determination, the resolution of its findings F-1 to F-3 in the decision wording, the Owner's coordinated decision set **A-1 and A-4** and the separate **APP-03** disposition) and one history row; §18, including its proposed texts, is unchanged; register revision 8's bytes (SHA-256 `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc`) are preserved at commit `1988e17`.
 
 > [!IMPORTANT]
 > **A record of Owner decisions, separate from the frozen packet.** [[Post_PR30_Owner_Decision_Packet]] (POST30-ODP-1 revision 1) and its nine normative annexes are frozen and unchanged; their text still reads "PROPOSED / UNANSWERED" because it records the proposal as reviewed. This register records what the Owner decided afterwards. Where the two differ, the packet is the proposal history and this register is the decision record. No signature or authenticated authorization artifact exists for these decisions; none is claimed.
@@ -179,6 +179,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 6 | 2026-12-01 | S7 Batch 1 (§16): the re-supplied S6 review VERIFIED (both bindings); SUS-1 revision 6 and U03 revision 5 prepared (PROPOSED); stack ADR revision 4 retained; Stage A refined. No new Owner decision; no packet row changes status (11 / 1 / 3) |
 | 7 | 2026-12-03 | S8 (§17): Part 1 final review intake (original NOT VERIFIED: file not available); Owner design-only ACCEPT-DESIGN for Stage A **A-2** (POST30-STACK-ADR-1 revision 4) and **A-3** (KC-D1, KC-D3, KC-D4); U03 revision 6 and SUS-1 revision 7 prepared (PROPOSED); A-1 and A-4 pending. No packet row changes status (11 / 1 / 3); A-2 and A-3 are contract-level Stage A decisions, not packet rows |
 | 8 | 2026-12-04 | S9 (§18): the S8 focused review VERIFIED (10361 B, `5da9117c…3bb`) and the Part 1 final review VERIFIED later (14585 B, `7ecbbf00…aa26`); U03 revision 7 and SUS-1 revision 8 prepared (PROPOSED); stack ADR revision 4 retained; proposed texts for A-1, A-4 and APP-03 (not answers). No Owner decision recorded; packet rows unchanged (11 / 1 / 3) |
+| 9 | 2026-12-04 | S10 (§19): the S9 focused review VERIFIED (18619 B, `d939102b…cc67`; non-author, non-isolated, not G-IND) and imported as a sanitized record; reviewer eligibility determined (non-author required and met; isolation and a different model family stated preferences); findings F-1 to F-3 resolved in the decision wording; Owner **A-1** and **A-4** ACCEPT-DESIGN as one coordinated set; Owner **APP-03** ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 revision 8. Packet rows now **12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED** |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -885,3 +886,157 @@ The S8 report §12 said the documentation validator reported 60 diagnostics, 58 
 | A-4 | Confirmation of N-6 and review of N-5 in POST30-APP03-SUS-1 **revision 8** at `e6f613a1…8b62`, with AT-20 (rules (a) to (g), T0 to T14 including T2a), AT-06 and PV-27 | Pending the focused review of revision 8; then the APP-03 disposition |
 
 §12 B, C and D are unchanged. Protected gates: C-PUBLIC-H **BLOCKED** for live provisioning; U06 actual enqueue **BLOCKED / NOT DEMONSTRATED**; U07 UP-G1 **BLOCKED**; LR-08-B pending; T2 operator-only; G-IND **NOT SATISFIED**; Q-F **PENDING**; U01 BatchA unauthorized; U01 acceptance 0/169.
+
+## 19. Register revision 9 — DPT-PLAN-011 S10: S9 focused review intake, Owner decisions A-1, A-4 and APP-03 (appended 2026-12-04)
+
+§1 to §18 are unchanged. The proposed texts of §18.5 stay as history; §19.4 records how the review's findings F-1 to F-3 were resolved in the decision wording actually recorded here. No contract is revised: U03 revision 7 and SUS-1 revision 8 are recorded byte-for-byte as reviewed.
+
+### 19.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Channel | Owner instruction "DoomParfum By TK — Part 1 Final Owner Decision and Documentation Closeout", submitted through the agent chat on 2026-12-04 (Asia/Bangkok, session date; the exact time was not supplied and none is recorded). Under the project's rules a chat message is a provisional workflow instruction, not authenticated authority; no signature or authenticated authorization artifact is claimed |
+| Recorded by | Claude Code session `441c2107-3a7a-4117-a162-8ee7509942cc` (`claude-opus-5-5`), DPT-PLAN-011 S10. This session wrote the S9 focused review (§19.2). Here it only records that review and the Owner's decisions: it changes no contract, closes no gate on its own authority and certifies no acceptance. As author of this register revision it is ineligible to review it |
+| Start state | Branch `plan/post30-app-decision-preparation` at `1988e17b5f3a0509e66c9970620b19cabd8033d6`, clean; `origin/main` and the remote `main` both `a926385dee376cb3172ce756cbe16e77dfc589ad` (ancestor); Scope B `25b4bdd` and Scope C `a19257a` unchanged; neither delivery branch on the remote; the only open PR is #8 (Draft, unrelated) |
+| Bindings (Git LF bytes) | U03 revision 7 `af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076` (186912 B); SUS-1 revision 8 `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62` (189043 B); register revision 8 `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc` (86457 B); stack ADR revision 4 `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` (59340 B); POST30-ODP-1 revision 1 `e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c` and its nine annexes 10/10: all **MATCH** |
+
+### 19.2 S9 focused review — intake (sanitized summary)
+
+| Item | Value |
+|---|---|
+| Original | "DPT-PLAN-011 — S9 focused review of `1988e17` (read-only)", 18619 bytes, SHA-256 `d939102bb4f0c37f116ce92ddc030087a7f34dbec76dc5363c70be7b93f1cc67`. **VERIFIED** 2026-12-04 at the input location the Owner's instruction named (not published) |
+| Retention | The original stays outside every repository. **PRIVATE_RETENTION_NOT_VERIFIED:** this session knows no Owner-approved private-vault location, did not search for one and made no copy; the original's present location is session-local and not durable. Custody and backup: **PENDING** (Owner action). `PRIVATE_EVIDENCE_NOT_PUBLISHED` |
+| Reviewer provenance | Model `claude-opus-5-5`; Claude Code session `441c2107-3a7a-4117-a162-8ee7509942cc`, started by `/clear` in the client where the prompt had first been submitted to the S9 author session; **not** a resumed author session; **not** an author of any reviewed candidate; the project's Claude Code auto-memory was inherited and the authors' memory notes were consulted; same model family as the authors. Classification: **NON-AUTHOR / NON-ISOLATED REVIEW**; **not** G-IND; not fully isolated and not fully independent |
+| Sanitized record | [[2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED]] (its own hash is in the S10 report and the task note; it is not the original and does not have the original's hash) |
+| Results (as stated) | Q1 / G1 **RESOLVED**; Q2 / G2 **RESOLVED**; Q3 / G3 transition coverage **RESOLVED**; Q4 / G3 provider denial **RESOLVED**; Q5 / refused starts **compatible with the existing frozen requirements** (existing reading; no policy decision needed); Q6 / A-2 and A-3 **CORRECT**; Q7 / regression **NONE REPORTED**; Q8 / validator **62 diagnostics, set-identical to `aecc07a`** |
+| Content verdicts | U03 revision 7: **READY FOR DESIGN ACCEPTANCE** on content. SUS-1 revision 8: **READY FOR DESIGN ACCEPTANCE** on content. Stack ADR revision 4: ACCEPT-DESIGN as recorded. These content verdicts are separate from the provenance limitation above |
+| Findings | No material contract contradiction. Three LOW findings, all in the proposed texts of §18.5: F-1 (APP-03 text omitted N-1 to N-4), F-2 (A-1 not linked to A-4), F-3 (A-4 scope and basis under-specified). Editorial notes N-a to N-d: not material |
+| Implementation-time verification (carried, not executed) | IV-1: the PostgreSQL premise of U03 §5A W-R7 (post-authentication startup visibility; a reload of `authentication_timeout` during an in-flight authentication) → U03-T45 in the disposable database under B-1 on PostgreSQL ≥ 16.16, and the C-PROV operator procedure before any live use. IV-2: Keycloak behaviour of each AT-14 callback shape → APP03-T78 case 3 and U03-T40 against the synthetic issuer, then SUS-1 AT-G1 runtime verification against a real instance after D-KC-C |
+| Not executed by the reviewer | Any runtime, database or security acceptance test |
+
+### 19.3 Reviewer eligibility determination (controlling language)
+
+| Source | Exact language | Scope |
+|---|---|---|
+| S9 report §8 (the handoff that governs this review) | "**Reviewer eligibility:** a non-author. Ineligible as reviewer of its own work: every Claude Code authoring session of the candidates (`aeca52c3`, `86cba1eb`, `829b0cf5`, `11fe5941`, and this session `1735d64a`). The S8 focused reviewer, which authored nothing, is eligible if the Owner accepts reviewer continuity; a fresh isolated reviewer is the stronger choice. The parent chat that coordinated S8 should not be the sole reviewer. State the exact provenance actually available; do not claim G-IND." | The S9 hashes |
+| S8 report §9 | "Reviewer: a clean session that authored none of SUS-1 r1–r7, STACK-ADR-1 r1–r4, U03 r1–r6, register r1–r7, and did not perform S4, S5, S6, S7, S7 r2 or S8 (…); preferably a different model family." | The S8 hashes; that review was performed by the S8 reviewer (§18.2) |
+| Register revision 8 §18.4 | A-1: "Pending a focused independent review of **revision 7** at the §18.3 hash, then the Owner's exact disposition"; A-4: the same for **revision 8** | The precondition of A-1 and A-4 |
+| DEVELOPMENT_WORKFLOW §2 | "The choice never waives an approval gate, the Owner-only merge, or reviewer independence." | General |
+| DEVELOPMENT_WORKFLOW §6.2.1 | "Independent reviews, security reviews in particular, keep the reviewer's independence and any declared read-only restriction." … "A review report is never automatic security approval. Only a verified Owner decision approves a gate." | General |
+| AGENTS.md §8 | "Never create a self-approving workflow or use automated merge." | General |
+| Frozen POST30-ODP-1 rows | "… still requires accepted exact implementation contract/task, applicable rights, source/data/principal prerequisites, isolated branch, tests, independent review, Draft PR and Human Merge." | Future implementation, not design decisions |
+
+**Determination.** For this S9 application-document review the **mandatory** requirement is that the reviewer is a non-author (S9 §8); it is **met**. Clean isolation ("a fresh isolated reviewer is the stronger choice") and a different model family ("preferably", S8 §9) are **stated preferences** for this review. The S8 §9 "clean session" wording bound the review of the S8 hashes, which the S8 reviewer performed. No clause of AGENTS.md, DEVELOPMENT_WORKFLOW.md, the frozen packet or its annexes makes isolation or a different model family mandatory for an Owner **design** decision. The §18.4 precondition is therefore satisfied **in the sense S9 §8 defines** (a focused non-author review of the exact hashes), with the provenance limitation retained. The workflow is not self-approving: the reviewer authored no candidate and the acceptances below are the Owner's. The Owner relies on the review as **advisory evidence** (instruction §4). This determination waives nothing: every implementation-stage independent review, and DPT-GATE-012 / U01 G-IND, stay required and unchanged.
+
+### 19.4 Resolution of the review's findings F-1 to F-3 (decision wording only)
+
+| Finding | Resolution in this revision |
+|---|---|
+| F-1 — APP-03 completeness | §19.7 confirms N-1 to N-4 individually, in addition to N-5 and N-6 (confirmed in §19.5 and restated in §19.7), so N-1 to N-6 are collectively addressed; SUS-1 §16 items 4 and 5 are stated as open |
+| F-2 — A-1 and A-4 linkage | A-1 and A-4 are recorded as **one coordinated decision set** (§19.5). Acceptance of every U03 clause that depends on SUS-1 is linked to A-4 at the exact SUS-1 revision 8 hash. The linkage concerns design acceptance only: it creates no dependency of the standalone disposable U03 implementation (B-1) on APP-03, U07 or any UI-server implementation; U03 revision 7 §4 ("Not prerequisites for U03: … APP-03 acceptance … U03 tests call the service directly in a disposable environment") is preserved |
+| F-3 — A-4 scope completeness | §19.5 A-4 enumerates N-5, N-6, AT-05, AT-06, AT-08, AT-11, AT-14, AT-20 (rules (a) to (g), rows T0 to T14 including T2a) and PV-27, as their revision 8 text reads, and states the review basis with its provenance limitation |
+
+### 19.5 Owner decision set A-1 and A-4 (coordinated; ACCEPT-DESIGN)
+
+Owner's wording (instruction §8, reproduced):
+
+> **A-1 — ACCEPT-DESIGN.** Accept U03 r7 at exactly: af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076. Accept the reviewed design, including the G1–G3 corrected clauses, specified acceptance-test semantics and the retained bootstrap and provider-cache boundaries. Acceptance of SUS-dependent clauses is linked to A-4 at the exact SUS-1 r8 hash below. This decision does not authorize implementation or live provisioning.
+>
+> **A-4 — ACCEPT-DESIGN.** Accept the reviewed interpretations and contract clauses in SUS-1 r8 at exactly: e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62. Confirm the scope defined in F-3 above. Confirm the reviewed interpretation that a refused start does not terminate an existing valid session. Preserve the existing request-verification, authentication, publication and revocation requirements. This decision does not authorize implementation or demonstrate runtime behavior.
+>
+> Implementation authorization: NONE. Operational authorization: NONE.
+
+Recorded form:
+
+| Item | A-1 | A-4 |
+|---|---|---|
+| Contract and hash | POST30-U03-CONTRACT-1 revision 7, [[Post_PR30_U03_Application_Principal_Contract_r7]], `af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076` | POST30-APP03-SUS-1 revision 8, [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]], `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62` |
+| Disposition | **ACCEPT-DESIGN** | **ACCEPT-DESIGN** |
+| Scope | The reviewed design as a whole, including the §14 exact values; the G1 to G3 corrected clauses (§5B T-4 and O-PUB, §5C PH-10, §5A W-R7 and every clause that refers to it, §5E P-13, P-15, R-k, R-l, R-o, R-r, A-18 to A-20); the acceptance-test semantics of §9 (SPECIFIED / NOT RUN); the retained bootstrap boundary (§5A currency fence item 5, §7.4, R-n, R-p, R-q); and the retained provider-cache boundary (§6B BC-5, BC-7, §14 E16) | N-5 (§20: service side compatible clarification with a runtime evidence gap at U06; UI side a requirement not met, UP-G1 BLOCKED; no timed UI right and no grace) **ACCEPTED**; N-6 (§20: the publication handle is internal service → UI metadata, never an envelope field or browser datum; new implementation binding, the closed DTO unchanged) **CONFIRMED**; AT-05, AT-06, AT-08, AT-11, AT-14, AT-20 (rules (a) to (g), rows T0 to T14 including T2a) and PV-27, as their revision 8 text reads |
+| Confirmed interpretation | — | A refused start (AT-01 `Origin` or `Sec-Fetch-Site`, AT-14, AT-11 (c) or (d), an AT-09 or AT-19 bound, the failed-attempt budget) is decided before any state change and does **not** end or revoke an existing valid session (AT-11 revision 8 "Accepted and refused starts"; AT-20 T0). Compatible with the frozen principal plan: "Login/session-end require exact same-origin/CSRF contract; cookie presence is not proof" and "Rotate on successful authentication and explicit reauthentication; … no session fixation reuse." |
+| Linkage | Every U03 revision 7 clause whose text cites POST30-APP03-SUS-1 revision 8 is accepted as bound to SUS-1 revision 8 at the A-4 hash and stands with A-4 | A-1 and A-4 form one coordinated decision set |
+| Preserved | Implementation (B-1), every migration, provisioning (PR-6), live revalidation (PR-7), the PostgreSQL upgrade (PR-8), every C-PROV operator procedure and live provisioning while C-PUBLIC-H is BLOCKED are **not** authorized | The frozen request-verification, authentication, publication and revocation requirements and SUS-1 §4A, §4B and §11 as written; no runtime behaviour is demonstrated; APP-03 is not decided here (§19.7) |
+| Basis | The S9 focused review (§19.2), report SHA-256 `d939102bb4f0c37f116ce92ddc030087a7f34dbec76dc5363c70be7b93f1cc67`; reviewer Claude Code session `441c2107-3a7a-4117-a162-8ee7509942cc`, `claude-opus-5-5`: NON-AUTHOR / NON-ISOLATED REVIEW (author memory inherited, same model family, not G-IND), relied on by the Owner as advisory evidence (§19.3) | Same |
+| Authorization | Operational / implementation: **NONE** | Operational / implementation: **NONE** |
+| Date/time and Owner reference | The instruction named in §19.1, 2026-12-04 (Asia/Bangkok); exact time not supplied | Same |
+
+**Effectiveness.** Under §19.3 no mandatory acceptance requirement is unmet, so A-1 and A-4 are recorded as **effective design decisions** (ACCEPT-DESIGN), with the provenance limitation of their basis retained.
+
+### 19.6 Consistency checks performed before recording (both decision sets MATCH)
+
+| Check | Result |
+|---|---|
+| Hashes named by the Owner against the committed blobs | U03 revision 7 and SUS-1 revision 8 MATCH; both unchanged by this session |
+| A-1 "retained bootstrap and provider-cache boundaries" | Present and unchanged in revision 7 (S9 review Q7) |
+| A-4 scope against the revision 8 change map | Every §4A clause amended in revision 8 (AT-05, AT-06, AT-08, AT-11, AT-14, AT-20) is in scope, with N-5, N-6 and PV-27 |
+| Refused-start interpretation against the frozen principal plan | Compatible (S9 review Q5; clauses quoted above) |
+| APP-03 against the frozen packet | `SEPARATE-UI-SERVER(new contract)` is a listed APP-03 alternative of POST30-ODP-1; its packet dependencies APP-01, APP-02, APP-05, APP-06 and APP-07 are ACCEPT-DESIGN (§2) |
+| APP-03 against the Owner's earlier direction (§8.2) "Do not accept a weaker pre-publication revocation residual." | Consistent: SUS-1 revision 8 §16 item 2 offers **no** pre-publication window; the UI-side gap is an unmet requirement (UP-03, UP-G1), not a residual |
+| N-1 to N-6 against SUS-1 §20 | None is adopted as a material amendment; no frozen requirement is relaxed |
+
+### 19.7 APP-03 — separate disposition (recorded after A-1 and A-4; ACCEPT-DESIGN)
+
+Owner's wording (instruction §8, reproduced): "SELECT: SEPARATE-UI-SERVER. DISPOSITION: ACCEPT-DESIGN. Candidate: SUS-1 r8, exact SHA-256 stated above. Confirm N-1 through N-6 individually according to their exact reviewed wording in SUS-1 r8. Accept the disclosed confidentiality-boundary, C5 and LO-07 residuals exactly as defined in the reviewed contract. Do not broaden those residuals. Do not accept an unreviewed relaxation of a frozen requirement." Retained by the Owner: SUS-1 §16 items 4 and 5 open; actual U06 controlled transport evidence unmet; UP-G1 BLOCKED / NOT DEMONSTRATED; LR-08-B pending; all later browser, framework and implementation verification.
+
+Recorded in the frozen packet's reply format:
+
+```text
+Packet: POST30-ODP-1
+Revision: 1
+SHA-256: e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c
+Decision ID: APP-03
+Disposition and exact option: ACCEPT-DESIGN, SEPARATE-UI-SERVER(new contract), with contract
+  POST30-APP03-SUS-1 revision 8 at SHA-256 e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62
+Exact design scope / modifications: the whole revision 8 contract as design, with no modification; N-1 to N-6
+  confirmed as their revision 8 section 20 text reads; the section 2 confidentiality-boundary residual, C5 and
+  LO-07 accepted exactly as defined there; no pre-publication window; open items as listed in register
+  revision 9 section 19.7
+Operational / implementation authorization: NONE in this design reply
+Date/time and Owner reference: Owner instruction "DoomParfum By TK - Part 1 Final Owner Decision and
+  Documentation Closeout", 2026-12-04 (Asia/Bangkok); exact time not supplied
+```
+
+**N-1 to N-6 (SUS-1 revision 8 §20), confirmed individually as written:**
+
+| ID | Reviewed reading (summary; the §20 text controls) | Classification in §20 | Owner disposition | Stays open |
+|---|---|---|---|---|
+| N-1 response equivalence | Service level: "identical" means identical except the frozen per-request `request_ref`; UI document level: the §10A oracle (only the CSP nonce and `Date` allowlisted) | Service level: compatible clarification. UI document level: unresolved pending exact implementation evidence; a literal byte-identity reading would be a material amendment and is **not** adopted | **CONFIRMED** | UI-document evidence (T10, T34, SP-03) |
+| N-2 OIDC callback CSRF | Sign-in start and session end are same-origin by `Origin` check; the callback's CSRF contract is the transaction binding (cookie, `state`, PKCE, `nonce`, `iss`) | Compatible clarification | **CONFIRMED** | — |
+| N-3 transaction vs session cookie | The session cookie is unchanged; the transaction cookie (SameSite=Lax, ≤ 300 s, single use, never authorizes a read) implements the frozen login-flow lifetime and single-use rule | Compatible clarification; browser behaviour is implementation evidence (T24) | **CONFIRMED** | Browser evidence (AT-07, T24) |
+| N-4 separate Next.js server | "Not required" is not "forbidden"; the packet offers `SEPARATE-UI-SERVER(new contract)`; the UI server holds no authority and has no privileged fallback | Compatible clarification (packet-defined alternative) | **CONFIRMED** (selected by this decision) | — |
+| N-5 revocation | As accepted in A-4 (§19.5) | Service side compatible clarification plus a runtime evidence gap (U06); UI side requirement not met, BLOCKED (UP-G1) | **CONFIRMED** (A-4) | U06 controlled enqueue; UP-G1 |
+| N-6 publication handle | As confirmed in A-4 (§19.5) | New implementation binding (closed DTO unchanged) | **CONFIRMED** (A-4) | U06 transport binding of the handle |
+
+**Residuals accepted exactly as defined (not broadened):**
+- **§2 trust statement (confidentiality boundary):** "Compromise of the UI server can therefore expose the private data of sessions passing through it while compromised, and that is a residual risk the Owner accepts or rejects with this option. It cannot widen any session's scope, because the service and the database check every call."
+- **C5 (§11; LO-04):** after bytes were handed off they "Cannot be recalled (frozen: "cannot retract bytes already sent"); content already displayed or captured stays (LO-06)". LO-04: "Only C5 … Invalidation is immediate at the authority; no bounded wait or grace precedes it."
+- **LO-07:** "**Service unreachable during logout.** The UI server still clears the session cookie, and shows a localized "signed out on this device; server confirmation failed" state. Server-side revocation is then **not confirmed**: the session stays valid at the authority until its idle (15 min) or absolute (8 h) expiry unless revoked later."
+
+**Retained as open, not decided by APP-03:** SUS-1 §16 item 4 (the LR-08-B and UP-G1 spike outcomes, each after its own separately authorized spike; UP-G1 candidates M1, M2, none selected) and item 5 (approved static editorial content for live Home and Notes, or the unavailable state; UI approval for the sign-in page, settings and their EN/TH strings); actual U06 controlled-transport evidence (**unmet**); U07 UP-G1 **BLOCKED / NOT DEMONSTRATED**, so the live private UI stays BLOCKED (SUS-1 UP-05); LR-08-B pending; every later browser, framework and implementation verification (each NEEDS VALIDATION or NOT VERIFIED item; every APP03 test SPECIFIED / NOT RUN).
+
+**Effectiveness.** No controlling clause prevents the decision: the option is packet-defined, its dependencies are accepted, it relaxes no frozen requirement, and the review requirement of §19.3 is met. APP-03 is recorded as an **effective design decision**: ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 revision 8. It supersedes the REQUEST-REVISION of §2 to §18 for current use; those records stay as history.
+
+### 19.8 Current status of the 15 packet rows (supersedes §15.5, §17.6 and §18.4 for current use)
+
+| Disposition | Rows |
+|---|---|
+| ACCEPT-DESIGN (12) | APP-01, APP-02, APP-03 (*new:* `SEPARATE-UI-SERVER` with SUS-1 revision 8), APP-04, APP-05, APP-06, APP-07, DATA-02, DATA-03, DATA-05, MEDIA-01, MEDIA-02 |
+| REQUEST-REVISION (0) | — |
+| UNANSWERED (3) | DATA-01, DATA-04, SEQ-01, inside U01 BatchA (DPT-GATE-012) |
+
+**Counts: 12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED** (total 15). A-1 to A-4 are Stage A contract-level decisions and are **not** packet rows. Human field dispositions are unchanged (43 DEFER / 3 UNKNOWN / 0 ACCEPT).
+
+### 19.9 Current Stage A list (refines §18.7; earlier text unchanged)
+
+| Ref | Item | State |
+|---|---|---|
+| A-1 | POST30-U03-CONTRACT-1 revision 7 at `af867de6…b076` | **ACCEPT-DESIGN** (§19.5), linked to A-4 |
+| A-2 | POST30-STACK-ADR-1 revision 4 | **ACCEPT-DESIGN** (§17.3), unchanged and not repeated |
+| A-3 | Keycloak KC-D1 (with the critical-advisory clause), KC-D3, KC-D4 | **ACCEPT-DESIGN** (§17.3), unchanged and not repeated |
+| A-4 | SUS-1 revision 8 at `e6f613a1…8b62`: N-5, N-6, AT-05, AT-06, AT-08, AT-11, AT-14, AT-20, PV-27 | **ACCEPT-DESIGN** (§19.5), linked to A-1 |
+
+Stage A is complete at design level. Nothing here authorizes Stage B, C or D.
+
+### 19.10 Gates and obligations that none of these decisions removes
+
+B-1 (disposable U03 implementation authority), B-2 (dependency, digest, lock, advisory, usage and non-FIPS re-verification), B-3 (H1 demonstration); PostgreSQL maintenance and the ≥ 16.16 floor (PR-8), PR-6 and PR-7; C-PUBLIC-H **BLOCKED** for live provisioning; C-REVAL; D-KC-C; D-TLS; C-PROV (operator ledger and restore quarantine); U05 grants and policies; actual U06 transport verification (controlled enqueue **NOT DEMONSTRATED**) and the N-6 transport binding; U07 UP-G1 **BLOCKED**; LR-08-B pending; T2 operator-only; IV-1 and IV-2 at their owning tests (§19.2); SUS-1 §16 items 4 and 5; the independent review, Draft PR and Human Merge that every future implementation PR requires; DATA-01, DATA-04 and SEQ-01 UNANSWERED in U01 BatchA; G-IND **NOT SATISFIED**; Q-F **PENDING**; U01 BatchA unauthorized; U01 acceptance 0/169. Every acceptance test remains SPECIFIED / NOT RUN.

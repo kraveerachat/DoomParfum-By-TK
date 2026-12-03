@@ -355,6 +355,17 @@ PR30 offline preview is Owner-merged at4f23cbc858dd818b149674342bfa504e78930088;
 
 All15POST30choices PROPOSED/UNANSWERED; no framework/provider/version selected or implementation started. Preserve Cart, buying sources, manual Ordered, purchase history, physical Collection, Dashboard, deferred spending analytics and future research-assistance roadmap. Source/asset/role/schema/Production permissions remain separate; PR8 stays blocked.
 
+### 2026-12-04 (S10) — DPT-PLAN-011 Part 1 current pointer (supersedes the S9 pointer below for current use; history unchanged)
+
+Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** 12 ACCEPT-DESIGN (APP-03 now ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 revision 8), 0 REQUEST-REVISION, and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** A-1 (U03 contract revision 7) and A-4 (SUS-1 revision 8) ACCEPT-DESIGN as one coordinated set; A-2 and A-3 unchanged. Stage A is complete at design level.
+- **Delivery:** Scope A and Scope B publication texts are final; neither is pushed or opened.
+- **Still blocked:** Stage B (B-1 to B-3), live provisioning (C-PUBLIC-H), U06 actual enqueue, U07 UP-G1, and every P30 unit's implementation.
+
+Current per-unit status: the S10 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]] §19.
+
 ### 2026-12-04 — DPT-PLAN-011 Part 1 current pointer (supersedes the 2026-12-03 pointer below for current use; history unchanged)
 
 Current state, local and unpublished on `plan/post30-app-decision-preparation`:
