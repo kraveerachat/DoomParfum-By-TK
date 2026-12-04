@@ -16,7 +16,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** IN PROGRESS (S1, 2026-12-04). Agent: Claude Code (`claude-opus-5-5`).
+- **State:** S1 COMPLETE, **ACCEPTANCE PENDING** (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -85,18 +85,74 @@ The manifest above; test logs per suite; B-2 evidence (PyPI, OSV, repository adv
 As above. Docker Desktop was stopped at session start and was started by this session under the Owner's container authorization; only resources named `dpt-u03-*` are created and removed.
 
 #### Work performed / Results
-*(Appended at the session checkpoint.)*
+Full detail, coverage table and evidence hashes: [[2026-12-04_IMP-APP-01_S1_Report]].
+
+- **Baseline:** PR #39 and PR #40 are MERGED with their heads preserved; `main` = `31fe9ab`; the accepted-document hashes match. No accepted document or receipt was changed.
+- **B-2: VERIFIED WITH CONDITIONS.**
+  - Lock `service/requirements.lock` (20 distributions, hash-pinned, SHA-256 `b2cbb9af…94b6d9`); both image digests match; non-FIPS verified; libpq 17.12 pure-Python; AnyIO exclusion holds.
+  - **Condition:** Authlib 1.9.10 has four advisories published 2026-12-02, all fixed in 1.9.11. Authlib is never imported (start-up guard) and all OIDC work is held; the pin is the Owner's decision.
+  - **Observation:** psycopg's libpq lookup runs `/sbin/ldconfig -p` (fixed argv, no shell) at import, which conflicts with the literal wording of ADR §4.6. Owner decision.
+- **B-3: H1 DEMONSTRATED.** 19/19 tests; deadline returns ≤ 5.3 ms after D = 4000 ms; worker budget 2 with fail-fast; late results discarded; no fd leak. H1a was not needed.
+- **B-1: implemented** (see the report §6):
+  - the U03 HTTP surface (status and end only; OIDC routes held);
+  - the authority (sessions, leases, publication records, V, O-PUB);
+  - admission, activation, start-up guards and the audit ring;
+  - migration 009 and the §7.4 broker;
+  - the disposable compose environment and provisioning templates (disposable only).
+- **Tests:** 121 run, 120 passed, 1 skipped, 0 failed (log SHA-256 `9d8f1996…1046f`). By status:
+
+  | Status | Tests |
+  |---|---|
+  | PASS | T01–T05, T09–T14, T16–T19, T27, T34, T35, T43 and the in-process rows |
+  | PARTIAL | T08, T15, T28, T37, T42, T45, T47 |
+  | NOT RUN | T24, T36, T39, T40, T41 |
+  | Candidate only | T46 |
+
+- **IV-1: executed at T45.**
+  - `NOLOGIN` refuses an in-flight authentication.
+  - An in-flight authentication is not listed in `pg_stat_activity` until it is established.
+  - The timeout is enforced.
+  - **Finding:** an in-flight authentication keeps the `authentication_timeout` in force when its backend started (6 s → reload 2 s ended at 6.0 s), which affects W-R7 (ii). Referred to C-PROV / the Owner; the contract is unchanged.
+- **IV-2: not executed** (held with OIDC).
+- **Exact files written** (the pre-write manifest above named directories for `principal/`, `tests/` and `provisioning/`; exact names are recorded here):
+  - `service/principal/{__init__,activation,admission,audit,backchannel,broker,clock,errors,primitive,session,startup,strict_json}.py`
+  - `service/tests/{__init__,test_activation,test_db_admission,test_db_iv1,test_db_privileges,test_db_zz_rollback,test_h1_backchannel,test_primitive,test_static_startup,test_units}.py`
+  - `service/tests/support/{__init__,dbharness,fakes,issuer,pgwire,pki}.py`
+  - `service/provisioning/{README.md,provision_subject.sql,deprovision_subject.sql,rollback_009.sql}`
+  - plus `service/{app.py,config.py,Dockerfile,compose.yaml,pyproject.toml,requirements.lock}` and `database/migrations/009_application_principal.sql`
+
+  The planned separate `binding` module was not created; binding records are parsed in `activation.py`.
+- **Environment:** Docker Desktop was started by this session. Only `dpt-u03-*` resources were created; every run ended with 0 containers, 0 volumes and 0 networks left. Existing containers were not touched. `doomparfum-web` was observed as `Exited (255)` after the engine start; this is recorded, not repaired. The intermittent BuildKit "parent snapshot does not exist" error was handled by rebuilding (no prune).
 
 ## Reports
 
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
-| *(added at the S1 checkpoint)* | | | |
+| [[2026-12-04_IMP-APP-01_S1_Report]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE |
+| [[2026-12-04_IMP-APP-01_S1_Summary]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE |
+| [[2026-12-04_IMP-APP-01_PR_Description_Draft]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE (draft, unpublished) |
+| [[2026-12-04_IMP-APP-01_Independent_Review_Handoff]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE (review not commissioned) |
 
 ## Latest Git Checkpoint / SHA
 
-Starting SHA `31fe9ab`; no checkpoint yet.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (this note; see `git log`). Nothing is pushed.
 
 ## Handoff / Next Action
 
-S1 in progress.
+ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
+
+Owner decisions needed:
+
+1. The Authlib pin (1.9.10 → 1.9.11?) before any OIDC work.
+2. The psycopg `ldconfig` subprocess against ADR §4.6.
+3. The IV-1 finding on W-R7 (ii) (C-PROV).
+4. The statement and lock timeouts (3 s and 1 s reused from the read profile).
+5. Review of the T46 allowlist candidate.
+
+Then:
+
+- commission the independent review ([[2026-12-04_IMP-APP-01_Independent_Review_Handoff]]);
+- give a separate publication authorization for the Draft PR ([[2026-12-04_IMP-APP-01_PR_Description_Draft]]);
+- continue in later sessions on the same branch: the OIDC part, T36, T39 and the integrated rotation cases.
+
+No later roadmap unit is eligible: U04 needs U01 and U02; U05 and U08 need U04.

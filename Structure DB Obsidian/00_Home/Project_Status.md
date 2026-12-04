@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-04 — IMP-APP-01 S1: P30-U03 disposable principal implemented (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` (local only; no push, no PR).
+
+- **B-2: VERIFIED WITH CONDITIONS.** Authlib 1.9.10 has advisories fixed in 1.9.11; OIDC is held and the pin is the Owner's decision. psycopg's `ldconfig` subprocess conflicts with the wording of ADR §4.6.
+- **B-3: H1 DEMONSTRATED.**
+- **B-1: implemented.** Migration 009, the §7.4 broker and the U03 authority are implemented. Disposable PostgreSQL 16.16 suite: 121 run, 120 passed, 1 skipped.
+- **IV-1: executed,** with a finding on W-R7 (ii). IV-2 was not executed.
+
+Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1 and every U01 gate. U01 and U04 to U07 are not complete. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-04_IMP-APP-01_S1_Report]].
+
 ## 2026-12-04 — DPT-PLAN-011 S11: Part 1 Draft PRs published; planning receipt
 
 Supersedes the Git, publication and next-action statements of the S10 entry below, which stays as history.
