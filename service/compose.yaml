@@ -1,0 +1,58 @@
+# Disposable U03 test environment (U03 r7 §7.5, §14 E11, E12). DISPOSABLE ONLY.
+# Always run under a unique project name and remove everything afterwards:
+#   docker compose -p dpt-u03-<runid> -f service/compose.yaml up --abort-on-container-exit --exit-code-from tests
+#   docker compose -p dpt-u03-<runid> -f service/compose.yaml down -v --remove-orphans
+# Internal network only (no egress), no published ports, synthetic rows only, a throw-away CA and a
+# random superuser password generated inside the per-run `pki` volume. It never connects to an existing
+# project or Owner database. Required: DPT_TEST_IMAGE (the Dockerfile `test` target) and DPT_EVIDENCE_HOST.
+name: dpt-u03-unnamed
+services:
+  pki:
+    image: ${DPT_TEST_IMAGE:?set DPT_TEST_IMAGE}
+    user: "0:0"
+    network_mode: none
+    working_dir: /app
+    entrypoint: ["python", "-B", "-E", "-s", "-m", "service.tests.support.pki", "/pki"]
+    volumes: [pki:/pki]
+  db:
+    image: postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    depends_on:
+      pki: {condition: service_completed_successfully}
+    environment:
+      POSTGRES_PASSWORD_FILE: /pki/admin.pw
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        install -o postgres -g postgres -m 600 /pki/server.key /var/lib/postgresql/server.key &&
+        install -o postgres -g postgres -m 644 /pki/server.crt /var/lib/postgresql/server.crt &&
+        exec docker-entrypoint.sh postgres -c listen_addresses=* -c ssl=on
+        -c ssl_cert_file=/var/lib/postgresql/server.crt -c ssl_key_file=/var/lib/postgresql/server.key
+        -c ssl_min_protocol_version=TLSv1.2 -c hba_file=/pki/pg_hba.conf -c password_encryption=scram-sha-256
+    volumes: [pki:/pki:ro]
+    networks: [u03]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres"]
+      interval: 1s
+      timeout: 3s
+      retries: 90
+  tests:
+    image: ${DPT_TEST_IMAGE:?set DPT_TEST_IMAGE}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [u03]
+    environment:
+      DPT_DB_HOST: db
+      DPT_PKI: /pki
+      DPT_EVIDENCE_DIR: /evidence
+    volumes:
+      - pki:/pki:ro
+      - ../database/migrations:/app/database/migrations:ro
+      - ./provisioning:/app/service/provisioning:ro
+      - ${DPT_EVIDENCE_HOST:?set DPT_EVIDENCE_HOST}:/evidence
+    command: ["discover", "-s", "/app/service/tests", "-t", "/app", "-p", "${DPT_TEST_PATTERN:-test_*.py}", "-v"]
+networks:
+  u03:
+    internal: true
+volumes:
+  pki: {}
