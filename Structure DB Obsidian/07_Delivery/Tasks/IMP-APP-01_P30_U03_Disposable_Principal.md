@@ -16,7 +16,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S2 IN PROGRESS (2026-12-05); S1 COMPLETE, **ACCEPTANCE PENDING** (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
+- **State:** S2 COMPLETE as a session (2026-12-05): U03 implemented in the disposable scope including sign-in, **ACCEPTANCE PENDING** (independent review, Owner decisions D2/D3, T46 review; PARTIAL tests T08, T36, T45, T47). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -124,7 +124,7 @@ Full detail, coverage table and evidence hashes: [[2026-12-04_IMP-APP-01_S1_Repo
   The planned separate `binding` module was not created; binding records are parsed in `activation.py`.
 - **Environment:** Docker Desktop was started by this session. Only `dpt-u03-*` resources were created; every run ended with 0 containers, 0 volumes and 0 networks left. Existing containers were not touched. `doomparfum-web` was observed as `Exited (255)` after the engine start; this is recorded, not repaired. At 16:19Z it was running again: started at 16:16:16Z, restart policy `no`, not by this session. The intermittent BuildKit "parent snapshot does not exist" error was handled by rebuilding (no prune).
 
-### Session S2 — U03 implementation completion (2026-12-05) — IN PROGRESS
+### Session S2 — U03 implementation completion (2026-12-05) — COMPLETE (session); ACCEPTANCE PENDING
 
 #### Plan / Why / Scope
 Owner instruction "IMP-APP-01 S2: U03 Implementation Completion" (chat, 2026-12-05; a provisional workflow instruction). Intake class **A** (continuation: same task, branch and future PR). It gives directions on the five S1 findings: D1 Authlib 1.9.11 targeted update, conditional on verification; D2 the psycopg initialization subprocess, a bounded exception *candidate*; D3 IV-1 / W-R7, keeping rotation fail-closed; D4 apply the accepted U03 r7 §5 timeouts; D5 the T46 inventory, prepared for review. It authorizes completing the U03 remainder: OIDC sign-in, the remaining tests, the T46 mechanism, private evidence retention and delivery preparation. Push, PR creation, merge, live database access and production mutation: **NO**.
@@ -142,6 +142,39 @@ The S1 limitation (a directory-level rather than file-level manifest for `princi
 #### Dependencies / Do-not-touch
 Unchanged from S1: migrations 001–008; `web/`, `matching_math/`, ETL and media tooling; existing containers, volumes, networks and the preview; accepted contracts and receipts; U04 to U07; every live system. Only `dpt-u03-*` resources are created and removed.
 
+#### Actual work and results (S2 close)
+Full report: [[2026-12-05_IMP-APP-01_S2_Report]]; summary: [[2026-12-05_IMP-APP-01_S2_Summary]].
+
+**D1–D5**
+
+| Direction | Outcome | Classification |
+|---|---|---|
+| D1 | Authlib 1.9.11 applied; the four advisories do not reach the accepted usage; exact `authlib.oauth2.rfc7636` allowlist enforced at start-up. The Sigstore signature was not cryptographically verified. | Implementation-time patch update; the ADR text pin is a docs follow-up |
+| D2 | Two import-time `/sbin/ldconfig -p` spawns, zero after import. Bounded exception E-SUB-1 proposed for ADR §4.6. | Material bounded amendment; **open**; B-2 not fully satisfied |
+| D3 | Bound B = max(t_N + V_N, L + V_max) enforced in the disposable operator. The premise test shows the naive rule establishes an old-secret authentication and D3 refuses it. | Implementation-time (operator/tests) + docs-only W-R7 (ii) amendment before C-PROV |
+| D4 | Timeouts 500 / ≤ 3000 capped / 1000 / 2000 / 5000 / 1000 ms applied and verified. | Accepted values applied |
+| D5 | T46 candidate (3237 / 725 / 4, with provenance and binding); deterministic comparison; negative control. | **CANDIDATE**; T46 NOT passed; C-PUBLIC-H BLOCKED |
+
+**Status**
+- **B-1:** implemented, ACCEPTANCE PENDING.
+- **B-2:** VERIFIED WITH CONDITIONS (D2 open).
+- **B-3:** H1 DEMONSTRATED (20 tests; strict acceptance at D, distinct from the measured ≤ 250 ms worker completion; no H1a handoff needed).
+
+**Tests**
+- Final disposable full suite (`dpt-u03-s2full2`): 187 run, 186 passed, 1 skipped, 0 failed (log SHA-256 `4e3b6fdf…bb0`).
+- First full run (`dpt-u03-s2full1`): 2 failures and 1 error, all test defects (M10 filter, diff helper, operator reload-detection order). Fixed; preserved in the report §6.
+- Mutation controls: 6/6 killed.
+- T29 PASS and T39 PASS on the final runtime image.
+- IV-2 executed.
+
+**Matrix:** T01–T47 is in the report §5. PARTIAL: T08 (g), T36 (integrated restarts), T45 (three cases), T47 (row mapping). CANDIDATE: T46.
+
+**Files:** beyond the pre-write manifest, `principal/session.py` and `principal/activation.py` were modified. Listed but unchanged: `Dockerfile`, `principal/{audit,errors}.py`, `tests/{test_db_privileges,test_units}.py`, `tests/support/{dbharness,issuer,pki}.py`.
+
+**Private retention:** the S1 originals (11, hashes matched) and 85 S2 files are in the Owner's private vault, with verified SHA-256 manifests (path not recorded here).
+
+**Environment:** only `dpt-u03-*` resources were used; 0 were left after every run. The preview was observed running and healthy; recorded only. The S1 images are kept.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -150,16 +183,30 @@ Unchanged from S1: migrations 001–008; `web/`, `matching_math/`, ETL and media
 | [[2026-12-04_IMP-APP-01_S1_Summary]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE |
 | [[2026-12-04_IMP-APP-01_PR_Description_Draft]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE (draft, unpublished) |
 | [[2026-12-04_IMP-APP-01_Independent_Review_Handoff]] | S1 | recorded in the S1 records commit | PUBLIC_SAFE (review not commissioned) |
+| [[2026-12-05_IMP-APP-01_S2_Report]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE |
+| [[2026-12-05_IMP-APP-01_S2_Summary]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE |
+| [[2026-12-05_IMP-APP-01_PR_Description_Draft_S2]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE (draft, unpublished; supersedes the S1 draft for publication) |
+| [[2026-12-05_IMP-APP-01_S2_Independent_Review_Handoff]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE (review not commissioned) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (this note; see `git log`). Nothing is pushed.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → **`c9b7045`** (S2 code) → the S2 records commit (this note; see `git log`). Nothing is pushed.
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
 
-Owner decisions needed:
+*(S2, 2026-12-05; supersedes the S1 list below, which stays as history.)* Open items:
+
+1. Commission the independent review ([[2026-12-05_IMP-APP-01_S2_Independent_Review_Handoff]]); the author must not review.
+2. Owner decision D2: ADR r4 §4.6 exception E-SUB-1 (docs-only amendment).
+3. Owner decision D3: the W-R7 (ii) amendment, which C-PROV must adopt before any live use.
+4. T46 candidate review; C-PUBLIC-H stays BLOCKED until then.
+5. The provisional names (success schemas, the callback failure status) and the error-envelope conformance question.
+6. Close the PARTIAL tests (T08 (g), T36 integrated restarts, T45 remaining cases, T47 row mapping) in a later session on this branch.
+7. A separate publication authorization for the Draft PR ([[2026-12-05_IMP-APP-01_PR_Description_Draft_S2]]).
+
+*(S1 list, historical)* Owner decisions needed:
 
 1. The Authlib pin (1.9.10 → 1.9.11?) before any OIDC work.
 2. The psycopg `ldconfig` subprocess against ADR §4.6.

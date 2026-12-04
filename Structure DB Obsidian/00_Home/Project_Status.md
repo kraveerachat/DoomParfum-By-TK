@@ -12,6 +12,20 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-05 — IMP-APP-01 S2: U03 implemented including sign-in (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` at code checkpoint `c9b7045` (local only; no push, no PR).
+
+- **Implemented:** OIDC sign-in (start and callback) against a synthetic issuer over real TLS; the timeouts; H1 strict acceptance; T29 and T39.
+- **Disposable PostgreSQL 16.16 suite:** 187 run, 186 passed, 1 skipped.
+- **D1:** Authlib 1.9.11 applied, PKCE primitive only.
+- **D2:** psycopg `ldconfig` exception proposed; open, so B-2 is not fully satisfied.
+- **D3:** W-R7 (ii) amendment proposed (fail-closed bound).
+- **D5:** T46 is a CANDIDATE only.
+- **PARTIAL:** T08, T36, T45, T47.
+
+Independent review, the Owner decisions on D2 and D3, and the T46 review are outstanding. Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1 and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-05_IMP-APP-01_S2_Report]].
+
 ## 2026-12-04 — IMP-APP-01 S1: P30-U03 disposable principal implemented (ACCEPTANCE PENDING)
 
 Branch `feat/p30-u03-disposable-principal` (local only; no push, no PR).
