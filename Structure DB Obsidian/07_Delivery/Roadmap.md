@@ -355,6 +355,13 @@ PR30 offline preview is Owner-merged at4f23cbc858dd818b149674342bfa504e78930088;
 
 All15POST30choices PROPOSED/UNANSWERED; no framework/provider/version selected or implementation started. Preserve Cart, buying sources, manual Ordered, purchase history, physical Collection, Dashboard, deferred spending analytics and future research-assistance roadmap. Source/asset/role/schema/Production permissions remain separate; PR8 stays blocked.
 
+### 2026-12-04 (S11) — DPT-PLAN-011 Part 1 current pointer (supersedes the S10 pointer below for current use; history unchanged)
+
+- **Delivery:** Scope A is Draft PR #39 (head `c2a9a80`) and Scope B is Draft PR #40 (head `25b4bdd`), both OPEN, awaiting the Owner's review and merge. A records-only S11 commit (PR #39 planning receipt and records) awaits a one-time fast-forward authorization.
+- **Unchanged:** packet rows 12 / 0 / 3; Stage A complete at design level; Stage B (B-1 to B-3), live provisioning (C-PUBLIC-H), U06 actual enqueue, U07 UP-G1 and every P30 unit's implementation stay blocked.
+
+Current per-unit status: the S11 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]].
+
 ### 2026-12-04 (S10) — DPT-PLAN-011 Part 1 current pointer (supersedes the S9 pointer below for current use; history unchanged)
 
 Current state, local and unpublished on `plan/post30-app-decision-preparation`:

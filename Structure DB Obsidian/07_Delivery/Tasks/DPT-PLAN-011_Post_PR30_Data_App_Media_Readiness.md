@@ -52,7 +52,8 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | S7 r2 | 2026-12-01: S7 Batch 1 resumed with the re-supplied S6 review (both bindings VERIFIED); SUS-1 revision 6 and U03 revision 5; stack ADR revision 4 retained; register revision 6 (§16); SANITIZED S6 review record; updated final-review handoff | PROPOSED; LOCAL_ONLY (`b6b6445`) | Section "Session 2026-12-01 S7 r2" below; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]] |
 | S8 | 2026-12-03: bounded Part 1 closure: final-review findings G1 to G3 corrected in U03 revision 6 and SUS-1 revision 7 (review file NOT VERIFIED); Owner A-2 and A-3 ACCEPT-DESIGN recorded (register revision 7 §17); Backlog and Roadmap current pointers; narrow delta-review handoff | PROPOSED; LOCAL_ONLY (*(S9)* `aecc07a`) | Section "Session 2026-12-03 S8" below; [[2026-12-03_DPT-PLAN-011_S8_Report]] |
 | S9 | 2026-12-04: consolidated Part 1 closure and delivery preparation: S8 focused review and Part 1 final review VERIFIED; S8 focused-review findings G1 to G3 and the stale decision status corrected in U03 revision 7 and SUS-1 revision 8; register revision 8 (§18: proposed A-1, A-4 and APP-03 texts, validator erratum); Scope A and Scope B Draft PR texts prepared (unpublished) | PROPOSED; LOCAL_ONLY (*(S10)* `1988e17`) | Section "Session 2026-12-04 S9" below; [[2026-12-04_DPT-PLAN-011_S9_Report]] |
-| S10 | 2026-12-04: Part 1 final Owner decisions and documentation closeout: S9 focused review VERIFIED (non-author, non-isolated, not G-IND) and imported as a sanitized record; reviewer eligibility determined; F-1 to F-3 resolved in the decision wording; Owner A-1 and A-4 (coordinated) and APP-03 ACCEPT-DESIGN recorded in register revision 9 (§19); packet rows 12 / 0 / 3; Scope A and Scope B publication texts final (unpublished) | DECISIONS RECORDED (design only); LOCAL_ONLY | Section "Session 2026-12-04 S10" below; [[2026-12-04_DPT-PLAN-011_S10_Report]] |
+| S10 | 2026-12-04: Part 1 final Owner decisions and documentation closeout: S9 focused review VERIFIED (non-author, non-isolated, not G-IND) and imported as a sanitized record; reviewer eligibility determined; F-1 to F-3 resolved in the decision wording; Owner A-1 and A-4 (coordinated) and APP-03 ACCEPT-DESIGN recorded in register revision 9 (§19); packet rows 12 / 0 / 3; Scope A and Scope B publication texts final (unpublished) | DECISIONS RECORDED (design only); LOCAL_ONLY (*(S11)* `c2a9a80`; published 2026-12-04 as the head of Draft PR #39) | Section "Session 2026-12-04 S10" below; [[2026-12-04_DPT-PLAN-011_S10_Report]] |
+| S11 | 2026-12-04: Part 1 publication and records-only closeout: S11-a publication stopped (no §5.6 agent identity) and S9 review original's private retention VERIFIED; S11-b Draft PR #39 (Scope A, `c2a9a80`) and Draft PR #40 (Scope B, `25b4bdd`) published under two named one-time Owner exceptions, now expired; S11-c the single PR #39 planning receipt and publication reconciliation | PUBLISHED (Draft); receipt `planning_review_ready`; S11-c commit LOCAL_ONLY | Section "Session 2026-12-04 S11" below; [[2026-12-04_DPT-PLAN-011_S11_Report]] |
 
 ## Remaining / next action
 
@@ -322,7 +323,7 @@ Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending fin
 | P30-U12 (U06, U07) | Same | — | Upstream | Upstream | U12 | — | Dependency model | LATER |
 | P30-U13 (U06, U07) | Same | — | SEQ-01; upstream; deployment authority | U01 BatchA; Owner | U13 | — | Dependency model | LATER |
 | IMP-WEB-02 / PR #38 | MERGED 2026-11-28T11:48:57Z at `a926385` (verified) | Mock V1.1 accepted scope | None for the merged scope | — | (U07 mock baseline) | — | PR #38; receipt | COMPLETE |
-| IMP-WEB-02 post-merge records | Prepared locally (scope B); *(S9)* head `25b4bdd` unchanged; Draft PR title and body prepared, unpublished; *(S10)* docs-only readiness re-confirmed; proposed publication instruction in the S10 report | Historical `fa4c312` entry carried; merge result recorded | Owner review and publication authority | Owner (credential) | — | B | S7 report §8; *(S9)* S9 report §10 | OWNER |
+| IMP-WEB-02 post-merge records | Prepared locally (scope B); *(S9)* head `25b4bdd` unchanged; Draft PR title and body prepared, unpublished; *(S10)* docs-only readiness re-confirmed; proposed publication instruction in the S10 report; *(S11)* **published** 2026-12-04 as Draft PR #40 at `25b4bdd` (OPEN, Draft, base `main`; one-time Owner exception, expired) | Historical `fa4c312` entry carried; merge result recorded; *(S11)* Draft PR #40 published | ~~Owner review and publication authority~~ *(S11)* Owner review and merge of PR #40 (no receipt: post-merge follow-up to PR #38) | Owner | — | B | S7 report §8; *(S9)* S9 report §10; *(S11)* PR #40 | OWNER |
 | DPT-GATE-012 / U01 r14 | PROPOSED; G-IND NOT SATISFIED; Q-F PENDING; 0/169 acceptance specifications executed; reviewer commissioning prepared, NOT performed; successor route PROPOSED / CONDITIONAL / NOT EFFECTIVE | Security branch `a19257a` (local, 3 commits) | Owner route decision; reviewer commissioning; CONTRACT, BatchA, BatchB and Q-H stay unauthorized | Owner + independent reviewer | U01 | C | Security task note (separate lane) | EXTERNAL |
 | S6 delta review and Part 1 audit *(S9: and the Part 1 final review and S8 focused review)* | *(S7 r2)* Re-supplied; both bindings **VERIFIED**; SANITIZED record written (not received at the first S7 execution: register §15.8, history); *(S9)* Part 1 final review VERIFIED later (14585 B) and S8 focused review VERIFIED (10361 B); sanitized summaries in register §18.2 | Findings G1 to G4 corrected in the successors; *(S9)* S8 focused-review findings corrected in U03 r7 and SUS-1 r8; *(S10)* S9 focused review (18619 B, `d939102b…cc67`; non-author, non-isolated, not G-IND) VERIFIED and imported as a SANITIZED record; its LOW findings F-1 to F-3 resolved in the decision wording | None for intake | — | — | A | Register §16.2, §18.2, *(S10)* §19.2; [[2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED]]; *(S10)* [[2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED]] | COMPLETE |
 | PR #8, `plan/p2-dual-mode-matching`, design-tool proposal worktree, CP4 ZIP, build/test artifacts, private reviews and r14 materials | Unchanged | — | — | — | — | None | S7 report §9 | EXCLUDED |
@@ -490,6 +491,43 @@ Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending fin
 | `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED.md` | S10 (record of the S9 focused review; original `d939102b…cc67`, 18619 B, not published) | `cef181323d1712eecd5ef7fb9dec860ac24e4d055297a702b98b3863db8cb3b3` (9026 B) | SANITIZED |
 | `06_Engineering/Post_PR30_Owner_Decision_Register.md` (register revision 9) | S10 | `7474afa36ca2f79533533ce5155811f96979a6c763afaa48c7f378a144e65def` (110791 B) | PUBLIC_SAFE |
 
-**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session or the PR.
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session or the PR. *(S11)* The S10 commit is `c2a9a80dd39f86bf6666ec710aa05474d0fb1ee6`, published 2026-12-04 as the head of Draft PR #39.
 
 **Next action:** the Owner's publication instructions for Scopes A and B (with an authorized identity); then the Owner's review and merge of the Scope A Draft PR.
+
+## Session 2026-12-04 S11 — Part 1 Draft publication, reconciliation and planning receipt
+
+- **Session:** Claude Code `441c2107-3a7a-4117-a162-8ee7509942cc`, `claude-opus-5-5`, 2026-12-04 (Asia/Bangkok). Three consecutive Owner instructions: S11-a "Part 1 Authorized Draft Publication", S11-b "Explicit One-Time Owner Publishing Exception", S11-c "S11 Final Publication Reconciliation and Planning Receipt".
+- **Class (§3.6):** A, continuation of the DPT-PLAN-011 Part 1 task on its own branch and PR.
+
+**S11-a:** no §5.6 agent publishing identity exists (no registry entry; only the Owner's own login available), so publication stopped with `AGENT_CREDENTIAL_REQUIRED`. Both preflights PASS (S11 report §3). The S9 focused-review original (18619 B, `d939102b…cc67`) was copied unmodified to the Owner-approved private vault: **retention VERIFIED** by SHA-256 and byte comparison. The custody and backup entry in the Owner's private record stays **PENDING**. The sanitized record is unchanged (committed; not on the permitted list).
+
+**S11-b:** under the named one-time exceptions DPT-PART1-SCOPE-A-OWNER-EXCEPTION and DPT-PART1-SCOPE-B-OWNER-EXCEPTION (Owner account `kraveerachat`; both used once and **expired**):
+
+| PR | Branch | Head | State at S11-c | Inventory |
+|---|---|---|---|---|
+| [#39](https://github.com/kraveerachat/DoomParfum-By-TK/pull/39) (Scope A) | `plan/post30-app-decision-preparation` | `c2a9a80dd39f86bf6666ec710aa05474d0fb1ee6` | OPEN, Draft, base `main`, auto-merge off, 0 check runs | 11 commits, 56 files |
+| [#40](https://github.com/kraveerachat/DoomParfum-By-TK/pull/40) (Scope B) | `docs/imp-web-02-post-merge-records` | `25b4bdd61f3bf79026af99d5e733df09b6563807` | OPEN, Draft, base `main`, auto-merge off | 2 commits, 3 files |
+
+Both bodies are byte-identical to the prepared texts (S10 report §8, S9 report §10). `main` stays `a926385`; Scope C `a19257a` not published; PR #8 unchanged.
+
+**S11-c:** Owner decisions on the final records: PR #39 is a distinct successor planning PR to PR #31 and gets exactly one receipt; the PR #31 and PR #38 receipts stay immutable; PR #40 is a post-merge follow-up to PR #38 and gets no receipt; both publications are recorded here; no Scope B commit, no new PR. Work: the receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]] (`planning_review_ready`; FINAL_REVIEW_SHA `c2a9a80`, the 56-path reviewed snapshot; the S11 commit that adds it is records-only); the S10 rows above completed with `c2a9a80`; the "IMP-WEB-02 post-merge records" matrix row; Project_Status, Backlog, Roadmap, the four logs and Agent_Tool_Registry.
+
+**Part 1 status:** 31 rows, recounted: **COMPLETE 9, REVIEW 0, OWNER 1, EXTERNAL 7, LATER 13, EXCLUDED 1** (totals unchanged). The OWNER row now waits on the Owner's review and merge of PR #40; no Human Merge, implementation, external review or U01 item is marked complete. Protected gates unchanged: B-1 to B-3; PostgreSQL ≥ 16.16; C-PUBLIC-H BLOCKED; C-REVAL, D-KC-C, D-TLS, C-PROV; U05 grants and policies; U06 actual transport NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; SUS-1 §16 items 4 and 5; IV-1 and IV-2; G-IND NOT SATISFIED; Q-F PENDING; U01 BatchA unauthorized; U01 0/169.
+
+**Remaining Owner actions:** (1) authorize the fast-forward of the S11-c commit to PR #39 with an identity (S11 report §9); (2) review PR #39 and PR #40, mark Ready and merge when satisfied; (3) record vault custody and backup privately; (4) later, B-1 for P30-U03; (5) DATA-01, DATA-04 and SEQ-01 inside U01 BatchA and the DPT-GATE-012 route (Scope C).
+
+**Tests & evidence (static only):** S11 report §3 and §8.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S11_Report.md` | S11 | see Git (this commit) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S11_Summary.md` | S11 | see Git (this commit) | PUBLIC_SAFE |
+| `08_Operations/Receipts/2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning.md` | S11 (receipt of PR #39) | `999ae793363c5713f9d4509b51e5365c671fa60b28b264f1528498c6bc7e3692` (7775 B) | PUBLIC_SAFE |
+| Private: S9 focused-review original | S11-a retention | `d939102bb4f0c37f116ce92ddc030087a7f34dbec76dc5363c70be7b93f1cc67` (18619 B) | PRIVATE (not published) |
+
+**Git:** one local records-only commit (child of `c2a9a80`); `LOCAL_ONLY` / `NOT_PUSHED`; PR #39 shows `c2a9a80` until the authorized fast-forward. Its SHA is recorded by the next session or the PR.
+
+**Next action:** the Owner's one-time fast-forward authorization for PR #39; then the Owner's review and merge of PR #39 and PR #40.

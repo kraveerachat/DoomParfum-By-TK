@@ -12,6 +12,19 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-04 — DPT-PLAN-011 S11: Part 1 Draft PRs published; planning receipt
+
+Supersedes the Git, publication and next-action statements of the S10 entry below, which stays as history.
+
+- **Published (Draft):** [PR #39](https://github.com/kraveerachat/DoomParfum-By-TK/pull/39) (DPT-PLAN-011 Part 1, Scope A) at `c2a9a80` (11 commits, 56 files) and [PR #40](https://github.com/kraveerachat/DoomParfum-By-TK/pull/40) (IMP-WEB-02 post-merge records, Scope B) at `25b4bdd` (2 commits, 3 files). Both OPEN / Draft, base `main`; `main` unchanged at `a926385`.
+- **Identity:** no §5.6 agent publishing identity exists. Both PRs were published under two named one-time Owner exceptions for the Owner account `kraveerachat`, used once each and now expired.
+- **Receipt:** the single PR #39 planning receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]] (`planning_review_ready`; FINAL_REVIEW_SHA `c2a9a80`). No receipt for PR #40 (post-merge follow-up to PR #38); the PR #31 and PR #38 receipts unchanged.
+- **Evidence custody:** the S9 focused-review original's private retention VERIFIED by SHA-256; the Owner's private custody entry PENDING.
+- **Implementation:** NOT STARTED; every S10 gate unchanged (B-1 to B-3, C-PUBLIC-H, U06, UP-G1, LR-08-B, G-IND, Q-F, U01 BatchA, U01 0/169).
+- **Next:** the Owner authorizes the records-only fast-forward of PR #39; then reviews and merges PR #39 and PR #40.
+
+[[2026-12-04_DPT-PLAN-011_S11_Report]]
+
 ## 2026-12-04 — DPT-PLAN-011 S10: Part 1 final Owner decisions and documentation closeout
 
 Supersedes the decision, candidate and next-action statements of the S9 entry below, which stays as history.
