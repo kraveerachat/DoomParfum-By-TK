@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-04
+updated: 2026-12-05
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -16,7 +16,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S1 COMPLETE, **ACCEPTANCE PENDING** (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
+- **State:** S2 IN PROGRESS (2026-12-05); S1 COMPLETE, **ACCEPTANCE PENDING** (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -123,6 +123,24 @@ Full detail, coverage table and evidence hashes: [[2026-12-04_IMP-APP-01_S1_Repo
 
   The planned separate `binding` module was not created; binding records are parsed in `activation.py`.
 - **Environment:** Docker Desktop was started by this session. Only `dpt-u03-*` resources were created; every run ended with 0 containers, 0 volumes and 0 networks left. Existing containers were not touched. `doomparfum-web` was observed as `Exited (255)` after the engine start; this is recorded, not repaired. At 16:19Z it was running again: started at 16:16:16Z, restart policy `no`, not by this session. The intermittent BuildKit "parent snapshot does not exist" error was handled by rebuilding (no prune).
+
+### Session S2 — U03 implementation completion (2026-12-05) — IN PROGRESS
+
+#### Plan / Why / Scope
+Owner instruction "IMP-APP-01 S2: U03 Implementation Completion" (chat, 2026-12-05; a provisional workflow instruction). Intake class **A** (continuation: same task, branch and future PR). It gives directions on the five S1 findings: D1 Authlib 1.9.11 targeted update, conditional on verification; D2 the psycopg initialization subprocess, a bounded exception *candidate*; D3 IV-1 / W-R7, keeping rotation fail-closed; D4 apply the accepted U03 r7 §5 timeouts; D5 the T46 inventory, prepared for review. It authorizes completing the U03 remainder: OIDC sign-in, the remaining tests, the T46 mechanism, private evidence retention and delivery preparation. Push, PR creation, merge, live database access and production mutation: **NO**.
+
+#### Expected changes / Expected evidence (exact intended filenames, recorded before writing)
+- **New source:** `service/principal/oidc.py` (authentication transactions, AT-01 to AT-20) and `service/principal/proof.py` (proof validation PV-01 to PV-27, provider cache).
+- **New test support:** `service/tests/support/oidc_issuer.py` (synthetic TLS issuer) and `service/tests/support/operator.py` (simulated R1–R8 operator; disposable only).
+- **New tests:** `service/tests/test_oidc_proof.py`, `test_oidc_transactions.py`, `test_oidc_routes.py`, `test_db_rotation.py`, `test_db_inventory.py`; `runtime_containment.py` (T29, mounted read-only into the runtime image); `t39_driver.py` (T39); `allowlists/t46_candidate.json` (CANDIDATE, not reviewed).
+- **Modified:** `service/{app.py,config.py,Dockerfile,compose.yaml,pyproject.toml,requirements.lock}`; `service/principal/{audit,backchannel,broker,errors,primitive,startup}.py`; `service/tests/{test_static_startup,test_h1_backchannel,test_db_admission,test_db_privileges,test_units}.py`; `service/tests/support/{dbharness,issuer,pki}.py`.
+- **Records:** this note, the S2 report and summary, an S2 PR-description draft, an S2 review handoff, `Agent_Run_Log`, `Change_Log` and `Project_Status`.
+- **Evidence:** per-suite logs; advisory and release evidence for Authlib 1.9.11; subprocess audit-hook evidence; IV-1 / W-R7 measurements; the T46 candidate with its input binding.
+
+The S1 limitation (a directory-level rather than file-level manifest for `principal/`, `tests/` and `provisioning/`) is preserved as recorded. Any file added beyond this list is recorded at the checkpoint.
+
+#### Dependencies / Do-not-touch
+Unchanged from S1: migrations 001–008; `web/`, `matching_math/`, ETL and media tooling; existing containers, volumes, networks and the preview; accepted contracts and receipts; U04 to U07; every live system. Only `dpt-u03-*` resources are created and removed.
 
 ## Reports
 
