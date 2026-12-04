@@ -110,6 +110,10 @@ class Authority:
         self.records: dict[bytes, PublicationRecord] = {}  # live records only (RESERVED / ELIGIBLE)
         self.epochs: dict[str, int] = {}  # caller-supplied epoch tokens (U06 rights/selection; synthetic here)
         self.confirm_refusals = 0         # sanitized counter (PH-6)
+        # SUS-1 r8 AT-17 (5): a global binding-registry epoch, incremented on every binding or activation
+        # change of ANY subject, and each LOGIN's last-change epoch.
+        self.binding_epoch = 0
+        self._binding_changed: dict[str, int] = {}
 
     # ------------------------------------------------------------------ helpers (no state change)
     def _audit(self, lease_or_session, operation: str, result: str) -> None:
@@ -164,6 +168,23 @@ class Authority:
     # ------------------------------------------------------------------ bindings / activation
     def register_binding(self, manager) -> None:
         self.bindings[manager.login] = manager
+        manager.on_change = lambda login=manager.login: self.note_binding_change(login)
+        self.note_binding_change(manager.login)
+
+    def note_binding_change(self, login: str) -> None:
+        """One step: every binding or activation change advances the global epoch (AT-17 (5))."""
+        self.binding_epoch += 1
+        self._binding_changed[login] = self.binding_epoch
+
+    def binding_last_change(self, login: str) -> int:
+        return self._binding_changed.get(login, 0)
+
+    def login_for_subject(self, issuer: str, subject: str) -> str | None:
+        """The LOGIN whose VERIFIED snapshot binds exactly (issuer, subject); None if none or ambiguous.
+        Identity is the pair only (PV-13); no other claim is consulted."""
+        found = [login for login, mgr in self.bindings.items()
+                 if mgr.verified is not None and mgr.verified.issuer == issuer and mgr.verified.subject == subject]
+        return found[0] if len(found) == 1 else None
 
     def reload_binding(self, login: str) -> None:
         """One step (R-m): reload the mount; the binding's sessions are revoked and its leases fail V."""

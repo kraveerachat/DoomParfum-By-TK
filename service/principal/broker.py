@@ -10,12 +10,15 @@ Bootstrap checks = every check except the VERIFIED requirement; they run only on
 verification connection (§5A currency fence item 5 (a)) and never serve an operation. Ordinary
 checks = bootstrap checks + VERIFIED, on every application connection.
 
-Timeouts: acquisition 500 ms and cancellation acknowledgement 1000 ms (§5B/§14); statement 3000 ms and
-lock 1000 ms reuse the existing read profile (§7.1), because the contract fixes no other number.
+Timeouts are the accepted U03 r7 §5 "Connection acquisition and cleanup" values (S2 direction D4; S1 wrongly
+described them as unfixed): acquisition <= 500 ms; statement <= 3000 ms, capped by the time remaining until the
+request deadline and set with SET LOCAL immediately before the operation; lock <= 1000 ms; idle-in-transaction
+<= 2000 ms; total request deadline 5000 ms; cancellation acknowledgement <= 1000 ms.
 """
 from __future__ import annotations
 
 import asyncio
+import time
 from dataclasses import dataclass, field
 
 import psycopg
@@ -27,7 +30,8 @@ ACQUIRE_MS = 500
 CANCEL_ACK_MS = 1000
 STATEMENT_MS = 3000
 LOCK_MS = 1000
-IDLE_TX_MS = 5000
+IDLE_TX_MS = 2000
+REQUEST_DEADLINE_MS = 5000
 
 OPEN, CANCEL_REQUESTED, CANCEL_ACKED, CLOSED, DISCARDED = (
     "OPEN", "CANCEL_REQUESTED", "CANCEL_ACKED", "CLOSED", "DISCARDED")
@@ -78,13 +82,15 @@ class DbLease:
 class Broker:
     def __init__(self, cfg, approved_logins, *, version_floor: int = SERVER_VERSION_FLOOR,
                  acquire_ms: int = ACQUIRE_MS, cancel_ack_ms: int = CANCEL_ACK_MS,
-                 statement_ms: int = STATEMENT_MS, lock_ms: int = LOCK_MS, on_refusal=None) -> None:
+                 statement_ms: int = STATEMENT_MS, lock_ms: int = LOCK_MS, idle_tx_ms: int = IDLE_TX_MS,
+                 on_refusal=None) -> None:
         self.cfg = cfg
         self.on_refusal = on_refusal
         self.approved_logins = approved_logins  # callable -> set of approved LOGIN names
         self.version_floor = version_floor
         self.acquire_ms, self.cancel_ack_ms = acquire_ms, cancel_ack_ms
-        self.statement_ms, self.lock_ms = statement_ms, lock_ms
+        self.statement_ms, self.lock_ms, self.idle_tx_ms = statement_ms, lock_ms, idle_tx_ms
+        self.last_statement_timeout_ms = None  # the SET LOCAL value of the last run (tests, D4)
         self.stopped: set = set()
         self.refusals: list = []  # (login, reason) for tests and the operator; never in a response
 
@@ -98,7 +104,7 @@ class Broker:
                     gssencmode="disable", connect_timeout=2, application_name="dpt-u03",
                     options=(f"-c search_path={path} -c row_security=on "
                              f"-c statement_timeout={self.statement_ms} -c lock_timeout={self.lock_ms} "
-                             f"-c idle_in_transaction_session_timeout={IDLE_TX_MS}"))
+                             f"-c idle_in_transaction_session_timeout={self.idle_tx_ms}"))
 
     async def _acquire(self, snap):
         """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out."""
@@ -181,12 +187,26 @@ class Broker:
             raise AdmissionRefused("snapshot")
 
     # -- operation, cancellation, discard ---------------------------------------------------------------
-    async def run(self, snap, operation, *, timeout_ms: int):
-        """Admit, run `operation(conn)` within timeout_ms, then discard. No late result is ever returned."""
+    async def run(self, snap, operation, *, timeout_ms: int | None = None, deadline_ms: int | None = None):
+        """Admit, run `operation(conn)` before the request deadline, then discard. No late result is ever
+        returned. The deadline is absolute (monotonic ms) and never later than start + 5000 ms; acquisition
+        and the admission checks count against it."""
+        start = time.monotonic_ns() // 1_000_000
+        limit = start + REQUEST_DEADLINE_MS
+        deadline = min(limit, deadline_ms if deadline_ms is not None else start + (timeout_ms or REQUEST_DEADLINE_MS))
         conn, lease = await self.open(snap)
         try:
+            remaining = deadline - time.monotonic_ns() // 1_000_000
+            if remaining <= 0:
+                raise SafeError("temporarily_unavailable")
+            stmt_ms = max(1, min(self.statement_ms, remaining))  # capped by the remaining deadline (D4)
+            try:
+                await conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}")
+            except Exception:  # noqa: BLE001
+                raise SafeError("temporarily_unavailable") from None
+            self.last_statement_timeout_ms = int(stmt_ms)
             task = asyncio.ensure_future(operation(conn))
-            done, _ = await asyncio.wait({task}, timeout=timeout_ms / 1000)
+            done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - time.monotonic_ns() // 1_000_000) / 1000))
             if task in done:
                 try:
                     return task.result()

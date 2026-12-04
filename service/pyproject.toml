@@ -12,7 +12,7 @@ dependencies = [
     "pydantic==2.14.4",
     "uvicorn==0.54.0",
     "psycopg==3.3.9",          # pure-Python implementation over system libpq5 17.12 (ADR r4 §4.2, L2); no extras
-    "authlib==1.9.10",         # B-2 condition: four advisories published 2026-12-02 (fixed in 1.9.11); not imported by service code
+    "authlib==1.9.11",         # S2 / D1: bounded patch update from ADR r4 1.9.10 (four 2026-12-02 advisories fixed); PKCE primitive only
     "joserfc==1.8.0",
     "cryptography==50.0.2",
     "anyio==4.16.0",           # B-2 condition: GHSA-g36m-r6gw-cj73 unpatched; subprocess APIs excluded (ADR r4 §4.6)

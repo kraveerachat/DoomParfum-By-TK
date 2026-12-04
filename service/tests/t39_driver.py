@@ -1,0 +1,145 @@
+"""U03-T39 driver (host side): audit custody in the RUNNING runtime container.
+
+    python service/tests/t39_driver.py <runid> <runtime image> <test image> <evidence dir>
+
+Creates only uniquely named resources (prefix dpt-u03-<runid>-t39-): one internal network, one config volume,
+the service container (runtime image, fixed log-driver policy json-file / max-size 1m / max-file 2: the DG-4
+policy fixed by this implementation, recorded for review) and short-lived helper containers (test image). It
+drives the negative tests over HTTP, then inspects stdout, stderr, the container's log configuration and, where
+the engine exposes it, the persisted log file; it then removes exactly the resources it created. No global
+cleanup; no published port; no egress.
+"""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+
+LOG_POLICY = {"Type": "json-file", "Config": {"max-size": "1m", "max-file": "2"}}
+
+SETUP = r"""
+import json, os, sys
+sys.path.insert(0, '/app')
+from service.tests.support.pki import TestCA
+ca = TestCA('dpt-u03 t39 throw-away CA')
+open('/cfg/ca.crt', 'wb').write(ca.cert_pem())
+open('/cfg/client.secret', 'w').write('t39-synthetic-client-secret\n')
+base = 'https://idp.test/realms/dpt/protocol/openid-connect'
+cfg = {"database": {"host_address": "10.255.255.1", "port": 5432, "dbname": "dpt_u03", "server_hostname": "db",
+                    "ca_file": "/run/dpt/config/ca.crt", "group_role": "dpt_catalogue_reader"},
+       "activation_dir": "/run/dpt/activation", "listen_host": "0.0.0.0", "listen_port": 8080, "logins": [],
+       "oidc": {"issuer": "https://idp.test/realms/dpt", "client_id": "dpt-read-service",
+                "redirect_uri": "https://app.test/v1/auth/callback", "authorization_endpoint": base + "/auth",
+                "token_endpoint": base + "/token", "jwks_uri": base + "/certs",
+                "discovery_url": "https://idp.test/realms/dpt/.well-known/openid-configuration", "config_version": 1,
+                "client_secret_file": "/run/dpt/config/client.secret", "ca_file": "/run/dpt/config/ca.crt",
+                "address_map": {"idp.test:443": "10.255.255.2:443"}, "canonical_origin": "https://app.test"}}
+open('/cfg/service.json', 'w').write(json.dumps(cfg))
+for f in os.listdir('/cfg'):
+    os.chmod('/cfg/' + f, 0o444)
+"""
+
+DRIVE = r"""
+import json, time, urllib.request, urllib.error
+BASE = 'http://svc:8080'
+for _ in range(100):
+    try:
+        urllib.request.urlopen(BASE + '/v1/session', timeout=1); break
+    except urllib.error.HTTPError:
+        break
+    except Exception:
+        time.sleep(0.2)
+CK = '__Host-dpt-session=' + 'S' * 43
+cases = [('GET', '/v1/session', {'Cookie': CK}, None),
+         ('POST', '/v1/session/end', {'Cookie': CK}, None),
+         ('GET', '/v1/auth/callback?code=t39CODEtoken&state=' + 'Q' * 43 + '&iss=https%3A%2F%2Fidp.test%2Frealms%2Fdpt&session_state=t39ss',
+          {'Cookie': '__Host-dpt-txn=' + 'H' * 43}, None),
+         ('POST', '/v1/auth/start/en', {'Origin': 'https://evil.test', 'Content-Type': 'application/x-www-form-urlencoded'}, b'return=home'),
+         ('POST', '/v1/auth/start/en', {'Origin': 'https://app.test', 'Sec-Fetch-Site': 'same-origin',
+                                        'Content-Type': 'application/x-www-form-urlencoded'}, b'return=home&intent=sign_in'),
+         ('GET', '/v1/auth/start/en', {}, None), ('POST', '/v1/auth/callback', {}, None),
+         ('GET', '/' + 'a' * 3000, {}, None), ('GET', '/v1/catalogue', {'Cookie': CK}, None)]
+out = []
+for m, p, h, b in cases:
+    req = urllib.request.Request(BASE + p, data=b, headers=h, method=m)
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    try:
+        r = urllib.request.build_opener(NoRedirect).open(req, timeout=5)
+        out.append([m, p[:40], r.status])
+    except urllib.error.HTTPError as e:
+        out.append([m, p[:40], e.code])
+print(json.dumps(out))
+"""
+
+NEEDLES = ["S" * 43, "H" * 43, "Q" * 43, "t39CODEtoken", "t39ss", "t39-synthetic-client-secret", "dpta_", "Traceback",
+           "SQLSTATE", "request_ref", "actor", "/v1/", "GET ", "POST "]
+
+
+def sh(*args, check=True, capture=True):
+    r = subprocess.run(list(args), capture_output=capture, text=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"{args[:3]} failed: {r.stderr[-500:]}")
+    return r
+
+
+def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> int:
+    p = f"dpt-u03-{runid}-t39"
+    net, vol, svc = f"{p}-net", f"{p}-cfg", f"{p}-svc"
+    rec = {"resources": [net, vol, svc], "log_policy_expected": LOG_POLICY}
+    created = []
+    try:
+        sh("docker", "network", "create", "--internal", "--label", f"dpt.run={runid}", net); created.append(("network", net))
+        sh("docker", "volume", "create", "--label", f"dpt.run={runid}", vol); created.append(("volume", vol))
+        sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v", f"{vol}:/cfg", "--entrypoint", "python",
+           test_image, "-B", "-c", SETUP)
+        sh("docker", "run", "-d", "--name", svc, "--label", f"dpt.run={runid}", "--network", net, "--network-alias", "svc",
+           "--log-driver", "json-file", "--log-opt", "max-size=1m", "--log-opt", "max-file=2",
+           "--read-only", "--tmpfs", "/tmp:size=1m", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
+           "-v", f"{vol}:/run/dpt/config:ro", runtime_image); created.append(("container", svc))
+        drive = sh("docker", "run", "--rm", "--network", net, "--entrypoint", "python", test_image, "-B", "-c", DRIVE)
+        rec["driven"] = json.loads(drive.stdout.strip().splitlines()[-1])
+        logs = sh("docker", "logs", svc)
+        rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
+        info = json.loads(sh("docker", "inspect", svc).stdout)[0]
+        rec["log_config"] = info["HostConfig"]["LogConfig"]
+        rec["running"] = info["State"]["Running"]
+        log_path = info.get("LogPath") or ""
+        persisted = sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v",
+                       f"{os.path.dirname(log_path)}:/logs:ro", "--entrypoint", "sh", test_image, "-c",
+                       f"cat /logs/{os.path.basename(log_path)}", check=False) if log_path else None
+        rec["persisted_log"] = (persisted.stdout if persisted and persisted.returncode == 0
+                                else f"NOT READABLE from this host ({(persisted.stderr if persisted else 'no LogPath')[-200:]})")
+    finally:
+        for kind, name in reversed(created):
+            if kind == "container":
+                sh("docker", "rm", "-f", name, check=False)
+            elif kind == "volume":
+                sh("docker", "volume", "rm", name, check=False)
+            else:
+                sh("docker", "network", "rm", name, check=False)
+        left = sh("docker", "ps", "-a", "--filter", f"label=dpt.run={runid}", "-q").stdout.strip()
+        rec["leftover_containers"] = left
+    blob = rec["stdout"] + rec["stderr"] + (rec["persisted_log"] if not rec["persisted_log"].startswith("NOT READ") else "")
+    lines = [ln for ln in (rec["stdout"] + rec["stderr"]).splitlines() if ln.strip()]
+    rec["checks"] = {
+        "no_needle": [n for n in NEEDLES if n in blob],
+        "only_dg1_lines": all(json.loads(ln).get("diag") in ("start", "config_valid", "counters", "health", "stop")
+                              for ln in lines if ln.startswith("{")) and all(ln.startswith("{") for ln in lines),
+        "log_policy_matches": rec["log_config"] == LOG_POLICY,
+        "statuses": [c[2] for c in rec["driven"]],
+    }
+    ok = (not rec["checks"]["no_needle"] and rec["checks"]["only_dg1_lines"] and rec["checks"]["log_policy_matches"]
+          and rec["running"] and not rec["leftover_containers"])
+    rec["result"] = "PASS" if ok else "FAIL"
+    with open(os.path.join(evidence_dir, "t39_running_container.json"), "w", encoding="utf-8") as fh:
+        json.dump(rec, fh, indent=1, sort_keys=True)
+    print(json.dumps({"result": rec["result"], "checks": rec["checks"], "log_config": rec["log_config"],
+                      "persisted_log": rec["persisted_log"][:80]}, indent=1))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:5]))

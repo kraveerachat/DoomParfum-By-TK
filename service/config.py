@@ -28,16 +28,40 @@ class DatabaseConfig:
 
 
 @dataclass(frozen=True)
+class OIDCConfig:
+    """SUS-1 r8 §4B pinned provider facts (PV-01, PV-09, PV-17). The client secret is read from a
+    runtime-mounted file (U03-D3); only its path is configuration."""
+    issuer: str
+    client_id: str
+    redirect_uri: str
+    authorization_endpoint: str
+    token_endpoint: str
+    jwks_uri: str
+    discovery_url: str
+    config_version: int
+    client_secret_file: str
+    ca_file: str
+    address_map: dict      # host -> internal address (H1-2: no DNS lookup is relied on)
+    canonical_origin: str  # AT-01 Origin comparison, byte-equal
+
+
+@dataclass(frozen=True)
 class ServiceConfig:
     database: DatabaseConfig
     activation_dir: str    # operator-only, read-only mount (§5A; §14 E18)
     listen_host: str
     listen_port: int
+    logins: tuple = ()     # the approved LOGIN identities whose activation directories are read
+    oidc: OIDCConfig | None = None
 
 
 _DB_KEYS = {"host_address": str, "port": int, "dbname": str, "server_hostname": str, "ca_file": str,
             "group_role": str}
-_TOP_KEYS = {"database": dict, "activation_dir": str, "listen_host": str, "listen_port": int}
+_OIDC_KEYS = {"issuer": str, "client_id": str, "redirect_uri": str, "authorization_endpoint": str,
+              "token_endpoint": str, "jwks_uri": str, "discovery_url": str, "config_version": int,
+              "client_secret_file": str, "ca_file": str, "address_map": dict, "canonical_origin": str}
+_TOP_KEYS = {"database": dict, "activation_dir": str, "listen_host": str, "listen_port": int, "logins": list,
+             "oidc": dict}
 
 
 def _check(obj: dict, spec: dict, where: str) -> None:
@@ -58,10 +82,24 @@ def load_config(raw: bytes) -> ServiceConfig:
         raise ConfigError("configuration root must be an object")
     _check(obj, _TOP_KEYS, "config")
     _check(obj["database"], _DB_KEYS, "config.database")
+    _check(obj["oidc"], _OIDC_KEYS, "config.oidc")
     if not (0 < obj["listen_port"] < 65536 and 0 < obj["database"]["port"] < 65536):
         raise ConfigError("port out of range")
+    o = obj["oidc"]
+    for key in ("issuer", "redirect_uri", "authorization_endpoint", "token_endpoint", "jwks_uri", "discovery_url",
+                "canonical_origin"):
+        if not o[key].startswith("https://"):
+            raise ConfigError(f"config.oidc.{key}: https only")
+    if not all(type(k) is str and type(v) is str for k, v in o["address_map"].items()) or not o["address_map"]:
+        raise ConfigError("config.oidc.address_map: string to string, non-empty")
+    if o["config_version"] < 1:
+        raise ConfigError("config.oidc.config_version: positive")
+    logins = obj["logins"]
+    if not all(type(x) is str for x in logins) or len(set(logins)) != len(logins) or len(logins) > 16:
+        raise ConfigError("config.logins: distinct strings, at most 16")
     return ServiceConfig(database=DatabaseConfig(**obj["database"]), activation_dir=obj["activation_dir"],
-                         listen_host=obj["listen_host"], listen_port=obj["listen_port"])
+                         listen_host=obj["listen_host"], listen_port=obj["listen_port"], logins=tuple(logins),
+                         oidc=OIDCConfig(**{**o, "address_map": dict(o["address_map"])}))
 
 
 def load_config_file(path: str | None = None) -> ServiceConfig:

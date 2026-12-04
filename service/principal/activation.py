@@ -159,6 +159,7 @@ class ActivationManager:
         self.state = "DISABLED"        # DISABLED | UNVERIFIED | VERIFIED
         self.disabled_reason = "not_loaded"
         self.stopped = False           # an admission-check failure stops further connections (§5 Safe failure)
+        self.on_change = None          # set by the Authority: advances the binding-registry epoch (AT-17 (5))
 
     # -- load -----------------------------------------------------------------------------------------
     def load(self) -> None:
@@ -191,6 +192,7 @@ class ActivationManager:
         self.state = "UNVERIFIED"
         self.stopped = False
         self.disabled_reason = ""
+        self._changed()
 
     # -- bootstrap verification and atomic promotion (currency fence item 5 (a), (b)) -----------------
     def bootstrap_target(self) -> Snapshot | None:
@@ -207,6 +209,7 @@ class ActivationManager:
             return False
         snap.state = "VERIFIED"
         self.state = "VERIFIED"
+        self._changed()
         return True
 
     def disable(self, reason: str) -> None:
@@ -222,6 +225,11 @@ class ActivationManager:
         if self.snapshot is not None:
             self.snapshot.state = "UNVERIFIED"
         self.snapshot = None
+        self._changed()
+
+    def _changed(self) -> None:
+        if self.on_change is not None:
+            self.on_change()
 
     @property
     def verified(self) -> Snapshot | None:

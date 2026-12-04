@@ -21,8 +21,8 @@ from service.tests.support.fakes import StubManager
 
 SERVICE = pathlib.Path(__file__).resolve().parents[1]
 RUNTIME_FILES = [SERVICE / "app.py", SERVICE / "config.py", *sorted((SERVICE / "principal").glob("*.py"))]
-LOCK_MODULES = {"fastapi", "pydantic", "uvicorn", "psycopg", "joserfc", "cryptography", "anyio", "starlette"}
-FORBIDDEN = {"web", "authlib", "subprocess", "matching_math", "database", "multiprocessing", "pty"}
+LOCK_MODULES = {"fastapi", "pydantic", "uvicorn", "psycopg", "joserfc", "cryptography", "anyio", "starlette", "authlib"}
+FORBIDDEN = {"web", "subprocess", "matching_math", "database", "multiprocessing", "pty"}
 
 
 def imports_of(path: pathlib.Path) -> set:
@@ -82,6 +82,64 @@ class T20_StaticImports(unittest.TestCase):
                              env={**os.environ, "PSYCOPG_IMPL": "python"})
         self.assertEqual(out.stdout.strip(), "[['/sbin/ldconfig', '-p'], ['/sbin/ldconfig', '-p']]")
 
+    def test_D2_subprocess_events_exact_and_import_only(self):
+        """S2 / D2 regression (bounded-exception candidate, not accepted): in a fresh process, every process
+        creation event is the fixed '/sbin/ldconfig -p' (env LC_ALL=C, LANG=C, no shell, executable fixed), it
+        comes only from ctypes.util.find_library reached from psycopg.pq import, and the service import plus the
+        PKCE primitive plus an OIDC parse/validate pass create no further process."""
+        code = r"""
+import sys, json
+sys.path.insert(0, '/app')
+ev = []
+def hook(name, args):
+    if name in ('subprocess.Popen', 'os.posix_spawn', 'os.exec', 'os.fork', 'os.system', 'os.spawn', 'pty.spawn',
+                'os.startfile', 'os.forkpty'):
+        st = []
+        f = sys._getframe(1)
+        while f is not None:
+            st.append(f.f_code.co_filename.rsplit('/', 3)[-2:][0] + '/' + f.f_code.co_name)
+            f = f.f_back
+        ev.append([name, repr(args[:3]) if isinstance(args, tuple) else repr(args), st])
+sys.addaudithook(hook)
+import psycopg
+phase1 = len(ev)
+import service.app
+from service.principal import oidc, proof
+oidc.pkce_challenge('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk')
+oidc.parse_callback_params(b'code=a&state=b', 'https://idp.test/realms/dpt')
+print(json.dumps({'phase1': phase1, 'total': len(ev), 'events': ev}))
+"""
+        out = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True, timeout=60,
+                             env={**os.environ, "PSYCOPG_IMPL": "python"})
+        data = json.loads(out.stdout.strip().splitlines()[-1])
+        self.assertEqual(data["total"], data["phase1"], "process creation after the psycopg import")
+        popen = [e for e in data["events"] if e[0] == "subprocess.Popen"]
+        spawn = [e for e in data["events"] if e[0] != "subprocess.Popen"]
+        self.assertEqual(len(popen), 2)
+        self.assertEqual(len(spawn), 2)
+        for e in popen:
+            self.assertIn("'/sbin/ldconfig'", e[1])
+            self.assertIn("['/sbin/ldconfig', '-p']", e[1])
+            self.assertTrue(any(s.endswith("/find_library") or s.endswith("/_findSoname_ldconfig") for s in e[2]), e[2])
+            self.assertTrue(any("/find_libpq_full_path" in s or s.endswith("pq/<module>") for s in e[2]), e[2])
+        for e in spawn:
+            self.assertEqual(e[0], "os.posix_spawn")
+            self.assertIn("'/sbin/ldconfig'", e[1])
+            self.assertIn("'LC_ALL': 'C'", e[1])
+            self.assertIn("'LANG': 'C'", e[1])
+
+    def test_D2_fixed_binary_and_no_fallback_toolchain(self):
+        """The fixed executable is root-owned and not writable by the service uid; the gcc/ld fallbacks of
+        ctypes.util do not exist in the image (they could only run if ldconfig failed)."""
+        import shutil
+        import stat
+        st = os.stat("/sbin/ldconfig")
+        self.assertEqual(st.st_uid, 0)
+        self.assertFalse(st.st_mode & (stat.S_IWGRP | stat.S_IWOTH))
+        for tool in ("gcc", "cc", "ld", "objdump", "x86_64-linux-gnu-gcc"):
+            with self.subTest(tool=tool):
+                self.assertIsNone(shutil.which(tool))
+
 
 class T21_T22_T23_T26_Startup(unittest.TestCase):
     def test_T21_telemetry(self):
@@ -132,8 +190,35 @@ class T21_T22_T23_T26_Startup(unittest.TestCase):
             with self.assertRaises(startup.StartupRefused):
                 startup.check_workers(1)
 
-    def test_authlib_not_imported_by_service(self):
-        self.assertNotIn("authlib", sys.modules)
+    def test_D1_authlib_allowlist(self):
+        """S2 / D1: Authlib 1.9.11, imported only for the RFC 7636 PKCE primitive; any extra Authlib module
+        (for example its JOSE, client or OIDC code paths named by the four 2026-12-02 advisories) is refused."""
+        self.assertEqual(md.version("authlib"), "1.9.11")
+        startup.check_authlib()
+        self.assertEqual(startup.authlib_extra_modules(), set())
+        with mock.patch.dict(sys.modules, {"authlib.jose": sys.modules.get("json")}):
+            with self.assertRaises(startup.StartupRefused):
+                startup.check_authlib()
+        with mock.patch.object(startup.importlib.metadata, "version", return_value="1.9.10"):
+            with self.assertRaises(startup.StartupRefused):
+                startup.check_authlib()
+        for f in RUNTIME_FILES:
+            for node in ast.walk(ast.parse(f.read_text("utf-8"))):
+                names = ([a.name for a in node.names] if isinstance(node, ast.Import)
+                         else [node.module] if isinstance(node, ast.ImportFrom) and node.module else [])
+                for n in names:
+                    if n.startswith("authlib"):
+                        with self.subTest(file=f.name, module=n):
+                            self.assertEqual(n, "authlib.oauth2.rfc7636")
+
+    def test_D1_fresh_process_authlib_closure(self):
+        """The service import graph loads exactly the allowlisted Authlib closure, in a fresh interpreter."""
+        code = ("import sys; sys.path.insert(0,'/app'); import service.app, service.principal.oidc; "
+                "from service.principal import startup as s; "
+                "print(sorted(m for m in sys.modules if m=='authlib' or m.startswith('authlib.')) == sorted(s.AUTHLIB_ALLOWED),"
+                " sorted(s.authlib_extra_modules()))")
+        out = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True, timeout=60)
+        self.assertEqual(out.stdout.strip(), "True []", out.stderr[-2000:])
 
 
 def call(app, method, path, headers=(), query=b""):

@@ -107,6 +107,17 @@ class SessionStore:
             return None
         return s
 
+    def peek(self, secret_text: str, now: int) -> Session | None:
+        """Like `lookup` but with no side effect (no expiry bookkeeping): used where a refusal must leave
+        every state unchanged (SUS-1 r8 AT-11, AT-20 T0)."""
+        verifier = verifier_of(secret_text)
+        if verifier is None:
+            return None
+        s = self._by_verifier.get(verifier)
+        if s is None or not hmac.compare_digest(s.verifier, verifier) or not s.live_at(now):
+            return None
+        return s
+
     def touch(self, s: Session, now: int) -> None:
         s.idle_expiry = min(now + IDLE_MS, s.absolute_expiry)  # never past absolute
 

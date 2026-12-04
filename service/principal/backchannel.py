@@ -34,6 +34,7 @@ import urllib.request
 from dataclasses import dataclass
 
 READ_CHUNK = 65536
+_now_ns = time.monotonic_ns  # indirection so the acceptance boundary can be tested on a controlled clock
 
 
 class BackChannelError(Exception):
@@ -216,6 +217,7 @@ class BackChannel:
         self._max_body = max_body
         # Timing observations only (no content): deadline and thread return, nanoseconds.
         self.observations: collections.deque = collections.deque(maxlen=256)
+        self.late_rejected = 0  # results that reached the acceptance step at or after D
 
     @property
     def free_slots(self) -> int:
@@ -322,6 +324,11 @@ class BackChannel:
                 kind, value = await asyncio.wait_for(asyncio.shield(fut), timeout=remaining)
             except TimeoutError:
                 raise BackChannelError("deadline") from None
+            # Result-acceptance deadline (S2): a result is accepted only in a step with now < D, strictly.
+            # A thread result posted before D but reaching this step at or after D is discarded: no grace.
+            if _now_ns() >= deadline_ns:
+                self.late_rejected += 1
+                raise BackChannelError("deadline")
             if kind == "err":
                 if isinstance(value, BackChannelError):
                     raise value

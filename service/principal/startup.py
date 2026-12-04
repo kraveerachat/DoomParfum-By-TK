@@ -46,10 +46,40 @@ def check_telemetry() -> None:
         raise StartupRefused("opentelemetry-api is not exactly 1.45.2")
 
 
-def check_forbidden_modules() -> None:
-    """B-2 usage restriction: service code never imports Authlib (four 2026-12-02 advisories in 1.9.10)."""
-    if "authlib" in sys.modules:
-        raise StartupRefused("authlib must not be imported by the service (B-2 condition)")
+AUTHLIB_VERSION = "1.9.11"
+# The exact import closure of `authlib.oauth2.rfc7636` in Authlib 1.9.11 (observed in the runtime image,
+# IMP-APP-01 S2). Loading it does not load authlib.jose, authlib.oidc, authlib.integrations, the RFC 7591 /
+# 7592 registration modules or OAuth 1: the code paths of the four 2026-12-02 advisories stay unloaded.
+AUTHLIB_ALLOWED = frozenset({
+    "authlib", "authlib.common", "authlib.common.encoding", "authlib.common.errors", "authlib.common.security",
+    "authlib.common.urls", "authlib.consts", "authlib.deprecate", "authlib.oauth2", "authlib.oauth2.auth",
+    "authlib.oauth2.base", "authlib.oauth2.client", "authlib.oauth2.rfc6749",
+    "authlib.oauth2.rfc6749.authenticate_client", "authlib.oauth2.rfc6749.authorization_server",
+    "authlib.oauth2.rfc6749.endpoint", "authlib.oauth2.rfc6749.errors", "authlib.oauth2.rfc6749.grants",
+    "authlib.oauth2.rfc6749.grants.authorization_code", "authlib.oauth2.rfc6749.grants.base",
+    "authlib.oauth2.rfc6749.grants.client_credentials", "authlib.oauth2.rfc6749.grants.implicit",
+    "authlib.oauth2.rfc6749.grants.refresh_token", "authlib.oauth2.rfc6749.grants.resource_owner_password_credentials",
+    "authlib.oauth2.rfc6749.hooks", "authlib.oauth2.rfc6749.models", "authlib.oauth2.rfc6749.parameters",
+    "authlib.oauth2.rfc6749.requests", "authlib.oauth2.rfc6749.resource_protector",
+    "authlib.oauth2.rfc6749.token_endpoint", "authlib.oauth2.rfc6749.util", "authlib.oauth2.rfc6749.wrappers",
+    "authlib.oauth2.rfc6750", "authlib.oauth2.rfc6750.errors", "authlib.oauth2.rfc6750.parameters",
+    "authlib.oauth2.rfc6750.token", "authlib.oauth2.rfc6750.validator", "authlib.oauth2.rfc7009",
+    "authlib.oauth2.rfc7009.parameters", "authlib.oauth2.rfc7009.revocation", "authlib.oauth2.rfc7636",
+    "authlib.oauth2.rfc7636.challenge"})
+
+
+def authlib_extra_modules() -> set:
+    return {m for m in sys.modules if (m == "authlib" or m.startswith("authlib.")) and m not in AUTHLIB_ALLOWED}
+
+
+def check_authlib() -> None:
+    """S2 direction D1 (replaces the S1 "never import Authlib" guard): Authlib exactly 1.9.11, used only for
+    the RFC 7636 S256 primitive; any other loaded Authlib module refuses start-up."""
+    if importlib.metadata.version("authlib") != AUTHLIB_VERSION:
+        raise StartupRefused("authlib is not exactly 1.9.11")
+    from authlib.oauth2.rfc7636 import create_s256_code_challenge  # noqa: PLC0415,F401
+    if authlib_extra_modules():
+        raise StartupRefused("an Authlib module outside the PKCE primitive is loaded")
 
 
 _lock_fd = None
@@ -78,5 +108,5 @@ def run_all(workers: int = 1) -> None:
     check_workers(workers)
     check_telemetry()
     check_libpq()
-    check_forbidden_modules()
+    check_authlib()
     acquire_single_instance_lock()

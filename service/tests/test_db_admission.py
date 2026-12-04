@@ -365,7 +365,52 @@ class DbAdmission(unittest.TestCase):
         # because the LOGIN holds no table privilege (M5). Recorded, not forced to 25006.
         self.assertIn(seen["insert_users"], ("42501", "25006"))
         self.assertNotEqual(seen["set_read_write"], "accepted")
-        self.assertEqual(st, ("pg_catalog, pg_temp", "3s", "1s", "on", "on", "5s", 0))
+        # S2 / D4: statement_timeout is SET LOCAL to min(3000 ms, remaining deadline) for the operation, so
+        # within this 2000 ms run it is below 2000 ms; idle-in-transaction is the accepted 2000 ms.
+        self.assertEqual((st[0], st[2], st[3], st[4], st[5], st[6]), ("pg_catalog, pg_temp", "1s", "on", "on", "2s", 0))
+        self.assertTrue(st[1].endswith("ms") and 0 < int(st[1][:-2]) <= 2000, st[1])
+
+    def test_D4_accepted_timeouts(self):
+        """S2 / D4, U03 r7 §5: acquisition ≤ 500 ms, statement ≤ 3000 ms capped by the remaining deadline,
+        lock ≤ 1000 ms, idle-in-transaction ≤ 2000 ms, request total 5000 ms, cancellation ≤ 1000 ms."""
+        self.assertEqual((B.ACQUIRE_MS, B.STATEMENT_MS, B.LOCK_MS, B.IDLE_TX_MS, B.REQUEST_DEADLINE_MS, B.CANCEL_ACK_MS),
+                         (500, 3000, 1000, 2000, 5000, 1000))
+        _, snap = self.make()
+        b = self.broker()
+        seen = {}
+
+        async def show(conn):
+            cur = await conn.execute("SELECT current_setting('statement_timeout'),"
+                                     " current_setting('idle_in_transaction_session_timeout')")
+            return await cur.fetchone()
+        seen["full"] = arun(b.run(snap, show))                       # default: the whole 5000 ms deadline
+        self.assertEqual(seen["full"], ("3s", "2s"))
+        self.assertEqual(b.last_statement_timeout_ms, 3000)
+        seen["capped"] = arun(b.run(snap, show, timeout_ms=1200))      # remaining < 3000: capped
+        self.assertLessEqual(b.last_statement_timeout_ms, 1200)
+        self.assertGreater(b.last_statement_timeout_ms, 0)
+
+        async def slow(conn):
+            await conn.execute("SELECT pg_sleep(4)")
+        t0 = time.monotonic()
+        with self.assertRaises(SafeError):
+            arun(b.run(snap, slow, timeout_ms=1200))
+        seen["capped_elapsed_ms"] = round((time.monotonic() - t0) * 1000, 1)
+        self.assertLess(seen["capped_elapsed_ms"], 1200 + 1000 + 300)  # deadline + cancellation bound + slack
+        t0 = time.monotonic()
+        with self.assertRaises(SafeError):
+            arun(b.run(snap, slow, timeout_ms=60_000))                  # a longer request is cut at 5000 ms
+        seen["total_cap_elapsed_ms"] = round((time.monotonic() - t0) * 1000, 1)
+        self.assertLess(seen["total_cap_elapsed_ms"], 5000 + 1000 + 300)
+        self.assertEqual(b.last_statement_timeout_ms, 3000)             # then the statement bound fires first
+
+        async def idle(conn):
+            await conn.execute("SELECT 1")
+            await asyncio.sleep(2.6)                                     # idle inside the transaction > 2000 ms
+            await conn.execute("SELECT 1")
+        with self.assertRaises(SafeError):
+            arun(b.run(snap, idle, timeout_ms=4500))
+        evidence("d4_timeouts.json", seen)
 
     def test_T35_read_write_control(self):
         ctl = "u03ctl_" + unique_login()[5:]

@@ -16,6 +16,9 @@ import tempfile
 import time
 import unittest
 
+from unittest import mock
+
+from service.principal import backchannel as bcmod
 from service.principal.backchannel import BackChannel, BackChannelError, build_tls_context
 from service.tests.support.issuer import BacklogBlackhole, FaultServer
 from service.tests.support.pki import TestCA, write_temp
@@ -268,6 +271,38 @@ class H1Demonstration(unittest.TestCase):
             time.sleep(0.05)
         MEASUREMENTS.append({"case": "fd_leak_check", "baseline_fds": baseline, "after_fds": fds()})
         self.assertLessEqual(fds(), baseline)
+
+    def test_50_result_acceptance_boundary(self):
+        """B-3 / H1-5 (S2): result ACCEPTANCE is strict at D with no grace: a completed result whose acceptance
+        step runs at exactly D (or later) is discarded, at D - 1 ns it is accepted. This is distinct from the
+        measured worker-COMPLETION granularity of H1-6 (threads end by D + one operation, THREAD_GRANULARITY_MS),
+        which bounds resource containment, never the acceptance of a result."""
+        outcomes = {}
+        for label, offset_ns in (("D_minus_1ns", -1), ("exactly_D", 0), ("D_plus_1ms", 1_000_000)):
+            with FaultServer(self.cert, self.key, "ok") as srv:
+                bc = self.client(srv.port)
+                deadline = now_ms() + D_MS
+
+                async def go():
+                    with mock.patch.object(bcmod, "_now_ns", return_value=deadline * 1_000_000 + offset_ns):
+                        try:
+                            r = await bc.fetch("GET", f"https://{HOST}:{srv.port}/x", deadline_ms=deadline)
+                            res = ("accepted", r.status)
+                        except BackChannelError as exc:
+                            res = ("rejected", exc.reason)
+                    for _ in range(200):                      # cleanup: the slot returns with the thread
+                        if bc.free_slots == 2:
+                            break
+                        await asyncio.sleep(0.01)
+                    return res
+                res = asyncio.run(go())
+                outcomes[label] = {"result": res, "late_rejected": bc.late_rejected, "slots_free_after": bc.free_slots}
+        MEASUREMENTS.append({"case": "result_acceptance_boundary", "outcomes": outcomes})
+        self.assertEqual(outcomes["D_minus_1ns"]["result"], ("accepted", 200))
+        self.assertEqual(outcomes["exactly_D"]["result"], ("rejected", "deadline"))
+        self.assertEqual(outcomes["D_plus_1ms"]["result"], ("rejected", "deadline"))
+        self.assertEqual([o["late_rejected"] for o in outcomes.values()], [0, 1, 1])
+        self.assertTrue(all(o["slots_free_after"] == 2 for o in outcomes.values()))
 
 
 if __name__ == "__main__":
