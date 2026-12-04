@@ -122,7 +122,7 @@ Full detail, coverage table and evidence hashes: [[2026-12-04_IMP-APP-01_S1_Repo
   - plus `service/{app.py,config.py,Dockerfile,compose.yaml,pyproject.toml,requirements.lock}` and `database/migrations/009_application_principal.sql`
 
   The planned separate `binding` module was not created; binding records are parsed in `activation.py`.
-- **Environment:** Docker Desktop was started by this session. Only `dpt-u03-*` resources were created; every run ended with 0 containers, 0 volumes and 0 networks left. Existing containers were not touched. `doomparfum-web` was observed as `Exited (255)` after the engine start; this is recorded, not repaired. The intermittent BuildKit "parent snapshot does not exist" error was handled by rebuilding (no prune).
+- **Environment:** Docker Desktop was started by this session. Only `dpt-u03-*` resources were created; every run ended with 0 containers, 0 volumes and 0 networks left. Existing containers were not touched. `doomparfum-web` was observed as `Exited (255)` after the engine start; this is recorded, not repaired. At 16:19Z it was running again: started at 16:16:16Z, restart policy `no`, not by this session. The intermittent BuildKit "parent snapshot does not exist" error was handled by rebuilding (no prune).
 
 ## Reports
 

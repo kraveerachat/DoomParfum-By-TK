@@ -72,7 +72,7 @@ The task note records the merge events and the approved-plan binding. No immutab
 
 No other worktree was modified.
 
-Existing containers (`doomparfum-web`, the two p1-04 containers, `doomparfum-p1-01`, `eleuthex-hermes`) were never started, stopped or changed. **Observation:** after this session started Docker Desktop, `doomparfum-web` showed `Exited (255)`. Its exit time is close to this session's Docker activity, so the exit may be a side effect of the engine start. It is reported here, not repaired.
+Existing containers (`doomparfum-web`, the two p1-04 containers, `doomparfum-p1-01`, `eleuthex-hermes`) were never started, stopped or changed. **Observation:** after this session started Docker Desktop, `doomparfum-web` showed `Exited (255)`. Its exit time is close to this session's Docker activity, so the exit may be a side effect of the engine start. It is reported here, not repaired. At 2026-12-04T16:19Z it was `Up (healthy)`, started at 16:16:16Z with restart policy `no` and restart count 0. No command of this session started it, so it was started outside this session; this session left it as found.
 
 ## 3. Changed-file manifest (exact, all inside the §3 allowlist)
 
