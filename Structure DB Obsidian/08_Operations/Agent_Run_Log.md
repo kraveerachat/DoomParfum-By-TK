@@ -1211,3 +1211,85 @@ No push, PR, merge or deployment.
 |---|---|---|---|---|---|---|---|---|
 | 2026-11-28 | IMP-WEB-02 / S10 | Claude Code | #37 (merged) | Draft, created after this records commit (see task note) | vault records only (receipt, S10 report and summary, PR package, task note, status, logs) | State and tree identity verified; public-safety scan clean; suites reused from S9/S6/S5; [[2026-11-28_IMP-WEB-02_S10_Report]] | Owner acceptance recorded; receipt; one push and one Draft PR | `53d01265962059655764f8d65be5b71329e600c4` (code, unchanged) |
 One normal push and one Draft PR under the one-time Owner-login exception. No merge, Ready for Review or deployment.
+
+## 2026-11-28 — DPT-PLAN-011 / S2
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-28 | DPT-PLAN-011 / S2 | Claude Code (`aeca52c3`) + 3 read-only web-fetch sub-agents (public docs) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: APP decision brief, APP-03 contract proposal, task note, S2 report and summary, logs | packet and 9/9 annex hashes; web tree identity; preview GET; validator, links, changed paths, sensitive scan, `git diff --check` (task note S2) | PROPOSED; no decision answered | local commit (recorded by the next session) |
+No push, PR, merge, install or runtime change.
+
+## 2026-11-29 — DPT-PLAN-011 / S3
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-29 | DPT-PLAN-011 / S3 | Claude Code (`aeca52c3`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: decision register, SUS-1 r2, stack ADR, U03 contract, task note, S3 report and summary, logs | frozen-byte and hash checks; package metadata from primary sources; validator, links, decision consistency, sensitive scan, `git diff --check` (task note S3) | Decisions recorded; contracts PROPOSED | local commit (recorded by the next session) |
+No push, PR, install, database or runtime action.
+
+## 2026-11-30 — DPT-PLAN-011 / S4
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | DPT-PLAN-011 / S4 | Claude Code (`86cba1eb`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r3, stack ADR r2, U03 contract r2, register r2, task note, S4 report and summary, logs | frozen-byte and hash checks; exact-release metadata and advisory queries (OSV, GHSA DB, PyPI, Keycloak, PostgreSQL, Debian); section identity, cross-reference and decision consistency; validator baseline; sensitive scan; `git diff --check` (task note S4) | Directions recorded; candidates PROPOSED | local commit (recorded by the next session) |
+
+S3's local commit, left unrecorded above, is `39acbbd` (verified 2026-11-30). No push, PR, install, database, container or runtime action.
+
+## 2026-11-30 — DPT-PLAN-011 / S5
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-11-30 | DPT-PLAN-011 / S5 | Claude Code (`86cba1eb`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r4, stack ADR r3, U03 r3, register r3, task note, S5 report and summary, logs | frozen and candidate hashes; prior-revision preservation; section identity; cross-references and gate references; links; validator baseline; sensitive scan; `git diff --check` (task note S5) | S4 findings addressed in proposed text; U06/UP-G1 and live provisioning BLOCKED | local commit (recorded by the next session) |
+
+S4's local commit is `c62e296` (verified 2026-11-30). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S6
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S6 | Claude Code (`829b0cf5`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4, task note, S6 report and summary, logs | review-report hashes; predecessor and frozen hashes; section identity; test, rule, gate and link references; validator baseline; `git diff --check` (task note S6) | S5 delta findings addressed in proposed text; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
+
+S5's local commit is `5ebfa5a` (verified 2026-11-30). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S6 r2 (formal pass)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S6 r2 | Claude Code (`374f7fd7`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14), two SANITIZED review records, task note, S6 r2 report and summary, logs | review-original hashes; predecessor, frozen and 9/9 annex hashes; reference and link checks; validator 44 = baseline; sensitive scan 0; `git diff --check` (S6 r2 report §11) | Formal S6 instruction applied: pre-instruction candidates completed in place; UP-G1, U06 and live provisioning BLOCKED | local commit (recorded by the next session) |
+
+Start HEAD `ca287ce` (the instruction expected its parent `5ebfa5a`; no reset). No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S7 (integrated Part 1 completion)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S7 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: register r5 (§15), task note (S7 and completion matrix), Project_Status, Backlog, Dependency_Based_Implementation_Roadmap, logs, S7 report and summary | ref/ancestry checks; candidate, packet and 10/10 freeze hashes; S6 audit NOT FOUND; historical-commit sensitive scan 0/10; reference and link checks; validate_docs; `git diff --check` | PARTIAL: Batch 1 BLOCKED (audit not received); Batches 2 and 3 done | recorded by the next session |
+
+Start HEAD `868e3e7`. The IMP-WEB-02 post-merge records (scope B) were prepared in the same session on a separate local docs-only branch from `origin/main`; see the S7 report §8. No push, PR, install, database, container or runtime action.
+
+## 2026-12-01 — DPT-PLAN-011 / S7 r2 (Batch 1 resumed)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-01 | DPT-PLAN-011 / S7 r2 | Claude Code (`11fe5941`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r5, SUS-1 r6 (new), register r6 (§16), SANITIZED S6 review record, task note, Project_Status, logs, S7 r2 report and summary | S6 review bindings MATCH; frozen and historical bytes; table and reference checks; sensitive scan; validate_docs; `git diff --check` | PROPOSED; pending fresh non-author review | recorded by the next session |
+
+Start HEAD `fcd9215`. No push, PR, install, database, container or runtime action.
+
+## 2026-12-03 — DPT-PLAN-011 / S8 (bounded Part 1 closure)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-03 | DPT-PLAN-011 / S8 | Claude Code (`1735d64a`) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r6, SUS-1 r7 (new), register r7 (§17), task note, Project_Status, Backlog, Roadmap, Dependency_Based_Implementation_Roadmap, logs, S8 report and summary | refs and ancestry; candidate and 10/10 frozen hashes; final-review file NOT FOUND (NOT VERIFIED); table, ID, reference, frozen-quote and wiki checks; static walkthroughs (not tests); sensitive scan; validate_docs; `git diff --check` | PROPOSED; A-2/A-3 ACCEPT-DESIGN recorded; pending narrow non-author review | recorded by the next session |
+
+Start HEAD `b6b6445`. No push, PR, install, database, container or runtime action.
+
+## 2026-12-04 — DPT-PLAN-011 / S9 (consolidated Part 1 closure and delivery preparation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | DPT-PLAN-011 / S9 | Claude Code (`1735d64a`, continuing S8) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: U03 r7, SUS-1 r8 (new), register r8 (§18), task note, Project_Status, Backlog, Roadmap, Dependency_Based_Implementation_Roadmap, logs, S9 report and summary | refs and ancestry; both review files VERIFIED by hash; candidate and 10/10 frozen hashes; table, ID, cross-reference, frozen-quote and wiki checks; sensitive scan; validate_docs at the exact checkpoint; `git diff --check` | PROPOSED; no Owner decision; Draft PR texts prepared, unpublished | recorded by the next session |
+
+Start HEAD `aecc07a` (the S8 commit). No push, PR, install, database, container or runtime action.
+
+## 2026-12-04 — DPT-PLAN-011 / S10 (Part 1 final Owner decisions and documentation closeout)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | DPT-PLAN-011 / S10 | Claude Code (`441c2107`; the S9 reviewer session, here recording only) | #31 (merged); successor NOT CREATED | NOT CREATED | vault: register r9 (§19), sanitized S9 review record (new), task note, Project_Status, Backlog, Roadmap, Dependency_Based_Implementation_Roadmap, logs, S10 report and summary | refs, remote and PR state; review original VERIFIED by hash; candidate and 10/10 frozen hashes; matrix recount; validate_docs; `git diff --check`; history and sensitive scans | Owner A-1, A-4 and APP-03 ACCEPT-DESIGN recorded (design only); packet rows 12 / 0 / 3; publication texts final, unpublished | recorded by the next session; *(S11)* `c2a9a80dd39f86bf6666ec710aa05474d0fb1ee6` |
+
+Start HEAD `1988e17` (the S9 commit). No push, PR, install, database, container or runtime action.
+
+## 2026-12-04 — DPT-PLAN-011 / S11 (Part 1 Draft publication, reconciliation and planning receipt)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | DPT-PLAN-011 / S11 (a, b, c) | Claude Code (`441c2107`) | #39 (Draft, OPEN) | NOT APPLICABLE | S11-c vault: PR #39 receipt (new), S11 report and summary (new), task note, Project_Status, Backlog, Roadmap, logs, Agent_Tool_Registry | identity check (no §5.6 identity); preflights A and B; private-retention hash; exact-SHA pushes; PR state and body comparison on GitHub; candidate and 10/10 frozen hashes; validate_docs; `git diff --check`; sensitive scans | S11-a stopped (AGENT_CREDENTIAL_REQUIRED), retention VERIFIED; S11-b PR #39 at `c2a9a80` and PR #40 at `25b4bdd` published (Draft) under expired one-time Owner exceptions; S11-c receipt `planning_review_ready` and records | pushes: `c2a9a80`, `25b4bdd`; S11-c commit recorded by the next session |
+
+Start HEAD `c2a9a80` (the S10 commit). No merge, auto-merge, install, database, container, credential or settings action. Receipt: [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]].

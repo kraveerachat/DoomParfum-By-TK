@@ -884,3 +884,39 @@ Code `3b93945`, `53d0126`: `app/global-not-found.tsx`; proxy locale header from 
 
 ## 2026-11-28 — IMP-WEB-02 S10
 No code change. Records: final receipt [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]], S10 report and summary, final Draft PR package (Owner title), task note (Owner acceptance, Notes deferral, publication scope), status, index, backlog and logs. Branch pushed once and one Draft PR opened under the one-time authorization. [[IMP-WEB-02_Frontend_V1_1]]
+
+## 2026-11-28 — DPT-PLAN-011 S2
+Docs only (planning amendment proposal). New [[Post_PR30_APP_Decision_Brief]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]]; DPT-PLAN-011 task note: post-merge record of PR #31, S2 session; new topic folders `Reports/DPT-PLAN-011/` and `Summaries/DPT-PLAN-011/`. Frozen packet and annexes unchanged; `web/` unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-29 — DPT-PLAN-011 S3
+Docs only. New [[Post_PR30_Owner_Decision_Register]], [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r2]] (revision 1 kept unchanged), [[Post_PR30_Backend_Stack_ADR]], [[Post_PR30_U03_Application_Principal_Contract]]; task note S3; S3 report and summary. Frozen packet and annexes, decision brief, `web/` and `database/` unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S4
+Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]], [[Post_PR30_Backend_Stack_ADR_r2]], [[Post_PR30_U03_Application_Principal_Contract_r2]] (earlier revisions kept unchanged); register revision 2 appended to [[Post_PR30_Owner_Decision_Register]]; task note S4; S4 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S5
+Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]], [[Post_PR30_Backend_Stack_ADR_r3]], [[Post_PR30_U03_Application_Principal_Contract_r3]] (earlier revisions kept unchanged); register revision 3 appended to [[Post_PR30_Owner_Decision_Register]]; task note S5; S5 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6
+Docs only. New [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]], [[Post_PR30_Backend_Stack_ADR_r4]], [[Post_PR30_U03_Application_Principal_Contract_r4]] (earlier revisions kept unchanged); register revision 4 appended to [[Post_PR30_Owner_Decision_Register]]; task note S6; S6 report and summary. Frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 r2 (formal pass)
+Docs only. In-place completion of the unreviewed pre-instruction candidates [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]], [[Post_PR30_Backend_Stack_ADR_r4]], [[Post_PR30_U03_Application_Principal_Contract_r4]] (S6f changes listed in each "S6 formal map"); register §14 appended to [[Post_PR30_Owner_Decision_Register]]; new [[2026-11-30_DPT-PLAN-011_S4_Review_r1_SANITIZED]], [[2026-11-30_DPT-PLAN-011_S5_Delta_Review_SANITIZED]], [[2026-12-01_DPT-PLAN-011_S6_r2_Report]] and its summary; task note S6 r2. Earlier revisions, the pre-instruction S6 report and summary, the frozen packet and annexes, `web/`, `database/` and the security branch unchanged. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S7
+Docs only. Register revision 5 appended to [[Post_PR30_Owner_Decision_Register]] (§15: five Data/Media ACCEPT-DESIGN rows, label reconciliation, current 15-row status, S6 audit intake status). S7 session and integrated Part 1 completion matrix in [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]. Current-status entries added to [[Project_Status]], [[Backlog]] and [[Dependency_Based_Implementation_Roadmap]] (history unchanged). SUS-1 r5, stack ADR r4, U03 r4, the frozen packet, its annexes and every receipt unchanged. New: [[2026-12-01_DPT-PLAN-011_S7_Report]], [[2026-12-01_DPT-PLAN-011_S7_Summary]].
+
+## 2026-12-01 — DPT-PLAN-011 S7 r2
+Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r5]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r6]] (U03 r4, SUS-1 r5 and every earlier revision unchanged; stack ADR r4 retained); register revision 6 §16 appended to [[Post_PR30_Owner_Decision_Register]]; [[2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED]]; task-note S7 r2 section and six matrix rows; one Project_Status entry; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]], [[2026-12-01_DPT-PLAN-011_S7_r2_Summary]].
+
+## 2026-12-03 — DPT-PLAN-011 S8
+Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r6]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r7]] (U03 r5, SUS-1 r6 and every earlier revision unchanged; stack ADR r4 retained); register revision 7 §17 appended to [[Post_PR30_Owner_Decision_Register]]; task-note S8 section and five matrix rows; current-status corrections in [[Backlog]] (DPT-PLAN-011 row), [[Roadmap]] (dated pointer) and [[Dependency_Based_Implementation_Roadmap]] (additive line); one Project_Status entry; [[2026-12-03_DPT-PLAN-011_S8_Report]], [[2026-12-03_DPT-PLAN-011_S8_Summary]].
+
+## 2026-12-04 — DPT-PLAN-011 S9
+Docs only. New [[Post_PR30_U03_Application_Principal_Contract_r7]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]] (every earlier revision unchanged; stack ADR r4 retained); register revision 8 §18 appended to [[Post_PR30_Owner_Decision_Register]]; task-note S9 section, S9 session row and seven matrix rows; current-status updates in [[Backlog]] (DPT-PLAN-011 row), [[Roadmap]] (dated pointer) and [[Dependency_Based_Implementation_Roadmap]] (additive line); one Project_Status entry; [[2026-12-04_DPT-PLAN-011_S9_Report]], [[2026-12-04_DPT-PLAN-011_S9_Summary]]. The S8 report is unchanged; its validator erratum is in register r8 §18.6 and the S9 report.
+
+## 2026-12-04 — DPT-PLAN-011 S10
+Docs only. Register revision 9 §19 appended to [[Post_PR30_Owner_Decision_Register]] (S9 review intake, reviewer eligibility, F-1 to F-3, Owner A-1, A-4 and APP-03); new [[2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED]]; task-note S10 section, S10 session row and seven matrix rows; current-status updates in [[Backlog]] (DPT-PLAN-011 row), [[Roadmap]] (dated pointer) and [[Dependency_Based_Implementation_Roadmap]] (additive line); one Project_Status entry; [[2026-12-04_DPT-PLAN-011_S10_Report]], [[2026-12-04_DPT-PLAN-011_S10_Summary]]. U03 r7, SUS-1 r8, stack ADR r4, the frozen packet and every earlier candidate and report unchanged.
+
+## 2026-12-04 — DPT-PLAN-011 S11
+Publication: branches `plan/post30-app-decision-preparation` (`c2a9a80`) and `docs/imp-web-02-post-merge-records` (`25b4bdd`) pushed; Draft PR #39 and Draft PR #40 opened. Docs only (S11-c): new receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]], [[2026-12-04_DPT-PLAN-011_S11_Report]], [[2026-12-04_DPT-PLAN-011_S11_Summary]]; task-note S11 section, S10 rows completed with `c2a9a80`, one matrix row; current-status updates in [[Project_Status]], [[Backlog]] (two rows in place), [[Roadmap]] (dated pointer), [[Agent_Run_Log]] (S10 commit cell completed additively), [[Agent_Tool_Registry]] (publishing-identity status). Contracts, register r9, the frozen packet, earlier receipts, reports and records unchanged.

@@ -355,6 +355,47 @@ PR30 offline preview is Owner-merged at4f23cbc858dd818b149674342bfa504e78930088;
 
 All15POST30choices PROPOSED/UNANSWERED; no framework/provider/version selected or implementation started. Preserve Cart, buying sources, manual Ordered, purchase history, physical Collection, Dashboard, deferred spending analytics and future research-assistance roadmap. Source/asset/role/schema/Production permissions remain separate; PR8 stays blocked.
 
+### 2026-12-04 (S11) — DPT-PLAN-011 Part 1 current pointer (supersedes the S10 pointer below for current use; history unchanged)
+
+- **Delivery:** Scope A is Draft PR #39 (head `c2a9a80`) and Scope B is Draft PR #40 (head `25b4bdd`), both OPEN, awaiting the Owner's review and merge. A records-only S11 commit (PR #39 planning receipt and records) awaits a one-time fast-forward authorization.
+- **Unchanged:** packet rows 12 / 0 / 3; Stage A complete at design level; Stage B (B-1 to B-3), live provisioning (C-PUBLIC-H), U06 actual enqueue, U07 UP-G1 and every P30 unit's implementation stay blocked.
+
+Current per-unit status: the S11 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]].
+
+### 2026-12-04 (S10) — DPT-PLAN-011 Part 1 current pointer (supersedes the S9 pointer below for current use; history unchanged)
+
+Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** 12 ACCEPT-DESIGN (APP-03 now ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 revision 8), 0 REQUEST-REVISION, and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** A-1 (U03 contract revision 7) and A-4 (SUS-1 revision 8) ACCEPT-DESIGN as one coordinated set; A-2 and A-3 unchanged. Stage A is complete at design level.
+- **Delivery:** Scope A and Scope B publication texts are final; neither is pushed or opened.
+- **Still blocked:** Stage B (B-1 to B-3), live provisioning (C-PUBLIC-H), U06 actual enqueue, U07 UP-G1, and every P30 unit's implementation.
+
+Current per-unit status: the S10 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]] §19.
+
+### 2026-12-04 — DPT-PLAN-011 Part 1 current pointer (supersedes the 2026-12-03 pointer below for current use; history unchanged)
+
+Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** unchanged: 11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION (NOT ACCEPTED), and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** A-2 (stack ADR revision 4) and A-3 (Keycloak KC-D1, KC-D3, KC-D4) ACCEPT-DESIGN, as on 2026-12-03.
+- **Pending:** the U03 contract **revision 7** (A-1) and SUS-1 **revision 8** (A-4) wait for a focused independent review of their exact hashes (register revision 8 §18.3); proposed decision texts are in register revision 8 §18.5.
+- **Delivery:** Scope A (this planning branch) and Scope B (frontend post-merge records) have prepared Draft PR texts; neither is pushed or opened.
+- **Still blocked:** U06 actual enqueue, U07 UP-G1, live provisioning (C-PUBLIC-H) and every P30 unit's implementation.
+
+Current per-unit status: the S9 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]].
+
+### 2026-12-03 — DPT-PLAN-011 Part 1 current pointer (supersedes the paragraph above for current use; history unchanged)
+
+The statement that all 15 POST30 choices are PROPOSED/UNANSWERED and that no framework or provider is selected is historical (2026-11-17). Current state, local and unpublished on `plan/post30-app-decision-preparation`:
+
+- **Packet rows:** 11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION (NOT ACCEPTED), and DATA-01, DATA-04 and SEQ-01 UNANSWERED inside U01 BatchA.
+- **Stage A, design only:** the stack ADR revision 4 and Keycloak KC-D1, KC-D3 and KC-D4 are ACCEPT-DESIGN (A-2, A-3; register revision 7 §17). Nothing is installed, provisioned or authorized.
+- **Pending:** the U03 contract revision 6 (A-1) and SUS-1 revision 7 (A-4) wait for a narrow non-author delta review.
+- **Still blocked:** U06 actual enqueue, U07 UP-G1, live provisioning (C-PUBLIC-H) and every P30 unit's implementation.
+
+Current per-unit status: the S8 section of [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]; decisions: [[Post_PR30_Owner_Decision_Register]]; unit ordering: [[Dependency_Based_Implementation_Roadmap]] and the frozen [[Post_PR30_Dependency_and_Gate_Map]].
+
 ## 2026-11-26 — Mock frontend V1.1 sequence
 
 V1 merged (PR #36). Next for the mock frontend: [[DPT-PLAN-013_Frontend_V1_1_Design_Upgrade]] merged by the Owner, then one implementation task with checkpoints CP0 to CP5. Independent of the matching, database, PR #8 and U01 sequences, and it unlocks none of them.

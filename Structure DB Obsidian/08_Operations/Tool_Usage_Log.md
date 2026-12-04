@@ -102,3 +102,39 @@ Node/npm (type check, lint, unit tests, `next build`, `next start` on loopback s
 
 ## 2026-11-28 — IMP-WEB-02 S10 tools
 git (state, tree identity, outgoing-range safety scan, `diff --check`, one normal push); gh CLI with the Owner's login under a one-time exception the Owner confirmed in the session (read-only checks, one Draft PR create, read-only verification); docker read-only inspect; PowerShell HTTP GET of the preview; one Node script that appends these log entries. No design skill, Agent call, install, hook, MCP, Docker change or client setting. [[IMP-WEB-02_Frontend_V1_1]]
+
+## 2026-11-28 — DPT-PLAN-011 S2 tools
+git (worktree add, show, ls-tree, local commit); gh CLI read-only; sha256sum over Git blobs; curl GET of the local preview (read-only); three web-fetch sub-agents reading public FastAPI, Pydantic, psycopg and Next.js documentation (no project data sent). No design skill, install, dependency manifest, hook, MCP, connector, Docker or client-setting change. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-29 — DPT-PLAN-011 S3 tools
+git (local commit); gh CLI read-only; sha256sum; Python scripts making read-only public requests to PyPI JSON, python.org, the Python developer guide, GitHub release pages, psycopg documentation, Debian package pages, Docker Hub tag metadata and postgresql.org (no project data sent). The requested `/impeccable`, `/ui-craft` and `/ui-ux-pro-max:brand` commands were not run (protected scope). No install, manifest, hook, MCP, connector, Docker or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S4 tools
+git (local commit); gh CLI read-only (PR state, GitHub Advisory Database, Keycloak releases and repository advisories, code search, tag refs); sha256sum; Python scripts making read-only public requests (PyPI JSON, OSV API, python.org, Docker Hub and quay.io tag metadata, keycloak.org guides, tag-pinned source on raw.githubusercontent.com, postgresql.org, Debian, psycopg documentation) with a generic client name; no project data sent. No package, Java runtime, Keycloak, image, container, hook, MCP, connector or database action. Frontend design tools not applicable. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-11-30 — DPT-PLAN-011 S5 tools
+git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks. No network research was repeated; no package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 tools
+git (local commit); sha256; Python scripts in the session scratch area (outside the repository) for exact-match section assembly and static checks; two standard web searches and one web-fetch subagent to verify the AnyIO and CPython advisories cited by the review. No package, image, container, Keycloak, hook, MCP, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S6 r2 tools
+git (local, one commit); gh read-only (repository visibility; PR list for the branch: none); Python scripts in the session scratch area (outside the repository) for hashing, exact-match edits and static checks; context-mode fetch-and-index for the primary AnyIO advisory and PSF CPython announcement (CVE.org page not loaded); `python database/validate_docs.py`. A web-fetch subagent was attempted twice and not run (auto mode could not review it because a hook rewrites Agent inputs). No package, image, container, Keycloak, hook, MCP configuration, connector or database action. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-01 — DPT-PLAN-011 S7 tools
+git (fetch, rev-parse, log, diff, show, worktree; local commits only); gh read-only (PR #38 state, PR lists for the local branches: none, repository visibility); sha256 and Python scripts in the session scratch area (outside the repository) for hashing, the freeze-manifest check, the historical-commit sensitive scan and reference checks; `find` searches for the missing S6 audit; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-01 — DPT-PLAN-011 S7 r2 tools
+git (local, one commit); sha256 and Python scripts in the session scratch area (outside the repository) for the Part A normalization, exact-match edits, table and reference checks, preservation and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-03 — DPT-PLAN-011 S8 tools
+git (rev-parse, status, diff, show, ls-remote read-only, worktree list; one local commit); gh read-only (open PR list, PR #8 state); sha256 and Python scripts in the session scratch area (outside the repository) for the freeze-manifest check, reference updates, table, ID, cross-reference, frozen-quote and wiki checks, and the sensitive scan; Claude Code Read/Edit/Write; `python database/validate_docs.py`. No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-04 — DPT-PLAN-011 S9 tools
+git (rev-parse, status, diff, show, log, ls-remote read-only; one local commit); gh read-only (open PR list); sha256 and Python scripts in the session scratch area (outside the repository) for review-file and freeze-manifest hashes, table, ID, cross-reference, frozen-quote and wiki checks, the history and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (read-only). No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-04 — DPT-PLAN-011 S10 tools
+git (rev-parse, status, diff, show, log, ls-files, ls-remote, fetch read-only; one local commit); gh read-only (open PR list, PR states); sha256 and Python scripts in the session scratch area (outside the repository) for the review-original and freeze hashes, line-ending-preserving edits, the matrix recount and the history and sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (read-only). No UI design tool (not a UI task); no web research, package, image, container, hook, MCP, database or credential action.
+
+## 2026-12-04 — DPT-PLAN-011 S11 tools
+git (fetch, rev-parse, status, diff, log, show, ls-remote, ls-tree, patch-id, config read; two exact-SHA pushes to new branches; one local commit); gh (auth status, api user, repo view, pr list, pr view, pr create --draft for PR #39 and PR #40); sha256 and Python scripts in the session scratch area (outside the repository) for the private-retention copy check, PR-text extraction, line-ending-preserving edits, the matrix recount and the sensitive scans; Claude Code Read/Edit/Write; `python database/validate_docs.py` (write-blocked). Credential: the Owner account `kraveerachat` under two expired one-time exceptions; no credential created, displayed, copied or reconfigured. No UI design tool, package, hook, MCP, container, database or settings action.

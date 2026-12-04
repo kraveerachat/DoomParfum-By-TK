@@ -80,3 +80,13 @@ Keep R12/R19 research-assistance/AI-intake intent in a separate future P5 planni
 Every future PR must identify approved plan/contract/version/hash, actor/scope/rights, source surfaces, expected tests, rollback and limitations. A materially changed exact input/policy/rights/method contract requires a new version and Owner acceptance. A recommendation, available library, diagram, source presence, old passing test or Planning PR merge does not supply an unanswered choice, licensor grant or Production authorization.
 
 See [[Architecture_Owner_Review_Packet]]. No implementation, acquisition, database change, framework/configuration install, private cache or PR merge occurs in this amendment.
+
+## Current status cross-reference — 2026-12-01 (added by DPT-PLAN-011 S7; text above unchanged)
+
+The AM-01 to AM-11 units above are the PR28-era roadmap. Current planning uses the packet-local aliases P30-U01 to P30-U13 of [[Post_PR30_Dependency_and_Gate_Map]] (frozen; 13 units, 22 edges), whose `legacy_units` field maps them: AM-02 → U01, U02, U04; AM-03 → U03; AM-04 → U05, U06; AM-05/06 → U07; AM-07 → U08, U09; AM-08 → U10, U11; AM-09/10 → U12; AM-11 → U13. AM-01 (the offline preview) is COMPLETED and merged in PR #30. Every P30 unit is IMPLEMENTATION BLOCKED and unallocated. Current per-unit status: the S7 completion matrix in [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]].
+
+*(2026-12-03, DPT-PLAN-011 S8; additive)* The matrix keeps its 31 rows; its current values are in the task note's S8 section. For P30-U03: the stack (A-2) and Keycloak KC-D1, KC-D3 and KC-D4 (A-3) are ACCEPT-DESIGN. The U03 contract is now revision 6 and SUS-1 revision 7, both PROPOSED and pending a narrow non-author review. The unit order and every IMPLEMENTATION BLOCKED state are unchanged.
+
+*(2026-12-04, DPT-PLAN-011 S9; additive)* The 31 matrix rows and the 13-unit dependency order are unchanged. For P30-U03 the contract is now revision 7 and SUS-1 revision 8, both PROPOSED and pending a focused independent review; A-2 and A-3 stay ACCEPT-DESIGN. Every IMPLEMENTATION BLOCKED state is unchanged.
+
+*(2026-12-04, DPT-PLAN-011 S10; additive)* The 31 matrix rows and the 13-unit dependency order are unchanged. For P30-U03 the contract revision 7 is ACCEPT-DESIGN (A-1, linked to A-4 at SUS-1 revision 8); APP-03 is ACCEPT-DESIGN `SEPARATE-UI-SERVER`. The design acceptance creates no dependency of the disposable U03 implementation on APP-03 or U07. Every IMPLEMENTATION BLOCKED state is unchanged; P30-U03 now waits only for B-1 (then B-2, B-3).

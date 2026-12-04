@@ -3,6 +3,7 @@ id: DPT-OPS-TOOLS-001
 project: DoomParfum By TK
 type: tool_registry
 status: proposed
+owner: human-owner
 updated: 2026-11-13
 tags: [doomparfum, operations, tools]
 source_of_truth: "../../README.md"
@@ -53,6 +54,11 @@ Context Mode license: Elastic-2.0 (local use; hosted-service limitations apply).
 Known limits: Context Mode has an available 2.1.10 update and safe legacy-data warnings; 2.1.8's direct PowerShell child environment needs uppercase PATH for correct Git Bash diagnostics. The actual Codex host needs a post-restart check; do not infer recovery from a fresh standalone process.
 
 Paths, exact hashes, tests, failed attempts and rollback precautions: [[DPT-OPS-004_Agent_Tooling_Setup]]. Change events: [[Tool_Usage_Log]]. Do not commit runtime archives, cloned sources, installer logs, local databases, backups or complete user configuration.
+
+## Agent publishing identity (DEVELOPMENT_WORKFLOW §5.6) — status 2026-12-04
+
+- **Dedicated agent identity:** NONE configured or registered (no GitHub App, no machine-user account, no scoped token, no test-PR verification). Agent-managed publication therefore reports `AGENT_CREDENTIAL_REQUIRED` unless the Owner names a one-time exception.
+- **One-time exceptions used (expired):** DPT-PART1-SCOPE-A-OWNER-EXCEPTION and DPT-PART1-SCOPE-B-OWNER-EXCEPTION, 2026-12-04, Owner account `kraveerachat`, one push and one Draft PR each (PR #39, PR #40). The account's broader permissions were not used. Not a standing authorization and not an agent identity. Record: [[Decision_Log]], [[2026-12-04_DPT-PLAN-011_S11_Report]].
 
 ## Primary documentation
 

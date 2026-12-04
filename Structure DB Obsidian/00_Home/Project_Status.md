@@ -12,6 +12,67 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-04 — DPT-PLAN-011 S11: Part 1 Draft PRs published; planning receipt
+
+Supersedes the Git, publication and next-action statements of the S10 entry below, which stays as history.
+
+- **Published (Draft):** [PR #39](https://github.com/kraveerachat/DoomParfum-By-TK/pull/39) (DPT-PLAN-011 Part 1, Scope A) at `c2a9a80` (11 commits, 56 files) and [PR #40](https://github.com/kraveerachat/DoomParfum-By-TK/pull/40) (IMP-WEB-02 post-merge records, Scope B) at `25b4bdd` (2 commits, 3 files). Both OPEN / Draft, base `main`; `main` unchanged at `a926385`.
+- **Identity:** no §5.6 agent publishing identity exists. Both PRs were published under two named one-time Owner exceptions for the Owner account `kraveerachat`, used once each and now expired.
+- **Receipt:** the single PR #39 planning receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]] (`planning_review_ready`; FINAL_REVIEW_SHA `c2a9a80`). No receipt for PR #40 (post-merge follow-up to PR #38); the PR #31 and PR #38 receipts unchanged.
+- **Evidence custody:** the S9 focused-review original's private retention VERIFIED by SHA-256; the Owner's private custody entry PENDING.
+- **Implementation:** NOT STARTED; every S10 gate unchanged (B-1 to B-3, C-PUBLIC-H, U06, UP-G1, LR-08-B, G-IND, Q-F, U01 BatchA, U01 0/169).
+- **Next:** the Owner authorizes the records-only fast-forward of PR #39; then reviews and merges PR #39 and PR #40.
+
+[[2026-12-04_DPT-PLAN-011_S11_Report]]
+
+## 2026-12-04 — DPT-PLAN-011 S10: Part 1 final Owner decisions and documentation closeout
+
+Supersedes the decision, candidate and next-action statements of the S9 entry below, which stays as history.
+
+- **Review:** the S9 focused review (18619 B, `d939102b…cc67`) is VERIFIED and imported as a sanitized record. Provenance: non-author, non-isolated (author memory inherited, same model family), not G-IND. Content verdicts: U03 r7 and SUS-1 r8 READY FOR DESIGN ACCEPTANCE; no material contradiction; three LOW wording findings resolved in register r9 §19.4.
+- **Eligibility:** the S9 handoff requires a non-author reviewer (met); isolation and a different model family are stated preferences. The Owner relies on the review as advisory evidence (register r9 §19.3).
+- **Owner decisions (design only):** **A-1** U03 r7 `af867de6…b076` and **A-4** SUS-1 r8 `e6f613a1…8b62` ACCEPT-DESIGN as one coordinated set; **APP-03** ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 r8 (N-1 to N-6 confirmed; confidentiality-boundary, C5 and LO-07 residuals accepted as defined). A-2 and A-3 unchanged. Packet rows **12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED**.
+- **Implementation:** NOT STARTED; no operational or implementation authorization.
+- **Still blocked or open:** B-1 to B-3; C-PUBLIC-H; C-REVAL, D-KC-C, D-TLS, C-PROV; PostgreSQL ≥ 16.16; U05 grants and policies; U06 actual transport NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; SUS-1 §16 items 4 and 5; DATA-01, DATA-04, SEQ-01 in U01 BatchA; G-IND NOT SATISFIED; Q-F PENDING; U01 0/169.
+- **Next:** Owner publication authority and an authorized publishing identity for Scope A and Scope B (proposed instructions in the S10 report).
+
+[[2026-12-04_DPT-PLAN-011_S10_Report]]
+
+## 2026-12-04 — DPT-PLAN-011 S9: consolidated Part 1 closure and delivery preparation (author side)
+
+Supersedes the candidate and next-action statements of the S8 entry below, which stays as history.
+
+- **Reviews:** the S8 focused review (10361 B) and, later, the Part 1 final review (14585 B) are both VERIFIED by hash. The S8 entry's NOT VERIFIED statement is historical.
+- **Candidates (PROPOSED, local only):** **U03 r7** `af867de6…b076` and **SUS-1 r8** `e6f613a1…8b62`; they correct the S8 focused review's G1 (T-4 against the live-record rule), G2 (one R7 window rule, W-R7) and G3 (complete AT-20: evaluation order, missing evidence, start effects, provider denial), and bring the stack decision status up to date. Stack ADR r4 unchanged; G4 unchanged.
+- **Decisions:** none new. A-2 and A-3 stay ACCEPT-DESIGN. Proposed, unanswered texts for A-1, A-4 and APP-03 are in register r8 §18.5. Packet rows 11 / 1 / 3.
+- **Delivery preparation:** Scope A and Scope B Draft PR titles and bodies are prepared but not published; publication needs fresh Owner authority and an authorized publishing identity.
+- **Validator erratum:** the committed S8 checkpoint shows 62 diagnostics, not 60; S8 added 2 (register r8 §18.6).
+- **Still blocked:** C-PUBLIC-H, U06 actual enqueue, UP-G1; G-IND NOT SATISFIED; U01 0/169.
+- **Next:** a focused independent review of the two new hashes (S9 report §8), then A-1, A-4 and APP-03.
+
+[[2026-12-04_DPT-PLAN-011_S9_Report]]
+
+## 2026-12-03 — DPT-PLAN-011 S8: bounded Part 1 closure (author side)
+
+Supersedes the candidate and Stage A statements of the S7 r2 entry below, which stays as history.
+
+- **Final review:** the Part 1 final review's file was not available, so its binding is NOT VERIFIED. Its stated findings were corrected: G1 (SUS terminal-state rules), G2 (bootstrap verification and the repeated-fence anchor) and G3 (start-with-tombstone transition and callback revocation authority).
+- **Candidates (PROPOSED, local only):** **U03 r6** `a2cb8539…2a69` and **SUS-1 r7** `c163c057…41f3`.
+- **Owner design-only decisions:** **A-2 ACCEPT-DESIGN** (stack ADR r4 `4ba92094…e380`, unchanged) and **A-3 ACCEPT-DESIGN** (Keycloak KC-D1, KC-D3, KC-D4), recorded in register r7 §17. Operational and implementation authorization: NONE.
+- **Pending:** A-1, A-4 and the APP-03 disposition (REQUEST-REVISION). DATA-01, DATA-04 and SEQ-01 stay UNANSWERED in U01 BatchA.
+- **Still blocked:** C-PUBLIC-H, U06 actual enqueue and UP-G1.
+- **Next:** a narrow non-author delta review (prepared, not commissioned).
+
+[[2026-12-03_DPT-PLAN-011_S8_Report]]
+
+## 2026-12-01 — DPT-PLAN-011 S7 r2: application corrections from the verified S6 review
+
+Supersedes the candidate and S6-audit statements of the S7 entry below, which stay as history. The S6 review was re-supplied and both bindings **VERIFIED**. Its four correction groups are applied in **U03 r5** `391d0acb…279b` and **SUS-1 r6** `abdf39c9…32e4` (PROPOSED, local only). Stack ADR r4 `4ba92094…e380` is retained, and register revision 6 §16 refines Stage A. Decisions are unchanged (11 ACCEPT-DESIGN, APP-03 REQUEST-REVISION, DATA-01/DATA-04/SEQ-01 UNANSWERED). Next: a fresh non-author final review (prepared, not commissioned), then Stage A. C-PUBLIC-H, U06 real enqueue and UP-G1 stay BLOCKED. [[2026-12-01_DPT-PLAN-011_S7_r2_Report]]
+
+## 2026-12-01 — Current truth after PR #38: DPT-PLAN-011 S7 integrated Part 1 status
+
+Supersedes the "Owner review and merge PENDING" statement in the S10 entry below, which stays as history. **PR #38 (IMP-WEB-02, Frontend V1.1) is MERGED** (GitHub, 2026-11-28T11:48:57Z, merge commit `a926385dee376cb3172ce756cbe16e77dfc589ad`); its accepted scope is the mock-only bilingual V1.1 baseline, with no live data. Its post-merge task-note records are prepared on a separate local docs-only branch (not pushed). **POST30-ODP-1:** 11 ACCEPT-DESIGN (APP-01, -02, -04, -05, -06, -07; DATA-02, -03, -05; MEDIA-01, -02, the last five recorded in S7), APP-03 REQUEST-REVISION (NOT ACCEPTED), DATA-01/DATA-04/SEQ-01 UNANSWERED inside U01 BatchA; operational authority NONE for all; field dispositions 43 DEFER / 3 UNKNOWN / 0 ACCEPT. **Application candidates (PROPOSED, local only):** SUS-1 r5 `29fec125…f01e`, stack ADR r4 `4ba92094…e380`, U03 r4 `373da536…0a73`, register r5 (§15). The S6 audit that defines the next corrections was **not received** (integrity NOT VERIFIED), so those corrections are not made; non-author review and Stage A are pending. **Gates kept:** C-PUBLIC-H, PostgreSQL maintenance, U06 real enqueue, UP-G1, LR-08-B. **Security (DPT-GATE-012):** separate gated lane; G-IND NOT SATISFIED; reviewer commissioning prepared, not performed. Completion matrix: [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]] (S7). [[2026-12-01_DPT-PLAN-011_S7_Report]]
+
 ## 2026-11-28 — Frontend V1.1 (IMP-WEB-02) S10: Owner final acceptance, receipt, Draft PR
 
 Supersedes the S9 entry below. The Owner accepted Frontend V1.1 as the initial visual and functional mock baseline: T1–T8, the 192 Thai decisions, the reviewed Thai search behavior, and the 404 correction for the pinned local mock. The physical Notes shortcut check is NOT RUN / OWNER-DEFERRED (not PASS). A05 stays PARTIAL (deferred). Application candidate `53d01265962059655764f8d65be5b71329e600c4` is unchanged (`web/` tree `be5cea26…`). Single receipt: [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]]. One-time publication: one push and one Draft PR to `main` with the Owner's login as a one-time exception; the PR number is recorded in [[IMP-WEB-02_Frontend_V1_1]]. Owner review and merge PENDING. Preview `127.0.0.1:3000` = image `sha256:568cc3b3…`. Experimental `globalNotFound`: reassess before any Next.js upgrade, live data or deployment. Next development: [[IMP-WEB-02_Next_Slice_Decision_Packet]] (separate authorization). [[2026-11-28_IMP-WEB-02_S10_Report]]

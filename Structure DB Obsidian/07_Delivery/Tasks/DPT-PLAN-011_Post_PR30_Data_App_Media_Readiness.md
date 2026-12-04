@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: READY FOR REVIEW
 owner: human-owner
-updated: 2026-11-17
+updated: 2026-11-28
 tags: [doomparfum, planning, data-review, application, media-rights]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 planning_pr: 31
@@ -42,6 +42,18 @@ Required: all 46 scoped slots accounted for; actual schema/function and componen
 | Session | Purpose | State | Evidence |
 |---|---|---|---|
 | S1 | Post-PR30 baseline, A/B/C planning, integrated review and delivery | ACCEPTANCE PENDING | Actual preflight and subsequent exact-checkpoint evidence recorded during execution |
+| S2 | 2026-11-28 post-merge: APP-01 to APP-07 decision preparation and proposed APP-03 SEPARATE-UI-SERVER contract (planning amendment, docs only) | PROPOSED; LOCAL_ONLY | Section "Session 2026-11-28 S2" below; [[2026-11-28_DPT-PLAN-011_S2_Report]] |
+| S3 | 2026-11-29: Owner APP decisions recorded (register r1); SUS-1 revision 2 (SUS-IR-01..06); pinned stack ADR; P30-U03 contract | PROPOSED; LOCAL_ONLY (`39acbbd`) | Section "Session 2026-11-29 S3" below; [[2026-11-29_DPT-PLAN-011_S3_Report]] |
+| S4 | 2026-11-30: Owner design directions recorded (register r2); SUS-1 revision 3; stack ADR revision 2 with Keycloak evaluation; U03 contract revision 2 | PROPOSED; LOCAL_ONLY (`c62e296`) | Section "Session 2026-11-30 S4" below; [[2026-11-30_DPT-PLAN-011_S4_Report]] |
+| S5 | 2026-11-30: bounded remediation of the S4 application-contract review (S4-01..S4-10); SUS-1 revision 4; stack ADR revision 3; U03 contract revision 3; register revision 3 | PROPOSED; LOCAL_ONLY (`5ebfa5a`) | Section "Session 2026-11-30 S5" below; [[2026-11-30_DPT-PLAN-011_S5_Report]] |
+| S6 | 2026-12-01: S5 delta-review intake (both review reports VERIFIED); targeted corrections in SUS-1 revision 5, stack ADR revision 4, U03 contract revision 4; register revision 4 | Pre-instruction pass; LOCAL_ONLY (`ca287ce`); candidate drafts superseded by S6 r2 | Section "Session 2026-12-01 S6" below; [[2026-12-01_DPT-PLAN-011_S6_Report]] |
+| S6 r2 | 2026-12-01: formal S6 instruction ("Bounded Delta Review Closure"); gap audit and in-place completion of SUS-1 r5, stack ADR r4, U03 r4, register r4 (§14); SANITIZED S4/S5 review records | PROPOSED; LOCAL_ONLY (`868e3e7`) | Section "Session 2026-12-01 S6 r2" below; [[2026-12-01_DPT-PLAN-011_S6_r2_Report]] |
+| S7 | 2026-12-01: integrated Part 1 completion. Batch 1 (S6 audit corrections) STOPPED: audit file not received; Batch 2: five Data/Media ACCEPT-DESIGN rows recorded (register r5 §15); Batch 3: status reconciliation, Part 1 completion matrix, delivery scopes | PARTIAL (Batch 1 BLOCKED); LOCAL_ONLY (`fcd9215`) | Section "Session 2026-12-01 S7" below; [[2026-12-01_DPT-PLAN-011_S7_Report]] |
+| S7 r2 | 2026-12-01: S7 Batch 1 resumed with the re-supplied S6 review (both bindings VERIFIED); SUS-1 revision 6 and U03 revision 5; stack ADR revision 4 retained; register revision 6 (§16); SANITIZED S6 review record; updated final-review handoff | PROPOSED; LOCAL_ONLY (`b6b6445`) | Section "Session 2026-12-01 S7 r2" below; [[2026-12-01_DPT-PLAN-011_S7_r2_Report]] |
+| S8 | 2026-12-03: bounded Part 1 closure: final-review findings G1 to G3 corrected in U03 revision 6 and SUS-1 revision 7 (review file NOT VERIFIED); Owner A-2 and A-3 ACCEPT-DESIGN recorded (register revision 7 §17); Backlog and Roadmap current pointers; narrow delta-review handoff | PROPOSED; LOCAL_ONLY (*(S9)* `aecc07a`) | Section "Session 2026-12-03 S8" below; [[2026-12-03_DPT-PLAN-011_S8_Report]] |
+| S9 | 2026-12-04: consolidated Part 1 closure and delivery preparation: S8 focused review and Part 1 final review VERIFIED; S8 focused-review findings G1 to G3 and the stale decision status corrected in U03 revision 7 and SUS-1 revision 8; register revision 8 (§18: proposed A-1, A-4 and APP-03 texts, validator erratum); Scope A and Scope B Draft PR texts prepared (unpublished) | PROPOSED; LOCAL_ONLY (*(S10)* `1988e17`) | Section "Session 2026-12-04 S9" below; [[2026-12-04_DPT-PLAN-011_S9_Report]] |
+| S10 | 2026-12-04: Part 1 final Owner decisions and documentation closeout: S9 focused review VERIFIED (non-author, non-isolated, not G-IND) and imported as a sanitized record; reviewer eligibility determined; F-1 to F-3 resolved in the decision wording; Owner A-1 and A-4 (coordinated) and APP-03 ACCEPT-DESIGN recorded in register revision 9 (§19); packet rows 12 / 0 / 3; Scope A and Scope B publication texts final (unpublished) | DECISIONS RECORDED (design only); LOCAL_ONLY (*(S11)* `c2a9a80`; published 2026-12-04 as the head of Draft PR #39) | Section "Session 2026-12-04 S10" below; [[2026-12-04_DPT-PLAN-011_S10_Report]] |
+| S11 | 2026-12-04: Part 1 publication and records-only closeout: S11-a publication stopped (no §5.6 agent identity) and S9 review original's private retention VERIFIED; S11-b Draft PR #39 (Scope A, `c2a9a80`) and Draft PR #40 (Scope B, `25b4bdd`) published under two named one-time Owner exceptions, now expired; S11-c the single PR #39 planning receipt and publication reconciliation | PUBLISHED (Draft); receipt `planning_review_ready`; S11-c commit LOCAL_ONLY | Section "Session 2026-12-04 S11" below; [[2026-12-04_DPT-PLAN-011_S11_Report]] |
 
 ## Remaining / next action
 
@@ -58,3 +70,464 @@ Actual [Draft PR31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) is
 ## Planning-readiness receipt and Draft delivery checkpoint — 2026-11-17
 
 Actual [PR31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) remains OPEN/DRAFT; source review `53555db12f179c490ef5d4adfb7eadde62af0a58`, pre-receipt publication `5c576366ecf3041570d765934ee401d76c0bcece`. P30-INT-001 resolved by81/0focused independent checks; original416review and failures retained. POST30-ODP-1 revision1 SHA256`e828e0942037793b6d86c73de95b3c3511cba96b25eb267e13fb4f64ae1ed27c` frozen for review only, all15decisions PROPOSED/UNANSWERED. Sole new receipt [[2026-11-17_191342_DPT-PLAN-011_Post_PR30_Readiness_Planning]], SHA256`ff729f01e7403e4cdfa57566b7b3d0be9b839f4b181bcf5c1563a0e75bc83e21`;26oldreceipts unchanged. [[Post_PR30_File_Manifest.json]] records all33paths. Current planning task is READY FOR REVIEW after agent-side source/docs gates; final metadata parity and exact ZIP verification follow outside frozen artifacts. No future archive PASS or Owner acceptance is inferred. Historical249NOTRERUN, currentDBNOTREVALIDATED, no acquisition/implementation/Production/merge.
+
+## Post-merge record — added 2026-11-28 (S2)
+
+GitHub shows [PR #31](https://github.com/kraveerachat/DoomParfum-By-TK/pull/31) **MERGED** on 2026-11-17T14:02:10Z, merge commit `183f1d857d83b64819762a2237c908fb95e36cb4`, head `c9e99f073616adf38bcc9a72f40af82294074b14`. The two sections above describe the state before that merge and are kept unchanged. The merge accepted the planning documents only: all 15 POST30-ODP-1 decisions remain **PROPOSED / UNANSWERED**, and the frozen packet SHA-256 `e828e094…ed27c` still matches the current `main` bytes (verified in S2).
+
+## Session 2026-11-28 S2 — APP decision preparation and APP-03 SEPARATE-UI-SERVER contract proposal
+
+- **Session:** Claude Code `aeca52c3-529a-41df-a2d5-900da7b960b6`, `claude-opus-5-5`. Owner instruction "DoomParfum By TK — Post-PR38 Security and Backend Preparation", Workstream B: preparation only.
+- **Intake:** class A for the decision brief (DPT-PLAN-011 decision preparation); class C for the APP-03 "new contract" (planning amendment, docs only). One successor docs-only Planning branch `plan/post30-app-decision-preparation` from `origin/main` `a926385dee376cb3172ce756cbe16e77dfc589ad`, isolated worktree. No task ID allocated. Kept separate from the DPT-GATE-012 security branch.
+- **Do-not-touch:** the frozen packet and its nine annexes; `web/`; Docker and the running preview; database; matching and ETL; PR #8; the primary checkout.
+
+**Work performed**
+1. Verified the packet hash and 9/9 annex hashes against [Post_PR30_Packet_Freeze.json](../../08_Operations/Test_Evidence/Post_PR30_Packet_Freeze.json); PR #38 merged with `web/` tree = accepted candidate `53d0126`; preview healthy (not rebuilt).
+2. Re-read primary documentation for FastAPI, Pydantic, psycopg 3 and Next.js (three read-only web-fetch sub-agents; public pages only).
+3. Wrote [[Post_PR30_APP_Decision_Brief]] and [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal]] (POST30-APP03-SUS-1, SHA-256 `62a60760d1e6978b3942b3211f33b454721c16cb9e54cd6f953d325c413dd54c`).
+4. Findings S2-F1 to S2-F6 (S2 report §5): stale PR #31 status here; the IMP-WEB-02 packet's order for DATA-01/DATA-04/SEQ-01 versus the U01 BatchA gate; ADR route IDs versus V1.1 paths and slug versus UUID; framework validation gaps; mock CSP `form-action 'none'`; client-side fixture filtering.
+
+**Decisions:** none accepted. Proposed APP-03 option `SEPARATE-UI-SERVER(new contract)`; APP-01, -02, -04, -05, -06, -07 keep the packet recommendations.
+
+**Tests & evidence:** (1) Packet POST30-ODP-1 r1 = `e828e094…ed27c` on `a926385` and 9/9 annexes equal to the freeze manifest (`git show | sha256sum`). (2) PR #38 MERGED; `web/` tree of `a926385` = `53d0126` = `be5cea26…`; preview GET `/` 200 with `private, no-store`, `/th/perfume/nope` 404 (read-only; not rebuilt). (3) `python database/validate_docs.py` (no `--task`): clean `main` baseline 2; this branch 44 = the same 2 + 41 pre-existing `.json` wiki-link errors (36 in the shared logs, 5 in this note's 2026-11-17 sections, all present on `main`) + 1 pre-existing `Tool_Usage_Log.md: missing owner`. **0 new errors** after converting this session's own `.json` links to relative links and adding missing frontmatter. (4) Session check script: changed paths = the 9 expected; no packet, annex, `web/`, receipt or `database/` path; `git diff --cached --check` clean; 1 line replaced (frontmatter `updated`); added wiki links 11/11 resolve; abbreviated hashes match; sensitive-content scan 0 hits.
+
+**Not executed:** runtime, framework, dependency, Docker, database or browser tests; independent review of the brief and contract.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-28_DPT-PLAN-011_S2_Report.md` | S2 | `e1f20240fcc88dcfb44f73c14110cdb5b5a2a8806f59f3f6d5f4991d201b465f` (9288 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-28_DPT-PLAN-011_S2_Summary.md` | S2 | `8ec53e14bb82611585cad3004f1f4b21517aa28b94b91ba9ed907fc8a85f3f4a` (1176 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Next action:** the Owner answers each APP row separately in the packet format; an APP-03 answer for SEPARATE-UI-SERVER binds SUS-1 by the SHA-256 above. Publication of this branch needs a separate authorization and identity.
+
+## Session 2026-11-29 S3 — Owner APP decisions, SUS-1 revision 2, stack ADR and U03 contract
+
+- **Session:** Claude Code `aeca52c3-529a-41df-a2d5-900da7b960b6`, `claude-opus-5-5`. Owner instruction "Owner APP Decisions, Targeted SUS-1 Revision and U03 Contract Preparation": documentation and contract preparation only. The requested design commands were not run (protected scope).
+- **Intake:** class A on the existing branch `plan/post30-app-decision-preparation` (start `c8bed26`, base `a926385`); no new task, branch or ID.
+
+**Owner decisions recorded** in [[Post_PR30_Owner_Decision_Register]] (register revision 1), not in the frozen packet: APP-01, APP-02, APP-04, APP-05, APP-06, APP-07 **ACCEPT-DESIGN** (authorization NONE); APP-03 **REQUEST-REVISION** of SUS-1 revision 1 (`62a60760…d54c`), **NOT ACCEPTED**; DATA-01 to DATA-05, MEDIA-01, MEDIA-02, SEQ-01 **UNANSWERED** (DATA-01, DATA-04, SEQ-01 inside the U01 BatchA gate). Directions: evaluate LR-08-B; keep Notes and its design. Decision time NOT CONFIRMED; recorded 2026-11-28T16:52Z.
+
+**Work performed:** SUS-1 revision 2 [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r2]] (`077238c79b722b35d204ff7cf036c1fd4f62bcfbbca7c8e88dc432a28bfd5f3b`); stack ADR [[Post_PR30_Backend_Stack_ADR]] (`150201b74f1f37d3671630e0d5e411cdd835209570e03eb4234a4cbf5ec8bb23`); U03 contract [[Post_PR30_U03_Application_Principal_Contract]] (`c0bcfe72c766841b5e8d52dd18ddc69638f69c6403ae10be62041cbff22736e8`). Static reading of migrations 001–008: every read policy targets only `dpt_runtime, dpt_curator` (47), plus 15 for `dpt_anonymous`; FORCE RLS on 47 tables; no default privileges; no LOGIN role. Live database NOT REVALIDATED.
+
+**Decisions:** none made by the agent; normative tensions N-1 to N-4 listed for the Owner (S3 report §5).
+
+**Tests & evidence:** (1) Frozen bytes: POST30-ODP-1 r1 `e828e094…ed27c` and 9/9 annexes match the freeze manifest; SUS-1 revision 1 still `62a60760…d54c`; decision brief `48d734d7…ae53` unchanged. (2) Revision 2 built by exact section replacement; §1 and §6 byte-identical to revision 1, §17 identical apart from trailing whitespace. (3) Decision consistency script: register 15 rows = 6 ACCEPT-DESIGN / 1 REQUEST-REVISION / 8 UNANSWERED with every exact option code; revision 2 defines APP03-T01..T34 and every reference to them in the U03 contract and stack ADR resolves; SUS-IR-01..06, LR-01..08, AT-01..10, LO-01..10 and SP-01..08 present; U03-T01..T23, U03-D1..D9, ST-D1..D7 present; the nine reused P30-SEC IDs named. (4) Static policy count re-derived from migrations: 47 SELECT to `dpt_runtime,dpt_curator`, 15 SELECT to `dpt_anonymous`, 47 each INSERT/UPDATE/DELETE to `dpt_writer` (203). (5) `python database/validate_docs.py`: 44 = 2 baseline stale-source notices + 41 pre-existing `.json` wiki links (shared logs and this note's 2026-11-17 sections) + 1 pre-existing `Tool_Usage_Log` owner field; **0 new**. (6) Session check script against `c8bed26`: 11 expected paths only; no packet, annex, `web/`, receipt or `database/` path; `git diff --cached --check` clean; 0 lines removed; 13 added wiki links resolve; abbreviated hashes match (one value from the security branch supplied explicitly); sensitive-content scan 0 hits.
+
+**Not executed:** installation, runtime, database, container, browser or LR-08-B spike; independent review of the new documents.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-29_DPT-PLAN-011_S3_Report.md` | S3 | `9e4c62546b70b3460a559f014539e2ceaadde0b362de02b329a3934b9884216f` (8517 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-29_DPT-PLAN-011_S3_Summary.md` | S3 | `dbfae3a7d121dea38f45a5a91eeda0789b6bde7228fbfca1b6b7582764a92566` (1206 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S2 checkpoint is `c8bed26`.
+
+**Next action:** Owner review of SUS-1 revision 2 (§16), the stack ADR (§4) and the U03 contract (§11); a separate implementation authorization only after those.
+
+## Session 2026-11-30 S4 — targeted SUS-1 and U03 corrections, Keycloak evaluation, dependency and advisory verification
+
+- **Session:** Claude Code `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`, `claude-opus-5-5`. Owner instruction "Final Targeted Application Contract Corrections and Keycloak Evaluation": documentation, technical research and static contract preparation only.
+- **Intake:** class A on the existing branch `plan/post30-app-decision-preparation` (start `39acbbd`, base `a926385`); no new task, branch or ID. Remote verified read-only: `origin/main` `a926385`, PR #38 MERGED, no PR or remote branch for this branch, PR #8 preserved. DPT-GATE-012 untouched.
+
+**Owner direction recorded** in [[Post_PR30_Owner_Decision_Register]] §6 (register revision 2), exact Thai wording, three states kept separate: ST-D1 to ST-D7 and U03-D1 to U03-D9 as design directions; self-hosted OIDC, Keycloak as primary evaluation candidate. No exact-contract acceptance; no installation, implementation, push, PR, database access or real-data binding. APP rows unchanged (6 / 1 / 8).
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 3 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r3]] | `e6a4cf75d0da95f778baa7595c8b0b404cbd0bc66a298eac8080f89d7c4e83b1` |
+| POST30-STACK-ADR-1 revision 2 | [[Post_PR30_Backend_Stack_ADR_r2]] | `ed089af50b063351ab12e2f729015f8c8bfe82b162aa56bf686cdf2f08f7a3a1` |
+| POST30-U03-CONTRACT-1 revision 2 | [[Post_PR30_U03_Application_Principal_Contract_r2]] | `6fbcfa74db479ea1519d1f3ccbca192d41f949d6fee9824399e1c770820cdbe3` |
+| Owner decision register revision 2 | [[Post_PR30_Owner_Decision_Register]] | `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84` |
+
+Findings: SUS-IR-01, SUS-IR-02, SUS-IR-05 (Keycloak topology), U03-IR-01 to U03-IR-03 ADDRESSED IN PROPOSED TEXT; SUS-IR-03, -04, -06 carried forward; UP-G1 (UI publication check placement) BLOCKED pending demonstration; Keycloak runtime behaviour and effective database privileges NOT VERIFIED. N-1 to N-4 classified in SUS-1 r3 §20. Consolidated decision list: register §7 (stages A to D).
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** (1) Frozen bytes: POST30-ODP-1 r1 and 9/9 annexes match the freeze manifest on Git LF bytes and are unchanged in the working tree; freeze manifest unchanged. (2) Earlier candidates byte-identical: SUS-1 r1 `62a60760…d54c`, r2 `077238c7…5f3b`, stack ADR r1 `150201b7…bb23`, U03 r1 `c0bcfe72…e8`, decision brief `48d734d7…ae53`. (3) Section identity: SUS-1 r3 §1, §6–§10B, §12, §17 identical to r2; U03 r2 §2, §3, §6, §7 intro, §7.1–§7.3, §10 identical to r1 (each matches its change map). (4) Cross-references: APP03-T01..T50 defined; every APP03 test the U03 contract reuses exists; AT-01..AT-15, PV-01..PV-18, KC-D1..KC-D7 consistent; every `D-`/`B-`/`C-` reference used is defined in register §7; register §3 still 6 ACCEPT-DESIGN / 1 REQUEST-REVISION / 8 UNANSWERED. (5) Research: exact-release metadata and advisory queries (OSV, GitHub Advisory Database with positive controls, PyPI, Keycloak advisories and release notes, PostgreSQL security page, Debian tracker), tag-pinned source checks (Next.js v16.4.6, Starlette 1.10.0, FastAPI 0.165.0, Authlib v1.9.10, joserfc 1.8.0, Keycloak 26.8.2); no runtime test. (6) `python database/validate_docs.py`: 44 errors = 41 pre-existing `.json` wiki links + 1 pre-existing `Tool_Usage_Log` owner field + 2 baseline stale-source notices; **0 new**; 20/20 frontmatters parsed; 0 secret candidates. (7) Changed paths: 11, all under `Structure DB Obsidian/`; none in `web/`, `database/`, receipts, test evidence or the packet. (8) Wiki links in changed files: all resolve. (9) Sensitive-content scan of added lines: 0 hits. (10) `git diff --check`: clean.
+
+**Not executed:** installation, image pull, container, Keycloak, database connection, live revalidation, LR-08-B or UP-G1 spike, runtime tests, independent review.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Report.md` | S4 | `df6ffd350b6469d5381ac31fafa152d202c26d28876b7c44c17345e5aba9763f` (16237 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Summary.md` | S4 | `eef24e0e47f23ba65f40a6f4729c33041a833d81a2510f17b9866c879ae8990d` (1571 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S3 checkpoint is `39acbbd`.
+
+**Next action:** the independent application-contract review (prompt in the S4 report §10; not commissioned), then the Owner's stage-A decisions of register §7. Implementation, provisioning and live revalidation each need their own authorization.
+
+## Session 2026-11-30 S5 — bounded remediation of the S4 application-contract review
+
+- **Session:** Claude Code `86cba1eb-7cc4-47c1-bf7a-a9a643838b9f`, `claude-opus-5-5` (author of the S4 candidates; this is author remediation, not review). Owner instruction "DPT-PLAN-011 S5: Bounded S4 Review Remediation": documentation remediation only.
+- **Intake:** class A on `plan/post30-app-decision-preparation` (start `c62e296`, clean; base `a926385`); no new task or branch. Security branch `a19257a` untouched.
+- **Review input:** S4 review by Codex (2026-11-30; verdicts SUS-1 r3 BLOCKED, stack ADR r2 CONDITIONAL, U03 r2 BLOCKED; 4 HIGH, 5 MEDIUM, 1 LOW; static). The report was **not available** to this session; its normalized SHA-256 `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` (29358 B) is **NOT VERIFIED**. Provenance as stated by the Owner (existing conversation, independence not established, not G-IND). Intake record: register r3 §8.3.
+
+**Owner directions recorded** (register r3 §8.2; directions only): D-STACK retain, D-HTTP H1 conditional, D-WIN W1, D-S2S P1, D-KC-A retain with critical-advisory clause, D-PUBLIC no global revoke now, E7 T2, E2 global key with rolling windows, E6 in-memory ring only; APP-03 REQUEST-REVISION.
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 4 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r4]] | `5bc49ea9172bc02a87a6ab3af492ec83a5a15743b385c20de2f534523f7d97d0` |
+| POST30-STACK-ADR-1 revision 3 | [[Post_PR30_Backend_Stack_ADR_r3]] | `8b9ea19ec6e4415781edcb41e53f66c3124014b5dabd9a832a7d0d9eda2d70d3` |
+| POST30-U03-CONTRACT-1 revision 3 | [[Post_PR30_U03_Application_Principal_Contract_r3]] | `abd969ae3460589acffa19d7f114b1e34e8ffd86fb5a776bf0e6bc18996aafb8` |
+| Owner decision register revision 3 | [[Post_PR30_Owner_Decision_Register]] | `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc` |
+
+S4-01..S4-10 matrix: S5 report §4. All ADDRESSED IN PROPOSED TEXT for their U03 scope; **BLOCKED:** U06 actual-enqueue demonstration and UP-G1 (not demonstrated), and live provisioning (raw-credential `TEMPORARY`/large-object residuals vs the frozen least-privilege rule, C-PUBLIC-H). The C4 pre-publication residual of SUS-1 r3 is withdrawn. Staged gates: register r3 §9 (A U03 acceptance, B disposable implementation, C live provisioning and PostgreSQL maintenance, D deferred U05/U06/U07).
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** (1) Frozen POST30-ODP-1 r1 + 9 annexes 10/10 on Git LF bytes; working tree and freeze manifest unchanged. (2) Prior revisions preserved 8/8 (SUS-1 r1–r3, ADR r1–r2, U03 r1–r2, decision brief). (3) Successors assembled with exact-match assertions; unchanged sections byte-identical as listed in each change map. (4) Cross-references: APP03-T01..T67 defined and every APP03 test U03 r3 cites exists; AT-16..AT-19, PV-19..PV-26, UP-01..UP-05/UP-G1 present; every stage reference (A-1..A-4, B-1..B-3, C-PG, C-REVAL, C-PUBLIC-H, C-PROV, D-KC-C, D-TLS) defined in register §9; §7 → §9 reference map added; register §3 counts unchanged (6/1/8). (5) All wiki links in the four candidates resolve. (6) `python database/validate_docs.py`: 44 errors = 41 pre-existing `.json` wiki links + 1 pre-existing `Tool_Usage_Log` owner field + 2 baseline stale-source notices; **0 new**; 25/25 frontmatters; 0 secret candidates. (7) Changed paths 11, all in the vault; no `web/`, `database/`, receipt, test-evidence or packet path. (8) Register diff removes only its frontmatter revision line, title and note line (no decision row). (9) Sensitive scan of added lines: 0 hits. (10) `git diff --check`: clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Report.md` | S5 | `69a2512aa5520dc9ae30a047f8a2d464a417b59923465747a9f3e84ef6df8b3d` (15832 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Summary.md` | S5 | `81dbdcc72c8dbcf1595bafa8ca31cd4c183cfa2252596aa710cba31789a87aa8` (1662 B) | PUBLIC_SAFE |
+
+**Not executed:** installation, containers, Keycloak, database access, operator procedures, spikes, runtime tests, the delta review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S4 checkpoint is `c62e296`.
+
+**Next action:** fresh non-author delta review (handoff in the S5 report §8; not commissioned), then the Owner's stage-A decisions (register r3 §9). C-PUBLIC-H must be resolved before any live provisioning.
+
+## Session 2026-12-01 S6 — targeted corrections after the S5 delta review
+
+- **Session:** Claude Code `829b0cf5-24d6-49b7-8493-202f117714f6`, `claude-opus-5-5` (same model family as every candidate author; author work, not review). Started 2026-11-30, recorded 2026-12-01 (Asia/Bangkok).
+- **Instruction basis:** the Owner supplied the S5 delta review and the S4 review reports **without instruction text**; the session prepared the review's own smallest corrections. This is the agent's inference, not an Owner decision (register r4 §11.1).
+- **Intake:** class A on `plan/post30-app-decision-preparation` (start `5ebfa5a`, clean; base `a926385`); no new task or branch. Security branch untouched.
+- **Review input:** S5 delta review (Codex, GPT-6 family, session `01a22ce4-002a-70c1-887b-2ce46c793e61`; SUS-1 r4 BLOCKED, ADR r3 CONDITIONAL, U03 r3 BLOCKED; 8 material findings, static), SHA-256 `57599f2fb9971c997e6f121a0a469b865d977f7cf24c4b171a60109ff42bb7ef` (25066 B) **VERIFIED**; S4 review `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` (29358 B) now **VERIFIED**. Intake record: register r4 §11.
+
+**Work performed (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) |
+|---|---|---|
+| POST30-APP03-SUS-1 revision 5 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]] | `335dc52ab5405252c1a01ed19fa5818274d79e6f3b3fee57fed158a78c73c751` |
+| POST30-STACK-ADR-1 revision 4 | [[Post_PR30_Backend_Stack_ADR_r4]] | `cf7437e5084a45caad5c2d73d24741ccee9a3305afb8a343d4d6ce5be902e791` |
+| POST30-U03-CONTRACT-1 revision 4 | [[Post_PR30_U03_Application_Principal_Contract_r4]] | `b42e34703533feca22aca6bb64441ba286b02f7fa5100a3fb419ae23fe96ca6d` |
+| Owner decision register revision 4 | [[Post_PR30_Owner_Decision_Register]] | `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697` |
+
+Delta findings 1–8 matrix: S6 report §4. Single-step revocation with the validity predicate and controlled enqueue in one step (revision 4's barrier and Δ_UI withdrawn); publication records reserved before carriage; activation with the database server as currency authority and an R7 final fence; sign-in tombstones, final predicate and cookie neutrality; one cache rule; failed-attempt budget at callback admission; privilege oracle and allowlists; AnyIO GHSA-g36m-r6gw-cj73 and CPython CVE-2026-119170 kept under explicit conditions (no pin change). **BLOCKED:** UP-G1 (UI handoff ordering across the process boundary; candidates M1, M2, none selected), U06 controlled enqueue, and live provisioning (C-PUBLIC-H). Staged gates: register r4 §12.
+
+**Decisions:** none made by the agent.
+
+**Tests & evidence (static only):** both review reports hashed; predecessor bindings and frozen packet on Git LF bytes; section-by-section identity against each change map; APP03-T01..T75 and U03-T01..T46 defined; rule and gate references resolve; all wiki links resolve; `python database/validate_docs.py` 44 errors = recorded baseline (no new error); LF-only files; `git diff --check` clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_Report.md` | S6 | `57cf4b87c830d3e8d1aa000676ca4f15188ca4f2f41a3f2cb9f6997b3129ab51` (14896 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_Summary.md` | S6 | `fafe2e89fdbacffb8adeb6137009f861b1851dbb4d9596f877f6aa4502090286` (1818 B) | PUBLIC_SAFE |
+
+**Not executed:** installation, containers, Keycloak, database access, operator procedures, spikes, runtime tests, the re-review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S5 checkpoint is `5ebfa5a`.
+
+**Next action:** non-author re-review of the S6 hashes (handoff in the S6 report §8; not commissioned), then the Owner's stage-A decisions (register r4 §12). The live private UI stays blocked until UP-G1 and the U06 controlled enqueue are demonstrated; C-PUBLIC-H must be resolved before any live provisioning.
+
+*(Added by S6 r2:)* The S6 checkpoint above is `ca287ce300e8b01c848ef72a228394485b4cbd05`. Its candidate hashes are superseded by S6 r2, before any review. Its next action is replaced by S6 r2's.
+
+## Session 2026-12-01 S6 r2 — formal S6 instruction: bounded delta-review closure
+
+- **Session:** Claude Code `374f7fd7-2d9a-4f19-8653-bd633b12fa89`, `claude-opus-5-5` (author work, not review). 2026-12-01 (Asia/Bangkok).
+- **Instruction:** Owner instruction "DPT-PLAN-011 S6: Bounded Delta Review Closure" (provisional chat instruction; register r4 §14.1). Scope: targeted documentation remediation; one local checkpoint; DPT-PLAN-011 records only.
+- **Routing:** the instruction expected HEAD `5ebfa5a`; the observed HEAD was `ca287ce` (pre-instruction S6 pass, local, unreviewed). Clean tree; base `a926385`; no remote branch; no PR. No reset. The pre-instruction candidates were completed in place under the same labels, and their draft hashes are recorded as superseded.
+- **Review originals:** S4 r1 29358 B `15c039f4cac3520ee373cd4e55c7c179e78cc75ec2912fe3277f2b22311ae5d3` and S5 delta 25066 B `57599f2fb9971c997e6f121a0a469b865d977f7cf24c4b171a60109ff42bb7ef`: **MATCH**. The S5 remediation author did not have the S4 artifact at that time (history unchanged). Neither review is G-IND.
+
+**Candidates (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) | Superseded pre-instruction draft |
+|---|---|---|---|
+| POST30-APP03-SUS-1 revision 5 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r5]] | `29fec12550ee3e8f92c2d030d166fbe7f21e240b333d63e0617cfc8f8d4af01e` | `335dc52a…c751` |
+| POST30-STACK-ADR-1 revision 4 | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | `cf7437e5…e791` |
+| POST30-U03-CONTRACT-1 revision 4 | [[Post_PR30_U03_Application_Principal_Contract_r4]] | `373da5369d34a2bb30f9e963cae8c296d3390b7694d608d165dcd94d8e8e0a73` | `b42e3470…a6d` |
+| Owner decision register revision 4 | [[Post_PR30_Owner_Decision_Register]] | `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8` | `748d2094…0697` |
+
+**Work performed (S6f):** exact publication-record states and transitions (U03 §5C); marker authenticity and custody (§5A); shared oracle O-PUB (§5B), used by every affected U03 and APP03 test; deterministic interleavings I-PUB, I-ROT, I-AUTH, I-ADM (§5E, U03-T47); refresh ownership (BC-7, PV-24 (h)); failed-attempt accounting and four separate limits (AD-4, AD-11); LO-12 wording; AnyIO GHSA-g36m-r6gw-cj73 and CPython CVE-2026-119170 verified at primary sources, with fallback statements and no pin change; register §14. Disposition matrix and conflicts: S6 r2 report §4 and §6.
+
+**Decisions:** none by the Owner beyond the recorded directions; the in-place routing is an agent decision (register r4 §14.1).
+
+**Tests & evidence (static only):** originals hashed; predecessors, frozen packet and 9/9 annexes on Git LF bytes; reference checks (tests, PH/AD/BC/PV/AT rules, §5E rows) and wiki links resolve; `python database/validate_docs.py` 44 errors = baseline, 0 new, secret-pattern candidates 0; sensitive scan 0 matches; LF-only; `git diff --check` clean.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_r2_Report.md` | S6 r2 | `825fad420725b9011106bca63095544ea3aab15c12314656495f5c4534761256` (22080 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_r2_Summary.md` | S6 r2 | `2f316cf4a2bede89598d05125f2be94012057fbb2b2ff42dfcb2b873f3ec2426` (1773 B) | PUBLIC_SAFE |
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S4_Review_r1_SANITIZED.md` | S4 review record | `b3df3960132210205a32c2304b42823544704196d8b2e2375bbabf56d8779cc2` (6129 B); original `15c039f4…e5d3` | SANITIZED |
+| `08_Operations/Reports/DPT-PLAN-011/2026-11-30_DPT-PLAN-011_S5_Delta_Review_SANITIZED.md` | S5 review record | `7c51cd50f9d09ee1d934c56574fed2e51956a991edeae3d35b3e80a041deb003` (7019 B); original `57599f2f…b7ef` | SANITIZED |
+
+**Not executed:** installation, package resolution, images, containers, Keycloak, database, SQL, migrations, operator procedures, runtime or interleaving tests, the re-review.
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session.
+
+**Next action:** a fresh non-author delta review of the S6 r2 hashes (handoff in the S6 r2 report §9; not commissioned), then Stage A (register r4 §12 as refined by §14.4). Live private UI BLOCKED (UP-G1, U06); live provisioning BLOCKED (C-PUBLIC-H).
+
+## Session 2026-12-01 S7 — integrated Part 1 completion
+
+- **Session:** Claude Code `11fe5941-700e-40ec-8c7c-e3819f8b793a`, `claude-opus-5-5` (author work, not review). 2026-12-01 (Asia/Bangkok).
+- **Instruction:** Owner instruction "DPT-PLAN-011 S7: Integrated Part 1 Completion" (provisional chat instruction; register r5 §15.1). Scope: Batch 1 application-contract corrections, Batch 2 Data/Media decisions, Batch 3 reconciliation; local documentation checkpoints only; no push, PR, implementation, installation, database or production action.
+- **Classification (DEVELOPMENT_WORKFLOW §3.6):** class A continuation of DPT-PLAN-011 on `plan/post30-app-decision-preparation` (delivery scope A). The frontend follow-up is a separate docs-only scope (B) on its own local branch; the security lane (C) is untouched.
+- **Verified state at start:** HEAD `868e3e77593c4a4addb25227dd25b2c82e0d0b4c`, clean; `origin/main` `a926385dee376cb3172ce756cbe16e77dfc589ad` (PR #38 merge) is its merge base; no remote branch, no PR. Security `a19257aaed2871a2b11576fbd4b457ced416fdc6` and frontend `fa4c3128b699c811bec7ef369b93682b1e78fbde` as expected. Local `main` is the stale `9636ee7`; it is not used.
+- **Bindings (Git LF bytes):** SUS-1 r5 `29fec125…f01e`, stack ADR r4 `4ba92094…e380`, U03 r4 `373da536…0a73`, register r4 `90ebee34…46fb8`, frozen packet `e828e094…d27c` all MATCH; freeze manifest 10/10 at HEAD and `origin/main`.
+- **S6 audit:** **NOT RECEIVED.** The cited file (30845 B, `2d8df15f…8998`; Part A 9449 B, `d08ebf0e…90e2dc`) is absent from the given path and from a search of the Owner's profile. Integrity NOT VERIFIED; content not read. Batch 1 **STOPPED** under the instruction's mismatch rule (register r5 §15.8).
+
+**Work performed:**
+1. Batch 1: none. SUS-1 r5, U03 r4 and stack ADR r4 unchanged; no successor candidate created.
+2. Batch 2: register revision 5 (§15): Owner wording for DATA-02, DATA-03, DATA-05, MEDIA-01, MEDIA-02 (ACCEPT-DESIGN, authorization NONE); label reconciliation with the canonical-field annex (all COMPATIBLE); dependency conditions; current 15-row status; smallest remaining Data/Media contract checklist; S6 audit intake status.
+3. Batch 3: this section and its completion matrix; current-status entries in [[Project_Status]], [[Backlog]] and [[Dependency_Based_Implementation_Roadmap]]; the four shared logs; S7 report and summary. Frozen [[Post_PR30_Dependency_and_Gate_Map]] unchanged (the matrix below is its non-frozen status record).
+4. Frontend follow-up: scope B prepared on a separate local branch from `origin/main` (S7 report §8).
+
+### Integrated Part 1 completion matrix (current as of S7; non-frozen)
+
+Classes: **COMPLETE** = complete within planning scope; **REVIEW** = pending final contract review; **OWNER** = pending Owner decision; **EXTERNAL** = externally gated; **LATER** = deferred to later implementation; **EXCLUDED**.
+
+| ID | Verified status | Completed work | Remaining exact decision | Blocking gate / owner | Unit | Scope | Evidence | Class |
+|---|---|---|---|---|---|---|---|---|
+| APP-01, -02, -04, -05, -06, -07 | ACCEPT-DESIGN | Recorded (register r1 §2) | None at design level | — | U03, U05, U06, U07 | A | Register §2, §15.5 | COMPLETE |
+| APP-03 / SUS-1 r6 *(S8: r7; S9: r8)* | ~~REQUEST-REVISION; NOT ACCEPTED~~ *(S10)* **ACCEPT-DESIGN `SEPARATE-UI-SERVER`** with SUS-1 r8 `e6f613a1…8b62` (N-1 to N-6 confirmed; §2 confidentiality-boundary, C5 and LO-07 residuals accepted as defined); earlier: *(S7 r2)* r6 `abdf39c9…32e4`; *(S8)* r7 `c163c057…41f3` | r2–r6 prepared; S6 groups G3, G4 and the SUS side of G1 corrected (S7 r2); *(S8)* final-review G1 (§11 rules 2 and 4) and G3 (AT-06, AT-20 T2a) corrected; *(S9)* S8 focused-review G3 (AT-20 rules (f), (g), rows T0, T14, provider denial) and G1 oracle alignment corrected; *(S10)* S9 focused review (non-author, non-isolated) READY FOR DESIGN ACCEPTANCE; A-4 and APP-03 recorded | *(S10)* None at design level. Open, not decided by APP-03: SUS-1 §16 items 4 and 5 (rows UP-G1/LR-08-B and P30-U07); U06 transport evidence (row U06) | — | U07 (U03 parts) | A | *(S10)* Register §19.5, §19.7 | COMPLETE |
+| POST30-U03-CONTRACT-1 r5 *(S8: r6; S9: r7)* | PROPOSED *(S7 r2)* `391d0acb…279b`; *(S8)* r6 `a2cb8539…2a69`; *(S9)* r7 `af867de6…b076` | r1–r5 prepared; S6 groups G1, G2 and the U03 sides of G3 and G4 corrected (S7 r2); *(S8)* final-review G1, G2 (bootstrap promotion, repeated-fence anchor) and the U03 side of G3 corrected; *(S9)* S8 focused-review G1 (T-4), G2 (W-R7) and the U03 side of G3 corrected, decision status current | ~~*(S9)* Focused independent review of r7, then A-1~~ *(S10)* None at design level: **A-1 ACCEPT-DESIGN** of r7 `af867de6…b076`, linked to A-4 (register §19.5); implementation needs B-1 | — | U03 | A | *(S10)* Register §19.5 | COMPLETE |
+| POST30-STACK-ADR-1 r4 | PROPOSED `4ba92094…e380` (retained in S7 r2: no normative change needed); *(S8)* **ACCEPT-DESIGN** (A-2), unchanged | r1–r4 prepared | *(S8)* None at design level; B-2 re-verification and B-3 H1 demonstration stay with Stage B | — | U03, U06 | A | Register §17.3, §17.4 | COMPLETE |
+| Stage A (A-1 to A-4) | Pending; *(S8)* A-2 and A-3 ACCEPT-DESIGN; A-1 and A-4 pending | Gate list recorded (register §12, §14.4; *(S7 r2)* refined in §16.4 for U03 r5 and SUS-1 r6; *(S8)* §17.8 for U03 r6 and SUS-1 r7; *(S9)* §18.7 for U03 r7 and SUS-1 r8, with proposed texts in §18.5, not answers) | ~~*(S9)* Exact acceptance of U03 r7 (A-1) and N-5/N-6 with AT-20 (rules (a) to (g), T0 to T14), AT-06 and PV-27 in SUS-1 r8 (A-4)~~ *(S10)* None: A-1 to A-4 all **ACCEPT-DESIGN** (A-1 and A-4 as one coordinated set); Stage A complete at design level | — | U03 | A | *(S10)* Register §19.5, §19.9 | COMPLETE |
+| Stage B (B-1 to B-3) | Not authorized | Templates in U03 r4 §13 | Disposable U03 implementation authorization; pin/advisory re-verification; H1 demonstration | Owner | U03 | Later task | Register §12 | LATER |
+| Stage C (C-PG, C-REVAL, C-PUBLIC-H, D-KC-C, D-TLS, C-PROV) | Not authorized; C-PUBLIC-H BLOCKED | Requirements stated | Each its own operational authorization; C-PUBLIC-H needs a separately reviewed hardening migration | Owner + operator | U03 (live) | Later task | Register §12 | EXTERNAL |
+| U06 controlled enqueue | BLOCKED / NOT DEMONSTRATED | Requirement stated | Demonstration in the real path | Later implementation | U06 | Later task | Register §12 D | LATER |
+| UP-G1, LR-08-B | BLOCKED; LR-08-B evaluation direction only | Candidates M1/M2 named | Mechanism selection and spike | Owner, later U07 task | U07 | Later task | Register §12 D | EXTERNAL |
+| DATA-02, DATA-03, DATA-05 | ACCEPT-DESIGN (S7) | Recorded; labels reconciled | None at design level; contract work gated by DATA-01 | DATA-01 (Owner, via U01 BatchA) | U02, U04, U05, U10, U11 | A | Register §15 | COMPLETE |
+| MEDIA-01, MEDIA-02 | ACCEPT-DESIGN (S7) | Recorded | Named reviewer and a bounded metadata-only task; a later separate intake task | Owner | U08, U09 | A | Register §15 | COMPLETE |
+| DATA-01, DATA-04, SEQ-01 | UNANSWERED (protected) | — | Owner answers inside U01 BatchA | DPT-GATE-012 U01 BatchA (Owner; G-IND) | U01, U10, U13 | C (gate) | Register §3, §15.5 | EXTERNAL |
+| Human field dispositions | 43 DEFER / 3 UNKNOWN / 0 ACCEPT | Preserved | Per-claim human review under DATA-01 | DATA-01 | U01 | — | Canonical-field annex | EXTERNAL |
+| P30-U01 (prereq: none) | PROPOSED / IMPLEMENTATION BLOCKED | Packet rows | DATA-01, DATA-04 | U01 BatchA | U01 | — | Dependency model | EXTERNAL |
+| P30-U02 (U01) | Same | DATA-02/03/05 design | U01; checklist register §15.7 | DATA-01 | U02 | — | Dependency model | EXTERNAL |
+| P30-U03 (none; independent of U01 and APP-03) | Same; *(S7 r2)* contract r5 awaiting review; *(S8)* contract r6 awaiting the narrow review; stack and KC-D1/D3/D4 ACCEPT-DESIGN; *(S9)* contract r7 awaiting the focused review; *(S10)* contract r7 **ACCEPT-DESIGN** (A-1); IMPLEMENTATION BLOCKED until B-1 | Contract r1–r7 | ~~Review; A-1;~~ B-1 (then B-2, B-3; live use also C-stage gates) | Owner | U03 | A | U03 r7; *(S10)* register §19.5 | LATER |
+| P30-U04 (U01, U02, U03) | Same | — | Upstream contracts; M1–M5 task | Upstream | U04 | — | Dependency model | LATER |
+| P30-U05 (U03, U04) | Same | APP-05 design | Upstream; U05 grants and policies | Upstream | U05 | — | Dependency model | LATER |
+| P30-U06 (U05) | Same | APP-06 design | Upstream; controlled enqueue | Upstream | U06 | — | Dependency model | LATER |
+| P30-U07 (U06) | Same | Mock V1.1 merged (PR #38, mock only); *(S10)* APP-03 ACCEPT-DESIGN (`SEPARATE-UI-SERVER`, SUS-1 r8) | ~~APP-03;~~ UP-G1; LR-08-B; UI approvals (SUS-1 §16 items 4 and 5) | Owner; upstream | U07 | — | Dependency model; IMP-WEB-02 | LATER |
+| P30-U08 (U02, U03, U04) | Same | MEDIA design | Metadata task; later intake task | Owner; upstream | U08 | — | Register §15.7 | LATER |
+| P30-U09 (U06, U07, U08) | Same | — | Upstream | Upstream | U09 | — | Dependency model | LATER |
+| P30-U10 (U02, U04) | Same | — | DATA-04; upstream | U01 BatchA; upstream | U10 | — | Dependency model | LATER |
+| P30-U11 (U05, U10) | Same | — | Upstream | Upstream | U11 | — | Dependency model | LATER |
+| P30-U12 (U06, U07) | Same | — | Upstream | Upstream | U12 | — | Dependency model | LATER |
+| P30-U13 (U06, U07) | Same | — | SEQ-01; upstream; deployment authority | U01 BatchA; Owner | U13 | — | Dependency model | LATER |
+| IMP-WEB-02 / PR #38 | MERGED 2026-11-28T11:48:57Z at `a926385` (verified) | Mock V1.1 accepted scope | None for the merged scope | — | (U07 mock baseline) | — | PR #38; receipt | COMPLETE |
+| IMP-WEB-02 post-merge records | Prepared locally (scope B); *(S9)* head `25b4bdd` unchanged; Draft PR title and body prepared, unpublished; *(S10)* docs-only readiness re-confirmed; proposed publication instruction in the S10 report; *(S11)* **published** 2026-12-04 as Draft PR #40 at `25b4bdd` (OPEN, Draft, base `main`; one-time Owner exception, expired) | Historical `fa4c312` entry carried; merge result recorded; *(S11)* Draft PR #40 published | ~~Owner review and publication authority~~ *(S11)* Owner review and merge of PR #40 (no receipt: post-merge follow-up to PR #38) | Owner | — | B | S7 report §8; *(S9)* S9 report §10; *(S11)* PR #40 | OWNER |
+| DPT-GATE-012 / U01 r14 | PROPOSED; G-IND NOT SATISFIED; Q-F PENDING; 0/169 acceptance specifications executed; reviewer commissioning prepared, NOT performed; successor route PROPOSED / CONDITIONAL / NOT EFFECTIVE | Security branch `a19257a` (local, 3 commits) | Owner route decision; reviewer commissioning; CONTRACT, BatchA, BatchB and Q-H stay unauthorized | Owner + independent reviewer | U01 | C | Security task note (separate lane) | EXTERNAL |
+| S6 delta review and Part 1 audit *(S9: and the Part 1 final review and S8 focused review)* | *(S7 r2)* Re-supplied; both bindings **VERIFIED**; SANITIZED record written (not received at the first S7 execution: register §15.8, history); *(S9)* Part 1 final review VERIFIED later (14585 B) and S8 focused review VERIFIED (10361 B); sanitized summaries in register §18.2 | Findings G1 to G4 corrected in the successors; *(S9)* S8 focused-review findings corrected in U03 r7 and SUS-1 r8; *(S10)* S9 focused review (18619 B, `d939102b…cc67`; non-author, non-isolated, not G-IND) VERIFIED and imported as a SANITIZED record; its LOW findings F-1 to F-3 resolved in the decision wording | None for intake | — | — | A | Register §16.2, §18.2, *(S10)* §19.2; [[2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED]]; *(S10)* [[2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED]] | COMPLETE |
+| PR #8, `plan/p2-dual-mode-matching`, design-tool proposal worktree, CP4 ZIP, build/test artifacts, private reviews and r14 materials | Unchanged | — | — | — | — | None | S7 report §9 | EXCLUDED |
+
+**Remaining Owner decisions (exact):** (1) supply the S6 audit file matching both bindings, or re-issue Batch 1 against another reviewed artifact; (2) after review, Stage A A-1 to A-4; (3) the APP-03 disposition for the corrected SUS-1; (4) DATA-01, DATA-04 and SEQ-01 inside U01 BatchA; (5) authorization and publishing identity for scopes A and B; (6) the DPT-GATE-012 route decision and reviewer commissioning (scope C).
+
+**Tests & evidence (static only):** see the S7 report §11.
+
+**Git:** local checkpoint(s) on this branch; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. The S7 commit SHA is recorded by the next session.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S7_Report.md` | S7 | `829c5faec375fd4d230afbba97fdbe680646e1ecaf416ab68f07f89918478cb0` (24029 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S7_Summary.md` | S7 | `900392b12462cd220775fa3a871550e946b6852e11013d660a46a1923849605a` (1463 B) | PUBLIC_SAFE |
+| `06_Engineering/Post_PR30_Owner_Decision_Register.md` (register revision 5) | S7 | `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a` (59060 B) | PUBLIC_SAFE |
+
+**Next action:** the Owner supplies the S6 audit file (or a replacement instruction); then a bounded Batch 1 session prepares SUS-1 r6 and U03 r5, and a fresh non-author final review uses the consolidated handoff in the S7 report §10.
+
+## Session 2026-12-01 S7 r2 — S7 Batch 1 resumed (S6 review corrections)
+
+- **Session:** Claude Code `11fe5941-700e-40ec-8c7c-e3819f8b793a`, `claude-opus-5-5` (author work, not review). 2026-12-01 (Asia/Bangkok).
+- **Instruction:** "DPT-PLAN-011 — Resume S7 Batch 1 Only" (provisional chat instruction; register r6 §16.1). Batch 1 only; Batches 2 and 3 not repeated; one local checkpoint.
+- **Start state:** HEAD `fcd92153e8dcbcabb92d57f16d18a94de5d9f470`, clean; `docs/imp-web-02-post-merge-records` `25b4bdd` and security `a19257a` unchanged.
+- **S6 review:** re-supplied; whole file 30845 B `2d8df15f…8998` **MATCH**; Part A 9449 B `d08ebf0e…90e2dc` **MATCH**. The S7 statement that it was missing stays as history (register §15.8). Reviewer: Codex session `01a22ce4-…` (same chat as S5; not a clean-session review; not G-IND).
+
+**Work performed:** U03 r5 (G1 publication terminal rules T-1 to T-6, PH-10 to PH-12; G2 currency fence, R7 window, R8 rule, `VERIFIED` snapshot, restore quarantine; G3 I-AUTH A-1 to A-16; G4 BC-5, BC-7); SUS-1 r6 (G3 AT-05, AT-08, AT-14, AT-16 to AT-18, AT-20 with T1 to T13; G4 PV-16, PV-23, PV-24 (i), PV-27; G1 §11 rule 4); tests amended and APP03-T76 to T78 added (all SPECIFIED / NOT RUN); stack ADR r4 retained; register r6 §16 (audit verification, candidates, Stage A); the SANITIZED S6 review record; six matrix rows updated (above); updated final-review handoff in the S7 r2 report §8 (the S7 report §10 is committed and stays unchanged).
+
+**Candidates (PROPOSED, not accepted):**
+
+| Candidate | File | SHA-256 (LF) | Bytes |
+|---|---|---|---|
+| POST30-U03-CONTRACT-1 revision 5 | [[Post_PR30_U03_Application_Principal_Contract_r5]] | `391d0acb121fcf877ed19f8192e035fa9d3eab4b340af67fe51e4e565096279b` | 151237 |
+| POST30-APP03-SUS-1 revision 6 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r6]] | `abdf39c99dfc62da4b0b538db679a11349a7002875a9d0afc95105a9485f32e4` | 161999 |
+| POST30-STACK-ADR-1 revision 4 (retained) | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | 59340 |
+| Owner decision register revision 6 | [[Post_PR30_Owner_Decision_Register]] | `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4` | 63972 |
+
+**Part 1 status:** matrix class totals COMPLETE 5, REVIEW 4, OWNER 2, EXTERNAL 7, LATER 12, EXCLUDED 1 (31 rows). Remaining Owner decisions: commission the final review; Stage A A-1 to A-4 (register §16.4); the APP-03 disposition; DATA-01, DATA-04, SEQ-01 (U01 BatchA); publication authority for scopes A and B; DPT-GATE-012 route and reviewer commissioning.
+
+**Tests & evidence (static only):** S7 r2 report §10.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S7_r2_Report.md` | S7 r2 | `eafc61743167e116e6203a0f57d669036b24afc999ce048b87a91315a1f666fe` (17546 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S7_r2_Summary.md` | S7 r2 | `b482754bc86e438723a30b04344bf7d3e4df12798c8165a62a72eef1bdd568e6` (1245 B) | PUBLIC_SAFE |
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-01_DPT-PLAN-011_S6_Delta_Review_SANITIZED.md` | S6 review record | `d85b077c6a9d7b793cb463d5f27bb2b256289a024c96b5d34133c63d3cf0356b` (7577 B); original `2d8df15f…8998` | SANITIZED |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session.
+
+**Next action:** the Owner commissions the fresh non-author final review (S7 r2 report §8); then Stage A.
+
+## Session 2026-12-03 S8 — bounded Part 1 closure
+
+- **Session:** Claude Code `1735d64a-7d7f-4637-a596-f79f0a1387dd`, `claude-opus-5-5` (author work, not review). 2026-12-03 (Asia/Bangkok).
+- **Instruction:** "DoomParfum By TK — DPT-PLAN-011 S8: Bounded Part 1 Closure" (provisional chat instruction; register r7 §17.1). It covers the G1 to G3 corrections, the Backlog and Roadmap pointers, the A-2/A-3 recording, the successors, the narrow handoff and one local checkpoint.
+- **Start state:** HEAD `b6b64452ad1b677140c2cf69ab89097a35940db4` (the S7 r2 commit), clean; `origin/main` `a926385` (ancestor); scope B `25b4bdd` and scope C `a19257a` unchanged; no remote branch, no PR; PR #8 Draft and unchanged.
+- **Bindings:** U03 r5, SUS-1 r6, stack ADR r4 and register r6 MATCH; frozen packet and 9 annexes 10/10 at HEAD, at `origin/main` and in the working tree.
+- **Part 1 final review:** expected 14585 B `7ecbbf00…aa26`. **NOT FOUND** at the expected location: ORIGINAL_FINAL_REVIEW_NOT_VERIFIED. Provenance as reported: fresh Codex session, GPT-6 family, non-author, no S4–S6 participation, no session ID supplied. Not G-IND. The corrections use the findings stated in the instruction.
+
+**Work performed:**
+- **G1:** SUS-1 r7 §11 rules 2 and 4, LO-02 and LO-03; U03 r6 T-1, O-PUB, PH-10, P-13 and P-14.
+- **G2:** U03 r6 bootstrap verification, atomic promotion and ordinary admission (§5A item 5, §7.4), and the R7 window anchored at the latest effective `NOLOGIN`. Also R-k, R-l, R-n, R-o to R-q, §8 and E18.
+- **G3:** SUS-1 r7 AT-06, AT-11 (e), AT-16 and AT-20 (rules (c) and (d), rows T2a and T3); U03 r6 A-2, A-11, A-17 and A-18.
+- **Tests (SPECIFIED / NOT RUN):** U03-T33, T37, T44, T45, T47 and APP03-T53, T56, T69, T71, T78 amended.
+- **Decisions:** register r7 §17 records the A-2 and A-3 ACCEPT-DESIGN after a binding and semantic check (MATCH).
+- **Status records:** the Backlog row was corrected in place with a dated note; the Roadmap got a dated pointer and the dependency roadmap an additive line; five matrix rows were updated (above); the narrow delta-review handoff is in the S8 report §9.
+
+**Candidates:**
+
+| Candidate | File | SHA-256 (LF) | Bytes |
+|---|---|---|---|
+| POST30-U03-CONTRACT-1 revision 6 (PROPOSED) | [[Post_PR30_U03_Application_Principal_Contract_r6]] | `a2cb85391b4cb638a76d046d474e97f161aabcca481dc48d35ac74728fd22a69` | 169394 |
+| POST30-APP03-SUS-1 revision 7 (PROPOSED) | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r7]] | `c163c05777eb59e00ce9691967369823583a470f64389d297522b65d23d241f3` | 173320 |
+| POST30-STACK-ADR-1 revision 4 (retained; A-2 ACCEPT-DESIGN) | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | 59340 |
+| Owner decision register revision 7 | [[Post_PR30_Owner_Decision_Register]] | `448c534e7040a72904185612155f4c5e24908f96a68e906f70f3181c0a38d019` | 74582 |
+
+**Part 1 status:** the 31 rows are kept. Class totals are COMPLETE 6, REVIEW 3, OWNER 2, EXTERNAL 7, LATER 12, EXCLUDED 1; the stack ADR row moved REVIEW → COMPLETE. Decisions: packet rows 11 ACCEPT-DESIGN / 1 REQUEST-REVISION (APP-03) / 3 UNANSWERED (DATA-01, DATA-04, SEQ-01 in U01 BatchA); Stage A: A-2 and A-3 ACCEPT-DESIGN, A-1 and A-4 pending. The protected gates are unchanged: C-PUBLIC-H BLOCKED; U06 actual enqueue BLOCKED / NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; G-IND NOT SATISFIED; Q-F PENDING; U01 0/169.
+
+**Tests & evidence (static only):** S8 report §12.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-03_DPT-PLAN-011_S8_Report.md` | S8 | `833bcd139871539ab17dc93b92e86a1af4a27cba68210d0d48ac0ce301fff1a3` (27214 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-03_DPT-PLAN-011_S8_Summary.md` | S8 | `2efc9158250972834dbdee20ed82ddbffda36f4f50bd64fb0bab169cf6a70ff6` (1695 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session. *(S9)* The S8 commit is `aecc07a9c21d28eeefca00564a3cceac31c01947`.
+
+**Next action:** the Owner commissions the narrow non-author delta review (S8 report §9). Then come A-1, A-4 and the APP-03 disposition, and the publication authority for scopes A and B.
+
+## Session 2026-12-04 S9 — consolidated Part 1 closure and delivery preparation
+
+- **Session:** Claude Code `1735d64a-7d7f-4637-a596-f79f0a1387dd` (continuing S8), `claude-opus-5-5` (author work, not review). 2026-12-04 (Asia/Bangkok).
+- **Instruction:** "DoomParfum By TK — S9 Consolidated Part 1 Closure and Delivery Preparation" (provisional chat instruction; register r8 §18.1): bounded corrections of the S8 focused review, then Part 1 delivery preparation, one local checkpoint, no push or PR.
+- **Start state:** HEAD `aecc07a` (S8), clean; `origin/main` `a926385` (ancestor); Scope B `25b4bdd` and Scope C `a19257a` unchanged; neither delivery branch on the remote; PR #8 Draft and unchanged.
+- **Bindings:** U03 r6, SUS-1 r7, register r7 and stack ADR r4 MATCH; frozen packet and 9 annexes 10/10.
+- **Reviews:** S8 focused review (10361 B, `5da9117c…3bb`) VERIFIED; the Part 1 final review (14585 B, `7ecbbf00…aa26`) VERIFIED later. Reviewer provenance as reported (isolated Codex reviewer, non-author, no part in S4 to S8; model and session UUID unavailable; parent chat coordinated). Not G-IND. Originals stay outside the repository.
+
+**Work performed:**
+- **G1:** U03 r7 §5B T-4 (lease state and enqueue only), O-PUB controlling clauses and the P3 cancellation case, PH-10 as the single record definition, P-13 (UNKNOWN delivery kept), P-15 new; U03-T33, T47; SUS-1 r8 APP03-T56.
+- **G2:** U03 r7 §5A rule W-R7 and its uses in R7, R8, initial activation, the restart table, failure and recovery, §8 and E18; R-k, R-l, R-o amended and R-r new; U03-T45, T47.
+- **G3:** SUS-1 r8 AT-05, AT-06, AT-08, AT-11, AT-14 and AT-20 (rules (c), (f), (g); preamble; rows T0 and T14 new; T1 to T4, T7, T9 to T12 amended); U03 r7 A-18 extended, A-19 and A-20 new; APP03-T78.
+- **Decision status:** U03 r7 inputs line and §4 PR-2, PR-4; SUS-1 r8 AT-G1. No ADR revision; no Owner decision repeated.
+- **Register r8 §18:** review intake, candidate hashes, unchanged decision state, proposed A-1, A-4 and APP-03 texts (not answers), the S8 validator erratum and the Stage A list.
+- **Delivery preparation:** Scope A and Scope B Draft PR titles and bodies, the publication inventory and the required future authorization (S9 report §9 to §11); Scope C status only.
+
+**Candidates:**
+
+| Candidate | File | SHA-256 (LF) | Bytes |
+|---|---|---|---|
+| POST30-U03-CONTRACT-1 revision 7 (PROPOSED) | [[Post_PR30_U03_Application_Principal_Contract_r7]] | `af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076` | 186912 |
+| POST30-APP03-SUS-1 revision 8 (PROPOSED) | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]] | `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62` | 189043 |
+| POST30-STACK-ADR-1 revision 4 (retained; A-2 ACCEPT-DESIGN) | [[Post_PR30_Backend_Stack_ADR_r4]] | `4ba92094e52273f4fef4260232a4931f81cc230917b2395c50c54ec2f87ee380` | 59340 |
+| Owner decision register revision 8 | [[Post_PR30_Owner_Decision_Register]] | `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc` | 86457 |
+
+**Part 1 status:** the 31 rows and the 13-unit dependencies are kept; seven rows carry *(S9)* markers above. Class totals unchanged: COMPLETE 6, REVIEW 3, OWNER 2, EXTERNAL 7, LATER 12, EXCLUDED 1. Packet rows 11 ACCEPT-DESIGN / 1 REQUEST-REVISION (APP-03) / 3 UNANSWERED (DATA-01, DATA-04, SEQ-01 in U01 BatchA). Stage A: A-2 and A-3 ACCEPT-DESIGN; A-1 and A-4 pending the focused review of the S9 hashes. Protected gates unchanged: C-PUBLIC-H BLOCKED; U06 actual enqueue NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; G-IND NOT SATISFIED; Q-F PENDING; U01 BatchA unauthorized; U01 0/169.
+
+**Validator erratum for S8 (appended; the S8 report is unchanged):** the committed S8 checkpoint shows 62 diagnostics, not 60; S8 introduced 2 through link examples quoted in inline code in its report (register r8 §18.6). S9 checkpoint figures: S9 report §5.
+
+**Tests & evidence (static only):** S9 report §5 and §14.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S9_Report.md` | S9 | `99bbfcc24b6bc57c925039a703fd792c047b31cbac13e32b7c091e32e065b140` (29664 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S9_Summary.md` | S9 | `70a143d13f63d7118055082dcb464b63c662f566150ad5e14ffcdbd589431446` (2227 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session. *(S10)* The S9 commit is `1988e17b5f3a0509e66c9970620b19cabd8033d6`.
+
+**Next action:** the Owner commissions the focused independent review of U03 r7 and SUS-1 r8 (S9 report §8). Then come A-1, A-4 and the APP-03 disposition (proposed texts: register r8 §18.5), and separate publication authority and identity for Scopes A and B.
+
+## Session 2026-12-04 S10 — Part 1 final Owner decisions and documentation closeout
+
+- **Session:** Claude Code `441c2107-3a7a-4117-a162-8ee7509942cc`, `claude-opus-5-5`. This is the session that wrote the S9 focused review; in S10 it only records that review and the Owner's decisions (no contract revision, no self-certified acceptance). 2026-12-04 (Asia/Bangkok).
+- **Instruction:** "DoomParfum By TK — Part 1 Final Owner Decision and Documentation Closeout" (provisional chat instruction; register r9 §19.1): import the S9 review, determine reviewer eligibility, resolve F-1 to F-3, record A-1, A-4 and APP-03, close out the records, prepare publication texts; one local checkpoint; no push or PR.
+- **Start state:** HEAD `1988e17` (S9), clean; `origin/main` and the remote `main` `a926385` (ancestor); Scope B `25b4bdd` and Scope C `a19257a` unchanged; neither delivery branch on the remote; only PR #8 open (Draft).
+- **Bindings:** U03 r7, SUS-1 r8, register r8 and stack ADR r4 MATCH; frozen packet and 9 annexes 10/10.
+- **Review:** S9 focused review (18619 B, `d939102b…cc67`) VERIFIED; non-author, non-isolated (author memory inherited, same model family), not G-IND; original retained outside the repository, PRIVATE_RETENTION_NOT_VERIFIED (custody PENDING).
+
+**Work performed:**
+- **Register r9 §19:** review intake; eligibility determination with the controlling language (the S9 handoff requires a non-author: met; isolation and a different model family are stated preferences; Owner reliance as advisory evidence); F-1 to F-3 resolved in the decision wording; Owner **A-1** and **A-4** ACCEPT-DESIGN as one coordinated set (SUS-dependent U03 clauses linked to A-4; disposable U03 implementation boundary preserved); Owner **APP-03** ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 r8 (N-1 to N-6 confirmed individually; residuals accepted exactly as defined; open items retained); packet rows 12 / 0 / 3; Stage A complete at design level; gates unchanged.
+- **Evidence:** sanitized S9 review record (new).
+- **Status records:** seven matrix rows updated (above); S9 session row and S9 Git line completed with `1988e17`; Project_Status entry; Backlog row corrected in place (S9 wording preserved at `1988e17`); Roadmap dated pointer; dependency roadmap additive line; the four shared logs.
+- **Publication preparation:** Scope A Draft PR text updated (11 commits, 56 paths); Scope B readiness re-confirmed; two proposed publication instructions (S10 report §8 to §10).
+
+**Decisions now effective (design only; operational and implementation authorization NONE):** A-1, A-2, A-3, A-4 ACCEPT-DESIGN; APP-03 ACCEPT-DESIGN `SEPARATE-UI-SERVER`. Packet rows **12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED** (DATA-01, DATA-04, SEQ-01 in U01 BatchA).
+
+**Part 1 status:** the 31 rows and the 13-unit dependencies are kept. Class totals: **COMPLETE 9, REVIEW 0, OWNER 1, EXTERNAL 7, LATER 13, EXCLUDED 1** (APP-03 and the U03 contract REVIEW → COMPLETE; Stage A OWNER → COMPLETE; P30-U03 REVIEW → LATER). The remaining OWNER row is the Scope B publication. Protected gates unchanged: B-1 to B-3; PostgreSQL ≥ 16.16; C-PUBLIC-H BLOCKED; C-REVAL, D-KC-C, D-TLS, C-PROV; U05 grants and policies; U06 actual transport NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; SUS-1 §16 items 4 and 5; G-IND NOT SATISFIED; Q-F PENDING; U01 BatchA unauthorized; U01 0/169.
+
+**Remaining Owner actions:** (1) publication authority and an agent publishing identity for Scope A and Scope B (S10 report §10); (2) private retention of the S9 review original; (3) whether the Scope A successor PR gets its own planning receipt at review readiness; (4) later, B-1 for P30-U03; (5) DATA-01, DATA-04 and SEQ-01 inside U01 BatchA and the DPT-GATE-012 route (scope C).
+
+**Tests & evidence (static only):** S10 report §12.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S10_Report.md` | S10 | `425cc23399218de72762d43a79036ff018cf72eac2d67eb5d0ca0319dce167d3` (21828 B) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S10_Summary.md` | S10 | `e54f6a202379f67de816378bdf22e5e4b89907a18b29a3ccb887aa92a4345819` (2625 B) | PUBLIC_SAFE |
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S9_Focused_Review_SANITIZED.md` | S10 (record of the S9 focused review; original `d939102b…cc67`, 18619 B, not published) | `cef181323d1712eecd5ef7fb9dec860ac24e4d055297a702b98b3863db8cb3b3` (9026 B) | SANITIZED |
+| `06_Engineering/Post_PR30_Owner_Decision_Register.md` (register revision 9) | S10 | `7474afa36ca2f79533533ce5155811f96979a6c763afaa48c7f378a144e65def` (110791 B) | PUBLIC_SAFE |
+
+**Git:** one local commit; `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Its SHA is recorded by the next session or the PR. *(S11)* The S10 commit is `c2a9a80dd39f86bf6666ec710aa05474d0fb1ee6`, published 2026-12-04 as the head of Draft PR #39.
+
+**Next action:** the Owner's publication instructions for Scopes A and B (with an authorized identity); then the Owner's review and merge of the Scope A Draft PR.
+
+## Session 2026-12-04 S11 — Part 1 Draft publication, reconciliation and planning receipt
+
+- **Session:** Claude Code `441c2107-3a7a-4117-a162-8ee7509942cc`, `claude-opus-5-5`, 2026-12-04 (Asia/Bangkok). Three consecutive Owner instructions: S11-a "Part 1 Authorized Draft Publication", S11-b "Explicit One-Time Owner Publishing Exception", S11-c "S11 Final Publication Reconciliation and Planning Receipt".
+- **Class (§3.6):** A, continuation of the DPT-PLAN-011 Part 1 task on its own branch and PR.
+
+**S11-a:** no §5.6 agent publishing identity exists (no registry entry; only the Owner's own login available), so publication stopped with `AGENT_CREDENTIAL_REQUIRED`. Both preflights PASS (S11 report §3). The S9 focused-review original (18619 B, `d939102b…cc67`) was copied unmodified to the Owner-approved private vault: **retention VERIFIED** by SHA-256 and byte comparison. The custody and backup entry in the Owner's private record stays **PENDING**. The sanitized record is unchanged (committed; not on the permitted list).
+
+**S11-b:** under the named one-time exceptions DPT-PART1-SCOPE-A-OWNER-EXCEPTION and DPT-PART1-SCOPE-B-OWNER-EXCEPTION (Owner account `kraveerachat`; both used once and **expired**):
+
+| PR | Branch | Head | State at S11-c | Inventory |
+|---|---|---|---|---|
+| [#39](https://github.com/kraveerachat/DoomParfum-By-TK/pull/39) (Scope A) | `plan/post30-app-decision-preparation` | `c2a9a80dd39f86bf6666ec710aa05474d0fb1ee6` | OPEN, Draft, base `main`, auto-merge off, 0 check runs | 11 commits, 56 files |
+| [#40](https://github.com/kraveerachat/DoomParfum-By-TK/pull/40) (Scope B) | `docs/imp-web-02-post-merge-records` | `25b4bdd61f3bf79026af99d5e733df09b6563807` | OPEN, Draft, base `main`, auto-merge off | 2 commits, 3 files |
+
+Both bodies are byte-identical to the prepared texts (S10 report §8, S9 report §10). `main` stays `a926385`; Scope C `a19257a` not published; PR #8 unchanged.
+
+**S11-c:** Owner decisions on the final records: PR #39 is a distinct successor planning PR to PR #31 and gets exactly one receipt; the PR #31 and PR #38 receipts stay immutable; PR #40 is a post-merge follow-up to PR #38 and gets no receipt; both publications are recorded here; no Scope B commit, no new PR. Work: the receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]] (`planning_review_ready`; FINAL_REVIEW_SHA `c2a9a80`, the 56-path reviewed snapshot; the S11 commit that adds it is records-only); the S10 rows above completed with `c2a9a80`; the "IMP-WEB-02 post-merge records" matrix row; Project_Status, Backlog, Roadmap, the four logs and Agent_Tool_Registry.
+
+**Part 1 status:** 31 rows, recounted: **COMPLETE 9, REVIEW 0, OWNER 1, EXTERNAL 7, LATER 13, EXCLUDED 1** (totals unchanged). The OWNER row now waits on the Owner's review and merge of PR #40; no Human Merge, implementation, external review or U01 item is marked complete. Protected gates unchanged: B-1 to B-3; PostgreSQL ≥ 16.16; C-PUBLIC-H BLOCKED; C-REVAL, D-KC-C, D-TLS, C-PROV; U05 grants and policies; U06 actual transport NOT DEMONSTRATED; UP-G1 BLOCKED; LR-08-B pending; SUS-1 §16 items 4 and 5; IV-1 and IV-2; G-IND NOT SATISFIED; Q-F PENDING; U01 BatchA unauthorized; U01 0/169.
+
+**Remaining Owner actions:** (1) authorize the fast-forward of the S11-c commit to PR #39 with an identity (S11 report §9); (2) review PR #39 and PR #40, mark Ready and merge when satisfied; (3) record vault custody and backup privately; (4) later, B-1 for P30-U03; (5) DATA-01, DATA-04 and SEQ-01 inside U01 BatchA and the DPT-GATE-012 route (Scope C).
+
+**Tests & evidence (static only):** S11 report §3 and §8.
+
+**Reports:**
+
+| File | Session | SHA-256 (LF) | Classification |
+|---|---|---|---|
+| `08_Operations/Reports/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S11_Report.md` | S11 | see Git (this commit) | PUBLIC_SAFE |
+| `08_Operations/Summaries/DPT-PLAN-011/2026-12-04_DPT-PLAN-011_S11_Summary.md` | S11 | see Git (this commit) | PUBLIC_SAFE |
+| `08_Operations/Receipts/2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning.md` | S11 (receipt of PR #39) | `999ae793363c5713f9d4509b51e5365c671fa60b28b264f1528498c6bc7e3692` (7775 B) | PUBLIC_SAFE |
+| Private: S9 focused-review original | S11-a retention | `d939102bb4f0c37f116ce92ddc030087a7f34dbec76dc5363c70be7b93f1cc67` (18619 B) | PRIVATE (not published) |
+
+**Git:** one local records-only commit (child of `c2a9a80`); `LOCAL_ONLY` / `NOT_PUSHED`; PR #39 shows `c2a9a80` until the authorized fast-forward. Its SHA is recorded by the next session or the PR.
+
+**Next action:** the Owner's one-time fast-forward authorization for PR #39; then the Owner's review and merge of PR #39 and PR #40.
