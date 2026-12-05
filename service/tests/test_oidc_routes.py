@@ -14,6 +14,7 @@ import urllib.parse
 from unittest import mock
 
 from service import app as appmod
+from service.principal import errors as E
 from service.principal import oidc as O
 from service.principal.admission import AuthAdmission
 from service.principal.clock import ManualClock, MonotonicClock
@@ -67,6 +68,14 @@ def cookie_value(set_cookie: bytes) -> tuple[str, str]:
     name, _, rest = set_cookie.decode().partition("=")
     return name, rest.split(";")[0]
 
+
+
+FROZEN = {c: {"schema": "post30.error.v1", "code": c, "message": m} for c, m in E.MESSAGES.items()}
+
+
+def no_ref(obj: dict) -> dict:
+    """The frozen envelope without its per-response request_ref (N-1: identical except that field)."""
+    return {k: v for k, v in obj.items() if k != "request_ref"}
 
 class Env:
     def __init__(self, clock=None) -> None:
@@ -150,7 +159,7 @@ class AT01_AT14_Start(unittest.TestCase):
                 status, hdrs, body = e.start(**kw)
                 self.assertEqual(status, 400)
                 self.assertEqual(hget(hdrs, b"set-cookie"), [])
-                self.assertEqual(json.loads(body), {"schema": "Post30SafeError.v1", "code": "invalid_request"})
+                self.assertEqual(no_ref(json.loads(body)), FROZEN["invalid_request"])
         dup = start_headers() + [(b"origin", ORIGIN.encode())]
         self.assertEqual(call(e.app, "POST", "/v1/auth/start/en", dup, body=b"return=home&intent=sign_in")[0], 400)
         self.assertEqual(call(e.app, "POST", "/v1/auth/start/en", start_headers(), query=b"return=home",
@@ -159,14 +168,20 @@ class AT01_AT14_Start(unittest.TestCase):
 
 
 class AT08_Callback(unittest.TestCase):
-    FAIL = {"schema": "Post30SafeError.v1", "code": "authentication_required"}
+    FAIL = FROZEN["authentication_required"]
 
     def assertFailure(self, resp):
         status, hdrs, body = resp
-        self.assertEqual((status, json.loads(body)), (401, self.FAIL))
+        obj = json.loads(body)
+        self.assertTrue(E.is_valid_error_body(obj))                    # closed frozen envelope
+        self.assertEqual((status, no_ref(obj)), (401, self.FAIL))
         self.assertEqual(hget(hdrs, b"set-cookie"), [])               # AT-08 cookie neutrality
         self.assertEqual(hget(hdrs, b"referrer-policy"), [b"no-referrer"])
-        return body
+        self.refs.append(obj["request_ref"])
+        return json.dumps(no_ref(obj), sort_keys=True)                # identical except the per-response ref
+
+    def setUp(self):
+        self.refs = []
 
     def test_success_then_failures_are_one_fixed_response(self):
         e = Env()
@@ -174,7 +189,7 @@ class AT08_Callback(unittest.TestCase):
         cookie = (b"cookie", b"__Host-dpt-txn=" + txn.encode())
         status, hdrs, body = call(e.app, "GET", "/v1/auth/callback", [cookie], query=q)
         self.assertEqual(status, 200)
-        self.assertEqual(json.loads(body), {"schema": "Post30SignInResult.v1", "completed": True, "return": "home",
+        self.assertEqual(json.loads(body), {"schema": "post30.signin.result.v1", "completed": True, "return": "home",
                                             "lang": "en"})
         sc = [c.decode() for c in hget(hdrs, b"set-cookie")]
         self.assertTrue(sc[0].startswith("__Host-dpt-session=") and "SameSite=Strict" in sc[0] and "HttpOnly" in sc[0])
@@ -193,6 +208,7 @@ class AT08_Callback(unittest.TestCase):
             call(e.app, "GET", "/v1/auth/callback", [], query=b"")
         bodies.add(self.assertFailure(call(e.app, "GET", "/v1/auth/callback", [cookie], query=q)))  # T11
         self.assertEqual(len(bodies), 1)
+        self.assertEqual(len(set(self.refs)), len(self.refs))         # a fresh request_ref per response
 
     def test_request_hard_deadline(self):
         e = Env(MonotonicClock())

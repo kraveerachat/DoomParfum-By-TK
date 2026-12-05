@@ -248,7 +248,7 @@ class T28_HTTPAdmission(unittest.TestCase):
 
     def test_status_and_end(self):
         code, hdrs, body = call(self.app, "GET", "/v1/session", [self.cookie])
-        self.assertEqual((code, body), (200, {"schema": "Post30SessionStatus.v1", "active": True}))
+        self.assertEqual((code, body), (200, {"schema": "post30.session.status.v1", "active": True}))
         self.assertEqual(hdrs[b"cache-control"], b"no-store")
         code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie])
         self.assertEqual(code, 200)
@@ -262,7 +262,10 @@ class T28_HTTPAdmission(unittest.TestCase):
                      ("GET", "/v1/session/end"), ("GET", "/v1/catalogue"), ("OPTIONS", "/v1/session")):
             with self.subTest(m=m, p=p):
                 code, _, body = call(self.app, m, p, [self.cookie])
-                self.assertEqual((code, body), (404, {"schema": "Post30SafeError.v1", "code": "unavailable"}))
+                self.assertEqual(code, 404)
+                self.assertEqual({k: v for k, v in body.items() if k != "request_ref"},
+                                 {"schema": "post30.error.v1", "code": "unavailable", "message": "Unavailable"})
+                self.assertRegex(body["request_ref"], r"^[A-Za-z0-9_-]{22}$")
 
     def test_size_caps_boundaries(self):
         ok_target = "/v1/session"

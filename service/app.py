@@ -9,12 +9,20 @@ Request admission (U03 r7 §6, owned by U03): request target ≤ 2048 B, header 
 all rejected before any work; no compressed or chunked body; a body only on the start route (AT-14:
 urlencoded, ≤ 256 B); the start and callback paths answer every other method with a fixed 405 and an `Allow`
 header naming only the permitted method (AT-04) before any lookup; the other paths keep the S1 fixed 404.
-Public response ≤ 4096 B; `Cache-Control: no-store`; `Referrer-Policy: no-referrer` (AT-07, AT-08, AT-15);
-fixed `Post30SafeError.v1` bodies only. Every callback failure is the same fixed 401 with no `Set-Cookie`
-(AT-08 cookie neutrality), including a budget refusal (T11).
+Public response ≤ 4096 B (error body ≤ 512 B); `Cache-Control: no-store`; `Referrer-Policy: no-referrer`
+(AT-07, AT-08, AT-15). Every failure body is the frozen `Post30SafeError.v1` exactly:
+{schema: "post30.error.v1", code, message, request_ref} with the fixed message of the code and a fresh
+22-character base64url `request_ref` (principal/errors.py); status by the frozen POST30-READ-1 mapping, except
+the AT-04 `405` (status fixed by AT-04; body `invalid_request`). Every callback failure is the same fixed 401
+`authentication_required` with no `Set-Cookie` (AT-08 cookie neutrality), including a budget refusal (T11);
+it never varies with the internal cause. The localized browser page of AT-07 / AT-08 belongs to the UI server.
 
-Provisional (recorded, not frozen here): the success body schema names `Post30SessionStatus.v1`,
-`Post30SessionEnd.v1` and `Post30SignInResult.v1` and the relay form of the cookies (SUS-1 / U07 items).
+PROVISIONAL success bodies (S3; proposed for Owner review in Amendment A1, not accepted):
+  Post30SessionStatus.v1  {schema: "post30.session.status.v1", active: boolean}            GET /v1/session 200
+  Post30SessionEnd.v1     {schema: "post30.session.end.v1", ended: true}                   POST /v1/session/end 200
+  Post30SignInResult.v1   {schema: "post30.signin.result.v1", completed: true,
+                           return: home|explore|notes|about|settings, lang: en|th}         GET /v1/auth/callback 200
+The relay form of the cookies stays a SUS-1 / U07 item.
 """
 from __future__ import annotations
 
@@ -24,7 +32,7 @@ import sys
 
 from fastapi import FastAPI
 
-from service.principal.errors import SafeError
+from service.principal.errors import MAX_ERROR_BYTES, STATUS, SafeError, error_body
 
 MAX_TARGET = 2048
 MAX_HEADERS = 16384
@@ -37,8 +45,9 @@ TXN_COOKIE = b"__Host-dpt-txn"
 ROUTES = {(b"GET", b"/v1/session"): "status", (b"POST", b"/v1/session/end"): "end"}
 AUTH_PATHS = {b"/v1/auth/start/en": (b"POST", "en"), b"/v1/auth/start/th": (b"POST", "th"),
               b"/v1/auth/callback": (b"GET", None)}
-_STATUS = {"authentication_required": 401, "temporarily_unavailable": 503, "rate_limited": 429,
-           "invalid_request": 400, "unavailable": 404}
+SCHEMA_STATUS = "post30.session.status.v1"     # PROVISIONAL (see module docstring)
+SCHEMA_END = "post30.session.end.v1"           # PROVISIONAL
+SCHEMA_SIGNIN = "post30.signin.result.v1"      # PROVISIONAL
 _BASE_HEADERS = [(b"cache-control", b"no-store"), (b"referrer-policy", b"no-referrer")]
 
 
@@ -77,7 +86,7 @@ def _single(headers, name: bytes) -> bytes | None:
 
 def _failure() -> _Response:
     """AT-08: the one fixed callback failure. No Set-Cookie of any kind."""
-    return _Response(401, SafeError("authentication_required").public_body())
+    return _Response(401, error_body("authentication_required"))
 
 
 class U03Service:
@@ -95,14 +104,15 @@ class U03Service:
         try:
             resp = await self._dispatch(scope, receive)
         except SafeError as exc:
-            resp = _Response(_STATUS[exc.code], exc.public_body())
+            resp = _Response(STATUS[exc.code], exc.public_body())
         headers = list(_BASE_HEADERS)
         body = b""
         if resp.payload is not None:
             body = json.dumps(resp.payload, separators=(",", ":")).encode()
-            if len(body) > RESPONSE_CAP:  # checked before the first byte
-                body = json.dumps(SafeError("temporarily_unavailable").public_body()).encode()
-                resp = _Response(503)
+            is_error = resp.status >= 400
+            if len(body) > (MAX_ERROR_BYTES if is_error else RESPONSE_CAP):  # checked before the first byte
+                body = json.dumps(error_body("temporarily_unavailable"), separators=(",", ":")).encode()
+                resp = _Response(503)  # no Set-Cookie or other route header survives
             headers.append((b"content-type", b"application/json"))
         headers += resp.headers
         headers.append((b"content-length", str(len(body)).encode()))
@@ -131,7 +141,7 @@ class U03Service:
         if self.auth is not None and path in AUTH_PATHS:
             allowed, lang = AUTH_PATHS[path]
             if method != allowed:                                       # AT-04: before any lookup
-                return _Response(405, SafeError("invalid_request").public_body(), [(b"allow", allowed)])
+                return _Response(405, error_body("invalid_request"), [(b"allow", allowed)])
             if lang is not None:
                 return await self._start(scope, receive, headers, cookies, lang)
             return await self._callback(scope, headers, cookies)
@@ -143,11 +153,11 @@ class U03Service:
             raise SafeError("unavailable")
         secret = _session_from_cookies(cookies)
         if route == "status":
-            return _Response(200, {"schema": "Post30SessionStatus.v1",
+            return _Response(200, {"schema": SCHEMA_STATUS,
                                    "active": bool(secret) and self.authority.session_status(secret)})
         if not secret or not self.authority.end_session(secret):
             raise SafeError("authentication_required")
-        return _Response(200, {"schema": "Post30SessionEnd.v1", "ended": True})
+        return _Response(200, {"schema": SCHEMA_END, "ended": True})
 
     # ------------------------------------------------------------------------------------------ start
     async def _start(self, scope, receive, headers, cookies, lang) -> _Response:
@@ -210,7 +220,7 @@ class U03Service:
             return _failure()
         if not result.ok:
             return _failure()
-        return _Response(200, {"schema": "Post30SignInResult.v1", "completed": True, "return": result.return_route,
+        return _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
                                "lang": result.lang},
                          [(b"set-cookie", c.encode("ascii")) for c in result.set_cookies])
 
