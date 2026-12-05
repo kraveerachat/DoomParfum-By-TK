@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-05
+updated: 2026-12-06
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -16,7 +16,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S3 IN PROGRESS (2026-12-06): implementation closure and bounded amendment preparation (see Session S3). S2 COMPLETE as a session (2026-12-05): U03 implemented in the disposable scope including sign-in, **ACCEPTANCE PENDING** (independent review, Owner decisions D2/D3, T46 review; PARTIAL tests T08, T36, T45, T47). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
+- **State:** S3 COMPLETE as a session (2026-12-06): frozen error envelope conformed; T08 (g), T36, T45 and T47 closed; the docs-only Amendment A1 prepared on its own branch (PROPOSED). **ACCEPTANCE PENDING:** non-author review, Owner dispositions on A1 (E-SUB-1, W-R7 A1, success schemas), T46 review. S2 COMPLETE (2026-12-05). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -175,7 +175,7 @@ Full report: [[2026-12-05_IMP-APP-01_S2_Report]]; summary: [[2026-12-05_IMP-APP-
 
 **Environment:** only `dpt-u03-*` resources were used; 0 were left after every run. The preview was observed running and healthy; recorded only. The S1 images are kept.
 
-### Session S3 — implementation closure and bounded amendment preparation (2026-12-06) — IN PROGRESS
+### Session S3 — implementation closure and bounded amendment preparation (2026-12-06) — COMPLETE (session); ACCEPTANCE PENDING
 
 #### Plan / Why / Scope
 Owner instruction "IMP-APP-01 S3: Implementation Closure and Bounded Amendment Preparation" (chat, 2026-12-06; a provisional workflow instruction). Intake: the implementation work is class **A** (continuation: same task, branch and future PR). The D2/D3 normative corrections are class **C**: a separate docs-only Planning Amendment worktree from verified `main` (no push, no PR). Scope:
@@ -220,6 +220,43 @@ Any file beyond these lists will be recorded at the checkpoint, not claimed as p
 #### Dependencies / Do-not-touch
 Unchanged from S1/S2. Migrations 001–009 stay unchanged (009 is not edited in S3), as do `web/`, `matching_math/`, ETL, media tooling, accepted contracts, frozen artifacts, receipts, every earlier report, other worktrees, existing containers, volumes, networks and the preview, and every live system. Only `dpt-u03-*` resources are created and removed.
 
+#### Actual work and results (S3 close)
+Full report: [[2026-12-06_IMP-APP-01_S3_Report]]; summary: [[2026-12-06_IMP-APP-01_S3_Summary]]; consolidated non-author review handoff: [[2026-12-06_IMP-APP-01_S3_Consolidated_Review_Handoff]]; PR body draft: [[2026-12-06_IMP-APP-01_PR_Description_Draft_S3]].
+
+- **Error envelope.** The S2 failure body did not conform to the frozen `Post30SafeError.v1`. The implementation was corrected and the envelope was not amended: exact fields, eight codes and messages, the frozen status mapping, a fresh 22-character `request_ref`, at most 512 B.
+- **AT-08.** A compatible clarification (one 401 body whatever the cause; five causes tested). The localized views are U07's.
+- **Success bodies.** PROVISIONAL, proposed in A1-3.
+- **D1–D5:**
+
+  | Direction | Outcome |
+  |---|---|
+  | D1 | additive record [[2026-12-06_IMP-APP-01_D1_Authlib_Dependency_Patch_Record]]; Sigstore not verified; the lock check passes in both images |
+  | D2 | no supported configuration avoids the subprocess, so the exception E-SUB-1 is needed (A1-1); B-2 stays conditional |
+  | D3 | PostgreSQL 16.16 source: normal path bounded; gaps (a) reduction in flight and (b) lock wait + full `post_auth_delay` reproduced; the S2 bound is withdrawn; A1-2 startup-set drain, fail-closed; experimental 8/8 |
+  | D4 | retained |
+  | D5 | T46 bound, packet [[2026-12-06_IMP-APP-01_T46_Candidate_Review_Packet]]; **not passed; C-PUBLIC-H BLOCKED** |
+
+- **Closed tests.** T08 (g) and T36 (integrated); T45 cases f to i (accepted rule only); T47 one-to-one, 61 rows, checked by `test_t47_traceability`.
+- **H1-1 to H1-7.** Rechecked: thread return − D 1.282 to 5.045 ms; acceptance strict at D; the 250 ms bound covers containment only.
+- **Tests:**
+
+  | Run | Result |
+  |---|---|
+  | Final `s3full2` | 236 run, 235 passed, 1 skipped, 0 failed (log `e811416c…d45a`) |
+  | T29 | PASS |
+  | T39 | PASS |
+  | Mutations | 6/6 killed |
+  | Experimental `s3wr7a` | 8/8 |
+
+  Failing runs were preserved with their causes (report §4 and §7):
+  - `s3a1it1`: premise falsified;
+  - `s3db2`: harness defect and T36 approved-set defect;
+  - `s3full1`: cross-module approved-set defect, fixed by seeding from the existing group members.
+- **Files.** Exactly the pre-listed S3 manifest; nothing outside it.
+- **Private retention.** 227 files plus a verified manifest (`5770bba1…798f`) in the Owner's private vault; path not recorded here.
+- **Amendment A1.** Branch `plan/p30-u03-amendment-a1`, local commit `080706f` (5 files, docs only, PROPOSED).
+- **Environment.** Only `dpt-u03-*` resources were used, and 0 were left after every run. The preview was not touched.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -232,16 +269,29 @@ Unchanged from S1/S2. Migrations 001–009 stay unchanged (009 is not edited in 
 | [[2026-12-05_IMP-APP-01_S2_Summary]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE |
 | [[2026-12-05_IMP-APP-01_PR_Description_Draft_S2]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE (draft, unpublished; supersedes the S1 draft for publication) |
 | [[2026-12-05_IMP-APP-01_S2_Independent_Review_Handoff]] | S2 | recorded in the S2 records commit | PUBLIC_SAFE (review not commissioned) |
+| [[2026-12-06_IMP-APP-01_S3_Report]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE |
+| [[2026-12-06_IMP-APP-01_S3_Summary]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE |
+| [[2026-12-06_IMP-APP-01_S3_Consolidated_Review_Handoff]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE (review not commissioned; supersedes the S1/S2 handoffs for commissioning) |
+| [[2026-12-06_IMP-APP-01_PR_Description_Draft_S3]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE (draft, unpublished; supersedes the S2 draft for publication) |
+| [[2026-12-06_IMP-APP-01_D1_Authlib_Dependency_Patch_Record]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE |
+| [[2026-12-06_IMP-APP-01_T46_Candidate_Review_Packet]] | S3 | recorded in the S3 records commit | PUBLIC_SAFE (candidate; not reviewed) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → **`c9b7045`** (S2 code) → the S2 records commit (this note; see `git log`). Nothing is pushed.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (parent `31fe9ab`), not pushed.
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
 
-*(S2, 2026-12-05; supersedes the S1 list below, which stays as history.)* Open items:
+*(S3, 2026-12-06; supersedes the S2 list below, which stays as history.)* Open items:
+
+1. Commission the non-author review ([[2026-12-06_IMP-APP-01_S3_Consolidated_Review_Handoff]]): the branch and Amendment A1. The author cannot accept its own work.
+2. Owner dispositions on Amendment A1: A1-1 E-SUB-1 (then B-2); A1-2 W-R7 (A1) with W fixed at C-PROV; A1-3 the success-schema names. AT-08 and D1 are notes only.
+3. T46 candidate review; C-PUBLIC-H stays BLOCKED until then.
+4. Publication authorization for the implementation Draft PR ([[2026-12-06_IMP-APP-01_PR_Description_Draft_S3]]) and, separately, for the amendment Draft PR.
+
+*(S2, 2026-12-05; historical.)* Open items:
 
 1. Commission the independent review ([[2026-12-05_IMP-APP-01_S2_Independent_Review_Handoff]]); the author must not review.
 2. Owner decision D2: ADR r4 §4.6 exception E-SUB-1 (docs-only amendment).

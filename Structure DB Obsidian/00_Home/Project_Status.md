@@ -12,6 +12,19 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-06 — IMP-APP-01 S3: implementation closure; U03 Amendment A1 proposed (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` at code checkpoint `13716b9` (local only; no push, no PR).
+
+- **Error envelope:** every failure body now conforms exactly to the frozen `Post30SafeError.v1`; the envelope itself is unchanged. AT-08 is one 401 whatever the cause.
+- **Tests closed:** T08 (g), T36, T45 (cases f to i), T47 one-to-one (61 rows).
+- **Disposable PostgreSQL 16.16 suite:** 236 run, 235 passed, 1 skipped. T29 and T39 PASS. Mutation controls 6/6 killed.
+- **D3 finding:** on PostgreSQL 16.16 the accepted W-R7 rule can let an old-generation backend survive R7, through a reduced timeout in flight or a lock wait followed by `post_auth_delay`. Fail-closed correction proposed.
+- **Amendment A1 (docs only, PROPOSED):** branch `plan/p30-u03-amendment-a1` at `080706f`, local. It proposes E-SUB-1, W-R7 (A1) and the success-schema names.
+- **D5:** T46 is a CANDIDATE with a review packet.
+
+Outstanding: a non-author review, the Owner's A1 dispositions and the T46 review. Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1, G-IND and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-06_IMP-APP-01_S3_Report]].
+
 ## 2026-12-05 — IMP-APP-01 S2: U03 implemented including sign-in (ACCEPTANCE PENDING)
 
 Branch `feat/p30-u03-disposable-principal` at code checkpoint `c9b7045` (local only; no push, no PR).
