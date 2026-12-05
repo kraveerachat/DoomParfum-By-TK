@@ -16,7 +16,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S2 COMPLETE as a session (2026-12-05): U03 implemented in the disposable scope including sign-in, **ACCEPTANCE PENDING** (independent review, Owner decisions D2/D3, T46 review; PARTIAL tests T08, T36, T45, T47). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
+- **State:** S3 IN PROGRESS (2026-12-06): implementation closure and bounded amendment preparation (see Session S3). S2 COMPLETE as a session (2026-12-05): U03 implemented in the disposable scope including sign-in, **ACCEPTANCE PENDING** (independent review, Owner decisions D2/D3, T46 review; PARTIAL tests T08, T36, T45, T47). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -174,6 +174,51 @@ Full report: [[2026-12-05_IMP-APP-01_S2_Report]]; summary: [[2026-12-05_IMP-APP-
 **Private retention:** the S1 originals (11, hashes matched) and 85 S2 files are in the Owner's private vault, with verified SHA-256 manifests (path not recorded here).
 
 **Environment:** only `dpt-u03-*` resources were used; 0 were left after every run. The preview was observed running and healthy; recorded only. The S1 images are kept.
+
+### Session S3 — implementation closure and bounded amendment preparation (2026-12-06) — IN PROGRESS
+
+#### Plan / Why / Scope
+Owner instruction "IMP-APP-01 S3: Implementation Closure and Bounded Amendment Preparation" (chat, 2026-12-06; a provisional workflow instruction). Intake: the implementation work is class **A** (continuation: same task, branch and future PR). The D2/D3 normative corrections are class **C**: a separate docs-only Planning Amendment worktree from verified `main` (no push, no PR). Scope:
+
+- frozen `Post30SafeError.v1` conformance;
+- AT-08 and the success-schema dispositions;
+- T08 (g), T36, T45 (remaining), T47 (one-to-one, all four tables);
+- D1 record, D2 configuration check, D3 bound justification against actual PostgreSQL 16.16 behaviour, D5 T46 binding and review packet;
+- the consolidated review handoff.
+
+Push, PR creation, merge, live database access and production mutation: **NO**.
+
+#### Starting state (verified)
+HEAD `934b82171005f924c758f5a589bbe25140444011`, clean worktree, ancestor `31fe9ab` = `origin/main`. U03 r7, SUS-1 r8, ADR r4, register r9 and the frozen first-slice ADR (`5f5efb9e…10e5`) match on Git LF bytes. Docker Desktop was stopped; this session started it. `doomparfum-web` was observed `Exited (255)` right after the engine start; recorded only, not touched.
+
+#### Expected changes (exact intended filenames, recorded before writing)
+Implementation branch:
+- **Modified source:** `service/principal/errors.py`, `service/app.py`.
+- **Modified test support / tests:** `service/tests/support/operator.py`, `service/tests/test_db_rotation.py`, `service/tests/test_oidc_routes.py`, `service/tests/test_static_startup.py`.
+- **New tests:**
+  - `service/tests/test_error_envelope.py`;
+  - `service/tests/test_db_integrated.py` (T08 (g), T36);
+  - `service/tests/test_db_wr7_amendment.py` (EXPERIMENTAL amendment validation, kept apart from accepted-contract tests);
+  - `service/tests/test_t47_iauth.py`, `service/tests/test_t47_irot.py`, `service/tests/test_t47_traceability.py`.
+- **Records:**
+  - this note, `00_Home/Project_Status.md`, `08_Operations/Agent_Run_Log.md`, `08_Operations/Change_Log.md`;
+  - in `08_Operations/Reports/IMP-APP-01/`: `2026-12-06_IMP-APP-01_S3_Report.md`, `2026-12-06_IMP-APP-01_S3_Consolidated_Review_Handoff.md`, `2026-12-06_IMP-APP-01_PR_Description_Draft_S3.md`, `2026-12-06_IMP-APP-01_D1_Authlib_Dependency_Patch_Record.md`, `2026-12-06_IMP-APP-01_T46_Candidate_Review_Packet.md`;
+  - `08_Operations/Summaries/IMP-APP-01/2026-12-06_IMP-APP-01_S3_Summary.md`.
+
+Amendment worktree (`plan/p30-u03-amendment-a1`, from `31fe9ab`, worktree `.local/worktrees/p30-u03-amendment-a1`; workstream DPT-PLAN-011 reused; collision check: no such local or remote branch, no open PR other than #8):
+- `06_Engineering/Post_PR30_U03_Amendment_A1.md`;
+- `07_Delivery/Tasks/DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness.md` (session appended);
+- `08_Operations/Reports/DPT-PLAN-011/2026-12-06_DPT-PLAN-011_Amendment_A1_PR_Description_Draft.md`;
+- `08_Operations/Change_Log.md` and `08_Operations/Agent_Run_Log.md`.
+
+Any file beyond these lists will be recorded at the checkpoint, not claimed as pre-listed.
+
+#### S2 manifest reconciliation (recorded now; not claimed as pre-listed)
+- S2 modified `service/principal/session.py` and `service/principal/activation.py`, which were outside the S2 pre-write file list. Both lie inside the directory boundary that S1 authorized (`service/principal/`, task note "In Scope"). They are therefore within the authorized surface, but they were **not** listed in advance at file level.
+- The S2 list named `service/Dockerfile`, `service/principal/{audit,errors}.py`, `service/tests/{test_db_privileges,test_units}.py` and `service/tests/support/{dbharness,issuer,pki}.py`, which S2 did not change. Listing more than was changed is not a boundary issue.
+
+#### Dependencies / Do-not-touch
+Unchanged from S1/S2. Migrations 001–009 stay unchanged (009 is not edited in S3), as do `web/`, `matching_math/`, ETL, media tooling, accepted contracts, frozen artifacts, receipts, every earlier report, other worktrees, existing containers, volumes, networks and the preview, and every live system. Only `dpt-u03-*` resources are created and removed.
 
 ## Reports
 
