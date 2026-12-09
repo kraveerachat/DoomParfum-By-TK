@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-09 — IMP-APP-01 S4: targeted remediation of the S3 independent review; U03 Amendment A1 r2 proposed (BLOCKED)
+
+The S3 consolidated independent review returned **BLOCKED** (implementation, A1 and T46). S4 is the author's remediation. It closes nothing; an independent reviewer must.
+
+- **Code (local):** `ed35f19` → `1eae6b9` → `d2a5adb` on `feat/p30-u03-disposable-principal`. Covers runtime reload/refusal/G1 start-up, cancellation dispositions, exact-method routes, Origin and LO-02, callback ordering, PV-14, structured E-SUB-1, the T46 successor candidate, an independent provisioning ledger, runtime T05/T09/T17 and R-e/R-l/R-m/R-q coverage, and H1 worker lifetime.
+- **Final image pair** (LF-exact export of `d2a5adb`): full suite 281 run, OK, 2 skipped (run `s4final2`); E-SUB-1 identical in both images; installed set = lock; T29 OK; T39 PASS.
+- **Amendment A1 r2 (docs only, PROPOSED):** on `plan/p30-u03-amendment-a1` (A1 `080706f` unchanged). E-SUB-1 strengthened; W-R7 ordered-observation fence (experiment non-effective); A1-3 copied exactly; AT-04-M1 annex. Not implemented.
+
+Outstanding: independent delta review, then the Owner's A1 r2 dispositions and merge; genuine T36 restart; T45 and the 62-row T47. B-2 not satisfied; B-3 CONDITIONAL; T46 and C-PUBLIC-H BLOCKED; a new C-PROV item (fence-role inheritance). Other gates unchanged: C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1, G-IND and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-09_IMP-APP-01_S4_Report]].
+
 ## 2026-12-06 — IMP-APP-01 S3: implementation closure; U03 Amendment A1 proposed (ACCEPTANCE PENDING)
 
 Branch `feat/p30-u03-disposable-principal` at code checkpoint `13716b9` (local only; no push, no PR).
