@@ -301,7 +301,70 @@ class S4Runtime(unittest.TestCase):
         self.assertEqual(stale_calls, [])                                     # refused before any connection
         self.assertEqual(calls, [current.load_seq])
 
-    def test_T09_revoked_session_never_acquires(self):
+    def test_T09_limits_refuse_before_any_acquisition(self):
+        """U03-T09 in one case: the per-session in-flight limit (2), the global in-flight limit (8) and the
+        rolling session read rate (30 / 60 s) each refuse the excess read in Authority.admit, so the broker is
+        never reached: zero acquisitions and no new backend for the refused attempts, while the admitted reads
+        of the same case do reach the database. Two subjects, because one subject holds at most 3 sessions."""
+        from service.principal import admission as AD
+        from service.principal.clock import ManualClock
+        s, _, _ = self.subject("t09a")
+        s2, _, _ = self.subject("t09b")
+        clock = ManualClock()
+        cfg = ServiceConfig(database=self.cl.db_config(), activation_dir=self.root, listen_host="127.0.0.1",
+                            listen_port=8080, logins=(s, s2))
+        rt = Runtime(cfg, clock=clock, approved=LEDGER.approved)
+        self.assertEqual(asyncio.run(rt.verify_all()), {s: True, s2: True}, rt.broker.refusals)
+        calls = self.counting_acquire(rt)
+
+        def read(lease):
+            try:
+                return asyncio.run(rt.broker.run(rt.managers[lease.login].verified, who, timeout_ms=3000,
+                                                 lease=lease))
+            finally:
+                rt.authority.finish(lease)
+
+        def refused(secret, code):
+            before = (len(calls), len(self.backends(s)) + len(self.backends(s2)))
+            with self.assertRaises(SafeError) as cm:
+                lease = rt.authority.admit(secret)
+                read(lease)                                                   # reached only if admitted
+            self.assertEqual(cm.exception.code, code)
+            return len(calls) - before[0], len(self.backends(s)) + len(self.backends(s2)) - before[1]
+
+        out = {}
+        a, _ = rt.authority.issue_session(s)
+        held = [rt.authority.admit(a) for _ in range(AD.READ_INFLIGHT_SESSION)]
+        out["per_session_refused"] = refused(a, "temporarily_unavailable")
+        rt.authority.finish(held.pop())
+        self.assertEqual(read(rt.authority.admit(a)), s)                      # admitted: reaches the database
+        rt.authority.finish(held.pop())
+        sessions = [a, rt.authority.issue_session(s)[0], rt.authority.issue_session(s)[0],
+                    rt.authority.issue_session(s2)[0]]
+        held = [rt.authority.admit(x) for x in sessions for _ in range(AD.READ_INFLIGHT_SESSION)]
+        self.assertEqual(rt.authority.reads.inflight(), AD.READ_INFLIGHT_GLOBAL)
+        fresh, _ = rt.authority.issue_session(s2)
+        out["global_refused"] = refused(fresh, "temporarily_unavailable")
+        for lease in held:
+            rt.authority.finish(lease)
+        for x in sessions + [fresh]:
+            rt.authority.end_session(x)
+        r, _ = rt.authority.issue_session(s)
+        for _ in range(AD.READ_RATE - 1):
+            rt.authority.finish(rt.authority.admit(r))
+        self.assertEqual(read(rt.authority.admit(r)), s)                      # the 30th read reaches the database
+        out["rate_refused"] = refused(r, "rate_limited")
+        clock.advance(60_001)
+        self.assertEqual(read(rt.authority.admit(r)), s)                      # after the window: admitted again
+        out["acquisitions_total"] = len(calls)
+        OBS["t09_limits"] = out
+        for k in ("per_session_refused", "global_refused", "rate_refused"):
+            self.assertEqual(out[k], (0, 0), k)                               # no acquisition, no backend
+        self.assertEqual(out["acquisitions_total"], 3)                        # only the three admitted reads
+
+    def test_LO02_revoked_session_never_acquires(self):
+        """SUS-1 r8 LO-02: a revoked session never reaches the database. (Named test_T09_revoked_session_never_acquires
+        at ed35f19; it never covered U03-T09, whose limits are tested above.)"""
         s, _, _ = self.subject("t09")
         rt = self.runtime([s])
         self.assertEqual(asyncio.run(rt.verify_all()), {s: True}, rt.broker.refusals)
@@ -312,7 +375,7 @@ class S4Runtime(unittest.TestCase):
         verdict = rt.authority.authorize(lease)
         with self.assertRaises(SafeError):
             rt.authority.admit(secret)
-        OBS["t09"] = {"authorize_after_revocation": verdict, "acquisitions": len(calls),
+        OBS["lo02_revoked"] = {"authorize_after_revocation": verdict, "acquisitions": len(calls),
                       "backends": len(self.backends(s))}
         self.assertEqual(verdict, "INVALIDATED")
         self.assertEqual(calls, [])                                           # the service never reached the DB
