@@ -114,6 +114,10 @@ class Authority:
         # change of ANY subject, and each LOGIN's last-change epoch.
         self.binding_epoch = 0
         self._binding_changed: dict[str, int] = {}
+        # S4 (review R1): the runtime wires this to the broker's cancellation of the affected leases' database
+        # work (U03 r7 §5A R3/R4; SUS-1 r8 LO-02 (2)). It is called synchronously at the end of the revocation
+        # step with the leases that step invalidated; it may only schedule work, never wait.
+        self.on_revoked = None
 
     # ------------------------------------------------------------------ helpers (no state change)
     def _audit(self, lease_or_session, operation: str, result: str) -> None:
@@ -186,15 +190,31 @@ class Authority:
                  if mgr.verified is not None and mgr.verified.issuer == issuer and mgr.verified.subject == subject]
         return found[0] if len(found) == 1 else None
 
-    def reload_binding(self, login: str) -> None:
-        """One step (R-m): reload the mount; the binding's sessions are revoked and its leases fail V."""
+    def reload_binding(self, login: str) -> list:
+        """One step (R-m): reload the mount; the binding's sessions are revoked and its leases fail V; the
+        database work of those leases is dispatched for cancellation (on_revoked). Returns the affected
+        leases. Only this binding changes: no other binding's snapshot, session or lease is touched."""
         mgr = self.bindings[login]
         mgr.load()
-        self.revoke_login(login, "binding_change")
+        return self.revoke_login(login, "binding_change")
 
-    def disable_binding(self, login: str, reason: str) -> None:
+    def disable_binding(self, login: str, reason: str) -> list:
         self.bindings[login].disable(reason)
-        self.revoke_login(login, "binding_change")
+        return self.revoke_login(login, "binding_change")
+
+    def stop_binding(self, login: str) -> list:
+        """One step (§5 Safe failure, §7.4): a failed per-connection admission check stops further
+        connections for that LOGIN until an operator clears it (a changed mount and a reload), clears its
+        snapshot and revokes its sessions and leases. Wired as the broker's refusal hook in the runtime."""
+        mgr = self.bindings.get(login)
+        if mgr is None:
+            return []
+        mgr.stop_connections()
+        return self.revoke_login(login, "binding_change")
+
+    def _dispatch_revoked(self, leases: list) -> None:
+        if leases and self.on_revoked is not None:
+            self.on_revoked(list(leases))
 
     # ------------------------------------------------------------------ sessions
     def issue_session(self, login: str) -> tuple[str, Session]:
@@ -360,7 +380,7 @@ class Authority:
         return EmitResult(lease.state, rec.state, True, "definite_refusal" if outcome == "would_block" else "unknown",
                           True)
 
-    def revoke_session(self, s: Session, reason: str) -> list:
+    def revoke_session(self, s: Session, reason: str, *, _dispatch: bool = True) -> list:
         """One step, no wait: state change and generation + 1; every non-terminal lease of the scope →
         INVALIDATED (cancellation flag set); every live record of the scope → INVALIDATED. Returns the
         leases whose database cleanup the caller (broker) must run afterwards."""
@@ -381,18 +401,21 @@ class Authority:
                 self._terminate_record(rec, R_INVALIDATED)
         self.reads.forget_session(s.verifier)
         self._audit(s, "revoke", reason)
+        if _dispatch:
+            self._dispatch_revoked([lease for lease in affected if not lease.finished])
         return affected
 
     def revoke_login(self, login: str, reason: str) -> list:
         affected = []
         for s in self.sessions.sessions_of_login(login):
-            affected += self.revoke_session(s, reason)
+            affected += self.revoke_session(s, reason, _dispatch=False)
         for lease in list(self.leases.values()):  # leases of already-ended sessions of this binding
             if lease.login == login and lease.state in LEASE_NONTERMINAL:
                 lease.cancelled = True
                 self._terminate_lease(lease, INVALIDATED)
                 self._terminate_record(lease.record, R_INVALIDATED)
                 affected.append(lease)
+        self._dispatch_revoked([lease for lease in affected if not lease.finished])
         return affected
 
     def set_epoch(self, name: str, value: int) -> None:

@@ -110,7 +110,8 @@ class Envelope_App(unittest.TestCase):
         self.check_error(call(e.app, "GET", "/v1/catalogue", []), 404, "unavailable", secret_values=[b"catalogue"])
         self.check_error(call(e.app, "GET", "/v1/session", [], query=b"x=1"), 404, "unavailable")
         self.check_error(call(e.app, "GET", "/" + "a" * 2100, []), 400, "invalid_request")
-        self.check_error(call(e.app, "POST", "/v1/session/end", [(b"cookie", b"__Host-dpt-session=nosuchsecret")]),
+        self.check_error(call(e.app, "POST", "/v1/session/end", [(b"cookie", b"__Host-dpt-session=nosuchsecret"),
+                                                       (b"origin", R.ORIGIN.encode())]),
                          401, "authentication_required", secret_values=[b"nosuchsecret"])
         self.check_error(call(e.app, "GET", "/v1/session", [(b"content-encoding", b"gzip")]), 400, "invalid_request")
         self.check_error(call(e.app, "GET", "/v1/auth/start/en", R.start_headers()), 405, "invalid_request", allow=b"POST")
@@ -183,7 +184,7 @@ class SuccessBodies_Closed(unittest.TestCase):
         ck = [(b"cookie", b"__Host-dpt-session=" + secret.encode())]
         st, _, body = R.call(e.app, "GET", "/v1/session", ck)
         self.assertEqual((st, json.loads(body)), (200, {"schema": SCHEMA_STATUS, "active": True}))
-        st, _, body = R.call(e.app, "POST", "/v1/session/end", ck)
+        st, _, body = R.call(e.app, "POST", "/v1/session/end", ck + [(b"origin", R.ORIGIN.encode())])
         self.assertEqual((st, json.loads(body)), (200, {"schema": SCHEMA_END, "ended": True}))
 
 

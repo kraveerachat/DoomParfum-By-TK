@@ -52,6 +52,15 @@ installed = sorted(f"{d.metadata['Name'].lower()}=={d.version}" for d in md.dist
 test_only = [d for d in installed if re.match(r"(pytest|hypothesis|coverage|mock|responses|freezegun)==", d)]
 check("no_test_dependency", not test_only, test_only)
 result["installed"] = installed
+LOCK = "/probe/requirements.lock"   # S4 (review R3): mounted read-only from the reviewed checkout when given
+if os.path.exists(LOCK):
+    pins = sorted(f"{n.lower().replace('_', '-')}=={v}" for n, v in
+                  re.findall(r"^([A-Za-z0-9_.-]+)==([^ \\\n]+)", open(LOCK, encoding="utf-8").read(), re.M))
+    norm = sorted(x.replace("_", "-") for x in installed)
+    check("installed_equals_lock", norm == pins, {"missing": sorted(set(pins) - set(norm)),
+                                                  "unexpected": sorted(set(norm) - set(pins))})
+else:
+    result["installed_equals_lock"] = {"ok": None, "detail": "lock not mounted"}
 st = os.stat("/sbin/ldconfig")
 check("ldconfig_root_owned_not_writable", st.st_uid == 0 and not st.st_mode & (stat.S_IWGRP | stat.S_IWOTH), oct(st.st_mode))
 check("no_toolchain", not any(shutil.which(t) for t in ("gcc", "cc", "ld", "objdump")))

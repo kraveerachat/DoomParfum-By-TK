@@ -57,6 +57,62 @@ SELECT coalesce(array_agg(r.rolname::text ORDER BY r.rolname), '{}')
   JOIN pg_catalog.pg_roles g ON g.oid = m.roleid WHERE g.rolname = %(group)s"""
 _PRINCIPAL_SQL = "SELECT dpt_guard.principal_id()::text"
 
+# Start-up G1 self-check (U03 r7 §7.4 last sentence, §7.6 "the start-up self-check repeats M1 to M7"; S4, review
+# R1). Read-only catalog and privilege-function queries run as the LOGIN itself on the bootstrap verification
+# connection, before promotion; the LOGIN needs no additional privilege (M10: catalogs are readable through
+# PUBLIC). Each query returns one boolean row: true = the row holds. M11 (ownership) is checked as well, because
+# an owned object would bypass every ACL row.
+_SYSTEM_NS = "('pg_catalog','information_schema')"
+_PERSISTENT_NS = ("n.nspname NOT LIKE 'pg\\_temp\\_%%' AND n.nspname NOT LIKE 'pg\\_toast\\_temp\\_%%'"
+                  " AND n.nspname <> 'pg_toast'")
+G1_CHECKS = (
+    ("M1", """
+SELECT r.rolconnlimit >= 0 AND NOT g.rolcanlogin AND NOT g.rolsuper AND NOT g.rolbypassrls AND NOT g.rolcreatedb
+       AND NOT g.rolcreaterole AND NOT g.rolreplication
+  FROM pg_catalog.pg_roles r, pg_catalog.pg_roles g WHERE r.rolname = session_user AND g.rolname = %(group)s"""),
+    ("M2", """
+SELECT NOT EXISTS (SELECT FROM pg_catalog.pg_auth_members m JOIN pg_catalog.pg_roles g ON g.oid = m.member
+                    WHERE g.rolname = %(group)s)
+   AND NOT EXISTS (SELECT FROM pg_catalog.pg_database d JOIN pg_catalog.pg_roles r ON r.oid = d.datdba
+                    WHERE r.rolname IN (session_user, %(group)s))"""),
+    ("M3", """
+SELECT pg_catalog.has_database_privilege(pg_catalog.current_database(), 'CONNECT')
+   AND NOT pg_catalog.has_database_privilege(pg_catalog.current_database(), 'CREATE')"""),
+    ("M4", """
+SELECT NOT EXISTS (SELECT FROM pg_catalog.pg_namespace n WHERE """ + _PERSISTENT_NS + """
+                      AND pg_catalog.has_schema_privilege(n.oid, 'CREATE'))
+   AND NOT EXISTS (SELECT FROM pg_catalog.pg_namespace n WHERE n.nspname IN ('dpt', 'dpt_public', 'dpt_ops')
+                      AND pg_catalog.has_schema_privilege(n.oid, 'USAGE'))
+   AND EXISTS (SELECT FROM pg_catalog.pg_namespace n WHERE n.nspname = 'dpt_guard'
+                  AND pg_catalog.has_schema_privilege(n.oid, 'USAGE'))"""),
+    ("M5", """
+SELECT NOT EXISTS (
+  SELECT FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+   WHERE n.nspname NOT IN """ + _SYSTEM_NS + """ AND n.nspname NOT LIKE 'pg\\_%%'
+     AND c.relkind IN ('r', 'p', 'v', 'm', 'f', 'S')
+     AND CASE WHEN c.relkind = 'S' THEN pg_catalog.has_sequence_privilege(c.oid, 'USAGE, SELECT, UPDATE')
+              ELSE pg_catalog.has_table_privilege(c.oid,
+                       'SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER')
+                   OR pg_catalog.has_any_column_privilege(c.oid, 'SELECT, INSERT, UPDATE, REFERENCES') END)"""),
+    ("M6", """
+SELECT coalesce(array_agg(p.oid::pg_catalog.regprocedure::text ORDER BY 1), '{}') = '{dpt_guard.principal_id()}'
+  FROM pg_catalog.pg_proc p JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+ WHERE n.nspname = 'dpt_guard' AND pg_catalog.has_function_privilege(p.oid, 'EXECUTE')"""),
+    ("M7", """
+SELECT coalesce(array_agg(p.oid::pg_catalog.regprocedure::text ORDER BY 1), '{}') = '{dpt_guard.principal_id()}'
+   AND bool_and(EXISTS (SELECT FROM pg_catalog.unnest(p.proconfig) s WHERE s LIKE 'search\\_path=%%'))
+  FROM pg_catalog.pg_proc p
+ WHERE p.prosecdef AND pg_catalog.has_function_privilege(p.oid, 'EXECUTE')"""),
+    ("M11", """
+SELECT NOT EXISTS (SELECT FROM pg_catalog.pg_roles r WHERE r.rolname IN (session_user, %(group)s) AND (
+          EXISTS (SELECT FROM pg_catalog.pg_class WHERE relowner = r.oid)
+       OR EXISTS (SELECT FROM pg_catalog.pg_proc WHERE proowner = r.oid)
+       OR EXISTS (SELECT FROM pg_catalog.pg_namespace WHERE nspowner = r.oid)
+       OR EXISTS (SELECT FROM pg_catalog.pg_type WHERE typowner = r.oid)
+       OR EXISTS (SELECT FROM pg_catalog.pg_largeobject_metadata WHERE lomowner = r.oid)
+       OR EXISTS (SELECT FROM pg_catalog.pg_publication WHERE pubowner = r.oid)))"""),
+)
+
 
 class AdmissionRefused(Exception):
     """Internal only (reason codes are for tests and the T2 operator); the public result is fixed."""
@@ -66,17 +122,32 @@ class AdmissionRefused(Exception):
         self.reason = reason
 
 
+def _now_ms() -> int:
+    return time.monotonic_ns() // 1_000_000
+
+
 @dataclass
 class DbLease:
+    """§5A lease tracking: physical-connection identity (backend PID, operator correlation only), the four
+    disposition facts and their times. A state is recorded only when it was actually observed (S4, review R1):
+    CANCEL_ACKED only when the running operation ended within the acknowledgement bound after the request;
+    CLOSED only when the client close completed; anything else is DISCARDED."""
     login: str
     state: str = OPEN
-    history: list = field(default_factory=lambda: [OPEN])
+    history: list = field(default_factory=lambda: [(OPEN, _now_ms())])
+    lease_id: str | None = None
+    backend_pid: int | None = None
+    cancel_outcome: str | None = None   # how the operation ended after the cancel request (tests, operator)
 
     def move(self, state: str) -> None:
         if self.state in (CLOSED, DISCARDED):
             return  # terminal
         self.state = state
-        self.history.append(state)
+        self.history.append((state, _now_ms()))
+
+    @property
+    def states(self) -> list:
+        return [s for s, _ in self.history]
 
 
 class Broker:
@@ -93,6 +164,9 @@ class Broker:
         self.last_statement_timeout_ms = None  # the SET LOCAL value of the last run (tests, D4)
         self.stopped: set = set()
         self.refusals: list = []  # (login, reason) for tests and the operator; never in a response
+        self.leases: list = []    # every DbLease opened (tests, operator correlation); bounded below
+        self.late_rejected = 0    # operation results that reached the acceptance step at or after the deadline
+        self._running: dict = {}  # authority lease id -> the asyncio task running its database work
 
     # -- connection -------------------------------------------------------------------------------------
     def _conninfo(self, snap) -> dict:
@@ -106,45 +180,78 @@ class Broker:
                              f"-c statement_timeout={self.statement_ms} -c lock_timeout={self.lock_ms} "
                              f"-c idle_in_transaction_session_timeout={self.idle_tx_ms}"))
 
-    async def _acquire(self, snap):
-        """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out."""
-        task = asyncio.ensure_future(psycopg.AsyncConnection.connect(autocommit=False, **self._conninfo(snap)))
-        done, _ = await asyncio.wait({task}, timeout=self.acquire_ms / 1000)
-        if task in done:
-            return task.result()  # raises psycopg.OperationalError on refusal
+    async def _drain_connect(self, task) -> None:
+        """A connection attempt that is abandoned (timeout or external cancellation) is cancelled and, if it
+        completed anyway, its connection is closed: nothing half-open survives."""
         task.cancel()
+        conn = None
         try:
-            conn = await task
-        except BaseException:  # noqa: BLE001 - cancelled or failed: nothing to keep
+            conn = await asyncio.wait_for(task, self.cancel_ack_ms / 1000)
+        except BaseException:  # noqa: BLE001 - cancelled, failed or still pending after the bound: nothing to keep
             conn = None
         if conn is not None:
-            await conn.close()
+            try:
+                await asyncio.wait_for(conn.close(), self.cancel_ack_ms / 1000)
+            except BaseException:  # noqa: BLE001
+                pass
+
+    async def _acquire(self, snap):
+        """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out, also when the
+        caller is cancelled while waiting (S4, review R1)."""
+        task = asyncio.ensure_future(psycopg.AsyncConnection.connect(autocommit=False, **self._conninfo(snap)))
+        try:
+            done, _ = await asyncio.wait({task}, timeout=self.acquire_ms / 1000)
+        except asyncio.CancelledError:
+            await asyncio.shield(self._drain_connect(task))
+            raise
+        if task in done:
+            return task.result()  # raises psycopg.OperationalError on refusal
+        await asyncio.shield(self._drain_connect(task))
         raise TimeoutError("acquisition")
 
     async def open(self, snap, *, bootstrap: bool = False):
-        """Open, begin READ ONLY, run the checks. Returns (connection, DbLease). Never runs an operation."""
+        """Open, begin READ ONLY, run the checks. Returns (connection, DbLease). Never runs an operation.
+
+        Snapshot currency (S4, review R1): an ordinary connection is admitted only for the manager's CURRENT
+        VERIFIED snapshot, checked before acquisition and again after the asynchronous acquisition and checks;
+        a snapshot replaced or cleared in between (reload, refusal, disable) is SUPERSEDED and refused."""
         if snap is None or (snap.login, snap.load_seq) in self.stopped:
             raise SafeError("temporarily_unavailable")
         if not bootstrap and snap.state != "VERIFIED":
             raise SafeError("temporarily_unavailable")
         try:
             conn = await self._acquire(snap)
+        except asyncio.CancelledError:
+            raise
         except Exception:  # noqa: BLE001 - any acquisition failure is the same fixed failure
             raise SafeError("temporarily_unavailable") from None
         lease = DbLease(snap.login)
         try:
+            lease.backend_pid = conn.info.backend_pid
+        except Exception:  # noqa: BLE001
+            lease.backend_pid = None
+        self.leases.append(lease)
+        del self.leases[:-256]
+        try:
             await conn.set_isolation_level(psycopg.IsolationLevel.READ_COMMITTED)
             await conn.set_read_only(True)
             await self._checks(conn, snap, bootstrap=bootstrap)
+            if bootstrap:
+                await self._g1_startup(conn)
+            if not bootstrap and snap.state != "VERIFIED":
+                raise _Superseded()
         except AdmissionRefused as exc:
             self.refusals.append((snap.login, exc.reason))
             self.stopped.add((snap.login, snap.load_seq))  # cleared only by an operator reload (new load_seq)
             if self.on_refusal is not None:
-                self.on_refusal(snap.login)  # ActivationManager.stop_connections
-            await self.discard(conn, lease)
+                self.on_refusal(snap.login)  # Authority.stop_binding (runtime wiring)
+            await asyncio.shield(self.discard(conn, lease))
             raise SafeError("temporarily_unavailable") from None
-        except BaseException:  # noqa: BLE001 - any other failure: discard, fail closed, no detail
-            await self.discard(conn, lease)
+        except asyncio.CancelledError:
+            await asyncio.shield(self.discard(conn, lease))
+            raise
+        except BaseException:  # noqa: BLE001 - any other failure (incl. a superseded snapshot): discard, no detail
+            await asyncio.shield(self.discard(conn, lease))
             raise SafeError("temporarily_unavailable") from None
         return conn, lease
 
@@ -186,70 +293,127 @@ class Broker:
         if not bootstrap and snap.state != "VERIFIED":  # ordinary checks only
             raise AdmissionRefused("snapshot")
 
+    async def _g1_startup(self, conn) -> None:
+        """M1 to M7 (+ M11) on the bootstrap verification connection; any row that does not hold refuses the
+        bootstrap (the binding is disabled and its connections stopped)."""
+        cur = conn.cursor()
+        for row_id, query in G1_CHECKS:
+            await cur.execute(query, {"group": self.cfg.group_role})
+            got = await cur.fetchone()
+            if got is None or got[0] is not True:
+                raise AdmissionRefused("g1_" + row_id)
+
     # -- operation, cancellation, discard ---------------------------------------------------------------
-    async def run(self, snap, operation, *, timeout_ms: int | None = None, deadline_ms: int | None = None):
+    async def run(self, snap, operation, *, timeout_ms: int | None = None, deadline_ms: int | None = None,
+                  lease=None):
         """Admit, run `operation(conn)` before the request deadline, then discard. No late result is ever
-        returned. The deadline is absolute (monotonic ms) and never later than start + 5000 ms; acquisition
-        and the admission checks count against it."""
-        start = time.monotonic_ns() // 1_000_000
+        returned: a result is accepted only in a step with now < deadline, strictly (S4, review R1). The
+        deadline is absolute (monotonic ms) and never later than start + 5000 ms; acquisition and the admission
+        checks count against it. `lease` (an authority Lease) registers this run for `cancel_leases`. An
+        external cancellation (revocation, disconnect, request cancellation) cancels the operation, records its
+        actual disposition, closes or discards the connection, and then propagates."""
+        start = _now_ms()
         limit = start + REQUEST_DEADLINE_MS
         deadline = min(limit, deadline_ms if deadline_ms is not None else start + (timeout_ms or REQUEST_DEADLINE_MS))
-        conn, lease = await self.open(snap)
+        key = getattr(lease, "id", None)
+        if key is not None:
+            self._running[key] = asyncio.current_task()
         try:
-            remaining = deadline - time.monotonic_ns() // 1_000_000
-            if remaining <= 0:
-                raise SafeError("temporarily_unavailable")
-            stmt_ms = max(1, min(self.statement_ms, remaining))  # capped by the remaining deadline (D4)
+            conn, db = await self.open(snap)
+            db.lease_id = key
+            task = None
             try:
-                await conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}")
-            except Exception:  # noqa: BLE001
-                raise SafeError("temporarily_unavailable") from None
-            self.last_statement_timeout_ms = int(stmt_ms)
-            task = asyncio.ensure_future(operation(conn))
-            done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - time.monotonic_ns() // 1_000_000) / 1000))
-            if task in done:
+                remaining = deadline - _now_ms()
+                if remaining <= 0:
+                    raise SafeError("temporarily_unavailable")
+                stmt_ms = max(1, min(self.statement_ms, remaining))  # capped by the remaining deadline (D4)
                 try:
-                    return task.result()
-                except Exception:  # noqa: BLE001 - operation failure: fixed failure, no detail
+                    await conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}")
+                except asyncio.CancelledError:
+                    raise
+                except Exception:  # noqa: BLE001
                     raise SafeError("temporarily_unavailable") from None
-            await self.cancel(conn, lease, task)
-            if task.done() and not task.cancelled():
-                task.exception()  # retrieved and discarded: the late outcome is never returned
-            if not task.done():
-                task.cancel()
-                try:
-                    await asyncio.wait_for(task, self.cancel_ack_ms / 1000)
-                except BaseException:  # noqa: BLE001 - late result discarded
-                    pass
-            raise SafeError("temporarily_unavailable")  # never the late result
+                self.last_statement_timeout_ms = int(stmt_ms)
+                task = asyncio.ensure_future(operation(conn))
+                done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - _now_ms()) / 1000))
+                if task in done:
+                    if _now_ms() >= deadline:              # completed, but the acceptance step is too late
+                        self.late_rejected += 1
+                        if not task.cancelled():
+                            task.exception()               # retrieved and discarded
+                        raise SafeError("temporarily_unavailable")
+                    try:
+                        return task.result()
+                    except Exception:  # noqa: BLE001 - operation failure: fixed failure, no detail
+                        raise SafeError("temporarily_unavailable") from None
+                await asyncio.shield(self.cancel(conn, db, task))
+                raise SafeError("temporarily_unavailable")  # never the late result
+            except asyncio.CancelledError:
+                if task is not None and not task.done():
+                    await asyncio.shield(self.cancel(conn, db, task))
+                raise
+            finally:
+                await asyncio.shield(self.discard(conn, db))
         finally:
-            await self.discard(conn, lease)
+            if key is not None and self._running.get(key) is asyncio.current_task():
+                del self._running[key]
+
+    def cancel_leases(self, leases) -> None:
+        """Revocation hook (Authority.on_revoked; U03 r7 §5A R3, SUS-1 r8 LO-02 (2), LO-03): cancel the
+        database work of each affected lease. Synchronous: it only schedules the cancellation, whose handling
+        in `run` performs cancel_safe (≤ 1000 ms) and the close/discard."""
+        for lease in leases:
+            task = self._running.get(getattr(lease, "id", None))
+            if task is not None and not task.done():
+                task.cancel()
 
     async def cancel(self, conn, lease: DbLease, task) -> None:
-        """Acknowledged = the running operation actually ended within cancel_ack_ms of the request.
-        psycopg's cancel_safe() swallows its own timeout, so its return proves nothing by itself."""
-        lease.move(CANCEL_REQUESTED)
+        """CANCEL_REQUESTED when cancel_safe is sent; CANCEL_ACKED only if the running operation actually ended
+        within cancel_ack_ms of the request, judged by the time the task ended (a done-callback), not by when
+        this coroutine looks (psycopg's cancel_safe() swallows its own timeout, so its return proves nothing by
+        itself); otherwise the connection is DISCARDED. The way the operation ended is recorded
+        (`cancel_outcome`)."""
         loop = asyncio.get_running_loop()
+        ended_at: list = []
+        if task.done():
+            ended_at.append(loop.time())
+        else:
+            task.add_done_callback(lambda _t: ended_at.append(loop.time()))
+        lease.move(CANCEL_REQUESTED)
         end = loop.time() + self.cancel_ack_ms / 1000
         try:
             await asyncio.wait_for(conn.cancel_safe(timeout=self.cancel_ack_ms / 1000), self.cancel_ack_ms / 1000)
         except BaseException:  # noqa: BLE001 - the request itself failed or timed out
             pass
         remaining = end - loop.time()
-        if remaining > 0:
-            done, _ = await asyncio.wait({task}, timeout=remaining)
-            if task in done:
-                lease.move(CANCEL_ACKED)
-                return
+        if remaining > 0 and not task.done():
+            await asyncio.wait({task}, timeout=remaining)
+        await asyncio.sleep(0)                             # let a just-finished task's done-callback run
+        if task.done() and ended_at and ended_at[0] <= end:   # ended WITHIN the acknowledgement bound
+            if task.cancelled():
+                lease.cancel_outcome = "task_cancelled"
+            elif task.exception() is not None:
+                exc = task.exception()
+                lease.cancel_outcome = ("query_canceled" if getattr(exc, "sqlstate", None) == "57014"
+                                        else "error:" + type(exc).__name__)
+            else:
+                lease.cancel_outcome = "completed_late"    # ended, result discarded
+            lease.move(CANCEL_ACKED)
+            return
+        lease.cancel_outcome = "unacknowledged" if not task.done() else "ended_after_bound"
+        task.cancel()                                      # stop awaiting it; the connection is discarded
         lease.move(DISCARDED)
 
     async def discard(self, conn, lease: DbLease) -> None:
-        """Never reused: close (Terminate) within the bound; on timeout the object is dropped."""
+        """Never reused: close (Terminate) within the bound. CLOSED only when the close completed and the
+        connection reports closed; on a timeout or error the object is dropped and the lease is DISCARDED."""
+        ok = False
         try:
             await asyncio.wait_for(conn.close(), self.cancel_ack_ms / 1000)
+            ok = bool(getattr(conn, "closed", False))
         except BaseException:  # noqa: BLE001
-            pass
-        lease.move(CLOSED)
+            ok = False
+        lease.move(CLOSED if ok else DISCARDED)
 
     # -- bootstrap verification (§5A currency fence item 5) --------------------------------------------
     async def bootstrap_verify(self, manager) -> bool:
@@ -264,3 +428,7 @@ class Broker:
         except SafeError:
             ok = False
         return manager.promote(snap.load_seq, ok)
+
+
+class _Superseded(Exception):
+    """The snapshot was replaced or cleared during the asynchronous admission (not a server refusal)."""

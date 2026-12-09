@@ -31,6 +31,11 @@ HOST = "idp.test"
 MEASUREMENTS: list = []
 
 
+def _rel_ms(ns, ref_ms):
+    """Observation time in ms relative to ref_ms; None when the observation does not exist."""
+    return None if ns is None else round(ns / 1e6 - ref_ms, 3)
+
+
 def now_ms() -> int:
     return time.monotonic_ns() // 1_000_000
 
@@ -303,6 +308,129 @@ class H1Demonstration(unittest.TestCase):
         self.assertEqual(outcomes["D_plus_1ms"]["result"], ("rejected", "deadline"))
         self.assertEqual([o["late_rejected"] for o in outcomes.values()], [0, 1, 1])
         self.assertTrue(all(o["slots_free_after"] == 2 for o in outcomes.values()))
+
+    # ---- S4 (independent review R7) -------------------------------------------------------------------
+    async def _await_free(self, bc, want: int, limit_s: float = 5.0) -> int:
+        t0 = now_ms()
+        while bc.free_slots != want and now_ms() - t0 < limit_s * 1000:
+            await asyncio.sleep(0.002)
+        return now_ms()
+
+    def test_60_stalled_send_bounded_by_D(self):
+        """H1-3: a send that blocks (the peer never reads; TLS established) gets only the remaining time, so the
+        worker ends at D + one operation; the result is never accepted; the slot returns after the thread has
+        exited, within the 250 ms containment bound (cleanup only, no acceptance grace)."""
+        body = b"x" * (64 * 1024 * 1024)
+        with FaultServer(self.cert, self.key, "stall_read", hold_s=8.0) as srv:
+            bc = self.client(srv.port)
+
+            async def go():
+                deadline = now_ms() + D_MS
+                reason = None
+                try:
+                    await bc.fetch("POST", f"https://{HOST}:{srv.port}/token", deadline_ms=deadline, body=body,
+                                   headers={"Content-Type": "application/x-www-form-urlencoded"})
+                except BackChannelError as exc:
+                    reason = exc.reason
+                returned = now_ms()
+                freed = await self._await_free(bc, 2)
+                return deadline, reason, returned, freed
+            deadline, reason, returned, freed = asyncio.run(go())
+        obs = bc.observations[-1]
+        rec = {"case": "stalled_send", "reason": reason, "coroutine_return_minus_D_ms": returned - deadline,
+               "thread_return_minus_D_ms": round(obs["thread_end_ns"] / 1e6 - deadline, 3),
+               "thread_exit_minus_D_ms": _rel_ms(obs.get("thread_exit_ns"), deadline),
+               "slot_free_minus_D_ms": freed - deadline, "slots_free_after": bc.free_slots}
+        MEASUREMENTS.append(rec)
+        self.assertEqual(reason, "deadline", rec)
+        self.assertLessEqual(returned - deadline, COROUTINE_SLACK_MS, rec)
+        self.assertEqual(bc.free_slots, 2, rec)
+        self.assertEqual(bc.late_rejected, 0, rec)
+        self.assertIsNotNone(obs.get("thread_exit_ns"), rec)           # the slot release is tied to thread exit
+        self.assertLessEqual(obs["thread_exit_ns"] / 1e6 - deadline, THREAD_GRANULARITY_MS, rec)
+
+    def test_61_thread_start_failure_restores_slot(self):
+        """A worker that cannot be started gives its slot back at once and the call fails fast."""
+        with FaultServer(self.cert, self.key, "ok") as srv:
+            bc = self.client(srv.port)
+            with mock.patch.object(bcmod.threading.Thread, "start", side_effect=RuntimeError("can't start new thread")):
+                with self.assertRaises(BackChannelError) as cm:
+                    asyncio.run(bc.fetch("GET", f"https://{HOST}:{srv.port}/x", deadline_ms=now_ms() + D_MS))
+            self.assertEqual(cm.exception.reason, "no_worker")
+            self.assertEqual((bc.free_slots, bc.start_failures), (2, 1))
+
+            async def after():
+                r = await bc.fetch("GET", f"https://{HOST}:{srv.port}/x", deadline_ms=now_ms() + D_MS)
+                await self._await_free(bc, 2)
+                return r.status
+            self.assertEqual(asyncio.run(after()), 200)            # the restored slot is really usable
+        MEASUREMENTS.append({"case": "thread_start_failure", "slots_after": bc.free_slots,
+                             "start_failures": bc.start_failures})
+
+    def test_62_two_workers_stalled_cleanup(self):
+        """Both workers blocked in a send at the same time: both end by D + one operation, both slots return
+        after their threads exit, within the containment bound."""
+        body = b"x" * (64 * 1024 * 1024)
+        with FaultServer(self.cert, self.key, "stall_read", hold_s=8.0) as srv:
+            bc = self.client(srv.port)
+
+            async def go():
+                deadline = now_ms() + D_MS
+
+                async def one(path):
+                    try:
+                        await bc.fetch("POST", f"https://{HOST}:{srv.port}/{path}", deadline_ms=deadline, body=body)
+                    except BackChannelError as exc:
+                        return exc.reason
+                    return "accepted"
+                reasons = await asyncio.gather(one("a"), one("b"))
+                returned = now_ms()
+                freed = await self._await_free(bc, 2)
+                return deadline, reasons, returned, freed
+            deadline, reasons, returned, freed = asyncio.run(go())
+        obs = list(bc.observations)[-2:]
+        rec = {"case": "two_workers_stalled", "reasons": reasons, "coroutines_return_minus_D_ms": returned - deadline,
+               "threads_exit_minus_D_ms": [_rel_ms(o.get("thread_exit_ns"), deadline) for o in obs],
+               "slots_free_minus_D_ms": freed - deadline, "slots_free_after": bc.free_slots}
+        MEASUREMENTS.append(rec)
+        self.assertEqual(reasons, ["deadline", "deadline"], rec)
+        self.assertLessEqual(returned - deadline, COROUTINE_SLACK_MS, rec)
+        self.assertEqual(bc.free_slots, 2, rec)
+        for o in obs:
+            self.assertIsNotNone(o.get("thread_exit_ns"), rec)
+            self.assertLessEqual(o["thread_exit_ns"] / 1e6 - deadline, THREAD_GRANULARITY_MS, rec)
+
+    def test_63_slot_held_until_actual_thread_exit(self):
+        """BC-4 exactness: the outcome is posted just before the worker returns; a worker that is still alive
+        after posting keeps its slot until it has really exited (is_alive() False)."""
+        linger_s = 0.2
+
+        class LingeringThread(bcmod.threading.Thread):
+            def run(self):
+                super().run()
+                time.sleep(linger_s)                                # alive after the outcome was posted
+
+        with FaultServer(self.cert, self.key, "ok") as srv:
+            bc = self.client(srv.port, workers=1)
+
+            async def go():
+                with mock.patch.object(bcmod.threading, "Thread", LingeringThread):
+                    r = await bc.fetch("GET", f"https://{HOST}:{srv.port}/x", deadline_ms=now_ms() + D_MS)
+                got = now_ms()
+                held = bc.free_slots
+                freed = await self._await_free(bc, 1)
+                return r.status, held, freed - got
+            status, held_after_result, freed_after_ms = asyncio.run(go())
+        obs = bc.observations[-1]
+        rec = {"case": "slot_until_exit", "status": status, "slots_right_after_result": held_after_result,
+               "slot_free_after_result_ms": freed_after_ms,
+               "exit_minus_post_ms": _rel_ms(obs.get("thread_exit_ns"), obs["thread_end_ns"] / 1e6)}
+        MEASUREMENTS.append(rec)
+        self.assertEqual(status, 200)
+        self.assertEqual(held_after_result, 0, rec)                 # still held: the thread has not exited
+        self.assertGreaterEqual(freed_after_ms, linger_s * 1000 * 0.75, rec)
+        self.assertIsNotNone(obs.get("thread_exit_ns"), rec)
+        self.assertGreaterEqual(obs["thread_exit_ns"] - obs["thread_end_ns"], int(linger_s * 1e9 * 0.75), rec)
 
 
 if __name__ == "__main__":

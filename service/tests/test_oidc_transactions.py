@@ -233,7 +233,9 @@ class Callback_Rows(unittest.TestCase):
         q = e.query(r.location)
         e.clock.advance(O.LIFETIME_MS)
         res = e.callback(h, q)
-        self.assertEqual(res.row, "T14")                            # created + 300 s: expired and purged first
+        # S4 (review R2): the record is looked up before any purge, so at created + 300 s the matched live
+        # record is made EXPIRED (T8) and classified as a tombstone (T9); the purge (T13) follows in the step.
+        self.assertEqual(res.row, "T9")
         self.assertEqual(e.tx.rows["T8"], 1)
         self.assertEqual(e.tx.rows["T13"], 1)
         e2 = Env()

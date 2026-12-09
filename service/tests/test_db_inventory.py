@@ -112,6 +112,16 @@ class T46_Inventory(unittest.TestCase):
             self.fail("no committed candidate: copy the generated evidence into tests/allowlists/ for review")
         committed = json.loads(CANDIDATE.read_text("utf-8"))
         self.assertEqual(committed["binding"]["server_version_num"], self.bind["server_version_num"])
+        if committed["binding"]["migrations"] != self.bind["migrations"]:
+            # S4: the S3 candidate is preserved unchanged but is bound to the superseded 009 (review R1 changed
+            # 009). Its binding no longer matches, so it cannot be compared; the successor comparator is
+            # test_db_t46_s4. Only the 009 row may differ; anything else is a failure.
+            old, new = dict(committed["binding"]["migrations"]), dict(self.bind["migrations"])
+            changed = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
+            evidence("t46_comparison.json", {"candidate_sha256": committed["content_sha256"],
+                                             "binding_superseded": changed})
+            self.assertEqual([k[:3] for k in changed], ["009"])
+            self.skipTest("S3 candidate bound to the superseded 009; compared by the S4 successor (test_db_t46_s4)")
         self.assertEqual(committed["binding"]["migrations"], self.bind["migrations"])
         if self.bind["database_image"] != "NOT PROVIDED":
             self.assertEqual(committed["binding"]["database_image"], self.bind["database_image"])

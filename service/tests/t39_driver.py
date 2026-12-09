@@ -60,17 +60,32 @@ cases = [('GET', '/v1/session', {'Cookie': CK}, None),
                                         'Content-Type': 'application/x-www-form-urlencoded'}, b'return=home&intent=sign_in'),
          ('GET', '/v1/auth/start/en', {}, None), ('POST', '/v1/auth/callback', {}, None),
          ('GET', '/' + 'a' * 3000, {}, None), ('GET', '/v1/catalogue', {'Cookie': CK}, None)]
+# S4 (review R6/T39): negative paths, each with the status the contract requires (None: recorded only).
+cases = [c + (None,) for c in cases]
+cases[5] = cases[5][:4] + ((405, 'POST'),)
+cases[6] = cases[6][:4] + ((405, 'GET'),)
+cases += [('POST', '/v1/session/end', {'Cookie': CK, 'Origin': 'https://evil.test'}, None, (400, None)),
+          ('POST', '/v1/session/end', {'Cookie': CK}, None, (400, None)),
+          ('HEAD', '/v1/session', {}, None, (404, None)),
+          ('GET', '/v1/session/', {}, None, (404, None)),
+          ('GET', '/v1/%73ession', {}, None, (404, None)),
+          ('DELETE', '/v1/auth/callback', {}, None, (405, 'GET')),
+          ('PUT', '/v1/auth/start/th', {}, None, (405, 'POST')),
+          ('GET', '/v1/session', {'Content-Type': 'text/plain'}, b'abc', (400, None)),
+          ('GET', '/v1/session', {'Cookie': '__Host-dpt-session=' + 'S' * 5000}, None, None)]
 out = []
-for m, p, h, b in cases:
+for m, p, h, b, want in cases:
     req = urllib.request.Request(BASE + p, data=b, headers=h, method=m)
     class NoRedirect(urllib.request.HTTPRedirectHandler):
         def redirect_request(self, *a, **k):
             return None
     try:
         r = urllib.request.build_opener(NoRedirect).open(req, timeout=5)
-        out.append([m, p[:40], r.status])
+        status, allow = r.status, r.headers.get('Allow')
     except urllib.error.HTTPError as e:
-        out.append([m, p[:40], e.code])
+        status, allow = e.code, e.headers.get('Allow')
+    ok = None if want is None else (status == want[0] and allow == want[1])
+    out.append([m, p[:40], status, allow, ok])
 print(json.dumps(out))
 """
 
@@ -130,9 +145,11 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
                               for ln in lines if ln.startswith("{")) and all(ln.startswith("{") for ln in lines),
         "log_policy_matches": rec["log_config"] == LOG_POLICY,
         "statuses": [c[2] for c in rec["driven"]],
+        "expected_status_mismatches": [c for c in rec["driven"] if c[4] is False],
+        "asserted_cases": sum(1 for c in rec["driven"] if c[4] is not None),
     }
     ok = (not rec["checks"]["no_needle"] and rec["checks"]["only_dg1_lines"] and rec["checks"]["log_policy_matches"]
-          and rec["running"] and not rec["leftover_containers"])
+          and rec["running"] and not rec["leftover_containers"] and not rec["checks"]["expected_status_mismatches"])
     rec["result"] = "PASS" if ok else "FAIL"
     with open(os.path.join(evidence_dir, "t39_running_container.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1, sort_keys=True)

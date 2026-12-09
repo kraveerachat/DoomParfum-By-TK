@@ -1,23 +1,30 @@
 """DoomParfum read service — the U03 HTTP surface only (U03 r7 §2: two authentication operations, session
 end and a session-status check that returns no private data).
 
-Routes (S2): GET /v1/session, POST /v1/session/end, and — when an OIDC configuration is present — the sign-in
-start POST /v1/auth/start/{en,th} and the callback GET /v1/auth/callback (SUS-1 r8 §4A AT-01 to AT-20, §4B
-PV-01 to PV-27). No data route exists in U03 (U05, U06).
+Routes: GET /v1/session, POST /v1/session/end, and — when an OIDC configuration is present — the sign-in start
+POST /v1/auth/start/{en,th} and the callback GET /v1/auth/callback (SUS-1 r8 §4A AT-01 to AT-20, §4B PV-01 to
+PV-27). No data route exists in U03 (U05, U06).
 
-Request admission (U03 r7 §6, owned by U03): request target ≤ 2048 B, header block ≤ 16384 B, cookies ≤ 4096 B,
-all rejected before any work; no compressed or chunked body; a body only on the start route (AT-14:
-urlencoded, ≤ 256 B); the start and callback paths answer every other method with a fixed 405 and an `Allow`
-header naming only the permitted method (AT-04) before any lookup; the other paths keep the S1 fixed 404.
+Routing (S4, review R2): every route is a FastAPI path operation (`APIRoute`, exactly the declared method; no
+implicit HEAD or OPTIONS). The `U03Service` layer in front of FastAPI only applies the request-size admission of
+U03 r7 §6 (target ≤ 2048 B, header block ≤ 16384 B, cookies ≤ 4096 B, no compressed or chunked body), which is
+decided before any routing or work. Method rejection happens in the router, before the endpoint runs (AT-04):
+on the start and callback paths a wrong method gets `405` with an `Allow` header naming only the permitted
+method; on the other paths it keeps the S1 fixed 404. The AT-04 `405` body stays the frozen `invalid_request`
+body exactly as in S3: the body/status policy for the method rejection is an open amendment item (Amendment A1
+r2, AT-04) and is NOT changed here.
+
 Public response ≤ 4096 B (error body ≤ 512 B); `Cache-Control: no-store`; `Referrer-Policy: no-referrer`
 (AT-07, AT-08, AT-15). Every failure body is the frozen `Post30SafeError.v1` exactly:
-{schema: "post30.error.v1", code, message, request_ref} with the fixed message of the code and a fresh
-22-character base64url `request_ref` (principal/errors.py); status by the frozen POST30-READ-1 mapping, except
-the AT-04 `405` (status fixed by AT-04; body `invalid_request`). Every callback failure is the same fixed 401
-`authentication_required` with no `Set-Cookie` (AT-08 cookie neutrality), including a budget refusal (T11);
-it never varies with the internal cause. The localized browser page of AT-07 / AT-08 belongs to the UI server.
+{schema: "post30.error.v1", code, message, request_ref} (principal/errors.py). Every admitted callback
+failure is the same fixed 401 `authentication_required` with no `Set-Cookie` (AT-08 cookie neutrality),
+including a budget refusal (T11); no claim of timing equivalence between causes is made.
 
-PROVISIONAL success bodies (S3; proposed for Owner review in Amendment A1, not accepted):
+Session end (S4, review R2; SUS-1 r8 LO-01, LO-02, SP-06): a same-origin mutation, refused before any state
+change unless `Origin` equals the canonical origin (a missing `Origin` is refused) and, where sent,
+`Sec-Fetch-Site` is `same-origin`. The acknowledgement carries the clearing `Set-Cookie` of the session cookie.
+
+PROVISIONAL success bodies (proposed in Amendment A1-3; Owner acceptance subject to the effective amendment):
   Post30SessionStatus.v1  {schema: "post30.session.status.v1", active: boolean}            GET /v1/session 200
   Post30SessionEnd.v1     {schema: "post30.session.end.v1", ended: true}                   POST /v1/session/end 200
   Post30SignInResult.v1   {schema: "post30.signin.result.v1", completed: true,
@@ -30,7 +37,9 @@ import asyncio
 import json
 import sys
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.responses import Response
 
 from service.principal.errors import MAX_ERROR_BYTES, STATUS, SafeError, error_body
 
@@ -42,13 +51,14 @@ START_BODY_MAX = 256
 # Provisional binding of the relayed session credential (the UI-server relay format is a SUS-1 / U07 item).
 SESSION_COOKIE = b"__Host-dpt-session"
 TXN_COOKIE = b"__Host-dpt-txn"
-ROUTES = {(b"GET", b"/v1/session"): "status", (b"POST", b"/v1/session/end"): "end"}
+SESSION_PATHS = (b"/v1/session", b"/v1/session/end")
 AUTH_PATHS = {b"/v1/auth/start/en": (b"POST", "en"), b"/v1/auth/start/th": (b"POST", "th"),
               b"/v1/auth/callback": (b"GET", None)}
 SCHEMA_STATUS = "post30.session.status.v1"     # PROVISIONAL (see module docstring)
 SCHEMA_END = "post30.session.end.v1"           # PROVISIONAL
 SCHEMA_SIGNIN = "post30.signin.result.v1"      # PROVISIONAL
 _BASE_HEADERS = [(b"cache-control", b"no-store"), (b"referrer-policy", b"no-referrer")]
+CLEAR_SESSION_COOKIE = SESSION_COOKIE + b"=; Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=0"
 
 
 class _Response:
@@ -56,6 +66,41 @@ class _Response:
 
     def __init__(self, status: int, payload=None, headers=()) -> None:
         self.status, self.payload, self.headers = status, payload, list(headers)
+
+
+class _Exact(Response):
+    """A response whose status, header list and body are exactly the ones rendered by `_render` (no header is
+    added or reordered by the framework)."""
+
+    def __init__(self, status: int, headers: list, body: bytes) -> None:  # noqa: D107 - no super().__init__
+        self.status_code = status
+        self.raw_headers = headers
+        self.body = body
+        self.background = None
+
+    async def __call__(self, scope, receive, send) -> None:
+        await send({"type": "http.response.start", "status": self.status_code, "headers": self.raw_headers})
+        await send({"type": "http.response.body", "body": self.body})
+
+
+def _render(resp: _Response) -> _Exact:
+    headers = list(_BASE_HEADERS)
+    body = b""
+    status = resp.status
+    route_headers = resp.headers
+    if resp.payload is not None:
+        body = json.dumps(resp.payload, separators=(",", ":")).encode()
+        if len(body) > (MAX_ERROR_BYTES if status >= 400 else RESPONSE_CAP):  # checked before the first byte
+            body = json.dumps(error_body("temporarily_unavailable"), separators=(",", ":")).encode()
+            status, route_headers = 503, []      # no Set-Cookie or other route header survives
+        headers.append((b"content-type", b"application/json"))
+    headers += route_headers
+    headers.append((b"content-length", str(len(body)).encode()))
+    return _Exact(status, headers, body)
+
+
+def _error(code: str, headers=()) -> _Exact:
+    return _render(_Response(STATUS[code], error_body(code), headers))
 
 
 def _cookie(cookie_values: list, name: bytes) -> str | None:
@@ -89,39 +134,49 @@ def _failure() -> _Response:
     return _Response(401, error_body("authentication_required"))
 
 
+def _raw_path(scope) -> bytes:
+    return scope.get("raw_path") or scope["path"].encode("utf-8")
+
+
 class U03Service:
-    """Pure ASGI callable in front of FastAPI. Everything is decided before any route work."""
+    """Pure ASGI layer in front of FastAPI: request-size admission before any routing or work, then the FastAPI
+    application, whose HTTP surface consists of APIRoute path operations only (AT-04)."""
 
     def __init__(self, authority, fastapi_app: FastAPI, *, auth=None, canonical_origin: str | None = None) -> None:
         self.authority = authority
-        self.fastapi_app = fastapi_app  # lifespan only; constructed with native telemetry disabled
+        self.fastapi_app = fastapi_app  # constructed with native telemetry disabled
         self.auth = auth                # AuthTransactions, or None when no OIDC configuration is mounted
         self.canonical_origin = canonical_origin.encode("ascii") if canonical_origin else None
+        _mount_routes(fastapi_app, self)
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.fastapi_app(scope, receive, send)
+        started = False
+
+        async def tracked_send(msg):
+            nonlocal started
+            if msg["type"] == "http.response.start":
+                started = True
+            await send(msg)
         try:
-            resp = await self._dispatch(scope, receive)
+            early = self._admit(scope)
         except SafeError as exc:
-            resp = _Response(STATUS[exc.code], exc.public_body())
-        headers = list(_BASE_HEADERS)
-        body = b""
-        if resp.payload is not None:
-            body = json.dumps(resp.payload, separators=(",", ":")).encode()
-            is_error = resp.status >= 400
-            if len(body) > (MAX_ERROR_BYTES if is_error else RESPONSE_CAP):  # checked before the first byte
-                body = json.dumps(error_body("temporarily_unavailable"), separators=(",", ":")).encode()
-                resp = _Response(503)  # no Set-Cookie or other route header survives
-            headers.append((b"content-type", b"application/json"))
-        headers += resp.headers
-        headers.append((b"content-length", str(len(body)).encode()))
-        await send({"type": "http.response.start", "status": resp.status, "headers": headers})
-        await send({"type": "http.response.body", "body": body})
+            early = _error(exc.code)
+        if early is not None:
+            return await early(scope, receive, tracked_send)
+        try:
+            await self.fastapi_app(scope, receive, tracked_send)
+        except Exception:  # noqa: BLE001 - an unexpected fault: the frozen 503 if nothing was sent yet
+            if not started:
+                await _error("temporarily_unavailable")(scope, receive, tracked_send)
 
     # ------------------------------------------------------------------------------------------ admission
     def _admit(self, scope):
-        target = scope.get("raw_path", scope["path"].encode()) + (b"?" + scope["query_string"] if scope.get("query_string") else b"")
+        """U03 r7 §6 size admission, before any routing (and so before the AT-04 method check and any lookup).
+        Returns an early response, or None to route."""
+        raw = _raw_path(scope)
+        target = raw + (b"?" + scope["query_string"] if scope.get("query_string") else b"")
         if len(target) > MAX_TARGET:
             raise SafeError("invalid_request")
         headers = scope["headers"]
@@ -133,45 +188,57 @@ class U03Service:
         for k, _v in headers:
             if k in (b"content-encoding", b"transfer-encoding"):
                 raise SafeError("invalid_request")
-        return headers, cookies
+        if raw != scope["path"].encode("utf-8"):
+            return _error("unavailable")  # only the literal route paths exist (no encoded variant)
+        auth_path = self.auth is not None and raw in AUTH_PATHS
+        if not auth_path:
+            clen = _single(headers, b"content-length")
+            if clen is not None and clen.strip() != b"0":
+                raise SafeError("invalid_request")  # these routes take no body
+        return None
 
-    async def _dispatch(self, scope, receive) -> _Response:
-        headers, cookies = self._admit(scope)
-        method, path = scope["method"].encode(), scope.get("raw_path", scope["path"].encode())
-        if self.auth is not None and path in AUTH_PATHS:
-            allowed, lang = AUTH_PATHS[path]
-            if method != allowed:                                       # AT-04: before any lookup
-                return _Response(405, error_body("invalid_request"), [(b"allow", allowed)])
-            if lang is not None:
-                return await self._start(scope, receive, headers, cookies, lang)
-            return await self._callback(scope, headers, cookies)
-        clen = _single(headers, b"content-length")
-        if clen is not None and clen.strip() != b"0":
-            raise SafeError("invalid_request")  # these routes take no body
-        route = ROUTES.get((method, scope["path"].encode()))
-        if route is None or scope.get("query_string"):
-            raise SafeError("unavailable")
-        secret = _session_from_cookies(cookies)
-        if route == "status":
-            return _Response(200, {"schema": SCHEMA_STATUS,
-                                   "active": bool(secret) and self.authority.session_status(secret)})
-        if not secret or not self.authority.end_session(secret):
-            raise SafeError("authentication_required")
-        return _Response(200, {"schema": SCHEMA_END, "ended": True})
-
-    # ------------------------------------------------------------------------------------------ start
-    async def _start(self, scope, receive, headers, cookies, lang) -> _Response:
-        """AT-01 (Origin, Sec-Fetch-Site), AT-14 (no query, urlencoded ≤ 256 B) before any state change; then
-        the one-step `AuthTransactions.start`. Refusals carry no Set-Cookie."""
-        from service.principal.oidc import parse_start_body
-        if scope.get("query_string"):
-            raise SafeError("invalid_request")
+    def _same_origin(self, headers) -> None:
+        """AT-01 / SP-06 class (a): Origin byte-equal to the canonical origin (missing → refused); a sent
+        Sec-Fetch-Site must be same-origin. Raises SafeError('invalid_request') before any state change."""
         origin = _single(headers, b"origin")
         if origin is None or self.canonical_origin is None or origin != self.canonical_origin:
-            raise SafeError("invalid_request")                          # a missing Origin is refused
+            raise SafeError("invalid_request")
         sfs = _single(headers, b"sec-fetch-site")
         if sfs is not None and sfs != b"same-origin":
             raise SafeError("invalid_request")
+
+    # ------------------------------------------------------------------------------------------ session routes
+    async def session_status(self, request: Request) -> _Response:
+        if request.scope.get("query_string"):
+            raise SafeError("unavailable")
+        secret = _session_from_cookies([v for k, v in request.scope["headers"] if k == b"cookie"])
+        return _Response(200, {"schema": SCHEMA_STATUS,
+                               "active": bool(secret) and self.authority.session_status(secret)})
+
+    async def session_end(self, request: Request) -> _Response:
+        """LO-01 / LO-02: Origin check first (no state change on refusal); then the single revocation step,
+        then the acknowledgement with the clearing Set-Cookie. Cancellation of the session's database work is
+        dispatched by the authority's revocation hook (runtime wiring); cleanup never restores eligibility."""
+        if request.scope.get("query_string"):
+            raise SafeError("unavailable")
+        headers = request.scope["headers"]
+        self._same_origin(headers)
+        secret = _session_from_cookies([v for k, v in headers if k == b"cookie"])
+        if not secret or not self.authority.end_session(secret):
+            raise SafeError("authentication_required")
+        return _Response(200, {"schema": SCHEMA_END, "ended": True}, [(b"set-cookie", CLEAR_SESSION_COOKIE)])
+
+    # ------------------------------------------------------------------------------------------ start
+    async def start(self, request: Request, lang: str) -> _Response:
+        """AT-01 (Origin, Sec-Fetch-Site), AT-14 (no query, urlencoded ≤ 256 B) before any state change; then
+        the one-step `AuthTransactions.start`. Refusals carry no Set-Cookie."""
+        from service.principal.oidc import parse_start_body
+        scope = request.scope
+        headers = scope["headers"]
+        cookies = [v for k, v in headers if k == b"cookie"]
+        if scope.get("query_string"):
+            raise SafeError("invalid_request")
+        self._same_origin(headers)
         ctype = _single(headers, b"content-type")
         if ctype is None or ctype.split(b";")[0].strip().lower() != b"application/x-www-form-urlencoded":
             raise SafeError("invalid_request")
@@ -184,7 +251,7 @@ class U03Service:
             raise SafeError("invalid_request")
         body = b""
         while True:
-            msg = await receive()
+            msg = await request.receive()
             if msg["type"] != "http.request":
                 raise SafeError("invalid_request")
             body += msg.get("body", b"")
@@ -201,23 +268,42 @@ class U03Service:
         return _Response(303, None, hdrs)
 
     # ------------------------------------------------------------------------------------------ callback
-    async def _callback(self, scope, headers, cookies) -> _Response:
+    async def callback(self, request: Request) -> _Response:
+        """AT-20 rule (f): the method and size checks are already done. Everything else — cookie parsing, the
+        no-body rule — happens inside `AuthTransactions.callback` AFTER the AD-4 budget admission (T11 first),
+        so a malformed request is counted as a failed attempt. A disconnect of the service hop (ASGI
+        `http.disconnect`) cancels the callback's work; its owner bookkeeping and AD-4 conversion still run."""
         from service.principal.oidc import REQUEST_DEADLINE_MS, run_with_deadline
-        try:
-            clen = _single(headers, b"content-length")
-            if clen is not None and clen.strip() != b"0":
-                return _failure()
-            txn = _cookie(cookies, TXN_COOKIE)
-            session = _cookie(cookies, SESSION_COOKIE)
-        except SafeError:
-            return _failure()
+        scope = request.scope
+        headers = scope["headers"]
+
+        def parse_cookies():
+            cookies = [v for k, v in headers if k == b"cookie"]
+            return _cookie(cookies, TXN_COOKIE), _cookie(cookies, SESSION_COOKIE)
+
+        def body_present() -> bool:
+            try:
+                clen = _single(headers, b"content-length")
+            except SafeError:
+                return True
+            return clen is not None and clen.strip() != b"0"
+
         deadline = self.authority.clock.now_ms() + REQUEST_DEADLINE_MS
+        work = asyncio.ensure_future(run_with_deadline(
+            self.auth.callback(raw_query=scope.get("query_string", b""), cookie_parser=parse_cookies,
+                               body_present=body_present()),
+            deadline, self.authority.clock))
+        watcher = asyncio.ensure_future(_watch_disconnect(request.receive))
         try:
-            result = await run_with_deadline(
-                self.auth.callback(txn_handle=txn, raw_query=scope.get("query_string", b""), session_secret=session),
-                deadline, self.authority.clock)
-        except (asyncio.TimeoutError, SafeError, Exception):  # noqa: BLE001 - every failure is AT-08
-            return _failure()
+            await asyncio.wait({work, watcher}, return_when=asyncio.FIRST_COMPLETED)
+            if not work.done() and watcher.done() and watcher.result():
+                work.cancel()                                           # the service hop went away
+            try:
+                result = await work
+            except (asyncio.CancelledError, asyncio.TimeoutError, SafeError, Exception):  # noqa: BLE001
+                return _failure()                                       # every failure is AT-08
+        finally:
+            watcher.cancel()
         if not result.ok:
             return _failure()
         return _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
@@ -225,9 +311,62 @@ class U03Service:
                          [(b"set-cookie", c.encode("ascii")) for c in result.set_cookies])
 
 
+async def _watch_disconnect(receive) -> bool:
+    """True when the ASGI server reports `http.disconnect`. A callback has no body; after the (empty) request
+    message the server blocks `receive` until the client goes away (ASGI HTTP spec). Any other message after
+    the body is complete is a protocol anomaly of the caller: stop watching (False)."""
+    body_done = False
+    while True:
+        msg = await receive()
+        if msg["type"] == "http.disconnect":
+            return True
+        if msg["type"] != "http.request" or body_done:
+            return False
+        if not msg.get("more_body", False):
+            body_done = True
+
+
+def _mount_routes(app: FastAPI, svc: U03Service) -> None:
+    """The exact path operations (APIRoute; one method each). Rejections of every kind are rendered by the
+    handlers below with the frozen envelope; nothing reaches FastAPI's default handlers."""
+
+    def endpoint(handler):
+        async def run(request: Request):
+            try:
+                resp = await handler(request)
+            except SafeError as exc:
+                return _error(exc.code)
+            return _render(resp)
+        return run
+
+    app.add_api_route("/v1/session", endpoint(svc.session_status), methods=["GET"], include_in_schema=False)
+    app.add_api_route("/v1/session/end", endpoint(svc.session_end), methods=["POST"], include_in_schema=False)
+    if svc.auth is not None:
+        app.add_api_route("/v1/auth/start/en", endpoint(lambda r: svc.start(r, "en")), methods=["POST"],
+                          include_in_schema=False)
+        app.add_api_route("/v1/auth/start/th", endpoint(lambda r: svc.start(r, "th")), methods=["POST"],
+                          include_in_schema=False)
+        app.add_api_route("/v1/auth/callback", endpoint(svc.callback), methods=["GET"], include_in_schema=False)
+
+    async def http_exception(request: Request, exc: StarletteHTTPException):
+        raw = _raw_path(request.scope)
+        if exc.status_code == 405 and svc.auth is not None and raw in AUTH_PATHS:
+            allowed = AUTH_PATHS[raw][0]
+            # AT-04: the router refused the method before the endpoint ran; Allow names only the permitted one.
+            # Body/status policy unchanged from S3 (open amendment item AT-04).
+            return _render(_Response(405, error_body("invalid_request"), [(b"allow", allowed)]))
+        return _error("unavailable")                 # unknown path, or wrong method on a session path (S1 404)
+
+    async def safe_error(request: Request, exc: SafeError):
+        return _error(exc.code)
+
+    app.add_exception_handler(StarletteHTTPException, http_exception)
+    app.add_exception_handler(SafeError, safe_error)
+
+
 def build_fastapi(lifespan=None) -> FastAPI:
     app = FastAPI(telemetry={"tracing": False, "metrics": False, "logs": False, "auto_configure": False},
-                  openapi_url=None, docs_url=None, redoc_url=None, lifespan=lifespan)
+                  openapi_url=None, docs_url=None, redoc_url=None, lifespan=lifespan, redirect_slashes=False)
     if app._native_telemetry.enabled():  # U03-T21
         raise RuntimeError("native telemetry must be disabled")
     return app
@@ -291,6 +430,66 @@ def build_auth(authority, ocfg, *, backchannel=None, wall_s=None):
                             wall_s=wall_s or (lambda: int(time.time())))
 
 
+class Runtime:
+    """The production wiring of the U03 state (S4, review R1): activation managers registered with the
+    authority, the broker with its refusal hook wired to the binding stop, the authority's revocation hook
+    wired to the broker's cancellation of the affected database work, and the operator reload entry point.
+    `main()` uses exactly this object; the disposable integration tests drive the same object."""
+
+    def __init__(self, cfg, *, clock=None, diag=None, approved=None) -> None:
+        from service.principal.activation import ActivationError, ActivationManager
+        from service.principal.broker import Broker
+        from service.principal.clock import MonotonicClock
+        from service.principal.primitive import Authority
+        self.cfg = cfg
+        self.diag = diag
+        self._approved = approved  # operator input: callable -> approved LOGIN set; default the configured set
+        self.authority = Authority(clock or MonotonicClock())
+        self.managers: dict = {}
+        for login in cfg.logins:
+            try:
+                m = ActivationManager(cfg.activation_dir, login)
+            except ActivationError:
+                self._event("config_invalid", "refused")
+                continue
+            self.authority.register_binding(m)
+            m.load()  # any defect leaves it DISABLED (fail closed)
+            self.managers[login] = m
+        self.broker = Broker(cfg.database, self.approved_logins, on_refusal=self.authority.stop_binding)
+        self.authority.on_revoked = self.broker.cancel_leases
+        self._reload_lock = asyncio.Lock()
+
+    def _event(self, kind: str, result: str) -> None:
+        if self.diag is not None:
+            self.diag.event(kind, result)
+
+    def approved_logins(self) -> set:
+        """The operator-approved LOGIN identities, never read from the group membership that admission polices.
+        By default the configured logins; an operator-provided source (its provisioning ledger) when given."""
+        if self._approved is not None:
+            return set(self._approved())
+        return set(self.cfg.logins)
+
+    async def verify(self, login: str) -> bool:
+        """Bootstrap verification (§5A currency fence item 5 (a), (b)) including the start-up G1 self-check."""
+        return await self.broker.bootstrap_verify(self.managers[login])
+
+    async def verify_all(self) -> dict:
+        return {login: await self.verify(login) for login in self.managers}
+
+    async def reload(self) -> dict:
+        """Operator reload (SIGHUP). Per binding, and only for a binding whose mounted records changed: the
+        single-step authority transition (new snapshot or disable, plus revocation of that binding's sessions
+        and leases, plus cancellation dispatch of their database work), then bootstrap verification of the new
+        snapshot. A binding whose mount is unchanged is not reloaded and stays available (no cross-subject
+        interruption, §5A). Reloads are serialized."""
+        async with self._reload_lock:
+            changed = [login for login, m in self.managers.items() if m.mount_changed()]
+            for login in changed:
+                self.authority.reload_binding(login)
+            return {login: await self.verify(login) for login in changed}
+
+
 def main() -> None:  # pragma: no cover - exercised by the container start-up test (T39)
     from service.principal import startup
     from service.principal.audit import Diagnostics, configure_framework_logging
@@ -308,48 +507,31 @@ def main() -> None:  # pragma: no cover - exercised by the container start-up te
     import uvicorn
 
     from service.config import load_config_file
-    from service.principal.activation import ActivationError, ActivationManager
-    from service.principal.broker import Broker
-    from service.principal.clock import MonotonicClock
-    from service.principal.primitive import Authority
     try:
         cfg = load_config_file()
     except Exception:
         diag.event("config_invalid", "refused")
         raise SystemExit("startup refused: configuration invalid") from None
     diag.event("config_valid", "ok")
-    authority = Authority(MonotonicClock())
-    managers = []
-    for login in cfg.logins:
-        try:
-            m = ActivationManager(cfg.activation_dir, login)
-        except ActivationError:
-            diag.event("config_invalid", "refused")
-            continue
-        authority.register_binding(m)
-        m.load()  # any defect leaves it DISABLED (fail closed)
-        managers.append(m)
-    broker = Broker(cfg.database, lambda: {m.login for m in managers})
+    rt = Runtime(cfg, diag=diag)
+    authority = rt.authority
     try:
         auth = build_auth(authority, cfg.oidc) if cfg.oidc is not None else None
     except Exception:
         diag.event("config_invalid", "refused")
         raise SystemExit("startup refused: sign-in configuration invalid") from None
 
-    async def verify_all() -> None:
-        for m in managers:
-            await broker.bootstrap_verify(m)
-
     @contextlib.asynccontextmanager
     async def lifespan(_app):
-        await verify_all()
+        await rt.verify_all()
         loop = asyncio.get_running_loop()
+        pending: set = set()
 
-        def reload() -> None:  # SIGHUP: operator reload of the mounted records (§5A)
-            for m in managers:
-                m.load()
-            asyncio.ensure_future(verify_all())
-        loop.add_signal_handler(signal.SIGHUP, reload)
+        def on_sighup() -> None:  # operator reload of the mounted records (§5A), per changed binding
+            t = asyncio.ensure_future(rt.reload())
+            pending.add(t)
+            t.add_done_callback(pending.discard)
+        loop.add_signal_handler(signal.SIGHUP, on_sighup)
 
         async def purge_loop() -> None:
             while True:
@@ -364,6 +546,8 @@ def main() -> None:  # pragma: no cover - exercised by the container start-up te
         finally:
             task.cancel()
             loop.remove_signal_handler(signal.SIGHUP)
+            for t in list(pending):
+                t.cancel()
 
     app = create_app(authority, auth=auth, canonical_origin=cfg.oidc.canonical_origin if cfg.oidc else None,
                      lifespan=lifespan)

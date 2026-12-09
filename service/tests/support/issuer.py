@@ -23,6 +23,8 @@ class FaultServer:
         self._ctx.load_cert_chain(cert_file, key_file)
         self._lsock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._lsock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        if mode == "stall_read":  # S4 (R7): a small receive window so a client's send blocks quickly
+            self._lsock.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 4096)
         self._lsock.bind(("127.0.0.1", 0))
         self._lsock.listen(16)
         self.port = self._lsock.getsockname()[1]
@@ -62,6 +64,9 @@ class FaultServer:
             raw.settimeout(10)
             tls = self._ctx.wrap_socket(raw, server_side=True)
             try:
+                if self.mode == "stall_read":  # TLS established, then the request is never read
+                    self._sleep(self.hold_s)
+                    return
                 buf = b""
                 while b"\r\n\r\n" not in buf:
                     chunk = tls.recv(4096)

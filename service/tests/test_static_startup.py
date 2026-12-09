@@ -128,6 +128,20 @@ print(json.dumps({'phase1': phase1, 'total': len(ev), 'events': ev}))
             self.assertIn("'LC_ALL': 'C'", e[1])
             self.assertIn("'LANG': 'C'", e[1])
 
+    def test_E_SUB_1_structured_events(self):
+        """S4 (review R3): the structured E-SUB-1 probe (tests/esub1_probe.py, also run in the exact runtime
+        image): executable, argv, environment, child stdin, stdout/stderr, shell, the find_library name, a call
+        bound of two, the import phase only, and zero process creation in the service and serving phases."""
+        probe = pathlib.Path(__file__).with_name("esub1_probe.py")
+        out = subprocess.run([sys.executable, "-B", "-I", str(probe)], capture_output=True, text=True, timeout=60)
+        data = json.loads(out.stdout)
+        self.assertEqual((out.returncode, data["failures"]), (0, []), data)
+        self.assertEqual([(e["api"], e.get("find_library")) for e in data["events"]],
+                         [("subprocess.Popen", "pq"), ("os.posix_spawn", None),
+                          ("subprocess.Popen", "c"), ("os.posix_spawn", None)])
+        self.assertEqual({e["phase"] for e in data["events"]}, {"import"})
+        self.assertEqual(data["other_events"], [])
+
     def test_D2_fixed_binary_and_no_fallback_toolchain(self):
         """The fixed executable is root-owned and not writable by the service uid; the gcc/ld fallbacks of
         ctypes.util do not exist in the image (they could only run if ldconfig failed)."""
@@ -242,19 +256,24 @@ class T28_HTTPAdmission(unittest.TestCase):
         self.auth = Authority(self.clock)
         self.mgr = StubManager()
         self.auth.register_binding(self.mgr)
-        self.app = appmod.create_app(self.auth)
+        self.app = appmod.create_app(self.auth, canonical_origin="https://app.test")
         self.secret, _ = self.auth.issue_session(self.mgr.login)
         self.cookie = (b"cookie", b"__Host-dpt-session=" + self.secret.encode())
+        self.origin = (b"origin", b"https://app.test")
 
     def test_status_and_end(self):
         code, hdrs, body = call(self.app, "GET", "/v1/session", [self.cookie])
         self.assertEqual((code, body), (200, {"schema": "post30.session.status.v1", "active": True}))
         self.assertEqual(hdrs[b"cache-control"], b"no-store")
-        code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie])
+        code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie])   # no Origin: refused first
+        self.assertEqual((code, body["code"]), (400, "invalid_request"))
+        code, _, body = call(self.app, "GET", "/v1/session", [self.cookie])
+        self.assertTrue(body["active"])                                            # nothing changed
+        code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie, self.origin])
         self.assertEqual(code, 200)
         code, _, body = call(self.app, "GET", "/v1/session", [self.cookie])
         self.assertFalse(body["active"])
-        code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie])
+        code, _, body = call(self.app, "POST", "/v1/session/end", [self.cookie, self.origin])
         self.assertEqual((code, body["code"]), (401, "authentication_required"))
 
     def test_method_allowlist_and_unknown_routes(self):

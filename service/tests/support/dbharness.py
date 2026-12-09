@@ -17,6 +17,7 @@ from psycopg import sql
 from service.config import DatabaseConfig
 from service.principal.activation import Snapshot
 from service.principal.session import new_secret
+from service.tests.support.ledger import LEDGER
 from service.tests.support.pgwire import scram_verifier
 
 HOST = os.environ.get("DPT_DB_HOST")
@@ -126,6 +127,7 @@ class Cluster:
             actor = c.execute("SELECT id::text FROM dpt.users WHERE auth_subject=%s", (login,)).fetchone()[0]
             if activate:
                 c.execute(sql.SQL("ALTER ROLE {} LOGIN").format(sql.Identifier(login)))
+        LEDGER.record(login, step="provisioned", role_oid=int(oid))  # the operator's own record (S4, R6)
         return secret, int(oid), actor
 
     def drop_login(self, login: str) -> None:
@@ -133,6 +135,7 @@ class Cluster:
             c.execute("SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename=%s", (login,))
             if c.execute("SELECT 1 FROM pg_roles WHERE rolname=%s", (login,)).fetchone():
                 c.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(login)))
+        LEDGER.record(login, step="deprovisioned")
 
     # -- service configuration ---------------------------------------------------------------------------
     def db_config(self, **over) -> DatabaseConfig:

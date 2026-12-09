@@ -25,13 +25,14 @@ import unittest
 
 from psycopg import sql
 
+from service.app import Runtime
+from service.config import ServiceConfig
 from service.principal import broker as B
-from service.principal.activation import ActivationManager, scope_digest
-from service.principal.clock import MonotonicClock
+from service.principal.activation import scope_digest
 from service.principal.errors import SafeError
-from service.principal.primitive import Authority
 from service.principal.session import new_secret
 from service.tests.support.dbharness import Cluster, evidence, requires_db, unique_login
+from service.tests.support.ledger import LEDGER
 from service.tests.support.operator import Operator
 
 OBS: dict = {}
@@ -103,28 +104,25 @@ class Mount:
 
 
 class Stack:
-    """One service process's U03 state: activation managers, the session authority and the broker."""
+    """One service process's U03 state, built by the production runtime object (`service.app.Runtime`, the one
+    `main()` uses; S4, review R6 R-m): activation managers, the session authority, the broker and their hooks.
+    The operator-approved LOGIN set is the independent provisioning ledger (never the group membership)."""
 
-    def __init__(self, cl, root: str, logins: list, approved: set) -> None:
-        self.authority = Authority(MonotonicClock())
-        self.mgrs = {}
-        for login in logins:
-            m = ActivationManager(root, login)
-            self.authority.register_binding(m)
-            m.load()
-            self.mgrs[login] = m
-        # The operator-approved set is every LOGIN provisioned in the disposable group (admission refuses any
-        # unapproved member of the group, U03-T01).
-        self.broker = B.Broker(cl.db_config(), lambda: set(approved),
-                               on_refusal=lambda login: self.mgrs[login].stop_connections())
+    def __init__(self, cl, root: str, logins: list, approved) -> None:
+        cfg = ServiceConfig(database=cl.db_config(), activation_dir=root, listen_host="127.0.0.1",
+                            listen_port=8080, logins=tuple(logins))
+        self.rt = Runtime(cfg, approved=approved)
+        self.authority, self.mgrs, self.broker = self.rt.authority, self.rt.managers, self.rt.broker
 
     def boot(self) -> dict:
-        """Bootstrap verification and atomic promotion for every binding (what a fresh process does first)."""
-        return {login: arun(self.broker.bootstrap_verify(m)) for login, m in self.mgrs.items()}
+        """Bootstrap verification (incl. the G1 start-up self-check) and promotion for every binding."""
+        return arun(self.rt.verify_all())
 
     def reload(self, login: str) -> bool:
-        self.authority.reload_binding(login)
-        return arun(self.broker.bootstrap_verify(self.mgrs[login]))
+        """The operator reload entry point (SIGHUP): only bindings whose mount changed are reloaded."""
+        res = arun(self.rt.reload())
+        assert set(res) <= {login}, res  # no other binding is touched
+        return res.get(login, False)
 
     def query(self, login: str) -> str:
         async def op(conn):
@@ -149,12 +147,9 @@ class Integrated(unittest.TestCase):
         cls.root = os.path.join(cls.tmp, "mount")
         os.mkdir(cls.root)
         cls.ledger = os.path.join(cls.tmp, "ledger.jsonl")
-        # The operator-approved set starts as every LOGIN the operator has already provisioned into the
-        # disposable group (other modules of the same run leave theirs there); admission refuses any group
-        # member outside it (U03-T01), which is not what T08 (g) / T36 examine.
-        with cls.cl.admin() as c:
-            members = c.execute(B._GROUP_MEMBERS_SQL, {"group": cls.cl.db_config().group_role}).fetchone()[0]
-        cls.approved = set(members)
+        # S4 (review R6): the operator-approved set is the independent provisioning ledger written when each
+        # LOGIN is provisioned (support/ledger.py), never derived from the group membership under test.
+        cls.approved = LEDGER.approved
         set_timeout(cls.cl, 2)
 
     @classmethod
@@ -172,7 +167,7 @@ class Integrated(unittest.TestCase):
     def subject(self, name: str):
         login = unique_login()
         secret, oid, actor = self.cl.provision(login)                       # LOGIN (initial activation shortcut)
-        self.approved.add(login)
+        self.assertIn(login, LEDGER.approved())                             # recorded by the operator
         m = Mount(self.root, login, oid, actor, f"synthetic-{name}")
         m.write(binding_version=1, generation=1, state="ACTIVE", secrets={1: secret})
         return login, secret, m
@@ -184,9 +179,9 @@ class Integrated(unittest.TestCase):
         b, b1, mb = self.subject("b")
         op.ledger(step="initial", login=a, generation=1, role_oid=ma.oid)
         st = Stack(self.cl, self.root, [a, b], self.approved)
-        self.assertEqual(st.boot(), {a: True, b: True})
+        self.assertEqual(st.boot(), {a: True, b: True}, st.broker.refusals)
         b_secret, b_session = st.authority.issue_session(b)
-        _, a_session = st.authority.issue_session(a)
+        a_secret, a_session = st.authority.issue_session(a)
         held_b = self.cl.connect_as(b, b1)                                  # B's connection open throughout
         pid_b = held_b.execute("SELECT pg_backend_pid()").fetchone()[0]
         log = []
@@ -199,16 +194,20 @@ class Integrated(unittest.TestCase):
             self.assertTrue(ok, step)
 
         check_b("start")
-        anchor = op.nologin(a, "R1")                                         # R1 (a)
-        check_b("R1a")
-        ma.write(binding_version=1, generation=1, state="DISABLED")          # R1 (b) record + reload signal
-        st.reload(a)
+        # S4 (review R6): A has admitted database work in flight across R1 (a) and R1 (b), so R2 to R4 act on
+        # real work: the work is started first, then R1 (a) (NOLOGIN), the B check, then R1 (b) and the reload.
+        anchor, r1b = arun(self._r1_with_inflight_work(st, op, a, a_secret, ma, check_b))
+        self.assertEqual(r1b["reloaded"], {a: False}, r1b)
         self.assertEqual(st.mgrs[a].state, "DISABLED")
         self.assertFalse(st.admissible(a))
         check_b("R1b")
         self.assertFalse(a_session.active)                                   # R2: A's sessions revoked
+        self.assertEqual(r1b["authority_lease"], "INVALIDATED", r1b)
         check_b("R2")
-        check_b("R3_R4")                                                     # no A lease open; nothing to cancel
+        self.assertTrue(r1b["cancelled"], r1b)                               # R3: cancellation of A's work
+        self.assertEqual(r1b["db_states"][:3], [B.OPEN, B.CANCEL_REQUESTED, B.CANCEL_ACKED], r1b)
+        self.assertEqual(r1b["db_states"][-1], B.CLOSED, r1b)                # R4: closed, never reused
+        check_b("R3_R4")
         a2, _ = new_secret()
         op.rotate_secret(a, a2, 2)                                           # R5
         check_b("R5")
@@ -225,7 +224,44 @@ class Integrated(unittest.TestCase):
         self.assertTrue(st.admissible(a))
         check_b("R8c")
         held_b.close()
-        OBS["t08g"] = {"steps": log, "b_backend_survived": True, "r7_checks": len(checks)}
+        OBS["t08g"] = {"steps": log, "b_backend_survived": True, "r7_checks": len(checks),
+                       "a_inflight_at_R1b": {k: v for k, v in r1b.items() if k != "reloaded"}}
+
+    @staticmethod
+    async def _r1_with_inflight_work(st, op, a, a_secret, ma, check_b):
+        lease = st.authority.admit(a_secret)
+        st.authority.authorize(lease)
+        opened = asyncio.Event()
+        orig_open = st.broker.open
+
+        async def open_then_signal(snap, **kw):
+            res = await orig_open(snap, **kw)
+            opened.set()
+            return res
+        st.broker.open = open_then_signal
+
+        async def slow(conn):
+            cur = await conn.execute("SELECT pg_sleep(10)")
+            return await cur.fetchone()
+        snap = st.mgrs[a].verified
+        work = asyncio.ensure_future(st.broker.run(snap, slow, timeout_ms=4500, lease=lease))
+        await asyncio.wait_for(opened.wait(), 3)
+        await asyncio.sleep(0.2)                                             # the statement is running
+        st.broker.open = orig_open
+        anchor = await asyncio.to_thread(op.nologin, a, "R1")                # R1 (a)
+        await asyncio.to_thread(check_b, "R1a")
+        ma.write(binding_version=1, generation=1, state="DISABLED")          # R1 (b) record + reload signal
+        t0 = time.monotonic()
+        reloaded = await st.rt.reload()                                      # one runtime transition (R-m)
+        cancelled = False
+        try:
+            await work
+        except asyncio.CancelledError:
+            cancelled = True
+        db = [x for x in st.broker.leases if x.lease_id == lease.id][0]
+        return anchor, {"reloaded": reloaded, "cancelled": cancelled, "authority_lease": lease.state,
+                        "db_states": db.states, "cancel_outcome": db.cancel_outcome,
+                        "ended_after_reload_ms": round((time.monotonic() - t0) * 1000, 1)}
 
     # ------------------------------------------------------------------------------------------------ T36
     def test_T36_restart_at_every_boundary(self):
@@ -237,6 +273,8 @@ class Integrated(unittest.TestCase):
         def restart(point, expected):
             st = Stack(self.cl, self.root, [a], self.approved)               # a fresh process
             booted = st.boot()[a]
+            if expected:
+                self.assertTrue(booted, (point, st.broker.refusals))
             admissible = st.admissible(a)
             results.append({"point": point, "state": st.mgrs[a].state, "reason": st.mgrs[a].disabled_reason,
                             "promoted": booted, "admissible": admissible})

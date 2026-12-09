@@ -202,12 +202,13 @@ def _eligible(k: dict) -> EligibleKey | None:
 
 def parse_token_response(raw: bytes) -> tuple[str, str]:
     """PV-03 / PV-19: JSON ≤ 65536 B, token_type Bearer (case-insensitive), an id_token. Returns
-    (id_token, access_token or ""). The access token is never decoded; a refresh token is discarded unread."""
+    (id_token, access_token or None when the member is absent). The access token is never decoded; a refresh
+    token is discarded unread."""
     doc = _strict(raw, TOKEN_RESPONSE_CAP)
     if type(doc) is not dict:
         raise ProofError("token_response")
-    tt, idt, at = doc.get("token_type"), doc.get("id_token"), doc.get("access_token", "")
-    if type(tt) is not str or tt.lower() != "bearer" or type(idt) is not str or type(at) is not str:
+    tt, idt, at = doc.get("token_type"), doc.get("id_token"), doc.get("access_token")
+    if type(tt) is not str or tt.lower() != "bearer" or type(idt) is not str or (at is not None and type(at) is not str):
         raise ProofError("token_response")
     return idt, at
 
@@ -261,8 +262,10 @@ def verify_signature(token: str, key: EligibleKey) -> None:
         raise ProofError("signature") from None
 
 
-def validate_claims(c: dict, *, cfg: ProviderConfig, nonce: str, access_token: str, now_s: int) -> str:
-    """PV-05 to PV-14. Returns the subject."""
+def validate_claims(c: dict, *, cfg: ProviderConfig, nonce: str, access_token: str | None, now_s: int) -> str:
+    """PV-05 to PV-14. Returns the subject. PV-14 (S4, review R2): an `at_hash` is compared only with an actual
+    access token of the same response; an absent or empty access token with an `at_hash` present is refused,
+    never compared against a substituted empty string."""
     if type(c.get("iss")) is not str or c["iss"] != cfg.issuer:
         raise ProofError("iss")
     aud = c.get("aud")
@@ -292,7 +295,13 @@ def validate_claims(c: dict, *, cfg: ProviderConfig, nonce: str, access_token: s
     if "nbf" in c and _json_int(c["nbf"]) > now_s + T_S:
         raise ProofError("nbf")
     if "at_hash" in c:
-        expected = b64url(hashlib.sha256(access_token.encode("ascii", "strict")).digest()[:16])
+        if type(access_token) is not str or not access_token:
+            raise ProofError("at_hash")
+        try:
+            encoded = access_token.encode("ascii", "strict")
+        except UnicodeEncodeError:
+            raise ProofError("at_hash") from None
+        expected = b64url(hashlib.sha256(encoded).digest()[:16])
         if type(c["at_hash"]) is not str or not hmac.compare_digest(c["at_hash"].encode(), expected.encode()):
             raise ProofError("at_hash")
     return sub
@@ -466,11 +475,18 @@ class ProviderCache:
 
 # ---------------------------------------------------------------------------------------------- validation
 async def validate_proof(*, cfg: ProviderConfig, cache: ProviderCache, token_response: bytes, nonce: str,
-                         deadline_ms: int, now_s: int) -> ValidatedProof:
-    """The whole §4B profile for one callback's token response. Every failure raises ProofError."""
+                         deadline_ms: int, now_s: int | None = None, wall_s=None) -> ValidatedProof:
+    """The whole §4B profile for one callback's token response. Every failure raises ProofError.
+
+    Time sampling (S4, review R2): with `wall_s` (the production path) the wall clock is read at the claim
+    checks, AFTER the possibly asynchronous key-set refresh, so a refresh that crosses a token time boundary
+    is judged at the time of the check. `now_s` (a fixed value) remains for deterministic unit tests only."""
+    if (now_s is None) == (wall_s is None):
+        raise ValueError("exactly one of now_s / wall_s")
     id_token, access_token = parse_token_response(token_response)
     parsed = parse_id_token(id_token)
     key, version = await cache.key_for(parsed.kid, deadline_ms)
     verify_signature(id_token, key)
-    subject = validate_claims(parsed.claims, cfg=cfg, nonce=nonce, access_token=access_token, now_s=now_s)
+    checked_at = wall_s() if wall_s is not None else now_s
+    subject = validate_claims(parsed.claims, cfg=cfg, nonce=nonce, access_token=access_token, now_s=checked_at)
     return ValidatedProof(cfg.issuer, subject, key.kid, key.thumbprint, version)

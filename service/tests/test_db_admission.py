@@ -16,6 +16,7 @@ from psycopg import sql
 from service.principal import broker as B
 from service.principal.errors import SafeError
 from service.tests.support.dbharness import GROUP, Cluster, evidence, requires_db, unique_login
+from service.tests.support.ledger import LEDGER
 
 OBS = {}
 
@@ -234,15 +235,27 @@ class DbAdmission(unittest.TestCase):
         with self.assertRaises(SafeError):
             arun(b.run(snap, slow, timeout_ms=300))
         OBS["cancel_ack_path_ms"] = round((time.monotonic() - t0) * 1000, 1)
-        self.assertEqual(leases[0].history, [B.OPEN, B.CANCEL_REQUESTED, B.CANCEL_ACKED, B.CLOSED])
-        # Acknowledgement bound exceeded (simulated with a 1 ms bound): DISCARDED, terminal.
-        b2 = self.broker(statement_ms=30000, cancel_ack_ms=1)
+        OBS["cancel_ack_outcome"] = leases[0].cancel_outcome
+        self.assertEqual(leases[0].states, [B.OPEN, B.CANCEL_REQUESTED, B.CANCEL_ACKED, B.CLOSED])
+        self.assertEqual(leases[0].cancel_outcome, "query_canceled")
+        # Acknowledgement bound exceeded: the operation does not end within the bound, so DISCARDED, terminal.
+        # (S4: a 1 ms bound alone does not simulate this. The statement timeout is capped at the remaining
+        # deadline, so the server itself can end the query within 1 ms of the request; S4 run s4db3 observed
+        # exactly that. The operation here outlives the bound on the client side after the server error.)
+        async def outlives_bound(conn):
+            try:
+                await slow(conn)
+            finally:
+                await asyncio.sleep(2)
+        b2 = self.broker(statement_ms=30000, cancel_ack_ms=50)
         orig_cancel = b2.cancel
         b2.cancel = spy
         with self.assertRaises(SafeError):
-            arun(b2.run(snap, slow, timeout_ms=300))
-        self.assertEqual(leases[1].history[:3], [B.OPEN, B.CANCEL_REQUESTED, B.DISCARDED])
+            arun(b2.run(snap, outlives_bound, timeout_ms=300))
+        OBS["cancel_unacked_outcome"] = leases[1].cancel_outcome
+        self.assertEqual(leases[1].states[:3], [B.OPEN, B.CANCEL_REQUESTED, B.DISCARDED])
         self.assertEqual(leases[1].state, B.DISCARDED)
+        self.assertEqual(leases[1].cancel_outcome, "unacknowledged")
 
     # -- T13 / T17 / T27 ----------------------------------------------------------------------------
     def test_T13_principal_id(self):
@@ -258,6 +271,7 @@ class DbAdmission(unittest.TestCase):
             c.execute(sql.SQL("GRANT {} TO {} WITH INHERIT TRUE, SET FALSE, ADMIN FALSE").format(
                 sql.Identifier(GROUP), sql.Identifier(unbound)))
             oid = c.execute("SELECT oid FROM pg_roles WHERE rolname=%s", (unbound,)).fetchone()[0]
+        LEDGER.record(unbound, step="provisioned", role_oid=int(oid))   # the operator's own record (S4, R6)
         self.approved.add(unbound)
         with self.cl.connect_as(unbound, secret) as c:
             self.assertIsNone(c.execute("SELECT dpt_guard.principal_id()").fetchone()[0])

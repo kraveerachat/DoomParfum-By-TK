@@ -80,7 +80,7 @@ class Snapshot:
     subject: str
     scope_refs: tuple
     secret: str = field(repr=False)
-    state: str = "UNVERIFIED"   # UNVERIFIED | VERIFIED
+    state: str = "UNVERIFIED"   # UNVERIFIED | VERIFIED | SUPERSEDED (replaced or cleared; never VERIFIED again)
 
 
 def _pos_int(v) -> int:
@@ -154,6 +154,7 @@ class ActivationManager:
         self._dir = os.path.join(activation_dir, login)
         self.login = login
         self._load_seq = 0
+        self._loaded_digest = None     # mount digest at the last load (S4: per-binding reload)
         self._max_record_version = 0   # within one process lifetime only (§5A custody)
         self.snapshot: Snapshot | None = None
         self.state = "DISABLED"        # DISABLED | UNVERIFIED | VERIFIED
@@ -162,9 +163,33 @@ class ActivationManager:
         self.on_change = None          # set by the Authority: advances the binding-registry epoch (AT-17 (5))
 
     # -- load -----------------------------------------------------------------------------------------
+    def _mount_digest(self) -> str | None:
+        """SHA-256 over the mount directory's file names and bytes (custody-checked reads), or None when the
+        mount cannot be read under custody. Used only to decide whether an operator reload changed THIS
+        binding's records (S4, review R1: no cross-subject reload)."""
+        h = hashlib.sha256()
+        try:
+            if os.access(self._dir, os.W_OK):
+                return None
+            for name in sorted(os.listdir(self._dir)):
+                h.update(name.encode("utf-8", "surrogateescape") + b"\0")
+                h.update(hashlib.sha256(_read_custodied(os.path.join(self._dir, name))).digest())
+        except (ActivationError, OSError):
+            return None
+        return h.hexdigest()
+
+    def mount_changed(self) -> bool:
+        """True when the mounted records differ from the ones of the last load, or cannot be read under
+        custody (then a reload disables the binding, fail closed)."""
+        current = self._mount_digest()
+        return current is None or current != self._loaded_digest
+
     def load(self) -> None:
-        """Read and validate the mount. Success → a fresh UNVERIFIED snapshot; any defect → DISABLED."""
+        """Read and validate the mount. Success → a fresh UNVERIFIED snapshot; any defect → DISABLED. Either
+        way the previous snapshot is SUPERSEDED in this same step, so a holder of the old snapshot object can
+        never pass a VERIFIED check again (S4, review R1)."""
         self._load_seq += 1
+        self._loaded_digest = self._mount_digest()
         try:
             if os.access(self._dir, os.W_OK):
                 raise ActivationError("custody")
@@ -186,6 +211,8 @@ class ActivationManager:
         except (ActivationError, StrictJSONError, OSError, UnicodeDecodeError) as exc:
             self._disable(getattr(exc, "args", ["format"])[0] if isinstance(exc, ActivationError) else "format")
             return
+        if self.snapshot is not None:
+            self.snapshot.state = "SUPERSEDED"
         self.snapshot = Snapshot(self.login, self._load_seq, act.record_version, binding.binding_version,
                                  binding.scope_digest, act.credential_generation, binding.role_oid, binding.actor_ref,
                                  binding.issuer, binding.subject, binding.scope_refs, secret)
@@ -223,7 +250,7 @@ class ActivationManager:
         self.state = "DISABLED"
         self.disabled_reason = reason
         if self.snapshot is not None:
-            self.snapshot.state = "UNVERIFIED"
+            self.snapshot.state = "SUPERSEDED"
         self.snapshot = None
         self._changed()
 

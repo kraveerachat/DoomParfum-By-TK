@@ -10,8 +10,10 @@ Standard library only: `urllib.request` with a hardened `OpenerDirector` that ho
 * H1-3 / BC-3: every blocking operation (connect, TLS handshake, each send, each receive of the status
   line, headers and body) gets the time remaining until D, computed immediately before it. At or below
   zero the attempt fails. The body is read in chunks of at most 65536 bytes, up to a total cap.
-* H1-4 / BC-4: at most two worker threads. A slot is held from submission until the thread actually
-  returns; when no slot is free the call fails fast.
+* H1-4 / BC-4: at most two worker threads. A slot is held from submission until the thread has actually
+  exited (`Thread.is_alive()` is False, observed on the event loop after the outcome is posted); a thread that
+  cannot be started gives its slot back at once and the call fails fast; when no slot is free the call fails
+  fast.
 * H1-5 / BC-5: a result posted after the awaiting coroutine gave up is matched to a closed attempt and
   discarded on the event loop; sockets are closed in `finally` blocks.
 * H1-6 / BC-6: containment is measured, not assumed: each attempt records when its thread returned
@@ -34,6 +36,7 @@ import urllib.request
 from dataclasses import dataclass
 
 READ_CHUNK = 65536
+REAP_POLL_S = 0.001          # exit poll of a worker that has posted its outcome but not yet exited
 _now_ns = time.monotonic_ns  # indirection so the acceptance boundary can be tested on a controlled clock
 
 
@@ -193,6 +196,7 @@ class BackChannelResponse:
 class _Attempt:
     deadline_ms: int
     closed: bool = False
+    thread: threading.Thread | None = None
 
 
 def build_tls_context(ca_file: str) -> ssl.SSLContext:
@@ -218,6 +222,7 @@ class BackChannel:
         # Timing observations only (no content): deadline and thread return, nanoseconds.
         self.observations: collections.deque = collections.deque(maxlen=256)
         self.late_rejected = 0  # results that reached the acceptance step at or after D
+        self.start_failures = 0  # worker threads that could not be started (slot restored)
 
     @property
     def free_slots(self) -> int:
@@ -315,7 +320,15 @@ class BackChannel:
                 except RuntimeError:
                     pass  # loop closed: nothing to post to
 
-        threading.Thread(target=run, name="dpt-backchannel", daemon=True).start()
+        worker = threading.Thread(target=run, name="dpt-backchannel", daemon=True)
+        attempt.thread = worker
+        try:
+            worker.start()
+        except BaseException:  # noqa: BLE001 - e.g. RuntimeError "can't start new thread" (S4, review R7)
+            self._free += 1    # the slot was never used by a thread: restored in the same step
+            self.start_failures += 1
+            attempt.closed = True
+            raise BackChannelError("no_worker") from None
         try:
             remaining = (deadline_ns - time.monotonic_ns()) / 1e9
             if remaining <= 0:
@@ -338,9 +351,20 @@ class BackChannel:
             attempt.closed = True
 
     def _thread_returned(self, attempt: _Attempt, fut, outcome, deadline_ns: int, end_ns: int) -> None:
-        self._free += 1  # the slot is released only now: the thread has actually returned (BC-4)
-        self.observations.append({"deadline_ns": deadline_ns, "thread_end_ns": end_ns,
-                                  "late_discarded": attempt.closed})
-        if attempt.closed or fut.done():
-            return  # BC-5: late result matched to a closed attempt and discarded
-        fut.set_result(outcome)
+        """Runs on the event loop when the worker has posted its outcome. The outcome is matched (or discarded,
+        BC-5) now; the SLOT is released only when the thread has actually exited (S4, review R7: posting the
+        callback happens just before the thread returns, so the post alone is not the exit)."""
+        obs = {"deadline_ns": deadline_ns, "thread_end_ns": end_ns, "late_discarded": attempt.closed,
+               "thread_exit_ns": None}
+        self.observations.append(obs)
+        if not (attempt.closed or fut.done()):
+            fut.set_result(outcome)
+        self._reap(attempt, obs)
+
+    def _reap(self, attempt: _Attempt, obs: dict) -> None:
+        thread = attempt.thread
+        if thread is not None and thread.is_alive():
+            asyncio.get_running_loop().call_later(REAP_POLL_S, self._reap, attempt, obs)
+            return
+        obs["thread_exit_ns"] = time.monotonic_ns()
+        self._free += 1  # the thread has actually exited (is_alive() is False): the slot is free (BC-4)

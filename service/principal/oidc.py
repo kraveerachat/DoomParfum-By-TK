@@ -314,8 +314,13 @@ class AuthTransactions:
         """ONE step: exactly one AT-20 row for a newly arriving callback that passed AT-04 and the size checks."""
         if slot is None:
             return self._row("T11"), None                                  # (1) budget, before any lookup
-        self.purge()                                                       # (3) T8 for a found expired record
+        # (2) lookup FIRST (S4, review R2): a whole-store purge before the lookup could remove a matched record
+        # that is retained until this instant and turn T8 → T9 into an unmatched T14.
         rec = self._lookup(txn_handle)
+        if rec is not None and rec.state in LIVE and self.clock.now_ms() >= rec.expiry:
+            rec.state = EXPIRED                                            # (3) T8 for the found record
+            self._row("T8")
+        self.purge()                                                       # expiry/purge of the other records
         if rec is None:
             return self._row("T14"), None                                  # (2)
         if rec.state in TERMINAL:
@@ -378,15 +383,31 @@ class AuthTransactions:
         return None
 
     # ------------------------------------------------------------------ the callback request
-    async def callback(self, *, txn_handle: str | None, raw_query: bytes, session_secret: str | None) -> CallbackResult:
+    async def callback(self, *, raw_query: bytes, txn_handle: str | None = None, session_secret: str | None = None,
+                       cookie_parser=None, body_present: bool = False) -> CallbackResult:
+        """The callback request. Order (S4, review R2; AT-20 rule (f); U03 r7 §6A AD-4): the budget admission
+        is the FIRST step and a refused callback (T11) parses nothing. Only an admitted callback parses its
+        cookies (`cookie_parser`, which may raise SafeError for an ambiguous or malformed cookie: no record can
+        be named, so T14) and its parameters; a body on the callback is an AT-14 parameter failure. Every such
+        failure of an admitted callback is counted (AD-4 (iii))."""
         admitted = self.clock.now_ms()
         request_deadline, bc_deadline = admitted + REQUEST_DEADLINE_MS, admitted + BACKCHANNEL_MS
         slot = self.admission.admit_callback()                             # AD-4: F + O < 5, O += 1, one step
-        params = parse_callback_params(raw_query, self.cfg.issuer)
-        row, owned = self.classify(slot, txn_handle=txn_handle, params=params, session_secret=session_secret,
-                                   request_deadline=request_deadline, bc_deadline=bc_deadline)
         if slot is None:
-            return CallbackResult(row, False)                              # T11: no work, nothing recorded
+            return CallbackResult(self._row("T11"), False)                 # T11: no parse, no work, no record
+        cookies_ok = True
+        if cookie_parser is not None:
+            try:
+                txn_handle, session_secret = cookie_parser()
+            except SafeError:
+                cookies_ok, txn_handle, session_secret = False, None, None
+        params = CallbackParams("invalid") if body_present else parse_callback_params(raw_query, self.cfg.issuer)
+        if not cookies_ok:
+            self.purge()
+            row, owned = self._row("T14"), None                            # no usable transaction cookie
+        else:
+            row, owned = self.classify(slot, txn_handle=txn_handle, params=params, session_secret=session_secret,
+                                       request_deadline=request_deadline, bc_deadline=bc_deadline)
         won = False
         try:
             if owned is None:
@@ -395,7 +416,7 @@ class AuthTransactions:
                 await self.cache.ensure_discovery(bc_deadline)
                 response = await self._exchange(owned, params.code)
                 proof = await validate_proof(cfg=self.cfg, cache=self.cache, token_response=response,
-                                             nonce=owned.record.nonce, deadline_ms=bc_deadline, now_s=self._wall_s())
+                                             nonce=owned.record.nonce, deadline_ms=bc_deadline, wall_s=self._wall_s)
             except (ProofError, FetchFailure):
                 return CallbackResult(self.owner_fail(owned) or "T12", False)
             row, secret, _s = self.complete(owned, proof)

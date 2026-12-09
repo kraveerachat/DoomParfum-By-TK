@@ -104,7 +104,7 @@ class PV_Parsing(unittest.TestCase):
                 with self.assertRaises(P.ProofError):
                     P.parse_token_response(raw)
         self.assertEqual(P.parse_token_response(b'{"token_type":"bearer","id_token":"a","refresh_token":"r"}'),
-                         ("a", ""))
+                         ("a", None))
 
     def test_claims(self):
         good = lambda **c: P.validate_claims(P.parse_id_token(self.tok(claims=c)).claims, cfg=self.cfg,  # noqa: E731
