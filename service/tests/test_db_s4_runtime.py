@@ -32,7 +32,8 @@ from service.app import Runtime
 from service.config import ServiceConfig
 from service.principal import broker as B
 from service.principal.errors import SafeError
-from service.tests.support.dbharness import GROUP, MIGRATIONS, Cluster, evidence, requires_db, unique_login
+from service.tests.support.dbharness import (GROUP, MIGRATIONS, Cluster, catalog_fingerprint, evidence, requires_db,
+                                              unique_login)
 from service.tests.support.ledger import LEDGER
 from service.tests.test_db_integrated import Mount
 
@@ -226,6 +227,10 @@ class S4Runtime(unittest.TestCase):
             ("M11", None, None),   # a large object owned by the group (no ACL effect elsewhere)
         ]
         results = {}
+        with self.cl.admin() as adm:
+            fp_before = catalog_fingerprint(adm)
+            datacl_was_null = adm.execute("SELECT datacl IS NULL FROM pg_database"
+                                          " WHERE datname=current_database()").fetchone()[0]
         rt0 = self.runtime([e])
         self.assertEqual(asyncio.run(rt0.verify_all()), {e: True}, rt0.broker.refusals)    # positive control first
         for row, apply, undo in controls:
@@ -243,9 +248,22 @@ class S4Runtime(unittest.TestCase):
             finally:
                 with self.cl.admin() as adm:
                     adm.execute(undo)
+                    if row == "M3" and datacl_was_null:
+                        # GRANT then REVOKE leaves an explicit ACL equal to the default where there was none
+                        # (S4 run s4db3, T19 'database_acl'). Restore the representation, guarded: only when the
+                        # explicit ACL is exactly acldefault, i.e. no privilege changes (disposable cluster only).
+                        same = adm.execute("SELECT datacl = acldefault('d', datdba) FROM pg_database"
+                                           " WHERE datname=current_database()").fetchone()[0]
+                        self.assertTrue(same, "M3 undo left a non-default database ACL")
+                        adm.execute("UPDATE pg_catalog.pg_database SET datacl = NULL"
+                                    " WHERE datname=current_database()")
             self.assertFalse(ok, row)
             self.assertEqual(reason, "g1_" + row, results[row])
             self.assertNotEqual(rt.managers[e].state, "VERIFIED")
+        with self.cl.admin() as adm:
+            fp_after = catalog_fingerprint(adm)
+        results["catalog_unchanged"] = fp_after["sha256"] == fp_before["sha256"]
+        self.assertEqual(sorted(k for k in fp_before["json"] if fp_before["json"][k] != fp_after["json"].get(k)), [])
         rt2 = self.runtime([e])
         results["restored"] = asyncio.run(rt2.verify_all())[e]
         OBS["g1_negative_controls"] = results
