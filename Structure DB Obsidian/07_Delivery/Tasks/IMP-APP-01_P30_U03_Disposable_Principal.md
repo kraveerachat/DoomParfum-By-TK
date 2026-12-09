@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-06
+updated: 2026-12-09
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -16,7 +16,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S3 COMPLETE as a session (2026-12-06): frozen error envelope conformed; T08 (g), T36, T45 and T47 closed; the docs-only Amendment A1 prepared on its own branch (PROPOSED). **ACCEPTANCE PENDING:** non-author review, Owner dispositions on A1 (E-SUB-1, W-R7 A1, success schemas), T46 review. S2 COMPLETE (2026-12-05). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
+- **State (2026-12-09):** S4 IN PROGRESS — targeted remediation of the S3 consolidated independent review (verdict BLOCKED until independent closure). Implementation BLOCKED pending remediation and independent closure.
+- **Previous state:** S3 COMPLETE as a session (2026-12-06): frozen error envelope conformed; T08 (g), T36, T45 and T47 closed; the docs-only Amendment A1 prepared on its own branch (PROPOSED). **ACCEPTANCE PENDING:** non-author review, Owner dispositions on A1 (E-SUB-1, W-R7 A1, success schemas), T46 review. S2 COMPLETE (2026-12-05). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
 - **Branch / worktree:** `feat/p30-u03-disposable-principal`, worktree `.local/worktrees/imp-app-01-u03-principal`.
@@ -256,6 +257,46 @@ Full report: [[2026-12-06_IMP-APP-01_S3_Report]]; summary: [[2026-12-06_IMP-APP-
 - **Private retention.** 227 files plus a verified manifest (`5770bba1…798f`) in the Owner's private vault; path not recorded here.
 - **Amendment A1.** Branch `plan/p30-u03-amendment-a1`, local commit `080706f` (5 files, docs only, PROPOSED).
 - **Environment.** Only `dpt-u03-*` resources were used, and 0 were left after every run. The preview was not touched.
+
+### Session S4 — targeted remediation of the S3 independent review (2026-12-09) — IN PROGRESS
+
+#### Plan / Why / Scope
+Owner instruction "IMP-APP-01 S4: Targeted Remediation of Independent Review Findings" (chat, 2026-12-09; a provisional workflow instruction, not an authenticated artifact). Intake: implementation corrections are class **A** (same task, branch and future PR). The normative revisions are class **C** on the existing amendment branch `plan/p30-u03-amendment-a1` (one bounded successor revision; the reviewed `080706f` is preserved). Controlling input: the S3 consolidated independent review, verified before any edit (24653 bytes, SHA-256 `02c0ea2f1ef98631af6a0079c40d553487990585fcd9e9389d998bba0503c503`; held privately, sanitized record to follow). Review verdict: **BLOCKED** until independent closure. Owner dispositions recorded in this session: D1 retain Authlib 1.9.11; A1-1 conditional in principle; A1-2 REQUEST-REVISION; A1-3 accept the three reviewed bodies subject to the effective amendment; AT-08 confirmed (uniform 401, no timing-equivalence claim); AT-04 405 + exact `Allow` retained, method-rejection body/status policy routed through the amendment; D4 retained; T46 REQUEST-REVISION (no allowlist acceptance). Push, PR creation, merge, live database access and production mutation: **NO**.
+
+#### Starting state (verified 2026-12-09)
+`origin/main` = `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0` (fetched; the stale local `main` ref was not used). Implementation worktree clean at `bd2ee78bee5565cad9179e2eccc246d1dbbbac65` (records), with code `13716b948ed267b36648f5acc31b799ca396ec29` an ancestor. Amendment worktree clean at `080706fae43e6d8e87eda3d575423e951b2eaf17`.
+
+#### Expected changes (exact intended filenames, recorded before writing)
+Implementation branch:
+- **Modified source:** `service/app.py`, `service/principal/primitive.py`, `service/principal/activation.py`, `service/principal/broker.py`, `service/principal/oidc.py`, `service/principal/proof.py`, `service/principal/backchannel.py`, `database/migrations/009_application_principal.sql` (candidate migration of this task; adoption of a pre-existing role is refused).
+- **Modified tests / support:** `service/tests/support/dbharness.py`, `service/tests/support/operator.py`, `service/tests/runtime_containment.py`, `service/tests/t39_driver.py`, `service/tests/test_static_startup.py`, `service/tests/test_h1_backchannel.py`, `service/tests/test_oidc_routes.py`, `service/tests/test_oidc_transactions.py`, `service/tests/test_oidc_proof.py`, `service/tests/test_error_envelope.py`, `service/tests/test_db_integrated.py`, `service/tests/test_db_rotation.py`, `service/tests/test_db_inventory.py`, `service/tests/test_db_wr7_amendment.py` (EXPERIMENTAL, non-effective), `service/tests/test_t47_irot.py`, `service/tests/test_t47_traceability.py`, `service/tests/test_units.py`, `service/tests/test_activation.py`, `service/tests/test_primitive.py`, `service/tests/test_db_admission.py`.
+- **New tests / support:** `service/tests/test_s4_routes.py` (R2 route-level regressions), `service/tests/test_db_s4_runtime.py` (R1 runtime reload / refusal / G1 startup on the production-shaped path), `service/tests/support/ledger.py` (independent provisioning ledger, R6), `service/tests/allowlists/t46_candidate_s4.json` (separately bound successor candidate; the original stays unchanged).
+- **Records:** this note, `00_Home/Project_Status.md`, `08_Operations/Agent_Run_Log.md`, `08_Operations/Change_Log.md`; in `08_Operations/Reports/IMP-APP-01/`: `2026-12-09_IMP-APP-01_S3_Independent_Review_Record.md` (sanitized import + finding tracker), `2026-12-09_IMP-APP-01_S4_Report.md`, `2026-12-09_IMP-APP-01_S4_Delta_Review_Handoff.md`, `2026-12-09_IMP-APP-01_PR_Description_Draft_S4.md`, `2026-12-09_IMP-APP-01_T46_Successor_Candidate_Packet.md`; `08_Operations/Summaries/IMP-APP-01/2026-12-09_IMP-APP-01_S4_Summary.md`.
+
+Amendment branch (`plan/p30-u03-amendment-a1`):
+- new `06_Engineering/Post_PR30_U03_Amendment_A1_r2.md` (successor; `Post_PR30_U03_Amendment_A1.md` unchanged);
+- `07_Delivery/Tasks/DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness.md` (session appended);
+- new `08_Operations/Reports/DPT-PLAN-011/2026-12-09_DPT-PLAN-011_Amendment_A1_r2_PR_Description_Draft.md`;
+- `08_Operations/Change_Log.md`, `08_Operations/Agent_Run_Log.md`.
+
+Any file beyond these lists will be recorded at the checkpoint, not claimed as pre-listed.
+
+#### Finding-to-file mapping (review IDs as in the original)
+| Finding | Files |
+|---|---|
+| R1 runtime reload, snapshot currency, refusal wiring | `app.py`, `primitive.py`, `activation.py`, `broker.py`; tests `test_db_s4_runtime.py`, `test_activation.py`, `test_primitive.py` |
+| R1 cancellation, late completion, cleanup disposition | `broker.py`; tests `test_db_s4_runtime.py`, `test_db_admission.py` |
+| R1 startup G1 (M1–M7), pre-existing role adoption | `broker.py`, `app.py`, `009_application_principal.sql`; tests `test_db_s4_runtime.py` |
+| R2 APIRoute routing, session-end Origin + LO-02 clearing | `app.py`; tests `test_s4_routes.py`, `test_oidc_routes.py`, `test_error_envelope.py` |
+| R2 callback AD-4 accounting, T11 before parse, T8→T9, disconnect | `app.py`, `oidc.py`; tests `test_s4_routes.py`, `test_oidc_transactions.py` |
+| R2 PV-14 absent access token, claim-time sampling | `proof.py`, `oidc.py`; tests `test_oidc_proof.py` |
+| R3 E-SUB-1 structured assertions, final-image lock | `test_static_startup.py`, `runtime_containment.py` |
+| R4 W-R7 / A1-2 | amendment `Post_PR30_U03_Amendment_A1_r2.md`; experimental `support/operator.py`, `test_db_wr7_amendment.py` |
+| R5 T46 comparator and successor candidate | `test_db_inventory.py`, `support/dbharness.py`, `allowlists/t46_candidate_s4.json` |
+| R6 R-e, R-l, R-m, R-q, T05, T09, T17, T36, T45, T47, independent ledger | `support/ledger.py`, `test_db_integrated.py`, `test_db_rotation.py`, `test_t47_irot.py`, `test_t47_traceability.py`, `test_db_s4_runtime.py` |
+| R7 H1 worker lifetime, start failure, stalled send | `backchannel.py`; tests `test_h1_backchannel.py` |
+| R8 merge order | records only |
+| R9 records, validator baselines | records only |
 
 ## Reports
 
