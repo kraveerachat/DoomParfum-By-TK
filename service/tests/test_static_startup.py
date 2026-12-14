@@ -187,9 +187,16 @@ class T21_T22_T23_T26_Startup(unittest.TestCase):
             with self.assertRaises(startup.StartupRefused):
                 startup.check_libpq()
 
+    @staticmethod
+    def _release_single_instance_lock():
+        if startup._lock_fd is not None:
+            os.close(startup._lock_fd)  # closing the descriptor releases the flock
+            startup._lock_fd = None
+
     def test_T26_single_instance(self):
         path = f"/tmp/dpt-test-{os.getpid()}.lock"
         startup.acquire_single_instance_lock(path)
+        self.addCleanup(self._release_single_instance_lock)  # S6: re-runnable in one process (T15 sweep)
         out = subprocess.run([sys.executable, "-B", "-c",
                               "import sys; sys.path.insert(0,'/app');"
                               "from service.principal import startup as s\n"
