@@ -138,6 +138,55 @@ def _raw_path(scope) -> bytes:
     return scope.get("raw_path") or scope["path"].encode("utf-8")
 
 
+PUBLICATION_KEY = "dpt.signin_publication"
+
+
+class _Publication:
+    """S6 (S5 review R2): the service-level publication of a sign-in success.
+
+    A sign-in is PUBLISHED when the complete success response carrying the session cookie has been accepted by
+    the ASGI server's `send`: the `http.response.start` with status 200 and the session `Set-Cookie`, then the
+    final `http.response.body`. Acceptance means the awaited `send` returned normally. That is the service's
+    handoff to the ASGI server. It is not browser receipt, and the relay and transport obligations (U06, U07)
+    stay separate gates. Any other outcome is unpublished: a send that raised or was cancelled (an ambiguous
+    delivery), a different response (for example the 503 that replaces an oversize body), or no send. An
+    unpublished issued session is revoked in `settle`. A cookie the client might hold after an ambiguous send is
+    then inert, so the ambiguity fails closed."""
+    __slots__ = ("ctl", "_start_ok", "_carries_cookie", "published", "settled")
+
+    def __init__(self) -> None:
+        self.ctl = None              # the callback's CallbackControl, registered by the callback handler
+        self._start_ok = False
+        self._carries_cookie = False
+        self.published = False
+        self.settled = False
+
+    def before_send(self, msg) -> None:
+        if msg["type"] == "http.response.start":
+            self._carries_cookie = msg.get("status") == 200 and any(
+                k == b"set-cookie" and v.startswith(SESSION_COOKIE + b"=") for k, v in msg.get("headers", ()))
+
+    def after_send(self, msg) -> None:
+        if msg["type"] == "http.response.start":
+            self._start_ok = True
+        elif msg["type"] == "http.response.body" and not msg.get("more_body", False):
+            if self._start_ok and self._carries_cookie:
+                self.published = True
+
+    def settle(self, authority) -> None:
+        """Synchronous and idempotent. Stops the child from issuing (one step), then revokes exactly the
+        session this request issued, unless it was published. No other session is touched."""
+        if self.settled:
+            return
+        self.settled = True
+        ctl = self.ctl
+        if ctl is None:
+            return
+        ctl.live = False
+        if ctl.issued is not None and not self.published:
+            authority.revoke_session(ctl.issued, "signin_unpublished")
+
+
 class U03Service:
     """Pure ASGI layer in front of FastAPI: request-size admission before any routing or work, then the FastAPI
     application, whose HTTP surface consists of APIRoute path operations only (AT-04)."""
@@ -153,23 +202,35 @@ class U03Service:
         if scope["type"] != "http":
             return await self.fastapi_app(scope, receive, send)
         started = False
+        # S6 (S5 review R2): the sign-in publication record of this request. It exists for every request and
+        # is used only by the callback handler, which registers its CallbackControl in it.
+        pub = _Publication()
+        scope[PUBLICATION_KEY] = pub
 
         async def tracked_send(msg):
             nonlocal started
             if msg["type"] == "http.response.start":
                 started = True
+            pub.before_send(msg)
             await send(msg)
+            pub.after_send(msg)      # reached only when the ASGI server accepted the message
         try:
-            early = self._admit(scope)
-        except SafeError as exc:
-            early = _error(exc.code)
-        if early is not None:
-            return await early(scope, receive, tracked_send)
-        try:
-            await self.fastapi_app(scope, receive, tracked_send)
-        except Exception:  # noqa: BLE001 - an unexpected fault: the frozen 503 if nothing was sent yet
-            if not started:
-                await _error("temporarily_unavailable")(scope, receive, tracked_send)
+            try:
+                early = self._admit(scope)
+            except SafeError as exc:
+                early = _error(exc.code)
+            if early is not None:
+                return await early(scope, receive, tracked_send)
+            try:
+                await self.fastapi_app(scope, receive, tracked_send)
+            except Exception:  # noqa: BLE001 - an unexpected fault: the frozen 503 if nothing was sent yet
+                if not started:
+                    await _error("temporarily_unavailable")(scope, receive, tracked_send)
+        finally:
+            # One synchronous step (no await, so a cancellation cannot interrupt it): a session issued by this
+            # request's callback that was not published by an accepted send is revoked. This covers a send that
+            # raised or was cancelled, a cancellation after the handler returned, a rendered 503 and no send.
+            pub.settle(self.authority)
 
     # ------------------------------------------------------------------------------------------ admission
     def _admit(self, scope):
@@ -290,45 +351,55 @@ class U03Service:
                 return True
             return clen is not None and clen.strip() != b"0"
 
+        pub = scope.get(PUBLICATION_KEY)
+        if pub is None or pub.ctl is not None:
+            raise SafeError("temporarily_unavailable")     # only reachable through U03Service, once per request
         deadline = self.authority.clock.now_ms() + REQUEST_DEADLINE_MS
         ctl = CallbackControl()   # S5 (review R2): shared with the child (live / issued)
+        pub.ctl = ctl             # S6: the outermost layer owns publication and revocation of what ctl issues
         work = asyncio.ensure_future(run_with_deadline(
             self.auth.callback(raw_query=scope.get("query_string", b""), cookie_parser=parse_cookies,
                                body_present=body_present(), control=ctl),
             deadline, self.authority.clock))
         watcher = asyncio.ensure_future(_watch_disconnect(request.receive))
-        published = False
         try:
-            await asyncio.wait({work, watcher}, return_when=asyncio.FIRST_COMPLETED)
-            if not work.done() and watcher.done() and watcher.result():
+            # S6 (S5 review R2): the handler never awaits the child itself. It waits, bounded by the request
+            # deadline plus the cancellation-acknowledgement bound, for the child's completion or a disconnect.
+            # A child that ignores its deadline cancellation therefore cannot hold the handler, and a cancelled
+            # child is never assumed to have stopped.
+            limit = max(deadline - self.authority.clock.now_ms(), 0) / 1000 + CALLBACK_DRAIN_MS / 1000
+            await asyncio.wait({work, watcher}, timeout=limit, return_when=asyncio.FIRST_COMPLETED)
+            if not work.done() and watcher.done() and not watcher.result():
+                # The watcher stopped watching (a protocol anomaly of the caller): wait for the child alone,
+                # within what is left of the same bound.
+                limit = max(deadline - self.authority.clock.now_ms(), 0) / 1000 + CALLBACK_DRAIN_MS / 1000
+                await asyncio.wait({work}, timeout=limit)
+            disconnected = watcher.done() and not watcher.cancelled() and watcher.result() is True
+            if disconnected or not work.done():
+                # A disconnect of the service hop (it wins even over a finished child: an ASGI server may accept
+                # sends after the client has gone, so no success is offered to a known-absent client), or the
+                # deadline plus the bound has passed. In one step the
+                # request stops wanting a result, so the child's final compare-and-issue refuses; the bounded
+                # drain in `finally` then cancels it. Its own `finally` keeps the AD-4 owner failure and the
+                # exactly-once conversion (ownership stays with the child).
                 ctl.live = False
-                work.cancel()                                           # the service hop went away
-            try:
-                result = await work
-            except asyncio.CancelledError:
-                if asyncio.current_task().cancelling():
-                    raise                       # S5: this handler itself is being torn down; never swallowed
-                return _failure()                                       # the child was cancelled: AT-08
-            except (asyncio.TimeoutError, SafeError, Exception):  # noqa: BLE001
-                return _failure()                                       # every failure is AT-08
-            if not result.ok:
                 return _failure()
-            resp = _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
+            if work.cancelled():
+                return _failure()                                       # the child alone was cancelled: AT-08
+            if work.exception() is not None:
+                return _failure()                                       # every failure is AT-08
+            result = work.result()
+            if not result.ok or not ctl.live:
+                return _failure()
+            return _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
                                    "lang": result.lang},
                              [(b"set-cookie", c.encode("ascii")) for c in result.set_cookies])
-            published = True
-            return resp
         finally:
-            # S5 (review R2): enclosing request teardown (cancellation of this handler, a disconnect, any other
-            # exit without a result). In one step the request stops wanting a result, so the child's final
-            # compare-and-issue refuses. The child is then cancelled and drained within the cancellation
-            # acknowledgement bound; its own `finally` performs the AD-4 owner failure and the exactly-once
-            # budget conversion (ownership stays with the child). A completion that had already issued a session
-            # before teardown is not published, and that session is revoked: no unpublished credential survives.
-            if not published:
-                ctl.live = False                                        # one step: stop, then revoke what
-                if ctl.issued is not None:                              # was issued before this step
-                    self.authority.revoke_session(ctl.issued, "signin_unpublished")
+            # Every exit, including this handler's own cancellation (never swallowed: it propagates from the
+            # awaits above). One step: the request stops wanting a result. Then the child and the watcher are
+            # cancelled and drained within the bound. Publication and the revocation of an unpublished issued
+            # session are decided by the ASGI send outcome in U03Service (`_Publication.settle`), not here.
+            ctl.live = False
             await asyncio.shield(_drain_callback(work, watcher))
 
 

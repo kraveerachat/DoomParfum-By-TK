@@ -22,6 +22,57 @@ from service.tests.support import t15
 from service.tests.support.dbharness import evidence, requires_db
 from service.tests.support.ledger import LEDGER
 
+# S6 (independent S5 review, T15 "the selected list omits negative suites ... and the sweep does not itself scan
+# every actual response"): the swept population is no longer hand-picked. It is EVERY unittest.TestCase class of
+# every `service.tests.test_*` module, minus the explicit exclusions below, each with its reason. A new test class
+# is therefore swept by default, and T15_Population fails on an exclusion that names no existing class. The S5
+# list (NEGATIVE, kept below for the record) is a subset of the derived population (asserted).
+EXCLUDED = {
+    "service.tests.test_db_t15_sweep.T15_Sweep": "the sweep itself",
+    "service.tests.test_db_t15_sweep.T15_CaptureControls": "controls of the capture (emit forbidden text on purpose)",
+    "service.tests.test_db_t15_sweep.T15_Population": "structural check of this population",
+    "service.tests.test_db_zz_rollback.T19Rollback": "destructive migration rollback of the run database; must run "
+                                                     "last; no service code path",
+    "service.tests.test_db_wr7_amendment.WR7_AmendmentValidation": "non-effective W-R7 experiment (amendment-"
+                                                                  "dependent; T45/T47 pending); test-support code",
+    "service.tests.test_db_wr7_a1r2.A1r2_Classification": "non-effective W-R7 experiment (pure classification)",
+    "service.tests.test_db_wr7_a1r2.A1r2_Validation": "non-effective W-R7 experiment",
+    "service.tests.test_db_wr7_a1r3.A1r3_Classification": "non-effective W-R7 experiment (pure classification)",
+    "service.tests.test_db_wr7_a1r3.A1r3_Validation": "non-effective W-R7 experiment",
+    "service.tests.test_db_t46_s4.T46_Successor": "catalog inventory comparison (T46, BLOCKED); queries only, no "
+                                                 "service code path emits",
+    "service.tests.test_db_t46_s5.T46_ExpectedSurface": "catalog inventory comparison (T46, BLOCKED); queries only",
+    "service.tests.test_db_inventory.T46_Inventory": "catalog inventory comparison; queries only",
+    "service.tests.test_db_s5_restart.T36_ProcessRestart": "runs the service in separate processes killed with "
+                                                           "SIGKILL: their streams are not visible to an in-process "
+                                                           "capture (residual; process streams are U03-T39's scope)",
+    "service.tests.test_t47_traceability.T47_Traceability": "static traceability table; executes no service code",
+    "service.tests.test_static_startup.T20_StaticImports": "static source inspection in subprocess probes; no "
+                                                          "service request or refusal path",
+}
+
+
+def derived_population(loader=None) -> list:
+    """Every TestCase class id of every `service.tests.test_*` module, sorted."""
+    import importlib
+    import inspect
+    loader = loader or unittest.TestLoader()
+    here = pathlib.Path(__file__).parent
+    out = []
+    for path in sorted(here.glob("test_*.py")):
+        mod = importlib.import_module(f"service.tests.{path.stem}")
+        for name, obj in vars(mod).items():
+            if (inspect.isclass(obj) and issubclass(obj, unittest.TestCase) and obj.__module__ == mod.__name__
+                    and loader.getTestCaseNames(obj)):
+                out.append(f"{mod.__name__}.{name}")
+    return sorted(out)
+
+
+def swept_population() -> list:
+    return [c for c in derived_population() if c not in EXCLUDED]
+
+
+# S5 hand-picked list, retained for the record and asserted to be covered by the derived population.
 NEGATIVE = [
     "service.tests.test_s4_routes.S4_AT04_APIRoute",
     "service.tests.test_s4_routes.S4_SessionEnd",
@@ -62,8 +113,73 @@ NEGATIVE = [
 ]
 
 
+_RESPONSES: list = []   # every ASGI response message U03Service emits while a swept test runs (S6)
+
+
+@contextlib.contextmanager
+def _response_tap():
+    """S6: records every message the ASGI application sends, whoever calls it (TestClient-free in-process calls,
+    the tests' own send collectors, the integrated stack). The application's behaviour is unchanged."""
+    from service import app as appmod
+    orig = appmod.U03Service.__call__
+
+    async def tapped(self, scope, receive, send):
+        cur: dict = {"path": scope.get("path"), "method": scope.get("method")}
+
+        async def tap_send(msg):
+            if msg["type"] == "http.response.start":
+                cur["status"], cur["headers"], cur["body"] = msg.get("status"), list(msg.get("headers", ())), b""
+                _RESPONSES.append(cur)
+            elif msg["type"] == "http.response.body":
+                cur["body"] = cur.get("body", b"") + msg.get("body", b"")
+            await send(msg)
+        return await orig(self, scope, receive, tap_send)
+    with mock.patch.object(appmod.U03Service, "__call__", tapped):
+        yield
+
+
+def response_violations(responses: list) -> list:
+    """S6 response oracle for U03-T15: every error response (status >= 400) is exactly the frozen
+    `Post30SafeError.v1` envelope (schema, code, fixed message, a well-formed fresh request_ref and nothing else),
+    with the status of the frozen table (or 405 + Allow for the AT-04 method rejection), no Set-Cookie, and no
+    forbidden class in any header. Success responses legitimately carry the session cookie and are out of scope."""
+    import json
+    import re
+    from service.principal.errors import FIELDS, MESSAGES, STATUS
+    out = []
+    for r in responses:
+        status = r.get("status")
+        if status is None or status < 400:
+            continue
+        where = f"{r.get('method')} {str(r.get('path'))[:40]} {status}"
+        hdrs = r.get("headers", [])
+        if any(k == b"set-cookie" for k, _ in hdrs):
+            out.append(where + ": Set-Cookie on an error")
+        htext = "\n".join(k.decode("latin-1") + ": " + v.decode("latin-1") for k, v in hdrs)
+        if t15.scan(htext):
+            out.append(where + f": header hit {t15.scan(htext)}")
+        try:
+            body = json.loads(r.get("body", b""))
+        except ValueError:
+            out.append(where + ": body is not the JSON envelope")
+            continue
+        if not isinstance(body, dict) or tuple(body) != FIELDS or body.get("schema") != "post30.error.v1":
+            out.append(where + ": not exactly the envelope fields")
+            continue
+        code = body["code"]
+        if code not in MESSAGES or body["message"] != MESSAGES[code]:
+            out.append(where + ": unknown code or non-fixed message")
+        elif not (STATUS[code] == status or (status == 405 and code == "invalid_request"
+                                              and any(k == b"allow" for k, _ in hdrs))):
+            out.append(where + f": status {status} not the frozen mapping of {code}")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{22}", str(body.get("request_ref", ""))):
+            out.append(where + ": malformed request_ref")
+    return out
+
+
 class _PerTest(unittest.TestResult):
-    """Opens a fresh capture at each test start and scans it at each test stop."""
+    """Opens a fresh capture at each test start and scans it at each test stop; S6: also checks every error
+    response the application sent during the test (response oracle)."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -73,13 +189,18 @@ class _PerTest(unittest.TestResult):
 
     def startTest(self, test) -> None:
         super().startTest(test)
+        _RESPONSES.clear()
         self._cm = t15.capture()
         self._box = self._cm.__enter__()
 
     def stopTest(self, test) -> None:
         self._cm.__exit__(None, None, None)
+        errors = [r for r in _RESPONSES if (r.get("status") or 0) >= 400]
         self.per[test.id()] = {"hits": t15.scan(self._box["text"]), "log_records": len(self._box["log"]),
-                               "stdout_bytes": len(self._box["stdout"]), "stderr_bytes": len(self._box["stderr"])}
+                               "stdout_bytes": len(self._box["stdout"]), "stderr_bytes": len(self._box["stderr"]),
+                               "responses": len(_RESPONSES), "error_responses": len(errors),
+                               "response_violations": response_violations(_RESPONSES)}
+        _RESPONSES.clear()
         super().stopTest(test)
 
 
@@ -103,7 +224,10 @@ def _ledger_oracle():
 class T15_Sweep(unittest.TestCase):
     def test_T15_every_negative_test_inspected(self):
         loader = unittest.TestLoader()
-        report: dict = {"targets": NEGATIVE, "tests": {}, "fixtures": {}, "failures": [], "skipped": []}
+        targets = swept_population()
+        report: dict = {"population": "every TestCase class of service.tests.test_* minus EXCLUDED (S6)",
+                        "targets": targets, "excluded": EXCLUDED, "tests": {}, "fixtures": {}, "failures": [],
+                        "skipped": []}
         prev = os.environ.get("DPT_EVIDENCE_DIR")
         if prev:
             sub = pathlib.Path(prev, "t15_sweep")
@@ -111,12 +235,12 @@ class T15_Sweep(unittest.TestCase):
             os.environ["DPT_EVIDENCE_DIR"] = str(sub)
         try:
             groups: dict = {}
-            for name in NEGATIVE:                             # one run per class: its fixtures run once
+            for name in targets:                              # one run per class: its fixtures run once
                 groups.setdefault(".".join(name.split(".")[:4]), []).append(name)
             for name, names in groups.items():
                 suite = loader.loadTestsFromNames(names)
                 result = _PerTest()
-                with t15.capture() as whole, _ledger_oracle():  # class fixtures (set-up / tear-down) included
+                with t15.capture() as whole, _ledger_oracle(), _response_tap():  # class fixtures included
                     suite.run(result)
                 report["fixtures"][name] = t15.scan(whole["text"])
                 report.setdefault("runs", {})[name] = result.testsRun
@@ -130,11 +254,56 @@ class T15_Sweep(unittest.TestCase):
         report["inspected"] = len(report["tests"])
         report["with_hits"] = {k: v["hits"] for k, v in report["tests"].items() if v["hits"]}
         report["fixture_hits"] = {k: v for k, v in report["fixtures"].items() if v}
-        evidence("s5_t15_sweep.json", report)
+        report["response_violations"] = {k: v["response_violations"] for k, v in report["tests"].items()
+                                         if v["response_violations"]}
+        report["error_responses_checked"] = sum(v["error_responses"] for v in report["tests"].values())
+        report["responses_seen"] = sum(v["responses"] for v in report["tests"].values())
+        report["classes_run"] = sorted(report.get("runs", {}))
+        evidence("s6_t15_sweep.json", report)
         self.assertEqual(report["failures"], [])
         self.assertEqual(report["with_hits"], {})
         self.assertEqual(report["fixture_hits"], {})
-        self.assertGreaterEqual(report["inspected"], 60)
+        self.assertEqual(report["response_violations"], {})
+        self.assertEqual(sorted({".".join(t.split(".")[:4]) for t in report["tests"]}), sorted(targets))
+        self.assertGreater(report["error_responses_checked"], 0)
+
+
+class T15_Population(unittest.TestCase):
+    """S6: the swept population is derived, not selected; exclusions are explicit and current."""
+
+    def test_population_is_derived_and_exclusions_are_current(self):
+        pop = derived_population()
+        stale = sorted(set(EXCLUDED) - set(pop))
+        self.assertEqual(stale, [], "an exclusion names no existing test class")
+        swept = swept_population()
+        self.assertTrue(set(NEGATIVE_CLASSES()) <= set(swept), sorted(set(NEGATIVE_CLASSES()) - set(swept)))
+        for must in ("service.tests.test_oidc_proof.FullProof", "service.tests.test_h1_backchannel.H1Demonstration",
+                     "service.tests.test_s6_callback_publication.S6_PublicationBoundary"):
+            self.assertIn(must, swept)
+        for name, why in EXCLUDED.items():
+            self.assertTrue(why.strip(), name)
+
+    def test_response_oracle_detects_each_violation(self):
+        """Negative controls for the S6 response oracle."""
+        import json as _j
+        from service.principal.errors import error_body
+        good = {"status": 401, "headers": [(b"content-type", b"application/json")],
+                "body": _j.dumps(error_body("authentication_required"), separators=(",", ":")).encode()}
+        self.assertEqual(response_violations([good]), [])
+        bad_cookie = dict(good, headers=good["headers"] + [(b"set-cookie", b"__Host-dpt-session=x")])
+        extra = dict(good, body=_j.dumps({**error_body("authentication_required"), "detail": "x"}).encode())
+        wrong_status = dict(good, status=403)
+        leak_header = dict(good, headers=good["headers"] + [(b"x-debug", b"SQLSTATE 28P01")])
+        for case in (bad_cookie, extra, wrong_status, leak_header):
+            self.assertNotEqual(response_violations([case]), [], case)
+        m405 = {"status": 405, "headers": [(b"allow", b"GET")],
+                "body": _j.dumps(error_body("invalid_request"), separators=(",", ":")).encode()}
+        self.assertEqual(response_violations([m405]), [])
+        self.assertNotEqual(response_violations([dict(m405, headers=[])]), [])
+
+
+def NEGATIVE_CLASSES() -> list:
+    return sorted({".".join(n.split(".")[:4]) for n in NEGATIVE})
 
 
 class T15_CaptureControls(unittest.TestCase):

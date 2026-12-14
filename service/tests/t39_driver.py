@@ -73,6 +73,28 @@ cases += [('POST', '/v1/session/end', {'Cookie': CK, 'Origin': 'https://evil.tes
           ('PUT', '/v1/auth/start/th', {}, None, (405, 'POST')),
           ('GET', '/v1/session', {'Content-Type': 'text/plain'}, b'abc', (400, None)),
           ('GET', '/v1/session', {'Cookie': '__Host-dpt-session=' + 'S' * 5000}, None, None)]
+# S6 (independent S5 review, T39 "the driver's selected requests do not cover every required negative case"): one
+# case per remaining HTTP-observable refusal class of the in-process negative suites (AT-01, AT-14, U03 r7 §6
+# admission, AT-08 inputs, LO-01/LO-02). The expected status is the contract's where it is fixed.
+_START = {'Origin': 'https://app.test', 'Sec-Fetch-Site': 'same-origin',
+          'Content-Type': 'application/x-www-form-urlencoded'}
+_TXN = {'Cookie': '__Host-dpt-txn=' + 'H' * 43}
+cases += [('POST', '/v1/auth/start/en', {k: v for k, v in _START.items() if k != 'Origin'}, b'return=home&intent=sign_in', (400, None)),
+          ('POST', '/v1/auth/start/en', dict(_START, **{'Sec-Fetch-Site': 'cross-site'}), b'return=home&intent=sign_in', (400, None)),
+          ('POST', '/v1/auth/start/en?x=1', _START, b'return=home&intent=sign_in', (400, None)),
+          ('POST', '/v1/auth/start/th', dict(_START, **{'Content-Type': 'application/json'}), b'{}', (400, None)),
+          ('POST', '/v1/auth/start/en', _START, b'return=home&intent=sign_in&pad=' + b'p' * 300, (400, None)),
+          ('POST', '/v1/auth/start/en', _START, b'return=nowhere&intent=sign_in', (400, None)),
+          ('POST', '/v1/auth/start/en', dict(_START, Cookie='__Host-dpt-txn=a; __Host-dpt-txn=b'), b'return=home&intent=sign_in', (400, None)),
+          ('POST', '/v1/auth/start/en', dict(_START, **{'Content-Encoding': 'gzip'}), b'return=home', (400, None)),
+          ('GET', '/v1/auth/callback?code=t39CODEtoken&iss=https%3A%2F%2Fidp.test%2Frealms%2Fdpt', _TXN, None, (401, None)),
+          ('GET', '/v1/auth/callback?code=t39CODEtoken&state=' + 'Q' * 43, {}, None, (401, None)),
+          ('GET', '/v1/auth/callback?error=access_denied&state=' + 'Q' * 43 + '&iss=https%3A%2F%2Fidp.test%2Frealms%2Fdpt', _TXN, None, (401, None)),
+          ('GET', '/v1/auth/callback?code=t39CODEtoken&state=' + 'Q' * 43 + '&code=x2', _TXN, None, (401, None)),
+          ('GET', '/v1/session', {'X-Fill': 'f' * 17000}, None, None),   # the server's own head limit may answer first: recorded
+          ('POST', '/v1/session/end', {'Origin': 'https://app.test', 'Sec-Fetch-Site': 'same-origin'}, None, (401, None)),
+          ('POST', '/v1/session/end', {'Origin': 'https://app.test', 'Sec-Fetch-Site': 'same-site', 'Cookie': CK}, None, (400, None)),
+          ('GET', '/v1/session?x=1', {'Cookie': CK}, None, (404, None))]
 # S5 (review T15/T39): the host drives one case per helper run and inspects the streams after each case.
 import os
 _sel = os.environ.get('T39_CASE')
@@ -92,6 +114,8 @@ for m, p, h, b, want in cases:
         status, allow = r.status, r.headers.get('Allow')
     except urllib.error.HTTPError as e:
         status, allow = e.code, e.headers.get('Allow')
+    except Exception as e:  # S6: a refusal below the application (connection closed) is recorded, not fatal
+        status, allow = 'transport:' + type(e).__name__, None
     ok = None if want is None else (status == want[0] and allow == want[1])
     out.append([m, p[:40], status, allow, ok])
 print(json.dumps(out))
@@ -149,11 +173,21 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
         rec["log_config"] = info["HostConfig"]["LogConfig"]
         rec["running"] = info["State"]["Running"]
         log_path = info.get("LogPath") or ""
-        persisted = sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v",
-                       f"{os.path.dirname(log_path)}:/logs:ro", "--entrypoint", "sh", test_image, "-c",
-                       f"cat /logs/{os.path.basename(log_path)}", check=False) if log_path else None
-        rec["persisted_log"] = (persisted.stdout if persisted and persisted.returncode == 0
-                                else f"NOT READABLE from this host ({(persisted.stderr if persisted else 'no LogPath')[-200:]})")
+        rec["log_path_basename"] = os.path.basename(log_path)
+        # S6 (independent S5 review, T39): the host's persisted log files, the current file AND every rotation
+        # file of this container (json-file names them <base>.1, <base>.2, ...), each read and recorded per file.
+        lister = (sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v",
+                     f"{os.path.dirname(log_path)}:/logs:ro", "--entrypoint", "python", test_image, "-B", "-c",
+                     "import json,os,sys;b=sys.argv[1];fs=sorted(f for f in os.listdir('/logs') if f==b or "
+                     "f.startswith(b+'.'));print(json.dumps({f:open('/logs/'+f,encoding='utf-8').read() for f in fs}))",
+                     rec["log_path_basename"], check=False) if log_path else None)
+        if lister is not None and lister.returncode == 0:
+            rec["persisted_files"] = json.loads(lister.stdout.strip().splitlines()[-1])
+            rec["persisted_log"] = "".join(rec["persisted_files"].values())
+        else:
+            rec["persisted_files"] = {}
+            rec["persisted_log"] = ("NOT READABLE from this host ("
+                                    + ((lister.stderr if lister else "no LogPath")[-200:]) + ")")
     finally:
         for kind, name in reversed(created):
             if kind == "container":
@@ -164,8 +198,21 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
                 sh("docker", "network", "rm", name, check=False)
         left = sh("docker", "ps", "-a", "--filter", f"label=dpt.run={runid}", "-q").stdout.strip()
         rec["leftover_containers"] = left
-    blob = rec["stdout"] + rec["stderr"] + (rec["persisted_log"] if not rec["persisted_log"].startswith("NOT READ") else "")
+    readable = bool(rec["persisted_files"]) and not rec["persisted_log"].startswith("NOT READ")
+    blob = rec["stdout"] + rec["stderr"] + (rec["persisted_log"] if readable else "")
     lines = [ln for ln in (rec["stdout"] + rec["stderr"]).splitlines() if ln.strip()]
+    # S6: decode every persisted json-file record and apply the same DG-1 and needle checks to its content.
+    persisted_lines, malformed = [], 0
+    for text in rec["persisted_files"].values():
+        for raw in text.splitlines():
+            if not raw.strip():
+                continue
+            try:
+                entry = json.loads(raw)
+                persisted_lines.append(entry["log"].rstrip("\n"))
+            except (ValueError, KeyError, TypeError):
+                malformed += 1
+    persisted_lines = [ln for ln in persisted_lines if ln.strip()]
     rec["checks"] = {
         "no_needle": [n for n in NEEDLES if n in blob],
         "only_dg1_lines": all(json.loads(ln).get("diag") in DG1_EVENTS
@@ -176,10 +223,21 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
         "asserted_cases": sum(1 for c in rec["driven"] if c[4] is not None),
         "per_case_inspected": len(rec["per_case"]),
         "per_case_failures": [c for c in rec["per_case"] if c["hits"] or c["non_dg1"]],
+        "persisted_readable": readable,
+        "persisted_files": sorted(rec["persisted_files"]),
+        "persisted_malformed_records": malformed,
+        "persisted_only_dg1_lines": readable and all(
+            ln.startswith("{") and json.loads(ln).get("diag") in DG1_EVENTS for ln in persisted_lines),
+        "persisted_no_needle": [n for n in NEEDLES if n in "\n".join(persisted_lines)],
+        "persisted_matches_streams": sorted(persisted_lines) == sorted(lines),
+        "transport_refusals": [c for c in rec["driven"] if isinstance(c[2], str)],
     }
-    ok = (not rec["checks"]["no_needle"] and rec["checks"]["only_dg1_lines"] and rec["checks"]["log_policy_matches"]
-          and rec["running"] and not rec["leftover_containers"] and not rec["checks"]["expected_status_mismatches"]
-          and not rec["checks"]["per_case_failures"] and rec["checks"]["per_case_inspected"] == len(rec["driven"]) > 0)
+    c = rec["checks"]
+    ok = (not c["no_needle"] and c["only_dg1_lines"] and c["log_policy_matches"]
+          and rec["running"] and not rec["leftover_containers"] and not c["expected_status_mismatches"]
+          and not c["per_case_failures"] and c["per_case_inspected"] == len(rec["driven"]) > 0
+          and c["persisted_readable"] and c["persisted_malformed_records"] == 0 and c["persisted_only_dg1_lines"]
+          and not c["persisted_no_needle"] and c["persisted_matches_streams"])
     rec["result"] = "PASS" if ok else "FAIL"
     with open(os.path.join(evidence_dir, "t39_running_container.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1, sort_keys=True)
