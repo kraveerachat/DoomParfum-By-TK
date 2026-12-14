@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-09
+updated: 2026-12-14
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -16,7 +16,12 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State (2026-12-09):** S4 COMPLETE as a session: the author's targeted remediation of the S3 consolidated independent review, plus the bounded successor amendment A1 r2 (PROPOSED). **Verdict still BLOCKED** until independent closure. Implementation BLOCKED; B-2 not satisfied; B-3 CONDITIONAL; T46 and C-PUBLIC-H BLOCKED.
+- **State (2026-12-14):** S5 COMPLETE as a session. It is the author's finding-driven remediation of the S4 focused independent delta review (R1-a generation-bound refusal, R2 callback teardown), with coverage for T08, T11, T15, T36 (genuine process restart) and T39, plus the bounded successor amendment A1 r3 (PROPOSED).
+  - **Verdict still BLOCKED** until independent closure.
+  - T46 and C-PUBLIC-H BLOCKED; T45 and T47 amendment-dependent.
+  - B-2 not satisfied; B-3 CONDITIONAL.
+  - LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED.
+- **State (2026-12-09, historical):** S4 COMPLETE as a session: the author's targeted remediation of the S3 consolidated independent review, plus the bounded successor amendment A1 r2 (PROPOSED). **Verdict still BLOCKED** until independent closure. Implementation BLOCKED; B-2 not satisfied; B-3 CONDITIONAL; T46 and C-PUBLIC-H BLOCKED.
 - **Previous state:** S3 COMPLETE as a session (2026-12-06): frozen error envelope conformed; T08 (g), T36, T45 and T47 closed; the docs-only Amendment A1 prepared on its own branch (PROPOSED). **ACCEPTANCE PENDING:** non-author review, Owner dispositions on A1 (E-SUB-1, W-R7 A1, success schemas), T46 review. S2 COMPLETE (2026-12-05). S1 COMPLETE (2026-12-04). LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED. Agent: Claude Code (`claude-opus-5-5`). Open items are the Owner decisions in "Handoff / Next Action".
 - **Owner instruction:** "DoomParfum By TK — Part 2 Implementation Kickoff: P30-U03", chat, 2026-12-04 (Asia/Bangkok; exact time not supplied). A chat instruction is a provisional workflow instruction, not an authenticated artifact. It authorizes, bounded: **B-1** disposable U03 implementation, **B-2** dependency/digest/lock/advisory/usage re-verification, **B-3** isolated H1 demonstration (conditional on B-2). Git write: local task branch and checkpoints only. Push, PR creation, live database access, production mutation, merge: **NO**.
 - **Task ID:** `IMP-APP-01` (Owner-proposed). Collision check 2026-12-04: no occurrence of `IMP-APP` in any file on `origin/main`, no branch and no PR with that ID or with `u03`/`principal` in its name. Allocated to this scope.
@@ -323,6 +328,87 @@ Only `dpt-u03-<runid>` projects and `dpt-u03-svc:*` tags were used; 0 containers
 #### Remaining / next action
 See Handoff (S4).
 
+### Session S5 — focused runtime closure and A1 r3 (2026-12-14) — COMPLETE (as a session; verdict BLOCKED)
+
+#### Plan / Why / Scope
+- **Instruction:** Owner instruction "IMP-APP-01 S5: Focused Runtime Closure and A1 r3" (chat, 2026-12-14; provisional, not an authenticated artifact). Finding-driven remediation of the S4 focused independent delta review (Codex; original 24,397 bytes, SHA-256 `f271df2d…130a`, held privately, unmodified).
+- **Lane A (class A):** R1-a generation-bound refusal; R2 callback teardown; coverage T08, T11, T15, T36 (genuine process restart) and T39.
+- **Lane B (class C):** the single bounded successor A1 r3 on the amendment branch.
+- **Owner directions:**
+  - A1-1 ACCEPT (r2 wording).
+  - A1-2 REQUEST-REVISION.
+  - A1-3 ACCEPT (byte-identical).
+  - AT-08 uniform 401 kept.
+  - AT-04: 405, exact `Allow` and the closed JSON `invalid_request` envelope, through a versioned annex; not implemented ahead of the merge.
+  - Authlib 1.9.11, PKCE-only, kept.
+  - T46: no allowlist acceptance.
+- **Not allowed:** push, PR, merge, live DB, production.
+
+#### Starting state (verified 2026-12-14)
+- `main` `31fe9ab`.
+- Implementation: code `d2a5adb`, records `43357d4`, clean.
+- Amendment: A1 r2 `4d1da2e`, clean.
+- Review hash checked twice.
+
+#### Expected changes
+**Process deviation:** no intended-filename record was made before the Lane A edits. The actual files are listed in the S5 report §3, after the fact.
+
+#### Actual work (S5)
+- **Code checkpoint (local):** `92f0d5636fe3083606208b472b4e15a7a78f131a` (parent `43357d4`), 18 files.
+- **R1-a:**
+  - the refusal hook and `Authority.stop_binding` take the snapshot and act only when it is current (`ActivationManager.stop_connections_for`);
+  - a snapshot superseded during the awaited checks raises `_Superseded`;
+  - stale refusals are recorded in `Broker.stale_refusals` and stop nothing.
+- **R2:**
+  - `CallbackControl(live, issued)`;
+  - every unpublished exit clears `live` and revokes an issued, unpublished session;
+  - shielded, bounded drain of the child and the watcher;
+  - an enclosing cancellation propagates.
+- **Coverage:**
+  - `test_db_s5_runtime` (T08, T17);
+  - `test_s5_callback_teardown` (T40/T41);
+  - `test_db_s5_coverage` (T11: M2 negatives for L and G; G1 upper bound at every migration prefix; observation P-1);
+  - `test_db_s5_restart` with `support/t36_child.py` (T36: real process, SIGKILL at 15 boundaries);
+  - `test_db_t15_sweep` with `support/t15.py` (T15: 78 negative tests inspected, 0 matches);
+  - per-case T39 inspection;
+  - `test_db_t46_s5` with the independent expected surface (T46 BLOCKED).
+- **Experimental (kept distinct):** `support/fence_a1r3.py`, `test_db_wr7_a1r3.py`.
+- **Amendment:** `Post_PR30_U03_Amendment_A1_r3` (amendment branch), commit `d73746f3a7281aed100036a6bffda2c576da0b30`, blob `4d0b9336…92a2`, PROPOSED. Nothing normative from it is implemented.
+- **Final image pair** (LF-exact export of `92f0d56`, byte-compared with Git): runtime `sha256:86394fa7b2889ab8c1fe05ed9b22902811868c86a4386adb7826574bcf7d5c9a`, test `sha256:e4f02b677c3795083ec5a714d30562ebb7adfe4d55bfbfbe232e7e64b83f5ec4`.
+
+#### Tests and evidence (exact)
+- RED against `d2a5adb` → GREEN:
+  - R2 `s5red-teardown-2` (failures 3) → `s5green-teardown-2` (5 OK);
+  - R1-a `s5red-supersession` (failures 4) → `s5green-supersession` (4 OK).
+- Regression with mounts: `s5reg-mount`, 295 run, OK, 2 skipped.
+- Final full suite: 304 run, OK, 2 skipped (run `s5final`, `be19fdd7…176c`).
+- E-SUB-1: identical in both S5 images and to S4 (`9b9fd143…7cda`).
+- T29: OK (`8de019ae…ad75`).
+- Installed set = lock: 17 OK.
+- T39: PASS, 18 requests, per-case inspection (18), 0 per-case failures (`428eca41…6b90`).
+- H1: strict rejection at D.
+- A1 r3 experiment (non-effective):
+  - `s5a1r3b` 5/5;
+  - the failed run `s5a1r3a` is retained.
+- Validator: implementation 41, amendment 35 (both at baseline); 0 secret-pattern candidates.
+
+#### Failures and corrections found in S5 (author)
+- The first RED teardown run errored on a harness patch of a constant absent from the reviewed code. The harness was corrected.
+- T11:
+  - `has_sequence_privilege` on a TOAST relation (CASE guard);
+  - the raw-EXECUTE assertion found P-1 (PUBLIC-default EXECUTE on `dpt_guard` at 005–006, unreachable). The assertion was corrected to the reachable set, as G1 states.
+- T36: wrong expectation of the held count.
+- T15: the per-test approved set lacked earlier provisioned members. The sweep now runs per class, with the ledger-widened oracle.
+- `s5reg-mount`: the private wrapper was edited during the run, so teardown was skipped. Teardown was done by hand, and 0 resources remained.
+
+#### Environment
+- Only `dpt-u03-<runid>` projects and `dpt-u03-svc:*` tags were used.
+- 0 containers, volumes and networks remained after each run.
+- The preview, the project database, live credentials and unrelated containers were untouched.
+
+#### Remaining / next action
+See Handoff (S5).
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -347,16 +433,28 @@ See Handoff (S4).
 | [[2026-12-09_IMP-APP-01_S4_Delta_Review_Handoff]] | S4 | recorded in the S4 records commit | PUBLIC_SAFE (delta review not commissioned) |
 | [[2026-12-09_IMP-APP-01_PR_Description_Draft_S4]] | S4 | recorded in the S4 records commit | PUBLIC_SAFE (draft, unpublished; supersedes the S3 draft) |
 | [[2026-12-09_IMP-APP-01_T46_Successor_Candidate_Packet]] | S4 | recorded in the S4 records commit | PUBLIC_SAFE (candidate; not reviewed) |
+| [[2026-12-14_IMP-APP-01_S4_Focused_Delta_Review_Record]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE (sanitized import and finding tracker of the S4 focused delta review; the original is held privately) |
+| [[2026-12-14_IMP-APP-01_S5_Report]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE |
+| [[2026-12-14_IMP-APP-01_S5_Summary]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE |
+| [[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE (delta review not commissioned) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → the A1 r2 commit, not pushed.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3), not pushed.
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
 
-*(S4, 2026-12-09; supersedes the S3 list below, which stays as history.)* Open items:
+*(S5, 2026-12-14; supersedes the S4 list below, which stays as history.)* Open items, in the shortest delivery order:
+
+1. Commission the independent delta review ([[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]]) of A1 r3 and of the S5 code. The verdict stays BLOCKED until then.
+2. The Owner's disposition and merge of A1 r3, or of a separately delivered A1-1 / A1-3 / AT-04-M1 r3 if the Owner chooses that split. No split is made without the Owner.
+3. Once the amendment takes effect, align the implementation with it: AT-04-M1 r3 conformance, W-R7 r3 in production, T45 and the 62-row T47. Then an independent review of the implementation.
+4. T46 and C-PUBLIC-H stay BLOCKED; no allowlist is accepted.
+5. Publication authorization for the Draft PRs.
+
+*(S4, 2026-12-09; historical.)* Open items:
 
 1. Commission the independent delta review ([[2026-12-09_IMP-APP-01_S4_Delta_Review_Handoff]]) of the S4 code and of A1 r2. The review verdict stays BLOCKED until then; author verification is not closure.
 2. After that review, the Owner's dispositions on A1 r2 (A1-1, A1-2 with the C-PROV fence-role item, A1-3, AT-04-M1) and a publication decision for the amendment Draft PR, then the Owner's merge.

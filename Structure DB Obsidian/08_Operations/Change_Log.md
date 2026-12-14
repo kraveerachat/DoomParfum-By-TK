@@ -934,3 +934,29 @@ Implementation (local only, not pushed). `service/principal/errors.py`, `service
 
 ## 2026-12-09 — IMP-APP-01 S4 (targeted remediation of the S3 independent review)
 Implementation branch `feat/p30-u03-disposable-principal`, local. Code `ed35f19` → `1eae6b9` → `d2a5adb`: R1 runtime reload/refusal wiring, snapshot currency, G1 start-up check, migration 009 no longer adopts a pre-existing role, cancellation and observed dispositions; R2 exact-method APIRoutes, session-end Origin and LO-02 clearing, budget-first callback accounting, T8 → T9 before purge, disconnect propagation, PV-14, claim-time sampling; R3 structured E-SUB-1 probe and lock check; R5 T46 successor comparator and candidate; R6 independent provisioning ledger, runtime T05/T09/T17 and R-e/R-l/R-m/R-q coverage, corrected T47 mappings; R7 H1 worker lifetime and start failure. Records: [[IMP-APP-01_P30_U03_Disposable_Principal]] (S4 section), [[2026-12-09_IMP-APP-01_S3_Independent_Review_Record]], [[2026-12-09_IMP-APP-01_S4_Report]], [[2026-12-09_IMP-APP-01_S4_Summary]], [[2026-12-09_IMP-APP-01_S4_Delta_Review_Handoff]], [[2026-12-09_IMP-APP-01_PR_Description_Draft_S4]], [[2026-12-09_IMP-APP-01_T46_Successor_Candidate_Packet]]. Amendment A1 r2 on its own branch. No accepted or frozen document changed. Verdict BLOCKED until independent closure.
+
+
+## 2026-12-14 — IMP-APP-01 S5 (focused runtime closure of the S4 focused delta review)
+
+Implementation branch `feat/p30-u03-disposable-principal`, local. Code `92f0d56`:
+
+- **R1-a:** the refusal hook and `Authority.stop_binding` are bound to the refused snapshot's generation; a supersession during the awaited checks is not a refusal; stale refusals are recorded only.
+- **R2:** route callback teardown with `CallbackControl`, revocation of an unpublished session, and a bounded, shielded drain.
+- New tests:
+  - T08/T17 supersession;
+  - callback teardown;
+  - T11 M2 and per-prefix G1;
+  - T36 genuine process restart;
+  - T15 sweep;
+  - T46 independent expected surface.
+- Experimental: the A1 r3 fence (kept distinct).
+- Per-case T39.
+
+Records:
+- [[IMP-APP-01_P30_U03_Disposable_Principal]] (S5 section)
+- [[2026-12-14_IMP-APP-01_S4_Focused_Delta_Review_Record]]
+- [[2026-12-14_IMP-APP-01_S5_Report]]
+- [[2026-12-14_IMP-APP-01_S5_Summary]]
+- [[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]]
+
+Amendment A1 r3 is on its own branch. No accepted or frozen document changed. Verdict BLOCKED until independent closure.

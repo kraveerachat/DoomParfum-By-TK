@@ -12,6 +12,36 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-14 — IMP-APP-01 S5: focused runtime closure; U03 Amendment A1 r3 proposed (BLOCKED)
+
+The S4 focused independent delta review returned **BLOCKED** for the implementation, for A1 r2 and for T46. S5 is the author's finding-driven remediation, and it closes nothing; an independent reviewer must.
+
+- **Code (local):** `92f0d56` on `feat/p30-u03-disposable-principal`.
+  - R1-a: a refusal acts only on its own generation.
+  - R2: callback teardown, which revokes an unpublished session and drains the child.
+  - Coverage: T08, T11 (M2 negatives; G1 at every migration prefix), T15 (every negative test), T36 (genuine process restart) and T39 (per case).
+  - T46: an independent expected surface equals the observation. T46 stays BLOCKED.
+- **Final image pair** (LF-exact export of `92f0d56`):
+  - full suite 304 run, OK, 2 skipped (run `s5final`);
+  - E-SUB-1 identical in both images and to S4;
+  - installed set = lock;
+  - T29 OK;
+  - T39 PASS (per case).
+- **Amendment A1 r3 (docs only, PROPOSED):** on `plan/p30-u03-amendment-a1` (`d73746f`).
+  - A1-1 and A1-3 byte-identical.
+  - AT-04-M1 r3: the Owner's 405 JSON exception.
+  - W-R7 r3: a retirement-anchored fence, experiment non-effective.
+  - Not implemented.
+
+**Outstanding.**
+- Independent review of A1 r3 and S5.
+- The Owner's merge of the amendment.
+- Implementation alignment: AT-04-M1 r3, W-R7 r3, T45 and the 62-row T47.
+
+T46 and C-PUBLIC-H are BLOCKED. B-2 is not satisfied, and B-3 is CONDITIONAL. U01/G-IND, Q-F, BatchA, C-PROV and the other gates are unchanged.
+
+Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]. Report: [[2026-12-14_IMP-APP-01_S5_Report]].
+
 ## 2026-12-09 — IMP-APP-01 S4: targeted remediation of the S3 independent review; U03 Amendment A1 r2 proposed (BLOCKED)
 
 The S3 consolidated independent review returned **BLOCKED** (implementation, A1 and T46). S4 is the author's remediation. It closes nothing; an independent reviewer must.
