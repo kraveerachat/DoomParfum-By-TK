@@ -531,3 +531,54 @@ Both bodies are byte-identical to the prepared texts (S10 report §8, S9 report 
 **Git:** one local records-only commit (child of `c2a9a80`); `LOCAL_ONLY` / `NOT_PUSHED`; PR #39 shows `c2a9a80` until the authorized fast-forward. Its SHA is recorded by the next session or the PR.
 
 **Next action:** the Owner's one-time fast-forward authorization for PR #39; then the Owner's review and merge of PR #39 and PR #40.
+
+## Session 2026-12-14 (IMP-APP-01 S6, Scope A) — standalone amendment A1-core split
+
+**Class and route:** class **C** (§3.6), docs-only planning amendment, separately reviewable (§3.5 split). New branch `plan/p30-u03-a1-core`, created from verified `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0` and **not** from the A1 r3 branch. Raised by IMP-APP-01 session S6.
+
+**Authority:** the Owner's IMP-APP-01 S6 instruction (chat, 2026-12-14). It authorizes local preparation of a docs-only amendment containing exactly A1-1, A1-3 and AT-04-M1. It authorizes no push, PR or merge.
+
+**Basis:** the independent S5 focused delta review (Codex, continuing independent reviewer; 29 762 bytes, SHA-256 `440242c86aced9bcc80d86188c78d6aa8418545efef0be492adbcfb9050f589c`, held privately). It found:
+- A1-1 READY;
+- A1-3 READY;
+- AT-04-M1 READY for separate technical acceptance;
+- A1-2 REQUEST-REVISION, and the bundled A1 r3 BLOCKED.
+
+**Work:**
+- **New [[Post_PR30_U03_Amendment_A1_Core]]**, with three normative texts, each copied byte for byte from A1 r3:
+  - E-SUB-1: 1 996 bytes, `5ab2f332…2030`;
+  - the A1-3 bodies: 1 305 bytes, `f5191083…da21`;
+  - AT-04-M1 r3: 1 164 bytes, `8989c27a…d013`.
+
+  It also carries supporting necessity and evidence references, a scope and exclusions table, a source-to-successor equivalence table and the gate effects.
+- **New [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]]** with entry IDX-1. Its scope cell is identical to A1 r3's. Only the annex location, the proposing amendment and the status cell's "effective with" differ.
+- **Also new:** [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_PR_Description_Draft]] and [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_Review_Handoff]].
+
+**Excluded:**
+- A1-2 / W-R7 and R-s;
+- U03-T45 and an amended U03-T47;
+- T46 allowlist acceptance;
+- C-PROV, C-PUBLIC-H and U01 / G-IND;
+- implementation acceptance and operational authority.
+
+The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A1 r3 stay unchanged on `plan/p30-u03-amendment-a1`.
+
+**Unchanged:** U03 r7 `af867de6…b076`; SUS-1 r8 `e6f613a1…8b62`; Stack ADR r4 `4ba92094…e380`; first-slice ADR `5f5efb9e…10e5`; Register `7474afa3…5def`.
+
+**Status:** PROPOSED. A fresh exact-scope non-author review is PENDING. The S5 review assessed the A1 r3 excerpts, not this successor file. Author verification is not independent closure.
+
+**Gates unchanged:**
+- B-1, B-2 and B-3;
+- W-R7, T45 and T47;
+- T46 and C-PUBLIC-H (both BLOCKED);
+- C-PROV, C-REVAL, D-KC-C, D-TLS, U05, U06, UP-G1 and LR-08-B;
+- U01 / G-IND, Q-F and BatchA.
+
+**Git:** one local commit on `plan/p30-u03-a1-core`. Its SHA is recorded by the IMP-APP-01 S6 report. `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`.
+
+**Next action:**
+1. The Owner commissions the exact-scope review (handoff above).
+2. Owner publication authorization.
+3. Draft PR.
+4. Owner merge.
+5. After the merge, rebase the remaining W-R7 amendment without the four carried items.

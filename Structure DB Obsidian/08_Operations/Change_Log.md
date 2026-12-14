@@ -920,3 +920,15 @@ Docs only. Register revision 9 §19 appended to [[Post_PR30_Owner_Decision_Regis
 
 ## 2026-12-04 — DPT-PLAN-011 S11
 Publication: branches `plan/post30-app-decision-preparation` (`c2a9a80`) and `docs/imp-web-02-post-merge-records` (`25b4bdd`) pushed; Draft PR #39 and Draft PR #40 opened. Docs only (S11-c): new receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]], [[2026-12-04_DPT-PLAN-011_S11_Report]], [[2026-12-04_DPT-PLAN-011_S11_Summary]]; task-note S11 section, S10 rows completed with `c2a9a80`, one matrix row; current-status updates in [[Project_Status]], [[Backlog]] (two rows in place), [[Roadmap]] (dated pointer), [[Agent_Run_Log]] (S10 commit cell completed additively), [[Agent_Tool_Registry]] (publishing-identity status). Contracts, register r9, the frozen packet, earlier receipts, reports and records unchanged.
+
+## 2026-12-14 — DPT-PLAN-011 A1-core (standalone U03 amendment split, proposed)
+Docs only. New branch `plan/p30-u03-a1-core` from `main` `31fe9ab`, as authorized by the Owner in the IMP-APP-01 S6 instruction.
+
+New:
+- [[Post_PR30_U03_Amendment_A1_Core]]: A1-1 E-SUB-1, the A1-3 bodies and AT-04-M1 r3, each byte for byte from proposed A1 r3;
+- the additive [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]] (IDX-1);
+- [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_PR_Description_Draft]] and [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_Review_Handoff]].
+
+Appended: the task-note section and a PR Workstream Index section in Backlog.
+
+Excluded: A1-2 / W-R7, T45, T47, the T46 allowlist, C-PROV, C-PUBLIC-H and U01 / G-IND. No accepted or frozen document is edited. No push, PR or merge.

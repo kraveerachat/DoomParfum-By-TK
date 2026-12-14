@@ -492,3 +492,13 @@ The rows above are history. Current state:
 | DPT-GATE-012 | SECURITY DOCS (successor to #32) | NOT CREATED | `docs/dpt-gate-012-u01-continuation` | `a926385` | Separate gated lane; route PROPOSED / CONDITIONAL / NOT EFFECTIVE; G-IND NOT SATISFIED | Owner: route decision and reviewer commissioning |
 
 P30-U01 to P30-U13 stay aliases, not allocated task IDs, all IMPLEMENTATION BLOCKED. Completion matrix: [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]] (S7; *(S8)* current rows in its S8 section). *(S8, 2026-12-03)* The DPT-PLAN-011 row was corrected in place because it named superseded candidates (SUS-1 r5, U03 r4, register r5) and an S6 audit that S7 r2 has since received and verified. Its S7 wording is preserved in Git history at `b6b6445`. *(S9, 2026-12-04)* The row was corrected in place again for the S9 candidates and the delivery state; its S8 wording is preserved in Git history at `aecc07a`. *(S10, 2026-12-04)* Corrected in place for the recorded A-1, A-4 and APP-03 decisions; its S9 wording is preserved in Git history at `1988e17`. *(S11, 2026-12-04)* The IMP-WEB-02 and DPT-PLAN-011 rows were corrected in place for the publication of PR #40 and PR #39; their S10 wording is preserved in Git history at `c2a9a80`.
+
+## 2026-12-14 — PR Workstream Index: U03 amendment split (IMP-APP-01 S6)
+
+Rows for the U03 amendment and implementation lanes. PR #39 has **MERGED** (`31fe9ab`); the older DPT-PLAN-011 row above shows its pre-merge state.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C, standalone split) | NOT CREATED | `plan/p30-u03-a1-core` | `main` `31fe9ab` | PROPOSED; LOCAL_ONLY; carries A1-1, A1-3 and AT-04-M1 r3 + IDX-1 only | Exact-scope non-author review; Owner publication authorization; Owner merge |
+| DPT-PLAN-011 / A1 (W-R7 remainder) | PLAN AMENDMENT (class C) | NOT CREATED | `plan/p30-u03-amendment-a1` | `main` `31fe9ab` | A1, r2, r3 PROPOSED and kept; A1-2 REQUEST-REVISION; bundled r3 BLOCKED | W-R7 revision; after A1-core merges, rebase and drop the carried items |
+| IMP-APP-01 | IMPLEMENT (P30-U03) | NOT CREATED | `feat/p30-u03-disposable-principal` | #39 / `31fe9ab` | IN PROGRESS; review verdict BLOCKED | S6 closure; AT-04-M1 conformance after A1-core merges; T45 and T47 after an effective W-R7 |
