@@ -202,15 +202,19 @@ class Authority:
         self.bindings[login].disable(reason)
         return self.revoke_login(login, "binding_change")
 
-    def stop_binding(self, login: str) -> list:
+    def stop_binding(self, snapshot) -> list | None:
         """One step (§5 Safe failure, §7.4): a failed per-connection admission check stops further
         connections for that LOGIN until an operator clears it (a changed mount and a reload), clears its
-        snapshot and revokes its sessions and leases. Wired as the broker's refusal hook in the runtime."""
-        mgr = self.bindings.get(login)
-        if mgr is None:
-            return []
-        mgr.stop_connections()
-        return self.revoke_login(login, "binding_change")
+        snapshot and revokes its sessions and leases. Wired as the broker's refusal hook in the runtime.
+
+        S5 (review R1-a): the stop is bound to the exact snapshot (generation) whose connection was refused. If
+        that snapshot is no longer the binding's current one, it was already retired by the replacing step
+        (which revoked its sessions and leases); nothing changes and None is returned, so a stale refusal can
+        never stop or invalidate a current successor. Otherwise returns the affected leases."""
+        mgr = self.bindings.get(getattr(snapshot, "login", None))
+        if mgr is None or not mgr.stop_connections_for(snapshot):
+            return None
+        return self.revoke_login(snapshot.login, "binding_change")
 
     def _dispatch_revoked(self, leases: list) -> None:
         if leases and self.on_revoked is not None:

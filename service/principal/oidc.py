@@ -116,6 +116,7 @@ class Owned:
     record: TxnRecord
     request_deadline: int
     bc_deadline: int
+    control: object = None   # S5 (review R2): the owning request's CallbackControl, or None
 
 
 @dataclass(frozen=True)
@@ -346,6 +347,10 @@ class AuthTransactions:
         rec = owned.record
         if rec.state != IN_EXCHANGE or rec.owner is not owned.token:
             return self._row("T12"), None, None                            # AT-17 (1): no change
+        ctl = owned.control
+        if ctl is not None and not ctl.live:
+            rec.state = FAILED                                             # S5: the owning request is gone;
+            return self._row("T7"), None, None                             # nothing is issued for it
         now = self.clock.now_ms()
         if rec.attempt_gen != rec.lineage.generation:
             rec.state = FAILED
@@ -368,6 +373,8 @@ class AuthTransactions:
         except SafeError:
             rec.state = FAILED
             return self._row("T7"), None, None
+        if ctl is not None:
+            ctl.issued = s                                                 # S5: same step as the issuance
         rec.state = COMPLETED
         rec.session = s
         rec.lineage.sessions.append(s)
@@ -384,12 +391,16 @@ class AuthTransactions:
 
     # ------------------------------------------------------------------ the callback request
     async def callback(self, *, raw_query: bytes, txn_handle: str | None = None, session_secret: str | None = None,
-                       cookie_parser=None, body_present: bool = False) -> CallbackResult:
+                       cookie_parser=None, body_present: bool = False, control=None) -> CallbackResult:
         """The callback request. Order (S4, review R2; AT-20 rule (f); U03 r7 §6A AD-4): the budget admission
         is the FIRST step and a refused callback (T11) parses nothing. Only an admitted callback parses its
         cookies (`cookie_parser`, which may raise SafeError for an ambiguous or malformed cookie: no record can
         be named, so T14) and its parameters; a body on the callback is an AT-14 parameter failure. Every such
-        failure of an admitted callback is counted (AD-4 (iii))."""
+        failure of an admitted callback is counted (AD-4 (iii)).
+
+        `control` (S5, review R2): a CallbackControl owned by the enclosing request. Once its `live` is False
+        the final compare-and-issue step refuses (T7), so a completion that outlives its request issues nothing;
+        a session issued while it was live is recorded in `issued` in the issuing step."""
         admitted = self.clock.now_ms()
         request_deadline, bc_deadline = admitted + REQUEST_DEADLINE_MS, admitted + BACKCHANNEL_MS
         slot = self.admission.admit_callback()                             # AD-4: F + O < 5, O += 1, one step
@@ -408,6 +419,8 @@ class AuthTransactions:
         else:
             row, owned = self.classify(slot, txn_handle=txn_handle, params=params, session_secret=session_secret,
                                        request_deadline=request_deadline, bc_deadline=bc_deadline)
+        if owned is not None:
+            owned.control = control
         won = False
         try:
             if owned is None:
@@ -449,6 +462,17 @@ class AuthTransactions:
             raise ProofError("token_endpoint")
         parse_token_response(raw)  # shape check before validation (fails fast; validated again in validate_proof)
         return raw
+
+
+class CallbackControl:
+    """S5 (review R2): shared between the route handler and its callback child. `live` is cleared by the handler
+    in the step in which it stops wanting a result; `issued` is set by the child in the step that issues a
+    session. Both are plain attributes: every read and write is one synchronous step."""
+    __slots__ = ("live", "issued")
+
+    def __init__(self) -> None:
+        self.live = True
+        self.issued = None
 
 
 async def run_with_deadline(coro, deadline_ms: int, clock):

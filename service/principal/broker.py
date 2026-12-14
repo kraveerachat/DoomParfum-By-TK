@@ -163,7 +163,8 @@ class Broker:
         self.statement_ms, self.lock_ms, self.idle_tx_ms = statement_ms, lock_ms, idle_tx_ms
         self.last_statement_timeout_ms = None  # the SET LOCAL value of the last run (tests, D4)
         self.stopped: set = set()
-        self.refusals: list = []  # (login, reason) for tests and the operator; never in a response
+        self.refusals: list = []  # (login, reason) that stopped the current generation; never in a response
+        self.stale_refusals: list = []  # (login, reason) of a superseded generation: recorded, no stop (S5)
         self.leases: list = []    # every DbLease opened (tests, operator correlation); bounded below
         self.late_rejected = 0    # operation results that reached the acceptance step at or after the deadline
         self._running: dict = {}  # authority lease id -> the asyncio task running its database work
@@ -241,10 +242,16 @@ class Broker:
             if not bootstrap and snap.state != "VERIFIED":
                 raise _Superseded()
         except AdmissionRefused as exc:
-            self.refusals.append((snap.login, exc.reason))
-            self.stopped.add((snap.login, snap.load_seq))  # cleared only by an operator reload (new load_seq)
-            if self.on_refusal is not None:
-                self.on_refusal(snap.login)  # Authority.stop_binding (runtime wiring)
+            # S5 (review R1-a): the refusal and its state transition are bound to the exact snapshot whose
+            # connection was refused. This block runs without an intervening await, so the currency test and
+            # the stop hook are one step. A snapshot that was replaced while its checks were awaited is already
+            # retired (the replacing step revoked its sessions and leases): its refusal is recorded as stale
+            # and never stops or disables the current successor. The hook re-checks currency itself.
+            self.stopped.add((snap.login, snap.load_seq))  # this generation only; a reload makes a new load_seq
+            applied = snap.state != "SUPERSEDED"
+            if applied and self.on_refusal is not None:
+                applied = self.on_refusal(snap) is not None  # Authority.stop_binding (runtime wiring)
+            (self.refusals if applied else self.stale_refusals).append((snap.login, exc.reason))
             await asyncio.shield(self.discard(conn, lease))
             raise SafeError("temporarily_unavailable") from None
         except asyncio.CancelledError:
@@ -291,7 +298,9 @@ class Broker:
         if (await cur.fetchone())[0] != snap.actor_ref:
             raise AdmissionRefused("principal")
         if not bootstrap and snap.state != "VERIFIED":  # ordinary checks only
-            raise AdmissionRefused("snapshot")
+            # S5 (review R1-a): replaced or cleared while these checks were awaited. That is a supersession of
+            # this generation, not a server refusal: it must not reach the refusal hook.
+            raise _Superseded()
 
     async def _g1_startup(self, conn) -> None:
         """M1 to M7 (+ M11) on the bootstrap verification connection; any row that does not hold refuses the

@@ -44,7 +44,7 @@ class DbAdmission(unittest.TestCase):
     def broker(self, **kw):
         self.calls = []
         b = B.Broker(self.cl.db_config(**kw.pop("cfg", {})), lambda: self.approved,
-                     on_refusal=lambda login: self.calls.append(login), **kw)
+                     on_refusal=lambda snap: self.calls.append(snap.login) or [], **kw)  # S5: hook takes the snapshot
         return b
 
     def refused(self, snap, reason, **kw):

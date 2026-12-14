@@ -246,6 +246,17 @@ class ActivationManager:
         self.stopped = True
         self._disable("admission_check_failed")
 
+    def stop_connections_for(self, snap) -> bool:
+        """One non-yielding step (S5, review R1-a): stop connections only when `snap` is still this binding's
+        current snapshot (the same object, same load sequence, not SUPERSEDED). A refusal raised for a snapshot
+        that was replaced in the meantime belongs to that retired generation and must not stop or disable its
+        successor. Returns True when the stop took effect."""
+        cur = self.snapshot
+        if snap is None or cur is not snap or cur.load_seq != snap.load_seq or snap.state == "SUPERSEDED":
+            return False
+        self.stop_connections()
+        return True
+
     def _disable(self, reason: str) -> None:
         self.state = "DISABLED"
         self.disabled_reason = reason

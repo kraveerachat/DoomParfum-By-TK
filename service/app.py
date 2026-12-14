@@ -272,8 +272,10 @@ class U03Service:
         """AT-20 rule (f): the method and size checks are already done. Everything else — cookie parsing, the
         no-body rule — happens inside `AuthTransactions.callback` AFTER the AD-4 budget admission (T11 first),
         so a malformed request is counted as a failed attempt. A disconnect of the service hop (ASGI
-        `http.disconnect`) cancels the callback's work; its owner bookkeeping and AD-4 conversion still run."""
-        from service.principal.oidc import REQUEST_DEADLINE_MS, run_with_deadline
+        `http.disconnect`) cancels the callback's work; its owner bookkeeping and AD-4 conversion still run.
+        S5 (review R2): so does every other teardown of this handler, its own cancellation included. The child
+        is cancelled and drained, can no longer issue a session, and an unpublished completion is revoked."""
+        from service.principal.oidc import REQUEST_DEADLINE_MS, CallbackControl, run_with_deadline
         scope = request.scope
         headers = scope["headers"]
 
@@ -289,26 +291,63 @@ class U03Service:
             return clen is not None and clen.strip() != b"0"
 
         deadline = self.authority.clock.now_ms() + REQUEST_DEADLINE_MS
+        ctl = CallbackControl()   # S5 (review R2): shared with the child (live / issued)
         work = asyncio.ensure_future(run_with_deadline(
             self.auth.callback(raw_query=scope.get("query_string", b""), cookie_parser=parse_cookies,
-                               body_present=body_present()),
+                               body_present=body_present(), control=ctl),
             deadline, self.authority.clock))
         watcher = asyncio.ensure_future(_watch_disconnect(request.receive))
+        published = False
         try:
             await asyncio.wait({work, watcher}, return_when=asyncio.FIRST_COMPLETED)
             if not work.done() and watcher.done() and watcher.result():
+                ctl.live = False
                 work.cancel()                                           # the service hop went away
             try:
                 result = await work
-            except (asyncio.CancelledError, asyncio.TimeoutError, SafeError, Exception):  # noqa: BLE001
+            except asyncio.CancelledError:
+                if asyncio.current_task().cancelling():
+                    raise                       # S5: this handler itself is being torn down; never swallowed
+                return _failure()                                       # the child was cancelled: AT-08
+            except (asyncio.TimeoutError, SafeError, Exception):  # noqa: BLE001
                 return _failure()                                       # every failure is AT-08
+            if not result.ok:
+                return _failure()
+            resp = _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
+                                   "lang": result.lang},
+                             [(b"set-cookie", c.encode("ascii")) for c in result.set_cookies])
+            published = True
+            return resp
         finally:
-            watcher.cancel()
-        if not result.ok:
-            return _failure()
-        return _Response(200, {"schema": SCHEMA_SIGNIN, "completed": True, "return": result.return_route,
-                               "lang": result.lang},
-                         [(b"set-cookie", c.encode("ascii")) for c in result.set_cookies])
+            # S5 (review R2): enclosing request teardown (cancellation of this handler, a disconnect, any other
+            # exit without a result). In one step the request stops wanting a result, so the child's final
+            # compare-and-issue refuses. The child is then cancelled and drained within the cancellation
+            # acknowledgement bound; its own `finally` performs the AD-4 owner failure and the exactly-once
+            # budget conversion (ownership stays with the child). A completion that had already issued a session
+            # before teardown is not published, and that session is revoked: no unpublished credential survives.
+            if not published:
+                ctl.live = False                                        # one step: stop, then revoke what
+                if ctl.issued is not None:                              # was issued before this step
+                    self.authority.revoke_session(ctl.issued, "signin_unpublished")
+            await asyncio.shield(_drain_callback(work, watcher))
+
+
+CALLBACK_DRAIN_MS = 1000  # U03 r7 §5: cancellation acknowledgement <= 1000 ms (the child's cleanup has no await)
+
+
+async def _drain_callback(work, watcher) -> None:
+    """Cancel and wait for the callback's child tasks, bounded. Never raises."""
+    pending = {t for t in (work, watcher) if not t.done()}
+    for t in pending:
+        t.cancel()
+    if pending:
+        try:
+            await asyncio.wait(pending, timeout=CALLBACK_DRAIN_MS / 1000)
+        except BaseException:  # noqa: BLE001
+            pass
+    for t in (work, watcher):
+        if t.done() and not t.cancelled():
+            t.exception()  # retrieved, never re-raised
 
 
 async def _watch_disconnect(receive) -> bool:

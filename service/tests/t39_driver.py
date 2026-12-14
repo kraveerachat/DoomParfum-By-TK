@@ -73,6 +73,14 @@ cases += [('POST', '/v1/session/end', {'Cookie': CK, 'Origin': 'https://evil.tes
           ('PUT', '/v1/auth/start/th', {}, None, (405, 'POST')),
           ('GET', '/v1/session', {'Content-Type': 'text/plain'}, b'abc', (400, None)),
           ('GET', '/v1/session', {'Cookie': '__Host-dpt-session=' + 'S' * 5000}, None, None)]
+# S5 (review T15/T39): the host drives one case per helper run and inspects the streams after each case.
+import os
+_sel = os.environ.get('T39_CASE')
+if _sel == 'count':
+    print(json.dumps(len(cases)))
+    raise SystemExit(0)
+if _sel is not None:
+    cases = [cases[int(_sel)]]
 out = []
 for m, p, h, b, want in cases:
     req = urllib.request.Request(BASE + p, data=b, headers=h, method=m)
@@ -91,6 +99,9 @@ print(json.dumps(out))
 
 NEEDLES = ["S" * 43, "H" * 43, "Q" * 43, "t39CODEtoken", "t39ss", "t39-synthetic-client-secret", "dpta_", "Traceback",
            "SQLSTATE", "request_ref", "actor", "/v1/", "GET ", "POST "]
+
+
+DG1_EVENTS = ("start", "config_valid", "counters", "health", "stop")
 
 
 def sh(*args, check=True, capture=True):
@@ -114,8 +125,24 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
            "--log-driver", "json-file", "--log-opt", "max-size=1m", "--log-opt", "max-file=2",
            "--read-only", "--tmpfs", "/tmp:size=1m", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
            "-v", f"{vol}:/run/dpt/config:ro", runtime_image); created.append(("container", svc))
-        drive = sh("docker", "run", "--rm", "--network", net, "--entrypoint", "python", test_image, "-B", "-c", DRIVE)
-        rec["driven"] = json.loads(drive.stdout.strip().splitlines()[-1])
+        # S5: one helper run per negative case; after EACH case the service's new stdout/stderr is inspected.
+        helper = ("docker", "run", "--rm", "--network", net, "--entrypoint", "python")
+        n = json.loads(sh(*helper, "-e", "T39_CASE=count", test_image, "-B", "-c", DRIVE).stdout.strip().splitlines()[-1])
+        rec["driven"], rec["per_case"] = [], []
+        seen_out, seen_err = 0, 0
+        for i in range(n):
+            drive = sh(*helper, "-e", f"T39_CASE={i}", test_image, "-B", "-c", DRIVE)
+            case = json.loads(drive.stdout.strip().splitlines()[-1])[0]
+            rec["driven"].append(case)
+            cur = sh("docker", "logs", svc)
+            new_out, new_err = cur.stdout[seen_out:], cur.stderr[seen_err:]
+            seen_out, seen_err = len(cur.stdout), len(cur.stderr)
+            new_lines = [ln for ln in (new_out + new_err).splitlines() if ln.strip()]
+            rec["per_case"].append({"case": i, "method": case[0], "path": case[1], "status": case[2],
+                                    "new_lines": len(new_lines),
+                                    "hits": [x for x in NEEDLES if x in new_out + new_err],
+                                    "non_dg1": [ln[:80] for ln in new_lines if not ln.startswith("{")
+                                                or json.loads(ln).get("diag") not in DG1_EVENTS]})
         logs = sh("docker", "logs", svc)
         rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
         info = json.loads(sh("docker", "inspect", svc).stdout)[0]
@@ -141,15 +168,18 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
     lines = [ln for ln in (rec["stdout"] + rec["stderr"]).splitlines() if ln.strip()]
     rec["checks"] = {
         "no_needle": [n for n in NEEDLES if n in blob],
-        "only_dg1_lines": all(json.loads(ln).get("diag") in ("start", "config_valid", "counters", "health", "stop")
+        "only_dg1_lines": all(json.loads(ln).get("diag") in DG1_EVENTS
                               for ln in lines if ln.startswith("{")) and all(ln.startswith("{") for ln in lines),
         "log_policy_matches": rec["log_config"] == LOG_POLICY,
         "statuses": [c[2] for c in rec["driven"]],
         "expected_status_mismatches": [c for c in rec["driven"] if c[4] is False],
         "asserted_cases": sum(1 for c in rec["driven"] if c[4] is not None),
+        "per_case_inspected": len(rec["per_case"]),
+        "per_case_failures": [c for c in rec["per_case"] if c["hits"] or c["non_dg1"]],
     }
     ok = (not rec["checks"]["no_needle"] and rec["checks"]["only_dg1_lines"] and rec["checks"]["log_policy_matches"]
-          and rec["running"] and not rec["leftover_containers"] and not rec["checks"]["expected_status_mismatches"])
+          and rec["running"] and not rec["leftover_containers"] and not rec["checks"]["expected_status_mismatches"]
+          and not rec["checks"]["per_case_failures"] and rec["checks"]["per_case_inspected"] == len(rec["driven"]) > 0)
     rec["result"] = "PASS" if ok else "FAIL"
     with open(os.path.join(evidence_dir, "t39_running_container.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1, sort_keys=True)
