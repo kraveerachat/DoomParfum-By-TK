@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-14
+updated: 2026-12-15
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -16,7 +16,17 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State (2026-12-14):** S5 COMPLETE as a session. It is the author's finding-driven remediation of the S4 focused independent delta review (R1-a generation-bound refusal, R2 callback teardown), with coverage for T08, T11, T15, T36 (genuine process restart) and T39, plus the bounded successor amendment A1 r3 (PROPOSED).
+- **State (2026-12-15):** S6 COMPLETE as a session. It is the Owner-instructed split delivery and focused closure after the S5 focused independent delta review (R1-a CLOSED by that review).
+  - Scope A: the standalone docs-only A1-core on `plan/p30-u03-a1-core`, PROPOSED.
+  - Scope B: W-R7 **BLOCKED**, with Owner decisions OD-W7-1 and OD-W7-2 requested.
+  - Scope C:
+    - R2 publication bound to the ASGI send outcome;
+    - T11, T15 and T39 remediated;
+    - T36 open;
+    - T46 BLOCKED, with the descriptor chain verified.
+  - **Verdict still BLOCKED** until independent closure. C-PUBLIC-H BLOCKED; T45 and T47 amendment-dependent; B-2 not satisfied; B-3 CONDITIONAL.
+  - LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED.
+- **State (2026-12-14, historical):** S5 COMPLETE as a session. It is the author's finding-driven remediation of the S4 focused independent delta review (R1-a generation-bound refusal, R2 callback teardown), with coverage for T08, T11, T15, T36 (genuine process restart) and T39, plus the bounded successor amendment A1 r3 (PROPOSED).
   - **Verdict still BLOCKED** until independent closure.
   - T46 and C-PUBLIC-H BLOCKED; T45 and T47 amendment-dependent.
   - B-2 not satisfied; B-3 CONDITIONAL.
@@ -409,6 +419,52 @@ See Handoff (S4).
 #### Remaining / next action
 See Handoff (S5).
 
+### Session S6 — split amendment delivery and focused closure (2026-12-14/15) — COMPLETE (as a session; verdict BLOCKED)
+
+**Instruction:** the Owner's "IMP-APP-01 S6: Split Amendment Delivery and Focused Closure" (chat; a provisional workflow instruction).
+- **Authorized:** local Git, one new docs branch, Obsidian, implementation in the accepted disposable scope, disposable tests, private evidence.
+- **Not authorized:** push, PR, merge, live database, production mutation, any live procedure.
+
+**Start:** `780f58a` (this branch), `d73746f` (amendment branch); origin `main` verified at `31fe9ab`. Intended filenames were recorded privately before the first edit in each worktree, with errata 1 and 2 also recorded before their edits.
+
+**Review import:** the S5 focused independent delta review (29,762 bytes, `440242c8…589c`, verified twice, unmodified) → [[2026-12-14_IMP-APP-01_S5_Focused_Delta_Review_Record]]. R1-a is CLOSED by the review, and every other blocker is preserved.
+
+**Scope A (`plan/p30-u03-a1-core`, `d21dcb8`):** A1-core carries A1-1, A1-3 and AT-04-M1 r3, each byte-equal to A1 r3, plus IDX-1. It adds 4 files and modifies 4, append-only, on `31fe9ab`; the validator shows 0 new errors. The split is recorded in that branch's PR Workstream Index. PROPOSED.
+
+**Scope B (`plan/p30-u03-amendment-a1`, `8e7cf88`):** W-R7 BLOCKED, based on REL_16_16 sources and disposable experiments E1–E7. The record requests Owner decisions OD-W7-1 (R8 trust boundary, with a compare-and-set R8) and OD-W7-2 (recovery order, with a two-role resolution). A1, A1 r2 and A1 r3 are unchanged.
+
+**Scope C code:**
+- `82683c0`:
+  - R2: publication is bound to the completed ASGI send, and the unpublished issued session is revoked in the outermost `finally`;
+  - the disconnect drain is bounded;
+  - T11 per-prefix G/L;
+  - T15 derived population and response oracle;
+  - T39 persisted-log predicate and 16 cases.
+- `7b8eb85`: test-only T26 lock cleanup (incident in the report §9.1).
+
+**Evidence (author):**
+- C1: RED on the S5 code (9 run, 7 failures) → GREEN (9 OK). No-DB regression: 213 OK, 1 skip.
+- T11 `s6t11c`: 4 run, OK, 1 skip (CONTRACT-OPEN raw M6).
+- T15 `s6t15a`: 271 tests, 136 error responses, 0 violations.
+- T39 on S6b: PASS (34 cases, 25 asserted).
+- T46: OCI descriptor chain verified (index `ce811508…c37a` → amd64 manifest `e8a79607…2f84` → config `a026aff7…2b82`).
+- S6b pair: runtime `02a2e856…2fd7`, test `68ad7f77…a0a1`. E-SUB-1 `9b9fd143…7cda` (identical). T29 OK. Static startup 17 OK.
+- Full suite `s6bfinal`: 319 run, OK, 3 skipped, 1,054.5 s.
+- H1 strict at D.
+- The first full run `s6final` (1 error, T26) is retained.
+
+**Failures and corrections (author):**
+- T11 first run: unsorted `array_agg` (fixed in `measure()`).
+- Launcher v2 peer authentication (v3 uses `docker exec -u postgres`).
+- E1 quoting (re-run separately; the original kept).
+- A1-core IDX-1 wording: three cells, not two (amended before publication).
+- T26 isolation exposed by the derived T15 population (`7b8eb85`).
+
+**Environment:** only `dpt-u03-<runid>` projects and `dpt-u03-svc:*` tags were used, with 0 resources left after each run. Each run had its own read-only launcher copy, and none was edited during a run. No preview, project database, live credential or unrelated resource was touched.
+
+#### Remaining / next action
+See Handoff (S6).
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -437,16 +493,29 @@ See Handoff (S5).
 | [[2026-12-14_IMP-APP-01_S5_Report]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE |
 | [[2026-12-14_IMP-APP-01_S5_Summary]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE |
 | [[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]] | S5 | recorded in the S5 records commit | PUBLIC_SAFE (delta review not commissioned) |
+| [[2026-12-14_IMP-APP-01_S5_Focused_Delta_Review_Record]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE (sanitized import and finding tracker of the S5 focused delta review; the original is held privately) |
+| [[2026-12-14_IMP-APP-01_S6_Report]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE |
+| [[2026-12-14_IMP-APP-01_S6_Summary]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE |
+| [[2026-12-14_IMP-APP-01_S6_Review_Handoff]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE (delta review not commissioned) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3), not pushed.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (`780f58a`) → **`82683c0`** (S6 code; `82683c05bb0c87edd9c89bb8db73ba483b588d88`) → **`7b8eb85`** (S6 test-only fix; `7b8eb851c5ed0c20722aa6e57aff88304a122d81`) → the S6 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3) → `8e7cf88` (W-R7 S6 status and Owner decision), not pushed. Separate A1-core branch `plan/p30-u03-a1-core`: `d21dcb8` (parent `31fe9ab`), not pushed.
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
 
-*(S5, 2026-12-14; supersedes the S4 list below, which stays as history.)* Open items, in the shortest delivery order:
+*(S6, 2026-12-15; supersedes the S5 list below, which stays as history.)* Open items, in the shortest delivery order:
+
+1. An exact-scope independent review of A1-core (its handoff is on `plan/p30-u03-a1-core`), then the Owner's publication authorization and merge. After the merge, rebase the amendment branch and drop its copies of A1-1, A1-3 and AT-04-M1 r3.
+2. The Owner's decisions OD-W7-1 and OD-W7-2 (W-R7 status record on the amendment branch). Then a bounded W-R7 revision and its independent review. A1-2 stays BLOCKED until then.
+3. Commission the independent delta review of the S6 code ([[2026-12-14_IMP-APP-01_S6_Review_Handoff]]). Also: T36 separate restart boundaries, and the raw-M6 contract reading under ordinary governance.
+4. After the amendments are effective: AT-04-M1 conformance, T45, the amended T47, and the interrupted-R8 restart cases. Then an implementation review.
+5. T46: an independently bound exact built-in membership, then the allowlist disposition. T46 and C-PUBLIC-H stay BLOCKED.
+6. Publication authorization for the Draft PRs.
+
+*(S5, 2026-12-14; historical.)* Open items, in the shortest delivery order:
 
 1. Commission the independent delta review ([[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]]) of A1 r3 and of the S5 code. The verdict stays BLOCKED until then.
 2. The Owner's disposition and merge of A1 r3, or of a separately delivered A1-1 / A1-3 / AT-04-M1 r3 if the Owner chooses that split. No split is made without the Owner.

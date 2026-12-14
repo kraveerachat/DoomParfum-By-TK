@@ -960,3 +960,21 @@ Records:
 - [[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]]
 
 Amendment A1 r3 is on its own branch. No accepted or frozen document changed. Verdict BLOCKED until independent closure.
+
+## 2026-12-15 — IMP-APP-01 S6 (split delivery and focused closure)
+Code, branch `feat/p30-u03-disposable-principal`:
+- `82683c0`: R2 publication bound to the ASGI send outcome and a bounded disconnect drain; T11 per-prefix G/L; T15 derived population and response oracle; T39 persisted-log predicate and cases.
+- `7b8eb85`: test-only T26 lock cleanup.
+
+New records:
+- [[2026-12-14_IMP-APP-01_S5_Focused_Delta_Review_Record]]
+- [[2026-12-14_IMP-APP-01_S6_Report]]
+- [[2026-12-14_IMP-APP-01_S6_Summary]]
+- [[2026-12-14_IMP-APP-01_S6_Review_Handoff]]
+- the task-note S6 section.
+
+Separate local branches:
+- A1-core `plan/p30-u03-a1-core` (`d21dcb8`, PROPOSED);
+- the W-R7 status and Owner decision on `plan/p30-u03-amendment-a1` (`8e7cf88`, BLOCKED).
+
+No migration, accepted or frozen document changed. No push, PR, merge, live database, credential or settings action.
