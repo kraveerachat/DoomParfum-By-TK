@@ -127,6 +127,66 @@ NEEDLES = ["S" * 43, "H" * 43, "Q" * 43, "t39CODEtoken", "t39ss", "t39-synthetic
 
 DG1_EVENTS = ("start", "config_valid", "counters", "health", "stop")
 
+# S7 (S6 split review, T39 "Require the closed DG-1 shape and approved values, and map each applicable negative to
+# its process/container log oracle"). Independent statement of DG-1 for a valid-configuration run (U03 r7 §5D DG-1
+# and DG-2): a lifecycle/health line is EXACTLY {"diag": <event>, "outcome": <fixed word>}; a counters line is
+# {"diag": "counters"} plus approved aggregate integer fields only. The runtime has no counters emitter, so the
+# approved counter field set is EMPTY and any counters line with a field fails. No other key, value or type passes.
+DG1_LIFECYCLE = {"start": ("ok",), "config_valid": ("ok",), "health": ("ok", "failed"), "stop": ("ok", "")}
+DG1_COUNTER_FIELDS: frozenset = frozenset()
+DG1_PERIODIC = ("health", "counters")      # the only DG-1 events that may appear while a request is handled
+
+
+def dg1_closed(line: str) -> bool:
+    """True only for a line of exactly the DG-1 shape with approved values (no extra field, no other type)."""
+    try:
+        obj = json.loads(line, object_pairs_hook=lambda ps: dict(ps) if len({k for k, _ in ps}) == len(ps)
+                         else (_ for _ in ()).throw(ValueError("duplicate key")))
+    except ValueError:
+        return False
+    if not isinstance(obj, dict) or not isinstance(obj.get("diag"), str):
+        return False
+    ev = obj["diag"]
+    if ev == "counters":
+        rest = {k: v for k, v in obj.items() if k != "diag"}
+        return set(rest) <= DG1_COUNTER_FIELDS and all(type(v) is int for v in rest.values())
+    return (ev in DG1_LIFECYCLE and set(obj) == {"diag", "outcome"} and isinstance(obj["outcome"], str)
+            and obj["outcome"] in DG1_LIFECYCLE[ev])
+
+
+# Per-case map: driver case index -> (refusal class, in-process negative suites that own that class). The required
+# classes are stated independently of the case list; T39 fails if a class has no running-container case, if the map
+# and the case list differ in length, or if a named suite does not exist in the test image.
+REQUIRED_CLASSES = ("AT-01", "AT-04", "AT-08", "AT-14", "ADM-6", "LO-01", "LO-02", "PATH")
+_S = {"AT-01": ("test_oidc_routes.AT01_AT14_Start", "test_s4_routes.S4_SessionEnd"),
+      "AT-04": ("test_oidc_routes.AT04_Methods", "test_s4_routes.S4_AT04_APIRoute"),
+      "AT-08": ("test_oidc_routes.AT08_Callback", "test_s4_routes.S4_AT08_Causes"),
+      "AT-14": ("test_oidc_routes.AT01_AT14_Start",),
+      "ADM-6": ("test_static_startup.T28_HTTPAdmission",),
+      "LO-01": ("test_s4_routes.S4_SessionEnd",),
+      "LO-02": ("test_s4_routes.S4_SessionEnd", "test_units.T06_T07_Sessions"),
+      "PATH": ("test_error_envelope.Envelope_App", "test_static_startup.T28_HTTPAdmission"),
+      "START": ("test_oidc_routes.AT01_AT14_Start",)}
+CASE_CLASSES = ["LO-02", "AT-01", "AT-08", "AT-01", "START", "AT-04", "AT-04", "ADM-6", "PATH",       # 0-8
+                "AT-01", "AT-01", "AT-04", "PATH", "PATH", "AT-04", "AT-04", "ADM-6", "ADM-6",        # 9-17
+                "AT-01", "AT-01", "AT-14", "AT-14", "ADM-6", "AT-14", "AT-14", "ADM-6",               # 18-25
+                "AT-08", "AT-08", "AT-08", "AT-08", "ADM-6", "LO-01", "AT-01", "PATH"]                # 26-33
+CASE_MAP = [(c, _S[c]) for c in CASE_CLASSES]
+SUITE_CHECK = r"""
+import importlib, json, sys
+sys.path.insert(0, '/app')
+names = sorted({s for c in json.loads(sys.argv[1]) for s in c[1]})
+missing = []
+for n in names:
+    mod, cls = n.split('.')
+    try:
+        if not hasattr(importlib.import_module('service.tests.' + mod), cls):
+            missing.append(n)
+    except Exception as e:
+        missing.append(n + ' (' + type(e).__name__ + ')')
+print(json.dumps(missing))
+"""
+
 
 def sh(*args, check=True, capture=True):
     r = subprocess.run(list(args), capture_output=capture, text=True)
@@ -152,8 +212,16 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
         # S5: one helper run per negative case; after EACH case the service's new stdout/stderr is inspected.
         helper = ("docker", "run", "--rm", "--network", net, "--entrypoint", "python")
         n = json.loads(sh(*helper, "-e", "T39_CASE=count", test_image, "-B", "-c", DRIVE).stdout.strip().splitlines()[-1])
+        rec["case_map_length"], rec["case_count"] = len(CASE_MAP), n
+        rec["missing_suites"] = json.loads(sh("docker", "run", "--rm", "--network", "none", "--entrypoint", "python",
+                                              test_image, "-B", "-c", SUITE_CHECK, json.dumps(CASE_MAP)
+                                              ).stdout.strip().splitlines()[-1])
         rec["driven"], rec["per_case"] = [], []
-        seen_out, seen_err = 0, 0
+        # S7: the count helper above first waits until the service answers, so its start-up lines are already
+        # written; they are the baseline, and each case's window then holds only what that request produced.
+        base = sh("docker", "logs", svc)
+        seen_out, seen_err = len(base.stdout), len(base.stderr)
+        rec["startup_lines"] = [ln for ln in (base.stdout + base.stderr).splitlines() if ln.strip()]
         for i in range(n):
             drive = sh(*helper, "-e", f"T39_CASE={i}", test_image, "-B", "-c", DRIVE)
             case = json.loads(drive.stdout.strip().splitlines()[-1])[0]
@@ -162,11 +230,15 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
             new_out, new_err = cur.stdout[seen_out:], cur.stderr[seen_err:]
             seen_out, seen_err = len(cur.stdout), len(cur.stderr)
             new_lines = [ln for ln in (new_out + new_err).splitlines() if ln.strip()]
+            cls, suites = CASE_MAP[i] if i < len(CASE_MAP) else ("UNMAPPED", ())
             rec["per_case"].append({"case": i, "method": case[0], "path": case[1], "status": case[2],
+                                    "class": cls, "suites": list(suites),
                                     "new_lines": len(new_lines),
                                     "hits": [x for x in NEEDLES if x in new_out + new_err],
-                                    "non_dg1": [ln[:80] for ln in new_lines if not ln.startswith("{")
-                                                or json.loads(ln).get("diag") not in DG1_EVENTS]})
+                                    "non_dg1": [ln[:80] for ln in new_lines if not dg1_closed(ln)],
+                                    # S7: a request never produces a lifecycle line; only periodic DG-1 may appear
+                                    "non_periodic": [ln[:80] for ln in new_lines if dg1_closed(ln)
+                                                     and json.loads(ln)["diag"] not in DG1_PERIODIC]})
         logs = sh("docker", "logs", svc)
         rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
         info = json.loads(sh("docker", "inspect", svc).stdout)[0]
@@ -215,19 +287,21 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
     persisted_lines = [ln for ln in persisted_lines if ln.strip()]
     rec["checks"] = {
         "no_needle": [n for n in NEEDLES if n in blob],
-        "only_dg1_lines": all(json.loads(ln).get("diag") in DG1_EVENTS
-                              for ln in lines if ln.startswith("{")) and all(ln.startswith("{") for ln in lines),
+        "only_dg1_lines": all(dg1_closed(ln) for ln in lines),
         "log_policy_matches": rec["log_config"] == LOG_POLICY,
         "statuses": [c[2] for c in rec["driven"]],
         "expected_status_mismatches": [c for c in rec["driven"] if c[4] is False],
         "asserted_cases": sum(1 for c in rec["driven"] if c[4] is not None),
         "per_case_inspected": len(rec["per_case"]),
-        "per_case_failures": [c for c in rec["per_case"] if c["hits"] or c["non_dg1"]],
+        "per_case_failures": [c for c in rec["per_case"] if c["hits"] or c["non_dg1"] or c["non_periodic"]],
+        "case_map_matches": rec.get("case_map_length") == rec.get("case_count"),
+        "missing_suites": rec.get("missing_suites", ["NOT CHECKED"]),
+        "uncovered_classes": [k for k in REQUIRED_CLASSES if k not in {c["class"] for c in rec["per_case"]}],
+        "lifecycle_seen": sorted({json.loads(ln)["diag"] for ln in lines if dg1_closed(ln)}),
         "persisted_readable": readable,
         "persisted_files": sorted(rec["persisted_files"]),
         "persisted_malformed_records": malformed,
-        "persisted_only_dg1_lines": readable and all(
-            ln.startswith("{") and json.loads(ln).get("diag") in DG1_EVENTS for ln in persisted_lines),
+        "persisted_only_dg1_lines": readable and all(dg1_closed(ln) for ln in persisted_lines),
         "persisted_no_needle": [n for n in NEEDLES if n in "\n".join(persisted_lines)],
         "persisted_matches_streams": sorted(persisted_lines) == sorted(lines),
         "transport_refusals": [c for c in rec["driven"] if isinstance(c[2], str)],
@@ -236,6 +310,8 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
     ok = (not c["no_needle"] and c["only_dg1_lines"] and c["log_policy_matches"]
           and rec["running"] and not rec["leftover_containers"] and not c["expected_status_mismatches"]
           and not c["per_case_failures"] and c["per_case_inspected"] == len(rec["driven"]) > 0
+          and c["case_map_matches"] and not c["missing_suites"] and not c["uncovered_classes"]
+          and "start" in c["lifecycle_seen"] and "config_valid" in c["lifecycle_seen"]
           and c["persisted_readable"] and c["persisted_malformed_records"] == 0 and c["persisted_only_dg1_lines"]
           and not c["persisted_no_needle"] and c["persisted_matches_streams"])
     rec["result"] = "PASS" if ok else "FAIL"

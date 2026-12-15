@@ -83,11 +83,13 @@ class T36_ProcessRestart(unittest.TestCase):
             return bool(c.execute("SELECT 1 FROM pg_stat_activity WHERE pid=%s", (pid,)).fetchone())
 
     # -- one service process ------------------------------------------------------------------------------
-    def start(self, logins: list, tag: str, hold: float | None = None) -> dict:
+    def start(self, logins: list, tag: str, hold: float | None = None, extra: dict | None = None) -> dict:
         spec = os.path.join(self.tmp, f"spec-{tag}.json")
         report = os.path.join(self.tmp, f"report-{tag}.json")
+        self.report_path = report
         with open(spec, "w", encoding="utf-8") as fh:
-            json.dump({"root": self.root, "logins": logins, "approved": sorted(LEDGER.approved()), "hold": hold}, fh)
+            json.dump({"root": self.root, "logins": logins, "approved": sorted(LEDGER.approved()), "hold": hold,
+                       **(extra or {})}, fh)
         self.out = open(os.path.join(self.tmp, f"stdout-{tag}"), "w+b")
         self.err = open(os.path.join(self.tmp, f"stderr-{tag}"), "w+b")
         type(self).proc = subprocess.Popen([sys.executable, "-B", "-m", "service.tests.support.t36_child", spec, report],
@@ -205,6 +207,76 @@ class T36_ProcessRestart(unittest.TestCase):
         OBS["busy_backend_end_after_kill_s"] = busy["gone_after_s"]
         OBS["stale_old_secret_probe"] = old
         self.assertEqual(len(busy["held"]), 2)                            # A and B were each busy when killed
+
+
+    # ------------------------------------------------------------------------- T36, S7: R2 / R3 / R4 separately
+    def test_T36_separate_R2_R3_R4_kill_and_restart(self):
+        """S7 (S6 split review, T36): for each of R2 (session revocation), R3 (cancellation) and R4 (connection
+        close/discard) a real service process holding an authorized lease of subject A is driven through R1 (a)
+        NOLOGIN, R1 (b) record DISABLED and the production reload signal (SIGHUP), frozen right after that one step
+        (support/t36_child.py), and killed with SIGKILL there. Asserted at each boundary: the observed lease and
+        session state is exactly that step's; the process is gone and none of its backends survives it (after the
+        operator's R4 sweep, recorded); the restarted process finds A not admissible and never VERIFIED (restart
+        table R-b: record DISABLED, LOGIN NOLOGIN), and subject B, configured in the same process, admissible.
+        Interrupted or ambiguous R8 recovery is NOT covered here: it depends on the W-R7 successor (OD-W7-2) and
+        an effective rule (AMENDMENT-DEPENDENT)."""
+        from service.principal import broker as BR
+        op = Operator(self.cl, self.ledger)
+        b, _, _ = self.subject("t36s7-b")
+        OBS["s7_boundaries"] = []
+        expect = {
+            "R2": lambda m: (m["sessions_active"] == 0 and m["auth_lease_state"] != "AUTHORIZED"
+                             and m["db_lease_states"][-1] == BR.OPEN),
+            "R3": lambda m: (m["db_lease_states"][-1] in (BR.CANCEL_ACKED, BR.DISCARDED)
+                             and BR.CANCEL_REQUESTED in m["db_lease_states"] and BR.CLOSED not in m["db_lease_states"]),
+            "R4": lambda m: m["db_lease_states"][-1] in (BR.CLOSED, BR.DISCARDED),
+        }
+        for point in ("R2", "R3", "R4"):
+            a, _, ma = self.subject(f"t36s7-{point.lower()}")
+            op.ledger(step="initial", login=a, generation=1, role_oid=ma.oid)
+            tag = f"s7-{point}"
+            rep = self.start([a, b], tag, extra={"lease_for": a, "lease_hold": 4.0, "pause": point})
+            self.assertTrue(rep["logins"][a]["admissible"] and rep["logins"][b]["admissible"], rep)
+            self.assertEqual(rep["s7"]["lease_authorized"], "AUTHORIZED", rep)
+            pause = self.report_path + ".pause"
+            op.nologin(a, "R1")                                            # R1 (a)
+            ma.write(binding_version=1, generation=1, state="DISABLED")    # R1 (b)
+            os.kill(self.proc.pid, signal.SIGHUP)                          # the reload signal
+            end = time.monotonic() + 15
+            while not os.path.exists(pause):
+                self.assertIsNone(self.proc.poll(), (point, "process ended before the boundary"))
+                self.assertLess(time.monotonic(), end, (point, "boundary not reached"))
+                time.sleep(0.02)
+            with open(pause, encoding="utf-8") as fh:
+                seen = json.load(fh)
+            self.assertEqual(seen["point"], point)
+            self.assertTrue(expect[point](seen), (point, seen))
+            killed = self.kill(rep, tag)                                   # SIGKILL at the boundary
+            self.assertTrue(rep["s7"].get("db_backend_pid"), rep)            # the held statement was running
+            with self.cl.admin() as c:                                     # R4 operator part (T2 sweep), recorded
+                swept = [r[0] for r in c.execute(
+                    "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE usename=%s", (a,)).fetchall()]
+            end = time.monotonic() + 10
+            while True:                                                    # no backend of A remains after it
+                with self.cl.admin() as c:
+                    left = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s", (a,)).fetchone()[0]
+                if left == 0 or time.monotonic() > end:
+                    break
+                time.sleep(0.05)
+            after = self.start([a, b], tag + "-restart")
+            ea, eb = after["logins"][a], after["logins"][b]
+            row = {"point": point, "observed": seen, "killed": killed, "operator_sweep_terminated": len(swept),
+                   "a_backends_after_sweep": left, "held_backend_pid": rep["s7"]["db_backend_pid"],
+                   "restart_a": ea, "restart_b_admissible": eb["admissible"], "a_nologin": op.is_nologin(a)}
+            OBS["s7_boundaries"].append(row)
+            self.assertFalse(ea["admissible"], row)
+            self.assertNotEqual(ea["state"], "VERIFIED", row)
+            self.assertTrue(op.is_nologin(a), row)
+            self.assertTrue(eb["admissible"], row)
+            self.assertEqual(left, 0, row)                                 # nothing of A survives kill + sweep
+            self.kill(after, tag + "-restart")
+            type(self).proc = None
+        self.assertEqual([r["point"] for r in OBS["s7_boundaries"]], ["R2", "R3", "R4"])
 
 
 if __name__ == "__main__":

@@ -45,7 +45,9 @@ EXCLUDED = {
     "service.tests.test_db_inventory.T46_Inventory": "catalog inventory comparison; queries only",
     "service.tests.test_db_s5_restart.T36_ProcessRestart": "runs the service in separate processes killed with "
                                                            "SIGKILL: their streams are not visible to an in-process "
-                                                           "capture (residual; process streams are U03-T39's scope)",
+                                                           "capture (residual; process streams are U03-T39's scope; "
+                                                           "their actual-process evidence is T36's own run record, "
+                                                           "s5_t36_process_restart.json, and the T39 driver's container logs)",
     "service.tests.test_t47_traceability.T47_Traceability": "static traceability table; executes no service code",
     "service.tests.test_static_startup.T20_StaticImports": "static source inspection in subprocess probes; no "
                                                           "service request or refusal path",
@@ -138,42 +140,103 @@ def _response_tap():
         yield
 
 
-def response_violations(responses: list) -> list:
-    """S6 response oracle for U03-T15: every error response (status >= 400) is exactly the frozen
-    `Post30SafeError.v1` envelope (schema, code, fixed message, a well-formed fresh request_ref and nothing else),
-    with the status of the frozen table (or 405 + Allow for the AT-04 method rejection), no Set-Cookie, and no
-    forbidden class in any header. Success responses legitimately carry the session cookie and are out of scope."""
+# S7 (S6 split review, T15): the oracle is tied to an INDEPENDENT statement of the accepted behaviour, not to the
+# implementation's own tables. AT-04 path operations and their single permitted method (U03 r7 AT-04; the 405 +
+# Allow + invalid_request rendering is AT-04-M1 r3, PROPOSED in Draft PR #41 and NOT effective until the Human
+# Owner merges it: 405 responses are therefore counted separately in the report, `at04_405_responses`).
+AT04_PERMITTED = {"/v1/auth/start/en": b"POST", "/v1/auth/start/th": b"POST", "/v1/auth/callback": b"GET"}
+PRIVACY_HEADERS = {b"cache-control": b"no-store", b"referrer-policy": b"no-referrer",
+                   b"content-type": b"application/json"}
+AT04_EFFECTIVITY = "AT-04-M1 r3 PROPOSED (Draft PR #41, not merged): 405 accepted only on the exact AT-04 paths"
+_SEEN_REFS: set = set()     # request_ref freshness across the whole sweep (S7)
+
+
+class DuplicateKey(ValueError):
+    pass
+
+
+def _strict_object(pairs):
+    keys = [k for k, _ in pairs]
+    if len(keys) != len(set(keys)):
+        raise DuplicateKey("duplicate key")
+    return dict(pairs)
+
+
+def response_violations(responses: list, seen_refs: set | None = None) -> list:
+    """S6 response oracle for U03-T15, tightened in S7. Every error response (status >= 400) must be:
+    - exactly the frozen `Post30SafeError.v1` envelope: the four fields in order, every value a string, no duplicate
+      key (a duplicate is rejected by the parser, before any field comparison), a fixed message for a known code;
+    - a well-formed request_ref that is FRESH: never seen before in this sweep;
+    - the status of the frozen table, or 405 only for a wrong method on an exact AT-04 path, with `invalid_request`
+      and exactly one `Allow` equal to that path's single permitted method;
+    - carrying exactly one each of the privacy/content headers (`Cache-Control: no-store`,
+      `Referrer-Policy: no-referrer`, `Content-Type: application/json`), an exact Content-Length, no Set-Cookie
+      and no forbidden class in any header.
+    Success responses legitimately carry the session cookie and are out of scope."""
     import json
     import re
     from service.principal.errors import FIELDS, MESSAGES, STATUS
+    seen_refs = _SEEN_REFS if seen_refs is None else seen_refs
     out = []
     for r in responses:
         status = r.get("status")
         if status is None or status < 400:
             continue
-        where = f"{r.get('method')} {str(r.get('path'))[:40]} {status}"
+        path, method = str(r.get("path")), r.get("method")
+        where = f"{method} {path[:40]} {status}"
         hdrs = r.get("headers", [])
+        raw_body = r.get("body", b"")
         if any(k == b"set-cookie" for k, _ in hdrs):
             out.append(where + ": Set-Cookie on an error")
+        for name, value in PRIVACY_HEADERS.items():
+            got = [v for k, v in hdrs if k == name]
+            if got != [value]:
+                out.append(where + f": header {name.decode()} is {got!r}, expected exactly [{value!r}]")
+        clen = [v for k, v in hdrs if k == b"content-length"]
+        if clen != [str(len(raw_body)).encode()]:
+            out.append(where + ": Content-Length is not exactly the body length")
         htext = "\n".join(k.decode("latin-1") + ": " + v.decode("latin-1") for k, v in hdrs)
         if t15.scan(htext):
             out.append(where + f": header hit {t15.scan(htext)}")
         try:
-            body = json.loads(r.get("body", b""))
+            body = json.loads(raw_body, object_pairs_hook=_strict_object)
+        except DuplicateKey:
+            out.append(where + ": duplicate key in the JSON envelope")
+            continue
         except ValueError:
             out.append(where + ": body is not the JSON envelope")
             continue
         if not isinstance(body, dict) or tuple(body) != FIELDS or body.get("schema") != "post30.error.v1":
             out.append(where + ": not exactly the envelope fields")
             continue
+        if not all(isinstance(v, str) for v in body.values()):
+            out.append(where + ": an envelope value is not a string")
+            continue
         code = body["code"]
+        allow = [v for k, v in hdrs if k == b"allow"]
         if code not in MESSAGES or body["message"] != MESSAGES[code]:
             out.append(where + ": unknown code or non-fixed message")
-        elif not (STATUS[code] == status or (status == 405 and code == "invalid_request"
-                                              and any(k == b"allow" for k, _ in hdrs))):
+        elif status == 405:
+            permitted = AT04_PERMITTED.get(path)
+            if permitted is None:
+                out.append(where + ": 405 outside the exact AT-04 paths")
+            elif code != "invalid_request":
+                out.append(where + ": 405 without invalid_request")
+            elif str(method).encode() == permitted:
+                out.append(where + ": 405 for the permitted method")
+            elif allow != [permitted]:
+                out.append(where + f": Allow is {allow!r}, expected exactly [{permitted!r}]")
+        elif STATUS[code] != status:
             out.append(where + f": status {status} not the frozen mapping of {code}")
-        if not re.fullmatch(r"[A-Za-z0-9_-]{22}", str(body.get("request_ref", ""))):
+        if status != 405 and allow:
+            out.append(where + ": Allow outside the AT-04 405")
+        ref = body.get("request_ref")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{22}", ref):
             out.append(where + ": malformed request_ref")
+        elif ref in seen_refs:
+            out.append(where + ": request_ref reused (not fresh)")
+        else:
+            seen_refs.add(ref)
     return out
 
 
@@ -199,6 +262,7 @@ class _PerTest(unittest.TestResult):
         self.per[test.id()] = {"hits": t15.scan(self._box["text"]), "log_records": len(self._box["log"]),
                                "stdout_bytes": len(self._box["stdout"]), "stderr_bytes": len(self._box["stderr"]),
                                "responses": len(_RESPONSES), "error_responses": len(errors),
+                               "at04_405_responses": sum(1 for r in errors if r.get("status") == 405),
                                "response_violations": response_violations(_RESPONSES)}
         _RESPONSES.clear()
         super().stopTest(test)
@@ -233,6 +297,8 @@ class T15_Sweep(unittest.TestCase):
             sub = pathlib.Path(prev, "t15_sweep")
             sub.mkdir(exist_ok=True)
             os.environ["DPT_EVIDENCE_DIR"] = str(sub)
+        _SEEN_REFS.clear()
+        report["at04_effectivity"] = AT04_EFFECTIVITY
         try:
             groups: dict = {}
             for name in targets:                              # one run per class: its fixtures run once
@@ -258,6 +324,8 @@ class T15_Sweep(unittest.TestCase):
                                          if v["response_violations"]}
         report["error_responses_checked"] = sum(v["error_responses"] for v in report["tests"].values())
         report["responses_seen"] = sum(v["responses"] for v in report["tests"].values())
+        report["at04_405_responses"] = sum(v.get("at04_405_responses", 0) for v in report["tests"].values())
+        report["distinct_request_refs"] = len(_SEEN_REFS)
         report["classes_run"] = sorted(report.get("runs", {}))
         evidence("s6_t15_sweep.json", report)
         self.assertEqual(report["failures"], [])
@@ -284,22 +352,64 @@ class T15_Population(unittest.TestCase):
             self.assertTrue(why.strip(), name)
 
     def test_response_oracle_detects_each_violation(self):
-        """Negative controls for the S6 response oracle."""
+        """Negative controls for the S6 response oracle, extended in S7: exact AT-04 405 paths/methods/Allow,
+        duplicate keys, non-string values, request_ref freshness, privacy headers and Content-Length."""
         import json as _j
         from service.principal.errors import error_body
-        good = {"status": 401, "headers": [(b"content-type", b"application/json")],
-                "body": _j.dumps(error_body("authentication_required"), separators=(",", ":")).encode()}
-        self.assertEqual(response_violations([good]), [])
-        bad_cookie = dict(good, headers=good["headers"] + [(b"set-cookie", b"__Host-dpt-session=x")])
-        extra = dict(good, body=_j.dumps({**error_body("authentication_required"), "detail": "x"}).encode())
-        wrong_status = dict(good, status=403)
-        leak_header = dict(good, headers=good["headers"] + [(b"x-debug", b"SQLSTATE 28P01")])
-        for case in (bad_cookie, extra, wrong_status, leak_header):
-            self.assertNotEqual(response_violations([case]), [], case)
-        m405 = {"status": 405, "headers": [(b"allow", b"GET")],
-                "body": _j.dumps(error_body("invalid_request"), separators=(",", ":")).encode()}
-        self.assertEqual(response_violations([m405]), [])
-        self.assertNotEqual(response_violations([dict(m405, headers=[])]), [])
+
+        def resp(status, code, *, path="/v1/session", method="GET", extra=(), drop=(), body=None, ref=None):
+            payload = error_body(code)
+            if ref is not None:
+                payload["request_ref"] = ref
+            raw = body if body is not None else _j.dumps(payload, separators=(",", ":")).encode()
+            hdrs = [(b"cache-control", b"no-store"), (b"referrer-policy", b"no-referrer"),
+                    (b"content-type", b"application/json"), (b"content-length", str(len(raw)).encode())]
+            hdrs = [h for h in hdrs if h[0] not in drop] + list(extra)
+            return {"status": status, "path": path, "method": method, "headers": hdrs, "body": raw}
+
+        def ok(r):
+            self.assertEqual(response_violations([r], set()), [], r)
+
+        def bad(r):
+            self.assertNotEqual(response_violations([r], set()), [], r)
+        good = resp(401, "authentication_required")
+        ok(good)
+        bad(dict(good, headers=good["headers"] + [(b"set-cookie", b"__Host-dpt-session=x")]))
+        bad(resp(401, "authentication_required",
+                 body=_j.dumps({**error_body("authentication_required"), "detail": "x"}).encode()))
+        bad(dict(good, status=403))
+        bad(dict(good, headers=good["headers"] + [(b"x-debug", b"SQLSTATE 28P01")]))
+        # S7 privacy headers and Content-Length
+        bad(resp(401, "authentication_required", drop=(b"cache-control",)))
+        bad(resp(401, "authentication_required", drop=(b"referrer-policy",)))
+        bad(resp(401, "authentication_required", extra=[(b"cache-control", b"no-store")]))   # duplicated
+        bad(dict(good, headers=[h for h in good["headers"] if h[0] != b"content-length"]
+                 + [(b"content-length", b"1")]))
+        # S7 duplicate keys (rejected before field comparison) and non-string values
+        dup = (b'{"schema":"post30.error.v1","code":"authentication_required","message":"x",'
+               b'"request_ref":"AAAAAAAAAAAAAAAAAAAAAA","code":"authentication_required"}')
+        self.assertIn("duplicate key", " ".join(response_violations([resp(401, "authentication_required",
+                                                                          body=dup)], set())))
+        nonstr = {**error_body("authentication_required"), "request_ref": 12345}
+        bad(resp(401, "authentication_required", body=_j.dumps(nonstr).encode()))
+        # S7 request_ref freshness: the same ref twice in one sweep
+        seen: set = set()
+        r1 = resp(401, "authentication_required", ref="B" * 22)
+        self.assertEqual(response_violations([r1], seen), [])
+        self.assertIn("request_ref reused", " ".join(response_violations([r1], seen)))
+        # S7 exact AT-04: 405 only for a wrong method on the three paths, with exactly one exact Allow
+        for path, permitted, wrong in (("/v1/auth/callback", b"GET", "POST"),
+                                       ("/v1/auth/start/en", b"POST", "GET"), ("/v1/auth/start/th", b"POST", "PUT")):
+            ok(resp(405, "invalid_request", path=path, method=wrong, extra=[(b"allow", permitted)]))
+            bad(resp(405, "invalid_request", path=path, method=wrong))                                 # no Allow
+            bad(resp(405, "invalid_request", path=path, method=wrong, extra=[(b"allow", b"GET, POST")]))
+            bad(resp(405, "invalid_request", path=path, method=wrong,
+                     extra=[(b"allow", permitted), (b"allow", permitted)]))                              # two Allow
+            bad(resp(405, "invalid_request", path=path, method=permitted.decode(), extra=[(b"allow", permitted)]))
+            bad(resp(405, "authentication_required", path=path, method=wrong, extra=[(b"allow", permitted)]))
+        bad(resp(405, "invalid_request", path="/v1/session", method="POST", extra=[(b"allow", b"GET")]))
+        bad(resp(405, "invalid_request", path="/v1/auth/callback/x", method="POST", extra=[(b"allow", b"GET")]))
+        bad(resp(401, "authentication_required", extra=[(b"allow", b"GET")]))                    # Allow off 405
 
 
 def NEGATIVE_CLASSES() -> list:
