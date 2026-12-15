@@ -16,7 +16,19 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State (2026-12-15):** S6 COMPLETE as a session. It is the Owner-instructed split delivery and focused closure after the S5 focused independent delta review (R1-a CLOSED by that review).
+- **State (2026-12-15, S7):** S7 COMPLETE as a session: the Owner-instructed remaining W-R7 work and implementation closure after the S6 split independent review.
+  - Scope A: PR #41 OPEN and Draft, **not merged**, so the integration stays PENDING; nothing changed.
+  - Scope B: A1 r4 PROPOSED, against OD-W7-1 (a) and OD-W7-2 (i). W-R7 **BLOCKED** on PB-1 to PB-3.
+  - Raw M6: the docs-only M6-PX proposal on `plan/p30-u03-m6-prefix-exception`. The raw rule stays the baseline.
+  - Scope C:
+    - the C1 deadline fixed with one absolute cutoff;
+    - T11, T15, T36 (R2, R3 and R4 separately) and T39 addressed;
+    - a `test_signature` flaky-oracle incident, fixed test-only;
+    - final S7b pair: full suite 330 OK, 3 skipped; T39 PASS;
+    - the T46 source-defined review package prepared.
+  - **Verdict still BLOCKED** until independent closure. T46 and C-PUBLIC-H BLOCKED; T45, T47 and interrupted R8 amendment-dependent; B-2 not satisfied; B-3 CONDITIONAL.
+  - LOCAL_ONLY / NOT_PUSHED / PR_NOT_CREATED.
+- **State (2026-12-15, S6, historical):** S6 COMPLETE as a session. It is the Owner-instructed split delivery and focused closure after the S5 focused independent delta review (R1-a CLOSED by that review).
   - Scope A: the standalone docs-only A1-core on `plan/p30-u03-a1-core`, PROPOSED.
   - Scope B: W-R7 **BLOCKED**, with Owner decisions OD-W7-1 and OD-W7-2 requested.
   - Scope C:
@@ -465,6 +477,51 @@ See Handoff (S5).
 #### Remaining / next action
 See Handoff (S6).
 
+### Session S7 — remaining W-R7 and implementation closure (2026-12-15) — COMPLETE (as a session; verdict BLOCKED)
+
+**Instruction:** the Owner's "IMP-APP-01 S7: Remaining W-R7 and Implementation Closure" (chat, 2026-12-15), mode TARGETED REMEDIATION.
+- **Authorized:** local Git, Obsidian, disposable tests, private evidence.
+- **Not authorized:** push, PR, merge, live database, production mutation, self-certification.
+- **Owner selections:** OD-W7-1 (a) and OD-W7-2 (i), for design and disposable validation only.
+
+**Start:**
+- Scope B `8e7cf88`;
+- Scope C code `82683c0`, image source `7b8eb85`, records `f09936d`;
+- remote `main` `31fe9ab`;
+- PR #41 OPEN and Draft, not merged.
+
+Intended filenames were recorded privately before any edit, with errata 1 (the T39 path) and 2 (`test_oidc_proof.py`) each recorded before its edit.
+
+**Work and evidence:** [[2026-12-15_IMP-APP-01_S7_Report]] (summary [[2026-12-15_IMP-APP-01_S7_Summary]]).
+- **Review import:** [[2026-12-15_IMP-APP-01_S6_Split_Independent_Review_Record]].
+- **C1 (`1e28c09`):** one absolute cleanup cutoff.
+  - RED `c1-red2` on the S6 code: 0.704 s and 0.953 s against 0.55 s.
+  - GREEN `c1-green`: 0.402 s, child alive, 0 issuance.
+  - No-DB regression: 217 OK, 1 skipped.
+- **T15, T36, T39 (`3089b9c`) and T11 (`17b5e33`):** test-only. The failed `t11a` (a wrong `template1` expectation) is retained, then corrected from `initdb.c`.
+- **Incident:** the first final run `s7final` had 1 FAIL in `test_signature`, a pre-existing flaky tamper, about 1 in 256. A probe found 6 of 1 600 no-op tampers, all verified. The test-only fix is `d558839`; the GREEN control found 0 of 1 600.
+- **Final S7b pair** from `d558839`: runtime `f2a62717…`, test `65738d57…`.
+  - `s7bfinal`: **330 run, OK, 3 skipped**, log `66b1baa2…c199`.
+  - Parity exact (16 and 70 files).
+  - E-SUB-1 `9b9fd143…` and T29 `8de019ae…`, identical to S6.
+  - Static start-up with lock: 17 OK.
+  - T39 PASS.
+- **T46:** [[2026-12-15_IMP-APP-01_S7_T46_Allowlist_Review_Package]], fixture `1cb9289` (not part of the images). Source-defined membership equals `153d8c73…`. Equality is not approval; T46 and C-PUBLIC-H stay BLOCKED.
+- **Scope B:** A1 r4 `26de430`, disposable `wr7-exp2` E-a to E-e. W-R7 BLOCKED.
+- **M6-PX:** `6d1ac80`.
+
+**Handoff:** [[2026-12-15_IMP-APP-01_S7_Review_Handoff]].
+
+**Deviations:**
+- The intended `test_s6_callback_publication.py` tightening was not made; the new C1 module covers the bound.
+- `07_Delivery/Backlog.md` was not changed: it has no IMP-APP-01 row, and S3 to S6 never used one.
+- `test_oidc_proof.py` was edited under erratum 2.
+
+**Environment:** only `dpt-u03-*` projects and tags, plus one `--network none` render container, were used. 0 resources were left. Each run used its own read-only launcher copy, and none was edited during a run. No live database, credential, push, PR or merge.
+
+#### Remaining / next action
+See Handoff (S7).
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -497,14 +554,31 @@ See Handoff (S6).
 | [[2026-12-14_IMP-APP-01_S6_Report]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE |
 | [[2026-12-14_IMP-APP-01_S6_Summary]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE |
 | [[2026-12-14_IMP-APP-01_S6_Review_Handoff]] | S6 | recorded in the S6 records commit | PUBLIC_SAFE (delta review not commissioned) |
+| [[2026-12-15_IMP-APP-01_S6_Split_Independent_Review_Record]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE (sanitized tracker of the S6 split review; the original is held privately) |
+| [[2026-12-15_IMP-APP-01_S7_Report]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE |
+| [[2026-12-15_IMP-APP-01_S7_Summary]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE |
+| [[2026-12-15_IMP-APP-01_S7_Review_Handoff]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE (review not commissioned) |
+| [[2026-12-15_IMP-APP-01_S7_T46_Allowlist_Review_Package]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE (review package; not an allowlist decision) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (`780f58a`) → **`82683c0`** (S6 code; `82683c05bb0c87edd9c89bb8db73ba483b588d88`) → **`7b8eb85`** (S6 test-only fix; `7b8eb851c5ed0c20722aa6e57aff88304a122d81`) → the S6 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3) → `8e7cf88` (W-R7 S6 status and Owner decision), not pushed. Separate A1-core branch `plan/p30-u03-a1-core`: `d21dcb8` (parent `31fe9ab`), not pushed.
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (`780f58a`) → **`82683c0`** (S6 code; `82683c05bb0c87edd9c89bb8db73ba483b588d88`) → **`7b8eb85`** (S6 test-only fix; `7b8eb851c5ed0c20722aa6e57aff88304a122d81`) → the S6 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3) → `8e7cf88` (W-R7 S6 status and Owner decision), not pushed. Separate A1-core branch `plan/p30-u03-a1-core`: `d21dcb8` (parent `31fe9ab`), not pushed. *(S7)* Then `1e28c09` (C1) → `3089b9c` (T15, T36, T39) → `17b5e33` (T11) → `d558839` (test fix; S7b image source) → `1cb9289` (T46 fixture) → the S7 records commit (see `git log`), not pushed. Amendment branch: `26de430` (A1 r4), not pushed. New M6-PX branch `plan/p30-u03-m6-prefix-exception`: `6d1ac80` (parent `31fe9ab`), not pushed. A1-core is now published as Draft PR #41 (head `d21dcb8`, not merged).
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
+
+*(S7, 2026-12-15; supersedes the S6 list below, which stays as history.)* Open items, in the shortest delivery order:
+
+1. **A1-core:** the Owner reviews and merges Draft PR #41. Then the Scope A integration (instruction §9), and the rebase of the amendment branch to drop A1-1, A1-3, AT-04-M1 and IDX-1.
+2. **S7 review:** commission the independent review ([[2026-12-15_IMP-APP-01_S7_Review_Handoff]]) of the S7 Scope C code, A1 r4 and M6-PX.
+3. **Owner decisions:**
+   - PB-1, PB-2 and PB-3 (W-R7; C-PROV);
+   - M6-PX (raw M6);
+   - the T46 allowlist disposition, on the review package. C-PUBLIC-H stays BLOCKED until then.
+4. **After the amendments are effective:** AT-04-M1 conformance, T45, the amended T47, and the interrupted-R8 restart cases. Then an implementation review and acceptance-image binding (B-2).
+5. Publication authorization for the Draft PRs.
+
 
 *(S6, 2026-12-15; supersedes the S5 list below, which stays as history.)* Open items, in the shortest delivery order:
 

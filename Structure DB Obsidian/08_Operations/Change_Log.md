@@ -978,3 +978,18 @@ Separate local branches:
 - the W-R7 status and Owner decision on `plan/p30-u03-amendment-a1` (`8e7cf88`, BLOCKED).
 
 No migration, accepted or frozen document changed. No push, PR, merge, live database, credential or settings action.
+
+## 2026-12-15 — IMP-APP-01 S7 (remaining W-R7 and implementation closure)
+Branch `feat/p30-u03-disposable-principal` (local):
+- C1 deadline fix `1e28c09`;
+- T15, T36 and T39 `3089b9c`; T11 `17b5e33`;
+- `test_signature` flaky-oracle fix `d558839` (S7b image source);
+- T46 review fixture `1cb9289`.
+
+New records:
+- [[2026-12-15_IMP-APP-01_S6_Split_Independent_Review_Record]], [[2026-12-15_IMP-APP-01_S7_Report]], [[2026-12-15_IMP-APP-01_S7_Summary]], [[2026-12-15_IMP-APP-01_S7_Review_Handoff]];
+- [[2026-12-15_IMP-APP-01_S7_T46_Allowlist_Review_Package]].
+
+Task note updated. Final S7b full suite: 330 run, OK, 3 skipped. Verdict BLOCKED. W-R7, T46 and C-PUBLIC-H BLOCKED.
+
+No push, PR, merge, install, live database, credential or settings action.
