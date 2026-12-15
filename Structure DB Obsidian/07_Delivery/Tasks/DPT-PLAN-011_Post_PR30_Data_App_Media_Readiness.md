@@ -531,3 +531,13 @@ Both bodies are byte-identical to the prepared texts (S10 report §8, S9 report 
 **Git:** one local records-only commit (child of `c2a9a80`); `LOCAL_ONLY` / `NOT_PUSHED`; PR #39 shows `c2a9a80` until the authorized fast-forward. Its SHA is recorded by the next session or the PR.
 
 **Next action:** the Owner's one-time fast-forward authorization for PR #39; then the Owner's review and merge of PR #39 and PR #40.
+
+## Session 2026-12-15 (IMP-APP-01 S7) — standalone amendment M6-PX (raw M6 prefix exception) proposed
+
+**Class and route:** class **C** (§3.4, §3.6), docs-only, separately reviewable. New branch `plan/p30-u03-m6-prefix-exception` from verified `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. Independent of A1-core (Draft PR #41) and of the W-R7 proposal; it touches none of their files.
+
+**Authority:** the Owner's IMP-APP-01 S7 instruction (chat, 2026-12-15): prepare a narrowly scoped explicit planning exception for the observed prefix 005/006 states; retain the raw M6 assertion until it is effective; no migration edit; no PR without authorization.
+
+**Work:** new [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]: normative Exception M6-PX (exact sets S005 = 24 and S006 = 30 routines by identity, default ACL, no reachable path, raw reporting preserved, 007 revocation, final state unchanged) and the exact U03-T11 oracle change table. Evidence: IMP-APP-01 S7 `17b5e33` (test-only), disposable run t11b.
+
+**Status:** PROPOSED. Independent review PENDING. Not effective; raw M6 stays CONTRACT-OPEN. `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`.

@@ -920,3 +920,6 @@ Docs only. Register revision 9 §19 appended to [[Post_PR30_Owner_Decision_Regis
 
 ## 2026-12-04 — DPT-PLAN-011 S11
 Publication: branches `plan/post30-app-decision-preparation` (`c2a9a80`) and `docs/imp-web-02-post-merge-records` (`25b4bdd`) pushed; Draft PR #39 and Draft PR #40 opened. Docs only (S11-c): new receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]], [[2026-12-04_DPT-PLAN-011_S11_Report]], [[2026-12-04_DPT-PLAN-011_S11_Summary]]; task-note S11 section, S10 rows completed with `c2a9a80`, one matrix row; current-status updates in [[Project_Status]], [[Backlog]] (two rows in place), [[Roadmap]] (dated pointer), [[Agent_Run_Log]] (S10 commit cell completed additively), [[Agent_Tool_Registry]] (publishing-identity status). Contracts, register r9, the frozen packet, earlier receipts, reports and records unchanged.
+
+## 2026-12-15 — DPT-PLAN-011 amendment M6-PX (raw M6 prefix 005/006 exception, proposed)
+Docs only. New branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9ab` (IMP-APP-01 S7, Owner instruction). New: [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]. Appended: task note. No migration, privilege or database change. No push, PR or merge.

@@ -1,0 +1,88 @@
+---
+id: DPT-PLAN-011-AMENDMENT-M6-PREFIX-EXCEPTION
+project: DoomParfum By TK
+type: planning_amendment
+status: proposed
+owner: human-owner
+updated: 2026-12-15
+tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, public-safe]
+source_of_truth: "../../README.md"
+---
+
+# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED)
+
+> **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core (Draft PR #41) and **not** part of the W-R7 proposal on `plan/p30-u03-amendment-a1`. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
+
+## 1. Why this amendment exists
+
+U03 r7 §7.6 row **M6** reads: "In `dpt_guard`: EXECUTE on `principal_id()` only (if granted); none of the other 34 distinct signatures". U03-T11 requires an exact comparison of G and L against every row M1 to M13, *repeated after each migration*, with `PUBLIC`-derived rows reported as inherited.
+
+At migration prefixes **005** and **006** the raw predicate `has_function_privilege(R, oid, 'EXECUTE')` is true for **every** `dpt_guard` routine that exists at that prefix, for both the group G and a LOGIN L. Source of the grant: PostgreSQL's default ACL for new functions (row M12: no `ALTER DEFAULT PRIVILEGES` in 001–009), so `PUBLIC` holds EXECUTE until migration 007 runs `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`. Missing USAGE on `dpt_guard` blocks ordinary name-based reachability. It neither revokes nor disproves that grant (S6 split independent review, T11). The literal M6 rule therefore fails at 005 and 006. Migrations 001–008 are immutable published history, so the intermediate ACLs cannot be changed without rewriting that history.
+
+The Owner supports preparing a **narrowly scoped explicit exception** for exactly these two intermediate states. The S6 independent review set the conditions: enforceable migration custody, verified lack of reachability, explicit raw reporting and unchanged final exact privileges. This amendment states that exception and nothing else.
+
+## 2. Normative text (effective only on Human Owner merge)
+
+> **Exception M6-PX (prefix states 005 and 006).** For U03-T11 and U03-T46, at migration prefix **005** and at prefix **006** only, and only for the exact routine sets **S005** and **S006** of §3, the raw predicate `has_function_privilege(G, oid, 'EXECUTE')` and `has_function_privilege(L, oid, 'EXECUTE')` may be true where the source of that privilege is PostgreSQL's default `PUBLIC` EXECUTE (the routine's ACL is the default, `proacl IS NULL`), provided that **every** one of the following holds at that prefix, for G and for L:
+> 1. **Exact set.** The set of `dpt_guard` routines for which the raw predicate is true equals S005 (at 005) or S006 (at 006) exactly, by `regprocedure` identity. Any additional routine, any missing routine, any routine of another schema, or any routine whose ACL is not the default fails.
+> 2. **Provenance.** No migration up to that prefix contains a `GRANT` naming `dpt_guard`, and no routine of the set has an explicit ACL.
+> 3. **Not reachable.** The role has no USAGE on schema `dpt_guard`, so the reachable M6 predicate (`EXECUTE` and schema USAGE) is empty. Every object that depends on a routine of the set (`pg_depend`) is a trigger, policy, rewrite rule, column default or constraint of a relation on which the role holds no privilege and whose schema it cannot use. A dependent of any other class (for example a cast, operator, aggregate, type function or event trigger) fails. The reachable security-definer set (M7) is empty.
+> 4. **Raw reporting preserved.** The raw enumeration is still computed and reported in full, per prefix and per role, with its source. The exception is a stated, checked allowance. It is never a silent switch to a reachability-only predicate.
+> 5. **Later revocation.** Migration 007 contains `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`. At prefixes **007** and **008** the raw set is empty for G and L. At **009** and in the final state it is exactly `principal_id()`, as the literal M6 requires.
+>
+> The exception does not apply at any other prefix, to any other routine, to any other privilege kind (USAGE, CREATE, table, column, sequence, type, language or large-object privileges), or to the final state. Final-state M6, M7 and every other G1 row, U03-T11's exact final comparison and U03-T46's allowlist requirements are unchanged. If migration custody changes (a migration 001–008 is altered or reordered), the exception lapses and the literal M6 applies at every prefix.
+
+### 2.1 Test-oracle changes (U03-T11; U03-T46 cross-reference)
+
+| Oracle | Before (r7) | After this amendment is effective |
+|---|---|---|
+| T11 raw M6 at 001–004 | literal: empty | unchanged: empty |
+| T11 raw M6 at 005 | literal: empty (fails: 24) | **PASS only if** Exception M6-PX conditions 1–4 hold with S005; otherwise FAIL |
+| T11 raw M6 at 006 | literal: empty (fails: 30) | **PASS only if** conditions 1–4 hold with S006; otherwise FAIL |
+| T11 raw M6 at 007, 008 | literal: empty | unchanged: empty (condition 5) |
+| T11 raw M6 at 009 / final | literal: `principal_id()` | unchanged |
+| T11 reachable M6, M7 | as r7 | unchanged; additionally required empty at 005/006 (condition 3) |
+| T11 report | per prefix | additionally lists S005/S006 by identity, their ACL source and every dependent |
+| T46 | allowlist of every routine usable by L after 001–009 | unchanged; it binds the final state. When T46 is repeated per prefix, the 005/006 `dpt_guard` rows are classified under M6-PX and nothing else changes |
+
+Until the merge, the implementation keeps `test_M6_raw_execute_literal` as an explicit CONTRACT-OPEN skip and runs the condition check (`test_S7_M6_prefix_exception_candidate_conditions`) as non-effective evidence only.
+
+## 3. Exact routine sets
+
+Identities as `regprocedure` text, from the migration sources and checked on a disposable PostgreSQL 16.16 server (IMP-APP-01 S7, run t11b). Owner of every routine: the migration owner (`postgres` in the disposable cluster). ACL: default (`proacl IS NULL`) for every routine at both prefixes. Identical for G and L.
+
+**S005 (24 routines; SHA-256 of the newline-joined sorted list `4852c009aab7dea10c94f30947ce3e204f14faef65801fddef7953350c3271c2`):**
+`dpt_guard.append_only()`, `dpt_guard.can_read_scope(uuid)`, `dpt_guard.can_write_scope(uuid)`, `dpt_guard.compatible_targets()`, `dpt_guard.identity_guard()`, `dpt_guard.is_curator()`, `dpt_guard.kind_table(text)`, `dpt_guard.matching_hash(uuid,text,jsonb)`, `dpt_guard.matching_inputs_valid(uuid,jsonb,boolean)`, `dpt_guard.materialize_scalar()`, `dpt_guard.member_guard()`, `dpt_guard.observation_guard()`, `dpt_guard.principal_id()`, `dpt_guard.record_allowed(uuid,text)`, `dpt_guard.record_permitted(uuid,text,boolean)`, `dpt_guard.right_allowed(uuid,text)`, `dpt_guard.right_permitted(uuid,text,boolean)`, `dpt_guard.scalar_column(text,text)`, `dpt_guard.selection_audit()`, `dpt_guard.selection_guard()`, `dpt_guard.serialize_write()`, `dpt_guard.staging_capture_guard()`, `dpt_guard.validate_deferred()`, `dpt_guard.validate_model()`.
+
+**S006 (30 routines; SHA-256 `db38f7670d3d0013b983d0aac7e1bd403220684cf1e3bae53040454de82dba6a`):** S005 plus `dpt_guard.asset_use_valid(uuid,text,boolean)`, `dpt_guard.can_use_asset(uuid,text)`, `dpt_guard.check_active_row()`, `dpt_guard.invalidate_assets()`, `dpt_guard.validate_all_deferred()`, `dpt_guard.validate_images()`.
+
+**Dependents observed:** at 005 none. At 006, 196 trigger dependents on 47 relations of schema `dpt`. For each, G and L hold no relation privilege and no USAGE on `dpt`. No other dependent class exists. Policies naming these routines are created in 007, after the revocation.
+
+## 4. Why the security intent is preserved
+
+- **Raw enumeration stays.** The raw predicate is still computed and reported at every prefix. The exception allows two exactly named sets, under conditions a test checks. It does not replace raw M6 with a reachability rule.
+- **No path to the routines.** At 005 and 006 neither G nor L can name `dpt_guard` (no USAGE), call any security-definer routine (M7 empty), read or write any relation (M5 empty) or use the `dpt` schema that holds the triggers. A trigger function fires only through DML on its relation, and neither role can perform that DML.
+- **Bounded in time.** Prefixes 005 and 006 are intermediate states inside one migration run, before 007. The raw set is empty from 007 and exactly `principal_id()` at 009. In a real migration sequence G and L do not exist at 005 and 006: G is created by migration 009 (implementation branch, IMP-APP-01) and L by provisioning after it. U03-T11 measures them at every prefix only because its disposable method holds the cluster-level roles fixed. The exception governs that measurement, not a live state.
+- **Fails closed on any change.** Any additional routine, explicit ACL, schema USAGE, other dependent class or altered migration fails the condition check, and the literal rule then applies.
+
+If the reviewer finds that any condition cannot be enforced as written, the exception should be rejected and raw M6 stays a blocker. The alternative is a migration-history change under its own authorization.
+
+## 5. Exclusions
+
+This amendment decides nothing on, and grants no authority for:
+- A1-1, A1-3, AT-04-M1 (Amendment A1-core, PR #41);
+- A1-2 / W-R7, R-s, T45 and amended T47;
+- T46 allowlist acceptance (T46 stays BLOCKED), C-PUBLIC-H (BLOCKED) and C-PROV;
+- any migration change, live database access, provisioning or operational authority;
+- U03 implementation acceptance, B-1, B-2, B-3, U01 / G-IND and every external gate.
+
+## 6. Delivery route
+
+Class **C**, its own branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`, one docs-only Draft Planning Amendment PR **when the Owner authorizes publication** (none is authorized now). It is independent of PR #41 and of the W-R7 proposal, and touches neither branch's files. Merge order is the Owner's choice. Neither depends on the other.
+
+## 7. Evidence references (public-safe)
+
+- IMP-APP-01 S7, Scope C commit `17b5e33` (test-only): `service/tests/test_db_s6_t11_prefixes.py`, `test_S7_M6_prefix_exception_candidate_conditions` (PASS as non-effective evidence) and `test_M6_raw_execute_literal` (CONTRACT-OPEN skip, unchanged).
+- Disposable run t11b on PostgreSQL 16.16: retained privately. Output SHA-256 `18eb3ea7bb610436654373723c06e5c6d9e8fcf79de865aa8964a7974dc46f28`.
+- S6 split independent review, T11 / raw M6 section (held privately; SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`).
+- PostgreSQL privilege model and default ACLs: https://www.postgresql.org/docs/16/ddl-priv.html

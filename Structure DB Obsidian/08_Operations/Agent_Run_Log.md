@@ -1293,3 +1293,8 @@ Start HEAD `1988e17` (the S9 commit). No push, PR, install, database, container 
 | 2026-12-04 | DPT-PLAN-011 / S11 (a, b, c) | Claude Code (`441c2107`) | #39 (Draft, OPEN) | NOT APPLICABLE | S11-c vault: PR #39 receipt (new), S11 report and summary (new), task note, Project_Status, Backlog, Roadmap, logs, Agent_Tool_Registry | identity check (no §5.6 identity); preflights A and B; private-retention hash; exact-SHA pushes; PR state and body comparison on GitHub; candidate and 10/10 frozen hashes; validate_docs; `git diff --check`; sensitive scans | S11-a stopped (AGENT_CREDENTIAL_REQUIRED), retention VERIFIED; S11-b PR #39 at `c2a9a80` and PR #40 at `25b4bdd` published (Draft) under expired one-time Owner exceptions; S11-c receipt `planning_review_ready` and records | pushes: `c2a9a80`, `25b4bdd`; S11-c commit recorded by the next session |
 
 Start HEAD `c2a9a80` (the S10 commit). No merge, auto-merge, install, database, container, credential or settings action. Receipt: [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]].
+
+## 2026-12-15 — DPT-PLAN-011 / M6-PX (raised by IMP-APP-01 S7)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | DPT-PLAN-011 / M6-PX (IMP-APP-01 S7) | Claude Code | NOT CREATED | NOT APPLICABLE | amendment M6-PX (new), task note, Change_Log, Agent_Run_Log | disposable T11 run t11b (IMP-APP-01 `17b5e33`): S005/S006 identities, default ACL, no reachable path, 007 revocation | PROPOSED; review pending | LOCAL_ONLY |
