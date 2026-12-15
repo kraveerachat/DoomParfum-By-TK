@@ -145,8 +145,14 @@ class PV_Parsing(unittest.TestCase):
             P.verify_signature(self.iss.id_token(nonce=NONCE, subject="s", key=impostor), k)
         t = self.tok()
         h, c, s = t.split(".")
+        # S7: flip one bit of a decoded signature byte (the former "replace the last two characters with AA"
+        # was a no-op whenever the random signature already ended in "AA", about 1 run in 256)
+        raw = bytearray(P.b64url_decode(s))
+        raw[len(raw) // 2] ^= 0x01
+        forged = f"{h}.{c}.{b64url(bytes(raw))}"
+        self.assertNotEqual(forged, t)
         with self.assertRaises(P.ProofError):
-            P.verify_signature(f"{h}.{c}.{s[:-2]}AA", k)
+            P.verify_signature(forged, k)
         with self.assertRaises(P.ProofError):   # forged alg header over a valid RS256 signature
             P.parse_id_token(self.tok(header={"alg": "HS256"}))
 
