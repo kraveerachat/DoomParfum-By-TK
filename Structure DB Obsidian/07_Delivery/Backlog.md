@@ -502,3 +502,11 @@ Rows for the U03 amendment and implementation lanes. PR #39 has **MERGED** (`31f
 | DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C, standalone split) | NOT CREATED | `plan/p30-u03-a1-core` | `main` `31fe9ab` | PROPOSED; LOCAL_ONLY; carries A1-1, A1-3 and AT-04-M1 r3 + IDX-1 only | Exact-scope non-author review; Owner publication authorization; Owner merge |
 | DPT-PLAN-011 / A1 (W-R7 remainder) | PLAN AMENDMENT (class C) | NOT CREATED | `plan/p30-u03-amendment-a1` | `main` `31fe9ab` | A1, r2, r3 PROPOSED and kept; A1-2 REQUEST-REVISION; bundled r3 BLOCKED | W-R7 revision; after A1-core merges, rebase and drop the carried items |
 | IMP-APP-01 | IMPLEMENT (P30-U03) | NOT CREATED | `feat/p30-u03-disposable-principal` | #39 / `31fe9ab` | IN PROGRESS; review verdict BLOCKED | S6 closure; AT-04-M1 conformance after A1-core merges; T45 and T47 after an effective W-R7 |
+
+## 2026-12-15 — PR Workstream Index update: A1-core published
+
+Supersedes the A1-core row of the 2026-12-14 section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C, standalone split) | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | `plan/p30-u03-a1-core` | `main` `31fe9ab` | Independent review READY at `d21dcb8`; Draft PR OPEN; `planning_review_ready` receipt recorded locally | Owner verification and merge; records commit awaits publication authorization |

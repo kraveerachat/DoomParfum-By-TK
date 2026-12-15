@@ -932,3 +932,11 @@ New:
 Appended: the task-note section and a PR Workstream Index section in Backlog.
 
 Excluded: A1-2 / W-R7, T45, T47, the T46 allowlist, C-PROV, C-PUBLIC-H and U01 / G-IND. No accepted or frozen document is edited. No push, PR or merge.
+
+## 2026-12-15 — DPT-PLAN-011 A1-core published as Draft PR #41
+
+Docs only. Pushed the independently reviewed head `d21dcb8809c99448b6864014f5799801d72f27e5` to `plan/p30-u03-a1-core` and opened Draft PR #41 under a one-time Owner exception (account `kraveerachat`, expired).
+
+New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]].
+
+Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.
