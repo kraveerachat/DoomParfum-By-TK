@@ -355,6 +355,16 @@ class U03Service:
         if pub is None or pub.ctl is not None:
             raise SafeError("temporarily_unavailable")     # only reachable through U03Service, once per request
         deadline = self.authority.clock.now_ms() + REQUEST_DEADLINE_MS
+        loop = asyncio.get_running_loop()
+        # S7 (S6 split review, C1): ONE absolute cleanup cutoff on the loop's monotonic clock, fixed here: the
+        # request deadline plus a single cancellation-acknowledgement period. Every later wait (the first wait,
+        # the anomaly fallback and the teardown drain) receives only the time left before it; none restarts or
+        # extends the budget. A stop requested earlier (disconnect, success, the handler's own cancellation)
+        # fixes the drain's cutoff once, at that moment, to min(cutoff, now + one acknowledgement period).
+        cutoff = loop.time() + max(deadline - self.authority.clock.now_ms(), 0) / 1000 + CALLBACK_DRAIN_MS / 1000
+
+        def left() -> float:
+            return max(cutoff - loop.time(), 0.0)
         ctl = CallbackControl()   # S5 (review R2): shared with the child (live / issued)
         pub.ctl = ctl             # S6: the outermost layer owns publication and revocation of what ctl issues
         work = asyncio.ensure_future(run_with_deadline(
@@ -367,13 +377,11 @@ class U03Service:
             # deadline plus the cancellation-acknowledgement bound, for the child's completion or a disconnect.
             # A child that ignores its deadline cancellation therefore cannot hold the handler, and a cancelled
             # child is never assumed to have stopped.
-            limit = max(deadline - self.authority.clock.now_ms(), 0) / 1000 + CALLBACK_DRAIN_MS / 1000
-            await asyncio.wait({work, watcher}, timeout=limit, return_when=asyncio.FIRST_COMPLETED)
+            await asyncio.wait({work, watcher}, timeout=left(), return_when=asyncio.FIRST_COMPLETED)
             if not work.done() and watcher.done() and not watcher.result():
                 # The watcher stopped watching (a protocol anomaly of the caller): wait for the child alone,
-                # within what is left of the same bound.
-                limit = max(deadline - self.authority.clock.now_ms(), 0) / 1000 + CALLBACK_DRAIN_MS / 1000
-                await asyncio.wait({work}, timeout=limit)
+                # within what is left before the same cutoff.
+                await asyncio.wait({work}, timeout=left())
             disconnected = watcher.done() and not watcher.cancelled() and watcher.result() is True
             if disconnected or not work.done():
                 # A disconnect of the service hop (it wins even over a finished child: an ASGI server may accept
@@ -400,20 +408,24 @@ class U03Service:
             # cancelled and drained within the bound. Publication and the revocation of an unpublished issued
             # session are decided by the ASGI send outcome in U03Service (`_Publication.settle`), not here.
             ctl.live = False
-            await asyncio.shield(_drain_callback(work, watcher))
+            drain_cutoff = min(cutoff, loop.time() + CALLBACK_DRAIN_MS / 1000)   # fixed once; never restarted
+            await asyncio.shield(_drain_callback(work, watcher, drain_cutoff))
 
 
 CALLBACK_DRAIN_MS = 1000  # U03 r7 §5: cancellation acknowledgement <= 1000 ms (the child's cleanup has no await)
 
 
-async def _drain_callback(work, watcher) -> None:
-    """Cancel and wait for the callback's child tasks, bounded. Never raises."""
+async def _drain_callback(work, watcher, cutoff: float) -> None:
+    """Cancel and wait for the callback's child tasks until the absolute `cutoff` (event-loop time). Never raises.
+    S7: the drain gets only the time left before the handler's single cleanup cutoff, never a fresh period. A child
+    still running at the cutoff is NOT treated as stopped: `ctl.live` is already False, so it cannot issue, and its
+    own `finally` keeps the AD-4 owner bookkeeping when it eventually ends."""
     pending = {t for t in (work, watcher) if not t.done()}
     for t in pending:
         t.cancel()
     if pending:
         try:
-            await asyncio.wait(pending, timeout=CALLBACK_DRAIN_MS / 1000)
+            await asyncio.wait(pending, timeout=max(cutoff - asyncio.get_running_loop().time(), 0.0))
         except BaseException:  # noqa: BLE001
             pass
     for t in (work, watcher):
