@@ -59,6 +59,7 @@ Paths, exact hashes, tests, failed attempts and rollback precautions: [[DPT-OPS-
 
 - **Dedicated agent identity:** NONE configured or registered (no GitHub App, no machine-user account, no scoped token, no test-PR verification). Agent-managed publication therefore reports `AGENT_CREDENTIAL_REQUIRED` unless the Owner names a one-time exception.
 - **One-time exceptions used (expired):** DPT-PART1-SCOPE-A-OWNER-EXCEPTION and DPT-PART1-SCOPE-B-OWNER-EXCEPTION, 2026-12-04, Owner account `kraveerachat`, one push and one Draft PR each (PR #39, PR #40). The account's broader permissions were not used. Not a standing authorization and not an agent identity. Record: [[Decision_Log]], [[2026-12-04_DPT-PLAN-011_S11_Report]].
+- **One-time exception used (expired), 2026-12-15:** DPT-PLAN-011 A1-core, Owner account `kraveerachat`, one push of `d21dcb8` and one Draft PR (PR #41). Not a standing authorization and not an agent identity. Record: [[Decision_Log]], [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]].
 
 ## Primary documentation
 

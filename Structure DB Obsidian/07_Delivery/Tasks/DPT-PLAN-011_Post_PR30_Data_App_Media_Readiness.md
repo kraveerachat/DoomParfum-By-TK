@@ -532,6 +532,85 @@ Both bodies are byte-identical to the prepared texts (S10 report §8, S9 report 
 
 **Next action:** the Owner's one-time fast-forward authorization for PR #39; then the Owner's review and merge of PR #39 and PR #40.
 
+## Session 2026-12-14 (IMP-APP-01 S6, Scope A) — standalone amendment A1-core split
+
+**Class and route:** class **C** (§3.6), docs-only planning amendment, separately reviewable (§3.5 split). New branch `plan/p30-u03-a1-core`, created from verified `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0` and **not** from the A1 r3 branch. Raised by IMP-APP-01 session S6.
+
+**Authority:** the Owner's IMP-APP-01 S6 instruction (chat, 2026-12-14). It authorizes local preparation of a docs-only amendment containing exactly A1-1, A1-3 and AT-04-M1. It authorizes no push, PR or merge.
+
+**Basis:** the independent S5 focused delta review (Codex, continuing independent reviewer; 29 762 bytes, SHA-256 `440242c86aced9bcc80d86188c78d6aa8418545efef0be492adbcfb9050f589c`, held privately). It found:
+- A1-1 READY;
+- A1-3 READY;
+- AT-04-M1 READY for separate technical acceptance;
+- A1-2 REQUEST-REVISION, and the bundled A1 r3 BLOCKED.
+
+**Work:**
+- **New [[Post_PR30_U03_Amendment_A1_Core]]**, with three normative texts, each copied byte for byte from A1 r3:
+  - E-SUB-1: 1 996 bytes, `5ab2f332…2030`;
+  - the A1-3 bodies: 1 305 bytes, `f5191083…da21`;
+  - AT-04-M1 r3: 1 164 bytes, `8989c27a…d013`.
+
+  It also carries supporting necessity and evidence references, a scope and exclusions table, a source-to-successor equivalence table and the gate effects.
+- **New [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]]** with entry IDX-1. Its scope cell is identical to A1 r3's. Only the annex location, the proposing amendment and the status cell's "effective with" differ.
+- **Also new:** [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_PR_Description_Draft]] and [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_Review_Handoff]].
+
+**Excluded:**
+- A1-2 / W-R7 and R-s;
+- U03-T45 and an amended U03-T47;
+- T46 allowlist acceptance;
+- C-PROV, C-PUBLIC-H and U01 / G-IND;
+- implementation acceptance and operational authority.
+
+The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A1 r3 stay unchanged on `plan/p30-u03-amendment-a1`.
+
+**Unchanged:** U03 r7 `af867de6…b076`; SUS-1 r8 `e6f613a1…8b62`; Stack ADR r4 `4ba92094…e380`; first-slice ADR `5f5efb9e…10e5`; Register `7474afa3…5def`.
+
+**Status:** PROPOSED. A fresh exact-scope non-author review is PENDING. The S5 review assessed the A1 r3 excerpts, not this successor file. Author verification is not independent closure.
+
+**Gates unchanged:**
+- B-1, B-2 and B-3;
+- W-R7, T45 and T47;
+- T46 and C-PUBLIC-H (both BLOCKED);
+- C-PROV, C-REVAL, D-KC-C, D-TLS, U05, U06, UP-G1 and LR-08-B;
+- U01 / G-IND, Q-F and BatchA.
+
+**Git:** one local commit on `plan/p30-u03-a1-core`. Its SHA is recorded by the IMP-APP-01 S6 report. `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`.
+
+**Next action:**
+1. The Owner commissions the exact-scope review (handoff above).
+2. Owner publication authorization.
+3. Draft PR.
+4. Owner merge.
+5. After the merge, rebase the remaining W-R7 amendment without the four carried items.
+
+## Session 2026-12-15 (A1-core S2) — publication and Owner review handoff
+
+**Class and route:** class **C** (§3.6), continuation of the A1-core split. **Authority:** Owner instruction "A1-core Publication and Owner Review" (chat, 2026-12-15), with a fresh one-time exception for the Owner account `kraveerachat`: one push of the exact reviewed commit and one Draft PR. No §5.6 agent identity exists.
+
+**Review binding:** IMP-APP-01 S6 split independent review, non-author, 29 541 bytes, SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`, held privately, unchanged. Scope A: **READY FOR PUBLICATION AS ACCEPTANCE CANDIDATE** at `d21dcb8809c99448b6864014f5799801d72f27e5`. Scope B and C verdicts are not accepted here. Sanitized record: [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]].
+
+**Publication:**
+- pushed exactly `d21dcb8809c99448b6864014f5799801d72f27e5` to `plan/p30-u03-a1-core` (new branch, no force);
+- created Draft PR **#41**: https://github.com/kraveerachat/DoomParfum-By-TK/pull/41. Its description corrects the committed draft: full reviewed SHA, review hash, the handoff cited for its excerpt and input hashes (not per-file hashes), `IMPLEMENTATION_NOT_STARTED=YES`, explicit exclusions. The committed draft and handoff are unchanged;
+- verified via GitHub: OPEN, Draft, head `d21dcb8`, base `main` `31fe9ab`, 8 files, +405 / −0, MERGEABLE / CLEAN, auto-merge off, 0 check runs (no CI claimed). The exception then expired.
+
+**Receipt:** [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]] (`planning_review_ready`, FINAL_REVIEW_SHA `d21dcb8809c99448b6864014f5799801d72f27e5`). The only receipt of PR #41.
+
+**Status:** PR #41 awaiting Human Owner review. **Not merged; not effective.** B-2 not satisfied. Excluded and unchanged: A1-2 / W-R7; T45 and amended T47; T46 allowlist acceptance; C-PUBLIC-H and C-PROV; U03 implementation acceptance; U01 G-IND and all external gates.
+
+**Git:** this section is in a records-only commit on top of `d21dcb8`, `LOCAL_ONLY` / `NOT_PUSHED`. Its publication needs separate Owner authorization.
+
+**Reports (A1-core):**
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]] | S2 | `828c5913784bdd1ff5ac6509758a933af6f39f661cc2396ace11adf69a22ab50` | PUBLIC_SAFE |
+| [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]] | S2 | `216a7b0396625d44943e327b9437f8c1c194872d8a70961c76279aaac246bfda` | PUBLIC_SAFE |
+| [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]] | S2 | `df5d93a22310aa3c7712ddaffaa534840b688502f2b8ed31b1c16da65bdc35f1` | SANITIZED |
+| S6 split independent review (private original) | S2 | `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c` | private |
+
+**Next action:** (1) the Owner verifies PR #41; (2) separate authorization to publish this records commit; (3) Owner merge; (4) after the merge, rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1.
+
 ## Session 2026-12-15 (IMP-APP-01 S7) — standalone amendment M6-PX (raw M6 prefix exception) proposed
 
 **Class and route:** class **C** (§3.4, §3.6), docs-only, separately reviewable. New branch `plan/p30-u03-m6-prefix-exception` from verified `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. Independent of A1-core (Draft PR #41) and of the W-R7 proposal; it touches none of their files.
