@@ -610,3 +610,50 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | S6 split independent review (private original) | S2 | `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c` | private |
 
 **Next action:** (1) the Owner verifies PR #41; (2) separate authorization to publish this records commit; (3) Owner merge; (4) after the merge, rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1.
+
+### A1-core S3 — final records publication (2026-12-16)
+
+**Status:** PR #41 published at the records successor `aa9ff425971d74750487fb33ebf1e8515dd8519a` and **Ready for Review**; NOT MERGED. Verified on GitHub: OPEN, not Draft, base `main` `31fe9ab`, 14 files, +660 / −0, MERGEABLE / CLEAN, 0 checks reported, auto-merge off.
+
+**Authorization:** fresh one-time Owner exception (§5.6), account `kraveerachat`, expired after the push, the description update and Ready for Review. No dedicated agent publishing identity exists.
+
+**Bindings verified:** records review `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef` (6 045 B, READY FOR RECORDS PUBLICATION, private original unchanged); receipt `planning_review_ready` `c739475ba61368cfd064f77d7943534a8cd086147086093915cab09f56825e66` (5 947 B, FINAL_REVIEW_SHA `d21dcb8809c99448b6864014f5799801d72f27e5`, not modified).
+
+**Git:** this section and the matching log appends are local and uncommitted on `plan/p30-u03-a1-core`. By Owner instruction no further pre-merge checkpoint is created; they are deferred to post-merge reconciliation.
+
+**Next action:** (1) Human Owner merge of PR #41; (2) post-merge reconciliation of these records; (3) rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1. W-R7, M6-PX, T46, C-PUBLIC-H, C-PROV, U03 acceptance, U01 and G-IND are unchanged.
+
+## Session 2026-12-16 (A1-core S3) — post-merge reconciliation
+
+**Class and route:** post-merge documentation reconciliation of class C task DPT-PLAN-011 / A1-core (§3.6). New branch `docs/dpt-plan-011-a1-core-post-merge` from verified `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`; the merged branch is not reused. **Authority:** Owner instruction "DPT-PLAN-011 — A1-core S3: Post-Merge Reconciliation" (2026-12-16): local reconciliation, validation and one local checkpoint only. S3 also covers the final records publication recorded in the subsection "A1-core S3 — final records publication" above. That text is carried unchanged; its "2026-12-16" is the local date of the 2026-12-15 UTC events.
+
+**Start SHA:** `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`. **Agent:** Claude Code.
+
+**Verified (GitHub, 2026-12-16):**
+- PR #41 MERGED 2026-12-15T18:57:15Z by the Owner: merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, parents `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0` and `aa9ff425971d74750487fb33ebf1e8515dd8519a`; merged tree equals `aa9ff42`;
+- `ready_for_review` 2026-12-15T18:49:10Z, after the records successor `aa9ff425971d74750487fb33ebf1e8515dd8519a` was fast-forwarded (exact push time not exposed by GitHub);
+- the one-time publishing exception for `kraveerachat` expired with those operations; no Owner credential was used in this session;
+- PR #39 and PR #40 MERGED 2026-12-04; only PR #8 open.
+
+**Effective from the merge:** A1-1 / E-SUB-1, A1-3 (exact success bodies), AT-04-M1 r3, IDX-1, with merged text unchanged. **Not** implementation acceptance. Both merged files still show their pre-merge PROPOSED status text, left unedited (Decision_Log, 2026-12-16).
+
+**Unchanged:** A1-2 / W-R7 (PB-1 to PB-3 open), M6-PX, T45 and amended T47, T46, C-PUBLIC-H, C-PROV, U03 implementation acceptance, U01 / G-IND and every other external gate. B-2 is not satisfied: the amendment-effective condition is met, but independently reviewed image-bound evidence is still required. No gate is promoted.
+
+**Immutable evidence verified unchanged:** receipt [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]] (5 947 B, `c739475ba61368cfd064f77d7943534a8cd086147086093915cab09f56825e66`, FINAL_REVIEW_SHA `d21dcb8809c99448b6864014f5799801d72f27e5`); PR #41 final records review, held privately (6 045 B, `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef`). No second receipt; the merge is recorded as a separate event.
+
+**Work:** carried the six publication-record appends byte for byte (diff SHA-256 `a4a8185465a1cba2d5136ddfb95dca4cf7a1bbba8fd8e2b9900db680f4b08ea6`); appended this section, Change_Log, Agent_Run_Log, Decision_Log and Backlog; added a current-truth entry to Project_Status; wrote the S3 report, summary and the read-only next-session handoff (W-R7, M6-PX, IMP-APP-01).
+
+**Checks:** see the S3 report §8 (`git diff --check`, validator against the clean-`main` baseline, secret and private-information scan, scope checks). Runtime tests not applicable.
+
+**Result:** RECONCILED LOCALLY. **Git:** one local checkpoint on `docs/dpt-plan-011-a1-core-post-merge`, `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED` / `AGENT_CREDENTIAL_REQUIRED`; its SHA is recorded by the next session or the PR.
+
+**Reports (A1-core S3):**
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Report]] | S3 | `0fe7ebdb5071cc520af8b94574677f5e218fd3944e85cce06b76f1b6e96a749e` | PUBLIC_SAFE |
+| [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Summary]] | S3 | `eb7c7b7478f257225a1c96b2e3e4503755dc4b169a7a130eb15c3173cb352291` | PUBLIC_SAFE |
+| [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]] | S3 | `cafe836987eab28efbe2bf796bdb9e514e1829f5fa02312d17b80ed199323d67` | PUBLIC_SAFE |
+| PR #41 final records review (private original) | S3 | `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef` | private |
+
+**Next action:** (1) Owner decision on publishing this checkpoint (fresh authorization or a §5.6 agent identity); (2) planning session for the W-R7 duplicate-removal route (handoff §3), then independent review of the W-R7 successor and of M6-PX, and Owner decisions on PB-1 and PB-3 (PB-2 under C-PROV); (3) IMP-APP-01 Scope A integration and independent review only when authorized.

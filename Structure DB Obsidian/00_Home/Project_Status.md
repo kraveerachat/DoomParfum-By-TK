@@ -12,6 +12,20 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-16 — Current truth after PR #41: A1-core effective; DPT-PLAN-011 A1-core S3 post-merge reconciliation
+
+Supersedes the Git, PR and next-action statements of the 2026-12-04 S11 entry below, which stays as history. Verified on GitHub on 2026-12-16.
+
+- **`main` = `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`.** First-parent history: PR #40 merged 2026-12-04T15:05:21Z (`4cff8ed`); PR #39 merged 2026-12-04T15:05:34Z (`31fe9ab`); **PR #41 merged 2026-12-15T18:57:15Z** (`6c60de3`, parents `31fe9ab` and `aa9ff42`). The only open PR is #8 (Draft, deferred).
+- **Effective from the PR #41 merge:** A1-1 / E-SUB-1, A1-3 (exact success bodies), AT-04-M1 r3 and annex index entry IDX-1 ([[Post_PR30_U03_Amendment_A1_Core]], [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]]; both files still show their pre-merge PROPOSED status text). The merge is **not** implementation acceptance.
+- **Unchanged:** A1-2 / W-R7 (PB-1 to PB-3 open), M6-PX, T45 and amended T47, T46, C-PUBLIC-H, C-PROV, U03 implementation acceptance, U01 / G-IND and every other external gate. B-2 is not satisfied: it still needs independently reviewed image-bound evidence. B-1 BLOCKED; B-3 CONDITIONAL.
+- **Receipt:** [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]] (`planning_review_ready`, FINAL_REVIEW_SHA `d21dcb8`) unchanged; the merge is recorded as a separate event.
+- **Publication:** no §5.6 agent identity exists. The one-time exceptions used for PR #41 have expired.
+- **Local, unpublished work** (no PR): W-R7 successor A1 r4 (`plan/p30-u03-amendment-a1` `26de430`, BLOCKED on PB-1 to PB-3, unreviewed); M6-PX (`plan/p30-u03-m6-prefix-exception` `6d1ac80`, unreviewed); IMP-APP-01 S7 (`feat/p30-u03-disposable-principal` `11d5d96`, verdict BLOCKED); this reconciliation (`docs/dpt-plan-011-a1-core-post-merge`).
+- **Next:** the Owner decides publication of the reconciliation; a planning session decides the W-R7 duplicate-removal route and commissions the W-R7 and M6-PX reviews ([[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]]).
+
+[[2026-12-16_DPT-PLAN-011_A1_Core_S3_Report]]
+
 ## 2026-12-04 — DPT-PLAN-011 S11: Part 1 Draft PRs published; planning receipt
 
 Supersedes the Git, publication and next-action statements of the S10 entry below, which stays as history.
