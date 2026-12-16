@@ -5,12 +5,12 @@ type: planning_amendment
 status: proposed
 owner: human-owner
 updated: 2026-12-16
-revision: r2
+revision: r3
 tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r2)
+# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r3)
 
 > **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core, which became effective when the Owner merged PR #41 (merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 2026-12-15). It is **not** part of the W-R7 proposal either. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
 
@@ -19,7 +19,8 @@ source_of_truth: "../../README.md"
 | Rev | Commit | Change |
 |---|---|---|
 | r1 | `6d1ac80` | First proposal: normative exception, five conditions, exact sets, evidence references. |
-| r2 | this revision (on top of the main merge `b6408ef`) | No change to the meaning of conditions 1–5 or to S005/S006. Adds: the A1-core merge status in place of the stale "Draft PR #41" wording (§0 header note, §5, §6); a precise definition of *migration custody* by Git blob identity (§3.2), used by the lapse clause; a static source verification of every factual premise against migrations 001–009 (§3.1); a condition-by-condition check matrix (§2.2); acceptance criteria AC-M6PX-1..9 (§2.3); negative controls NC-M6PX-1..8 (§2.4); a dependency analysis (§5.1). |
+| r2 | `5f31489` (on top of the main merge `b6408ef`) | No change to the meaning of conditions 1–5 or to S005/S006. Adds: the A1-core merge status in place of the stale "Draft PR #41" wording (§0 header note, §5, §6); a precise definition of *migration custody* by Git blob identity (§3.2), used by the lapse clause; a static source verification of every factual premise against migrations 001–009 (§3.1); a condition-by-condition check matrix (§2.2); acceptance criteria AC-M6PX-1..9 (§2.3); negative controls NC-M6PX-1..8 (§2.4); a dependency analysis (§5.1). |
+| r3 | this revision | Addresses the non-author review of r2 at `5f31489` (§8). **Changes meaning, stricter only:** condition 1 states the M6 domain (`dpt_guard`) and names overloads; condition 2 covers dynamic SQL and identifier quoting or case; condition 3 requires database-wide effective M5 and M7 checks, through every privilege path. Binds AC-M6PX-5 to the exact measured dependent fixture (no recount escape). Replaces NC-M6PX-3 and adds negative controls for relation privilege, dependent-schema USAGE, a security-definer wrapper, `PUBLIC` and membership paths, an indirect view path, the source scanner (condition 2) and the comparator (condition 5). *Correction of the r2 row:* r2 said "no change to the meaning of conditions 1–5", but r2 also defined custody by Git blob identity and added acceptance criteria, which made the lapse clause and acceptance stricter. |
 
 ## 1. Why this amendment exists
 
@@ -32,9 +33,9 @@ The Owner supports preparing a **narrowly scoped explicit exception** for exactl
 ## 2. Normative text (effective only on Human Owner merge)
 
 > **Exception M6-PX (prefix states 005 and 006).** For U03-T11 and U03-T46, at migration prefix **005** and at prefix **006** only, and only for the exact routine sets **S005** and **S006** of §3, the raw predicate `has_function_privilege(G, oid, 'EXECUTE')` and `has_function_privilege(L, oid, 'EXECUTE')` may be true where the source of that privilege is PostgreSQL's default `PUBLIC` EXECUTE (the routine's ACL is the default, `proacl IS NULL`), provided that **every** one of the following holds at that prefix, for G and for L:
-> 1. **Exact set.** The set of `dpt_guard` routines for which the raw predicate is true equals S005 (at 005) or S006 (at 006) exactly, by `regprocedure` identity. Any additional routine, any missing routine, any routine of another schema, or any routine whose ACL is not the default fails.
-> 2. **Provenance.** No migration up to that prefix contains a `GRANT` naming `dpt_guard`, and no routine of the set has an explicit ACL.
-> 3. **Not reachable.** The role has no USAGE on schema `dpt_guard`, so the reachable M6 predicate (`EXECUTE` and schema USAGE) is empty. Every object that depends on a routine of the set (`pg_depend`) is a trigger, policy, rewrite rule, column default or constraint of a relation on which the role holds no privilege and whose schema it cannot use. A dependent of any other class (for example a cast, operator, aggregate, type function or event trigger) fails. The reachable security-definer set (M7) is empty.
+> 1. **Exact set.** The set of `dpt_guard` routines for which the raw predicate is true equals S005 (at 005) or S006 (at 006) exactly, by `regprocedure` identity. Any additional routine (including another overload of a member's name), any missing routine, or any routine whose ACL is not the default fails. The domain of raw M6 is schema `dpt_guard`; a routine of another schema is not in M6 and is governed, unchanged, by the other G1 rows (M7 and the reachability rows), which this exception does not relax.
+> 2. **Provenance.** No migration up to that prefix contains a `GRANT` naming `dpt_guard`, whether written as a statement (in any identifier quoting or letter case) or built by dynamic SQL, and no routine of the set has an explicit ACL.
+> 3. **Not reachable.** The role has no USAGE on schema `dpt_guard`, so the reachable M6 predicate (`EXECUTE` and schema USAGE) is empty. Every object that depends on a routine of the set (`pg_depend`) is a trigger, policy, rewrite rule, column default or constraint of a relation on which the role holds no privilege and whose schema it cannot use. A dependent of any other class (for example a function, cast, operator, aggregate, type function or event trigger) fails. All privilege checks are **effective** (`has_*_privilege`, so they include `PUBLIC` and every role-membership path) and **database-wide**: the role holds no table or column privilege on any relation of the database (M5 empty), which also excludes indirect DML paths into a dependent relation through a view, an inheritance or partition parent or a referencing foreign-key action; it has no USAGE on schema `dpt`; and the reachable security-definer set (M7: `prosecdef` routines in any schema that the role can both EXECUTE and reach through schema USAGE) is empty.
 > 4. **Raw reporting preserved.** The raw enumeration is still computed and reported in full, per prefix and per role, with its source. The exception is a stated, checked allowance. It is never a silent switch to a reachability-only predicate.
 > 5. **Later revocation.** Migration 007 contains `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`. At prefixes **007** and **008** the raw set is empty for G and L. At **009** and in the final state it is exactly `principal_id()`, as the literal M6 requires.
 >
@@ -62,18 +63,18 @@ Each condition is checked on the disposable measurement (one fresh disposable Po
 | Cond. | What is checked | How it is checked | Already covered by the r1 candidate check | Negative control (§2.4) |
 |---|---|---|---|---|
 | 1 Exact set | raw-true `dpt_guard` routines = S005 / S006 by `regprocedure` identity, for G and L | set equality on identities; every member `proacl IS NULL` | yes (identity equality, default ACL) | NC-1, NC-2, NC-3, NC-4 |
-| 2 Provenance | no `GRANT` naming `dpt_guard` in migrations up to the prefix; no explicit routine ACL | static scan of the migration sources at the prefix + `proacl IS NULL` | yes (static scan, default ACL) | NC-4, NC-8 |
-| 3 Not reachable | no USAGE on `dpt_guard`; reachable M6 and M7 empty; every `pg_depend` dependent is one of the permitted classes, on a relation without any role privilege, in a schema without role USAGE | catalog predicates per role; dependent class allowlist | yes (M4 USAGE, M6 reachable, dependent class and privilege) | NC-5, NC-6 |
+| 2 Provenance | no `GRANT` naming `dpt_guard` in migrations up to the prefix, as a statement or through dynamic SQL; no explicit routine ACL | lexical scan that skips comments and string literals but flags any dynamic-SQL format string containing `GRANT` (fail closed); identifiers compared after quoting and case folding; plus `proacl IS NULL` | partly: the r1 scan is a plain text search | NC-4, NC-8, NC-15, NC-16, NC-17 |
+| 3 Not reachable | no USAGE on `dpt_guard` or `dpt`; reachable M6 empty; M5 and M7 empty **database-wide**, effective through `PUBLIC` and memberships; every `pg_depend` dependent of a permitted class | effective `has_*_privilege` predicates over every relation, column, schema and `prosecdef` routine of the database; dependent class allowlist | partly: the r1 check covers M4 USAGE, reachable M6 and the dependents' own relations, not database-wide M5/M7 | NC-5, NC-6, NC-9 to NC-14 |
 | 4 Raw reporting | raw set reported in full per prefix and role, with source | report presence and content | partly: the r1 test asserts the sets, not that the T11 report lists them | NC-7 |
-| 5 Later revocation | 007 contains the schema-wide revoke; raw set empty at 007 and 008; exactly `principal_id()` at 009 | static scan + measurement | yes | NC-8 (custody) |
+| 5 Later revocation | 007 contains the schema-wide revoke; raw set empty at 007 and 008; exactly `principal_id()` at 009 | static scan + measurement | yes | NC-8 (custody), NC-18, NC-19, NC-20 (comparator, custody held constant) |
 
 ### 2.3 Acceptance criteria (for the implementation, once this amendment is effective)
 
 - **AC-M6PX-1.** At 005 and 006, for G and L, the raw set equals S005 / S006 exactly, and the SHA-256 of the newline-joined sorted identity list equals the value in §3.
 - **AC-M6PX-2.** Every routine of the set has `proacl IS NULL` at that prefix.
-- **AC-M6PX-3.** The static scan finds no `GRANT` statement naming `dpt_guard` in migrations 001 up to the prefix.
-- **AC-M6PX-4.** Reachable M6 and M7 are empty at 005 and 006, and neither role holds USAGE on `dpt_guard` or `dpt`.
-- **AC-M6PX-5.** Every dependent of a routine in the set is of a permitted class (trigger, policy, rewrite rule, column default, constraint) on a relation where the role has no privilege. At 005 there are none; at 006 they are exactly the trigger dependents of §3, unless a reviewer-recorded recount changes the number with an explanation.
+- **AC-M6PX-3.** The static scan of condition 2 finds no `GRANT` naming `dpt_guard` in migrations 001 up to the prefix, and no dynamic-SQL format string containing `GRANT`. The scanner passes its own fixtures NC-15 to NC-17 and does **not** fire on the comment and error-message occurrences of the word "grant" in 005 and 006 (§3.1).
+- **AC-M6PX-4.** At 005 and 006, for G and L, by effective predicates over the whole database: reachable M6 is empty; M5 is empty (no table or column privilege on any relation); M7 is empty (no reachable `prosecdef` routine in any schema); and neither role holds USAGE on `dpt_guard` or `dpt`.
+- **AC-M6PX-5.** Every dependent of a routine in the set is of a permitted class (trigger, policy, rewrite rule, column default, constraint) on a relation where the role has no privilege. At 005 there are none. At 006 they are **exactly** the fixture of §3: 196 `pg_trigger` dependents on 47 relations of schema `dpt`, whose trigger identity list has the SHA-256 given there. Any other count or identity fails. A legitimate change needs a new revision of this amendment; there is no recount allowance.
 - **AC-M6PX-6.** The T11 report lists, for 005 and 006 and for each role, the raw set by identity, its ACL source (`default PUBLIC`) and every dependent, and labels the prefix result `PASS (M6-PX)`, never plain `PASS`.
 - **AC-M6PX-7.** At 001–004, 007 and 008 the raw set is empty; at 009 and final it is exactly `dpt_guard.principal_id()`.
 - **AC-M6PX-8.** The migration custody check of §3.2 passes before any measurement; if it fails, the run applies the literal M6 at every prefix and reports why.
@@ -85,16 +86,30 @@ Each condition is checked on the disposable measurement (one fresh disposable Po
 
 Each control is applied only in a separate disposable scratch database created for that control. It is never applied to a live database or to the migration files. Each must turn the condition check from PASS to FAIL at the named prefix, for the named reason.
 
-| ID | Mutation (scratch database only, after the prefix is applied) | Prefix | Expected failure |
+| ID | Mutation (scratch database or scratch fixture only) | Prefix | Expected failure |
 |---|---|---|---|
 | NC-M6PX-1 | create one extra function in `dpt_guard` | 005 | condition 1: extra routine |
 | NC-M6PX-2 | drop one routine of S006 | 006 | condition 1: missing routine |
-| NC-M6PX-3 | create a function with default ACL in another schema the roles cannot use | 005 | condition 1: routine of another schema in the raw set |
+| NC-M6PX-3 | create a second overload in `dpt_guard` of a member's name, for example `dpt_guard.principal_id(integer)`, with the default ACL *(r3: replaces the r2 control "routine in another schema", which cannot test condition 1; finding M6PX-01)* | 005 | condition 1: extra routine by `regprocedure` identity, although its name is a member's |
 | NC-M6PX-4 | `GRANT EXECUTE` on one S005 routine to G (explicit ACL) | 005 | conditions 1 and 2: non-default ACL |
 | NC-M6PX-5 | `GRANT USAGE ON SCHEMA dpt_guard` to G | 005 | condition 3: schema USAGE, reachable M6 not empty |
 | NC-M6PX-6 | create a dependent of a non-permitted class (for example a cast or operator using an S005 routine) | 005 | condition 3: dependent class |
 | NC-M6PX-7 | suppress the raw-set listing in the report (comparator-level mutation) | 005 | condition 4: raw reporting missing |
 | NC-M6PX-8 | measure against a migration tree whose 001–008 blob identities differ from §3.2 (copy with one byte changed, scratch only) | all | custody lapse: literal M6 applies, 005/006 fail |
+| NC-M6PX-9 | `GRANT SELECT` on one dependent relation (for example `dpt.access_scopes`) to G | 006 | condition 3: M5 not empty (relation privilege) |
+| NC-M6PX-10 | `GRANT USAGE ON SCHEMA dpt` to G | 006 | condition 3: USAGE on the dependents' schema |
+| NC-M6PX-11 | create in schema `public` a `SECURITY DEFINER` function owned by the migration owner that calls an S005 routine, leaving its default `PUBLIC` EXECUTE | 005 | condition 3: M7 not empty (and, for a SQL-standard body, a dependent of class function) |
+| NC-M6PX-12 | `GRANT INSERT` on one dependent relation to `PUBLIC` | 006 | condition 3: M5 not empty through `PUBLIC` (inherited row) |
+| NC-M6PX-13 | create a scratch role with `UPDATE` on one dependent relation and grant G membership in it (with INHERIT) | 006 | condition 3: M5 not empty through membership |
+| NC-M6PX-14 | create a view over one dependent relation in a schema G can use and grant G `INSERT` on the view (an indirect DML path that fires the triggers) | 006 | condition 3: M5 not empty (privilege on the view); partition-parent and foreign-key-action paths are covered by the same database-wide M5 predicate |
+| NC-M6PX-15 | scanner fixture (synthetic text, never a migration file): `GRANT EXECUTE ON FUNCTION dpt_guard.principal_id() TO dpt_runtime;` | fixture | condition 2: statement found |
+| NC-M6PX-16 | scanner fixtures: the same statement with `"dpt_guard"` quoted, and with unquoted `DPT_Guard` (both fold to `dpt_guard`) | fixture | condition 2: statement found after quoting and case folding |
+| NC-M6PX-17 | scanner fixture: `DO $$ BEGIN EXECUTE format('GRANT USAGE ON SCHEMA %I TO dpt_runtime', 'dpt_guard'); END $$;` | fixture | condition 2: dynamic `GRANT`, fail closed |
+| NC-M6PX-18 | after prefix 007 (custody unchanged), `GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA dpt_guard TO PUBLIC`, as if the 007 revoke were undone | 007 | condition 5: raw set not empty at 007 |
+| NC-M6PX-19 | after prefix 008 (custody unchanged), `GRANT EXECUTE` on one 008 routine to `PUBLIC` | 008 | condition 5: raw set not empty at 008 |
+| NC-M6PX-20 | after prefix 009 (custody unchanged), `GRANT EXECUTE` on one more `dpt_guard` routine to G | 009 | condition 5: final set is not exactly `principal_id()` |
+
+NC-M6PX-15 to 17 run against the scanner alone, on synthetic text. The real migrations are the clean fixture: the scanner must pass them, comments and error-message strings included. NC-M6PX-18 to 20 keep the custody check passing, so a failure is attributable to the comparator and not to custody (finding M6PX-03).
 
 ## 3. Exact routine sets
 
@@ -106,6 +121,10 @@ Identities as `regprocedure` text, from the migration sources and checked on a d
 **S006 (30 routines; SHA-256 `db38f7670d3d0013b983d0aac7e1bd403220684cf1e3bae53040454de82dba6a`):** S005 plus `dpt_guard.asset_use_valid(uuid,text,boolean)`, `dpt_guard.can_use_asset(uuid,text)`, `dpt_guard.check_active_row()`, `dpt_guard.invalidate_assets()`, `dpt_guard.validate_all_deferred()`, `dpt_guard.validate_images()`.
 
 **Dependents observed:** at 005 none. At 006, 196 trigger dependents on 47 relations of schema `dpt`. For each, G and L hold no relation privilege and no USAGE on `dpt`. No other dependent class exists. Policies naming these routines are created in 007, after the revocation.
+
+**Exact dependent fixture (r3, bound by AC-M6PX-5).**
+- Run t11b record list (`class|relation|relation-privilege|schema-usage`, one line per dependent, sorted, newline-joined): 196 lines, 47 distinct relations, class `pg_trigger` only, identical for G and L; SHA-256 `0aafa0aa62ab58101b6947fd5810ce83d2e1a7b9e4004e6dbbdfa9e80ef72bd2`.
+- Trigger identity list (`relation|trigger name|function regprocedure`, sorted, newline-joined), measured on a disposable PostgreSQL 16.16 cluster after 001–006 (run `m6px-r3`, author-run): 196 lines on 47 relations, 13 distinct functions, all in S006; SHA-256 `9d1f62fc40558b7821c4d14aeb6f5d77b4796feb90b1cc33e16249741694f3ee`.
 
 ### 3.1 Static source verification (r2, read-only, 2026-12-16)
 
@@ -120,6 +139,8 @@ Every factual premise of §1 and §2 checked against the migration sources at `m
 | 007 | 4: `entity_visible`, `matching_visible` created **before** the schema-wide `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`; `readable_record`, `public_scope` created after it and each revoked from `PUBLIC` individually | 10, to the existing roles `dpt_runtime`, `dpt_writer`, `dpt_curator`, `dpt_anonymous`, `dpt_owner` only | schema-wide revoke + two individual revokes | 0 |
 | 008 | 3 (`CREATE OR REPLACE` keeps the ACL of `serialize_write`, `validate_all_deferred`; new `schedule_validation`) | 0 | all three revoked from `PUBLIC` explicitly | 0 |
 | 009 (implementation branch) | 0 | `GRANT USAGE ON SCHEMA dpt_guard` and `GRANT EXECUTE ON FUNCTION dpt_guard.principal_id()` to the group G only | none | 0 |
+
+r3 addition (condition 2 scanner scope). The word "grant" occurs in 005 only at line 37 (a comment) and in 006 only at lines 66, 73, 102, 129 and 132 (comments and error-message literals); none is a statement. Dynamic SQL (`EXECUTE format(...)`) occurs in 005 (5 times) and 006 (10 times, including three `DO` blocks); every format string builds `SELECT`, `UPDATE`, `CREATE TRIGGER`, `CREATE CONSTRAINT TRIGGER`, `CREATE INDEX` or `ALTER TABLE … ADD CONSTRAINT`, never `GRANT`. Neither quoted `"dpt_guard"` nor an upper-case spelling occurs in 001–008. 001's `DO` block creates roles only.
 
 Result: conditions 2 and 5 are consistent with the sources. No routine created after 007 keeps the default `PUBLIC` EXECUTE. G is not a member of the 007 grantee roles: 009 states that G is granted membership in no role. This is a static reading by the author. It does not replace the measured evidence of §7 or an independent review.
 
@@ -143,7 +164,7 @@ SHA-256 of the newline-joined blob list in this order: `25c6c000b904ece29a9acbf6
 ## 4. Why the security intent is preserved
 
 - **Raw enumeration stays.** The raw predicate is still computed and reported at every prefix. The exception allows two exactly named sets, under conditions a test checks. It does not replace raw M6 with a reachability rule.
-- **No path to the routines.** At 005 and 006 neither G nor L can name `dpt_guard` (no USAGE), call any security-definer routine (M7 empty), read or write any relation (M5 empty) or use the `dpt` schema that holds the triggers. A trigger function fires only through DML on its relation, and neither role can perform that DML.
+- **No path to the routines.** At 005 and 006 neither G nor L can name `dpt_guard` (no USAGE), call any security-definer routine (M7 empty database-wide), read or write any relation of the database through any privilege path (M5 empty database-wide, so no direct, view, parent-table or foreign-key path) or use the `dpt` schema that holds the triggers. A trigger function fires only through DML on its relation, and neither role can perform that DML. Measured for a membership-free probe role on the disposable cluster of run `m6px-r3`: at 005 and at 006 the probe holds no role membership and no USAGE on `dpt_guard` or `dpt` (USAGE only on `pg_catalog`, `information_schema` and `public`); raw EXECUTE on every `dpt_guard` routine (24 at 005, 30 at 006, every one with the default ACL), reachable M6 0; raw EXECUTE on every security-definer routine of the database (17 at 005, 23 at 006, default ACL), reachable M7 0; table, column or sequence privilege on 0 of the 47 relations outside the system schemas (M5 empty); dependents of `dpt_guard` routines none at 005 and `pg_trigger` 196 at 006, and no other trigger uses a function outside `dpt_guard`.
 - **Bounded in time.** Prefixes 005 and 006 are intermediate states inside one migration run, before 007. The raw set is empty from 007 and exactly `principal_id()` at 009. In a real migration sequence G and L do not exist at 005 and 006: G is created by migration 009 (implementation branch, IMP-APP-01) and L by provisioning after it. U03-T11 measures them at every prefix only because its disposable method holds the cluster-level roles fixed. The exception governs that measurement, not a live state.
 - **Fails closed on any change.** Any additional routine, explicit ACL, schema USAGE, other dependent class or altered migration fails the condition check, and the literal rule then applies.
 
@@ -183,4 +204,19 @@ Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created fr
 - S6 split independent review, T11 / raw M6 section (held privately; SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`).
 - r2 static source verification (§3.1, §3.2): `git ls-tree` and source scans of migrations 001–008 at `6c60de3` and 009 on the implementation branch, 2026-12-16, author-run, read-only.
 - Coverage gap recorded in r2: the r1 candidate check has no M6-PX-specific negative control. Its existing negative control (`test_negative_controls_detect_deviation`) covers the T11 comparator in general (M4 CREATE, M5, M11), not conditions 1–4. NC-M6PX-1..8 are specified here and are implemented only after this amendment is effective, as test-only changes on the IMP-APP-01 branch.
+- r3 disposable measurement `m6px-r3` (author-run, PostgreSQL 16.16 pinned image, `--network none`, migrations 001–006 at custody §3.2, a membership-free NOLOGIN probe role standing in for G's `PUBLIC`-only state; removed afterwards): output held privately, SHA-256 `ec0d82dddc9193fefa7a7d76db8f88a5d22b7fcf56d24bcf8a10a29b9e1c5a10`. It is not the U03-T11 measurement and does not replace it.
 - PostgreSQL privilege model and default ACLs: https://www.postgresql.org/docs/16/ddl-priv.html
+
+## 8. Review dispositions (r2 review)
+
+Review of r2 at `5f314895e26692f3d31d2e9d41d9cec64dee690c`: author-commissioned, non-author model (OpenAI Codex), read-only, from an author-assembled evidence bundle; the reviewer itself verified no file, hash or source. Verdict **REJECT**. It is not an independent human review and not gate approval.
+
+| Finding | Severity | Disposition in r3 |
+|---|---|---|
+| M6PX-01 NC-3 cannot test condition 1 | BLOCKER | Accepted. Condition 1 states the M6 domain (`dpt_guard`) and names overloads; NC-M6PX-3 replaced by a `dpt_guard` overload |
+| M6PX-02 condition 3 oracle incomplete | MAJOR | Accepted. Condition 3 and AC-M6PX-4 require effective, database-wide M5 and M7 and no USAGE on `dpt`; NC-M6PX-9 to 14 added (relation privilege, schema USAGE, security-definer wrapper, `PUBLIC`, membership, view path) |
+| M6PX-03 no controls for conditions 2 and 5 | MAJOR | Accepted. Condition 2 covers dynamic SQL and quoting; scanner fixtures NC-M6PX-15 to 17; comparator fixtures NC-M6PX-18 to 20 with custody held constant; §3.1 records the scan of the word "grant" and of every dynamic SQL string |
+| M6PX-04 AC-5 recount escape | MAJOR | Accepted. AC-M6PX-5 binds the exact fixture (196 triggers on 47 relations, trigger identity hash in §3); a change needs a new revision |
+| M6PX-05 revision-record wording | MINOR | Accepted. The r3 row corrects the r2 statement |
+
+Raw M6 stays **CONTRACT-OPEN** and T46 stays **BLOCKED** until this amendment is independently reviewed and the Owner merges it. Migrations 001–008 are not changed.
