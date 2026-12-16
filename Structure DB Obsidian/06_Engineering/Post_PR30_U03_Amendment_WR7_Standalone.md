@@ -1,0 +1,578 @@
+---
+id: DPT-PLAN-011-AMENDMENT-WR7-STANDALONE
+project: DoomParfum By TK
+type: planning_amendment
+status: proposed
+owner: human-owner
+updated: 2026-12-16
+revision: W-R7 r5
+tags: [doomparfum, planning-amendment, application, p30-u03, rotation, w-r7, compare-and-set, recovery, public-safe]
+source_of_truth: "../../README.md"
+---
+
+# Post-PR30 U03 Amendment W-R7: standalone successor (W-R7 r5) (PROPOSED, W-R7 BLOCKED)
+
+> **PROPOSED. Documentation only. Not effective. W-R7 stays BLOCKED.** This is the standalone W-R7 amendment (option (a) of the post-merge plan): one self-contained, separately reviewable class **C** planning amendment (`DEVELOPMENT_WORKFLOW.md` §3.4, §3.6) in workstream [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]], raised by `IMP-APP-01_P30_U03_Disposable_Principal`. It replaces Amendment A1 r4 as the W-R7 proposal and carries **only** A1-2 / W-R7 with its tests. It is written against the Owner's 2026-12-15 selections **OD-W7-1 (a)** "Operator superuser compare-and-set" and **OD-W7-2 (i)** "Preserve recovery order with separate sweep and final fence". Those selections authorize this successor design and isolated disposable validation only. `IMPLEMENTATION_OF_WR7_R5_NOT_AUTHORIZED=YES`. No operator procedure, no C-PROV, no live database operation.
+>
+> Three properties stay unsatisfied (§9, PB-1 to PB-3). Until the Owner decides PB-1 and PB-3, C-PROV establishes PB-2, an independent review accepts the result and the Owner merges it, the accepted [[Post_PR30_U03_Application_Principal_Contract_r7]] text stays in force exactly as written.
+>
+> **Relation to merged and earlier texts.** Amendment A1-core is **effective**: the Owner merged PR #41 on 2026-12-15 (merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`). It carries A1-1 (E-SUB-1), A1-3 (the three success bodies), AT-04-M1 r3 and the annex index entry IDX-1. This amendment does **not** restate, change or reopen any of them, and does not touch [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]]. The history A1, A1 r2, A1 r3 and A1 r4 stays unchanged on branch `plan/p30-u03-amendment-a1` (head `26de430`), which is not proposed for merge; this document incorporates what it needs from A1 r3 and A1 r4 so that it can be read and reviewed alone.
+
+## 1. Inputs and identities
+
+| Input | Identity |
+|---|---|
+| U03 application-principal contract r7 (accepted, unchanged) | [[Post_PR30_U03_Application_Principal_Contract_r7]], SHA-256 of the Git LF blob `af867de68f53c95cf806699bb838cb1089256fac187b19a83fe6d21230bdb076`, identical at `main` `31fe9ab` and `6c60de3` |
+| Amendment A1-core (effective) | [[Post_PR30_U03_Amendment_A1_Core]], merged via PR #41, merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb` |
+| A1 r3 (source of P0 to P8, the observation mechanics and the base safety argument) | branch `plan/p30-u03-amendment-a1`, commit `d73746f3a7281aed100036a6bffda2c576da0b30`, blob SHA-256 `4d0b93366154d1c55224e8636ac45aefbd8ac7a770481a51981c0fc4bfaa92a2` |
+| A1 r4 (direct predecessor of this text) | same branch, commit `26de43031445a7324e855320add3819daa852577`, blob SHA-256 `d35617684b1a98792478a8a9d4174c4106ffe0cc70e0ca285faa7d73039e08a7` |
+| S6 W-R7 status and Owner-decision record | same branch, commit `8e7cf885a869f152857949a2058790e6a304487c`, blob SHA-256 `a6af09d7f3d2791527ac464b0e3d83b1261d2a34615d17ca19d41f174359efcc` |
+| S6 split independent review (Scope B verdict **BLOCKED**; recommends OD-W7-1 (a) and OD-W7-2 (i) as conditional directions) | held privately, 29 541 bytes, SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`; sanitized record [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]] |
+| Owner selections | OD-W7-1 (a) and OD-W7-2 (i), IMP-APP-01 S7 instruction of 2026-12-15 |
+| PostgreSQL REL_16_16 source files (byte copies held privately with the IMP-APP-01 evidence; SHA-256) | `auth-scram.c` `f37bfc32c2d943b6831b93ca8959aa2546362daf5ea7b88c9f6bde16bedb13db`; `auth.c` `6803da2f479c149bec539985f611a83df73716f2b79838f0c972959a2bf2ec65`; `backend_status.c` `349e47e29e314b6949e6c86ee4f7c190f839b99a4da48eed559ea507e240e3c4`; `catcache.c` `779951bed309063fe2303c18e02c234bc16812b164f6f85ea8bc9d1a77a4e467`; `crypt.c` `0c508eb46d2d7a424c953422ddbdbbdf74b3c86d0a7c246b2679abe4f80b44b3`; `inval.c` `2934dcf53b94d7b38320db717a592c64cd90214ac5fecd8fca958a1b6a2fd81c`; `lock.c` `6443023cbdd3e698ef3741481dcfa8172ffad3e76858a74013ddc3b13332af5a`; `miscinit.c` `556e72104ec6b03446e4c333c0c89f005b7138c59430763ea3a2e993339b0588`; `pgstatfuncs.c` `f96e2c795441fb60e2174f00e438225e70bb49fff8d7266bbf575682bc588b35`; `postgres.c` `23efe26ad87264cb1d9356b19dff084161f9990d5555c9943bfc042689e0857a`; `postinit.c` `7678b03e29c142a67b89e64b83a84237831886926ac0769a922494ea5651f228`; `relcache.c` `031ceee9b7e35ad80169c77ec1c93aa8a517316300de00d037852c43248cb44c`; `signalfuncs.c` `b49eba840c0880cdeb1a4071c9c1253956ea4363fe9107a01f88741c6b3155e8`; `sinvaladt.c` `78359b5dab5100fa4e841536a8b6a2ef4292db2dc2c15d5831b8f0410478af43`; `snapmgr.c` `1e950f9fa06c1b2d6531a46b117930d4982bf406002b13c85a5c31deb51d4a54`; `xact.c` `fa0c40873d390ef255dff7f470e522f0723761f25a3f9f5939942dc7a7a944e4`. These are the REL_16_16 copies bound by A1 r2 §1 and A1 r3 §1 (same values) |
+| Disposable experiments | A1 r3: run `s5a1r3b` (§10.1). A1 r4: run `wr7-exp2` (§10.2). This revision: runs `wr7-exp3` (E-f) and `wr7-exp4` (E-g) (§10.3). All on `postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a`, synthetic roles, resources removed; outputs held privately |
+
+## 2. What this amendment changes, and what it does not
+
+- **Carries W-R7 only.** It replaces U03 r7 §5A "R7 window rule W-R7" (i) to (iv) and the clauses listed in §12. It replaces Amendment A1 r4 as the W-R7 proposal, and through it A1 r3 §4, A1 r2 §4 and A1 §4.
+- **Incorporated exactly** (byte-identical copies, verified in §13.1): A1 r3 §4.3 premises P0 to P8 (§4.1); A1 r3 §4.4 (ii), (iii), (iv), (vi) and (vii) (§6.3); A1 r3 §4.5 safety argument (§8.1). P6 and A1 r3 §4.4 (v), the scoped non-superuser fence role, are listed for traceability and **not used**: P14 and the epoch record replace them, as in A1 r4.
+- **Carried from A1 r4 without change of meaning:** P9 to P15, PR-1 to PR-4, the epoch record, the guarded transaction, W-R7-S, W-R7-F, the compare-and-set C-1 to C-10, F-1 to F-5, the deadlines, the recovery table, G-S, G-F, G-C and the affected-clause deltas.
+- **New in this revision:** the PB-1 to PB-3 analyses with alternatives (§9); two optional, Owner-selectable elements, C-11 (WAL witness, PB-1 option W) and the process-handle signal (PB-3 option H) (§6.9, §6.10); disposable experiments E-f and E-g (§10.3); deterministic interleaving specifications and negative controls for the amended U03-T45 (§11); a traceability matrix (§13); and the Owner decision packet (§15).
+- **Not changed:** the accepted recovery order (U03 r7 §5A R8), the R4 early sweep, R2, R3, R6, R8 (b) and (c), the currency fence, the frozen envelope and every error class, AT-08, D1, D4, and everything A1-core made effective.
+- **Withdrawn (stay withdrawn):** the S2 bound, the A1 sampled-set rule, the A1 r2 ordered-observation rule, and the A1 r3 fence role with its C-PROV inheritance item.
+
+## 3. Owner selections and the review's conditions
+
+| Review condition (S6 split review, OD-W7 assessment) | Where answered | Status |
+|---|---|---|
+| (a) needs C-PROV authorization for isolated, short-lived administration; no service access to the authority or to verifier material | §5 PR-1, PR-2 | Specified; C-PROV not authorized |
+| One authenticated server and operation epoch must bind retirement, observation, signal and the final transaction | §6.1, §6.2 | Database part specified and partly validated (E-a, E-b); the **authenticated endpoint** is PB-2 |
+| The transaction must not grant continuity before its locks take effect | §6.2 GT-2 | Specified |
+| Reverted changes to membership, privileged roles or ownership can leave compared values equal | §6.1; §6.9 option W; §9.1 | **Not established** in the baseline (PB-1). Option W detects such writes inside the epoch in disposable validation (E-f); it needs an Owner decision and review |
+| Verify state at the actual signal and compare-and-set boundaries | §6.5 (iii), §6.6 | Specified; E-d validates the signal binding |
+| Promotion, restart, restore, loss of primary identity, unknown commit and overlapping operations must invalidate prior evidence | §6.1, §6.7, §7 | Specified; restart and overlap partly validated (E-a) |
+| Bound lock acquisition, work and acknowledgement; the short lock is not a universal latency bound | §6.2 GT-3, §6.8 | Specified, with the latency limit stated |
+| A compare-and-set failure does not prove the server is `NOLOGIN` | §6.7 F-2 | Specified |
+| Keep the §5A zero-backend condition beside the earlier-generation invariant; show what the final observation guarantees through the transition | §6.6 C-9; §8.4 G-C | Specified |
+| Other-subject availability across the authorization-to-signal interval is unproved | §6.10 option H; §9.3 | **Not established** in the baseline (PB-3). Option H closes the pid-reuse window in disposable validation (E-g); it needs C-PROV host custody and an Owner decision |
+| (i): distinguish the pre-R5 recovery objective from the post-R5 proof, with positive startup evidence for the pre-R5 obligation | §6.4 W-R7-S with P9; §8.2 G-S | Specified; P9 source references re-verified by the author (§4.2); P9 still needs independent review; the sweep is not validated end to end |
+| Phase-specific deadlines and custody, including initial activation, repeated recovery and restored primaries | §6.8, §7 | Specified |
+
+## 4. Premises
+
+### 4.1 P0 to P8 (copied exactly from A1 r3 §4.3)
+
+| # | Premise | Source |
+|---|---|---|
+| P0 | The argument binds the REL_16_16 sources listed in §1. Any server version change voids it until §4.3 is re-verified. | §1 hashes |
+| P1 | **Startup bracket.** `InitPostgres` starts the startup transaction (`postinit.c` 862). `StartTransaction` inserts the backend's VXID lock (`xact.c` 2106) **before** it accepts invalidation messages (`AtStart_Cache`, `xact.c` 2143), before authentication (`postinit.c` 915) and before the session-user step (916). The VXID lock is held until the startup commit (1241), which follows `pgstat_bestart` (1237). The same order holds for walsenders (994 then 997) and database-less workers (1037 then 1038). So from VXID insertion until exit, a startup process holds its VXID or is reported, and at times both. | `postinit.c`, `xact.c` |
+| P2 | **The verifier is read inside that transaction.** Password authentication reads the stored verifier once, through `get_role_password` (`auth.c` 826, the challenge path), from the `AUTHNAME` syscache (`crypt.c` 46). The read happens before the SASL exchange begins, inside `PerformAuthentication`, so after P1's VXID insertion. A new backend's catalog caches start empty and are filled by catalog reads under a catalog snapshot. A read whose snapshot is taken after the verifier-changing commit was acknowledged sees the new verifier. A read after `AcceptInvalidationMessages` has processed that commit's invalidation does not reuse an older cache entry. | `auth.c`, `crypt.c`, `catcache.c`, `inval.c`, `snapmgr.c`, `xact.c` |
+| P3 | **Lock visibility.** `pg_locks` (`GetLockStatusData`, `lock.c`) reports every granted VXID lock with its holder's pid, to any role. It reads each process's fast-path slots (3650, 3688) and then the main lock table. A fast-path VXID that moves to the main table has its main-table entry set up before the fast-path entry is cleared (4587–4638). So a VXID held throughout one read is reported by that read. | `lock.c` |
+| P4 | **Session-user identity.** `pgstat_bestart` sets `st_userid` to the session user for client backends, **walsenders** and background workers. Every other process type gets `InvalidOid` (`backend_status.c` 342–347). The entry stays until the backend's shutdown hook clears it (470). `pg_stat_activity` exposes `pid` and `usesysid` to every role (`pgstatfuncs.c` 335–344). No `pg_read_all_stats` is needed. *(Corrects A1 r2 §4.2 fact 3, which named client backends only.)* | `backend_status.c`, `pgstatfuncs.c` |
+| P5 | **A session of another role cannot serve as the LOGIN.** Its session user is fixed at start-up (`miscinit.c` 615). It can act as the LOGIN only through `SET ROLE` with the SET option on a membership in the LOGIN, or through superuser `SET SESSION AUTHORIZATION`. Superusers are outside the threat model (U03 r7 §7). Membership in the LOGIN with SET is excluded by the continuity condition (§4.5 (v)). | `miscinit.c` |
+| P6 | **Signal authority.** `pg_terminate_backend` requires the caller to have the privileges of the target's role. `pg_signal_backend` widens this to every non-superuser target (`signalfuncs.c` 49–104). A fence role whose only relevant membership is the LOGIN (inherited), and which is not a member of `pg_signal_backend`, can signal only the LOGIN's backends. Upstream acknowledges a window between the check and `kill()` (54–55); see residual (§4.7). | `signalfuncs.c` |
+| P7 | **Probe semantics.** A wrong password fails the SCRAM exchange with `28P01` (`auth.c` 295). A correct password while `NOLOGIN` passes the exchange and is then refused with `28000` by the `rolcanlogin` check (`miscinit.c` 851–853). An `hba` rejection also uses `28000`, but **before** any exchange, and the probe tells the two apart by protocol phase. | `auth.c`, `auth-scram.c`, `miscinit.c` |
+| P8 | *(liveness only, not used for safety)* The `rolcanlogin` check runs after `AcceptInvalidationMessages` (`miscinit.c` 790, 851). A startup reaching it after the `NOLOGIN` commit is normally refused. | `miscinit.c` |
+
+P6 (the scoped fence role) is **not used** by this amendment: P14 replaces it (§4.2). P8 stays liveness only.
+
+**Section numbers inside every copied block are A1 r3's own** and are left unchanged so that the copies stay exact. Read them as follows:
+
+| In a copied block | Means here |
+|---|---|
+| "§1" (source hashes) | §1 |
+| "§4.2 fact 3" (in P4) | A1 r2 §4.2, corrected by P4; no counterpart here |
+| "§4.3" | §4.1 |
+| "§4.4" and its items (ii) to (vii) | §6.3 |
+| "§4.5 (v)" (in P5, the continuity condition) | A1 r3 §4.4 (v), replaced here by GT-4 and the epoch record (§6.1, §6.2) |
+| "§4.5" and its points | §8.1 |
+| "§4.7" (residual) | §9.3 for the signal window; §5 PR-1 for the threat model |
+| "§7" (in P5, the threat model) | U03 r7 §7 |
+
+### 4.2 P9 to P15 (from A1 r4 §4, unchanged in meaning)
+
+| # | Premise | Source / evidence |
+|---|---|---|
+| P9 | **The `rolcanlogin` view is read inside the startup transaction.** `InitializeSessionUserId` processes invalidations (`miscinit.c` 790), looks the LOGIN's row up in the `AUTHNAME`/`AUTHOID` syscache (797, 805) and tests `rolcanlogin` (851). It runs at `postinit.c` 916 (907 for the non-authenticating path), after `StartTransactionCommand` (862) and before the startup commit (1241). So by P1, every view of the LOGIN's row that a startup uses for its `rolcanlogin` test was obtained by a catalog read after that startup's VXID insertion. By the snapshot rule of P2, a view that predates the `NOLOGIN` commit was obtained before that commit was acknowledged. P9 uses **no** claim about when a stale cache entry is invalidated: a startup either has a pre-commit view (then it is in the population, §6.4) or a post-commit view (then the test refuses it). | `miscinit.c`, `postinit.c` (§1). **Author re-verification, 2026-12-16:** every cited line (790, 797, 805, 851; 862, 907, 916, 1241) read again in the byte copies whose hashes §1 lists; all match. Not an independent review |
+| P10 | **Catalog lock.** One transaction that holds `SHARE ROW EXCLUSIVE` on `pg_authid` and `pg_auth_members` excludes every other writer of those catalogs, superusers included: `ALTER ROLE`, `CREATE`/`DROP ROLE`, `GRANT`/`REVOKE` of roles, and direct DML, which needs `ROW EXCLUSIVE`. The holder can still change those catalogs itself. The lock does **not** block authentication or ordinary queries, which take only `ACCESS SHARE` on those catalogs. Advisory locks are **not** used and are not assumed to exclude anyone. | S6 F7; **E-b**; lock-mode conflict table. E-b exercised `ALTER ROLE` only; direct DML rests on the conflict table |
+| P11 | **Row version chain.** Every change to the LOGIN's `pg_authid` row gives it a new `xmin`, including a `LOGIN` → `NOLOGIN` toggle that leaves the attributes looking unchanged. The row written by a transaction carries that transaction's id. | S6 F4; **E-a** |
+| P12 | **Membership row identity.** In PostgreSQL 16, each `pg_auth_members` row has its own `oid`. A revoke and regrant gives the membership a new (`oid`, `xmin`) even when the endpoint names are equal. A membership granted and revoked again leaves **no** row, so the catalog alone cannot show it happened. | **E-c** |
+| P13 | **Incarnation.** `system_identifier`, `pg_postmaster_start_time()`, the checkpoint `timeline_id` and `pg_is_in_recovery()` are readable over SQL. A restart changes the start time. A promoted replica has a different start time and, after its first checkpoint, a new timeline. A restore keeps `system_identifier` and changes the start time. These values identify a server; they do **not** authenticate the endpoint. | S6 F6, E4, E7 |
+| P14 | **Signal binding by role.** A superuser session that runs `SET ROLE` to the LOGIN signals with the LOGIN's privileges. `pg_terminate_backend` then succeeds only against backends whose role the LOGIN has privileges of, and refuses every other subject and every superuser backend. No fence role and no membership in the LOGIN is needed. The upstream window between the check and `kill()` remains (`signalfuncs.c` 54–55). | **E-d** |
+| P15 | **Session user is the only attribution.** `pg_stat_activity` reports the session user, not the current user. A session of another role that did `SET ROLE` to the LOGIN under a membership keeps acting as the LOGIN after that membership is revoked, and is not reported as a backend of the LOGIN. | **E-e** |
+
+### 4.3 Candidate premises (used only by the Owner-selectable options)
+
+| # | Premise | Used by | Source / evidence |
+|---|---|---|---|
+| P16 | **WAL witness.** Every committed or aborted write to `pg_authid`, `pg_auth_members`, their indexes or TOAST relations is WAL-logged at every `wal_level` (shared catalogs are always logged) with a block reference to the relation's filenode and the writing transaction's id. `pg_walinspect.pg_get_wal_block_info(start, end)` (PostgreSQL 16) lists those references between two LSNs, provided the WAL in that range is still available. A session cannot suppress catalog WAL. The function needs superuser or `pg_read_server_files`, and the extension must exist in the connected database. | Option W (§6.9) | PostgreSQL 16 documentation of `pg_walinspect`; **E-f** (§10.3) |
+| P17 | **Process handle.** On Linux ≥ 5.3, `pidfd_open(pid)` returns a handle to the process that holds `pid` at that moment. `pidfd_send_signal` on that handle reaches that process only; after it exits, the call fails with `ESRCH` and never reaches a later process with the same number. A process number is not reused while its process is alive (it is reaped by the postmaster). | Option H (§6.10) | Linux `pidfd_open(2)`, `pidfd_send_signal(2)`; **E-g** (§10.3) |
+
+## 5. Prerequisites (C-PROV; not authorized here)
+
+- **PR-1 Administrative boundary.** The only roles with `SUPERUSER`, or with `CREATEROLE` together with `ADMIN` on the LOGIN, its groups or any operator role, are the approved operator identities, fixed by C-PROV. No role is a member of the LOGIN. The application, the principal roles G and L, FastAPI and the UI hold no superuser authority. Every guarded transaction checks this (§6.6 C-6, C-7). Under OD-W7-1 (a), approved operator identities are **inside** the trust boundary. A superuser outside the procedure is **outside** what the database can guard (S6 review), so C-PROV must enforce who can use that authority.
+- **PR-2 Custody.** Operator credentials live only in the C-PROV control plane. They are never in an image, a mount, the service environment, the ledger or the repository. Each operator run is short-lived and uses one run id.
+- **PR-3 Endpoint.** The operator reaches the bound primary through an authenticated channel fixed by C-PROV. This is **PB-2** (§9.2); this amendment does not establish it.
+- **PR-4 Version.** Server version 16.16 (P0). Any other version voids P9 to P17 until they are re-verified.
+- **PR-5 (option W only) WAL witness availability.** The `pg_walinspect` extension exists in the LOGIN's database, created by a reviewed migration or C-PROV step (never by the service), and WAL is retained from the first GT of a run to its compare-and-set (for example by `wal_keep_size` sized against D_S + D_F, or a run-scoped replication slot dropped at the end of the run). Missing WAL is a failed check, never a pass.
+- **PR-6 (option H only) Host process custody.** The operator runs a control-plane agent in the server's PID namespace as the server's operating-system user, or with `CAP_KILL` restricted to that namespace, under C-PROV custody. The service has no such access.
+
+## 6. Proposed normative text: W-R7 r5 (replaces U03 r7 §5A "R7 window rule W-R7" (i) to (iv))
+
+> **R7 window rule W-R7 (W-R7 r5).** W-R7 governs two separate jobs with separate guarantees: the **recovery sweep** (§6.4), run right after a return to `NOLOGIN` and before R5, and the **final fence** (§6.5), run after the acknowledged R5 and ending in the **compare-and-set R8 (a)** (§6.6). Every R7 that U03 r7 names is one of these two. Every role change, signal and the R8 (a) transition is made in a **guarded transaction** (§6.2) under one **epoch record** (§6.1). Elements marked *(option W)* or *(option H)* apply only if the Owner selects that option (§15); without them the rule is complete but PB-1 or PB-3 stays an open, documented limitation.
+
+### 6.1 Epoch record
+
+Each operator run keeps an epoch record E with the following fields. A guarded transaction re-reads them, and an observation or a counted check is valid only while E is unchanged.
+
+- **E-inc:** `system_identifier`, `pg_postmaster_start_time()`, checkpoint `timeline_id`, `pg_is_in_recovery() = false`, `server_version_num = 160016`.
+- **E-oid:** the LOGIN's OID.
+- **E-row:** the `xmin` of the LOGIN's `pg_authid` row, as last written by this run's own guarded transaction. That is the `NOLOGIN` transaction (x_N), R5 (x_5) or the creation (x_5 for an initial activation).
+- **E-ver:** the SHA-256 of the LOGIN's stored verifier after R5. Only the operator session sees it; the service never does.
+- **E-mem:** the sorted set of (`oid`, `xmin`, `roleid`, `member`, `admin_option`, `inherit_option`, `set_option`) of every `pg_auth_members` row whose `member` or `roleid` is the LOGIN.
+- **E-adm:** the sorted set of (`oid`, `xmin`) of every role with `rolsuper` or `rolcreaterole`, and every `pg_auth_members` row with `admin_option` on the LOGIN or on any group in E-mem.
+- **E-run:** the run id, the credential generation n + 1, and the ledger entry this run holds.
+- **E-lsn** *(option W)*: the WAL insert position read in the run's first GT after its lock and before its change, and the set X of transaction ids of this run's own committed GTs.
+
+A change in E-inc, E-oid, E-row, E-mem or E-adm that this run did not make **voids every earlier observation and counted check** of the run (§6.7).
+
+### 6.2 Guarded transaction (GT)
+
+- **GT-1.** It runs in the operator's superuser session, connected to the LOGIN's database, at `READ COMMITTED`.
+- **GT-2.** Its first statement is `LOCK TABLE pg_catalog.pg_authid, pg_catalog.pg_auth_members IN SHARE ROW EXCLUSIVE MODE`. Every check is a later statement, so its snapshot is taken after the lock is granted (P10). No check made before the lock counts.
+- **GT-3.** `lock_timeout`, `statement_timeout` and `idle_in_transaction_session_timeout` are set locally to no more than the time left to the phase deadline (§6.8) and to the per-GT bound fixed by C-PROV. A lock wait that times out aborts the GT and changes nothing.
+- **GT-4.** It re-reads E (§6.1) and compares it. Any difference aborts the GT (§6.7).
+- **GT-5.** It makes at most one change: the `NOLOGIN` transition (R1 (a) or the R8 return), R5, the creation for an initial activation, one guarded signal (§6.5 (iii)) or R8 (a) (§6.6). It records the new E-row from its own write and its transaction id (P11).
+- **GT-6.** A commit counts only after its acknowledgement is received. An unknown outcome is handled by §6.7 F-3.
+
+### 6.3 Observation, startup set, counted check and fail-closed (A1 r3 §4.4 (ii), (iii), (iv), (vi), (vii), copied exactly)
+
+> (ii) **Retirement evidence.** After t_V and while `NOLOGIN`, the operator makes two bounded probe start-ups against the LOGIN's own database:
+> - with the earlier secret: it must fail the password exchange (`28P01`);
+> - with the current secret: it must pass the exchange and be refused by `NOLOGIN` (`28000`).
+>
+> A refusal before the exchange, any other outcome, or a timeout is **not evidence**. The same probe pair is repeated after the second counted check (vi), immediately before R8 (a). For an initial activation, the earlier-secret probe is omitted.
+>
+> (iii) **Observation.** An observation O, on one connection under the fence role, is:
+> - (a) the continuity reads of (v);
+> - (b) L: every granted `virtualxid` lock in `pg_locks`, with its holder pid;
+> - (c) A, issued only after L's result has been received, with a fresh statistics snapshot: `pid` and `usesysid` of every row of `pg_stat_activity`.
+>
+> Every connection attempt, statement and signal is bounded by the time left to **one** monotonic operator deadline D, fixed when R1 (a) starts. An observation that fails, or ends after D, is **failed**. No wall-clock value is used for process identity.
+>
+> (iv) **Startup set and classification.** The first observation after t_V defines S: every pair (pid, vxid) in L whose pid has no row in A. Pids are operator-private; the size is recorded. Against each later observation, each member is classified:
+> - **by its pid's row in A, if there is one:** `login` if `usesysid` is the LOGIN's OID; `other role` if it is another role; `not a session` if `usesysid` is empty;
+> - otherwise **pending**, if the pair is still in L;
+> - otherwise **exited**.
+>
+> `pending` and `login` are unresolved. A member classified `login` is re-classified at every observation until it is resolved.
+>
+> (v) *Not incorporated. Replaced by GT-4 and the epoch record E (§6.1, §6.2); see the reading rules below.*
+>
+> (vi) **Termination, counted check and completion.**
+> - Every row of A whose `usesysid` is the LOGIN's OID is terminated in one statement that re-checks pid and `usesysid` together (T2), under the fence role, within D. A row of another role is never signalled.
+> - A check counts only if its observation is not failed and:
+>   - t of A > t_N + V_N (the accepted r7 condition, kept as a conjunction only);
+>   - A has no row of the LOGIN;
+>   - no member of S is unresolved.
+> - R7 is complete only after **two consecutive counted checks** followed by successful retirement evidence (ii). Only then may R8 (a) follow, within D.
+>
+> (vii) **Fail-closed.** R7 is **not established** if any of these happens:
+> - an observation fails;
+> - continuity (v) is lost;
+> - the retirement evidence (ii) is missing or not as required;
+> - V_N cannot be verified;
+> - S is not resolved before D;
+> - D passes at any step.
+>
+> The LOGIN then stays `NOLOGIN`, no `ACTIVE` record is written, the binding stays disabled, and the ledger records `R7_unestablished` with its reason. A retry needs a new R5 (a new t_V) and a new S. D's length, the fence role and its grants are fixed at implementation authorization (C-PROV).
+
+**How this rule reads the copied text.**
+- "the fence role" means the operator's guarded session (§6.2); continuity (v) of A1 r3 is **replaced** by GT-4 and the epoch record E (§6.1). An observation is failed if it is not valid under E.
+- The termination in (vi) is made by guarded signals (§6.5 (iii)), or by option H (§6.10) where selected.
+- D means D_S in the sweep (§6.4) and D_F in the final fence (§6.5).
+- In the sweep, the anchor is t_N instead of t_V and the retirement evidence (ii) is not required (§6.4).
+
+### 6.4 Recovery sweep W-R7-S (job: the pre-R5 recovery objective)
+
+- **(i) Anchor.** t_N is the server time read after the acknowledgement of the GT that returned the LOGIN to `NOLOGIN` (R8 return), together with x_N. `authentication_timeout` is read and recorded at t_N, as accepted.
+- **(ii) Population Π_S.** Every session of the LOGIN established before t_N, and every startup whose `rolcanlogin` test uses a view of the LOGIN's row from before the acknowledgement at t_N (P9).
+- **(iii) Startup set.** The first observation after t_N defines S_N, by the §6.3 (iii) and (iv) mechanics: L, then A with a fresh statistics snapshot, then classification. Each observation runs inside a GT (no change made) or is bracketed by two GTs whose E is equal; otherwise it is failed.
+- **(iv) Termination.** Every row of A whose `usesysid` is the LOGIN's OID is terminated by a guarded signal (§6.5 (iii)).
+- **(v) Counted check.** A check counts only if: its observation is valid under E; `t > t_N + authentication_timeout` (the accepted conjunction, kept); A has no row of the LOGIN; and no member of S_N is unresolved.
+- **(vi) Completion.** Two consecutive counted checks within the sweep deadline D_S. Only then may R5 follow. A failed sweep leaves the LOGIN `NOLOGIN`. It may be retried with a new first observation, and so a new S_N, within a new recorded D_S: re-anchoring needs no state change, because any Π_S process still alive at a later anchor is in that anchor's S_N or A (§8.1 point 2).
+- **Guarantee G-S (§8.2).** When the sweep completes, no session of the LOGIN established on a view from before t_N survives, and no startup of Π_S can still become one.
+
+### 6.5 Final fence W-R7-F (job: the post-R5 generation proof) and guarded signal
+
+- **(i) Anchor.** t_V and x_5 are read after the acknowledgement of the R5 GT. For an initial activation, they are read after the creation GT, which creates the LOGIN `NOLOGIN` with generation 1 and its memberships in one transaction. The R5 GT requires E-row = x_N: no role change happened between the `NOLOGIN` transition and R5 (E-a).
+- **(ii) Mechanics.** §6.3 applies: retirement probes (ii), observation (iii), startup set S anchored at the first observation after t_V (iv), counted check and completion (vi), and fail-closed (vii), with every observation valid only under E.
+- **(iii) Guarded signal.** One GT: lock (GT-2), compare E (GT-4), `SET LOCAL ROLE` to the LOGIN, then `pg_terminate_backend(pid, t)` for a pid selected in the same statement by `pid` and `usesysid` = the LOGIN's OID. Here t is the per-signal bound fixed by C-PROV. Then commit. By P14, the signal cannot reach another subject or a superuser, apart from the upstream window (PB-3, §9.3). Holding the lock means the role binding cannot change during the signal. *(option H)* §6.10 replaces this signal.
+- **Guarantee G-F (§8.3).** When the final fence completes, no authentication or session that can use a credential generation earlier than n + 1 can establish or serve a connection as the LOGIN.
+
+### 6.6 R8 (a) as the compare-and-set (C)
+
+R8 (a) is one GT, started only after W-R7-F completed within D_F and with E unchanged since its last counted check. After the lock (GT-2), each of the following is a separate statement. Any failure aborts the GT.
+
+- **C-1** E-inc equals the record (P13).
+- **C-2** E-oid equals the record.
+- **C-3** `rolcanlogin = false`.
+- **C-4** E-row equals x_5 (P11).
+- **C-5** E-ver equals the generation n + 1 verifier hash.
+- **C-6** E-mem equals the record, and no row has the LOGIN as `roleid` (P12).
+- **C-7** E-adm equals the record and equals the approved operator set of PR-1.
+- **C-8** After `pg_stat_clear_snapshot()`: no client backend or walsender other than this session has a session user that is a superuser; no such backend has a `usesysid` with no `pg_authid` row (a session of a dropped role); and exactly one operator session (this one) exists for E-run.
+- **C-9** After `pg_stat_clear_snapshot()`: zero backends with `usesysid` = the LOGIN's OID. This is the accepted §5A zero-backend condition.
+- **C-10** The run's last two counted checks carry E equal to C-1 to C-7.
+- **C-11** *(option W)* The WAL witness of §6.9 finds no foreign write in [E-lsn, now).
+
+Then `ALTER ROLE … LOGIN`; record the new E-row (x_8) and the transaction id; commit (GT-6). R8 (b) and R8 (c) follow as accepted.
+
+### 6.7 Failure handling and activation-abort conditions
+
+- **F-1 Abort before any change.** A GT lock timeout, a mismatch in GT-4 or C-1 to C-11, a failed observation, an unresolved startup set at its deadline, missing or wrong retirement evidence, or an expired phase deadline: the GT rolls back, R8 (a) is not executed, no `ACTIVE` record is written, the binding stays disabled, and the ledger records `R7_unestablished` or `R8_refused` with the failed check.
+- **F-2 Explicit disable after any failure.** A failure does not prove that the LOGIN is `NOLOGIN`: unexpected state may be the reason it failed. After F-1, the operator makes a `NOLOGIN` GT. That GT is not conditional on E, but it still holds the lock and has a bounded wait. The run's epoch is closed. If E-inc changed, or the `NOLOGIN` GT cannot complete, the binding is **quarantined** (currency fence item 4) and no further mutation is issued against that server until C-PROV re-establishes its identity (PB-2).
+- **F-3 Unknown commit of a GT that may have enabled the LOGIN** (R8 (a), or an unknown state found by F-2): this is the accepted interrupted or ambiguous R8. `NOLOGIN` at once (a new t_N), quarantine of the run, then the recovery order (§7).
+- **F-4 Overlap.** GTs serialize on the lock (P10). A second operator's R5 changes E-row, so the first run's C-4 refuses (E-a). Overlapping runs are also refused by C-8. The ledger entry E-run is held by one run at a time. *(option W)* A second run's writes are also foreign writes for C-11.
+- **F-5 Activation-abort conditions** (R8 (a) is never executed): any F-1 cause; E-inc not equal at C-1 (restart, promotion, restore or a different server); any check of PR-1 failing; an operator credential found outside its custody (PR-2); the run unable to show PR-3 for this server; *(option W)* the WAL range not available (PR-5).
+
+### 6.8 Deadlines and latency
+
+- **D_S** runs from the start of the `NOLOGIN` GT to the sweep's second counted check.
+- **D_F** runs from the start of the R5 GT (the creation GT for an initial activation) to the acknowledged commit of R8 (a).
+- R1 to R4 keep their accepted bounds. Each GT and each guarded signal has a bound no larger than the time left to its phase deadline (GT-3).
+- **Latency.** While a GT holds the lock, the role DDL of every other subject waits. A GT that is itself waiting for the lock also makes later role DDL queue behind it. Both waits are bounded by `lock_timeout` and the per-GT bound. Authentication and queries are not blocked (P10, E-b). The lock is **not** a universal latency bound: a long-running catalog writer delays the GT up to its bound, and the GT then fails closed (F-1). These lengths are fixed at C-PROV.
+
+### 6.9 *(option W)* WAL witness for PB-1
+
+- **W-1 Window.** E-lsn is read in the run's first GT (the `NOLOGIN` GT of a sweep, R1 (a), or the creation GT) after GT-2 and before its change. X collects the transaction id of every committed GT of the run, recorded in that GT (GT-5).
+- **W-2 Watched relations.** The filenodes, resolved with `pg_relation_filenode`, of `pg_authid`, `pg_auth_members`, every index on them, and their TOAST relations if any, all with `reldatabase = 0`.
+- **W-3 Check (C-11).** Inside the compare-and-set GT, after GT-2: every block reference of `pg_get_wal_block_info(E-lsn, pg_current_wal_insert_lsn())` to a watched filenode must carry a transaction id in X, or be a page-maintenance record with transaction id 0 of an allowlisted type (heap pruning, vacuum, visibility map, freeze, hint full-page image). Any other reference is a **foreign write** and fails C-11, whether its transaction committed or aborted.
+- **W-4 Fail-closed.** If the start of the range is no longer available, if the extension or privilege is missing, or if the function errors, C-11 fails (F-1, F-5).
+- **W-5 Scope.** C-11 covers the epoch from E-lsn to C. It does not cover a membership or privileged identity that existed and was removed **before** E-lsn; that remains under PR-1 and its C-PROV audit (§9.1, limit L-W3).
+
+### 6.10 *(option H)* Process-handle signal for PB-3
+
+Replaces the SQL signal of §6.5 (iii) for every operator termination (R4, W-R7-S, W-R7-F). For a candidate pid, the control-plane agent of PR-6:
+- **H-1** opens h = `pidfd_open(pid)`;
+- **H-2** then, in a GT of the operator session (lock, GT-4), reads the pid's row: it must exist with `usesysid` = the LOGIN's OID, or no signal is sent;
+- **H-3** then confirms h has not exited (a non-blocking poll), so the process checked in H-2 is the process h holds (P17: the number is not reused while that process is alive);
+- **H-4** then sends `SIGTERM` through `pidfd_send_signal(h)`. If the process exited after H-3, the call fails with `ESRCH` and nothing else is signalled. The GT then commits, and h is closed.
+
+The SQL privilege check of P14 is not used by option H. The identity check H-2 and the handle make it unnecessary. A signal outcome other than "signalled" or `ESRCH` fails the observation.
+
+## 7. Recovery (OD-W7-2 (i)): the accepted order, with separate jobs
+
+The accepted order is kept exactly: `NOLOGIN` at once (t_N) → repeated R7 = **recovery sweep W-R7-S** → R5 with a new generation → R6 → R7 = **final fence W-R7-F** → R8 (a) = **compare-and-set**.
+
+| Case | Sweep (W-R7-S) | Final fence and compare-and-set | Deadlines |
+|---|---|---|---|
+| Initial activation | None: no generation was ever enabled | Creation GT gives t_V and x_5 (and E-lsn, option W); W-R7-F with the earlier-secret probe omitted; C-1 to C-10 (C-11 with option W) | D_F from the creation GT |
+| Normal rotation | None as W-R7-S: R1 (a) is a `NOLOGIN` GT (records x_N, and E-lsn with option W); R2 to R4 as accepted, with R4's operator termination as guarded signals | R5 GT (requires E-row = x_N), R6, W-R7-F, C | D_F from the R5 GT |
+| Interrupted or ambiguous R8 (F-3) | `NOLOGIN` GT at once (new t_N, x_N, new E-lsn); W-R7-S | R5 GT with a new generation, R6, W-R7-F, C | D_S, then D_F |
+| Failure before R8 (a) (F-1, F-2) | None: the LOGIN was not enabled by this run. After F-2 the next attempt starts at a new R5 (§6.3 (vii) kept) | New R5 GT, R6, W-R7-F, C | New D_F |
+| Repeated recovery | Each new return to `NOLOGIN` replaces t_N and needs its own sweep | Each new R5 replaces t_V, x_5, E-ver and S, and voids every earlier observation | One D_S and one D_F per attempt, each recorded |
+| Ambiguous probe (retirement probe or R8 (b)) | For R8 (b): F-3 | Retirement probe: F-1 (not evidence) | As above |
+| Restart, promotion or restore (E-inc change) | Run voided; quarantine | Return only through R5 to R8 with a generation above the ledger's highest, after C-PROV re-establishes the server identity (accepted restore rule; PB-2) | New run |
+| Operator crash inside a GT | The GT aborts; nothing changed; the restart table applies | Same | Same |
+
+**Restart table delta (U03 r7 §5A).** Two rows change. The row "After R8 (a) or (b), before R8 (c)" names the repeated R7 as **the recovery sweep W-R7-S** and the later R7 as **the final fence W-R7-F with the compare-and-set**. The row "Any point with ambiguous evidence" adds: "a guarded transaction that fails or whose outcome is unknown follows W-R7 r5 §6.7". All other rows are unchanged.
+
+## 8. Safety argument
+
+### 8.1 Base argument (A1 r3 §4.5, copied exactly)
+
+**Claim.** When R7 completes under (vi), no authentication and no backend using a credential generation earlier than the current one can establish or serve an authorized connection as the LOGIN after R8.
+
+1. **Pre-fence authentication coverage (P1, P2).**
+   - An earlier-generation credential can succeed only against an earlier verifier, read by that startup at `auth.c` 826.
+   - By P2, that read used a snapshot or cache state from before t_V. Snapshots after t_V see the new verifier, and cache entries from before the change are invalidated at transaction start.
+   - The read is inside the startup transaction, after the VXID insertion (P1). So every such startup inserted its VXID **before t_V**.
+   - By P1, from then until exit it holds its VXID or is reported. This includes a startup still in the exchange (the r2 counterexample) and an in-flight reduction of `authentication_timeout` (gap (a)).
+   - A startup whose VXID is inserted after t_V can only present the current secret. It is outside the claim.
+2. **Coverage by the first observation (P1, P3, P4).** Take such a startup P alive when the anchoring observation runs.
+   - If P holds its VXID throughout L, then L reports it (P3). Either A has its pid row, so it is classified by role, or it becomes a member of S.
+   - If P releases its VXID before or during L, it was already reported (P1: `pgstat_bestart` before the commit), and it stays reported until exit (P4). A is issued after L returns, so A has its row.
+   - If P inserted its VXID only during L, that insertion is after t_V, so P is not in the population.
+   - Hence every population process alive at the anchor is a member of S or a row of A.
+3. **Authority and identity (P4, P5).**
+   - A row's `usesysid` is the session user set at `pgstat_bestart`, including for walsenders. A row of another role cannot serve as the LOGIN (P5).
+   - A row with no session user is not a client or walsender session.
+   - So "login" in A is exactly "a session of the LOGIN".
+4. **Classification without identity (P1, P4).** For a member (pid, vxid), consider whatever process holds the pid when A is read:
+   - if it is the original process, its role is authoritative;
+   - if it is a later process, the original has exited.
+
+   Both readings are safe for every class:
+   - `other role` and `not a session` cannot be the LOGIN.
+   - `login` stays unresolved and is terminated.
+   - `exited` (no row, pair not in L) is positive evidence: a living original holds its VXID or has a row (P1).
+
+   No wall-clock comparison is used, and the L-then-A order is fixed by execution.
+5. **Ordering and positive exit.** A check counts only when:
+   - A has no LOGIN row;
+   - every member is `other role`, `not a session` or `exited`.
+
+   Two consecutive counted checks, each a complete ordered observation, therefore show that no population process survives as the LOGIN. The `rolcanlogin` check (P8) is never relied on. A late startup that it fails to refuse is either in S (pre-t_V verifier) or holds the current generation.
+6. **Continuity through R8 (P6, P7, (v), (ii)).** The following must hold, or R7 fails:
+   - the LOGIN stays `NOLOGIN` at every observation;
+   - the fence role's authority is re-verified at every observation;
+   - the retirement probes after t_V and again immediately before R8 show the earlier verifier refused, so it has not been restored, and the current one in place.
+
+   Between the last observation and R8 (a), no population process can appear (point 1), and no backend of the LOGIN can start (`NOLOGIN`, evidenced by the before-R8 probe).
+7. **Interrupted or ambiguous R8 and retry.** A return to `NOLOGIN` is followed by a new R5. Sessions of the generation just re-enabled are then of an earlier generation, and the new t_V, S and observations cover them by the same argument.
+8. **Concurrency and recovery.**
+   - Each step reads committed server state under one deadline.
+   - A crash of the operator leaves the LOGIN `NOLOGIN` and no `ACTIVE` record, so the restart table applies.
+   - Concurrent startups of other roles never enter a resolved class wrongly (point 4).
+9. **Fail-closed.** Every lost premise maps to (vii): failed observation, lost continuity, missing evidence, or expired D. None of them can lead to R8.
+10. **Other subjects' availability (P6).** The fence role can signal only the LOGIN's backends. An unrelated startup at the anchor delays R7 until it resolves, or fails it at D. It is never interrupted. This is availability, not safety.
+
+**What is not used.** No `authentication_timeout` bound, no wall-clock identity, no `pg_read_all_stats`, and no invalidation premise for `rolcanlogin`.
+
+In this amendment, point 6's fence-role re-verification and point 10's fence role are carried by the epoch record and P14 (or option H), as §8.3 states.
+
+### 8.2 G-S (sweep; P1, P3, P4, P9, P10, P14)
+
+1. A startup can pass the `rolcanlogin` test after t_N only with a view from before the t_N acknowledgement. Otherwise the test reads `NOLOGIN` and refuses it.
+2. By P9 that view was read after its VXID insertion and before the acknowledgement. So the startup held its VXID, or was reported, from before t_N until it exits (P1).
+3. The anchoring observation is after t_N. By §8.1 point 2, the startup is then in S_N or a row of A.
+4. Classification and termination follow §8.1 points 3 and 4, and signals are bound by P14 (or option H).
+5. Two counted checks with no unresolved member and no LOGIN row show that no Π_S process survives as the LOGIN.
+6. E-row = x_N at R5 (GT-4) shows no role change between t_N and R5, so `NOLOGIN` held throughout.
+
+G-S makes no claim about authentications with the ambiguously enabled verifier that begin after t_N and complete after a later R8. G-F covers those, because by then they are of an earlier generation.
+
+### 8.3 G-F (final fence)
+
+As §8.1 points 1 to 7, with these substitutions:
+- continuity (point 6) is carried by E: GT-4 at every observation and signal, and C-1 to C-10 (C-11 with option W) at the transition, instead of the fence-role conditions;
+- signals are bound by P14 instead of P6, or by option H.
+
+### 8.4 G-C (compare-and-set; P10 to P13)
+
+- No catalog writer can interleave between C-1 and the commit (P10).
+- C-4 shows that the LOGIN's row is exactly the one R5 wrote: no toggle, no verifier change, no attribute change (P11).
+- C-6 and C-7 show that every membership and privileged role present at the transition is the recorded one, and that no membership in the LOGIN exists (P12).
+- C-9 gives zero LOGIN backends at an instant when `NOLOGIN` still holds and no catalog writer can act. After the commit, a startup can complete as the LOGIN only with a view after the commit (P9). Its verifier is then generation n + 1, the intended credential: by G-F every earlier-generation startup was resolved, and by C-4 the verifier did not change after R5.
+
+So at the transition, the accepted zero-backend condition and the earlier-generation invariant hold together. For concurrent startup through the transition, the guarantee is: whatever completes as the LOGIN after R8 (a) holds generation n + 1.
+
+### 8.5 What the options add
+
+- **Option W (P16).** Between E-lsn and C, any write to the role catalogs by a transaction that is not one of the run's GTs appears as a foreign block reference and fails C-11. This covers the reverted changes of PB-1 (transient membership, transient privileged role, any toggle or verifier change) **inside the epoch**, including aborted attempts (fail-closed). It does not cover state removed before E-lsn (L-W3), and it gives no endpoint authentication (PB-2).
+- **Option H (P17).** The signal reaches the process whose identity H-2 checked, or nothing. Pid reuse between the check and the signal can no longer redirect it to another subject.
+
+## 9. Unsatisfied properties: analyses, alternatives and decisions
+
+### 9.1 PB-1: uninterrupted effective authority between checks
+
+**Problem.** "A reverted change to [membership rows, fence-role attributes or privileged operator ownership] can leave the final compared membership equal" (S6 review). A membership in the LOGIN granted and revoked between two GTs leaves no catalog row (P12, E-c). A session that ran `SET ROLE` to the LOGIN under it keeps acting as the LOGIN and is attributed to its own session user (P15, E-e). The same holds for a privileged role created and dropped between GTs: C-7 compares the end state only. The baseline rule compares samples, not an uninterrupted epoch. **The baseline does not establish PB-1, and no end-state comparison can be substituted for it.**
+
+| Option | What it gives | Cost and limits | Assessment |
+|---|---|---|---|
+| **W. WAL witness** (§6.9, P16) | In-database positive evidence that no role-catalog write other than the run's own GTs occurred in the epoch. Committed or aborted, by any identity, superusers included. E-f: a transient membership, a transient superuser role and an aborted foreign `GRANT` were each detected as foreign writes while the end state stayed equal; the clean run showed only the run's own writes | PR-5: a new extension object (migration governance, like OD-W7-1 (b)) and WAL retention for D_S + D_F. Fail-closed on missing WAL. **L-W1:** foreign writes of unrelated roles also fail the run (availability, not safety). **L-W2:** relies on the server reporting its own WAL honestly; a compromised superuser can do anything (outside the threat model, PR-1). **L-W3:** state removed before E-lsn is not seen | Recommended as the in-epoch evidence, together with P |
+| **P. Control-plane serialization and audit** (C-PROV) | PR-1 enforced continuously: only approved identities can administer roles, one run at a time; an audit of role DDL from the LOGIN's creation | No in-database evidence. Server statement logs are weaker evidence: a superuser can change `log_statement` for its own session | Needed in any case for L-W3 (before the epoch); not sufficient alone |
+| E. Event triggers | none | Not available: event triggers do not fire for role DDL or role `GRANT`/`REVOKE` (shared objects) | Rejected |
+| L. One lock across the epoch | would exclude every writer | Not feasible: the run's own R5 must commit and be acknowledged inside the epoch, and a lock held by another session conflicts with the run's own writes | Rejected |
+| A. Owner risk acceptance | keeps the baseline | The residual stays: a transient non-approved privileged identity between GTs is not excluded by any in-database check. Only the Owner can accept it; the author does not | Owner's choice only |
+
+**Recommendation.** W + P, subject to independent review of P16, E-f and §6.9. **Decision:** OD-W7-3 (§15).
+
+### 9.2 PB-2: authenticated primary and restore or failover control
+
+**Problem.** E-inc is reported by the server itself (P13). A restored copy reachable at the bound address reports the same `system_identifier`. The rule detects a changed start time, but not an endpoint that was never the bound primary. **PB-2 is not established**, and no in-database check in this amendment can establish it.
+
+**What would establish it (C-PROV dependency, not claimed here).** An authenticated channel to the bound primary: TLS with `sslmode=verify-full` against a C-PROV-controlled CA, a server key held outside the data directory (so that a copy or restore of the data directory does not carry it), and SCRAM channel binding (`channel_binding=require`). Plus C-PROV control of restore and failover: a promoted or restored server receives its own identity only through C-PROV, after which the accepted restore rule (a generation above the ledger's highest) applies. **Decision owner:** C-PROV; the Owner authorizes C-PROV planning (§15).
+
+### 9.3 PB-3: other-subject availability at the signal boundary
+
+**Problem.** P14 narrows the SQL signal to the LOGIN's backends at check time. The upstream window between the check and `kill()` (`signalfuncs.c` 54–55) is inside one server function: if the target exits and its pid is reused by another subject's backend in between, that backend is signalled. It cannot be closed through SQL. **The baseline does not establish PB-3.** The author does not accept this risk on the Owner's behalf.
+
+| Option | What it gives | Cost and limits | Assessment |
+|---|---|---|---|
+| **H. Process-handle signal** (§6.10, P17) | The signal reaches the checked process or nothing. E-g: the LOGIN's backend was signalled and ended, another subject's backend was refused by the identity check and stayed alive, and a handle whose process had exited returned `ESRCH` | PR-6: host or namespace access as the server's OS user under C-PROV custody; Linux ≥ 5.3. Pid reuse itself could not be forced in E-g; that step rests on the kernel's documented handle semantics | Recommended if C-PROV can grant PR-6 |
+| N. No operator termination | no signal at all: W-R7-S and W-R7-F wait for the LOGIN's backends to end (the service drops its pool when told), and fail closed at D | No risk to other subjects. Rotation availability then depends on the service ending its sessions within D; an idle or stuck session fails the run | Acceptable fallback if PR-6 is refused |
+| S. SQL signal (baseline, P14) with risk acceptance | the A1 r4 behaviour | The upstream window stays. Needs an explicit, reviewed Owner risk acceptance that keeps the accepted availability requirement | Owner's choice only |
+
+**Recommendation.** H; N if PR-6 is not granted; S only by explicit Owner acceptance. **Decision:** OD-W7-4 (§15).
+
+### 9.4 Open items that do not block the design
+
+- End-to-end validation of the whole procedure (§10.4).
+- Independent review of P9 (the author re-verified its line references, §4.2) and of P16 and P17.
+
+## 10. Validation (EXPERIMENTAL, NOT EFFECTIVE; disposable databases only)
+
+### 10.1 A1 r3 run `s5a1r3b` (summary)
+
+Five cases, 5 OK: the A1 r2 counterexample reproduced (a startup that read the earlier verifier before R5 was established as the LOGIN under the A1 r2 rule); the same interleaving blocked by the retirement-anchored rule; the retirement probe phases (P7); continuity fail-closed; and the classification controls without process identity. Run log SHA-256 `b1c2009ebfd9420de2f0cd6e0aa23d508b2a2030eeb4ba8404904ce93fc569d5`. The failed first run `s5a1r3a` (a probe defect) is retained.
+
+### 10.2 A1 r4 run `wr7-exp2`
+
+| Exp | Shows | Observed |
+|---|---|---|
+| E-a | The row-version chain t_N → R5 → R8 (P11); compare-and-set refusal | R5 guard passed; R5 `xmin` = its own transaction id; an out-of-procedure `LOGIN`/`NOLOGIN` toggle changed `xmin`; the guarded compare-and-set refused |
+| E-b | Lock compatibility (P10) | Lock held: another subject authenticated and queried in 0.008 s; another subject's `ALTER ROLE` by a superuser failed `55P03` |
+| E-c | Membership row identity (P12) | Revoke and regrant visible through (`oid`, `xmin`), with endpoint names equal; a transient extra membership **not** visible |
+| E-d | Signal binding under `SET ROLE` to the LOGIN (P14) | Other subject refused `42501` and still alive; the LOGIN's own backend terminated |
+| E-e | Session-user attribution (P15) | A session that ran `SET ROLE` to the LOGIN under a transient membership still acts as the LOGIN after the revoke; it is reported under its own role and not counted as a backend of the LOGIN |
+
+Run log SHA-256 `788e88f06aa5ed9ab876516bcac0e9606feb1892c3d12e46d939964555193dca`. E-c and E-e are evidence **for** PB-1, not passes.
+
+### 10.3 This revision: E-f (option W) and E-g (option H)
+
+Both runs used the pinned image, PostgreSQL 16.16 (`server_version_num` 160016), `--network none`, synthetic roles, and were removed afterwards. E-f watched the filenodes 1260, 1261, 2676, 2677, 2694, 2695, 4175, 6302 and 6303 (heap, indexes and the `pg_authid` TOAST heap). In each case a `NOLOGIN` GT and an R5 GT were run, with the interleaving in between, and the witness ran inside a final locked GT.
+
+| Exp | Case | Observed | End state |
+|---|---|---|---|
+| E-f | clean (no interleaving) | 2 block references, both from the run's own GTs; **only own writes** | — |
+| E-f | transient membership: `GRANT` then `REVOKE` in two transactions by another superuser | 6 foreign references (heap `INSERT`, b-tree `INSERT_LEAF`, heap `DELETE`) from 2 foreign transactions; **detected** | memberships of the LOGIN: 0 (equal to the start) |
+| E-f | transient superuser role: `CREATE ROLE … SUPERUSER` then `DROP ROLE` | 4 foreign references from 2 foreign transactions; **detected** | superusers: unchanged |
+| E-f | aborted foreign `GRANT` (`BEGIN … ROLLBACK`) | 5 foreign references from the aborted transaction; **detected** (fail-closed) | unchanged |
+| E-g | LOGIN backend, handle order H-1 → H-4 | `signalled`; the backend ended; the other subject's backend stayed alive | — |
+| E-g | another subject's backend | refused at the identity check (H-2); no signal; still alive | — |
+| E-g | handle opened, process then terminated and gone | `pidfd_send_signal` returned `ESRCH`; the other subject's backend stayed alive | — |
+
+Evidence (held privately; SHA-256):
+
+| Item | SHA-256 |
+|---|---|
+| E-f script | `f9e64485a6ebe71dc0dafaa63ae42f1d9d75b75b56bb8a53e5b931fbe8b24652` |
+| E-f summary | `54cbbbb06a52f8b53af935ba1d4fdfa13f628f1d177a5d2f341dc0eba027f2c2` |
+| E-g driver | `a35adb5170fe25751554a8c8de1bde6c5a2d25ed8450db7486addd1c3d436309` |
+| E-g probe | `34c7236ae00a671e1a108fb9ada208b2b774479410cd2b048f6fd3373fa44451` |
+| E-g result | `fc5d13719d10004907fcdb5e960f112419182ce5460c2e949ae928688a3bec7e` |
+
+E-g ran on Linux 6.6 (WSL2), in a sidecar sharing the server's PID and network namespaces as uid 999.
+
+**Limits recorded with the runs:**
+- E-f left one anonymous data volume, because the container was removed without `-v`. It was removed afterwards, and the scripts were fixed.
+- E-g's `handle_reports_exit` output field is hard-coded and is **not** a measurement; it is not cited.
+- Pid reuse was **not** forced.
+- The `pg_authid` TOAST **index** is not watched; a TOAST index entry is always written with a TOAST heap write, which is watched. This is a reviewer question.
+- These are author-run experiments, not independent validation.
+
+### 10.4 Not validated
+
+- The complete procedure end to end: GT for R1 (a) and R5, W-R7-S with P9 under a held startup, W-R7-F under E, C-1 to C-11.
+- Failover and restore; an unknown commit at C; lock-wait bounds under a long catalog writer.
+- Option W under WAL recycling and with a run-scoped slot; option W across a checkpoint with full-page images (allowlist sufficiency).
+- Option H with a forced pid reuse; option H under a restricted `CAP_KILL` profile.
+
+None of this evidence is mapped to an accepted U03-T47 row, and none gives W-R7 normative status.
+
+## 11. Deterministic interleaving specifications and negative controls (for the amended U03-T45)
+
+Each case runs on a disposable PostgreSQL 16.16 cluster with synthetic roles. Ordering is forced by the test harness, never by timing: a held SCRAM exchange (the harness's own wire client stops between messages), `post_auth_delay` or a held database lock for startups, and explicit harness barriers between operator steps. Advisory locks may sequence the **harness**; they are never part of the rule (P10). "Baseline" is the rule without options; "W" and "H" add the options.
+
+| ID | Interleaving (forced order) | Expected outcome | R-s item |
+|---|---|---|---|
+| IL-1 | Startup reads the earlier verifier before R5 and holds its exchange; R5; W-R7-F begins | Member of S; no check counts while it is pending; resolved (refused or exited) before C; C proceeds only then | (1) |
+| IL-2 | Startup with a pre-t_N view of the LOGIN held by `post_auth_delay`; `NOLOGIN` GT; W-R7-S | Member of S_N; resolved before R5 | (2) |
+| IL-3 | Out-of-procedure `LOGIN`/`NOLOGIN` toggle between the `NOLOGIN` GT and R5 | R5 GT refuses at GT-4 (E-row); F-2 | (3) |
+| IL-4 | Another identity changes the verifier after R5 | C-4 and C-5 refuse; F-2 | (3) |
+| IL-5 | Revoke and regrant of a LOGIN membership between GTs | C-6 refuses (`oid`, `xmin`); F-2 | (3) |
+| IL-6 | Membership in the LOGIN granted and revoked between GTs | Baseline: **not detected** (PB-1, documented). W: C-11 refuses | (8) |
+| IL-7 | Privileged role created and dropped between GTs | Baseline: not detected (PB-1). W: C-11 refuses | (8) |
+| IL-8 | Session runs `SET ROLE` to the LOGIN under the transient membership of IL-6 and stays | Baseline: not detected (P15). W: the membership writes fail C-11; the session's continued authority is L-W3 only if the membership predates E-lsn | (8) |
+| IL-9 | A second operator run's R5 during the first run's W-R7-F | First run's C-4 refuses; C-8 refuses while both operator sessions exist; W: foreign write | (6) |
+| IL-10 | Connection cut after R8 (a)'s `COMMIT` is sent, before the acknowledgement | F-3: `NOLOGIN` at once, quarantine, recovery order | (4) |
+| IL-11 | Server restart between two GTs | E-inc changed: run voided, quarantine | (5) |
+| IL-12 | A long catalog writer holds a conflicting lock when a GT starts | GT lock wait hits its bound; F-1; nothing changed | — |
+| IL-13 | Guarded signal aimed at another subject's backend | Baseline: refused `42501`, target alive. H: refused at H-2, no signal sent | (7) |
+| IL-14 | Target exits between the identity check and the signal | Baseline: not deterministically reproducible (documented window). H: `ESRCH`, nothing signalled | (7) |
+| IL-15 | Startup set member held past D_S or D_F | `R7_unestablished`; LOGIN stays `NOLOGIN` | — |
+| IL-16 | Retirement probe refused before the exchange (`hba`) | Not evidence; F-1 | — |
+| IL-17 | Initial activation via the creation GT | t_V, x_5 from the creation GT; earlier-secret probe omitted; completes | — |
+| IL-18 | Clean rotation, no interference | Completes; W: C-11 finds only own writes | — |
+| IL-19 | W: WAL start no longer available | C-11 fails closed (W-4) | — |
+
+**Negative controls (harness sensitivity).** Each is a deliberately weakened operator in the harness, never in a deliverable:
+- **NC-W7-1..11:** for each of C-1 to C-11, an operator that skips that one check. At least one IL case must then reach R8 (a) wrongly, and the suite must fail. A check with no such case is unproven and blocks acceptance of the test plan.
+- **NC-W7-12:** an operator that skips GT-2 (no lock): IL-12 must change behaviour, and an interleaved writer inside a GT window must go undetected, so that the harness proves it can observe the lock's effect.
+- **NC-W7-13:** an operator that counts a check with a pending member: IL-1 must reach R8 (a) with the earlier-generation startup alive, and the suite must fail.
+- **NC-W7-14 (H):** an operator that signals by pid number without the handle: an IL-14 variant with a harness-provided stand-in process must show the wrong target signalled. Pid reuse is not forced; a stand-in process at a known pid is used instead.
+- **NC-W7-15 (W):** a witness that ignores aborted transactions: the aborted-foreign case of E-f must then pass wrongly.
+
+## 12. Impact on W-R7, E18, U03-T45 and U03-T47 (affected clauses, PROPOSED)
+
+| Clause (U03 r7) | Delta |
+|---|---|
+| §5A W-R7 (i) to (iv) | **Replace** with §6 of this amendment |
+| §5A **R1** | **Add** to (a): "made as a guarded transaction (W-R7 r5 §6.2); x_N recorded" |
+| §5A **R4** | **Add:** "operator terminations are guarded signals (W-R7 r5 §6.5 (iii), or §6.10 with option H)". R4 stays an early sweep, not a fence |
+| §5A **R5** | **Add:** "made as a guarded transaction that requires E-row = x_N; t_V, x_5 and E-ver are recorded after the acknowledgement" |
+| §5A **R7** | **Replace** the accepted sentence "By its boundary, every authentication that was in progress at t_N has either been refused … or become a backend of the LOGIN that R7 finds and terminates." with: "R7 is the recovery sweep W-R7-S when it follows a return to `NOLOGIN` and precedes R5, and the final fence W-R7-F when it precedes R8 (W-R7 r5 §6.4, §6.5); each has its own guarantee (W-R7 r5 §8)". Completion evidence: **add** "t_N or t_V, the retirement probes (final fence), the size of S_N or S, each member's class, the two counted checks, and the epoch record at each" |
+| §5A **R8** | **Replace** (a) with: "(a) the compare-and-set of W-R7 r5 §6.6". **Add** to the interrupted or ambiguous rule: "the repeated R7 is W-R7-S; the R7 before R8 is W-R7-F; a guarded transaction that fails or whose outcome is unknown follows W-R7 r5 §6.7". The recovery order is unchanged |
+| §5A **Initial activation** | **Add:** "the creation is a guarded transaction that gives t_V and x_5; no sweep exists" |
+| §5A restart table | As in §7 (two rows) |
+| §14 **E18** | **Replace** "two consecutive zero checks counted only strictly after t_N + `authentication_timeout`" with: "the sweep and the final fence under W-R7 r5 §6.4 and §6.5, each within its own deadline (D_S, D_F); R8 (a) as the compare-and-set §6.6; the GT, signal and deadline bounds fixed at C-PROV" |
+| §5E **R-l** | **Replace** "only zero checks strictly after R1 (a) + `authentication_timeout` count" with "only checks counted under W-R7 r5 §6.4 (v) or §6.3 (vi) count, with t_N = R1 (a)" |
+| §5E **R-r** | **Add:** "(4) the same three checks with an unresolved startup set: none counts until every member is resolved by positive evidence; (5) a failed guarded transaction or missing retirement evidence: not established" |
+| §5E new row **R-s** | **Add:** "R-s *(W-R7 r5)* Earlier-generation authentication and authority changes across the rotation. Expected: (1) a startup that read the earlier verifier before R5 and holds its exchange open is in S of W-R7-F and is resolved before C; (2) a startup with a pre-t_N view of the LOGIN held by lock wait or `post_auth_delay` is in S_N of W-R7-S and resolved before R5; (3) a role change between GTs (toggle, verifier change, membership regrant, privileged-role change) makes the next GT or C refuse, then F-2; (4) an unknown commit at C follows F-3; (5) a restart, promotion or restore voids the run and quarantines; (6) an overlapping run is refused by C-4 or C-8; (7) a signal never reaches another subject at check time, and with option H not after it either; (8) a reverted transient membership or privileged role is **not** detected by the baseline (PB-1, documented limitation) and is refused by C-11 with option W" |
+| **U03-T45** | **Add cases** IL-1 to IL-19 (§11) with the negative controls NC-W7-1 to 15; GT lock timeout; each of C-1 to C-11 failing alone; F-2 after each failure; D_S and D_F expiry; initial activation via the creation GT. Cases marked W or H apply only with that option. **Replace** "only zero checks strictly after t_N + `authentication_timeout` count" with "only checks counted under W-R7 r5 §6.4 (v) or §6.3 (vi) count" |
+| **U03-T47** | I-ROT is **R-a to R-s**, so T47 has **62** rows. R-s maps to the T45 cases above. The 61 existing mappings are unchanged and stay distinct from the R-s row |
+| C-PROV (Register) | **Add** items: PR-1 to PR-4; PR-5 (option W) and PR-6 (option H) if selected; the D_S, D_F, GT and signal bounds; PB-2; the residuals of the options not selected. No fence-role item |
+| R2, R3, R6, R8 (b) and (c), §8, R-e, R-k, R-o | Unchanged in wording: each refers to W-R7, which then means this rule |
+
+## 13. Traceability
+
+### 13.1 Exact-copy verification
+
+| Copied block | Source (A1 r3 at `d73746f`) | Lines in source | SHA-256 of the block (LF, source) | SHA-256 here |
+|---|---|---|---|---|
+| P0–P8 table | `Post_PR30_U03_Amendment_A1_r3.md` | 107–117 | `f2f5a8653e11ef2724aaac6a5e3ac1ce21e3c8dfac47356dee38fb309a3f090e` | `f2f5a8653e11ef2724aaac6a5e3ac1ce21e3c8dfac47356dee38fb309a3f090e` (identical) |
+| §4.4 (ii), (iii), (iv) | `Post_PR30_U03_Amendment_A1_r3.md` | 128–147 | `3b9b8c929c4d190151a0d31f19e97dd9c241a12e2eae6ec2322070d1bad95ced` | `3b9b8c929c4d190151a0d31f19e97dd9c241a12e2eae6ec2322070d1bad95ced` (identical) |
+| §4.4 (vi), (vii) | `Post_PR30_U03_Amendment_A1_r3.md` | 153–169 | `a187fd90da03a36e7728b6d35a462a40c788a8ce0d698355aca4e98e99910ea8` | `a187fd90da03a36e7728b6d35a462a40c788a8ce0d698355aca4e98e99910ea8` (identical) |
+| §4.5 claim, points 1–10, what is not used | `Post_PR30_U03_Amendment_A1_r3.md` | 173–219 | `73147aa55a634d0172a88c5fda3eb9ff383145f047ab341432e50128199b6282` | `73147aa55a634d0172a88c5fda3eb9ff383145f047ab341432e50128199b6282` (identical) |
+
+### 13.2 Source to successor
+
+| Source | Here | Change |
+|---|---|---|
+| A1 r3 §4.3 P0–P8 | §4.1 | exact copy; P6 not used |
+| A1 r3 §4.4 (i) anchors | §6.4 (i), §6.5 (i) | replaced by the A1 r4 anchors (t_N with x_N; t_V with x_5) |
+| A1 r3 §4.4 (ii), (iii), (iv), (vi), (vii) | §6.3 | exact copy, with the reading rules under it |
+| A1 r3 §4.4 (v) continuity (fence role) | §6.1, §6.2 GT-4 | replaced (as in A1 r4) |
+| A1 r3 §4.5 | §8.1 | exact copy |
+| A1 r3 §4.7 residuals | §9.3 (signal window), §5 PR-1 (threat model), §6.8 (availability), PR-4 (version) | the fence-role inheritance item is withdrawn |
+| A1 r3 §4.8 deltas | §12 | superseded by the A1 r4 / r5 deltas |
+| A1 r4 §4 P9–P15 | §4.2 | unchanged in meaning; P9 re-verified (author) |
+| A1 r4 §5 PR-1–PR-4 | §5 | unchanged; PR-5, PR-6 added for the options |
+| A1 r4 §6.1–§6.7 | §6.1, §6.2, §6.4–§6.8 | unchanged in meaning; E-lsn, C-11, F-4/F-5 additions marked *(option W)*; option H added |
+| A1 r4 §7 | §7 | unchanged; option W notes |
+| A1 r4 §8 | §8.2–§8.4 | unchanged; §8.5 added |
+| A1 r4 §9 PB-1–PB-3 | §9 | expanded into alternatives, recommendations and decisions |
+| A1 r4 §10 | §10.2 | unchanged; §10.3 added |
+| A1 r4 §11 | §12 | references renamed to this amendment; IL / NC cases added |
+| A1 r4 §2, §12 "A1-core … not merged" | header, §2, §14 | **corrected**: A1-core is effective since the PR #41 merge |
+| A1 r1–r4 copies of A1-1, A1-3, AT-04-M1 and the annex index entry IDX-1 | — | **not carried**: effective through A1-core; the annex index is `main`'s and is not touched |
+
+## 14. Gates
+
+- **W-R7 / A1-2: BLOCKED** until OD-W7-3 and OD-W7-4 are decided, PB-2 is established by C-PROV or explicitly carried as an Owner-accepted C-PROV dependency, an independent review accepts this amendment, and the Owner merges it.
+- **U03-T45** and the amended **U03-T47**: AMENDMENT-DEPENDENT.
+- **C-PROV:** not authorized. **No live procedure:** no operator procedure, no live database access, no production mutation.
+- **T46** and **C-PUBLIC-H:** BLOCKED. Raw M6: CONTRACT-OPEN (separate amendment M6-PX).
+- **U01 / G-IND, C-REVAL, Q-F, BatchA, U03 implementation acceptance:** preserved, unaffected.
+- **A1-core:** effective; not reopened.
+
+The author cannot accept this amendment, and no review report is gate approval.
+
+## 15. Owner decision packet
+
+| ID | Decision | Options | Author recommendation | Blocks |
+|---|---|---|---|---|
+| OD-W7-3 | How PB-1 is satisfied | W + P (WAL witness plus control-plane audit); P only; A (risk acceptance) | W + P, after independent review of §6.9 and E-f | W-R7 |
+| OD-W7-4 | How PB-3 is satisfied | H (process handle; needs PR-6); N (no operator termination); S (SQL signal with risk acceptance) | H; N if PR-6 is refused | W-R7 |
+| OD-W7-5 | PB-2 route | authorize C-PROV planning to establish PR-3 (TLS verify-full, key outside the data directory, channel binding, restore and failover control); or accept PB-2 as a C-PROV dependency that keeps W-R7 non-operational until C-PROV is done | authorize C-PROV planning | W-R7 operation |
+| OD-W7-6 | Publication and review | authorize publication of this branch as one Draft Planning Amendment PR; commission an independent review bound to the exact SHA | yes, once OD-W7-3/4 options are known or deliberately left open for the reviewer | review |
+
+Merge order relative to M6-PX is the Owner's choice; neither depends on the other.
+
+## 16. Change record
+
+| Version | Date | Change |
+|---|---|---|
+| W-R7 r5 (standalone, proposed) | 2026-12-16 | Standalone successor of A1 r4 on a fresh branch from `main` `6c60de3`, after the A1-core merge. Incorporates A1 r3 P0–P8, §4.4 (ii)–(iv), (vi), (vii) and §4.5 exactly; carries A1 r4's design unchanged in meaning; drops A1-1, A1-3, AT-04-M1 and IDX-1; corrects the stale "A1-core not merged" wording; re-verifies P9's source lines (author); adds PB-1 to PB-3 analyses with Owner-selectable options W and H, experiments E-f and E-g, interleaving specifications and negative controls, traceability and the decision packet. W-R7 stays **BLOCKED**. |
