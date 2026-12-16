@@ -10,9 +10,10 @@ implicit HEAD or OPTIONS). The `U03Service` layer in front of FastAPI only appli
 U03 r7 §6 (target ≤ 2048 B, header block ≤ 16384 B, cookies ≤ 4096 B, no compressed or chunked body), which is
 decided before any routing or work. Method rejection happens in the router, before the endpoint runs (AT-04):
 on the start and callback paths a wrong method gets `405` with an `Allow` header naming only the permitted
-method; on the other paths it keeps the S1 fixed 404. The AT-04 `405` body stays the frozen `invalid_request`
-body exactly as in S3: the body/status policy for the method rejection is an open amendment item (Amendment A1
-r2, AT-04) and is NOT changed here.
+method; on the other paths it keeps the S1 fixed 404. The `405` carries the closed `invalid_request` envelope
+with a fresh `request_ref`, the frozen error and privacy headers and no `Set-Cookie`: annex AT-04-M1 r3 of the
+effective Amendment A1-core (PR #41, merge `6c60de3`; linked by annex index entry IDX-1), the one authorized
+exception to the frozen `invalid_request` → 400 mapping. Structural refusals (U03 r7 §6) stay 400 and come first.
 
 Public response ≤ 4096 B (error body ≤ 512 B); `Cache-Control: no-store`; `Referrer-Policy: no-referrer`
 (AT-07, AT-08, AT-15). Every failure body is the frozen `Post30SafeError.v1` exactly:
@@ -24,7 +25,7 @@ Session end (S4, review R2; SUS-1 r8 LO-01, LO-02, SP-06): a same-origin mutatio
 change unless `Origin` equals the canonical origin (a missing `Origin` is refused) and, where sent,
 `Sec-Fetch-Site` is `same-origin`. The acknowledgement carries the clearing `Set-Cookie` of the session cookie.
 
-PROVISIONAL success bodies (proposed in Amendment A1-3; Owner acceptance subject to the effective amendment):
+Success bodies (Amendment A1-core §4, A1-3; effective since the PR #41 merge, so the schema names are final):
   Post30SessionStatus.v1  {schema: "post30.session.status.v1", active: boolean}            GET /v1/session 200
   Post30SessionEnd.v1     {schema: "post30.session.end.v1", ended: true}                   POST /v1/session/end 200
   Post30SignInResult.v1   {schema: "post30.signin.result.v1", completed: true,
@@ -54,9 +55,9 @@ TXN_COOKIE = b"__Host-dpt-txn"
 SESSION_PATHS = (b"/v1/session", b"/v1/session/end")
 AUTH_PATHS = {b"/v1/auth/start/en": (b"POST", "en"), b"/v1/auth/start/th": (b"POST", "th"),
               b"/v1/auth/callback": (b"GET", None)}
-SCHEMA_STATUS = "post30.session.status.v1"     # PROVISIONAL (see module docstring)
-SCHEMA_END = "post30.session.end.v1"           # PROVISIONAL
-SCHEMA_SIGNIN = "post30.signin.result.v1"      # PROVISIONAL
+SCHEMA_STATUS = "post30.session.status.v1"     # A1-core §4 (A1-3), effective
+SCHEMA_END = "post30.session.end.v1"           # A1-core §4 (A1-3), effective
+SCHEMA_SIGNIN = "post30.signin.result.v1"      # A1-core §4 (A1-3), effective
 _BASE_HEADERS = [(b"cache-control", b"no-store"), (b"referrer-policy", b"no-referrer")]
 CLEAR_SESSION_COOKIE = SESSION_COOKIE + b"=; Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=0"
 
@@ -474,8 +475,8 @@ def _mount_routes(app: FastAPI, svc: U03Service) -> None:
         raw = _raw_path(request.scope)
         if exc.status_code == 405 and svc.auth is not None and raw in AUTH_PATHS:
             allowed = AUTH_PATHS[raw][0]
-            # AT-04: the router refused the method before the endpoint ran; Allow names only the permitted one.
-            # Body/status policy unchanged from S3 (open amendment item AT-04).
+            # AT-04 / annex AT-04-M1 r3 (A1-core, effective): the router refused the method before the endpoint
+            # ran, so no parameter, cookie or body was parsed; Allow names only the permitted method.
             return _render(_Response(405, error_body("invalid_request"), [(b"allow", allowed)]))
         return _error("unavailable")                 # unknown path, or wrong method on a session path (S1 404)
 

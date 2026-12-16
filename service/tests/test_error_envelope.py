@@ -5,7 +5,7 @@ Oracle: [[Post_PR30_First_Readonly_Web_Slice_ADR]] POST30-READ-1 `Post30SafeErro
 fixed literal of that code; `request_ref` 22 base64url characters; error JSON ≤ 512 bytes (POST30-READ-BUDGET-1);
 the frozen status mapping; no field value, object ID, SQL, trace or denial reason. The envelope is NOT amended
 here; the service conforms to it. Negative controls show that the oracle rejects the S1/S2 body and every
-near miss. The success bodies are PROVISIONAL (proposed for review in Amendment A1)."""
+near miss. The success bodies are those of Amendment A1-core §4 (A1-3), effective since the PR #41 merge."""
 from __future__ import annotations
 
 import json
@@ -161,7 +161,7 @@ class Envelope_App(unittest.TestCase):
 
 
 class SuccessBodies_Closed(unittest.TestCase):
-    """PROVISIONAL success bodies: exact closed field sets and values (proposed in Amendment A1)."""
+    """A1-core §4 (A1-3) success bodies: exact closed field sets and values (effective)."""
 
     def test_identifiers(self):
         self.assertEqual((SCHEMA_STATUS, SCHEMA_END, SCHEMA_SIGNIN),
