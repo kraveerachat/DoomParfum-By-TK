@@ -4,14 +4,22 @@ project: DoomParfum By TK
 type: planning_amendment
 status: proposed
 owner: human-owner
-updated: 2026-12-15
+updated: 2026-12-16
+revision: r2
 tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED)
+# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r2)
 
-> **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core (Draft PR #41) and **not** part of the W-R7 proposal on `plan/p30-u03-amendment-a1`. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
+> **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core, which became effective when the Owner merged PR #41 (merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 2026-12-15). It is **not** part of the W-R7 proposal either. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
+
+## 0. Revision record
+
+| Rev | Commit | Change |
+|---|---|---|
+| r1 | `6d1ac80` | First proposal: normative exception, five conditions, exact sets, evidence references. |
+| r2 | this revision (on top of the main merge `b6408ef`) | No change to the meaning of conditions 1–5 or to S005/S006. Adds: the A1-core merge status in place of the stale "Draft PR #41" wording (§0 header note, §5, §6); a precise definition of *migration custody* by Git blob identity (§3.2), used by the lapse clause; a static source verification of every factual premise against migrations 001–009 (§3.1); a condition-by-condition check matrix (§2.2); acceptance criteria AC-M6PX-1..9 (§2.3); negative controls NC-M6PX-1..8 (§2.4); a dependency analysis (§5.1). |
 
 ## 1. Why this amendment exists
 
@@ -30,7 +38,7 @@ The Owner supports preparing a **narrowly scoped explicit exception** for exactl
 > 4. **Raw reporting preserved.** The raw enumeration is still computed and reported in full, per prefix and per role, with its source. The exception is a stated, checked allowance. It is never a silent switch to a reachability-only predicate.
 > 5. **Later revocation.** Migration 007 contains `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`. At prefixes **007** and **008** the raw set is empty for G and L. At **009** and in the final state it is exactly `principal_id()`, as the literal M6 requires.
 >
-> The exception does not apply at any other prefix, to any other routine, to any other privilege kind (USAGE, CREATE, table, column, sequence, type, language or large-object privileges), or to the final state. Final-state M6, M7 and every other G1 row, U03-T11's exact final comparison and U03-T46's allowlist requirements are unchanged. If migration custody changes (a migration 001–008 is altered or reordered), the exception lapses and the literal M6 applies at every prefix.
+> The exception does not apply at any other prefix, to any other routine, to any other privilege kind (USAGE, CREATE, table, column, sequence, type, language or large-object privileges), or to the final state. Final-state M6, M7 and every other G1 row, U03-T11's exact final comparison and U03-T46's allowlist requirements are unchanged. If migration custody changes (a migration 001–008 is altered, added to, removed or reordered, as defined by the Git blob identities of §3.2), the exception lapses and the literal M6 applies at every prefix.
 
 ### 2.1 Test-oracle changes (U03-T11; U03-T46 cross-reference)
 
@@ -47,6 +55,47 @@ The Owner supports preparing a **narrowly scoped explicit exception** for exactl
 
 Until the merge, the implementation keeps `test_M6_raw_execute_literal` as an explicit CONTRACT-OPEN skip and runs the condition check (`test_S7_M6_prefix_exception_candidate_conditions`) as non-effective evidence only.
 
+### 2.2 Condition check matrix
+
+Each condition is checked on the disposable measurement (one fresh disposable PostgreSQL 16.16 cluster per run, prefix by prefix, G and L fixed at cluster level as U03-T11 prescribes), never on a live database.
+
+| Cond. | What is checked | How it is checked | Already covered by the r1 candidate check | Negative control (§2.4) |
+|---|---|---|---|---|
+| 1 Exact set | raw-true `dpt_guard` routines = S005 / S006 by `regprocedure` identity, for G and L | set equality on identities; every member `proacl IS NULL` | yes (identity equality, default ACL) | NC-1, NC-2, NC-3, NC-4 |
+| 2 Provenance | no `GRANT` naming `dpt_guard` in migrations up to the prefix; no explicit routine ACL | static scan of the migration sources at the prefix + `proacl IS NULL` | yes (static scan, default ACL) | NC-4, NC-8 |
+| 3 Not reachable | no USAGE on `dpt_guard`; reachable M6 and M7 empty; every `pg_depend` dependent is one of the permitted classes, on a relation without any role privilege, in a schema without role USAGE | catalog predicates per role; dependent class allowlist | yes (M4 USAGE, M6 reachable, dependent class and privilege) | NC-5, NC-6 |
+| 4 Raw reporting | raw set reported in full per prefix and role, with source | report presence and content | partly: the r1 test asserts the sets, not that the T11 report lists them | NC-7 |
+| 5 Later revocation | 007 contains the schema-wide revoke; raw set empty at 007 and 008; exactly `principal_id()` at 009 | static scan + measurement | yes | NC-8 (custody) |
+
+### 2.3 Acceptance criteria (for the implementation, once this amendment is effective)
+
+- **AC-M6PX-1.** At 005 and 006, for G and L, the raw set equals S005 / S006 exactly, and the SHA-256 of the newline-joined sorted identity list equals the value in §3.
+- **AC-M6PX-2.** Every routine of the set has `proacl IS NULL` at that prefix.
+- **AC-M6PX-3.** The static scan finds no `GRANT` statement naming `dpt_guard` in migrations 001 up to the prefix.
+- **AC-M6PX-4.** Reachable M6 and M7 are empty at 005 and 006, and neither role holds USAGE on `dpt_guard` or `dpt`.
+- **AC-M6PX-5.** Every dependent of a routine in the set is of a permitted class (trigger, policy, rewrite rule, column default, constraint) on a relation where the role has no privilege. At 005 there are none; at 006 they are exactly the trigger dependents of §3, unless a reviewer-recorded recount changes the number with an explanation.
+- **AC-M6PX-6.** The T11 report lists, for 005 and 006 and for each role, the raw set by identity, its ACL source (`default PUBLIC`) and every dependent, and labels the prefix result `PASS (M6-PX)`, never plain `PASS`.
+- **AC-M6PX-7.** At 001–004, 007 and 008 the raw set is empty; at 009 and final it is exactly `dpt_guard.principal_id()`.
+- **AC-M6PX-8.** The migration custody check of §3.2 passes before any measurement; if it fails, the run applies the literal M6 at every prefix and reports why.
+- **AC-M6PX-9.** Every negative control of §2.4 makes the condition check fail, in its own disposable scratch database, and the clean measurement passes in the same run.
+
+`test_M6_raw_execute_literal` changes from a CONTRACT-OPEN skip to an assertion that applies the literal rule at every prefix other than 005/006 and the M6-PX rule at 005/006. Nothing else in U03-T11 or U03-T46 changes.
+
+### 2.4 Negative controls
+
+Each control is applied only in a separate disposable scratch database created for that control. It is never applied to a live database or to the migration files. Each must turn the condition check from PASS to FAIL at the named prefix, for the named reason.
+
+| ID | Mutation (scratch database only, after the prefix is applied) | Prefix | Expected failure |
+|---|---|---|---|
+| NC-M6PX-1 | create one extra function in `dpt_guard` | 005 | condition 1: extra routine |
+| NC-M6PX-2 | drop one routine of S006 | 006 | condition 1: missing routine |
+| NC-M6PX-3 | create a function with default ACL in another schema the roles cannot use | 005 | condition 1: routine of another schema in the raw set |
+| NC-M6PX-4 | `GRANT EXECUTE` on one S005 routine to G (explicit ACL) | 005 | conditions 1 and 2: non-default ACL |
+| NC-M6PX-5 | `GRANT USAGE ON SCHEMA dpt_guard` to G | 005 | condition 3: schema USAGE, reachable M6 not empty |
+| NC-M6PX-6 | create a dependent of a non-permitted class (for example a cast or operator using an S005 routine) | 005 | condition 3: dependent class |
+| NC-M6PX-7 | suppress the raw-set listing in the report (comparator-level mutation) | 005 | condition 4: raw reporting missing |
+| NC-M6PX-8 | measure against a migration tree whose 001–008 blob identities differ from §3.2 (copy with one byte changed, scratch only) | all | custody lapse: literal M6 applies, 005/006 fail |
+
 ## 3. Exact routine sets
 
 Identities as `regprocedure` text, from the migration sources and checked on a disposable PostgreSQL 16.16 server (IMP-APP-01 S7, run t11b). Owner of every routine: the migration owner (`postgres` in the disposable cluster). ACL: default (`proacl IS NULL`) for every routine at both prefixes. Identical for G and L.
@@ -57,6 +106,39 @@ Identities as `regprocedure` text, from the migration sources and checked on a d
 **S006 (30 routines; SHA-256 `db38f7670d3d0013b983d0aac7e1bd403220684cf1e3bae53040454de82dba6a`):** S005 plus `dpt_guard.asset_use_valid(uuid,text,boolean)`, `dpt_guard.can_use_asset(uuid,text)`, `dpt_guard.check_active_row()`, `dpt_guard.invalidate_assets()`, `dpt_guard.validate_all_deferred()`, `dpt_guard.validate_images()`.
 
 **Dependents observed:** at 005 none. At 006, 196 trigger dependents on 47 relations of schema `dpt`. For each, G and L hold no relation privilege and no USAGE on `dpt`. No other dependent class exists. Policies naming these routines are created in 007, after the revocation.
+
+### 3.1 Static source verification (r2, read-only, 2026-12-16)
+
+Every factual premise of §1 and §2 checked against the migration sources at `main` `6c60de3` (001–008) and the implementation branch (009, not merged):
+
+| Migration | `CREATE FUNCTION dpt_guard.*` | `GRANT` naming `dpt_guard` | `REVOKE` affecting `dpt_guard` | `ALTER DEFAULT PRIVILEGES` |
+|---|---|---|---|---|
+| 001 | 0 | 0 | `REVOKE ALL ON SCHEMA dpt, dpt_guard FROM PUBLIC` (basis of condition 3: no USAGE) | 0 |
+| 002–004 | 0 | 0 | none | 0 |
+| 005 | 24 (= S005) | 0 | none | 0 |
+| 006 | 6 (S006 = S005 + 6) | 0 | none | 0 |
+| 007 | 4: `entity_visible`, `matching_visible` created **before** the schema-wide `REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC`; `readable_record`, `public_scope` created after it and each revoked from `PUBLIC` individually | 10, to the existing roles `dpt_runtime`, `dpt_writer`, `dpt_curator`, `dpt_anonymous`, `dpt_owner` only | schema-wide revoke + two individual revokes | 0 |
+| 008 | 3 (`CREATE OR REPLACE` keeps the ACL of `serialize_write`, `validate_all_deferred`; new `schedule_validation`) | 0 | all three revoked from `PUBLIC` explicitly | 0 |
+| 009 (implementation branch) | 0 | `GRANT USAGE ON SCHEMA dpt_guard` and `GRANT EXECUTE ON FUNCTION dpt_guard.principal_id()` to the group G only | none | 0 |
+
+Result: conditions 2 and 5 are consistent with the sources. No routine created after 007 keeps the default `PUBLIC` EXECUTE. G is not a member of the 007 grantee roles: 009 states that G is granted membership in no role. This is a static reading by the author. It does not replace the measured evidence of §7 or an independent review.
+
+### 3.2 Migration custody (definition used by the lapse clause)
+
+Custody holds when the files `database/migrations/001_*.sql` … `008_*.sql` are exactly these Git blobs, in this order, and no other file with a prefix 001–008 exists (unchanged since commit `aa59b3d`, 2026-11-11; identical at `31fe9ab` and `6c60de3`):
+
+| File | Git blob |
+|---|---|
+| `001_identity.sql` | `dfbd5fd9b8eda00a99e119ad5fa1b3c9ab047e63` |
+| `002_catalogue.sql` | `95a72fc7de5057877bc6dac31ed98082bc5a6eaf` |
+| `003_provenance.sql` | `727a2448130895ea0cae28e496d2ca1afc64d37d` |
+| `004_associations_media_personal.sql` | `6e053d9bd4324dcf97891318d9a89159daac99c9` |
+| `005_contract_functions.sql` | `94fc4e637f7c5a5486b589f6ca6c3cfec0027419` |
+| `006_media_and_deferred_contracts.sql` | `d61932da61eed478e639203f3a93f0ea633f902a` |
+| `007_security_and_field_contract.sql` | `acee501166e0af25391c0e48e75c1fd3c8970245` |
+| `008_coalesced_deferred_validation.sql` | `1700faafb72a3ce15df06b8f178bf584efc972a6` |
+
+SHA-256 of the newline-joined blob list in this order: `25c6c000b904ece29a9acbf676caf3a4c68562a1d2ee2b35e89d104e3d7a72b2`. Git blob identities do not depend on the checkout's line endings.
 
 ## 4. Why the security intent is preserved
 
@@ -70,19 +152,35 @@ If the reviewer finds that any condition cannot be enforced as written, the exce
 ## 5. Exclusions
 
 This amendment decides nothing on, and grants no authority for:
-- A1-1, A1-3, AT-04-M1 (Amendment A1-core, PR #41);
+- A1-1, A1-3, AT-04-M1 (Amendment A1-core, merged via PR #41; unaffected by this amendment);
 - A1-2 / W-R7, R-s, T45 and amended T47;
 - T46 allowlist acceptance (T46 stays BLOCKED), C-PUBLIC-H (BLOCKED) and C-PROV;
 - any migration change, live database access, provisioning or operational authority;
 - U03 implementation acceptance, B-1, B-2, B-3, U01 / G-IND and every external gate.
 
+### 5.1 Dependency analysis
+
+| Depends on | Nature | Status |
+|---|---|---|
+| U03 r7 §7.6 (M6) and U03-T11 / U03-T46 | the rule and the tests it refines | accepted baseline; unchanged outside 005/006 |
+| Migrations 001–008 custody (§3.2) | the exception is bound to these exact sources | holds at `6c60de3` |
+| Migration 009 (implementation branch) | defines G and the final `principal_id()` grant used by condition 5 | not merged; the exception has no effect before an implementation PR containing 009 is merged |
+| Amendment A1-core | none | merged; independent |
+| W-R7 successor (A1-2, T45, amended T47) | none; disjoint clauses and tests | PROPOSED separately |
+| T46 allowlist decision, C-PUBLIC-H, C-PROV | none; this amendment does not unblock them | T46 BLOCKED, C-PUBLIC-H BLOCKED, C-PROV open |
+| Disposable PostgreSQL 16.16 measurement | evidence only | runs only on disposable clusters |
+
+What it unblocks once effective: raw M6 at prefixes 005/006 changes from CONTRACT-OPEN to a checkable PASS/FAIL. U03 implementation acceptance still needs every other gate.
+
 ## 6. Delivery route
 
-Class **C**, its own branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`, one docs-only Draft Planning Amendment PR **when the Owner authorizes publication** (none is authorized now). It is independent of PR #41 and of the W-R7 proposal, and touches neither branch's files. Merge order is the Owner's choice. Neither depends on the other.
+Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. It now includes the merge of `main` `6c60de3` (commit `b6408ef`). Publication: one docs-only Draft Planning Amendment PR **when the Owner authorizes it** (none is authorized now; `AGENT_CREDENTIAL_REQUIRED`). It is independent of the merged A1-core and of the W-R7 successor, and touches neither's files. Merge order relative to W-R7 is the Owner's choice; neither depends on the other.
 
 ## 7. Evidence references (public-safe)
 
 - IMP-APP-01 S7, Scope C commit `17b5e33` (test-only): `service/tests/test_db_s6_t11_prefixes.py`, `test_S7_M6_prefix_exception_candidate_conditions` (PASS as non-effective evidence) and `test_M6_raw_execute_literal` (CONTRACT-OPEN skip, unchanged).
 - Disposable run t11b on PostgreSQL 16.16: retained privately. Output SHA-256 `18eb3ea7bb610436654373723c06e5c6d9e8fcf79de865aa8964a7974dc46f28`.
 - S6 split independent review, T11 / raw M6 section (held privately; SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`).
+- r2 static source verification (§3.1, §3.2): `git ls-tree` and source scans of migrations 001–008 at `6c60de3` and 009 on the implementation branch, 2026-12-16, author-run, read-only.
+- Coverage gap recorded in r2: the r1 candidate check has no M6-PX-specific negative control. Its existing negative control (`test_negative_controls_detect_deviation`) covers the T11 comparator in general (M4 CREATE, M5, M11), not conditions 1–4. NC-M6PX-1..8 are specified here and are implemented only after this amendment is effective, as test-only changes on the IMP-APP-01 branch.
 - PostgreSQL privilege model and default ACLs: https://www.postgresql.org/docs/16/ddl-priv.html
