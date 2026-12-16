@@ -676,3 +676,17 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Summary]] | S4 | `3467373d88c50e8b71def431ce947ee99654cb7a1e3704bb98f8db5ffd276907` | PUBLIC_SAFE |
 
 **Next action:** (1) Owner review of PR #42; (2) separate authorization to publish the S4 records; (3) the W-R7 planning session per [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]].
+
+## Session 2026-12-16 (A1-core S5) — PR #42 verification, non-author review and erratum
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic A. **Classification:** A (continuation; same branch and Draft PR #42; no new PR).
+
+**Verified (read-only):** PR #42 OPEN, Draft, head `ebab200a2ed59581c634d8ea97b545318392b678`, base `main` `6c60de3`, 10 files +408 / −0, MERGEABLE / CLEAN, 0 reviews, 0 comments.
+
+**Review:** OpenAI Codex (`gpt-5.6-sol`, read-only) on an author-assembled evidence bundle of `266b7a8`: **ACCEPT-WITH-CHANGES**. Author-commissioned, non-author model; not an independent human review and not merge approval. F-01 (MAJOR, the S3 Report's "214 lines added"; actual 408) confirmed, corrected by the erratum in [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]] §4 without editing the immutable S3 Report. F-02 (MINOR, hash verification) done: all five S3/S4 record hashes above equal their LF Git blobs at `266b7a8`.
+
+**Gates:** unchanged. **Git:** local commit on top of `266b7a8`, `LOCAL_ONLY` / `NOT_PUSHED`, `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (A1-core S5):** [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]], [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Summary]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `b4722b01c94b582f4bc565d49cffa217d1dccabf66032465087f2bd2cf224f35`, summary `f37a3e0d42e0c6a25178938f39775e6bab341d6cac60b11af2d7b95b744976c5`).
+
+**Next action:** (1) Owner authorization to publish `266b7a8` and the S5 commit to PR #42; (2) independent review of PR #42 at its exact head; (3) Owner merge decision.

@@ -968,3 +968,7 @@ Branch `docs/dpt-plan-011-a1-core-post-merge` from `main` `6c60de3`. One local c
 Docs only. Pushed exactly `ebab200a2ed59581c634d8ea97b545318392b678` (non-forced, new branch `docs/dpt-plan-011-a1-core-post-merge`) and created Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) to `main`, under a fresh one-time Owner exception (account `kraveerachat`). The exception expired after those two operations. Verified on GitHub: OPEN, Draft, head `ebab200a2ed59581c634d8ea97b545318392b678`, base `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 10 files, +408 / −0, MERGEABLE / CLEAN, 0 check runs and 0 commit statuses (no CI result), auto-merge off, no review decision. Not marked Ready; not merged.
 
 These S4 records are a local commit on top of `ebab200`: `LOCAL_ONLY` / `NOT_PUSHED`. Their publication needs separate authorization. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Summary]].
+
+## 2026-12-16 — DPT-PLAN-011 A1-core S5: PR #42 review and S3 erratum
+
+Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) (head `ebab200`, +408 / −0). Non-author model review (OpenAI Codex, author-assembled bundle): ACCEPT-WITH-CHANGES. Erratum to the S3 Report: 408 lines added, not 214 (the S3 Report is not edited). S3/S4 record hashes verified against their Git blobs. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
