@@ -620,3 +620,22 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Work:** new [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]: normative Exception M6-PX (exact sets S005 = 24 and S006 = 30 routines by identity, default ACL, no reachable path, raw reporting preserved, 007 revocation, final state unchanged) and the exact U03-T11 oracle change table. Evidence: IMP-APP-01 S7 `17b5e33` (test-only), disposable run t11b.
 
 **Status:** PROPOSED. Independent review PENDING. Not effective; raw M6 stays CONTRACT-OPEN. `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`.
+
+## Session 2026-12-16 (M6-PX r2 and r3) — merge of main, refinement, non-author review, disposable measurement
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic D. **Classification:** C (continuation of the M6-PX proposal on its own branch; no new task or PR).
+
+**Work:**
+- Merged `main` `6c60de3` at `b6408ef` (log-only conflicts; no line lost).
+- r2 `5f31489`: A1-core merge status (corrects the stale "Draft PR #41" wording), custody by Git blob identity, static source check, condition matrix, AC-M6PX-1..9, NC-M6PX-1..8, dependency analysis.
+- r3 `16fae186eaa238fa94920b4f7f02aa66a5ed4a86`, amendment SHA-256 `1016f29225e0639166e69463220fd7201c239c4947d9df8fef20492e0f1f830e`: stricter conditions 1–3; AC-M6PX-5 bound to the exact trigger fixture; NC-M6PX-3 replaced; NC-M6PX-9..20 added; review dispositions §8.
+
+**Review:** OpenAI Codex (`gpt-5.6-sol`, read-only) on an author-assembled bundle of r2: **REJECT** (1 BLOCKER, 3 MAJOR, 1 MINOR), all accepted in r3. Author-commissioned, non-author model; not independent and not gate approval. r3 not model-reviewed; review handoff in the r3 report §8.
+
+**Measurement:** disposable `m6px-r3` (PostgreSQL 16.16, `--network none`, 001–006 after a custody check; author-run; not U03-T11): reachable M6, M7 and M5 empty at 005 and 006 for a membership-free probe; 196 trigger dependents on 47 relations at 006, identity SHA-256 `9d1f62fc40558b7821c4d14aeb6f5d77b4796feb90b1cc33e16249741694f3ee`; 0 resources left.
+
+**Gates:** unchanged. M6-PX PROPOSED; raw M6 CONTRACT-OPEN; T46 and C-PUBLIC-H BLOCKED; migrations 001–008 unchanged. **Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (M6-PX r3):** [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `d60274c35523c3a8f93a6c8a5e1b5a4a4ca8c61a9c28f7e85ad9d2091080a3a4`, summary `9d6581ab87934fabcfdddaab8e972bbfb55d7a7e15fa960b1edada93bd948f6a`).
+
+**Next action:** (1) independent review at `16fae18`; (2) Owner decision on M6-PX; (3) authorization to publish this branch.

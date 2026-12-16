@@ -1310,3 +1310,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-15 | DPT-PLAN-011 / M6-PX (IMP-APP-01 S7) | Claude Code | NOT CREATED | NOT APPLICABLE | amendment M6-PX (new), task note, Change_Log, Agent_Run_Log | disposable T11 run t11b (IMP-APP-01 `17b5e33`): S005/S006 identities, default ACL, no reachable path, 007 revocation | PROPOSED; review pending | LOCAL_ONLY |
+
+## 2026-12-16 — DPT-PLAN-011 / M6-PX r2 and r3
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / M6-PX r2 and r3 | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r2, r3); r3 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | static source scans; Codex read-only review of an author-assembled bundle (REJECT; not independent); disposable PostgreSQL 16.16 measurement `m6px-r3` (author-run); validator; privacy scan; `git diff --check` | PROPOSED; gates unchanged | `b6408ef`, `5f31489`, `16fae18`; records commit follows |

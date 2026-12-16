@@ -943,3 +943,7 @@ Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. 
 
 ## 2026-12-15 — DPT-PLAN-011 amendment M6-PX (raw M6 prefix 005/006 exception, proposed)
 Docs only. New branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9ab` (IMP-APP-01 S7, Owner instruction). New: [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]. Appended: task note. No migration, privilege or database change. No push, PR or merge.
+
+## 2026-12-16 — DPT-PLAN-011 M6-PX r2 and r3
+
+Docs only, local, PROPOSED. Merged `main` `6c60de3` (`b6408ef`); r2 `5f31489` (custody, source check, acceptance criteria, negative controls); r3 `16fae18` (stricter conditions 1–3, exact trigger fixture, NC-M6PX-9..20) after a non-author model review of r2 (OpenAI Codex, author-assembled bundle; REJECT; not independent). Disposable measurement `m6px-r3`: reachable M6, M7, M5 empty at 005 and 006. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]].
