@@ -962,3 +962,9 @@ Effective from the merge: A1-1 / E-SUB-1, A1-3 (exact success bodies), AT-04-M1 
 The 2026-12-16 entry above was written before the merge. It is carried into this checkpoint unchanged; its "2026-12-16" is the local date of the 2026-12-15 UTC events.
 
 Branch `docs/dpt-plan-011-a1-core-post-merge` from `main` `6c60de3`. One local checkpoint: `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED` / `AGENT_CREDENTIAL_REQUIRED`. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Summary]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]]. Appended: task note, Project_Status, Backlog, Decision_Log, Agent_Run_Log.
+
+## 2026-12-16 — DPT-PLAN-011 A1-core S4: S3 reconciliation published as Draft PR #42
+
+Docs only. Pushed exactly `ebab200a2ed59581c634d8ea97b545318392b678` (non-forced, new branch `docs/dpt-plan-011-a1-core-post-merge`) and created Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) to `main`, under a fresh one-time Owner exception (account `kraveerachat`). The exception expired after those two operations. Verified on GitHub: OPEN, Draft, head `ebab200a2ed59581c634d8ea97b545318392b678`, base `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 10 files, +408 / −0, MERGEABLE / CLEAN, 0 check runs and 0 commit statuses (no CI result), auto-merge off, no review decision. Not marked Ready; not merged.
+
+These S4 records are a local commit on top of `ebab200`: `LOCAL_ONLY` / `NOT_PUSHED`. Their publication needs separate authorization. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Summary]].

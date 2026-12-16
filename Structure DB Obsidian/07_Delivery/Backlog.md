@@ -532,3 +532,11 @@ Supersedes the A1-core row of the 2026-12-16 Ready-for-Review section for PR sta
 | IMP-APP-01 | IMPLEMENTATION | none | `feat/p30-u03-disposable-principal` | `31fe9ab`; rebase needed | S7 author work; verdict BLOCKED; Scope A integration now possible but not authorized | Independent review; authorized Scope A integration |
 
 Handoff: [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]].
+
+## 2026-12-16 — PR Workstream Index update: S3 reconciliation published (A1-core S4)
+
+Supersedes the "A1-core S3 reconciliation" row of the preceding section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | head `ebab200`, 10 files, MERGEABLE / CLEAN, 0 checks; S4 records local on top | Owner review (and independent review if required); publication of the S4 records; Owner merge |

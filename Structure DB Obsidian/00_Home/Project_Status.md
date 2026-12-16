@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-16 — DPT-PLAN-011 A1-core S4: post-merge records in Draft PR #42
+
+Supersedes the publication and next-action statements for the reconciliation in the entry below, which stays as history.
+
+- **Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42)** (docs only): head `ebab200`, base `main` `6c60de3`, 10 files, +408 / −0, MERGEABLE / CLEAN, 0 checks. Published under a fresh one-time exception (`kraveerachat`), now expired. Not independently reviewed; not merged.
+- **Unchanged:** `main` `6c60de3`; the effective A1-core scope; every gate listed below.
+- **Next:** Owner review of PR #42; separate authorization to publish the S4 records; then the W-R7 planning session ([[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]]).
+
+[[2026-12-16_DPT-PLAN-011_A1_Core_S4_Report]]
+
 ## 2026-12-16 — Current truth after PR #41: A1-core effective; DPT-PLAN-011 A1-core S3 post-merge reconciliation
 
 Supersedes the Git, PR and next-action statements of the 2026-12-04 S11 entry below, which stays as history. Verified on GitHub on 2026-12-16.

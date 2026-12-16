@@ -657,3 +657,22 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | PR #41 final records review (private original) | S3 | `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef` | private |
 
 **Next action:** (1) Owner decision on publishing this checkpoint (fresh authorization or a §5.6 agent identity); (2) planning session for the W-R7 duplicate-removal route (handoff §3), then independent review of the W-R7 successor and of M6-PX, and Owner decisions on PB-1 and PB-3 (PB-2 under C-PROV); (3) IMP-APP-01 Scope A integration and independent review only when authorized.
+
+## Session 2026-12-16 (A1-core S4) — publication of the S3 reconciliation
+
+**Authority:** Owner instruction "DPT-PLAN-011 — A1-core S3 Publication Authorization": a fresh one-time §5.6 exception for `kraveerachat`, covering one non-forced push of exactly `ebab200a2ed59581c634d8ea97b545318392b678` and one Draft PR. **Agent:** Claude Code.
+
+**Preflight (no discrepancy):** HEAD `ebab200a2ed59581c634d8ea97b545318392b678`, parent and remote `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, worktree clean, 10 Markdown files +408 / −0, `git diff --check` clean, validator 57 (2 inherited + 55 targets already on `main`, 0 new) with 0 secrets, receipt `c739475b…` and merged normative files unchanged, identity `kraveerachat`.
+
+**Publication:** pushed to the new branch `docs/dpt-plan-011-a1-core-post-merge`; created Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42). Verified: OPEN, Draft, head `ebab200a2ed59581c634d8ea97b545318392b678`, base `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 10 files, +408 / −0, MERGEABLE / CLEAN, 0 check runs and 0 commit statuses (no CI result), auto-merge off, no review decision. The exception then expired. Not Ready, not reviewed, not merged.
+
+**Gates:** unchanged (see A1-core S3). **Git:** this section and the S4 records are a local commit on top of `ebab200`, `LOCAL_ONLY` / `NOT_PUSHED`; publication needs separate authorization.
+
+**Reports (A1-core S4):**
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Report]] | S4 | `bd642da3ded4e3cb88050c850ecda24d38636bc67e8e9e7bac094eac83f55528` | PUBLIC_SAFE |
+| [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Summary]] | S4 | `3467373d88c50e8b71def431ce947ee99654cb7a1e3704bb98f8db5ffd276907` | PUBLIC_SAFE |
+
+**Next action:** (1) Owner review of PR #42; (2) separate authorization to publish the S4 records; (3) the W-R7 planning session per [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]].
