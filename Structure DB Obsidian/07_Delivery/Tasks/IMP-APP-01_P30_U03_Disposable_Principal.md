@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-15
+updated: 2026-12-16
 requirements: []
 planning_pr: 39
 implementation_pr: null
@@ -522,6 +522,35 @@ Intended filenames were recorded privately before any edit, with errata 1 (the T
 #### Remaining / next action
 See Handoff (S7).
 
+### Session S8 — post-A1-core integration, conformance and successor images (2026-12-16) — COMPLETE (as a session; verdict BLOCKED)
+
+**Instruction:** the Owner's "Integrated Development Continuation: Post-PR42" (chat, 2026-12-16), topic B, mode INTEGRATED_DEVELOPMENT. Class **A** (continuation; same branch, no PR).
+- **Authorized:** local Git, Obsidian, disposable tests and images, private evidence, non-author review preparation.
+- **Not authorized:** push, PR, merge, live database or Keycloak, real users or credentials, production mutation, migrations 001–008, W-R7 or M6-PX semantics. Previous one-time publication exceptions have expired (`AGENT_CREDENTIAL_REQUIRED`).
+
+**Start:** branch head `11d5d96` (S7 records), clean. Remote `main` `6c60de3` = the PR #41 merge (A1-core **effective**). PR #42 OPEN, Draft, head `ebab200`.
+
+**Plan and expected evidence:** integrate `main`; A1-core conformance by targeted TDD (fix only genuine defects); completion matrix; successor images with parity, E-SUB-1, T29, static start-up, full disposable suite and T39; non-author review preparation. **Do not touch:** migrations 001–008, W-R7 and M6-PX semantics, T46 allowlist, other workstreams.
+
+**Work and evidence:** [[2026-12-16_IMP-APP-01_S8_Report]] (summary [[2026-12-16_IMP-APP-01_S8_Summary]]).
+- **B1 merge `cd7e980`:** log-only conflicts, both sides kept, 0 lines lost; no `service/` or `database/` change.
+- **B2 `e8a0452`:** new `test_a1_core_conformance.py` (9 tests); comment and docstring updates only in `app.py` and `test_error_envelope.py`. The implementation already conformed; **no behaviour defect**. RED: the first run had 6 subtest failures from a **test-input defect** (a body on a non-auth path correctly gives the structural 400), retained. GREEN 9 OK. Mutation controls M1–M3 each detected.
+- **B2 strengthening `b844061` (`b84406117c142d08c5e3937d23c47b40d8e8a595`), test file only:** fixes review findings R-02 to R-05. Recording spies prove that nothing is parsed before a 405 or a structural 400. The same malformed inputs are observed under the right method. Test-local literal oracles replace production values. Oversized aggregate headers and `content-encoding` are added. Mutation controls: the new tests kill 8 of 8 seeded mutants; the `e8a0452` tests kill 1 of 8.
+- **B3:** completion matrix (report §5). No defect; no implementable item outside the contract-blocked set.
+- **B4:** S8 pair from `e8a0452`: runtime `071c5b52…955a`, test `a4a54570…632d`. Parity 16 and 73 files. E-SUB-1 `9b9fd143…` and T29 `8de019ae…`, both byte-identical to S7. Static start-up 17 OK. Full suite `s8final`: 339 OK (skipped = 3), exit 0.
+- **B4 successor pair (s8b, from `b844061`):** runtime `91a42abf…f015`, test `087ec2be…79d3`. The runtime differs from S8 only by its build attestation: platform manifest, config and 11 layers are equal. Parity: 16 and 73 files. E-SUB-1 and T29 are byte-identical to S8. Static start-up 17 OK; A1-core 9 OK. Full suite `s8bfinal`: **339 OK (skipped = 3), exit 0**, 0 resources left. T39 running container: PASS (34 cases, no failure, no sensitive value, 0 left).
+- **Review:** OpenAI Codex (`gpt-5.6-sol`, read-only) reviewed `e8a0452` from an author-assembled bundle. Verdict **REJECT** on the proof, not on the implementation: R-01 MAJOR, R-02 MAJOR, R-03 MAJOR, R-04 MINOR, R-05 MINOR. R-02 to R-05 are fixed in `b844061`. R-01 (the A1-core header still says PROPOSED) gets no change, because the merged A1-core file may not be modified. Author-commissioned, non-author model; not an independent review, not B-2. `b844061` and s8b are unreviewed; see [[2026-12-16_IMP-APP-01_S8_Review_Handoff]].
+
+**Deviations:**
+- The first conformance run failed on a test-input defect; it is retained as evidence.
+- The review-driven strengthening added a second code checkpoint and a second image pair (s8b) in the same session.
+- No source behaviour was changed.
+
+**Environment:** only `dpt-u03-*` projects, containers and tags. At the end: 0 `dpt-u03` containers, networks or volumes; image tags are kept as evidence. No live database, credential, push, PR or merge.
+
+#### Remaining / next action
+See Handoff (S8).
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -559,14 +588,25 @@ See Handoff (S7).
 | [[2026-12-15_IMP-APP-01_S7_Summary]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE |
 | [[2026-12-15_IMP-APP-01_S7_Review_Handoff]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE (review not commissioned) |
 | [[2026-12-15_IMP-APP-01_S7_T46_Allowlist_Review_Package]] | S7 | recorded in the S7 records commit | PUBLIC_SAFE (review package; not an allowlist decision) |
+| [[2026-12-16_IMP-APP-01_S8_Report]] | S8 | recorded in the S8 records commit | PUBLIC_SAFE |
+| [[2026-12-16_IMP-APP-01_S8_Summary]] | S8 | recorded in the S8 records commit | PUBLIC_SAFE |
+| [[2026-12-16_IMP-APP-01_S8_Review_Handoff]] | S8 | recorded in the S8 records commit | PUBLIC_SAFE (review not commissioned) |
 
 ## Latest Git Checkpoint / SHA
 
-Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (`780f58a`) → **`82683c0`** (S6 code; `82683c05bb0c87edd9c89bb8db73ba483b588d88`) → **`7b8eb85`** (S6 test-only fix; `7b8eb851c5ed0c20722aa6e57aff88304a122d81`) → the S6 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3) → `8e7cf88` (W-R7 S6 status and Owner decision), not pushed. Separate A1-core branch `plan/p30-u03-a1-core`: `d21dcb8` (parent `31fe9ab`), not pushed. *(S7)* Then `1e28c09` (C1) → `3089b9c` (T15, T36, T39) → `17b5e33` (T11) → `d558839` (test fix; S7b image source) → `1cb9289` (T46 fixture) → the S7 records commit (see `git log`), not pushed. Amendment branch: `26de430` (A1 r4), not pushed. New M6-PX branch `plan/p30-u03-m6-prefix-exception`: `6d1ac80` (parent `31fe9ab`), not pushed. A1-core is now published as Draft PR #41 (head `d21dcb8`, not merged).
+Branch `feat/p30-u03-disposable-principal`: `0dde7f0` (task note) → `4707e2d` (primitive, H1, lock) → `3943488` (migration 009, broker, DB tests) → `debefcb` (activation tests) → the S1 records commit (`f4d4adc`, then `7c64ac6`) → `0459555` (S2 opening) → `c9b7045` (S2 code) → `934b821` (S2 records) → `23251d3` (S3 opening) → **`13716b9`** (S3 code; `13716b948ed267b36648f5acc31b799ca396ec29`) → the S3 records commit (`bd2ee78`) → `685bc5b` (S4 opening) → `ed35f19` → `1eae6b9` → **`d2a5adb`** (S4 code; `d2a5adb45eb7d82709cc56cc41b9ae677707ade5`) → the S4 records commit (`43357d4`) → **`92f0d56`** (S5 code; `92f0d5636fe3083606208b472b4e15a7a78f131a`) → the S5 records commit (`780f58a`) → **`82683c0`** (S6 code; `82683c05bb0c87edd9c89bb8db73ba483b588d88`) → **`7b8eb85`** (S6 test-only fix; `7b8eb851c5ed0c20722aa6e57aff88304a122d81`) → the S6 records commit (this note; see `git log`). Nothing is pushed. Separate amendment branch `plan/p30-u03-amendment-a1`: `080706f` (A1, parent `31fe9ab`) → `4d1da2e` (A1 r2) → `d73746f` (A1 r3) → `8e7cf88` (W-R7 S6 status and Owner decision), not pushed. Separate A1-core branch `plan/p30-u03-a1-core`: `d21dcb8` (parent `31fe9ab`), not pushed. *(S7)* Then `1e28c09` (C1) → `3089b9c` (T15, T36, T39) → `17b5e33` (T11) → `d558839` (test fix; S7b image source) → `1cb9289` (T46 fixture) → the S7 records commit (see `git log`), not pushed. Amendment branch: `26de430` (A1 r4), not pushed. New M6-PX branch `plan/p30-u03-m6-prefix-exception`: `6d1ac80` (parent `31fe9ab`), not pushed. A1-core is now published as Draft PR #41 (head `d21dcb8`, not merged). *(S8)* The Owner merged PR #41 on 2026-12-15 (`6c60de3`). Then `cd7e980` (merge of `main` `6c60de3`) → **`e8a0452`** (A1-core conformance; S8 image source; `e8a04529201ea45fa2a4898ce9e61802812234da`) → **`b844061`** (review-driven test strengthening; s8b image source; `b84406117c142d08c5e3937d23c47b40d8e8a595`) → the S8 records commit (see `git log`), not pushed. The W-R7 successor branch `plan/p30-u03-wr7-standalone` (r8 `bf7e9bc`, records `8539032`) and the M6-PX branch (`b6408ef` merge, `5f31489` r2, `16fae18` r3, records `d6cb227`) are recorded under DPT-PLAN-011.
 
 ## Handoff / Next Action
 
 ACCEPTANCE PENDING. No receipt has been written (one immutable receipt per task, written only at acceptance).
+
+*(S8, 2026-12-16; supersedes the S7 list below, which stays as history.)* Open items, in the shortest delivery order:
+
+1. **Review:** commission an independent review of `b844061` and the s8b image pair ([[2026-12-16_IMP-APP-01_S8_Review_Handoff]]). It is also the B-2 image-bound review.
+2. **Owner decisions:** OD-W7-3 to OD-W7-7 (W-R7 successor r8); M6-PX r3; the T46 allowlist disposition. C-PUBLIC-H stays BLOCKED until then.
+3. **After the W-R7 successor is effective:** T45, the amended T47 (62 rows) and the interrupted-R8 restart cases on this branch. **After M6-PX is effective:** NC-M6PX-1..20 and the raw M6 assertion.
+4. Then an implementation review and acceptance-image binding (B-2), and the single final receipt at acceptance.
+5. Publication: a publishing identity under `DEVELOPMENT_WORKFLOW.md` §5.6, or a fresh bounded Owner exception, for the Draft PRs.
 
 *(S7, 2026-12-15; supersedes the S6 list below, which stays as history.)* Open items, in the shortest delivery order:
 

@@ -1012,3 +1012,7 @@ Docs only. Pushed the independently reviewed head `d21dcb8809c99448b6864014f5799
 New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]].
 
 Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.
+
+## 2026-12-16 — IMP-APP-01 S8: post-A1-core integration, conformance and successor images
+
+Local only; verdict BLOCKED. Merged `main` `6c60de3` (`cd7e980`). A1-core conformance tests `e8a0452`; the implementation already conformed. A non-author model review (OpenAI Codex, author-assembled bundle; REJECT on the proof; not independent) led to test-only strengthening `b844061` (8 of 8 seeded mutants killed, against 1 of 8 before). s8b images from `b844061`: parity, E-SUB-1, T29, start-up, full suite 339 OK (skipped = 3) and T39 PASS. No B-2, B-3 or U03 acceptance is claimed. New: [[2026-12-16_IMP-APP-01_S8_Report]], [[2026-12-16_IMP-APP-01_S8_Summary]], [[2026-12-16_IMP-APP-01_S8_Review_Handoff]].
