@@ -610,3 +610,17 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | S6 split independent review (private original) | S2 | `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c` | private |
 
 **Next action:** (1) the Owner verifies PR #41; (2) separate authorization to publish this records commit; (3) Owner merge; (4) after the merge, rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1.
+
+## Session 2026-12-16 (W-R7 standalone) — successor amendment r5 to r8, model review rounds, review handoff
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic C, option (a). **Classification:** C (docs-only planning amendment; own branch `plan/p30-u03-wr7-standalone` from `main` `6c60de3`; PROPOSED).
+
+**Work:** [[Post_PR30_U03_Amendment_WR7_Standalone]] written and revised r5 `d745dce` → r6 `74bbe74` → r7 `92334c6` → r8 `bf7e9bc4d36d75fadf626f31b49dd3bfc147f2d4` (file SHA-256 `15db2f70f80c03d3cf6ca4064ddd5a969ad72dead881ea82aeeaf01134ad11ea`). P0–P8 and the A1 r3 §4.4/§4.5 mechanics copied exactly (four blocks re-verified after each revision); OD-W7-1 (a) and OD-W7-2 (i) kept; the A1-1, A1-3, AT-04-M1 and IDX-1 duplicates dropped; "not merged" wording corrected; P9 restated and marked conditional; PB-1 to PB-3 analysed without end-state substitution, without claiming C-PROV and without accepting risk.
+
+**Reviews:** three rounds by OpenAI Codex (`gpt-5.6-sol`, read-only) on author-assembled bundles: r5, r6 and r7 each **REJECT**; dispositions in the amendment §16. Author-commissioned, non-author model; not independent. r8 not model-reviewed; handoff for an independent human review: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+**Gates:** unchanged. W-R7 / A1-2 BLOCKED; PB-1 to PB-3 unresolved; C-PROV not authorized. **Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (W-R7 standalone):** [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `8d7dcd02903b0c32c511e62e3de8ea5d8bfc30360202e4fbba7c6af514eeeb1a`, summary `a46e5defb10b2fbc5eff5ecf3b845e9e5f9fb195c09e38e4b84afd9bc36bbee2`, handoff `de7bdaa4857276019f5ddbfbc59c29066a90f05c5706a0ef07e096905165ea98`).
+
+**Next action:** (1) Owner decisions OD-W7-3 to OD-W7-7; (2) authorization to publish this branch as one Draft Planning Amendment PR; (3) independent review at `bf7e9bc`.

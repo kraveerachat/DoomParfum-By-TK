@@ -940,3 +940,7 @@ Docs only. Pushed the independently reviewed head `d21dcb8809c99448b6864014f5799
 New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]].
 
 Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.
+
+## 2026-12-16 — DPT-PLAN-011 standalone W-R7 successor (r5 to r8)
+
+Docs only, local, PROPOSED. New [[Post_PR30_U03_Amendment_WR7_Standalone]] on `plan/p30-u03-wr7-standalone` (from `main` `6c60de3`), head r8 `bf7e9bc`. Three non-author model review rounds (OpenAI Codex, author-assembled bundles; each REJECT; not independent); r8 handed to independent human review. Gates unchanged (W-R7 BLOCKED; PB-1 to PB-3 open). New: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
