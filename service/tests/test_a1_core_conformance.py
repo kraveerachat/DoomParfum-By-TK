@@ -14,10 +14,12 @@ in the exact images, not here.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import re
 import unittest
 import urllib.parse
+from unittest import mock
 
 from service import app as appmod
 from service.principal import oidc as O
@@ -28,6 +30,12 @@ WRONG = ("GET", "POST", "HEAD", "OPTIONS", "PUT", "DELETE", "PATCH", "TRACE", "B
 REF = re.compile(r"^[A-Za-z0-9_-]{22}$")
 ERROR_HEADER_NAMES = [b"cache-control", b"referrer-policy", b"content-type", b"allow", b"content-length"]
 SUCCESS_HEADER_NAMES = [b"cache-control", b"referrer-policy", b"content-type", b"content-length"]
+# Test-local frozen literals (review R-03): written out here, not derived from production constants.
+INVALID = {"schema": "post30.error.v1", "code": "invalid_request", "message": "Invalid request"}
+UNAVAILABLE = {"schema": "post30.error.v1", "code": "unavailable", "message": "Unavailable"}
+SESSION_SET = re.compile(rb"^__Host-dpt-session=([^;\s]+); Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=28800$")
+CLEAR_SESSION = b"__Host-dpt-session=; Secure; HttpOnly; Path=/; SameSite=Strict; Max-Age=0"
+CLEAR_TXN = b"__Host-dpt-txn=; Secure; HttpOnly; Path=/; SameSite=Lax; Max-Age=0"
 
 
 async def _acall_counting(app, method, path, headers=(), query=b"", body=b""):
@@ -53,8 +61,33 @@ def call_counting(app, *a, **k):
 
 
 def _state(e):
+    """Transaction-side and authority-side state (review R-02: sessions, audit, leases, records, epochs ...)."""
+    a = e.authority
     return (dict(e.tx.rows), e.tx.admission.outstanding, e.tx.admission.failures, len(e.tx.records),
-            {k: r.state for k, r in e.tx.records.items()})
+            {k: r.state for k, r in e.tx.records.items()},
+            dict(a.sessions._by_verifier), list(a.audit._ring), a.audit.overflow, dict(a.bindings), dict(a.leases),
+            dict(a.records), dict(a.epochs), a.confirm_refusals, a.binding_epoch)
+
+
+@contextlib.contextmanager
+def operation_spies(e):
+    """Review R-02: observe the operation's own parsing and work directly. Each spy records its name and then
+    delegates, so the same spies show the work happening under the right method (positive control)."""
+    calls = []
+
+    def spy(name, real):
+        def wrapper(*a, **k):
+            calls.append(name)
+            return real(*a, **k)
+        return wrapper
+    with contextlib.ExitStack() as st:
+        st.enter_context(mock.patch.object(appmod, "_cookie", spy("cookie", appmod._cookie)))
+        st.enter_context(mock.patch.object(appmod, "_single", spy("single", appmod._single)))
+        st.enter_context(mock.patch.object(O, "parse_start_body", spy("parse_start_body", O.parse_start_body)))
+        st.enter_context(mock.patch.object(e.app, "_same_origin", spy("same_origin", e.app._same_origin)))
+        st.enter_context(mock.patch.object(e.tx, "start", spy("tx.start", e.tx.start)))
+        st.enter_context(mock.patch.object(e.tx, "callback", spy("tx.callback", e.tx.callback)))
+        yield calls
 
 
 class A1Core_AT04M1(unittest.TestCase):
@@ -76,14 +109,15 @@ class A1Core_AT04M1(unittest.TestCase):
                     self.assertEqual(R.hget(hdrs, b"content-length"), [str(len(body)).encode()])
                     obj = json.loads(body)
                     self.assertEqual(list(obj), ["schema", "code", "message", "request_ref"])
-                    self.assertEqual(R.no_ref(obj), R.FROZEN["invalid_request"])
+                    self.assertEqual(R.no_ref(obj), INVALID)
                     self.assertRegex(obj["request_ref"], REF)
                     self.assertLessEqual(len(body), 512)
                     refs.append(obj["request_ref"])
         self.assertEqual(len(refs), len(set(refs)))                                   # fresh per response
 
     def test_405_before_cookie_query_or_body_parsing(self):
-        """Inputs that the operation itself would refuse with 400 (or fail with 401) are not looked at."""
+        """Inputs that the operation itself would refuse with 400 (or fail with 401) are not looked at: no cookie,
+        header or body parser, origin check or transaction operation is called, and no state changes."""
         e = R.Env()
         txn, q = e.sign_in()
         before = _state(e)
@@ -98,34 +132,76 @@ class A1Core_AT04M1(unittest.TestCase):
                         hdrs = [(b"cookie", ck), (b"content-type", b"text/plain"),
                                 (b"content-length", str(len(body)).encode()), (b"origin", b"https://evil.test"),
                                 (b"sec-fetch-site", b"cross-site")]
-                        status, rh, rb, receives = call_counting(e.app, m, path, hdrs, query=bad_query, body=body)
+                        with operation_spies(e) as calls:
+                            status, rh, rb, receives = call_counting(e.app, m, path, hdrs, query=bad_query,
+                                                                     body=body)
+                        self.assertEqual(calls, [])                                   # nothing parsed or run
                         self.assertEqual((status, R.hget(rh, b"allow")), (405, [allowed]))
-                        self.assertEqual(R.no_ref(json.loads(rb)), R.FROZEN["invalid_request"])
+                        self.assertEqual(R.no_ref(json.loads(rb)), INVALID)
                         self.assertEqual(R.hget(rh, b"set-cookie"), [])
                         self.assertEqual(receives, 0)                                 # the body was never read
         self.assertEqual(_state(e), before)                                           # no lookup, record or budget
 
-    def test_same_inputs_with_the_right_method_are_parsed(self):
-        """Contrast: the start operation's own header checks run for POST (400) and not for a wrong method (405)."""
+    def test_same_inputs_with_the_right_method_are_parsed_and_refused(self):
+        """Review R-05 contrast: the very inputs that a wrong method ignores (405, nothing parsed) are parsed under
+        the right method and refused by the operation itself; the same spies observe that parsing. On start a
+        malformed cookie is `invalid_request` (400); on the callback an admitted callback whose cookies cannot be
+        parsed is the fixed failure T14 (401, U03 r7 AT-08), not 400."""
         e = R.Env()
-        for origin in (None, b"https://evil.test"):
-            with self.subTest(origin=origin):
-                self.assertEqual(e.start(origin=origin)[0], 400)
-                status, hdrs, _ = R.call(e.app, "GET", "/v1/auth/start/en", R.start_headers(origin=origin))
-                self.assertEqual((status, R.hget(hdrs, b"allow")), (405, [b"POST"]))
+        txn, _q = e.sign_in()
+        dup_txn = b"__Host-dpt-txn=" + txn.encode() + b"; __Host-dpt-txn=" + txn.encode()
+        bad_session = b"__Host-dpt-session=\xff\xfe"
+        ok_body = b"return=home&intent=sign_in"
+        auth_required = {"schema": "post30.error.v1", "code": "authentication_required"}
+        cases = []
+        for lang in ("en", "th"):
+            path = "/v1/auth/start/" + lang
+            for ck in (dup_txn, bad_session):
+                cases.append((path, "POST", R.start_headers(cookie=ck), b"", ok_body, ("parse_start_body", "cookie"),
+                              400, INVALID))
+            # a query on start is refused inline, first (no spied helper runs, and no later step does either)
+            cases.append((path, "POST", R.start_headers(), b"x=1", ok_body, (), 400, INVALID))
+            cases.append((path, "POST", R.start_headers(origin=b"https://evil.test"), b"", ok_body,
+                          ("same_origin",), 400, INVALID))
+            cases.append((path, "POST", R.start_headers(body=b"return=home&return=home"), b"",
+                          b"return=home&return=home", ("parse_start_body",), 400, INVALID))
+        q = b"code=c&state=s&iss=" + urllib.parse.quote(R.ISSUER, safe="").encode()
+        for ck in (dup_txn, bad_session):
+            cases.append(("/v1/auth/callback", "GET", [(b"cookie", ck)], q, b"", ("tx.callback", "cookie"),
+                          401, auth_required))
+        for path, m, hdrs, query, body, seen, code, envelope in cases:
+            with self.subTest(path=path, m=m, seen=seen, q=query, h=hdrs[-1]):
+                with operation_spies(e) as calls:
+                    status, rh, rb = R.call(e.app, m, path, hdrs, query=query, body=body)
+                for name in seen:
+                    self.assertIn(name, calls)
+                if not seen:
+                    self.assertNotIn("tx.start", calls)
+                self.assertEqual((status, R.hget(rh, b"allow")), (code, []))
+                obj = R.no_ref(json.loads(rb))
+                self.assertEqual({k: obj[k] for k in envelope}, envelope)
+                self.assertEqual(R.hget(rh, b"set-cookie"), [])
+                with operation_spies(e) as calls:                                   # same inputs, wrong method
+                    status, rh, _ = R.call(e.app, "PUT", path, hdrs, query=query, body=body)
+                self.assertEqual((status, calls), (405, []))
 
     def test_structural_refusal_stays_400_and_comes_first(self):
         e = R.Env()
         big_cookie = [(b"cookie", b"a=" + b"x" * (appmod.MAX_COOKIE + 1))]
         long_query = b"q=" + b"y" * appmod.MAX_TARGET
+        big_headers = [(b"x-pad-%d" % i, b"z" * 1000) for i in range(appmod.MAX_HEADERS // 1000 + 1)]  # R-04
+        structural = ((big_cookie, b""), ([], long_query), ([(b"transfer-encoding", b"chunked")], b""),
+                      (big_headers, b""), ([(b"content-encoding", b"gzip")], b""))
         for path, allowed in AUTH_OPS:
             wrong = "GET" if allowed == b"POST" else "POST"
-            for hdrs, query in ((big_cookie, b""), ([], long_query), ([(b"transfer-encoding", b"chunked")], b"")):
+            for hdrs, query in structural:
                 with self.subTest(path=path, h=hdrs[:1], q=len(query)):
-                    status, rh, rb = R.call(e.app, wrong, path, hdrs, query=query)
+                    with operation_spies(e) as calls:
+                        status, rh, rb = R.call(e.app, wrong, path, hdrs, query=query)
+                    self.assertEqual(calls, [])
                     self.assertEqual(status, 400)
                     self.assertEqual(R.hget(rh, b"allow"), [])
-                    self.assertEqual(R.no_ref(json.loads(rb)), R.FROZEN["invalid_request"])
+                    self.assertEqual(R.no_ref(json.loads(rb)), INVALID)
 
     def test_annex_applies_to_the_three_operations_only(self):
         e = R.Env()
@@ -135,7 +211,7 @@ class A1Core_AT04M1(unittest.TestCase):
                 status, hdrs, body = R.call(e.app, m, path, [])
                 self.assertEqual(status, 404)
                 self.assertEqual(R.hget(hdrs, b"allow"), [])
-                self.assertEqual(R.no_ref(json.loads(body)), R.FROZEN["unavailable"])
+                self.assertEqual(R.no_ref(json.loads(body)), UNAVAILABLE)
 
     def test_no_oidc_configuration_mounts_no_auth_operation(self):
         e = R.Env()
@@ -148,7 +224,7 @@ class A1Core_AT04M1(unittest.TestCase):
                     # Not an auth path here, so the U03 r7 §6 structural rule "no body" applies first: 400.
                     status, hdrs, body = R.call(plain, m, path, R.start_headers())
                     self.assertEqual((status, R.hget(hdrs, b"allow")), (400, []))
-                    self.assertEqual(R.no_ref(json.loads(body)), R.FROZEN["invalid_request"])
+                    self.assertEqual(R.no_ref(json.loads(body)), INVALID)
 
 
 class A1Core_SuccessBodies(unittest.TestCase):
@@ -178,7 +254,7 @@ class A1Core_SuccessBodies(unittest.TestCase):
         status, hdrs, body = R.call(e.app, "POST", "/v1/session/end",
                                     [(b"cookie", b"__Host-dpt-session=" + secret.encode()), (b"origin", R.ORIGIN.encode())])
         self.assertEqual((status, body), (200, b'{"schema":"post30.session.end.v1","ended":true}'))
-        self._success_headers(hdrs, body, [appmod.CLEAR_SESSION_COOKIE])
+        self._success_headers(hdrs, body, [CLEAR_SESSION])                          # exactly one, literal
         self.assertFalse(s.active)
 
     def test_signin_result_exact_for_every_return_and_lang(self):
@@ -199,14 +275,12 @@ class A1Core_SuccessBodies(unittest.TestCase):
                                 % (ret, lang)).encode()
                     self.assertEqual((status, body), (200, expected))
                     cookies = R.hget(hdrs, b"set-cookie")
-                    session = [c for c in cookies if c.startswith(b"__Host-dpt-session=")]
-                    self.assertEqual(len(session), 1)
-                    secret = R.cookie_value(session[0])[1]
-                    self.assertEqual(session[0].decode(), O.session_cookie(secret))     # Secure; HttpOnly; Path=/
-                    self.assertNotIn(b"domain", session[0].lower())
-                    for other in cookies:
-                        if other is not session[0]:
-                            self.assertEqual(other.decode(), O.clear_txn_cookie())      # only the txn clearing
+                    self.assertEqual(len(cookies), 2)                                 # exact count and order
+                    m = SESSION_SET.match(cookies[0])
+                    self.assertIsNotNone(m, cookies[0])                               # Secure; HttpOnly; Path=/
+                    self.assertEqual(cookies[1], CLEAR_TXN)                           # only the txn clearing
+                    secret = m.group(1).decode()
+                    self.assertNotIn(b"domain", cookies[0].lower())
                     self.assertNotIn(secret.encode(), body)
                     self.assertNotIn(txn.encode(), body)
                     self._success_headers(hdrs, body, cookies)
