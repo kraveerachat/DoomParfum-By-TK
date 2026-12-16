@@ -993,3 +993,22 @@ New records:
 Task note updated. Final S7b full suite: 330 run, OK, 3 skipped. Verdict BLOCKED. W-R7, T46 and C-PUBLIC-H BLOCKED.
 
 No push, PR, merge, install, live database, credential or settings action.
+## 2026-12-14 — DPT-PLAN-011 A1-core (standalone U03 amendment split, proposed)
+Docs only. New branch `plan/p30-u03-a1-core` from `main` `31fe9ab`, as authorized by the Owner in the IMP-APP-01 S6 instruction.
+
+New:
+- [[Post_PR30_U03_Amendment_A1_Core]]: A1-1 E-SUB-1, the A1-3 bodies and AT-04-M1 r3, each byte for byte from proposed A1 r3;
+- the additive [[Post_PR30_First_Readonly_Web_Slice_ADR_Annex_Index]] (IDX-1);
+- [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_PR_Description_Draft]] and [[2026-12-14_DPT-PLAN-011_Amendment_A1_Core_Review_Handoff]].
+
+Appended: the task-note section and a PR Workstream Index section in Backlog.
+
+Excluded: A1-2 / W-R7, T45, T47, the T46 allowlist, C-PROV, C-PUBLIC-H and U01 / G-IND. No accepted or frozen document is edited. No push, PR or merge.
+
+## 2026-12-15 — DPT-PLAN-011 A1-core published as Draft PR #41
+
+Docs only. Pushed the independently reviewed head `d21dcb8809c99448b6864014f5799801d72f27e5` to `plan/p30-u03-a1-core` and opened Draft PR #41 under a one-time Owner exception (account `kraveerachat`, expired).
+
+New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]].
+
+Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.

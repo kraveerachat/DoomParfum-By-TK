@@ -1345,3 +1345,14 @@ Start HEAD `780f58a`. Only `dpt-u03-*` resources were created, and all were remo
 | 2026-12-15 | IMP-APP-01 / S7 | Claude Code | NOT CREATED | NOT CREATED | `service/app.py`; tests (`test_s7_deadline_cutoff.py` new, `test_db_t15_sweep.py`, `t39_driver.py`, `test_db_s5_restart.py`, `support/t36_child.py`, `test_db_s6_t11_prefixes.py`, `test_oidc_proof.py`); T46 fixture (new); 5 records (new); task note, Change_Log, Agent_Run_Log | C1 RED/GREEN; `t11a` (failed, retained) and `t11b`; `t15-controls`; `t36a`; incident probes; final S7b pair: `s7bfinal` 330 OK, 3 skipped; parity; E-SUB-1; T29; static with lock; T39 PASS; T46 derivation on a fresh disposable server; validator replay; `git diff --check` | Session COMPLETE; verdict BLOCKED | see branch HEAD |
 
 Local only. No push, PR, merge, install, live database, credential or settings action. Author verification is not independent closure.
+## 2026-12-14 — DPT-PLAN-011 / A1-core (standalone split, raised by IMP-APP-01 S6)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | DPT-PLAN-011 / A1-core (IMP-APP-01 S6 Scope A) | Claude Code | NOT CREATED | NOT APPLICABLE | amendment A1-core (new), ADR annex index (new), PR description draft (new), review handoff (new), task note, Backlog, Change_Log, Agent_Run_Log | byte equivalence of the three excerpts against the A1 r3 blob `4d0b9336…92a2`; Git-blob SHA-256 of the five accepted inputs; forbidden-content scan; validator vs main baseline; `git diff --check` | PROPOSED; review PENDING | see branch HEAD |
+
+Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or settings action. The author cannot accept this amendment; author verification is not independent closure.
+
+## 2026-12-15 — DPT-PLAN-011 / A1-core S2 (publication)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | DPT-PLAN-011 / A1-core S2 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | NOT APPLICABLE | receipt (new), sanitized review record (new), S2 report and summary (new), task note, Backlog, Change_Log, Agent_Run_Log, Decision_Log, Agent_Tool_Registry | excerpt and frozen-input hashes equal at `d21dcb8`; `git diff --check` clean; validator 38 diagnostics, 0 secret candidates; PR verified via GitHub (OPEN, Draft, MERGEABLE / CLEAN, 0 check runs) | Published; awaiting Owner review | reviewed head `d21dcb8`; records commit LOCAL_ONLY |
