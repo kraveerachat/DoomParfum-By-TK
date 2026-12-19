@@ -268,7 +268,12 @@ The planned slice order is still P30-U03 → U05 → U06 → U07 (Backlog; Post-
 
 ## 10. Validator and privacy
 
-VALIDATOR_PENDING
+| Check | Result |
+|---|---|
+| Validator `database/validate_docs.py` (records working tree) | 41 errors. That is the unchanged branch baseline, with 0 new, 0 in the new files and 0 secret-pattern candidates. |
+| Privacy and secret scan (added lines, records against `4bee6a8`) | 0 hits (vault path, local paths, accounts, e-mail, tokens, scratch paths) |
+| `git diff --check` | clean (each commit) |
+| Private review file (input) | re-verified at the end of S9: 51,166 bytes, SHA-256 `7a59248d…cd7fb`, unchanged |
 
 ## 11. Private evidence (hashes; available through the Owner)
 
