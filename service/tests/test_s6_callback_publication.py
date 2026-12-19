@@ -78,7 +78,7 @@ class S6_PublicationBoundary(unittest.TestCase):
 
     def issued_session(self, e):
         rec = next(iter(e.tx.records.values()))
-        return rec, rec.session
+        return rec, e.issued.get(rec.session_id)
 
     def test_failed_response_start_send_revokes_the_issued_session(self):
         e = R.Env()
@@ -192,7 +192,7 @@ class S6_PublicationBoundary(unittest.TestCase):
                 raise OSError("reset")
         self.run_with_send(e, q2, txn2, send)
         recs = list(e.tx.records.values())
-        second = recs[-1].session
+        second = e.issued[recs[-1].session_id]
         OBS["unrelated"] = {"first_active": first[0].active, "second_active": second.active}
         self.assertTrue(first[0].active, OBS["unrelated"])
         self.assertFalse(second.active)

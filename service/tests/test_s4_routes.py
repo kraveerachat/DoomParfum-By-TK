@@ -190,7 +190,7 @@ class S4_CallbackOrdering(unittest.TestCase):
         sent = asyncio.run(acall_disconnect(e.app, "GET", "/v1/auth/callback", txn_cookie(txn), query=q))
         self.assertEqual(reached, [O.IN_EXCHANGE])
         self.assertEqual(rec.state, O.FAILED)               # the owner's T7 after cancellation
-        self.assertIsNone(rec.session)
+        self.assertIsNone(rec.session_id)
         self.assertEqual(len([s for s in e.authority.sessions.sessions_of_login(e.mgr.login) if s.active]), 0)
         self.assertEqual(e.tx.admission.failures, 1)        # AD-4 (iii) conversion still ran
         self.assertEqual(e.tx.admission.outstanding, 0)

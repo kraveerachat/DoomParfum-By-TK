@@ -13,7 +13,7 @@ from service.principal.clock import ManualClock
 from service.principal.errors import SafeError
 from service.principal.primitive import Authority
 from service.principal.proof import ProviderCache, ValidatedProof
-from service.tests.support.fakes import StubManager
+from service.tests.support.fakes import StubManager, track_issued
 from service.tests.support.oidc_issuer import ISSUER, SyntheticIssuer, provider_config
 
 NOW_S = 2_000_000_000
@@ -29,6 +29,7 @@ class Env:
     def __init__(self) -> None:
         self.clock = ManualClock(10_000_000)
         self.authority = Authority(self.clock)
+        self.issued = track_issued(self.authority)       # S11: test-only registry (identifier -> Session)
         self.mgr = StubManager()
         self.authority.register_binding(self.mgr)
         self.other = StubManager(login="dpta_bbbbbbbbbbbbbbbb", subject="synthetic-sub-2")
@@ -153,16 +154,17 @@ class Start_T0_T1_T2_T2a(unittest.TestCase):
         res = e.callback(ha, e.query(ra.location))
         self.assertEqual(res.row, "T5")
         done = e.rec(ha)
-        sess = done.session
+        sess = e.issued[done.session_id]
+        sid = done.session_id
         self.assertTrue(sess.active)
         rb, hb = e.start(txn=ha)                                    # missing case 1, live attempt absent
         self.assertEqual(rb.row, "T2a")
         self.assertFalse(sess.active)                               # the completed attempt's session revoked
-        self.assertEqual((done.state, done.session), (O.COMPLETED, sess))  # tombstone unchanged
+        self.assertEqual((done.state, done.session_id), (O.COMPLETED, sid))  # tombstone unchanged
         rc, hc = e.start(txn=ha)                                    # again: a live current attempt (B) exists
         self.assertEqual(rc.row, "T2a")
         self.assertEqual(e.rec(hb).state, O.SUPERSEDED)
-        self.assertEqual((done.state, done.session), (O.COMPLETED, sess))
+        self.assertEqual((done.state, done.session_id), (O.COMPLETED, sid))
         self.assertEqual(e.rec(hc).lineage, done.lineage)
         self.assertEqual(e.rec(hc).attempt_gen, 3)
 
@@ -182,10 +184,10 @@ class Callback_Rows(unittest.TestCase):
         self.assertEqual(clear, O.clear_txn_cookie())
         secret = cookie.split(";")[0].split("=", 1)[1]
         self.assertTrue(e.authority.session_status(secret))
-        sess = e.rec(h).session
+        sid = e.rec(h).session_id
         res2 = e.callback(h, q)                                     # replay after COMPLETED
         self.assertEqual((res2.row, res2.ok, res2.set_cookies), ("T9", False, ()))
-        self.assertEqual((e.rec(h).state, e.rec(h).session), (O.COMPLETED, sess))
+        self.assertEqual((e.rec(h).state, e.rec(h).session_id), (O.COMPLETED, sid))
 
     def test_T14_no_or_unknown_cookie(self):
         e = Env()

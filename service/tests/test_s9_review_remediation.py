@@ -365,7 +365,7 @@ class S9_F4_TerminalRetention(unittest.TestCase):
             self.assertEqual(getattr(rec, f), "", f)
         self.assertEqual((rec.config_version, rec.epoch_start, rec.owner), (0, 0, None))
         if not session_kept:
-            self.assertIsNone(rec.session)
+            self.assertIsNone(rec.session_id)
         self.assertIn(rec.state, O.TERMINAL)
         self.assertEqual(len(rec.verifier), 32)                                   # lookup key kept
         self.assertIsNotNone(rec.lineage)
@@ -400,7 +400,7 @@ class S9_F4_TerminalRetention(unittest.TestCase):
         out = e.callback(h, e.query(res.location))
         self.assertEqual((out.row, out.ok, out.return_route, out.lang), ("T5", True, "explore", "th"))
         self.assertMinimal(rec, session_kept=True)
-        self.assertTrue(rec.session.active)
+        self.assertTrue(e.authority.sessions.by_id(rec.session_id).active)   # S11: identifier only
         # T7 owner failure (token endpoint failure)
         e = TX.Env()
         res, h = e.start()
@@ -433,7 +433,7 @@ class S9_F4_TerminalRetention(unittest.TestCase):
         res, h = e.start()
         e.callback(h, e.query(res.location))
         rec = e.rec(h)
-        s = rec.session
+        s = e.issued[rec.session_id]                                               # S11: identifier only
         self.assertTrue(s.active)
         r2, _ = e.start(txn=h)
         self.assertEqual(r2.row, "T2a")
@@ -452,8 +452,8 @@ class S9_F4_TerminalRetention(unittest.TestCase):
             self.assertEqual(e.callback(h2, e.query(res.location)).row, "T5")
             e.tx.admission._starts._ts.clear()                                     # start rate is not under test
             h = h2
-        self.assertLessEqual(len(lineage.sessions), 1)
-        self.assertTrue(all(s.active for s in lineage.sessions))
+        self.assertLessEqual(len(lineage.session_ids), 1)                        # S11: identifiers only
+        self.assertTrue(all(e.authority.sessions.by_id(i) is not None for i in lineage.session_ids))
         self.assertLessEqual(len(e.tx.records), O.MAX_RECORDS)
 
 

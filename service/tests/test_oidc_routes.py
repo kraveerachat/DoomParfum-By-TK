@@ -20,7 +20,7 @@ from service.principal.admission import AuthAdmission
 from service.principal.clock import ManualClock, MonotonicClock
 from service.principal.primitive import Authority
 from service.principal.proof import ProviderCache
-from service.tests.support.fakes import StubManager
+from service.tests.support.fakes import StubManager, track_issued
 from service.tests.support.oidc_issuer import (CLIENT_ID, ISSUER, ORIGIN, REDIRECT, SECRET, HTTPSIssuer,
                                                SyntheticIssuer)
 from service.tests.support.pki import TestCA, write_temp
@@ -81,6 +81,7 @@ class Env:
     def __init__(self, clock=None) -> None:
         self.clock = clock or ManualClock(10_000_000)
         self.authority = Authority(self.clock)
+        self.issued = track_issued(self.authority)       # S11: test-only registry (identifier -> Session)
         self.mgr = StubManager()
         self.authority.register_binding(self.mgr)
         self.iss = SyntheticIssuer(wall_s=lambda: NOW_S)

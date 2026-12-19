@@ -9,7 +9,8 @@ Records: PENDING and IN_EXCHANGE are live; COMPLETED, FAILED, SUPERSEDED and EXP
 change (AT-20 (a)); a terminal record is a non-authorizing tombstone until creation + 300 s (AT-16). S9 (Post-PR42
 independent review, finding 4): the terminal transition is ONE step (`_terminal`) that also discards every live-only
 field (PKCE verifier, nonce, state, return route, intent, language, configuration version, binding epoch, owner);
-a tombstone keeps only its verifier, lineage, state, purge timing and the session a COMPLETED attempt issued. Rows of the
+a tombstone keeps only its verifier, lineage, state, purge timing and, for COMPLETED, the IDENTIFIER of the session it
+issued (S11, S10-BE-02: never the Session object; a lineage likewise keeps only identifiers). Rows of the
 AT-20 table are returned as strings ("T0" … "T14") for the deterministic tests; they never reach a response.
 """
 from __future__ import annotations
@@ -82,7 +83,7 @@ class Lineage:
     id: int
     generation: int = 0
     current: "TxnRecord | None" = None
-    sessions: list = field(default_factory=list)
+    session_ids: list = field(default_factory=list)   # S11: identifiers of sessions revocation may still need
     records: int = 0
 
 
@@ -103,7 +104,7 @@ class TxnRecord:
     epoch_start: int
     state: str = PENDING
     owner: object = None
-    session: object = None   # the Session a COMPLETED attempt issued (AT-16 tombstone)
+    session_id: str | None = None   # S11: identifier of the session a COMPLETED attempt issued (AT-16, AT-20 (d))
 
 
 @dataclass(frozen=True)
@@ -228,20 +229,21 @@ class AuthTransactions:
     def _terminal(rec: TxnRecord, state: str, session=None) -> None:
         """S9 (finding 4; AT-16, AT-20 (a)): ONE step. The record becomes terminal and, in the same step, keeps only
         terminal metadata: its verifier (lookup), lineage, state, creation time (purge timing) and, for COMPLETED,
-        the issued session (AT-11 (e) revocation on a restart). Every live-only field is discarded."""
+        the issued session's IDENTIFIER (AT-11 (e) revocation on a restart; S11, S10-BE-02: no Session reference).
+        Every live-only field is discarded."""
         rec.state = state
-        rec.session = session if state == COMPLETED else None
+        rec.session_id = session.sid if (state == COMPLETED and session is not None) else None
         rec.code_verifier = rec.nonce = rec.state_param = ""
         rec.return_route = rec.intent = rec.lang = ""
         rec.config_version = rec.epoch_start = 0
         rec.owner = None
 
-    @staticmethod
-    def _compact(lineage: Lineage) -> None:
+    def _compact(self, lineage: Lineage) -> None:
         """S9 (finding 4): drop ended sessions from the lineage. Only an active session can need revocation, so
         the lineage keeps every session revocation still requires, and its size stays bounded by the per-subject
-        session cap across any number of serial renewals."""
-        lineage.sessions = [s for s in lineage.sessions if s.active]
+        session cap across any number of serial renewals. S11 (S10-BE-02): identifiers only, resolved against the
+        current session authority."""
+        lineage.session_ids = [i for i in lineage.session_ids if self.authority.sessions.by_id(i) is not None]
 
     def _lookup(self, handle: str | None) -> TxnRecord | None:
         if not handle:
@@ -305,11 +307,13 @@ class AuthTransactions:
             cur = lineage.current
             if cur is not None and cur is not found and cur.state in LIVE:
                 self._terminal(cur, SUPERSEDED)
-            if found.state == COMPLETED and found.session is not None and found.session.active:
-                self.authority.revoke_session(found.session, "signin_restart")
+            issued = self.authority.sessions.by_id(found.session_id) if found.state == COMPLETED else None
+            if issued is not None:                                      # S11: resolved from the current authority
+                self.authority.revoke_session(issued, "signin_restart")
         if row in ("T2", "T2a"):
-            for s in lineage.sessions:                                  # AT-11 (e): any still-active lineage session
-                if s.active:
+            for sid in list(lineage.session_ids):                       # AT-11 (e): any still-active lineage session
+                s = self.authority.sessions.by_id(sid)
+                if s is not None:
                     self.authority.revoke_session(s, "signin_restart")
             self._compact(lineage)                                      # S9: ended sessions are not retained
         lineage.generation += 1
@@ -402,7 +406,7 @@ class AuthTransactions:
             ctl.issued = s                                                 # S5: same step as the issuance
         self._terminal(rec, COMPLETED, s)
         self._compact(rec.lineage)
-        rec.lineage.sessions.append(s)
+        rec.lineage.session_ids.append(s.sid)
         return self._row("T5"), secret, s
 
     def owner_fail(self, owned: Owned) -> str | None:

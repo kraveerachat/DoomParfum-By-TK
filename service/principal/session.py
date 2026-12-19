@@ -59,6 +59,9 @@ class Session:
     generation: int = 1
     active: bool = True
     end_reason: str = ""
+    # S11 (S10-BE-02; SUS-1 r8 AT-16, AT-20 (d)): opaque, non-authorizing issued-session identifier (random, unrelated
+    # to the secret or its verifier). Attempt tombstones and lineages hold only this, never the Session itself.
+    sid: str = field(default_factory=lambda: secrets.token_hex(16), repr=False)
 
     def live_at(self, now: int) -> bool:
         """Active and strictly before both expiries."""
@@ -69,6 +72,7 @@ class SessionStore:
     def __init__(self, clock) -> None:
         self._clock = clock
         self._by_verifier: dict[bytes, Session] = {}
+        self._by_sid: dict[str, Session] = {}       # S11: live sessions by issued-session identifier
         # S9 (Post-PR42 independent review, finding 3; U03 r7 §5C PH-8, PH-10): called synchronously, in the step
         # that ends a session by expiry, so that step is the one that observes the expiry for its publication
         # records (EXPIRED) as well. Never called for an end by revocation.
@@ -97,7 +101,16 @@ class SessionStore:
         s = Session(verifier, snapshot.login, key, snapshot.actor_ref, now, min(now + IDLE_MS, absolute), absolute,
                     snapshot.record_version, snapshot.binding_version, snapshot.credential_generation)
         self._by_verifier[verifier] = s
+        self._by_sid[s.sid] = s
         return secret_text, s
+
+    def by_id(self, sid) -> Session | None:
+        """S11 (S10-BE-02): resolve an issued-session identifier against the current authority: the Session only while
+        it is still active in this store, otherwise None (an ended session is never resolvable again)."""
+        if type(sid) is not str:
+            return None
+        s = self._by_sid.get(sid)
+        return s if s is not None and s.active else None
 
     def lookup(self, secret_text: str, now: int) -> Session | None:
         verifier = verifier_of(secret_text)
@@ -132,6 +145,7 @@ class SessionStore:
         s.end_reason = reason
         s.generation += 1
         self._by_verifier.pop(s.verifier, None)
+        self._by_sid.pop(s.sid, None)
         if reason == "expired" and self.on_expired is not None:
             self.on_expired(s)
 

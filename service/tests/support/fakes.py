@@ -62,3 +62,19 @@ class StubManager:
 
     def disable(self, reason):
         self.state = "DISABLED"
+
+
+def track_issued(authority) -> dict:
+    """S11 (S10-BE-02), test support only: record every Session issued by `authority`'s store, keyed by its
+    issued-session identifier. Production tombstones and lineages hold identifiers only, so a test that inspects a
+    session after it has ended resolves it through this registry, never through a production reference."""
+    store = authority.sessions
+    issued: dict = {}
+    orig = store.issue
+
+    def issue(*a, **kw):
+        secret, s = orig(*a, **kw)
+        issued[s.sid] = s
+        return secret, s
+    store.issue = issue
+    return issued

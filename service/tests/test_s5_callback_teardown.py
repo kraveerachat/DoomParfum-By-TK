@@ -100,7 +100,7 @@ class S5_CallbackTeardown(unittest.TestCase):
         self.assertEqual(alive, [], OBS["pending"])                         # child and watcher drained
         self.assertEqual(events, ["exchange_started", "exchange_cancelled"])
         self.assertEqual(rec.state, O.FAILED)                               # owner failure in the child
-        self.assertIsNone(rec.session)
+        self.assertIsNone(rec.session_id)
         self.assertEqual(active_sessions(e), [])
         self.assertEqual((e.tx.admission.failures, e.tx.admission.outstanding), (1, 0))  # AD-4 (iii) once
         self.assertEqual(e.tx.rows.get("T7"), 1)
@@ -145,7 +145,7 @@ class S5_CallbackTeardown(unittest.TestCase):
         self.assertEqual(issue.call_count, 0, OBS["late"])                  # no session state was issued
         self.assertIsNone(e.tx.rows.get("T5"), OBS["late"])
         self.assertEqual(rec.state, O.FAILED)
-        self.assertIsNone(rec.session)
+        self.assertIsNone(rec.session_id)
         self.assertEqual(active_sessions(e), [])
         self.assertEqual((e.tx.admission.failures, e.tx.admission.outstanding), (1, 0))
         self.assertEqual(sent, [])
@@ -179,7 +179,7 @@ class S5_CallbackTeardown(unittest.TestCase):
             return False, []
         with mock.patch.object(e.tx, "complete", complete_then_teardown):
             propagated, alive = asyncio.run(scenario())
-        s = rec.session
+        s = e.issued.get(rec.session_id)
         OBS["revoked"] = {"propagated": propagated, "sent": len(sent), "alive": len(alive), "record": rec.state,
                           "session_active": None if s is None else s.active,
                           "end_reason": None if s is None else s.end_reason,
