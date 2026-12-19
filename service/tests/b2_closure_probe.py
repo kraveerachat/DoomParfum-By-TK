@@ -261,6 +261,66 @@ SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, for
 
 IMPORT_FAILURES: list = []
 READ_FAILURES: list = []
+ATTRIBUTE_IMPORTS: list = []     # S10 round 2 (NB2-01): `from pkg import name` skips, reported and compared exactly
+SERVICE_ROOT = "/app/service"    # S10 round 2 (R2-01): the service's own runtime sources are scanned and gated too
+# Every `from pkg import name` of the service runtime files whose name is an attribute (not a submodule) of the
+# already-imported parent: reviewed exactly; an unreviewed or vanished entry is a probe failure.
+ATTRIBUTE_IMPORTS_REVIEWED = frozenset({
+    'authlib.oauth2.rfc7636.create_s256_code_challenge',
+    'dataclasses.dataclass',
+    'dataclasses.field',
+    'fastapi.FastAPI',
+    'fastapi.Request',
+    'joserfc.jwk.RSAKey',
+    'service.config.LIBPQ_VERSION_FLOOR',
+    'service.config.SEARCH_PATH',
+    'service.config.SERVER_VERSION_FLOOR',
+    'service.config.load_config_file',
+    'service.principal.activation.ActivationError',
+    'service.principal.activation.ActivationManager',
+    'service.principal.admission.AuthAdmission',
+    'service.principal.admission.ReadAdmission',
+    'service.principal.audit.AuditRing',
+    'service.principal.audit.Diagnostics',
+    'service.principal.audit.configure_framework_logging',
+    'service.principal.backchannel.BackChannel',
+    'service.principal.backchannel.BackChannelError',
+    'service.principal.backchannel.build_tls_context',
+    'service.principal.broker.Broker',
+    'service.principal.clock.MonotonicClock',
+    'service.principal.errors.MAX_ERROR_BYTES',
+    'service.principal.errors.STATUS',
+    'service.principal.errors.SafeError',
+    'service.principal.errors.error_body',
+    'service.principal.oidc.AuthTransactions',
+    'service.principal.oidc.CallbackControl',
+    'service.principal.oidc.REQUEST_DEADLINE_MS',
+    'service.principal.oidc.parse_start_body',
+    'service.principal.oidc.run_with_deadline',
+    'service.principal.primitive.Authority',
+    'service.principal.proof.FetchFailure',
+    'service.principal.proof.ProofError',
+    'service.principal.proof.ProviderCache',
+    'service.principal.proof.ProviderConfig',
+    'service.principal.proof.parse_token_response',
+    'service.principal.proof.validate_proof',
+    'service.principal.session.Session',
+    'service.principal.session.SessionStore',
+    'service.principal.session.verifier_of',
+    'service.principal.strict_json.StrictJSONError',
+    'service.principal.strict_json.check_closed',
+    'service.principal.strict_json.parse_strict',
+    'service.principal.strict_json.parse_timestamp',
+    'starlette.exceptions.HTTPException',
+    'starlette.responses.Response',
+})
+
+
+def service_files() -> list:
+    """The service runtime files (S10 round 2): app.py, config.py and principal/*.py under SERVICE_ROOT."""
+    import glob
+    return [os.path.join(SERVICE_ROOT, "app.py"), os.path.join(SERVICE_ROOT, "config.py"),
+            *sorted(glob.glob(os.path.join(SERVICE_ROOT, "principal", "*.py")))]
 # Allowed unclaimed site-packages files (exact): CPython's own placeholder, installed by the interpreter.
 UNCLAIMED_ALLOWED = {"README.txt"}
 
@@ -319,8 +379,7 @@ def runtime_imports() -> list:
     """Every absolute import statement (top level AND deferred inside functions) of the runtime files
     app.py, config.py and principal/*.py: the complete set the service code can import."""
     import ast
-    import glob
-    files = ["/app/service/app.py", "/app/service/config.py", *sorted(glob.glob("/app/service/principal/*.py"))]
+    files = service_files()
     mods = []
     for f in files:
         for node in ast.walk(ast.parse(_read(f))):
@@ -338,8 +397,10 @@ def runtime_closure() -> set:
     failed = []
     for name in runtime_imports():
         parent, _, attr = name.rpartition(".")
-        if parent and parent in sys.modules and hasattr(sys.modules[parent], attr):
-            continue        # `from pkg import attribute` that is not a submodule (S10, NB2-01: never a blanket skip)
+        if parent and parent in sys.modules and hasattr(sys.modules[parent], attr) \
+                and not isinstance(getattr(sys.modules[parent], attr), type(sys)):
+            ATTRIBUTE_IMPORTS.append(name)   # `from pkg import attribute`, not a submodule: reported, compared exactly
+            continue
         try:
             importlib.import_module(name)
         except Exception as exc:  # noqa: BLE001 - recorded, and a failure of the probe (S10, NB2-01)
@@ -481,7 +542,7 @@ def _callers(loaded_sources: dict, pattern: str, exclude: tuple) -> list:
 
 def gates(loaded_sources: dict, cfg) -> dict:
     """Machine-checked evidence for every `gated` class. Each value: {"ok": bool, "detail": ...}."""
-    app_src = _read("/app/service/app.py")
+    app_src = _read(os.path.join(SERVICE_ROOT, "app.py"))
     g = {}
     g["platform_linux"] = {"ok": sys.platform == "linux", "detail": sys.platform}
     c = _callers(loaded_sources, r"\bdictConfig\b|QueueHandler|QueueListener", ("logging/config.py", "logging/handlers.py",
@@ -564,11 +625,13 @@ def main() -> int:
     for p in sorted(loaded):
         if p.startswith(stdlib + os.sep) and p.endswith(".py") and "site-packages" not in p:
             sources[p] = ("stdlib", os.path.relpath(p, stdlib).replace("\\", "/"))
+    for f in service_files():                # S10 round 2 (R2-01): the service's own code, always scanned
+        sources[os.path.realpath(f)] = ("service", os.path.relpath(f, SERVICE_ROOT).replace("\\", "/"))
     seen: dict = {}
     gates_used: set = set()
     for p, (dist, rel) in sorted(sources.items(), key=lambda kv: kv[1]):
         for form, lineno, line, ctx, qual, sha in scan_text(p):
-            is_loaded = p in loaded
+            is_loaded = p in loaded or dist == "service"
             key = (dist, rel, form, qual)
             gate_name = None
             if ctx == "text":       # S10: derived from tokens, not asserted
@@ -610,7 +673,10 @@ def main() -> int:
             native[f"{dist}:{rel}"] = {"loaded": p in loaded, "process_symbols": bad}
             if bad:
                 failures.append(f"native:{dist}:{rel}:{bad}")     # no native classification exists
-    gate = gates({p: o for p, o in sources.items() if p in loaded}, cfg)
+    gate = gates({p: o for p, o in sources.items() if p in loaded or o[0] == "service"}, cfg)
+    attr = sorted(set(ATTRIBUTE_IMPORTS))
+    failures += [f"attribute_import_unreviewed:{n}" for n in attr if n not in ATTRIBUTE_IMPORTS_REVIEWED]
+    failures += [f"attribute_import_stale:{n}" for n in sorted(ATTRIBUTE_IMPORTS_REVIEWED - set(attr))]
     failures += [f"gate:{k}" for k, v in gate.items() if not v["ok"]]
     failures += [f"import:{x}" for x in IMPORT_FAILURES] + [f"read:{x}" for x in READ_FAILURES]
     failures += [f"gate_unknown:{g}" for g in sorted(gates_used - set(gate))]   # a cited gate must exist and pass
@@ -625,7 +691,9 @@ def main() -> int:
            "loaded_hits": [h for h in hits if h["loaded"]], "not_loaded_hits": [h for h in hits if not h["loaded"]],
            "native": native, "gates": gate, "site_table_size": len(SITES),
            "pinned_sites": sum(len(e[3]) for v in SITES.values() for e in v), "gates_cited": sorted(gates_used),
-           "stale_classifications": stale, "failures": failures, "ok": not failures}
+           "stale_classifications": stale, "attribute_imports": attr, "service_root": SERVICE_ROOT,
+           "service_files": [os.path.relpath(f, SERVICE_ROOT).replace("\\", "/") for f in service_files()],
+           "failures": failures, "ok": not failures}
     json.dump(doc, sys.stdout, indent=1, sort_keys=True)
     return 0 if not failures else 1
 

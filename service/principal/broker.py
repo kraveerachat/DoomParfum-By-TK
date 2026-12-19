@@ -147,6 +147,22 @@ def _before(deadline) -> None:
         raise _DeadlineReached()
 
 
+_ABANDONED: set = set()          # S10 round 2 (R2-1): work stopped being awaited and not yet ended on its own
+
+
+def abandoned_live() -> int:
+    """Number of abandoned tasks (cancelled and no longer awaited) that have not ended yet: observable, not reused."""
+    return len(_ABANDONED)
+
+
+def _abandon(task) -> None:
+    """Cancel a task that is no longer awaited, consume its outcome, and track it until it has ended (R2-1)."""
+    task.cancel()
+    _ABANDONED.add(task)
+    task.add_done_callback(_ABANDONED.discard)
+    task.add_done_callback(_retrieve)
+
+
 def _retrieve(task) -> None:
     """Done-callback for a task that is no longer awaited: consume its outcome (no 'never retrieved' warning)."""
     if not task.cancelled():
@@ -155,11 +171,15 @@ def _retrieve(task) -> None:
 
 async def _start_before(aw, deadline):
     """S10 (NEW-1): begin `aw` only in a step with now < D. A phase or operation that was scheduled before D but
-    whose first step falls at or after D never begins: its coroutine is closed unstarted."""
+    whose first step falls at or after D never begins: its coroutine is closed unstarted. S10 round 2: `aw` may be a
+    zero-argument factory, which is then invoked only in this step, after the check (so no part of the operation,
+    synchronous or not, runs unless now < D holds in the step that begins it)."""
     if deadline is not None and not _now_ms() < deadline:
         if asyncio.iscoroutine(aw):
             aw.close()
         raise _DeadlineReached()
+    if callable(aw):
+        aw = aw()
     return await aw
 
 
@@ -172,13 +192,11 @@ async def _within(aw, seconds: float):
     try:
         done, _ = await asyncio.wait({task}, timeout=max(0.0, seconds))
     except asyncio.CancelledError:
-        task.cancel()
-        task.add_done_callback(_retrieve)
+        _abandon(task)
         raise
     if task in done:
         return True, task.result()
-    task.cancel()
-    task.add_done_callback(_retrieve)
+    _abandon(task)
     return False, None
 
 
@@ -448,7 +466,7 @@ class Broker:
                 # creation); otherwise it is never invoked.
                 if not _now_ms() < deadline:
                     raise SafeError("temporarily_unavailable")
-                task = asyncio.ensure_future(_start_before(operation(conn), deadline))
+                task = asyncio.ensure_future(_start_before(lambda: operation(conn), deadline))
                 done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - _now_ms()) / 1000))
                 if task in done:
                     if not task.cancelled() and isinstance(task.exception(), _DeadlineReached):

@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -201,7 +202,9 @@ def _image_id(ref: str) -> str:
 
 def _provenance_bound(p: dict) -> bool:
     """S10: both image ids resolved, and the inspected service container runs exactly the runtime image id."""
-    return (bool(p.get("runtime_image_id")) and bool(p.get("test_image_id"))
+    return (bool(re.match(r"^sha256:[0-9a-f]{64}$", p.get("runtime_image_id") or ""))
+            and bool(re.match(r"^sha256:[0-9a-f]{64}$", p.get("test_image_id") or ""))
+            and p.get("containers_started_by_id") is True
             and p.get("service_container_image_id") == p["runtime_image_id"])
 
 
@@ -212,6 +215,9 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
     # S10 (Codex S10 IMP review NEW-3, applied to phase 1 too): the result names the immutable image ids it ran
     rec["provenance"] = {"runtime_image_ref": runtime_image, "test_image_ref": test_image,
                          "runtime_image_id": _image_id(runtime_image), "test_image_id": _image_id(test_image)}
+    runtime_image = rec["provenance"]["runtime_image_id"]   # S10 round 2 (R2-4): every container starts by id
+    test_image = rec["provenance"]["test_image_id"]
+    rec["provenance"]["containers_started_by_id"] = True
     created = []
     try:
         sh("docker", "network", "create", "--internal", "--label", f"dpt.run={runid}", net); created.append(("network", net))

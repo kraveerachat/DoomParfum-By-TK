@@ -21,6 +21,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 import time
 
@@ -420,12 +422,30 @@ def blob_listing(root: str, subdirs=MOUNTED_SOURCE) -> list:
     return sorted(rows, key=lambda r: r.split("  ", 1)[1])
 
 
+_ROW = re.compile(r"^[0-9a-f]{40}  (database/migrations|service/provisioning)/[^\s].*$")
+_IMAGE_ID = re.compile(r"^sha256:[0-9a-f]{64}$")
+
+
+def expected_listing(repo: str, commit: str) -> list:
+    """S10 round 2 (R2-3): the independent expectation: `git ls-tree` of the declared commit for the mounted subtrees,
+    in the same '<blob>  <path>' form, sorted by path."""
+    out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--format=%(objectname)  %(path)", commit, "--",
+                          *MOUNTED_SOURCE], capture_output=True, text=True, check=True).stdout
+    return sorted((ln for ln in out.splitlines() if ln), key=lambda r: r.split("  ", 1)[1])
+
+
 def provenance_bound(p: dict) -> bool:
-    """S10 (NEW-3): the result names both images by their immutable ids, the running service container uses the
-    named runtime image, and the mounted-source listing is present and matches its recorded hash."""
+    """S10 (NEW-3; round 2 R2-3/R2-4): both images are named by well-formed immutable ids and every container of the
+    run was started by those ids; the running service container uses the runtime image; every mounted-source row is
+    a well-formed blob row of a mounted subtree; and the listing equals the expectation taken from `git ls-tree` of
+    the declared commit (not a hash of itself). Anything missing fails."""
     rows = p.get("mounted_source_blobs") or []
-    return bool(p.get("runtime_image_id") and p.get("test_image_id") and rows
+    exp = p.get("expected_source_blobs") or []
+    return bool(_IMAGE_ID.match(p.get("runtime_image_id") or "") and _IMAGE_ID.match(p.get("test_image_id") or "")
                 and p.get("service_container_image_id") == p.get("runtime_image_id")
+                and p.get("containers_started_by_id") is True
+                and rows and all(_ROW.match(r) for r in rows)
+                and p.get("expected_commit") and exp and rows == exp
                 and p.get("mounted_source_listing_sha256")
                 == hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest())
 
@@ -434,7 +454,7 @@ def image_id(ref: str) -> str:
     return sh("docker", "image", "inspect", "--format", "{{.Id}}", ref).stdout.strip()
 
 
-def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src_dir: str) -> int:
+def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src_dir: str, commit: str = "") -> int:
     p = f"dpt-u03-{runid}-t39s"
     net, v_pki, v_cfg, v_act, v_idp = f"{p}-net", f"{p}-pki", f"{p}-cfg", f"{p}-act", f"{p}-idp"
     db, idp, svc = f"{p}-db", f"{p}-idp", f"{p}-svc"
@@ -446,11 +466,17 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
     created = []
     src = os.path.abspath(src_dir)
     rows = blob_listing(src)
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     rec["provenance"] = {                       # S10 (NEW-3): exact images and mounted source of this run
         "runtime_image_ref": runtime_image, "runtime_image_id": image_id(runtime_image),
         "test_image_ref": test_image, "test_image_id": image_id(test_image), "db_image": DB_IMAGE,
         "mounted_source_blobs": rows,
-        "mounted_source_listing_sha256": hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest()}
+        "mounted_source_listing_sha256": hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest(),
+        "expected_commit": commit,              # S10 round 2 (R2-3): independent expectation from git ls-tree
+        "expected_source_blobs": expected_listing(repo, commit) if commit else []}
+    runtime_image = rec["provenance"]["runtime_image_id"]   # R2-4: every container below starts by immutable id
+    test_image = rec["provenance"]["test_image_id"]
+    rec["provenance"]["containers_started_by_id"] = True
     try:
         sh("docker", "network", "create", "--internal", "--subnet", subnet, "--label", f"dpt.run={runid}", net)
         created.append(("network", net))
@@ -606,4 +632,4 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:6]))
+    sys.exit(main(*sys.argv[1:7]))

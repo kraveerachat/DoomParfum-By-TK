@@ -32,7 +32,11 @@ from service.tests.test_s9_review_remediation import _SNAP, _broker, _Clock, _Fa
 class S10_NEW1_OperationStartsOnlyBeforeD(unittest.TestCase):
     def test_operation_created_before_D_whose_first_step_is_at_D_never_runs(self):
         """RED at 4bee6a8: the operation body ran although its first step came at D (the result was then rejected
-        as late, but the operation had already been invoked against the database connection)."""
+        as late, but the operation had already been invoked against the database connection).
+        S10 round 2: the operation factory is now invoked only inside the guarded first step, after the now < D
+        check. Here the factory itself moves the clock to D, so the operation began (legitimately) before D, and its
+        result, available only at D, is rejected as late. The start rule for a task whose first step comes at D is
+        tested in test_s10_round2_remediation (scheduling model)."""
         clock = _Clock(1_000_000)
         D = clock.now + 1000
         conn = _FakeConn(clock, D, None)
@@ -52,11 +56,11 @@ class S10_NEW1_OperationStartsOnlyBeforeD(unittest.TestCase):
         with mock.patch.object(B, "_now_ms", clock), mock.patch.object(B.psycopg.AsyncConnection, "connect", connect):
             with self.assertRaises(SafeError):
                 asyncio.run(b.run(_SNAP, op, deadline_ms=D))
-        self.assertEqual(calls, [])                                           # never invoked
+        self.assertEqual(calls, [conn])                    # began in the guarded step (now < D)
         self.assertEqual(conn.close_calls, 1)
         self.assertIn(b.leases[-1].states[-1], (B.CLOSED, B.DISCARDED))
-        self.assertEqual(b.deadline_unstarted, 1)
-        self.assertEqual(b.late_rejected, 0)
+        self.assertEqual(b.deadline_unstarted, 0)
+        self.assertEqual(b.late_rejected, 1)                # never the late result
 
     def test_positive_control_operation_starting_before_D_runs(self):
         clock = _Clock(1_000_000)
@@ -252,10 +256,13 @@ class S10_NEW2_BoundedCancellation(unittest.TestCase):
 class S10_NEW3_T39Provenance(unittest.TestCase):
     def test_phase1_driver_provenance_gate(self):
         from service.tests import t39_driver as T39D
-        good = {"runtime_image_id": "sha256:aa", "test_image_id": "sha256:bb", "service_container_image_id": "sha256:aa"}
+        a, b = "sha256:" + "a" * 64, "sha256:" + "b" * 64          # S10 round 2: well-formed ids, started by id
+        good = {"runtime_image_id": a, "test_image_id": b, "service_container_image_id": a,
+                "containers_started_by_id": True}
         self.assertTrue(T39D._provenance_bound(good))
-        for k, v in (("service_container_image_id", "sha256:bb"), ("service_container_image_id", None),
-                     ("runtime_image_id", ""), ("test_image_id", "")):
+        for k, v in (("service_container_image_id", b), ("service_container_image_id", None),
+                     ("runtime_image_id", ""), ("test_image_id", ""), ("runtime_image_id", "sha256:aa"),
+                     ("containers_started_by_id", False)):
             with self.subTest(field=k, value=v):
                 self.assertFalse(T39D._provenance_bound(dict(good, **{k: v})))
 
@@ -279,10 +286,11 @@ class S10_NEW3_T39Provenance(unittest.TestCase):
                 T39S.blob_listing(root)
 
     def test_provenance_check_requires_the_running_container_to_use_the_named_runtime_image(self):
+        row = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  database/migrations/001.sql"   # S10 round 2 (R2-3)
         good = {"runtime_image_id": "sha256:" + "a" * 64, "test_image_id": "sha256:" + "b" * 64,
-                "service_container_image_id": "sha256:" + "a" * 64,
-                "mounted_source_blobs": ["x  database/migrations/001.sql"],
-                "mounted_source_listing_sha256": hashlib.sha256(b"x  database/migrations/001.sql\n").hexdigest()}
+                "service_container_image_id": "sha256:" + "a" * 64, "containers_started_by_id": True,
+                "mounted_source_blobs": [row], "expected_commit": "0" * 40, "expected_source_blobs": [row],
+                "mounted_source_listing_sha256": hashlib.sha256((row + "\n").encode()).hexdigest()}
         self.assertTrue(T39S.provenance_bound(good))
         for bad in ({**good, "service_container_image_id": "sha256:" + "c" * 64},
                     {**good, "runtime_image_id": ""}, {**good, "test_image_id": ""},

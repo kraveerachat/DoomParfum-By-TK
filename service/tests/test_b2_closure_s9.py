@@ -11,7 +11,9 @@ runner's."""
 from __future__ import annotations
 
 import json
+import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -219,6 +221,47 @@ class B2_ClosureScan(unittest.TestCase):
             workers, should_reload, log_config = 2, False, None
         self.assertFalse(m.gates({}, Cfg())["uvicorn_single_process"]["ok"])
 
+
+
+class B2_S10Round2_ServiceSourcesAndAttributeImports(unittest.TestCase):
+    """S10 round 2 (R2-01, NB2-01): end-to-end main() controls on a copy of the service tree. RED at 6bf55a6: the
+    service's own files were never scanned or gated, and attribute-import skips were neither reported nor pinned."""
+
+    @classmethod
+    def setUpClass(cls):
+        if not pathlib.Path("/app/service/app.py").exists():
+            raise unittest.SkipTest("runs inside the service image only")
+        cls.tmp = tempfile.mkdtemp()
+        root = os.path.join(cls.tmp, "service")
+        shutil.copytree("/app/service", root, ignore=shutil.ignore_patterns("__pycache__", "tests"))
+        with open(os.path.join(root, "principal", "x_s10_mutant.py"), "w", encoding="utf-8") as fh:
+            fh.write("import subprocess\n\n\ndef spawn():\n    return subprocess.run([\"true\"])\n")
+        cls.doc = run_probe(f"m.SERVICE_ROOT = {root!r}\n"
+                            "m.ATTRIBUTE_IMPORTS_REVIEWED = (m.ATTRIBUTE_IMPORTS_REVIEWED - {'fastapi.FastAPI'})"
+                            " | {'fastapi.NotImported'}")
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(getattr(cls, "tmp", ""), ignore_errors=True)
+
+    def test_service_side_process_call_fails_closed(self):
+        f = self.doc["failures"]
+        self.assertTrue(any(x.startswith("unclassified:service:principal/x_s10_mutant.py:") for x in f), f)
+        self.assertIn("gate:no_process_api_callers", f)
+        self.assertNotEqual(self.doc["_rc"], 0)
+
+    def test_attribute_imports_are_compared_exactly(self):
+        f = self.doc["failures"]
+        self.assertIn("attribute_import_unreviewed:fastapi.FastAPI", f)
+        self.assertIn("attribute_import_stale:fastapi.NotImported", f)
+
+    def test_unmutated_service_files_are_scanned_and_attribute_list_is_pinned(self):
+        clean = B2_ClosureScan.doc if hasattr(B2_ClosureScan, "doc") else run_probe()
+        self.assertIn("app.py", clean["service_files"])
+        self.assertIn("principal/broker.py", clean["service_files"])
+        self.assertEqual(clean["service_root"], "/app/service")
+        self.assertEqual(clean["attribute_imports"], sorted(load_probe().ATTRIBUTE_IMPORTS_REVIEWED))
+        self.assertFalse([x for x in clean["failures"] if x.startswith("attribute_import")])
 
 if __name__ == "__main__":
     unittest.main()

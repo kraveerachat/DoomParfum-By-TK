@@ -132,14 +132,46 @@ _CREATE = re.compile(r"CREATE\s+(?P<orr>OR\s+REPLACE\s+)?(?P<kind>FUNCTION|PROCE
                      r"(?P<n>[a-z_0-9]+)\s*\((?P<params>[^)]*)\)", re.I)
 
 
+def _param_types(params: str) -> tuple:
+    """Argument types of a CREATE parameter list, as identity_args renders them (S10 round 2: signature-exact)."""
+    return tuple(a.split(" ", 1)[1] for a in identity_args(params).split(", ")) if params.strip() else ()
+
+
+def _target_sigs(fn_list: str) -> list:
+    """GRANT/REVOKE ... ON FUNCTION targets as (schema, name, (arg, ...)), arguments lower-cased (S10 round 2)."""
+    return [(m.group(1).lower(), m.group(2).lower(), tuple(a.lower() for a in _split_top(m.group(3))))
+            for m in re.finditer(r"([a-z_0-9]+)\.([a-z_0-9]+)\s*\(([^)]*)\)", fn_list, re.I)]
+
+
+def _matches(target: tuple, f: dict) -> bool:
+    """A target argument is a type, optionally preceded by a parameter name; matched against the routine's types."""
+    s, n, args = target
+    if (f["schema"], f["name"]) != (s, n) or len(args) != len(f["types"]):
+        return False
+    for a, t in zip(args, f["types"]):
+        cands = {_TYPE_ALIASES.get(a, a)}
+        if " " in a:
+            rest = a.split(" ", 1)[1]
+            cands.add(_TYPE_ALIASES.get(rest, rest))
+        if t not in cands:
+            return False
+    return True
+
+
 def project_routine_rows(upto: str) -> dict:
     """{identity: row} at prefix `upto` (sources only). Row = [identity, schema, kind, language, secdef,
     schema_usage, provenance]; only routines with EXECUTE for PUBLIC or the group are listed (the raw set)."""
+    srcs = [(path.name, path.read_text("utf-8").replace("\r\n", "\n")) for path in sorted(MIGRATIONS.glob("0*.sql"))]
+    return project_from_sources(srcs, upto)
+
+
+def project_from_sources(srcs: list, upto: str) -> dict:
+    """The projection of project_routine_rows over explicit (file name, LF text) sources (S10 round 2: testable)."""
     fns, usage = {}, {"public": {"public"}}
-    for path in sorted(MIGRATIONS.glob("0*.sql")):
-        if path.name[:3] > upto:
+    for name, text in srcs:
+        if name[:3] > upto:
             break
-        for code, _full in statements(path.read_text("utf-8").replace("\r\n", "\n")):
+        for code, _full in statements(text):
             m = _CREATE.match(code)
             if m:
                 s, n = m.group("s").lower(), m.group("n").lower()
@@ -155,7 +187,8 @@ def project_routine_rows(upto: str) -> dict:
                         raise AssertionError(f"duplicate CREATE without OR REPLACE: {ident}")
                     fns[ident].update(attrs)                # OR REPLACE: privileges kept, attributes replaced
                 else:
-                    fns[ident] = dict(attrs, schema=s, name=n, public=True, group=False)
+                    fns[ident] = dict(attrs, schema=s, name=n, types=_param_types(m.group("params")),
+                                      public=True, group=False)
                 continue
             for st in s9._STMT.finditer(code + ";"):
                 _apply_privilege(st, fns, usage)
@@ -165,6 +198,10 @@ def project_routine_rows(upto: str) -> dict:
             prov = sorted((["GROUP"] if f["group"] else []) + (s9.DEFAULT if f["public"] else []))
             rows[ident] = [ident, f["schema"], f["kind"], f["lang"], f["secdef"], bool(usage.get(f["schema"])), prov]
     return rows
+
+
+RUNNER_DDL = ("CREATE SCHEMA dpt_ops; CREATE TABLE dpt_ops.schema_migrations "
+              "(name text PRIMARY KEY, sha256 text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now());")
 
 
 def _apply_privilege(m, fns: dict, usage: dict) -> None:
@@ -177,14 +214,16 @@ def _apply_privilege(m, fns: dict, usage: dict) -> None:
                     f["group"] = f["group"] and GROUP not in who
     elif m.group("revfn") or m.group("grantfn"):
         grant = bool(m.group("grantfn"))
-        targets = set(s9._names(m.group("gl") if grant else m.group("rl")))
+        targets = _target_sigs(m.group("gl") if grant else m.group("rl"))
         who = s9._roles(m.group("gt") if grant else m.group("rff"))
-        for f in fns.values():
-            if (f["schema"], f["name"]) in targets:
-                if "public" in who:
-                    f["public"] = grant
-                if GROUP in who:
-                    f["group"] = grant
+        for t in targets:                       # S10 round 2 (S9-N1): exactly the named signature, never overloads
+            hit = [f for f in fns.values() if _matches(t, f)]
+            if len(hit) != 1:
+                raise AssertionError(f"privilege target {t} matches {len(hit)} routines (must be exactly one)")
+            if "public" in who:
+                hit[0]["public"] = grant
+            if GROUP in who:
+                hit[0]["group"] = grant
     elif m.group("usage"):
         for sch in s9._schemas(m.group("us")):
             usage.setdefault(sch, set()).update(r for r in s9._roles(m.group("ut")) if r in ("public", GROUP))
@@ -269,6 +308,18 @@ def retained_rows(exp: dict, inv: dict) -> dict:
     return {"expected": e, "expected_sha256": sha(e), "observed": o, "observed_sha256": sha(o)}
 
 
+def rebuild(r: dict) -> tuple:
+    """compare_full inputs from one serialized retained-rows entry (S10 round 2, R2-1)."""
+    e = r["expected"]
+    exp = {"project_routines": {row[0]: row for row in e["project_routines"]},
+           "project_types": {row[0]: (row, prov) for row, prov in e["project_types"]},
+           "builtin_routines": {k: v for k, v in e["builtin_routines"]},
+           "builtin_types": {tuple(k): v for k, v in e["builtin_types"]},
+           "languages": {row[0]: row for row in e["languages"]}}
+    inv = {k: [list(x) for x in r["observed"][k]] for k in ("routines", "types", "languages")}
+    return exp, inv
+
+
 # ---------------------------------------------------------------- static (no database)
 class T46_S10_SourceModel_Static(unittest.TestCase):
     def setUp(self):
@@ -302,6 +353,40 @@ class T46_S10_SourceModel_Static(unittest.TestCase):
         self.assertNotIn("dpt_guard.serialize_write()", project_routine_rows("009"))      # 007 revoked, never granted
         (row,) = project_routine_rows("009").values()
         self.assertEqual(row, ["dpt_guard.principal_id()", "dpt_guard", "f", "sql", True, True, ["GROUP"]])
+
+    def test_privilege_targets_are_signature_exact(self):
+        """S10 round 2 (S9-N1): granting one of two same-name overloads grants only that one. RED at 6bf55a6: the
+        name-only model (s9._names) granted both."""
+        src = [("001_x.sql",
+                "CREATE FUNCTION dpt_guard.f(a integer) RETURNS int LANGUAGE sql AS $$SELECT 1$$;\n"
+                "CREATE FUNCTION dpt_guard.f(a text) RETURNS int LANGUAGE sql AS $$SELECT 2$$;\n"
+                "REVOKE ALL ON ALL FUNCTIONS IN SCHEMA dpt_guard FROM PUBLIC;\n"
+                f"GRANT EXECUTE ON FUNCTION dpt_guard.f(integer) TO {GROUP};\n")]
+        rows = project_from_sources(src, "001")
+        self.assertEqual(sorted(rows), ["dpt_guard.f(a integer)"])
+        self.assertEqual(rows["dpt_guard.f(a integer)"][6], ["GROUP"])
+        self.assertEqual(len(s9._names("dpt_guard.f(integer)")), 1)           # the old model kept only the name
+        with self.assertRaises(AssertionError):                               # an unknown target fails closed
+            project_from_sources([(src[0][0], src[0][1] + f"GRANT EXECUTE ON FUNCTION dpt_guard.f(uuid) TO {GROUP};\n")],
+                                 "001")
+
+    def test_runner_source_is_bound(self):
+        """S10 round 2 (R2-2): the runner provenance claims database/local.py; its LF bytes must equal the fixture's
+        recorded hash, and the cited construct must be the DDL this oracle executes as the runner prefix."""
+        import ast
+        local = MIGRATIONS.parent / "local.py"
+        self.assertTrue(local.exists(), "database/local.py must be mounted (fail closed)")
+        fx = s9.load_fixture()
+        text = local.read_text("utf-8").replace("\r\n", "\n")
+        self.assertEqual(hashlib.sha256(text.encode()).hexdigest(), fx["membership_sources"]["database/local.py"])
+        lines = {src["line"] for _i, srcs in fx["project"]["types_in_schemas_without_usage"] for src in srcs
+                 if src["prefix"] == "runner"}
+        self.assertEqual(len(lines), 1)
+        (line,) = lines
+        consts = [n.value for n in ast.walk(ast.parse(text)) if isinstance(n, ast.Constant)
+                  and isinstance(n.value, str) and n.lineno == line]
+        norm = lambda q: " ".join(q.replace("IF NOT EXISTS ", "").split())
+        self.assertIn(norm(RUNNER_DDL), [norm(c) for c in consts])
 
     def test_runner_prefix(self):
         fx = s9.load_fixture()
@@ -390,8 +475,7 @@ class T46_S10_FullRowOracle(unittest.TestCase):
             c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(SCRATCH_DB)))
         try:
             with cls.cl.admin(SCRATCH_DB) as c:
-                c.execute("CREATE SCHEMA dpt_ops; CREATE TABLE dpt_ops.schema_migrations "
-                          "(name text PRIMARY KEY, sha256 text NOT NULL, applied_at timestamptz NOT NULL DEFAULT now());")
+                c.execute(RUNNER_DDL)
                 out["runner"] = s9.inventory(c, cls.L)
                 for path in sorted(MIGRATIONS.glob("0*.sql")):
                     if path.name.startswith("009"):
@@ -421,13 +505,29 @@ class T46_S10_FullRowOracle(unittest.TestCase):
                 self.assertEqual(self.diff[p], {}, f"prefix {p}: {canonical(self.diff[p])[:2000]}")
 
     def test_retained_rows_reproduce_the_comparison(self):
+        """S10 round 2 (R2-1): the comparison is rebuilt from the SERIALIZED artifact only (every section), equals
+        the in-run comparison, and the artifact's root hash is checked; omitting or altering any retained section
+        makes the rebuilt comparison non-empty."""
+        doc = json.loads(json.dumps({"schema": "dpt.t46.s10.prefix_rows.v1", "prefixes": self.rows,
+                                     "sha256": sha(self.rows)}))
+        self.assertEqual(sha(doc["prefixes"]), doc["sha256"])
         for p in PREFIXES:
             with self.subTest(prefix=p):
-                r = self.rows[p]
+                r = doc["prefixes"][p]
                 self.assertEqual(sha(r["expected"]), r["expected_sha256"])
                 self.assertEqual(sha(r["observed"]), r["observed_sha256"])
-                proj = [x for x in r["observed"]["routines"] if x[1] in s9.PROJECT_SCHEMAS]
-                self.assertEqual(sorted(proj), r["expected"]["project_routines"])
+                exp, inv = rebuild(r)
+                self.assertEqual(compare_full(exp, inv), {})
+                self.assertEqual(compare_full(exp, inv), self.diff[p])
+        r = doc["prefixes"]["009"]
+        for side, section in (("expected", "project_routines"), ("expected", "project_types"),
+                              ("expected", "builtin_routines"), ("expected", "builtin_types"),
+                              ("expected", "languages"), ("observed", "routines"), ("observed", "types"),
+                              ("observed", "languages")):
+            with self.subTest(omitted=f"{side}.{section}"):
+                cut = json.loads(json.dumps(r))
+                cut[side][section] = cut[side][section][1:]          # one retained row dropped
+                self.assertNotEqual(compare_full(*rebuild(cut)), {})
 
     def test_raw_and_reachable_at_005_006_009(self):
         raw = {p: [r for r in self.inv[p]["routines"] if r[1] in s9.PROJECT_SCHEMAS] for p in ("005", "006", "009")}
