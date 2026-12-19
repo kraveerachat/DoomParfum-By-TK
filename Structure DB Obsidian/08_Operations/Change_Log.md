@@ -955,3 +955,11 @@ Docs only, local, PROPOSED. r9 `81e3fa8` and `be09ecb` address the Post-PR42 con
 - PB-2 and PB-3 operational.
 
 W-R7 BLOCKED; A1-core and IDX-1 unchanged. New: [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r10 and r11 (S10)
+
+Docs only, local, PROPOSED. r10 `553ae97` and r11 `bb89973` address two author-commissioned non-author model review rounds (REJECT; not independent):
+- r10: walsender exclusion, the worker profile, WAL fields, IL-27..41 and the Owner matrix;
+- r11: P16 rewritten, the NC-W7-22 isolating fixture, the compare-and-set checks named in full in every acceptance mapping, and `wr7-exp5` inventoried.
+
+W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].

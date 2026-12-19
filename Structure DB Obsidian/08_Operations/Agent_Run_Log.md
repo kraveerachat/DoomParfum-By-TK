@@ -1315,3 +1315,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-19 | DPT-PLAN-011 / W-R7 r9 (S9) | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (r9); r9 report, review handoff and summary (new); task note, Change_Log, Agent_Run_Log (append) | design revision only (no experiment re-run); validator; privacy scan; `git diff --check` | PROPOSED r9; W-R7 BLOCKED | `81e3fa8`, `be09ecb`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r10 and r11 (S10)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r10 and r11 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (r10, r11); r10/r11 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 run `wr7-exp5` (author-run); byte-identity of §4.1/§6.3/§8.1; validator; privacy scan; `git diff --check` | PROPOSED r11; W-R7 BLOCKED | `553ae97`, `bb89973`; records commit follows |

@@ -649,3 +649,49 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Records (W-R7 r9):** [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
 
 **Next action:** OD-W7-6 (publication and the exact-SHA independent review at `be09ecb`), then OD-W7-3/4/5/7.
+
+## Session 2026-12-20 (W-R7 r10 and r11, S10): delta review rounds 1 and 2
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation", §5. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Reviews:** two author-commissioned non-author model rounds (OpenAI Codex, read-only, bundle-based). Both were REJECT, and neither is independent closure.
+- Round 1 on r9 (records `5bc80eb`): R9-N1..N6.
+- Round 2 on r10 `553ae97`: R2-01..04.
+
+**Work:**
+- r10 `553ae97f5d7bc2d80b6c46a188a4a653d66bcf5b`:
+  - E-attr/C-6b;
+  - E-wprof/C-13 (`max_worker_processes` = 0, run `wr7-exp5`);
+  - E-walcfg;
+  - IL-27..41 and NC-W7-17b/22/23;
+  - the precedence scope;
+  - the §15.1 Owner matrix.
+- r11 `bb899733a7d592436a5aee62a01d88e198f4e226`:
+  - P16 rewritten;
+  - NC-W7-22 isolating fixture IL-35 (c);
+  - the compare-and-set checks named in full in §6.14, §7, §8.3, §10.4 and §12 T45/T47;
+  - §10.5 `wr7-exp5` with its hash.
+- Final document Git LF SHA-256 `a093e8f8ae508c3fe57f9df88166426d4ad0d43dd192ac67ba466823c244d1b3`.
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical);
+- A1-core and IDX-1;
+- OD-W7-1 (a) and OD-W7-2 (i);
+- C-PROV.
+
+No backend implementation of W-R7.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- Independent review pending.
+- OD-W7-3 to OD-W7-7 open.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].
+
+**Next action:**
+1. Publication authorization.
+2. Independent review of r11 at `bb89973`.
+3. Owner decisions OD-W7-3 to OD-W7-7.
