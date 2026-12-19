@@ -1371,3 +1371,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | IMP-APP-01 / S10 | Claude Code | NOT APPLICABLE | NOT CREATED (local branch `feat/p30-u03-disposable-principal`) | `service/principal/broker.py`; tests and probes under `service/tests/`; `service/compose.yaml`; S10 report, summary, publication packet (new); task note, Change_Log, Agent_Run_Log (append) | Codex read-only bundle reviews, two rounds (REJECT; not independent); RED/GREEN; s10a and s10b full suites; T39 phases 1 and 2; fail-closed image checks; mutation 8/8; dependency variants; validator; privacy scan; `git diff --check` | U03 acceptance BLOCKED; LOCAL_ONLY | `2411024`, `6bf55a6`, `2aba025`; records commit follows |
+
+## 2026-12-20 — IMP-APP-01 / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | IMP-APP-01 / PUB-S10 publication | Claude Code | NOT APPLICABLE | Draft PR #43 (head `0239cfb`) | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |

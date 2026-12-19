@@ -772,3 +772,20 @@ B3 was re-verified on 2026-12-19. No pin changed, and the Owner pin decisions ar
 2. Independent delta review at `2aba025` with the `s10b` images, and of W-R7 r11 and M6-PX r6.
 3. Owner pin decisions (dependency matrix).
 4. The T46 disposition.
+
+### 2026-12-20 — IMP-APP-01: PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #43 created 2026-12-19T20:26:52Z (UTC) from `feat/p30-u03-disposable-principal` at `0239cfb80bb4d5286239f35545280e8f0c492c02` (new branch; 40 commits, 143 files, +160,178 / −0).
+
+Same operation: PR #42 updated to `e4d2d90`; Draft PR #44 (W-R7) at `bca729af`; Draft PR #45 (M6-PX) at `bca980ad`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** U03 acceptance BLOCKED; independent review not closed (S10 Codex rounds are not independent; round 2 all REJECT); B-2 not satisfied; T46 NOT PASSED; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+
+**Next action:**
+1. Qualified independent delta review of PR #43 at `2aba025`/`0239cfb` with the `s10b` images.
+2. Owner pin decisions and the T46 disposition.
+3. No later commit is pushed without a new authorization.

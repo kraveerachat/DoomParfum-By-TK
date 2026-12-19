@@ -1032,3 +1032,7 @@ Local, LOCAL_ONLY. Two rounds of author-commissioned non-author model review (Co
 - `2aba025`: round 2. Broker factory start and abandoned-task tracking; commit-bound T39 provenance; B-2 service-source scan and attribute pins; T46 artifact reproduction and runner binding.
 
 `s10b` images: fail-closed checks pass; full suite 452 OK (skipped 4), T39 phases 1 and 2 PASS, mutation 8/8. Dependency matrix with no pin change. U03 acceptance BLOCKED. New: [[2026-12-20_IMP-APP-01_S10_Report]], [[2026-12-20_IMP-APP-01_S10_Summary]], [[2026-12-20_S10_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01: PUB-S10 publication (records only)
+
+Draft PR #43 created 2026-12-19T20:26:52Z (UTC) from `feat/p30-u03-disposable-principal` at `0239cfb80bb4d5286239f35545280e8f0c492c02` (new branch; 40 commits, 143 files, +160,178 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. U03 acceptance BLOCKED; independent review not closed (S10 Codex rounds are not independent; round 2 all REJECT); B-2 not satisfied; T46 NOT PASSED; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
