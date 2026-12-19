@@ -89,10 +89,17 @@ class R2_Abandoned_Tracked_And_Drained(unittest.TestCase):
 
     def test_abandoned_setup_phase_is_tracked_disposed_and_drains_on_a_persistent_loop(self):
         """RED at 6bf55a6: no tracking of abandoned work (B.abandoned_live does not exist)."""
+        # S11 (S10-BE-01, changed expectation): S10 accepted a close of the connection while the abandoned phase was
+        # still running on it, the overlap the S10 independent review rejected. The corrected broker's terminal
+        # disposal cancels every live task on the connection again and closes only after they have ended. This
+        # fixture resists only the FIRST cancellation, so the disposal's cancellation ends it within the bound and the
+        # close follows it (no overlap). Work that resists every cancellation is quarantined instead; that is covered
+        # by service/tests/test_s11_broker_lifecycle.py (overlap detector, concurrent, repeated, persistent).
         async def scenario():
-            results = []
+            results, conns = [], []
             for _ in range(3):                      # repeated failures on one persistent loop
                 conn = _StubbornConn("set_local", self.LINGER)
+                conns.append(conn)
 
                 async def connect(**_kw):
                     return conn
@@ -106,19 +113,19 @@ class R2_Abandoned_Tracked_And_Drained(unittest.TestCase):
                     except SafeError as exc:
                         out = exc
                     results.append((time.monotonic() - t0, out, conn.close_calls, B.abandoned_live(),
-                                    b.leases[-1].states[-1]))
-            await asyncio.sleep(self.LINGER + 0.4)  # every abandoned task ends on its own within its linger
-            return results, B.abandoned_live()
-        results, left = asyncio.run(scenario())
-        for i, (elapsed, out, closes, live, state) in enumerate(results):
+                                    b.leases[-1].states[-1], b.cleanup_pending(), conn.lingered[:]))
+            await asyncio.sleep(self.LINGER + 0.4)
+            return results, B.abandoned_live(), [c.close_calls for c in conns]
+        results, left, closes_after = asyncio.run(scenario())
+        for i, (elapsed, out, closes, live, state, pending, lingered) in enumerate(results):
             with self.subTest(run=i):
                 self.assertIsInstance(out, SafeError)
                 self.assertLess(elapsed, self.BOUND)             # the request itself is bounded
-                self.assertEqual(closes, 1)                      # the connection was disposed, never reused
-                self.assertIn(state, (B.CLOSED, B.DISCARDED))
-                self.assertGreaterEqual(live, 1)                 # the lingering phase is tracked, not lost
-                self.assertLessEqual(live, i + 1)                # at most one per failed request
-        self.assertEqual(left, 0)                                # nothing abandoned survives its own linger
+                self.assertEqual(lingered, ["set_local"])        # the phase really resisted the first cancellation
+                self.assertEqual(live, 0)                        # the disposal's cancellation ended it before close
+                self.assertEqual((closes, state, pending), (1, B.CLOSED, 0))
+        self.assertEqual(left, 0)
+        self.assertEqual(closes_after, [1, 1, 1])                # never closed twice
 
     def test_positive_control_no_abandoned_work_on_a_normal_request(self):
         clock = _Clock(1_000_000)

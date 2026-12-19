@@ -42,6 +42,11 @@ STATEMENT_MS = 3000
 LOCK_MS = 1000
 IDLE_TX_MS = 2000
 REQUEST_DEADLINE_MS = 5000
+# S11 (S10-BE-01): while this many connections have a cleanup that is not yet proven (work on them resisted
+# cancellation past the acknowledgement bound, or a connection attempt completed late), new connections are refused
+# before any acquisition: the service fails closed instead of accumulating unproven backends (U03 r7 §5 "on any
+# uncertainty, discard"; retained fail-closed recovery direction).
+QUARANTINE_LIMIT = 4
 
 OPEN, CANCEL_REQUESTED, CANCEL_ACKED, CLOSED, DISCARDED = (
     "OPEN", "CANCEL_REQUESTED", "CANCEL_ACKED", "CLOSED", "DISCARDED")
@@ -183,12 +188,41 @@ async def _start_before(aw, deadline):
     return await aw
 
 
-async def _within(aw, seconds: float):
+class _ConnLife:
+    """S11 (S10-BE-01): the single owner of one physical connection's lifecycle. Every task that acts on the
+    connection (connection attempt, setup phases, the operation, the cancellation request, the close) is tracked here
+    until it has ended, so the terminal disposal can prove that nothing else is acting on the connection before it is
+    closed, and the broker can quarantine the connection while that is not yet proven."""
+
+    __slots__ = ("conn", "tasks", "disposed", "close_started", "reaper")
+
+    def __init__(self, conn=None) -> None:
+        self.conn = conn
+        self.tasks: set = set()
+        self.disposed = False
+        self.close_started = False
+        self.reaper = None
+
+    def track(self, task):
+        self.tasks.add(task)
+        task.add_done_callback(self.tasks.discard)
+        task.add_done_callback(_retrieve)
+        return task
+
+    def live(self) -> set:
+        return {t for t in self.tasks if not t.done()}
+
+
+async def _within(aw, seconds: float, life: _ConnLife | None = None):
     """S10 (NEW-2): await `aw` for at most `seconds`, never longer. asyncio.wait_for waits for a cancelled awaitable
     to finish, which a slow or cancellation-ignoring step can delay without bound; here the work is cancelled and
     left to end on its own (its outcome is consumed). Returns (True, result) or (False, None); an exception raised
-    by `aw` propagates. An external cancellation of the caller cancels the work the same way and propagates."""
+    by `aw` propagates. An external cancellation of the caller cancels the work the same way and propagates.
+    S11 (S10-BE-01): work that acts on a connection is tracked by that connection's owner `life`, so a cancelled
+    but still running step keeps the connection from being closed underneath it."""
     task = asyncio.ensure_future(aw)
+    if life is not None:
+        life.track(task)
     try:
         done, _ = await asyncio.wait({task}, timeout=max(0.0, seconds))
     except asyncio.CancelledError:
@@ -200,21 +234,10 @@ async def _within(aw, seconds: float):
     return False, None
 
 
-def _close_late(task) -> None:
-    """Done-callback for an abandoned connection attempt (S10, NEW-2): if it completed after all, close it, so
-    nothing half-open survives the bound."""
-    if task.cancelled() or task.exception() is not None:
-        return
-    try:
-        asyncio.ensure_future(task.result().close()).add_done_callback(_retrieve)
-    except RuntimeError:                               # the loop is gone: the process is ending
-        pass
-
-
-async def _phase(aw, deadline):
+async def _phase(aw, deadline, life: _ConnLife | None = None):
     """Await one setup phase for at most the time left before D, then accept its completion only before D. The
     phase begins only before D (S10, NEW-1) and the wait never outlasts D, also if the phase delays its
-    cancellation (S10, NEW-2)."""
+    cancellation (S10, NEW-2). S11: the phase task is tracked by the connection's owner (S10-BE-01)."""
     if deadline is None:
         return await aw
     remaining = (deadline - _now_ms()) / 1000
@@ -222,7 +245,7 @@ async def _phase(aw, deadline):
         if asyncio.iscoroutine(aw):
             aw.close()                                 # never started
         raise _DeadlineReached()
-    finished, result = await _within(_start_before(aw, deadline), remaining)
+    finished, result = await _within(_start_before(aw, deadline), remaining, life)
     if not finished:
         raise _DeadlineReached()
     _before(deadline)
@@ -241,6 +264,7 @@ class DbLease:
     lease_id: str | None = None
     backend_pid: int | None = None
     cancel_outcome: str | None = None   # how the operation ended after the cancel request (tests, operator)
+    life: _ConnLife | None = field(default=None, repr=False, compare=False)   # S11: the connection's owner
 
     def move(self, state: str) -> None:
         if self.state in (CLOSED, DISCARDED):
@@ -272,6 +296,13 @@ class Broker:
         self.late_rejected = 0    # operation results that reached the acceptance step at or after the deadline
         self.deadline_unstarted = 0   # operations created before D whose first step came at or after D (S10 NEW-1)
         self._running: dict = {}  # authority lease id -> the asyncio task running its database work
+        # S11 (S10-BE-01): connection owners whose cleanup is not yet proven (quarantined); bounded by the limit.
+        self.quarantine: set = set()
+        self.quarantine_limit = QUARANTINE_LIMIT
+
+    def cleanup_pending(self) -> int:
+        """Connections (or late connection attempts) whose cleanup is not yet proven: observable, fail-closed bound."""
+        return len(self.quarantine)
 
     # -- connection -------------------------------------------------------------------------------------
     def _conninfo(self, snap) -> dict:
@@ -289,18 +320,19 @@ class Broker:
         """A connection attempt that is abandoned (timeout or external cancellation) is cancelled and, if it
         completed anyway, its connection is closed: nothing half-open survives."""
         task.cancel()
-        # S10 (NEW-2): wait at most the acknowledgement bound, never for the cancellation itself; an attempt that
-        # still completes later has its connection closed then.
+        # S10 (NEW-2): wait at most the acknowledgement bound, never for the cancellation itself. S11 (S10-BE-01): an
+        # attempt that is still running is quarantined (tracked, counted against the fail-closed limit) and its
+        # connection, if it completes after all, is closed by the quarantine reaper, never by an untracked task.
+        life = _ConnLife()
+        life.track(task)
         done, _ = await asyncio.wait({task}, timeout=self.cancel_ack_ms / 1000)
         if task not in done:
-            task.add_done_callback(_close_late)
+            self._quarantine(life, connect_task=task)
             return
         conn = None if task.cancelled() or task.exception() is not None else task.result()
         if conn is not None:
-            try:
-                await _within(conn.close(), self.cancel_ack_ms / 1000)
-            except BaseException:  # noqa: BLE001
-                pass
+            life.conn = conn
+            await self._close(life)
 
     async def _acquire(self, snap):
         """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out, also when the
@@ -332,6 +364,8 @@ class Broker:
             raise SafeError("temporarily_unavailable")
         if not bootstrap and snap.state != "VERIFIED":
             raise SafeError("temporarily_unavailable")
+        if len(self.quarantine) >= self.quarantine_limit:
+            raise SafeError("temporarily_unavailable")    # S11: unproven cleanups reached the limit: fail closed
         try:
             conn = await self._acquire(snap)
         except asyncio.CancelledError:
@@ -339,6 +373,7 @@ class Broker:
         except Exception:  # noqa: BLE001 - any acquisition failure is the same fixed failure
             raise SafeError("temporarily_unavailable") from None
         lease = DbLease(snap.login)
+        lease.life = life = _ConnLife(conn)
         try:
             lease.backend_pid = conn.info.backend_pid
         except Exception:  # noqa: BLE001
@@ -350,9 +385,9 @@ class Broker:
             # S9 (finding 2): every setup phase gets only the time left before D, and its completion is accepted
             # only strictly before D. A phase that ends at or after D discards the connection (below) and refuses.
             _before(deadline)                          # an acquisition that completed at or after D
-            await _phase(conn.set_isolation_level(psycopg.IsolationLevel.READ_COMMITTED), deadline)
-            await _phase(conn.set_read_only(True), deadline)
-            await _phase(self._checks(conn, snap, bootstrap=bootstrap), deadline)
+            await _phase(conn.set_isolation_level(psycopg.IsolationLevel.READ_COMMITTED), deadline, life)
+            await _phase(conn.set_read_only(True), deadline, life)
+            await _phase(self._checks(conn, snap, bootstrap=bootstrap), deadline, life)
             if bootstrap:
                 await self._g1_startup(conn)
             if not bootstrap and snap.state != "VERIFIED":
@@ -454,7 +489,7 @@ class Broker:
                     raise SafeError("temporarily_unavailable")
                 stmt_ms = max(1, min(self.statement_ms, remaining))  # capped by the remaining deadline (D4)
                 try:
-                    await _phase(conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}"), deadline)
+                    await _phase(conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}"), deadline, db.life)
                 except asyncio.CancelledError:
                     raise
                 except Exception:  # noqa: BLE001 - a failed or late setup statement: fixed failure
@@ -467,6 +502,8 @@ class Broker:
                 if not _now_ms() < deadline:
                     raise SafeError("temporarily_unavailable")
                 task = asyncio.ensure_future(_start_before(lambda: operation(conn), deadline))
+                if db.life is not None:
+                    db.life.track(task)                    # S11: owned by the connection until it has ended
                 done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - _now_ms()) / 1000))
                 if task in done:
                     if not task.cancelled() and isinstance(task.exception(), _DeadlineReached):
@@ -519,7 +556,7 @@ class Broker:
         end = loop.time() + self.cancel_ack_ms / 1000
         try:
             # S10 (NEW-2): bounded by the acknowledgement bound even if the request delays its cancellation
-            await _within(conn.cancel_safe(timeout=self.cancel_ack_ms / 1000), self.cancel_ack_ms / 1000)
+            await _within(conn.cancel_safe(timeout=self.cancel_ack_ms / 1000), self.cancel_ack_ms / 1000, lease.life)
         except BaseException:  # noqa: BLE001 - the request itself failed or timed out
             pass
         remaining = end - loop.time()
@@ -538,20 +575,92 @@ class Broker:
             lease.move(CANCEL_ACKED)
             return
         lease.cancel_outcome = "unacknowledged" if not task.done() else "ended_after_bound"
-        task.cancel()                                      # stop awaiting it; the connection is discarded
+        # S11 (S10-BE-01): the task is NOT cancelled here; it is owned by the connection's lifecycle, and the one
+        # terminal disposal (discard) cancels and tracks every live task before anything touches the connection.
         lease.move(DISCARDED)
 
     async def discard(self, conn, lease: DbLease) -> None:
-        """Never reused: close (Terminate) within the bound. CLOSED only when the close completed and the
-        connection reports closed; on a timeout or error the object is dropped and the lease is DISCARDED."""
-        ok = False
+        """Never reused: the one terminal disposal of the connection (S11, S10-BE-01). Every task still acting on
+        the connection is cancelled and given the acknowledgement bound to end. If all have ended, the connection is
+        closed (Terminate) within the bound: CLOSED only when the close completed and the connection reports closed.
+        If any is still running, the connection is NOT closed underneath it: the lease is DISCARDED and the
+        connection quarantined until that work ends, then closed by the quarantine reaper. Bounded for the caller."""
+        life = lease.life
+        if life is None:
+            life = lease.life = _ConnLife(conn)
+        if life.disposed:
+            return
+        life.disposed = True
+        live = life.live()
+        for t in live:
+            t.cancel()
+        if live:
+            try:
+                await asyncio.wait(live, timeout=self.cancel_ack_ms / 1000)
+            except BaseException:  # noqa: BLE001 - the disposal itself is never interrupted halfway
+                pass
+        if life.live():
+            lease.move(DISCARDED)
+            self._quarantine(life)
+            return
+        ok = await self._close(life)
+        lease.move(CLOSED if ok else DISCARDED)
+
+    async def _close(self, life: _ConnLife) -> bool:
+        """Close the connection once, within the acknowledgement bound. A close that does not finish in time is
+        tracked by the owner and the connection is quarantined until it has ended."""
+        if life.close_started or life.conn is None:
+            return False
+        life.close_started = True
+        conn = life.conn
         try:
             # S10 (NEW-2): never longer than the bound, also if the close delays its cancellation
-            finished, _ = await _within(conn.close(), self.cancel_ack_ms / 1000)
+            finished, _ = await _within(conn.close(), self.cancel_ack_ms / 1000, life)
             ok = finished and bool(getattr(conn, "closed", False))
         except BaseException:  # noqa: BLE001
             ok = False
-        lease.move(CLOSED if ok else DISCARDED)
+        if life.live():
+            self._quarantine(life)
+        return ok
+
+    def _quarantine(self, life: _ConnLife, *, connect_task=None) -> None:
+        """Track a connection whose cleanup is not yet proven; a reaper closes it once its work has ended."""
+        if life in self.quarantine:
+            return
+        self.quarantine.add(life)
+        try:
+            life.reaper = asyncio.ensure_future(self._reap(life, connect_task))
+        except RuntimeError:                             # no running loop: the process is ending
+            self.quarantine.discard(life)
+
+    async def _reap(self, life: _ConnLife, connect_task) -> None:
+        """Wait (unbounded: every awaited task is tracked) until no task acts on the connection, then close it once.
+        Survives an external cancellation (event-loop shutdown) without closing under live work: it keeps waiting
+        and re-raises the cancellation afterwards."""
+        cancelled = False
+        try:
+            while live := life.live():
+                try:
+                    await asyncio.wait(live)
+                except asyncio.CancelledError:
+                    cancelled = True
+            if connect_task is not None and life.conn is None and not connect_task.cancelled() \
+                    and connect_task.exception() is None:
+                life.conn = connect_task.result()      # a late connection attempt completed after all
+            if life.conn is not None and not life.close_started:
+                try:
+                    await self._close(life)
+                except asyncio.CancelledError:
+                    cancelled = True
+                while live := life.live():
+                    try:
+                        await asyncio.wait(live)
+                    except asyncio.CancelledError:
+                        cancelled = True
+        finally:
+            self.quarantine.discard(life)
+        if cancelled:
+            raise asyncio.CancelledError()
 
     # -- bootstrap verification (§5A currency fence item 5) --------------------------------------------
     async def bootstrap_verify(self, manager) -> bool:
