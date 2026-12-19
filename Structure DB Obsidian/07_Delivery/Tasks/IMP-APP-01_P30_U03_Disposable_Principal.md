@@ -677,3 +677,47 @@ Then:
 - continue in later sessions on the same branch: the OIDC part, T36, T39 and the integrated rotation cases.
 
 No later roadmap unit is eligible: U04 needs U01 and U02; U05 and U08 need U04.
+
+## Session S9 (2026-12-19): independent review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation" (Topics A, B, E, G, H). **Classification:** B (defect and evidence remediation inside the accepted contracts; same task, branch and future PR).
+
+**Start:** `10e633e` (S8 records on `b844061`).
+
+**Input:** the Post-PR42 consolidated independent technical review, held privately and unchanged. Backend BLOCKED; B-2 and T46 INSUFFICIENT EVIDENCE.
+
+**Work:**
+- `54be518df114482fda6a95ddb5b4bed571cfcc04` fixes findings 1–5: AD-4 admission order, broker absolute deadline, PH-8/PH-10 on expiry, AT-16 terminal retention, exact M7 value. RED on `10e633e`: 14 failures, 3 errors. Also in this commit:
+  - S9 tests;
+  - the T46 per-prefix oracle and candidate;
+  - B-2 probes `b2_closure_probe.py` and `fips_probe.py`;
+  - T39 stack driver.
+- `4bee6a820b6cecc6c665e5bf2c812f45a0d780ac` (test-only): T39 driver fixes and log-oracle controls.
+
+**Final images `s9b`** (source `4bee6a8`, 92 files, 0 CR):
+- runtime `sha256:b5d8952476234c256d5a10957ca4216c2a68bf7918406a7a40a9cfd1874c89c0`;
+- test `sha256:0cbc6b577b6221cece5ee6197abfbe256b9d10e439ea06872b3150bb04c01cb9`;
+- the runtime platform manifest `bd559184…5e87483` is identical to `s9a` (`54be518`).
+
+**Evidence (s9b):**
+- full suite 406 OK, skipped = 3;
+- parity 16/16 runtime and 84/84 test;
+- E-SUB-1 and T29 unchanged and passing;
+- static start-up with the lock 17 OK; A1-core 9 OK; mutation 8/8;
+- FIPS `non_fips`; B-2 closure `ok`;
+- T39 phase 1 PASS and phase 2 PASS.
+
+B3 was re-verified on 2026-12-19. No pin changed, and the Owner pin decisions are raised in the report §6.4.
+
+**T46:** all prefixes equal the independent expectation, and 10/10 controls are detected. Candidate `t46_candidate_s9.json`, content SHA-256 `94da9411e65aba4d4e2c1b476410c9ebf06abcb5ecdab9a195c5c3a73bf94e33`. **Not accepted.**
+
+**Gates:** U03 acceptance BLOCKED. B-2 and B-3 not promoted. T46 and C-PUBLIC-H BLOCKED. W-R7 and raw M6 contract-blocked. U05–U07 not authorized. Migrations 001–008, the lock and the Dockerfile unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Records:** [[2026-12-19_IMP-APP-01_S9_Report]] (with the per-finding reconciliation and roadmap), [[2026-12-19_IMP-APP-01_S9_Review_Handoff]], [[2026-12-19_IMP-APP-01_S9_Summary]], [[2026-12-19_S9_Publication_Authorization_Packet]].
+
+**Next action:**
+1. Independent delta review at `4bee6a8` with the `s9b` images.
+2. Owner pin decisions.
+3. Decision PUB-S9 (publication).
