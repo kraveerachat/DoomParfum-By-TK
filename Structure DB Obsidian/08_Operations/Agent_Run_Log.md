@@ -1294,6 +1294,57 @@ Start HEAD `1988e17` (the S9 commit). No push, PR, install, database, container 
 
 Start HEAD `c2a9a80` (the S10 commit). No merge, auto-merge, install, database, container, credential or settings action. Receipt: [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]].
 
+## 2026-12-04 — IMP-APP-01 / S1 (P30-U03 disposable principal: B-1, B-2, B-3)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-04 | IMP-APP-01 / S1 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/` (app, config, principal, tests, provisioning, Dockerfile, compose.yaml, pyproject.toml, requirements.lock), `database/migrations/009_application_principal.sql`, task note, S1 report and summary, PR description draft, review handoff, logs, Project_Status | B-2 PyPI/OSV/GitHub advisory queries, digest and in-image checks; B-3 H1 19/19; disposable PostgreSQL 16.16 suite: 121 run, 120 passed, 1 skipped, 0 failed (log SHA-256 `9d8f1996…1046f`); IV-1 measured at T45; mutation checks | B-2 VERIFIED WITH CONDITIONS (Authlib advisories, psycopg `ldconfig`); B-3 H1 DEMONSTRATED; B-1 implemented (OIDC held); ACCEPTANCE PENDING; LOCAL_ONLY | `0dde7f0`, `4707e2d`, `3943488`, `debefcb`, S1 records commit |
+
+Start HEAD `31fe9ab` (`main`). Worktree `.local/worktrees/imp-app-01-u03-principal`. Docker Desktop was started by this session; only `dpt-u03-*` resources were created, and all were removed after each run. No push, PR, merge, live database, real credential, Keycloak or production action. Report: [[2026-12-04_IMP-APP-01_S1_Report]].
+
+## 2026-12-05 — IMP-APP-01 / S2 (U03 completion: OIDC sign-in, D1–D5, remaining tests)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-05 | IMP-APP-01 / S2 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/` (13 new, 13 modified: OIDC sign-in, proof, D1–D5, T29/T39 drivers, T46 candidate), task note, S2 report and summary, S2 PR description draft, S2 review handoff, logs, Project_Status | Authlib 1.9.11 advisory/release/provenance checks; D2 audit-hook test; disposable PostgreSQL 16.16 full suite: first run 2 failed + 1 error (test defects, preserved), final run 187 run, 186 passed, 1 skipped, 0 failed (log SHA-256 `4e3b6fdf…bb0`); mutation controls 6/6 killed; T29 and T39 PASS; IV-2 executed | U03 implemented (disposable, sign-in included); D1 applied, D2 open, D3 amendment proposed, D4 applied, D5 CANDIDATE; ACCEPTANCE PENDING; LOCAL_ONLY | `0459555`, `c9b7045`, S2 records commit |
+
+Start HEAD `7c64ac6` (the S1 checkpoint). Only `dpt-u03-*` resources were created and all were removed. No push, PR, merge, live database, live Keycloak, real credential, live rotation or production action. Report: [[2026-12-05_IMP-APP-01_S2_Report]].
+
+
+## 2026-12-06 — IMP-APP-01 / S3 (implementation closure and bounded amendment preparation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-06 | IMP-APP-01 / S3 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/` (2 source, 4 test files modified; 6 test files new), task note, S3 report, summary, consolidated review handoff, PR description draft, D1 record, T46 review packet, logs, Project_Status; separate amendment branch (5 docs files) | PostgreSQL 16.16 source analysis (hashed); disposable runs: final full suite 236 run, 235 passed, 1 skipped (log `e811416c…d45a`); earlier failing runs preserved (`s3a1it1`, `s3db2`, `s3full1`); experimental A1 validation 8/8; mutation controls 6/6 killed; T29 and T39 PASS; lock check OK in both images; validate_docs baseline-equivalent on the amendment; private evidence 227 files with a verified manifest | Envelope conformed; T08 (g), T36, T45, T47 closed; D2 exception necessary; D3 accepted rule found incomplete, A1 proposed; T46 candidate bound; ACCEPTANCE PENDING | `13716b9` (code); amendment `080706f`; records: see Git |
+
+Start HEAD `934b821`. Only `dpt-u03-*` resources were created and all were removed. No push, PR, merge, live database, live identity provider, real credential, live rotation or production action. The author cannot accept this work; a non-author review is required. Report: [[2026-12-06_IMP-APP-01_S3_Report]].
+
+
+## 2026-12-09 — IMP-APP-01 / S4 (targeted remediation of the S3 independent review)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-09 | IMP-APP-01 / S4 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/` (7 source and 13 test files modified; 8 test files new), migration 009, task note, review record, S4 report, summary, delta-review handoff, PR description draft, T46 successor packet, logs, Project_Status; amendment branch (A1 r2 and 4 records) | Final image pair (LF-exact export, blob-compared): full suite 281 run, OK, 2 skipped (run `s4final2`); E-SUB-1 identical in both images; installed set = lock; T29 OK; T39 PASS; RED/GREEN retained (R2, R7, T10, T19, T09); A1 r2 experiment 5/5 (non-effective); validator replay | Author remediation complete; verdict BLOCKED until independent closure; A1 r2 PROPOSED | `d2a5adb` (code); records: see Git |
+
+Start HEAD `bd2ee78` (S4 opening `685bc5b`). Only `dpt-u03-*` resources were created and all were removed. No push, PR, merge, live database, live identity provider, real credential, live rotation or production action. The author cannot accept this work; author verification is not independent closure. Report: [[2026-12-09_IMP-APP-01_S4_Report]].
+
+
+## 2026-12-14 — IMP-APP-01 / S5 (focused runtime closure and A1 r3)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-14 | IMP-APP-01 / S5 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/`: 5 source files and 1 test file modified (hook signature), 12 test/support files new or changed. Task note, review record, S5 report, summary, delta-review handoff, logs, Project_Status. Amendment branch: A1 r3 plus 4 records | S5 image pair (LF-exact export, blob-compared). Full suite 304 run, OK, 2 skipped (run `s5final`). E-SUB-1 identical to S4. Installed set = lock. T29 OK. T39 PASS (per case). RED/GREEN retained (R2: 3 failures → 5 OK; R1-a: 4 failures → 4 OK). T11, T15, T36, T46 coverage. A1 r3 experiment 5/5 (non-effective). Validator replay | Author remediation complete. Verdict BLOCKED until independent closure. A1 r3 PROPOSED | `92f0d56` (code); amendment `d73746f`; records: see Git |
+
+Start HEAD `43357d4`. Only `dpt-u03-*` resources were created, and all were removed (one teardown done by hand; see the report §9). No push, PR, merge, live database, live identity provider, real credential, live rotation or production action. Intended filenames were not recorded before the edits (deviation). Report: [[2026-12-14_IMP-APP-01_S5_Report]].
+
+## 2026-12-15 — IMP-APP-01 / S6 (split delivery and focused closure after the S5 focused delta review)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | IMP-APP-01 / S6 | Claude Code (`claude-opus-5-5`) | #39 (MERGED) | NOT CREATED | `service/app.py`; tests: `test_s6_callback_publication.py` (new), `test_db_s6_t11_prefixes.py` (new), `test_db_t15_sweep.py`, `t39_driver.py`, `test_static_startup.py`. Task note, S5 review record, S6 report, summary, handoff, logs. A1-core branch: 4 new and 4 modified records. Amendment branch: W-R7 status report and 3 logs | S6b image pair (LF-exact export of `7b8eb85`, blob-compared). Full suite 319 run, OK, 3 skipped (run `s6bfinal`). First full run `s6final` 1 error (T26 isolation), retained and fixed. C1 RED 7 failures → GREEN 9 OK. T11 per-prefix exact (raw M6 CONTRACT-OPEN). T15: 136 error responses, 0 violations. T39 PASS. E-SUB-1 identical. T29 OK. H1 strict at D. T46 descriptor chain verified. Validator replay | Author remediation complete. Verdict BLOCKED until independent closure. A1-core PROPOSED; W-R7 BLOCKED (Owner decision) | `82683c0`, `7b8eb85` (code); A1-core `d21dcb8`; amendment `8e7cf88`; records: see Git |
+
+Start HEAD `780f58a`. Only `dpt-u03-*` resources were created, and all were removed. No push, PR, merge, live database, live identity provider, real credential, live rotation or production action. Intended filenames were recorded before every edit. Report: [[2026-12-14_IMP-APP-01_S6_Report]].
+
+## 2026-12-15 — IMP-APP-01 S7 (remaining W-R7 and implementation closure)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | IMP-APP-01 / S7 | Claude Code | NOT CREATED | NOT CREATED | `service/app.py`; tests (`test_s7_deadline_cutoff.py` new, `test_db_t15_sweep.py`, `t39_driver.py`, `test_db_s5_restart.py`, `support/t36_child.py`, `test_db_s6_t11_prefixes.py`, `test_oidc_proof.py`); T46 fixture (new); 5 records (new); task note, Change_Log, Agent_Run_Log | C1 RED/GREEN; `t11a` (failed, retained) and `t11b`; `t15-controls`; `t36a`; incident probes; final S7b pair: `s7bfinal` 330 OK, 3 skipped; parity; E-SUB-1; T29; static with lock; T39 PASS; T46 derivation on a fresh disposable server; validator replay; `git diff --check` | Session COMPLETE; verdict BLOCKED | see branch HEAD |
+
+Local only. No push, PR, merge, install, live database, credential or settings action. Author verification is not independent closure.
 ## 2026-12-14 — DPT-PLAN-011 / A1-core (standalone split, raised by IMP-APP-01 S6)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
@@ -1305,3 +1356,18 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-15 | DPT-PLAN-011 / A1-core S2 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | NOT APPLICABLE | receipt (new), sanitized review record (new), S2 report and summary (new), task note, Backlog, Change_Log, Agent_Run_Log, Decision_Log, Agent_Tool_Registry | excerpt and frozen-input hashes equal at `d21dcb8`; `git diff --check` clean; validator 38 diagnostics, 0 secret candidates; PR verified via GitHub (OPEN, Draft, MERGEABLE / CLEAN, 0 check runs) | Published; awaiting Owner review | reviewed head `d21dcb8`; records commit LOCAL_ONLY |
+
+## 2026-12-16 — IMP-APP-01 / S8 (post-A1-core integration, conformance, successor images)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | IMP-APP-01 / S8 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) merged (A1-core) | NOT CREATED (local branch) | `service/tests/test_a1_core_conformance.py` (new, then strengthened); `service/app.py`, `service/tests/test_error_envelope.py` (comments only); S8 report, summary, review handoff (new); task note, Change_Log, Agent_Run_Log | conformance 9 OK; mutation controls 8 of 8 (new) against 1 of 8 (old); S8 and s8b image pairs (parity, E-SUB-1, T29, static start-up 17 OK); full suite 339 OK (skipped = 3) on both test images; T39 PASS; Codex read-only review of an author-assembled bundle (REJECT on the proof; not independent); validator; privacy scan; `git diff --check` | session complete; verdict BLOCKED | `cd7e980`, `e8a0452`, `b844061`; records commit follows |
+
+## 2026-12-19 — IMP-APP-01 S9
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | IMP-APP-01 S9 (review remediation) | Claude Code | NOT APPLICABLE | NOT CREATED (local branch `feat/p30-u03-disposable-principal`) | service `app.py`, `principal/broker.py`, `oidc.py`, `primitive.py`, `session.py`; 9 new test/probe files, T46 S9 candidate; S9 report, review handoff, summary, publication packet (new); task note, Change_Log, Agent_Run_Log (append) | RED→GREEN; full suite on `s9b` 406 OK (skipped 3); T39 phase 1 and 2 PASS; E-SUB-1, T29, static start-up, A1-core, mutation 8/8, FIPS, B-2 closure, parity; B3 re-verification; validator; privacy scan; `git diff --check` | U03 BLOCKED; findings INDEPENDENT CLOSURE PENDING | `54be518`, `4bee6a8`; records commit follows |
+
+## 2026-12-20 — IMP-APP-01 / S10 integrated continuation
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | IMP-APP-01 / S10 | Claude Code | NOT APPLICABLE | NOT CREATED (local branch `feat/p30-u03-disposable-principal`) | `service/principal/broker.py`; tests and probes under `service/tests/`; `service/compose.yaml`; S10 report, summary, publication packet (new); task note, Change_Log, Agent_Run_Log (append) | Codex read-only bundle reviews, two rounds (REJECT; not independent); RED/GREEN; s10a and s10b full suites; T39 phases 1 and 2; fail-closed image checks; mutation 8/8; dependency variants; validator; privacy scan; `git diff --check` | U03 acceptance BLOCKED; LOCAL_ONLY | `2411024`, `6bf55a6`, `2aba025`; records commit follows |

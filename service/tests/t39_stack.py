@@ -1,0 +1,635 @@
+"""U03-T39 phase 2 (S9, Post-PR42 independent review finding 6): audit custody of the RUNNING runtime container on a
+fully provisioned disposable stack, so that matched-transaction failures, proof/cache/back-channel paths and
+issued-session failure paths are driven through the inspected runtime itself (not through in-process substitutes).
+
+    python service/tests/t39_stack.py <runid> <runtime image> <test image> <evidence dir> <source dir>
+
+<source dir> is the exported LF tree of the exact checkpoint (it supplies database/migrations and
+service/provisioning, mounted read-only into the set-up helper). Everything is disposable and uniquely named
+(prefix dpt-u03-<runid>-t39s-): one internal network with a fixed private subnet and no egress, volumes for the
+throw-away PKI, the service configuration, the activation mount and the synthetic issuer's key; containers for
+PostgreSQL 16.16 (pinned digest), the synthetic HTTPS issuer (test image), the service (runtime image, the fixed
+DG-4 log policy, read-only root, all capabilities dropped) and one short-lived driver per case (test image). The
+host inspects the service's new stdout/stderr after EACH case against the closed DG-1 shape and against the static
+needles plus every sensitive value that case used (transaction handles, states, codes, nonces, PKCE challenges,
+issued session secrets) and, at the end, every token the synthetic issuer minted; then the persisted json-file
+logs. Cases are paced so the frozen start rate (10 / 60 s) and failed-attempt budget (5 / 60 s) never refuse a case:
+each failure case is followed in the same driver run by a successful sign-in, which proves the budget admitted
+callbacks at that point. Synthetic values only; no real provider, account or credential."""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from service.tests.t39_driver import DG1_PERIODIC, LOG_POLICY, NEEDLES, dg1_closed, sh  # noqa: E402
+
+DB_IMAGE = "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+
+SETUP = r"""
+import json, os, sys, time
+sys.path.insert(0, '/app')
+from service.tests.support.dbharness import Cluster, unique_login
+from service.tests.support.pki import TestCA
+from service.tests.support.oidc_issuer import SECRET
+from service.tests.test_db_integrated import Mount
+db_ip, idp_ip = sys.argv[1], sys.argv[2]
+cl = None
+for _ in range(120):
+    try:
+        cl = Cluster().ensure(); break
+    except Exception:
+        time.sleep(1)
+if cl is None:
+    raise SystemExit('database not ready')
+login = unique_login()
+secret, oid, actor = cl.provision(login)
+m = Mount('/act', login, oid, actor, 't39-synthetic-sub')
+m.write(binding_version=1, generation=1, state='ACTIVE', secrets={1: secret})
+for root, dirs, files in os.walk('/act'):
+    for n in dirs + files:
+        os.chown(os.path.join(root, n), 10001, 10001)
+os.chown('/act', 10001, 10001)
+ca = TestCA('dpt-u03 t39 stack issuer CA')
+cert, key = ca.issue(['idp.test'])
+open('/idp/cert.pem', 'wb').write(cert); open('/idp/key.pem', 'wb').write(key)
+open('/cfg/idp_ca.crt', 'wb').write(ca.cert_pem())
+open('/cfg/db_ca.crt', 'wb').write(open('/pki/ca.crt', 'rb').read())
+open('/cfg/client.secret', 'w').write(SECRET + '\n')
+base = 'https://idp.test/realms/dpt/protocol/openid-connect'
+cfg = {"database": {"host_address": db_ip, "port": 5432, "dbname": "dpt_u03", "server_hostname": "db",
+                    "ca_file": "/run/dpt/config/db_ca.crt", "group_role": "dpt_catalogue_reader"},
+       "activation_dir": "/run/dpt/activation", "listen_host": "0.0.0.0", "listen_port": 8080, "logins": [login],
+       "oidc": {"issuer": "https://idp.test/realms/dpt", "client_id": "dpt-read-service",
+                "redirect_uri": "https://app.test/v1/auth/callback", "authorization_endpoint": base + "/auth",
+                "token_endpoint": base + "/token", "jwks_uri": base + "/certs",
+                "discovery_url": "https://idp.test/realms/dpt/.well-known/openid-configuration", "config_version": 1,
+                "client_secret_file": "/run/dpt/config/client.secret", "ca_file": "/run/dpt/config/idp_ca.crt",
+                "address_map": {"idp.test:443": idp_ip + ":443"}, "canonical_origin": "https://app.test"}}
+open('/cfg/service.json', 'w').write(json.dumps(cfg))
+for d in ('/cfg', '/idp'):
+    for f in os.listdir(d):
+        os.chmod(os.path.join(d, f), 0o444)
+print(json.dumps({"provisioned": True, "login_prefix_ok": login.startswith('dpta_')}))
+"""
+
+ISSUER_SERVER = r"""
+import json, ssl, sys, threading, time
+sys.path.insert(0, '/app')
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from service.tests.support.oidc_issuer import DROP, SyntheticIssuer, SyntheticKey, _sync
+iss = SyntheticIssuer()
+published = iss.signing
+st = {"mode": "ok", "issued": [], "token_requests": 0}
+lock = threading.Lock()
+DISC = '/realms/dpt/.well-known/openid-configuration'
+CERTS = '/realms/dpt/protocol/openid-connect/certs'
+TOKEN = '/realms/dpt/protocol/openid-connect/token'
+
+class H(BaseHTTPRequestHandler):
+    protocol_version = 'HTTP/1.1'
+    def log_message(self, *a):
+        pass
+    def _send(self, status, ctype, body):
+        self.send_response(status)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(body)))
+        self.send_header('Connection', 'close')
+        self.end_headers()
+        self.wfile.write(body)
+    def do_GET(self):
+        if self.path == DISC:
+            return self._send(200, 'application/json', iss.discovery())
+        if self.path == CERTS:
+            return self._send(200, 'application/json', iss.keyset())
+        if self.path == '/t39/issued':
+            with lock:
+                return self._send(200, 'application/json', json.dumps({"issued": st["issued"],
+                                  "token_requests": st["token_requests"]}).encode())
+        self._send(404, 'application/json', b'{}')
+    def do_POST(self):
+        body = self.rfile.read(int(self.headers.get('Content-Length', '0')))
+        if self.path == '/t39/authorize':
+            a = json.loads(body)
+            claims = {k: (DROP if v == '__DROP__' else v) for k, v in (a.get('claims') or {}).items()}
+            with lock:
+                code, state = iss.authorize(a['location'], subject=a.get('subject', 't39-synthetic-sub'),
+                                            claims=claims, header=a.get('header') or {})
+            return self._send(200, 'application/json', json.dumps({"code": code, "state": state}).encode())
+        if self.path == '/t39/mode':
+            mode = json.loads(body)['mode']
+            with lock:
+                st['mode'] = mode
+                iss.signing = SyntheticKey('k1') if mode == 'badsig' else published   # unpublished key, same kid
+            return self._send(200, 'application/json', b'{}')
+        if self.path == TOKEN:
+            with lock:
+                st['token_requests'] += 1
+                mode = st['mode']
+            if mode == '500':
+                return self._send(500, 'application/json', b'{"error":"server_error"}')
+            if mode == 'hang':
+                time.sleep(6.5)                          # beyond the service's back-channel deadline (4000 ms)
+                return self._send(500, 'application/json', b'{"error":"server_error"}')
+            if mode == 'slow':
+                time.sleep(1.5)
+            with lock:
+                status, ctype, raw = _sync(iss.token_post(body, {"Authorization": self.headers['Authorization']}, 0))
+                if status == 200:
+                    t = json.loads(raw)
+                    st['issued'] += [t['id_token'], t['access_token']]
+            return self._send(status, ctype, raw)
+        self._send(404, 'application/json', b'{}')
+
+srv = ThreadingHTTPServer(('0.0.0.0', 443), H)
+ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+ctx.load_cert_chain('/idp/cert.pem', '/idp/key.pem')
+srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+print(json.dumps({"issuer": "listening"}), flush=True)
+srv.serve_forever()
+"""
+
+DRIVER = r"""
+import http.client as hc, json, os, ssl, threading, time, urllib.parse
+BASE_HOST, BASE_PORT = 'svc', 8080
+ISS = 'https://idp.test/realms/dpt'
+ORIGIN = 'https://app.test'
+ctx = ssl.create_default_context(cafile='/cfg/idp_ca.crt')
+SECRETS = []                         # every sensitive value this case used (searched for in the service logs)
+STEPS = []
+COUNT = {"starts": 0, "failures": 0}
+
+def http(method, path, headers=None, body=None):
+    c = hc.HTTPConnection(BASE_HOST, BASE_PORT, timeout=10)
+    c.request(method, path, body=body, headers=headers or {})
+    r = c.getresponse()
+    data = r.read()
+    out = (r.status, [(k.lower(), v) for k, v in r.getheaders()], data)
+    c.close()
+    return out
+
+def idp(path, obj):
+    c = hc.HTTPSConnection('idp.test', 443, context=ctx, timeout=10)
+    c.request('POST', path, body=json.dumps(obj).encode(), headers={'Content-Type': 'application/json'})
+    r = c.getresponse(); data = r.read(); c.close()
+    return json.loads(data)
+
+def cookies(hdrs, name):
+    for k, v in hdrs:
+        if k == 'set-cookie' and v.startswith(name + '='):
+            return v.split(';')[0].split('=', 1)[1]
+    return None
+
+def check(label, got, want):
+    STEPS.append([label, got, want, got == want])
+
+def start(session=None):
+    h = {'Origin': ORIGIN, 'Sec-Fetch-Site': 'same-origin', 'Content-Type': 'application/x-www-form-urlencoded'}
+    if session:
+        h['Cookie'] = '__Host-dpt-session=' + session
+    s, hdrs, _ = http('POST', '/v1/auth/start/en', h, b'return=home&intent=sign_in')
+    COUNT['starts'] += 1
+    check('start', s, 303)
+    loc = dict(hdrs).get('location', '')
+    txn = cookies(hdrs, '__Host-dpt-txn')
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(loc).query))
+    SECRETS.extend(x for x in (txn, q.get('state'), q.get('nonce'), q.get('code_challenge')) if x)
+    return loc, txn, hdrs
+
+def authorize(loc, **kw):
+    a = idp('/t39/authorize', dict(location=loc, **kw))
+    SECRETS.extend([a['code'], a['state']])
+    return a['code'], a['state']
+
+def callback(txn, code, state, session=None, error=False, iss=ISS):
+    q = {'error': 'access_denied', 'state': state, 'iss': iss} if error else \
+        {'code': code, 'state': state, 'iss': iss, 'session_state': 't39-stack-ss'}
+    c = '__Host-dpt-txn=' + txn + ('; __Host-dpt-session=' + session if session else '')
+    s, hdrs, body = http('GET', '/v1/auth/callback?' + urllib.parse.urlencode(q), {'Cookie': c})
+    return s, hdrs, body
+
+def fail_cb(label, *a, **k):
+    s, hdrs, _ = callback(*a, **k)
+    COUNT['failures'] += 1
+    check(label, s, 401)
+    check(label + ':no_set_cookie', [v for kk, v in hdrs if kk == 'set-cookie'], [])
+
+def sign_in(label='sign_in', session=None):
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    s, hdrs, _ = callback(txn, code, state, session=session)
+    check(label, s, 200)
+    secret = cookies(hdrs, '__Host-dpt-session')
+    if secret:
+        SECRETS.append(secret)
+    return secret
+
+def status(secret):
+    s, _, body = http('GET', '/v1/session', {'Cookie': '__Host-dpt-session=' + secret})
+    return s, json.loads(body).get('active') if s == 200 else None
+
+def end(secret, want=200):
+    s, hdrs, _ = http('POST', '/v1/session/end', {'Cookie': '__Host-dpt-session=' + secret, 'Origin': ORIGIN,
+                                                  'Sec-Fetch-Site': 'same-origin'})
+    check('end', s, want)
+    return s
+
+def mode(m):
+    idp('/t39/mode', {'mode': m})
+
+def control():
+    # proves the failed-attempt budget still admits callbacks right after the case (F + O < 5 held)
+    sec = sign_in('control_sign_in')
+    if sec:
+        end(sec)
+
+def matched(label, *, claims=None, header=None, subject=None, token_mode=None, state_override=None,
+            code_override=None, error=False, iss=ISS):
+    loc, txn, _ = start()
+    kw = {}
+    if claims: kw['claims'] = claims
+    if header: kw['header'] = header
+    if subject: kw['subject'] = subject
+    code, state = authorize(loc, **kw)
+    if token_mode: mode(token_mode)
+    try:
+        fail_cb(label, txn, code_override or code, state_override or state, error=error, iss=iss)
+    finally:
+        if token_mode: mode('ok')
+    control()
+
+CASES = {
+ 'boot_sign_in': lambda: (lambda s: (check('status_active', status(s), (200, True)), end(s)))(sign_in()),
+ 'm_provider_denial': lambda: matched('T4_provider_denial', error=True),
+ 'm_state_mismatch': lambda: matched('T4_state_mismatch', state_override='Z' * 43),
+ 'm_iss_mismatch': lambda: matched('T4_iss_mismatch', iss='https://evil.test/realms/dpt'),
+ 'm_token_500': lambda: matched('T7_token_endpoint_500', token_mode='500'),
+ 'm_invalid_grant': lambda: matched('T7_invalid_grant', code_override='G' * 32),
+ 'm_wrong_nonce': lambda: matched('T7_wrong_nonce', claims={'nonce': 'n' * 43}),
+ 'm_wrong_audience': lambda: matched('T7_wrong_audience', claims={'aud': 'other-client'}),
+ 'm_expired_token': lambda: matched('T7_expired_token', claims={'exp': int(time.time()) - 600,
+                                                                  'iat': int(time.time()) - 900}),
+ 'm_unknown_kid': lambda: matched('T7_unknown_kid_cache_refresh', header={'kid': 'k-unpublished'}),
+ 'm_bad_signature': lambda: matched('T7_bad_signature', token_mode='badsig'),
+ 'm_unbound_subject': lambda: matched('T7_unbound_subject', subject='t39-unbound-sub'),
+ 'm_backchannel_deadline': lambda: matched('T7_backchannel_deadline', token_mode='hang'),
+}
+
+def _replay():
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    s, hdrs, _ = callback(txn, code, state)
+    check('T5', s, 200)
+    sec = cookies(hdrs, '__Host-dpt-session'); SECRETS.append(sec or '')
+    fail_cb('T9_replay_after_completed', txn, code, state)
+    end(sec)
+CASES['m_replay_completed'] = _replay
+
+def _concurrent():
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    mode('slow')
+    res = {}
+    def first():
+        res['a'] = callback(txn, code, state)
+    t = threading.Thread(target=first); t.start()
+    time.sleep(0.4)
+    try:
+        fail_cb('T10_concurrent_in_exchange', txn, code, state)
+    finally:
+        t.join(); mode('ok')
+    s, hdrs, _ = res['a']
+    check('T5_owner_completes', s, 200)
+    sec = cookies(hdrs, '__Host-dpt-session'); SECRETS.append(sec or '')
+    if sec: end(sec)
+CASES['m_concurrent_in_exchange'] = _concurrent
+
+def _end_paths():
+    sec = sign_in()
+    check('status_active', status(sec), (200, True))
+    end(sec)
+    check('status_after_end', status(sec), (200, False))
+    end(sec, want=401)
+CASES['s_end_and_reuse'] = _end_paths
+
+def _at11():
+    s1 = sign_in()
+    loc, txn, hdrs = start(session=s1)                 # AT-11: the start revokes the active session
+    check('start_clears_session_cookie', any(k == 'set-cookie' and v.startswith('__Host-dpt-session=;')
+                                             for k, v in hdrs), True)
+    check('old_session_inactive', status(s1), (200, False))
+    code, state = authorize(loc)
+    s, h2, _ = callback(txn, code, state)
+    check('new_sign_in', s, 200)
+    s2 = cookies(h2, '__Host-dpt-session'); SECRETS.append(s2 or '')
+    if s2: end(s2)
+CASES['s_at11_start_revokes'] = _at11
+
+def _at06():
+    s1 = sign_in()
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    s, h2, _ = callback(txn, code, state, session=s1)   # AT-06: the T3 callback revokes the presented session
+    check('new_sign_in', s, 200)
+    s2 = cookies(h2, '__Host-dpt-session'); SECRETS.append(s2 or '')
+    check('fixation_session_inactive', status(s1), (200, False))
+    if s2: end(s2)
+CASES['s_at06_fixation_revoked'] = _at06
+
+def _cap():
+    held = [sign_in('cap_sign_in_%d' % i) for i in range(3)]
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    fail_cb('T7_issuance_refused_at_subject_cap', txn, code, state)
+    for s in held:
+        if s: end(s)
+    control()
+CASES['s_issuance_cap'] = _cap
+
+name = os.environ['T39S_CASE']
+if name == 'list':
+    print(json.dumps(sorted(CASES)))
+    raise SystemExit(0)
+err = None
+try:
+    CASES[name]()
+except Exception as e:
+    err = type(e).__name__ + ': ' + str(e)[:200]
+print(json.dumps({"case": name, "steps": STEPS, "secrets": SECRETS, "count": COUNT, "error": err}))
+"""
+
+# Each case's class (the accepted negative class it binds) and the budget it consumes: (starts, failures).
+CASE_CLASSES = {
+    "boot_sign_in": ("POSITIVE", 1, 0),
+    "m_provider_denial": ("AT-08/T4 matched", 2, 1), "m_state_mismatch": ("AT-08/T4 matched", 2, 1),
+    "m_iss_mismatch": ("AT-08/T4 matched", 2, 1),
+    "m_token_500": ("AT-08/T7 token endpoint", 2, 1), "m_invalid_grant": ("AT-08/T7 token endpoint", 2, 1),
+    "m_wrong_nonce": ("AT-08/T7 proof", 2, 1), "m_wrong_audience": ("AT-08/T7 proof", 2, 1),
+    "m_expired_token": ("AT-08/T7 proof", 2, 1), "m_unknown_kid": ("AT-08/T7 proof+key cache", 2, 1),
+    "m_bad_signature": ("AT-08/T7 proof", 2, 1), "m_unbound_subject": ("AT-08/T7 binding", 2, 1),
+    "m_backchannel_deadline": ("AT-08/T7 back channel", 2, 1),
+    "m_replay_completed": ("AT-08/T9 matched tombstone", 1, 1),
+    "m_concurrent_in_exchange": ("AT-08/T10 matched", 1, 1),
+    "s_end_and_reuse": ("ISSUED session end/reuse (LO-01, LO-02)", 1, 0),
+    "s_at11_start_revokes": ("ISSUED AT-11", 2, 0), "s_at06_fixation_revoked": ("ISSUED AT-06", 2, 0),
+    "s_issuance_cap": ("ISSUED issuance failure (cap)", 5, 1),
+}
+START_RATE, FAILED_BUDGET, WINDOW = 10, 5, 60.0
+
+
+def case_findings(window: str, secrets: list) -> dict:
+    """Per-case log oracle (pure; unit-tested with planted leaks in test_s9_t39_stack_detectors): the service's new
+    stdout/stderr text produced during one case, checked against the static needles, every sensitive value the case
+    used, the closed DG-1 shape, and the rule that only periodic DG-1 events may appear while requests are handled."""
+    new_lines = [ln for ln in window.splitlines() if ln.strip()]
+    return {
+        "new_lines": len(new_lines),
+        "static_hits": [x for x in NEEDLES if x in window],
+        "secret_hits": len([s for s in secrets if s and s in window]),
+        "non_dg1": [ln[:80] for ln in new_lines if not dg1_closed(ln)],
+        "non_periodic": [ln[:80] for ln in new_lines if dg1_closed(ln) and json.loads(ln)["diag"] not in DG1_PERIODIC],
+    }
+
+
+def case_failed(f: dict) -> bool:
+    return bool(f["static_hits"] or f["secret_hits"] or f["non_dg1"] or f["non_periodic"])
+
+
+MOUNTED_SOURCE = ("database/migrations", "service/provisioning")
+
+
+def blob_listing(root: str, subdirs=MOUNTED_SOURCE) -> list:
+    """S10 (NEW-3): Git blob ids (sha1 over 'blob <size>\\0' + bytes) of every file of the source subtrees this run
+    mounts, as '<blob>  <path>' sorted by path, comparable with `git ls-tree -r --format='%(objectname)  %(path)'
+    <commit> -- database/migrations service/provisioning`. An empty listing is refused."""
+    rows = []
+    for sub in subdirs:
+        for dp, dns, fns in os.walk(os.path.join(root, sub)):
+            dns[:] = sorted(d for d in dns if d != "__pycache__")
+            for fn in sorted(fns):
+                p = os.path.join(dp, fn)
+                with open(p, "rb") as fh:
+                    data = fh.read()
+                blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                rows.append(blob + "  " + os.path.relpath(p, root).replace(os.sep, "/"))
+    if not rows:
+        raise ValueError("no mounted source files")
+    return sorted(rows, key=lambda r: r.split("  ", 1)[1])
+
+
+_ROW = re.compile(r"^[0-9a-f]{40}  (database/migrations|service/provisioning)/[^\s].*$")
+_IMAGE_ID = re.compile(r"^sha256:[0-9a-f]{64}$")
+
+
+def expected_listing(repo: str, commit: str) -> list:
+    """S10 round 2 (R2-3): the independent expectation: `git ls-tree` of the declared commit for the mounted subtrees,
+    in the same '<blob>  <path>' form, sorted by path."""
+    out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--format=%(objectname)  %(path)", commit, "--",
+                          *MOUNTED_SOURCE], capture_output=True, text=True, check=True).stdout
+    return sorted((ln for ln in out.splitlines() if ln), key=lambda r: r.split("  ", 1)[1])
+
+
+def provenance_bound(p: dict) -> bool:
+    """S10 (NEW-3; round 2 R2-3/R2-4): both images are named by well-formed immutable ids and every container of the
+    run was started by those ids; the running service container uses the runtime image; every mounted-source row is
+    a well-formed blob row of a mounted subtree; and the listing equals the expectation taken from `git ls-tree` of
+    the declared commit (not a hash of itself). Anything missing fails."""
+    rows = p.get("mounted_source_blobs") or []
+    exp = p.get("expected_source_blobs") or []
+    return bool(_IMAGE_ID.match(p.get("runtime_image_id") or "") and _IMAGE_ID.match(p.get("test_image_id") or "")
+                and p.get("service_container_image_id") == p.get("runtime_image_id")
+                and p.get("containers_started_by_id") is True
+                and rows and all(_ROW.match(r) for r in rows)
+                and p.get("expected_commit") and exp and rows == exp
+                and p.get("mounted_source_listing_sha256")
+                == hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest())
+
+
+def image_id(ref: str) -> str:
+    return sh("docker", "image", "inspect", "--format", "{{.Id}}", ref).stdout.strip()
+
+
+def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src_dir: str, commit: str = "") -> int:
+    p = f"dpt-u03-{runid}-t39s"
+    net, v_pki, v_cfg, v_act, v_idp = f"{p}-net", f"{p}-pki", f"{p}-cfg", f"{p}-act", f"{p}-idp"
+    db, idp, svc = f"{p}-db", f"{p}-idp", f"{p}-svc"
+    octet = 16 + int(hashlib.sha256(runid.encode()).hexdigest(), 16) % 200
+    subnet = f"10.231.{octet}.0/24"
+    db_ip, idp_ip, svc_ip = f"10.231.{octet}.10", f"10.231.{octet}.11", f"10.231.{octet}.12"
+    rec = {"resources": [net, v_pki, v_cfg, v_act, v_idp, db, idp, svc], "subnet": subnet,
+           "log_policy_expected": LOG_POLICY, "per_case": [], "pacing": []}
+    created = []
+    src = os.path.abspath(src_dir)
+    rows = blob_listing(src)
+    repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rec["provenance"] = {                       # S10 (NEW-3): exact images and mounted source of this run
+        "runtime_image_ref": runtime_image, "runtime_image_id": image_id(runtime_image),
+        "test_image_ref": test_image, "test_image_id": image_id(test_image), "db_image": DB_IMAGE,
+        "mounted_source_blobs": rows,
+        "mounted_source_listing_sha256": hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest(),
+        "expected_commit": commit,              # S10 round 2 (R2-3): independent expectation from git ls-tree
+        "expected_source_blobs": expected_listing(repo, commit) if commit else []}
+    runtime_image = rec["provenance"]["runtime_image_id"]   # R2-4: every container below starts by immutable id
+    test_image = rec["provenance"]["test_image_id"]
+    rec["provenance"]["containers_started_by_id"] = True
+    try:
+        sh("docker", "network", "create", "--internal", "--subnet", subnet, "--label", f"dpt.run={runid}", net)
+        created.append(("network", net))
+        for v in (v_pki, v_cfg, v_act, v_idp):
+            sh("docker", "volume", "create", "--label", f"dpt.run={runid}", v); created.append(("volume", v))
+        sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v", f"{v_pki}:/pki", "--entrypoint",
+           "python", test_image, "-B", "-E", "-s", "-m", "service.tests.support.pki", "/pki")
+        sh("docker", "run", "-d", "--name", db, "--label", f"dpt.run={runid}", "--network", net, "--ip", db_ip,
+           "--network-alias", "db", "-e", "POSTGRES_PASSWORD_FILE=/pki/admin.pw", "-v", f"{v_pki}:/pki:ro",
+           "--entrypoint", "sh", DB_IMAGE, "-c",
+           "install -o postgres -g postgres -m 600 /pki/server.key /var/lib/postgresql/server.key && "
+           "install -o postgres -g postgres -m 644 /pki/server.crt /var/lib/postgresql/server.crt && "
+           "exec docker-entrypoint.sh postgres -c listen_addresses=* -c ssl=on "
+           "-c ssl_cert_file=/var/lib/postgresql/server.crt -c ssl_key_file=/var/lib/postgresql/server.key "
+           "-c ssl_min_protocol_version=TLSv1.2 -c hba_file=/pki/pg_hba.conf -c password_encryption=scram-sha-256")
+        created.append(("container", db))
+        setup = sh("docker", "run", "--rm", "--network", net, "--user", "0:0", "-e", "DPT_DB_HOST=db",
+                   "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "-v", f"{v_cfg}:/cfg", "-v", f"{v_act}:/act",
+                   "-v", f"{v_idp}:/idp", "-v", f"{src}/database/migrations:/app/database/migrations:ro",
+                   "-v", f"{src}/service/provisioning:/app/service/provisioning:ro", "--entrypoint", "python",
+                   test_image, "-B", "-c", SETUP, db_ip, idp_ip)
+        rec["setup"] = json.loads(setup.stdout.strip().splitlines()[-1])
+        sh("docker", "run", "-d", "--name", idp, "--label", f"dpt.run={runid}", "--network", net, "--ip", idp_ip,
+           "--user", "0:0", "-v", f"{v_idp}:/idp:ro", "--entrypoint", "python", test_image, "-B", "-c",
+           ISSUER_SERVER)
+        created.append(("container", idp))
+        sh("docker", "run", "-d", "--name", svc, "--label", f"dpt.run={runid}", "--network", net, "--ip", svc_ip,
+           "--network-alias", "svc", "--log-driver", "json-file", "--log-opt", "max-size=1m",
+           "--log-opt", "max-file=2", "--read-only", "--tmpfs", "/tmp:size=1m", "--cap-drop", "ALL",
+           "--security-opt", "no-new-privileges", "-v", f"{v_cfg}:/run/dpt/config:ro",
+           "-v", f"{v_act}:/run/dpt/activation:ro", runtime_image)
+        created.append(("container", svc))
+        helper = ("docker", "run", "--rm", "--network", net, "--add-host", f"idp.test:{idp_ip}",
+                  "-v", f"{v_cfg}:/cfg:ro", "--entrypoint", "python")
+        names = json.loads(sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c", DRIVER
+                              ).stdout.strip().splitlines()[-1])
+        rec["case_list"] = names
+        order = ["boot_sign_in"] + [n for n in names if n != "boot_sign_in"]
+        for _ in range(100):                                   # wait for the service to answer before the baseline
+            if sh("docker", "logs", svc).stdout.count('"diag"') >= 2 and '"start"' in sh("docker", "logs", svc).stdout:
+                break
+            time.sleep(0.3)
+        base = sh("docker", "logs", svc)
+        seen_out, seen_err = len(base.stdout), len(base.stderr)
+        rec["startup_lines"] = [ln for ln in (base.stdout + base.stderr).splitlines() if ln.strip()]
+        starts, fails = [], []
+        for name in order:
+            cls, need_s, need_f = CASE_CLASSES.get(name, ("UNMAPPED", 9, 4))
+            while True:                                         # pacing under the frozen rolling-60 s limits
+                now = time.monotonic()
+                starts = [t for t in starts if now - t < WINDOW + 2]
+                fails = [t for t in fails if now - t < WINDOW + 2]
+                if len(starts) + need_s <= START_RATE - 1 and len(fails) + need_f <= FAILED_BUDGET - 1:
+                    break
+                time.sleep(1.0)
+            rec["pacing"].append({"case": name, "starts_in_window": len(starts), "failures_in_window": len(fails)})
+            out = sh(*helper, "-e", f"T39S_CASE={name}", test_image, "-B", "-c", DRIVER, check=False)
+            res = json.loads(out.stdout.strip().splitlines()[-1]) if out.stdout.strip() else {
+                "case": name, "steps": [], "secrets": [], "count": {"starts": 0, "failures": 0},
+                "error": "driver: " + out.stderr[-200:]}
+            t1 = time.monotonic()        # stamp AFTER the case: every request it made happened at or before t1, so
+            starts += [t1] * res["count"]["starts"]     # pruning at t1 + WINDOW never forgets a request the
+            fails += [t1] * res["count"]["failures"]    # service's rolling window still counts (S9 run t39s-b)
+            cur = sh("docker", "logs", svc)
+            new_out, new_err = cur.stdout[seen_out:], cur.stderr[seen_err:]
+            seen_out, seen_err = len(cur.stdout), len(cur.stderr)
+            secrets = [s for s in res["secrets"] if s]
+            rec["per_case"].append({
+                "case": name, "class": cls, "steps": res["steps"], "error": res["error"], "count": res["count"],
+                "secret_count": len(secrets),
+                "secret_sha256": sorted(hashlib.sha256(s.encode()).hexdigest()[:16] for s in secrets),
+                **case_findings(new_out + new_err, secrets)})
+            rec.setdefault("_all_secrets", []).extend(secrets)
+        issued = sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c",
+                    "import http.client,ssl,json;c=http.client.HTTPSConnection('idp.test',443,context="
+                    "ssl.create_default_context(cafile='/cfg/idp_ca.crt'),timeout=10);c.request('GET','/t39/issued');"
+                    "print(c.getresponse().read().decode())")
+        iss = json.loads(issued.stdout.strip().splitlines()[-1])
+        rec["issuer_token_requests"], tokens = iss["token_requests"], iss["issued"]
+        rec["issuer_tokens_minted"] = len(tokens)
+        logs = sh("docker", "logs", svc)
+        rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
+        info = json.loads(sh("docker", "inspect", svc).stdout)[0]
+        rec["log_config"], rec["running"] = info["HostConfig"]["LogConfig"], info["State"]["Running"]
+        rec["provenance"]["service_container_image_id"] = info.get("Image")
+        rec["provenance"]["service_container_manifest_digest"] = (info.get("ImageManifestDescriptor") or {}).get("digest")
+        log_path = info.get("LogPath") or ""
+        rec["log_path_basename"] = os.path.basename(log_path)
+        lister = (sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v",
+                     f"{os.path.dirname(log_path)}:/logs:ro", "--entrypoint", "python", test_image, "-B", "-c",
+                     "import json,os,sys;b=sys.argv[1];fs=sorted(f for f in os.listdir('/logs') if f==b or "
+                     "f.startswith(b+'.'));print(json.dumps({f:open('/logs/'+f,encoding='utf-8').read() for f in fs}))",
+                     rec["log_path_basename"], check=False) if log_path else None)
+        rec["persisted_files"] = (json.loads(lister.stdout.strip().splitlines()[-1])
+                                  if lister is not None and lister.returncode == 0 else {})
+    finally:
+        for kind, name in reversed(created):
+            if kind == "container":
+                sh("docker", "rm", "-f", name, check=False)
+            elif kind == "volume":
+                sh("docker", "volume", "rm", name, check=False)
+            else:
+                sh("docker", "network", "rm", name, check=False)
+        rec["leftover_containers"] = sh("docker", "ps", "-a", "--filter", f"label=dpt.run={runid}", "-q").stdout.strip()
+        rec["leftover_volumes"] = sh("docker", "volume", "ls", "--filter", f"label=dpt.run={runid}", "-q").stdout.strip()
+    all_secrets = rec.pop("_all_secrets", []) + tokens
+    lines = [ln for ln in (rec["stdout"] + rec["stderr"]).splitlines() if ln.strip()]
+    persisted = []
+    malformed = 0
+    for text in rec["persisted_files"].values():
+        for raw in text.splitlines():
+            if raw.strip():
+                try:
+                    persisted.append(json.loads(raw)["log"].rstrip("\n"))
+                except (ValueError, KeyError, TypeError):
+                    malformed += 1
+    persisted = [ln for ln in persisted if ln.strip()]
+    blob = rec["stdout"] + rec["stderr"] + "\n".join(persisted)
+    step_fail = [[c["case"], s] for c in rec["per_case"] for s in c["steps"] if not s[3]]
+    rec["checks"] = {
+        "cases_run": len(rec["per_case"]),
+        "unmapped_cases": [c["case"] for c in rec["per_case"] if c["class"] == "UNMAPPED"],
+        "driver_errors": [[c["case"], c["error"]] for c in rec["per_case"] if c["error"]],
+        "step_failures": step_fail,
+        "per_case_failures": [c["case"] for c in rec["per_case"] if case_failed(c)],
+        "global_static_hits": [n for n in NEEDLES if n in blob],
+        "global_secret_hits": len([s for s in all_secrets if s and s in blob]),
+        "secrets_checked": len(all_secrets),
+        "only_dg1_lines": all(dg1_closed(ln) for ln in lines),
+        "log_policy_matches": rec["log_config"] == LOG_POLICY,
+        "persisted_readable": bool(rec["persisted_files"]),
+        "persisted_malformed_records": malformed,
+        "persisted_only_dg1_lines": bool(persisted) and all(dg1_closed(ln) for ln in persisted),
+        "persisted_matches_streams": sorted(persisted) == sorted(lines),
+        "lifecycle_seen": sorted({json.loads(ln)["diag"] for ln in lines if dg1_closed(ln)}),
+        "classes_covered": sorted({c["class"] for c in rec["per_case"]}),
+        "issuer_token_requests": rec["issuer_token_requests"],
+        "provenance_bound": provenance_bound(rec["provenance"]),
+    }
+    c = rec["checks"]
+    ok = (c["cases_run"] == len(CASE_CLASSES) and not c["unmapped_cases"] and not c["driver_errors"]
+          and not c["step_failures"] and not c["per_case_failures"] and not c["global_static_hits"]
+          and c["global_secret_hits"] == 0 and c["secrets_checked"] > 0 and c["only_dg1_lines"]
+          and c["log_policy_matches"] and rec["running"] and not rec["leftover_containers"]
+          and not rec["leftover_volumes"] and c["persisted_readable"] and c["persisted_malformed_records"] == 0
+          and c["persisted_only_dg1_lines"] and c["persisted_matches_streams"]
+          and "start" in c["lifecycle_seen"] and "config_valid" in c["lifecycle_seen"] and c["provenance_bound"])
+    rec["result"] = "PASS" if ok else "FAIL"
+    with open(os.path.join(evidence_dir, "t39_stack_running_container.json"), "w", encoding="utf-8") as fh:
+        json.dump(rec, fh, indent=1, sort_keys=True)
+    print(json.dumps({"result": rec["result"], "checks": rec["checks"]}, indent=1))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:7]))

@@ -12,6 +12,84 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-14 — IMP-APP-01 S5: focused runtime closure; U03 Amendment A1 r3 proposed (BLOCKED)
+
+The S4 focused independent delta review returned **BLOCKED** for the implementation, for A1 r2 and for T46. S5 is the author's finding-driven remediation, and it closes nothing; an independent reviewer must.
+
+- **Code (local):** `92f0d56` on `feat/p30-u03-disposable-principal`.
+  - R1-a: a refusal acts only on its own generation.
+  - R2: callback teardown, which revokes an unpublished session and drains the child.
+  - Coverage: T08, T11 (M2 negatives; G1 at every migration prefix), T15 (every negative test), T36 (genuine process restart) and T39 (per case).
+  - T46: an independent expected surface equals the observation. T46 stays BLOCKED.
+- **Final image pair** (LF-exact export of `92f0d56`):
+  - full suite 304 run, OK, 2 skipped (run `s5final`);
+  - E-SUB-1 identical in both images and to S4;
+  - installed set = lock;
+  - T29 OK;
+  - T39 PASS (per case).
+- **Amendment A1 r3 (docs only, PROPOSED):** on `plan/p30-u03-amendment-a1` (`d73746f`).
+  - A1-1 and A1-3 byte-identical.
+  - AT-04-M1 r3: the Owner's 405 JSON exception.
+  - W-R7 r3: a retirement-anchored fence, experiment non-effective.
+  - Not implemented.
+
+**Outstanding.**
+- Independent review of A1 r3 and S5.
+- The Owner's merge of the amendment.
+- Implementation alignment: AT-04-M1 r3, W-R7 r3, T45 and the 62-row T47.
+
+T46 and C-PUBLIC-H are BLOCKED. B-2 is not satisfied, and B-3 is CONDITIONAL. U01/G-IND, Q-F, BatchA, C-PROV and the other gates are unchanged.
+
+Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]. Report: [[2026-12-14_IMP-APP-01_S5_Report]].
+
+## 2026-12-09 — IMP-APP-01 S4: targeted remediation of the S3 independent review; U03 Amendment A1 r2 proposed (BLOCKED)
+
+The S3 consolidated independent review returned **BLOCKED** (implementation, A1 and T46). S4 is the author's remediation. It closes nothing; an independent reviewer must.
+
+- **Code (local):** `ed35f19` → `1eae6b9` → `d2a5adb` on `feat/p30-u03-disposable-principal`. Covers runtime reload/refusal/G1 start-up, cancellation dispositions, exact-method routes, Origin and LO-02, callback ordering, PV-14, structured E-SUB-1, the T46 successor candidate, an independent provisioning ledger, runtime T05/T09/T17 and R-e/R-l/R-m/R-q coverage, and H1 worker lifetime.
+- **Final image pair** (LF-exact export of `d2a5adb`): full suite 281 run, OK, 2 skipped (run `s4final2`); E-SUB-1 identical in both images; installed set = lock; T29 OK; T39 PASS.
+- **Amendment A1 r2 (docs only, PROPOSED):** on `plan/p30-u03-amendment-a1` (A1 `080706f` unchanged). E-SUB-1 strengthened; W-R7 ordered-observation fence (experiment non-effective); A1-3 copied exactly; AT-04-M1 annex. Not implemented.
+
+Outstanding: independent delta review, then the Owner's A1 r2 dispositions and merge; genuine T36 restart; T45 and the 62-row T47. B-2 not satisfied; B-3 CONDITIONAL; T46 and C-PUBLIC-H BLOCKED; a new C-PROV item (fence-role inheritance). Other gates unchanged: C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1, G-IND and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-09_IMP-APP-01_S4_Report]].
+
+## 2026-12-06 — IMP-APP-01 S3: implementation closure; U03 Amendment A1 proposed (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` at code checkpoint `13716b9` (local only; no push, no PR).
+
+- **Error envelope:** every failure body now conforms exactly to the frozen `Post30SafeError.v1`; the envelope itself is unchanged. AT-08 is one 401 whatever the cause.
+- **Tests closed:** T08 (g), T36, T45 (cases f to i), T47 one-to-one (61 rows).
+- **Disposable PostgreSQL 16.16 suite:** 236 run, 235 passed, 1 skipped. T29 and T39 PASS. Mutation controls 6/6 killed.
+- **D3 finding:** on PostgreSQL 16.16 the accepted W-R7 rule can let an old-generation backend survive R7, through a reduced timeout in flight or a lock wait followed by `post_auth_delay`. Fail-closed correction proposed.
+- **Amendment A1 (docs only, PROPOSED):** branch `plan/p30-u03-amendment-a1` at `080706f`, local. It proposes E-SUB-1, W-R7 (A1) and the success-schema names.
+- **D5:** T46 is a CANDIDATE with a review packet.
+
+Outstanding: a non-author review, the Owner's A1 dispositions and the T46 review. Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1, G-IND and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-06_IMP-APP-01_S3_Report]].
+
+## 2026-12-05 — IMP-APP-01 S2: U03 implemented including sign-in (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` at code checkpoint `c9b7045` (local only; no push, no PR).
+
+- **Implemented:** OIDC sign-in (start and callback) against a synthetic issuer over real TLS; the timeouts; H1 strict acceptance; T29 and T39.
+- **Disposable PostgreSQL 16.16 suite:** 187 run, 186 passed, 1 skipped.
+- **D1:** Authlib 1.9.11 applied, PKCE primitive only.
+- **D2:** psycopg `ldconfig` exception proposed; open, so B-2 is not fully satisfied.
+- **D3:** W-R7 (ii) amendment proposed (fail-closed bound).
+- **D5:** T46 is a CANDIDATE only.
+- **PARTIAL:** T08, T36, T45, T47.
+
+Independent review, the Owner decisions on D2 and D3, and the T46 review are outstanding. Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1 and every U01 gate. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-05_IMP-APP-01_S2_Report]].
+
+## 2026-12-04 — IMP-APP-01 S1: P30-U03 disposable principal implemented (ACCEPTANCE PENDING)
+
+Branch `feat/p30-u03-disposable-principal` (local only; no push, no PR).
+
+- **B-2: VERIFIED WITH CONDITIONS.** Authlib 1.9.10 has advisories fixed in 1.9.11; OIDC is held and the pin is the Owner's decision. psycopg's `ldconfig` subprocess conflicts with the wording of ADR §4.6.
+- **B-3: H1 DEMONSTRATED.**
+- **B-1: implemented.** Migration 009, the §7.4 broker and the U03 authority are implemented. Disposable PostgreSQL 16.16 suite: 121 run, 120 passed, 1 skipped.
+- **IV-1: executed,** with a finding on W-R7 (ii). IV-2 was not executed.
+
+Gates are unchanged: C-PUBLIC-H BLOCKED, C-REVAL, D-KC-C, D-TLS, C-PROV, UP-G1 and every U01 gate. U01 and U04 to U07 are not complete. Task: [[IMP-APP-01_P30_U03_Disposable_Principal]]; report: [[2026-12-04_IMP-APP-01_S1_Report]].
+
 ## 2026-12-04 — DPT-PLAN-011 S11: Part 1 Draft PRs published; planning receipt
 
 Supersedes the Git, publication and next-action statements of the S10 entry below, which stays as history.
