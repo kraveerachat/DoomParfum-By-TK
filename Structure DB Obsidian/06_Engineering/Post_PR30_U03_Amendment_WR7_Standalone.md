@@ -5,18 +5,20 @@ type: planning_amendment
 status: proposed
 owner: human-owner
 updated: 2026-12-20
-revision: W-R7 r10
+revision: W-R7 r11
 tags: [doomparfum, planning-amendment, application, p30-u03, rotation, w-r7, compare-and-set, recovery, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Post-PR30 U03 Amendment W-R7: standalone successor (W-R7 r10) (PROPOSED, W-R7 BLOCKED)
+# Post-PR30 U03 Amendment W-R7: standalone successor (W-R7 r11) (PROPOSED, W-R7 BLOCKED)
 
 > **PROPOSED. Documentation only. Not effective. W-R7 stays BLOCKED.** This is the standalone W-R7 amendment (option (a) of the post-merge plan): one self-contained, separately reviewable class **C** planning amendment (`DEVELOPMENT_WORKFLOW.md` §3.4, §3.6) in workstream [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]], raised by `IMP-APP-01_P30_U03_Disposable_Principal`. It replaces Amendment A1 r4 as the W-R7 proposal and carries **only** A1-2 / W-R7 with its tests. It is written against the Owner's 2026-12-15 selections **OD-W7-1 (a)** "Operator superuser compare-and-set" and **OD-W7-2 (i)** "Preserve recovery order with separate sweep and final fence". Those selections authorize this successor design and isolated disposable validation only. `IMPLEMENTATION_OF_WR7_R8_NOT_AUTHORIZED=YES`; *(r9)* likewise `IMPLEMENTATION_OF_WR7_R9_NOT_AUTHORIZED=YES`: no backend code implements W-R7 semantics. No operator procedure, no C-PROV, no live database operation.
 >
 > *(r9)* Revision r9 is the bounded correction requested by the Post-PR42 consolidated independent technical review of r8 at `bf7e9bc` (verdict **BLOCKED**; §16.4). Its corrections are collected, normatively, in §6.13 (WAL coverage, authority and the epoch boundary, recovery and lost connections, the P9 profile restriction and derivative workers) and §6.14 (the one scenario/anchor/deadline table), with the conflicting r8 sentences replaced in place. Where a §6.13 or §6.14 rule and an r8 sentence differ, §6.13/§6.14 govern. r9 resolves none of PB-1 to PB-3: it makes their acceptance criteria exact.
 >
 > *(r10)* Revision r10 is the bounded correction requested by the S10 delta review of r9 (author-commissioned non-author model review, bundle-based; **not** independent closure; verdict **REJECT**; §16.5). Its corrections are collected, normatively, in §6.15 (walsender exclusion and worker profile bound to the epoch, WAL retention and configuration fields, the exact deadline boundary, the option H binding, the restated safety proofs) and in the new §11 rows IL-27 to IL-41 and controls NC-W7-17b, NC-W7-22 and NC-W7-23; §15.1 adds the Owner decision matrix. r10 also corrects one defect the author found: `max_parallel_workers` is a user-settable parameter in PostgreSQL 16.16 (disposable run `wr7-exp5`), so r9's server-wide value could not prohibit parallel workers.
+
+> *(r11)* Revision r11 is the bounded correction requested by the S10 round-2 delta review of r10 (author-commissioned non-author model review, bundle-based; **not** independent closure; verdict **REJECT**; §16.6). It rewrites P16 (§4.3) as three separately evidenced change kinds; reclassifies NC-W7-22 and gives C-6b an isolating fixture (IL-35 (c)); names the compare-and-set checks in full wherever a range was stale (§6.6, §6.14, §7, §8.3, §10.4, §12 U03-T45 and U03-T47); and adds the run `wr7-exp5` to the inventory with its scope, limits and evidence hash (§1, §10.5). r11 resolves none of PB-1 to PB-3.
 >
 > Three properties stay unsatisfied (§9, PB-1 to PB-3). The gate is A1 r4's, unchanged: until PB-1, PB-2 and PB-3 are **resolved** in A1 r4's sense (§14: the selected route established, validated and independently accepted, not merely chosen), an independent review accepts the result and the Owner merges it, the accepted [[Post_PR30_U03_Application_Principal_Contract_r7]] text stays in force exactly as written. A looser rule, merge with W-R7 non-operational until PB-2 is established, would change that gate and is offered only as an Owner option (OD-W7-5 (b)).
 >
@@ -34,7 +36,7 @@ source_of_truth: "../../README.md"
 | S6 split independent review (Scope B verdict **BLOCKED**; recommends OD-W7-1 (a) and OD-W7-2 (i) as conditional directions) | held privately, 29 541 bytes, SHA-256 `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c`; sanitized record [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]] |
 | Owner selections | OD-W7-1 (a) and OD-W7-2 (i), IMP-APP-01 S7 instruction of 2026-12-15 |
 | PostgreSQL REL_16_16 source files (byte copies held privately with the IMP-APP-01 evidence; SHA-256) | `auth-scram.c` `f37bfc32c2d943b6831b93ca8959aa2546362daf5ea7b88c9f6bde16bedb13db`; `auth.c` `6803da2f479c149bec539985f611a83df73716f2b79838f0c972959a2bf2ec65`; `backend_status.c` `349e47e29e314b6949e6c86ee4f7c190f839b99a4da48eed559ea507e240e3c4`; `catcache.c` `779951bed309063fe2303c18e02c234bc16812b164f6f85ea8bc9d1a77a4e467`; `crypt.c` `0c508eb46d2d7a424c953422ddbdbbdf74b3c86d0a7c246b2679abe4f80b44b3`; `inval.c` `2934dcf53b94d7b38320db717a592c64cd90214ac5fecd8fca958a1b6a2fd81c`; `lock.c` `6443023cbdd3e698ef3741481dcfa8172ffad3e76858a74013ddc3b13332af5a`; `miscinit.c` `556e72104ec6b03446e4c333c0c89f005b7138c59430763ea3a2e993339b0588`; `pgstatfuncs.c` `f96e2c795441fb60e2174f00e438225e70bb49fff8d7266bbf575682bc588b35`; `postgres.c` `23efe26ad87264cb1d9356b19dff084161f9990d5555c9943bfc042689e0857a`; `postinit.c` `7678b03e29c142a67b89e64b83a84237831886926ac0769a922494ea5651f228`; `relcache.c` `031ceee9b7e35ad80169c77ec1c93aa8a517316300de00d037852c43248cb44c`; `signalfuncs.c` `b49eba840c0880cdeb1a4071c9c1253956ea4363fe9107a01f88741c6b3155e8`; `sinvaladt.c` `78359b5dab5100fa4e841536a8b6a2ef4292db2dc2c15d5831b8f0410478af43`; `snapmgr.c` `1e950f9fa06c1b2d6531a46b117930d4982bf406002b13c85a5c31deb51d4a54`; `xact.c` `fa0c40873d390ef255dff7f470e522f0723761f25a3f9f5939942dc7a7a944e4`. These are the REL_16_16 copies bound by A1 r2 §1 and A1 r3 §1 (same values) |
-| Disposable experiments | A1 r3: run `s5a1r3b` (§10.1). A1 r4: run `wr7-exp2` (§10.2). This revision: runs `wr7-exp3` (E-f) and `wr7-exp4` (E-g) (§10.3). All on `postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a`, synthetic roles, resources removed; outputs held privately |
+| Disposable experiments | A1 r3: run `s5a1r3b` (§10.1). A1 r4: run `wr7-exp2` (§10.2). r6: runs `wr7-exp3` (E-f) and `wr7-exp4` (E-g) (§10.3). *(r11)* r10: run `wr7-exp5` (worker profile, §10.5). All on `postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a`, synthetic roles, resources removed; outputs held privately |
 
 ## 2. What this amendment changes, and what it does not
 
@@ -109,7 +111,7 @@ P6 (the scoped fence role) is **not used** by this amendment: P14 replaces it (�
 
 | # | Premise | Used by | Source / evidence |
 |---|---|---|---|
-| P16 | *(r10: read with §6.15 (d); a logical row change is witnessed by a block reference with its transaction id, while a relation-file replacement or a relation-map change may leave no such reference and is caught only by W-2 and W-3b, and only inside the covered range of W-3c)* **WAL witness.** Every committed or aborted write to a relation of the role-catalog closure (§6.9 W-2: `pg_authid`, `pg_auth_members`, every index on them, the TOAST heap of each and its TOAST index) is WAL-logged at every `wal_level` (shared catalogs are always logged) with a block reference to the relation's filenode and the writing transaction's id. `pg_walinspect.pg_get_wal_block_info(start, end)` (PostgreSQL 16) lists those references between two LSNs, provided the WAL in that range is still available. A session cannot suppress catalog WAL. The function needs superuser or `pg_read_server_files`, and the extension must exist in the connected database. | Option W (§6.9) | PostgreSQL 16 documentation of `pg_walinspect`; **E-f** (§10.3) |
+| P16 | *(r11: rewritten as one coherent premise; r10 had prefixed a qualifier that contradicted the original sentence, S10 round-2 finding R2-02)* **WAL witness.** Three kinds of change to the role-catalog closure K (§6.9 W-2: `pg_authid`, `pg_auth_members`, every index on them, the TOAST heap of each and its TOAST index) are distinguished, each with its own WAL evidence and its own detector. **(1) Logical tuple writes:** an insert, update, delete or row lock of a row of `pg_authid` or `pg_auth_members`, with its index-entry and TOAST writes. The writing transaction is assigned an id, and each write is WAL-logged at every `wal_level` (shared catalogs are always logged) as a record that carries that transaction id and a block reference to the member's filenode, whether the transaction later commits or aborts. Detector: **W-3** (block references, allowlist, X). **(2) Relation-file replacements:** `VACUUM FULL`, `CLUSTER`, `REINDEX` or another rewrite that gives a member of K a new filenode. Such a change need not leave a block reference to the triple recorded in E-wal. Detectors: the **W-2** closure comparison (K resolved again at C) and the **W-3b** records-level scan (`Storage` records in `global/`, `Heap2` `NEW_CID` or `REWRITE` naming a member of K). **(3) Relation-map changes:** an update of the shared relation map, through which a mapped shared catalog changes filenode. It is logged as a `RelMap` record, not as a block reference to K. Detector: **W-3b** (any `RelMap` record fails C-11). In every case the evidence counts only inside the covered range [E-lsn, T) of W-3c; outside it nothing is claimed (W-3c, W-5). `pg_walinspect.pg_get_wal_block_info(start, end)` and `pg_get_wal_records_info(start, end)` (PostgreSQL 16) list the references and records between two LSNs, provided the WAL in that range is still available. A session cannot suppress catalog WAL. The functions need superuser or `pg_read_server_files`, and the extension must exist in the connected database. | Option W (§6.9: W-2, W-3, W-3b, W-3c) | PostgreSQL 16 documentation of `pg_walinspect`; **E-f** (§10.3) is evidence for kind (1) only; kinds (2) and (3) are not validated (§10.4) |
 | P17 | **Process handle.** On Linux ≥ 5.3, `pidfd_open(pid)` returns a handle to the process that holds `pid` at that moment. `pidfd_send_signal` on that handle reaches that process only; after it exits, the call fails with `ESRCH` and never reaches a later process with the same number. A process number is not reused while its process is alive (it is reaped by the postmaster). | Option H (§6.10) | Linux `pidfd_open(2)`, `pidfd_send_signal(2)`; **E-g** (§10.3) |
 
 ## 5. Prerequisites (C-PROV; not authorized here)
@@ -241,6 +243,8 @@ R8 (a) is one GT, started only after W-R7-F completed within D_F and with E unch
 - **C-12** The epoch boundary of §6.11 holds: route B-H is recorded for this LOGIN, or every member of E-q that is not a session of the LOGIN has ended.
 - **C-13** *(r10, R9-N2)* E-wprof read now equals the record and the required profile values of §6.1, with no `pending_restart`.
 
+*(r11, S10 round-2 R2-03)* **The compare-and-set checks** are exactly C-1 to C-10 with C-6b, C-12 and C-13, and C-11 with option W. Every place in this text that lists them names them in full.
+
 Then `ALTER ROLE … LOGIN`; record the new E-row (x_8) and the transaction id; commit (GT-6). R8 (b) and R8 (c) follow as accepted.
 
 ### 6.7 Failure handling and activation-abort conditions
@@ -332,7 +336,7 @@ If the Owner selects option N (§9.3), these replacements apply, and no operator
 
 | Scenario | Starts with (anchor) | Sweep W-R7-S | Final fence W-R7-F + compare-and-set C | Deadlines | Separate bound kept |
 |---|---|---|---|---|---|
-| Initial activation | creation GT acknowledged: t_V, x_5 (and E-lsn, option W) | none | W-R7-F anchored at the first observation after t_V (earlier-secret probe omitted); C-1 to C-12 | D_F from the creation GT | E18 R8 (a)–(c) |
+| Initial activation | creation GT acknowledged: t_V, x_5 (and E-lsn, option W) | none | W-R7-F anchored at the first observation after t_V (earlier-secret probe omitted); C *(r11: C-1 to C-10 with C-6b, C-12 and C-13; C-11 with option W)* | D_F from the creation GT | E18 R8 (a)–(c) |
 | Normal rotation | R1 (a) `NOLOGIN` GT acknowledged: t_N, x_N (E-lsn) | none as W-R7-S (R2–R4 as accepted, R4 terminations as guarded signals) | R5 GT (E-row = x_N): t_V, x_5; R6; W-R7-F anchored after t_V; C | D_F from the R5 GT | E18 R8 (a)–(c) |
 | Emergency sweep (unknown outcome, F-3) | quarantine; primary and exact LOGIN identity verified; immediate-disable `NOLOGIN` GT: new t_N, x_N, new E-lsn | W-R7-S anchored at the first observation after t_N; two counted checks | after the sweep: R5 GT with a new generation, R6, W-R7-F, C | D_S from the `NOLOGIN` GT, then D_F from the R5 GT | E18 R8 (a)–(c) |
 | Final fence only (pre-commit failure, F-1/F-2) | the failed run's state; F-2 `NOLOGIN` GT if enablement was possible | none if the LOGIN was never enabled by this run; otherwise as the emergency sweep | new R5 GT, R6, W-R7-F, C | new D_F | E18 R8 (a)–(c) |
@@ -362,7 +366,7 @@ The accepted order is kept exactly: `NOLOGIN` at once (t_N) → repeated R7 = **
 
 | Case | Sweep (W-R7-S) | Final fence and compare-and-set | Deadlines |
 |---|---|---|---|
-| Initial activation | None: no generation was ever enabled | Creation GT gives t_V and x_5 (and E-lsn, option W); W-R7-F with the earlier-secret probe omitted; C-1 to C-10 and C-12 (C-11 with option W) | D_F from the creation GT |
+| Initial activation | None: no generation was ever enabled | Creation GT gives t_V and x_5 (and E-lsn, option W); W-R7-F with the earlier-secret probe omitted; *(r11)* C-1 to C-10 with C-6b, C-12 and C-13 (C-11 with option W) | D_F from the creation GT |
 | Normal rotation | None as W-R7-S: R1 (a) is a `NOLOGIN` GT (records x_N, and E-lsn with option W); R2 to R4 as accepted, with R4's operator termination as guarded signals | R5 GT (requires E-row = x_N), R6, W-R7-F, C | D_F from the R5 GT |
 | Interrupted or ambiguous R8 (F-3) | `NOLOGIN` GT at once (new t_N, x_N, new E-lsn); W-R7-S | R5 GT with a new generation, R6, W-R7-F, C | D_S, then D_F |
 | Failure before R8 (a) (F-1, F-2) | None: the LOGIN was not enabled by this run. After F-2 the next attempt starts at a new R5 (§6.3 (vii) kept) | New R5 GT, R6, W-R7-F, C | New D_F |
@@ -443,7 +447,7 @@ G-S makes no claim about authentications with the ambiguously enabled verifier t
 ### 8.3 G-F (final fence)
 
 As §8.1 points 1 to 7, with these substitutions:
-- continuity (point 6) is carried by E: GT-4 at every observation and signal, and C-1 to C-10 and C-12 (C-11 with option W) at the transition, instead of the fence-role conditions;
+- continuity (point 6) is carried by E: GT-4 at every observation and signal, and *(r11)* C-1 to C-10 with C-6b, C-12 and C-13 (C-11 with option W) at the transition, instead of the fence-role conditions;
 - signals are bound by P14 instead of P6, or by option H.
 
 ### 8.4 G-C (compare-and-set; P10 to P13)
@@ -559,7 +563,7 @@ E-g ran on Linux 6.6 (WSL2), in a sidecar sharing the server's PID and network n
 
 ### 10.4 Not validated
 
-- The complete procedure end to end: GT for R1 (a) and R5, W-R7-S with P9 under a held startup, W-R7-F under E, C-1 to C-12 (C-11 with option W).
+- The complete procedure end to end: GT for R1 (a) and R5, W-R7-S with P9 under a held startup, W-R7-F under E, *(r11)* C-1 to C-10 with C-6b, C-12 and C-13 (C-11 with option W).
 - Failover and restore; an unknown commit at C; lock-wait bounds under a long catalog writer.
 - Option W under WAL recycling and with a run-scoped slot; option W across a checkpoint with full-page images (allowlist sufficiency).
 - E-f with the full closure K of W-2 (TOAST index included), the closure comparison and a relation-file replacement (IL-21).
@@ -569,8 +573,23 @@ E-g ran on Linux 6.6 (WSL2), in a sidecar sharing the server's PID and network n
 - Option H with a forced pid reuse (NC-W7-15 as specified in §11); option H under a restricted `CAP_KILL` profile.
 - *(r10)* The worker profile of §6.15 (b) beyond the one query shape of `wr7-exp5`: the REL_16_16 `bgworker.c` / `parallel.c` source check that no dynamic background worker can register without a free slot, and extension background workers.
 - *(r10)* IL-27 to IL-41 and NC-W7-17b, NC-W7-22, NC-W7-23 (specified in §11, not run).
+- *(r11)* P16 kinds (2) relation-file replacement and (3) relation-map change: no run has produced either inside a watched range.
 
 None of this evidence is mapped to an accepted U03-T47 row, and none gives W-R7 normative status.
+
+### 10.5 r10 run `wr7-exp5` (worker profile) *(r11, S10 round-2 R2-04)*
+
+Pinned image, PostgreSQL 16.16, `--network none`, a synthetic superuser only, containers removed (0 left). Author-run; not independent validation.
+
+| Part | Case | Observed |
+|---|---|---|
+| A | `pg_settings` contexts on a default server | `max_parallel_workers`, `max_parallel_workers_per_gather` and `max_parallel_maintenance_workers` have context `user`; `max_worker_processes`, `max_logical_replication_workers`, `max_wal_senders` and `shared_preload_libraries` are `postmaster`; `session_preload_libraries` is `superuser` |
+| B | server started with `max_worker_processes` = 0 and `max_logical_replication_workers` = 0; a session sets `max_parallel_workers` = 8, `max_parallel_workers_per_gather` = 4, `debug_parallel_query` = on and zero parallel costs, then runs `EXPLAIN (ANALYZE)` of a count over 200 000 rows | `Workers Planned: 1`, `Workers Launched: 0`; no parallel-worker row in `pg_stat_activity`; no logical replication launcher |
+| C | control: default server (`max_worker_processes` = 8), same session settings | `Workers Launched: 1` |
+
+Evidence (held privately): run record SHA-256 `b3f141de2d052b35e5efb36d7e01cf46b5759d71cb683ce0e818977a59fce407`.
+
+**Scope and limits.** One query shape and one forced-parallel route. It is evidence that a session cannot raise the parallel-worker count above a server started with `max_worker_processes` = 0 on that route; it is **not** a source-level proof that no dynamic background worker can start under that profile (REL_16_16 `bgworker.c` / `parallel.c`, §10.4) and says nothing about extension workers.
 
 ## 11. Deterministic interleaving specifications and negative controls (for the amended U03-T45)
 
@@ -612,7 +631,7 @@ Each case runs on a disposable PostgreSQL 16.16 cluster with synthetic roles. Or
 | IL-32 *(r9/r10)* | F-2 runs against a server where the LOGIN's name now belongs to a replacement role (different OID), or the endpoint answers with a wrong authenticated identity | F-2 refuses to mutate: exact LOGIN identity (OID, creation incarnation) or primary identity not verified; quarantine | (5) |
 | IL-33 *(r9/r10)* | Deadline boundary: (i) an observation whose last result arrives exactly at D; (ii) a statement that would start at D; (iii) R8 (a) `COMMIT` sent before D_F with the acknowledgement held until after D_F | (i) the observation is failed; (ii) it is not started; (iii) unknown outcome, F-3 (§6.15 (c)); in no case does a counted check or `ACTIVE` result | (4) |
 | IL-34 *(r9/r10)* | After a lost connection the old backend still holds its `pg_locks` row when the run tries to resume | GT-3b: the run waits within its phase deadline for the old (`pid`, `backend_start`) to disappear from `pg_stat_activity` and `pg_locks`; if it does not, quarantine; no mutation is issued meanwhile | (4) |
-| IL-35 *(r10)* | Between GTs an out-of-procedure `ALTER ROLE … REPLICATION` is applied to the LOGIN and reverted to `NOREPLICATION` before C, or kept | Kept: C-6b refuses (unit fixture) and GT-4 refuses (E-attr); reverted: GT-4 refuses at the next GT (E-attr `xmin` path via E-row) and, with option W, C-11 refuses | (3) |
+| IL-35 *(r10; r11 adds (c))* | (a) Between GTs an out-of-procedure `ALTER ROLE … REPLICATION` is applied to the LOGIN and kept; (b) the same, reverted to `NOREPLICATION` before C; (c) *(r11)* the LOGIN already has `REPLICATION` when the run records E in its first GT, and nothing changes afterwards | (a) C-6b refuses (unit fixture) and GT-4 refuses (E-attr); (b) GT-4 refuses at the next GT (E-attr `xmin` path via E-row) and, with option W, C-11 refuses; (c) E-attr is equal at every GT, so GT-4 cannot fire; **only** C-6b's predicate (`rolreplication` false) refuses | (3) |
 | IL-36 *(r10)* | The server runs with `max_worker_processes` > 0, or a `background worker` row exists at C | C-13 refuses (unit fixture); with the required profile, a forced-parallel query of a LOGIN session launches no worker (`wr7-exp5` shape) | (3) |
 | IL-37 *(r10, W)* | Between E-lsn and C the slot's `restart_lsn` advances past E-lsn, or `wal_compression` / `full_page_writes` changes | C-11 refuses on E-walcfg; with the WAL range incomplete, W-3c quarantines | (8) |
 | IL-38 *(r10, H)* | Wrong postmaster: the server was restarted after the observation (`pg_postmaster_start_time()` differs from E-inc) | H-0 sends no signal; GT-4 refuses; observation failed | (7) |
@@ -650,9 +669,9 @@ Each case runs on a disposable PostgreSQL 16.16 cluster with synthetic roles. Or
 - **NC-W7-20 (W), combined control:** a witness without both W-3b and the closure comparison: IL-25 must then pass wrongly. It shows that the two together detect relation replacement; it does **not** isolate W-3b. An isolating fixture would need a replacement that ends on the original filenode, which cannot be produced on demand; isolation of W-3b stays open (finding WR7-R7-04).
 - **NC-W7-21:** a GT without the whole-GT deadline GT-3a: IL-26 must then exceed the per-GT bound.
 - **NC-W7-17b (W)** *(r9 named it; r10 defines it)*: a witness with a closure exception (the closure comparison W-2 disabled for one member of K) run on a range that also holds a `RelMap` record: W-3b must still fail C-11, so a closure exception never masks the records-level scan; a witness without W-3b must then pass wrongly.
-- **NC-W7-22** *(r10)*: a compare-and-set without C-6b: IL-35 (kept variant) must then reach R8 (a) wrongly.
-- **NC-W7-23** *(r10)*: a compare-and-set without C-13: IL-36 must then reach R8 (a) wrongly.
-- **Unit predicates (r9 §6.13 (d), r10).** C-4, C-6, C-6b, C-7 and C-13 are each run alone against a fixture and the recorded E, separately from the whole-flow GT-4 comparison; the per-check isolation table above extends with C-6b (target: IL-35 kept; overlap: GT-4) and C-13 (target: IL-36; overlap: none).
+- **NC-W7-22** *(r10; r11 corrected, S10 round-2 R2-01)*: a compare-and-set without C-6b, and with no other check of the `rolreplication` requirement, run on **IL-35 (c)**: the run must then reach R8 (a) wrongly. r10 named IL-35 (a); there GT-4 still refuses on E-attr, so the control was vacuous. IL-35 (a) and (b) are kept as **overlap (redundancy) cases**, not as evidence for C-6b.
+- **NC-W7-23** *(r10; r11 made exact)*: a compare-and-set without C-13, run on IL-36 with the server **started** with `max_worker_processes` > 0 before E was recorded (E-wprof equal at every GT, so GT-4 cannot fire): the run must then reach R8 (a) wrongly.
+- **Unit predicates (r9 §6.13 (d), r10).** C-4, C-6, C-6b, C-7 and C-13 are each run alone against a fixture and the recorded E, separately from the whole-flow GT-4 comparison; the per-check isolation table above extends with C-6b *(r11)* (target: IL-35 (c); overlap: none; isolated in the full run: yes; IL-35 (a), (b): overlap GT-4, unit fixture only) and C-13 (target: IL-36, server-profile variant; overlap: none; isolated: yes).
 
 ## 12. Impact on W-R7, E18, U03-T45 and U03-T47 (affected clauses, PROPOSED)
 
@@ -671,8 +690,8 @@ Each case runs on a disposable PostgreSQL 16.16 cluster with synthetic roles. Or
 | §5E **R-r** | *(r9: stimulus and result)* **Stimulus add:** "(4) the same three checks with an unresolved startup set; (5) a failed guarded transaction or missing retirement evidence; (6) each scenario row of W-R7 r9 §6.14 interrupted at its anchor". **Result add:** "(4) none counts until every member is resolved by positive evidence; (5) not established; (6) the outcome W-R7 r9 §6.7 F-0 assigns (pre-commit: F-1; unknown: F-3 with the sweep before a fresh R5)" |
 | §5E **R-o** *(r9)* | **Add:** "each anchor and deadline is the one W-R7 r9 §6.14 gives for the scenario; the E18 R8 (a)–(c) bound is kept separately" |
 | §5E new row **R-s** | **Add:** "R-s *(W-R7 r8)* Earlier-generation authentication and authority changes across the rotation. Expected: (1) a startup that read the earlier verifier before R5 and holds its exchange open is in S of W-R7-F and is resolved before C; (2) a startup with a pre-t_N view of the LOGIN held by lock wait or `post_auth_delay` is in S_N of W-R7-S and resolved before R5; (3) a role change between GTs (toggle, verifier change, membership regrant, privileged-role change) makes the next GT or C refuse, then F-2; (4) an unknown commit at C follows F-3; (5) a restart, promotion or restore voids the run and quarantines; (6) an overlapping run is refused by C-4 or C-8; (7) a signal never reaches another subject at check time, and with option H not after it either; (8) a reverted transient membership or privileged role is **not** detected by the baseline (PB-1, documented limitation) and is refused by C-11 with option W, as is a relation-file replacement of a role catalog; (9) a session that acts as the LOGIN through a membership removed before the epoch is refused by C-12 (W-R7 r8 §6.11)" |
-| **U03-T45** | *(r9: and IL-27 to IL-34, NC-W7-17b, the detector-isolation tests of W-3e and the unit-predicate tests of §6.13 (d); r10: IL-27 to IL-41 now defined in §11, with NC-W7-17b, NC-W7-22, NC-W7-23 and the C-6b / C-13 unit predicates)* **Add cases** IL-1 to IL-26 (§11) with the negative controls NC-W7-1 to 21 and the per-check isolation table; GT lock timeout; each of C-1 to C-12 rejecting its unit fixture; F-2 after each failure; D_S and D_F expiry; initial activation via the creation GT. Cases marked W or H apply only with that option. **Replace** "only zero checks strictly after t_N + `authentication_timeout` count" with "only checks counted under W-R7 r8 §6.4 (v) or §6.3 (vi) count" |
-| **U03-T47** | I-ROT is **R-a to R-s**, so T47 has **62** rows. R-s maps to the T45 cases above. The 61 existing mappings are unchanged and stay distinct from the R-s row. *(r9)* The rows for R-l, R-o and R-r are re-bound to §6.14 and the T45 cases IL-27 to IL-34 and NC-W7-17b; the full semantic binding of all 62 rows remains **open** for the independent review (the count is arithmetic only) |
+| **U03-T45** | *(r11: the operative text now lists every case; the r9 and r10 parenthetical additions are folded in, S10 round-2 R2-03)* **Add cases** IL-1 to IL-41 (§11), including IL-35 (a) to (c); the negative controls NC-W7-1 to NC-W7-23 and NC-W7-17b with the per-check isolation table; the detector-isolation tests of W-3e; the unit-predicate tests of §6.13 (d) and §11 (C-4, C-6, C-6b, C-7, C-13); GT lock timeout; each compare-and-set check (C-1 to C-10 with C-6b, C-12 and C-13; C-11 with option W) rejecting its unit fixture; F-2 after each failure; D_S and D_F expiry; initial activation via the creation GT. Cases marked W or H apply only with that option. **Replace** "only zero checks strictly after t_N + `authentication_timeout` count" with "only checks counted under W-R7 r8 §6.4 (v) or §6.3 (vi) count" |
+| **U03-T47** | I-ROT is **R-a to R-s**, so T47 has **62** rows. R-s maps to the T45 cases above. The 61 existing mappings are unchanged and stay distinct from the R-s row. *(r9)* The rows for R-l, R-o and R-r are re-bound to §6.14 and the T45 cases IL-27 to IL-34 and NC-W7-17b. *(r11)* The R-s row binds IL-1 to IL-41 through the R-s item each names in the last column of §11 (IL-35 and IL-36: item (3); IL-37: item (8); IL-38 to IL-41: item (7)), with NC-W7-1 to NC-W7-23 and NC-W7-17b as the sensitivity controls of those items; the full semantic binding of all 62 rows remains **open** for the independent review (the count is arithmetic only) |
 | C-PROV (Register) | **Add** items: PR-1 to PR-4; PR-5 (option W) and PR-6 (option H) if selected; the epoch-boundary route of §6.11 (B-H audit, or B-S by restart or by ending sessions); the D_S, D_F, GT and signal bounds; PB-2; the residuals of the options not selected. No fence-role item |
 | R2, R3, R6, R8 (b) and (c), §8, R-e, R-k, R-o | Unchanged in wording: each refers to W-R7, which then means this rule |
 
@@ -711,6 +730,7 @@ Each case runs on a disposable PostgreSQL 16.16 cluster with synthetic roles. Or
 | r6 → r7 (delta review of `74bbe74`) | header, §4.2 P9, §6.2 GT-3a, §6.6 C-8, §6.9 W-3b, §6.11 B-0/B-0a/B-S, §7, §8.3, §10.4, §11, §12, §14, §15 | dispositions in §16.2 |
 | r7 → r8 (delta review of `92334c6`) | §4.2 P9, §5 PR-1a, §6.2 GT-3a, §6.11 B-0, §11 NC-W7-20, §14, §16 | dispositions in §16.3 |
 | r9 → r10 (S10 delta review of r9 at `5bc80eb`) | header, §4.3 P16, §6.1 E-attr/E-wprof/E-walcfg, §6.6 C-6b/C-11/C-13, §6.7 F-0 order and F-1/F-5, §6.10 H-0/H-2, §6.15, §8.5, §8.6, §10.4, §11 IL-27 to IL-41 and NC-W7-17b/22/23, §12 T45, §15.1, §16 | dispositions in §16.5 |
+| r10 → r11 (S10 round-2 delta review of r10 at `553ae97`) | header, §1, §4.3 P16, §6.6, §6.14, §7, §8.3, §10.4, §10.5, §11 IL-35 and NC-W7-22/23, §12 T45/T47, §16 | dispositions in §16.6 |
 | A1 r1–r4 copies of A1-1, A1-3, AT-04-M1 and the annex index entry IDX-1 | — | **not carried**: effective through A1-core; the annex index is `main`'s and is not touched |
 
 ## 14. Gates
@@ -763,6 +783,7 @@ Merge order relative to M6-PX is the Owner's choice; neither depends on the othe
 | W-R7 r8 (proposed, not reviewed) | 2026-12-16 | Addresses the delta review of r7 at `92334c6` (§16.3): PR-1a single superuser session per epoch as a C-PROV dependency for the post-B-0 `SET SESSION AUTHORIZATION` path; P9 and G-S marked conditional on two unverified premises; unknown cancel or rollback handled fail-closed; NC-W7-20 labelled a combined control; change-record table repaired. **Not reviewed:** the review loop stops here, and r8 goes to an independent human review at its exact SHA. W-R7 stays **BLOCKED**. |
 | W-R7 r9 (proposed, not reviewed) | 2026-12-19 | Bounded correction for the Post-PR42 consolidated independent review of r8 at `bf7e9bc` (§16.4): one locked WAL target with complete readable coverage, full-K rewrite handling and detector isolation (W-3c to W-3e); admission-in-progress, effective roles, the P9 profile restriction and derivative-worker prohibition, the C-PROV authority epoch and B-H/B-S preconditions (§6.13 (b)); pre-commit versus unknown outcome, identity verification, verified release (F-0, F-2, F-3, GT-3b); the single scenario/anchor/deadline table §6.14 and the R-r/R-o/T45/T47 deltas; PB-2/PB-3 kept operational with H's host and identity requirements; OD-W7-3 to 7 recommendations restated. A1-core and IDX-1 unchanged. No backend implementation. W-R7 stays **BLOCKED**. |
 | W-R7 r10 (proposed, not reviewed) | 2026-12-20 | Bounded correction for the S10 delta review of r9 at records head `5bc80eb` (author-commissioned non-author model, bundle-based; not independent closure; §16.5): walsender exclusion bound to E-attr and C-6b; worker profile E-wprof and C-13 with `max_worker_processes` = 0 (r9's user-settable `max_parallel_workers` route withdrawn, `wr7-exp5`); E-walcfg and C-11 over [E-lsn, T); F-0 before F-1 and F-1 limited to verified pre-commit; the exact deadline boundary; H-0 and the extended H-2; §8.6 restated proofs with precedence over §8; IL-27 to IL-41, NC-W7-17b, NC-W7-22, NC-W7-23 defined; §15.1 Owner decision matrix with availability consequences. Copied blocks and A1-core/IDX-1 untouched. W-R7 stays **BLOCKED**. |
+| W-R7 r11 (proposed, not reviewed) | 2026-12-20 | Bounded correction for the S10 round-2 delta review of r10 at `553ae97` (author-commissioned non-author model, bundle-based; not independent closure; §16.6): P16 rewritten as three change kinds with their detectors; NC-W7-22 re-targeted to the isolating fixture IL-35 (c) and NC-W7-23 made exact; the compare-and-set checks named in full in §6.6, §6.14, §7, §8.3, §10.4 and §12 U03-T45/T47 (IL-1 to IL-41 in T45; R-s binding in T47); run `wr7-exp5` added to §1 and §10.5 with its evidence hash. PB-1 to PB-3 unsatisfied; W-R7 BLOCKED |
 
 ### 16.1 Review dispositions (r5 review)
 
@@ -838,3 +859,16 @@ Review of r9 at records head `5bc80eb` (r9 amendment `81e3fa8`, precedence `be09
 | Original finding 5 residual: H algorithm checks only `usesysid` and the handle | — | Accepted: H-0 binding and extended H-2; IL-38 to IL-41 |
 
 PB-1, PB-2 and PB-3 remain **unsatisfied** (evidence-supported only as unsatisfied). W-R7 stays **BLOCKED**. No Owner decision is made here.
+
+### 16.6 Review dispositions (r10, S10 round-2 delta review)
+
+Review of r10 at `553ae97f5d7bc2d80b6c46a188a4a653d66bcf5b`: an author-commissioned review by a non-author model (Codex), read-only, from an author-assembled bundle; it is **not** independent closure. Verdict **REJECT**. On the r9 findings it judged R9-N3, R9-N5 and R9-N6 closed and R9-N1, R9-N2 and R9-N4 partially closed; the four new findings below carry the remaining parts.
+
+| Finding | Severity | Disposition in r11 |
+|---|---|---|
+| R2-01 NC-W7-22 vacuous: GT-4 still refuses IL-35 (kept) on E-attr | HIGH | Accepted: isolating fixture IL-35 (c), where the LOGIN has `REPLICATION` before E is recorded and only C-6b's predicate can refuse; NC-W7-22 re-targeted to it; IL-35 (a), (b) recorded as overlap; NC-W7-23 restated on the server-profile variant of IL-36 |
+| R2-02 P16 holds mutually exclusive premises | HIGH | Accepted: P16 rewritten (§4.3) as logical tuple writes (W-3), relation-file replacements (W-2 closure, W-3b) and relation-map changes (W-3b), each only within W-3c's covered range |
+| R2-03 C-13 and the new tests not propagated into the acceptance mappings | HIGH | Accepted: the compare-and-set checks defined once in §6.6 and named in full in §6.14, §7, §8.3, §10.4 and §12; U03-T45 operative text lists IL-1 to IL-41 and NC-W7-1 to NC-W7-23 with NC-W7-17b; U03-T47 binds the R-s row to IL-1 to IL-41 by item |
+| R2-04 `wr7-exp5` absent from the inventory | LOW | Accepted: §1 and §10.5 with scope, limits and the evidence hash |
+
+The incorporated copies (§4.1, §6.3, §8.1), A1-core and IDX-1 are unchanged. PB-1, PB-2 and PB-3 remain **unsatisfied**. W-R7 stays **BLOCKED**. No Owner decision is made here. r11 is not re-reviewed in this session.
