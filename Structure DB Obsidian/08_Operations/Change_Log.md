@@ -972,3 +972,7 @@ These S4 records are a local commit on top of `ebab200`: `LOCAL_ONLY` / `NOT_PUS
 ## 2026-12-16 — DPT-PLAN-011 A1-core S5: PR #42 review and S3 erratum
 
 Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) (head `ebab200`, +408 / −0). Non-author model review (OpenAI Codex, author-assembled bundle): ACCEPT-WITH-CHANGES. Erratum to the S3 Report: 408 lines added, not 214 (the S3 Report is not edited). S3/S4 record hashes verified against their Git blobs. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
+
+## 2026-12-19 — DPT-PLAN-011 A1-core S6: independent-review import and validator clarification
+
+Docs only, local. Imported the Post-PR42 consolidated independent review for the PR #42 scope (ACCEPT-WITH-CHANGES). Erratum 2 to the S3 Report: the 46→57 validator rise is 11 pre-existing Project_Status targets (the task note's 5 were already counted). The S3 Report is not edited; the 408-line erratum is preserved. New: [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]]; [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.

@@ -1325,3 +1325,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-16 | DPT-PLAN-011 / A1-core S5 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S5 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | PR #42 state read-only; Codex read-only review of an author-assembled bundle (ACCEPT-WITH-CHANGES; not independent human review); `git diff --numstat` for the erratum; record hashes from Git blobs; validator, privacy scan, `git diff --check` | review imported; erratum recorded; gates unchanged | local commit on top of `266b7a8` (`LOCAL_ONLY`) |
+
+## 2026-12-19 — DPT-PLAN-011 / A1-core S6 (independent-review import, Erratum 2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | DPT-PLAN-011 / A1-core S6 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | review identity (size, SHA-256); S3/S5 blob hashes; PR #42 state read-only; validator 57 → 57; privacy scan; `git diff --check` | review imported; Erratum 2 recorded; gates unchanged | local commit on top of `8fbaee1` (`LOCAL_ONLY`) |

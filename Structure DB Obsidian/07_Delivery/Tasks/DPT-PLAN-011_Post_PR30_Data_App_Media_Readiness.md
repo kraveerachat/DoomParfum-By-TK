@@ -690,3 +690,17 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Reports (A1-core S5):** [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]], [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Summary]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `b4722b01c94b582f4bc565d49cffa217d1dccabf66032465087f2bd2cf224f35`, summary `f37a3e0d42e0c6a25178938f39775e6bab341d6cac60b11af2d7b95b744976c5`).
 
 **Next action:** (1) Owner authorization to publish `266b7a8` and the S5 commit to PR #42; (2) independent review of PR #42 at its exact head; (3) Owner merge decision.
+
+## Session 2026-12-19 (A1-core S6) — independent-review import and validator clarification
+
+**Authority:** Owner instruction "Integrated Development S9: Independent Review Remediation", topic F. **Classification:** A (continuation; same branch and Draft PR #42; no new PR).
+
+**Review imported:** Post-PR42 consolidated independent technical review (private; 51,166 bytes, SHA-256 `7a59248dfd76fb91f9cc4c480f52c86f48704b4a9a874b3ea8b13893b95cd7fb`, verified). PR #42 records at `ebab200` / `266b7a8` / `8fbaee1`: **ACCEPT-WITH-CHANGES**. The 408-line erratum, the record hashes, the receipt and the merged files were confirmed; R-01 needs no normative edit.
+
+**Correction:** Erratum 2 to the S3 Report ([[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]] §3): the 46→57 validator rise is 11 pre-existing Project_Status targets; the task note's 5 were already in the six-file comparator. Finding status: AUTHOR-ADDRESSED, INDEPENDENT CLOSURE PENDING.
+
+**Gates:** unchanged. **Git:** local commit on top of `8fbaee1`, `LOCAL_ONLY` / `NOT_PUSHED`, `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (A1-core S6):** [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]], [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]] (PUBLIC_SAFE).
+
+**Next action:** (1) Owner authorization to publish `266b7a8`, `8fbaee1` and the S6 commit to PR #42; (2) targeted independent closure of Erratum 2; (3) Owner merge decision.
