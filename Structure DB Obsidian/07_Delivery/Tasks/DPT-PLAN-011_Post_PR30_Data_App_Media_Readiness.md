@@ -624,3 +624,28 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Reports (W-R7 standalone):** [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `8d7dcd02903b0c32c511e62e3de8ea5d8bfc30360202e4fbba7c6af514eeeb1a`, summary `a46e5defb10b2fbc5eff5ecf3b845e9e5f9fb195c09e38e4b84afd9bc36bbee2`, handoff `de7bdaa4857276019f5ddbfbc59c29066a90f05c5706a0ef07e096905165ea98`).
 
 **Next action:** (1) Owner decisions OD-W7-3 to OD-W7-7; (2) authorization to publish this branch as one Draft Planning Amendment PR; (3) independent review at `bf7e9bc`.
+
+## Session 2026-12-19 (W-R7 r9, S9): independent-review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation", Topic C. **Classification:** C. Same branch; no new task or PR.
+
+**Input:** Post-PR42 consolidated independent technical review of r8 at `bf7e9bc`, held privately. W-R7 verdict BLOCKED (3 BLOCKER, 2 HIGH).
+
+**Work:**
+- r9 `81e3fa84599e930fd90c79bf670e8776ae7bc212`:
+  - W-3c/W-3d/W-3e;
+  - F-0..F-3 and GT-3b;
+  - §6.13 (a)–(e) and the §6.14 table;
+  - §12 deltas;
+  - OD-W7-3..7 restated;
+  - §16.4 dispositions.
+- Precedence clause `be09ecb837fce592cad8a4084426c34b889180e6`.
+- Final document Git LF SHA-256 `2bd01b7463e665687ae5296a60fc33c3369a18facee8c732048f59631058815f`.
+
+**Gates:** W-R7 PROPOSED r9, **BLOCKED**. PB-1, PB-2 and PB-3 unsatisfied. A1-core and IDX-1 unchanged. No backend W-R7 implementation.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Records (W-R7 r9):** [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+**Next action:** OD-W7-6 (publication and the exact-SHA independent review at `be09ecb`), then OD-W7-3/4/5/7.

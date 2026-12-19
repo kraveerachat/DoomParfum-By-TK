@@ -944,3 +944,14 @@ Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. 
 ## 2026-12-16 — DPT-PLAN-011 standalone W-R7 successor (r5 to r8)
 
 Docs only, local, PROPOSED. New [[Post_PR30_U03_Amendment_WR7_Standalone]] on `plan/p30-u03-wr7-standalone` (from `main` `6c60de3`), head r8 `bf7e9bc`. Three non-author model review rounds (OpenAI Codex, author-assembled bundles; each REJECT; not independent); r8 handed to independent human review. Gates unchanged (W-R7 BLOCKED; PB-1 to PB-3 open). New: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+## 2026-12-19 — DPT-PLAN-011 W-R7 r9 (S9)
+
+Docs only, local, PROPOSED. r9 `81e3fa8` and `be09ecb` address the Post-PR42 consolidated independent review of r8 (BLOCKED):
+- WAL coverage to one target;
+- authority and epoch boundary;
+- recovery F-0..F-3;
+- one scenario table;
+- PB-2 and PB-3 operational.
+
+W-R7 BLOCKED; A1-core and IDX-1 unchanged. New: [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
