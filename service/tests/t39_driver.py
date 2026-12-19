@@ -195,10 +195,23 @@ def sh(*args, check=True, capture=True):
     return r
 
 
+def _image_id(ref: str) -> str:
+    return sh("docker", "image", "inspect", "--format", "{{.Id}}", ref).stdout.strip()
+
+
+def _provenance_bound(p: dict) -> bool:
+    """S10: both image ids resolved, and the inspected service container runs exactly the runtime image id."""
+    return (bool(p.get("runtime_image_id")) and bool(p.get("test_image_id"))
+            and p.get("service_container_image_id") == p["runtime_image_id"])
+
+
 def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> int:
     p = f"dpt-u03-{runid}-t39"
     net, vol, svc = f"{p}-net", f"{p}-cfg", f"{p}-svc"
     rec = {"resources": [net, vol, svc], "log_policy_expected": LOG_POLICY}
+    # S10 (Codex S10 IMP review NEW-3, applied to phase 1 too): the result names the immutable image ids it ran
+    rec["provenance"] = {"runtime_image_ref": runtime_image, "test_image_ref": test_image,
+                         "runtime_image_id": _image_id(runtime_image), "test_image_id": _image_id(test_image)}
     created = []
     try:
         sh("docker", "network", "create", "--internal", "--label", f"dpt.run={runid}", net); created.append(("network", net))
@@ -242,6 +255,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
         logs = sh("docker", "logs", svc)
         rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
         info = json.loads(sh("docker", "inspect", svc).stdout)[0]
+        rec["provenance"]["service_container_image_id"] = info.get("Image")
         rec["log_config"] = info["HostConfig"]["LogConfig"]
         rec["running"] = info["State"]["Running"]
         log_path = info.get("LogPath") or ""
@@ -305,9 +319,10 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str) -> 
         "persisted_no_needle": [n for n in NEEDLES if n in "\n".join(persisted_lines)],
         "persisted_matches_streams": sorted(persisted_lines) == sorted(lines),
         "transport_refusals": [c for c in rec["driven"] if isinstance(c[2], str)],
+        "provenance_bound": _provenance_bound(rec["provenance"]),
     }
     c = rec["checks"]
-    ok = (not c["no_needle"] and c["only_dg1_lines"] and c["log_policy_matches"]
+    ok = (c["provenance_bound"] and not c["no_needle"] and c["only_dg1_lines"] and c["log_policy_matches"]
           and rec["running"] and not rec["leftover_containers"] and not c["expected_status_mismatches"]
           and not c["per_case_failures"] and c["per_case_inspected"] == len(rec["driven"]) > 0
           and c["case_map_matches"] and not c["missing_suites"] and not c["uncovered_classes"]

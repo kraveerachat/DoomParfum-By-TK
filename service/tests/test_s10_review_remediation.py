@@ -250,6 +250,15 @@ class S10_NEW2_BoundedCancellation(unittest.TestCase):
 
 # ---------------------------------------------------------------------------------------------------------- NEW-3
 class S10_NEW3_T39Provenance(unittest.TestCase):
+    def test_phase1_driver_provenance_gate(self):
+        from service.tests import t39_driver as T39D
+        good = {"runtime_image_id": "sha256:aa", "test_image_id": "sha256:bb", "service_container_image_id": "sha256:aa"}
+        self.assertTrue(T39D._provenance_bound(good))
+        for k, v in (("service_container_image_id", "sha256:bb"), ("service_container_image_id", None),
+                     ("runtime_image_id", ""), ("test_image_id", "")):
+            with self.subTest(field=k, value=v):
+                self.assertFalse(T39D._provenance_bound(dict(good, **{k: v})))
+
     def test_blob_listing_uses_git_blob_identity(self):
         """Known Git blob ids: the empty blob and 'hello\\n'. A changed byte changes the listing."""
         with tempfile.TemporaryDirectory() as root:
