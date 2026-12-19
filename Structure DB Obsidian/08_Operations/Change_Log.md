@@ -965,3 +965,7 @@ Docs only, local, PROPOSED. r5 `8f41dd2` and r6 `25fe844` address two author-com
 - r6: complete F1, pinned `%s` sites, exact diagnostic sets, and system access compared with the fixture.
 
 Author-run evidence: `m6px-r6`, `m6px-r6-grammar` and `m6px-r6-nc`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S10 publication (records only)
+
+Draft PR #45 created 2026-12-19T20:26:57Z (UTC) from `plan/p30-u03-m6-prefix-exception` at `bca980ad59a644ecfe9e2a58c495910d87289df8` (new branch; 11 commits, 11 files, +1,242 / −0). OD-M6PX-3 (publication) is satisfied for this exact SHA only. Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Raw M6 CONTRACT-OPEN; independent review pending; T46 and C-PUBLIC-H BLOCKED.

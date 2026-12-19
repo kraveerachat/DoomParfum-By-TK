@@ -1325,3 +1325,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 / M6-PX r5 and r6 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r5, r6); fixture note (new, r5); r5/r6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 runs `m6px-r5`, `m6px-r6`, `m6px-r6-grammar`, `m6px-r6-nc` (author-run); validator; privacy scan; `git diff --check` | PROPOSED r6; gates unchanged | `8f41dd2`, `25fe844`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 M6-PX / PUB-S10 publication | Claude Code | Draft PR #45 (head `bca980ad`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |

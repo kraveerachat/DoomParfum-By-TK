@@ -722,3 +722,20 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 1. OD-M6PX-3: publication authorization.
 2. OD-M6PX-1: independent review at `25fe844`.
 3. OD-M6PX-2: Owner planning merge.
+
+### 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #45 created 2026-12-19T20:26:57Z (UTC) from `plan/p30-u03-m6-prefix-exception` at `bca980ad59a644ecfe9e2a58c495910d87289df8` (new branch; 11 commits, 11 files, +1,242 / −0). OD-M6PX-3 (publication) is satisfied for this exact SHA only.
+
+Same operation: PR #42 updated to `e4d2d90`; Draft PR #43 (IMP-APP-01) at `0239cfb`; Draft PR #44 (W-R7) at `bca729af`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Raw M6 CONTRACT-OPEN; independent review pending; T46 and C-PUBLIC-H BLOCKED.
+
+**Next action:**
+1. OD-M6PX-1: qualified independent review of r6 at `25fe844` (PR #45).
+2. OD-M6PX-2: Owner merge decision.
+3. No later commit is pushed without a new authorization.
