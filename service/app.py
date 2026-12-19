@@ -368,9 +368,11 @@ class U03Service:
             return max(cutoff - loop.time(), 0.0)
         ctl = CallbackControl()   # S5 (review R2): shared with the child (live / issued)
         pub.ctl = ctl             # S6: the outermost layer owns publication and revocation of what ctl issues
+        # S9 (Post-PR42 independent review, finding 1; U03 r7 §6A AD-4, SUS-1 AT-20 (f)): the body classification
+        # is passed as a callable and evaluated only inside the admitted callback, never before the budget step.
         work = asyncio.ensure_future(run_with_deadline(
             self.auth.callback(raw_query=scope.get("query_string", b""), cookie_parser=parse_cookies,
-                               body_present=body_present(), control=ctl),
+                               body_present=body_present, control=ctl),
             deadline, self.authority.clock))
         watcher = asyncio.ensure_future(_watch_disconnect(request.receive))
         try:

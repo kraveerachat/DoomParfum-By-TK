@@ -103,6 +103,7 @@ class Authority:
     def __init__(self, clock, *, audit: AuditRing | None = None) -> None:
         self.clock = clock
         self.sessions = SessionStore(clock)
+        self.sessions.on_expired = self._session_expired   # S9 (finding 3): PH-8 expiry observed in the same step
         self.reads = ReadAdmission(clock)
         self.audit = audit or AuditRing()
         self.bindings: dict = {}          # login -> ActivationManager
@@ -168,6 +169,20 @@ class Authority:
 
     def _record_expired(self, rec: PublicationRecord, now: int) -> bool:
         return now >= rec.expiry or now >= rec.session.idle_expiry
+
+    @staticmethod
+    def _expiry_only_end(s: Session, g_req: int) -> bool:
+        """S9 (finding 3): the session's only change since g_req is its end by expiry (one generation step). That
+        is an expiry condition for a record (PH-10), never an invalidating one."""
+        return not s.active and s.end_reason == "expired" and s.generation == g_req + 1
+
+    def _session_expired(self, s: Session) -> None:
+        """S9 (finding 3; PH-8, PH-10): the step that ends a session by expiry is the first step that observes the
+        expiry for that session's live records: each becomes EXPIRED and its slot is reclaimed in this step,
+        whatever its lease's state, and whether or not the lease still exists. First terminal wins."""
+        for rec in list(self.records.values()):
+            if rec.session is s:
+                self._terminate_record(rec, R_EXPIRED)
 
     # ------------------------------------------------------------------ bindings / activation
     def register_binding(self, manager) -> None:
@@ -419,6 +434,13 @@ class Authority:
                 self._terminate_lease(lease, INVALIDATED)
                 self._terminate_record(lease.record, R_INVALIDATED)
                 affected.append(lease)
+        # S9 (finding 3; PH-8, PH-10): every live record of this binding is transitioned on its own, independent of
+        # its lease's presence or state (a HANDED_OFF lease, or one already removed), including a record whose
+        # session is no longer in the store. This revocation step invalidates it (same-step precedence over an
+        # unobserved expiry); a record already terminal keeps its state (first terminal wins).
+        for rec in list(self.records.values()):
+            if rec.session.login == login:
+                self._terminate_record(rec, R_INVALIDATED)
         self._dispatch_revoked([lease for lease in affected if not lease.finished])
         return affected
 
@@ -465,11 +487,15 @@ class Authority:
             return False
         s = rec.session
         epochs_now = tuple((k, self.epochs.get(k)) for k, _ in rec.epochs)
-        if not s.active or s.generation != rec.g_req or epochs_now != rec.epochs or not self._snapshot_matches(rec):
+        # S9 (finding 3; PH-10): an end of the session by expiry alone is an expiry condition, not an invalidating
+        # one. Invalidation still wins when both are observed in this step (PH-10 precedence, as §5B T-3).
+        expiry_only = self._expiry_only_end(s, rec.g_req)
+        session_invalidating = (not s.active or s.generation != rec.g_req) and not expiry_only
+        if session_invalidating or epochs_now != rec.epochs or not self._snapshot_matches(rec):
             self._terminate_record(rec, R_INVALIDATED)
             self.confirm_refusals += 1
             return False
-        if self._record_expired(rec, now):
+        if expiry_only or self._record_expired(rec, now):
             self._terminate_record(rec, R_EXPIRED)
             self.confirm_refusals += 1
             return False

@@ -18,6 +18,7 @@ request deadline and set with SET LOCAL immediately before the operation; lock <
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import time
 from dataclasses import dataclass, field
 
@@ -27,6 +28,15 @@ from service.config import SEARCH_PATH, SERVER_VERSION_FLOOR
 from service.principal.errors import SafeError
 
 ACQUIRE_MS = 500
+# S9 (Post-PR42 independent review, finding 2; U03 r7 §5, U03-T10): the ONE absolute request deadline D (monotonic
+# ms) of the current `run`, carried to acquisition and every admission/setup phase of the same task. Each phase
+# waits at most for the time left before D, and a phase that completes at or after D refuses the run before any
+# operation is created. None outside `run` (bootstrap verification keeps its own fixed bounds).
+_DEADLINE: contextvars.ContextVar = contextvars.ContextVar("dpt_broker_deadline", default=None)
+# S9 (finding 5): the exact fixed function configuration of `dpt_guard.principal_id()` as created by migration
+# 005 (`SET search_path=pg_catalog,dpt,pg_temp`). The start-up M7 repetition compares this value, not merely the
+# presence of a search_path setting. The shipped definition is unchanged.
+PRINCIPAL_ID_PROCONFIG = "search_path=pg_catalog,dpt,pg_temp"
 CANCEL_ACK_MS = 1000
 STATEMENT_MS = 3000
 LOCK_MS = 1000
@@ -100,7 +110,8 @@ SELECT coalesce(array_agg(p.oid::pg_catalog.regprocedure::text ORDER BY 1), '{}'
  WHERE n.nspname = 'dpt_guard' AND pg_catalog.has_function_privilege(p.oid, 'EXECUTE')"""),
     ("M7", """
 SELECT coalesce(array_agg(p.oid::pg_catalog.regprocedure::text ORDER BY 1), '{}') = '{dpt_guard.principal_id()}'
-   AND bool_and(EXISTS (SELECT FROM pg_catalog.unnest(p.proconfig) s WHERE s LIKE 'search\\_path=%%'))
+   AND bool_and(pg_catalog.cardinality(p.proconfig) = 1
+                AND pg_catalog.replace(p.proconfig[1], ' ', '') = %(m7_config)s)
   FROM pg_catalog.pg_proc p
  WHERE p.prosecdef AND pg_catalog.has_function_privilege(p.oid, 'EXECUTE')"""),
     ("M11", """
@@ -124,6 +135,33 @@ class AdmissionRefused(Exception):
 
 def _now_ms() -> int:
     return time.monotonic_ns() // 1_000_000
+
+
+class _DeadlineReached(Exception):
+    """A setup phase ended at or after the request deadline D (internal; the public result is fixed)."""
+
+
+def _before(deadline) -> None:
+    """Accept the step only strictly before D (a None deadline imposes nothing)."""
+    if deadline is not None and not _now_ms() < deadline:
+        raise _DeadlineReached()
+
+
+async def _phase(aw, deadline):
+    """Await one setup phase for at most the time left before D, then accept its completion only before D."""
+    if deadline is None:
+        return await aw
+    remaining = (deadline - _now_ms()) / 1000
+    if remaining <= 0:
+        if asyncio.iscoroutine(aw):
+            aw.close()                                 # never started
+        raise _DeadlineReached()
+    try:
+        result = await asyncio.wait_for(aw, remaining)
+    except TimeoutError:
+        raise _DeadlineReached() from None
+    _before(deadline)
+    return result
 
 
 @dataclass
@@ -199,9 +237,15 @@ class Broker:
     async def _acquire(self, snap):
         """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out, also when the
         caller is cancelled while waiting (S4, review R1)."""
+        wait_s = self.acquire_ms / 1000
+        deadline = _DEADLINE.get()
+        if deadline is not None:                       # S9 (finding 2): never wait past the request deadline D
+            wait_s = min(wait_s, (deadline - _now_ms()) / 1000)
+            if wait_s <= 0:
+                raise TimeoutError("deadline")         # no connection attempt is started at or after D
         task = asyncio.ensure_future(psycopg.AsyncConnection.connect(autocommit=False, **self._conninfo(snap)))
         try:
-            done, _ = await asyncio.wait({task}, timeout=self.acquire_ms / 1000)
+            done, _ = await asyncio.wait({task}, timeout=wait_s)
         except asyncio.CancelledError:
             await asyncio.shield(self._drain_connect(task))
             raise
@@ -233,10 +277,14 @@ class Broker:
             lease.backend_pid = None
         self.leases.append(lease)
         del self.leases[:-256]
+        deadline = None if bootstrap else _DEADLINE.get()
         try:
-            await conn.set_isolation_level(psycopg.IsolationLevel.READ_COMMITTED)
-            await conn.set_read_only(True)
-            await self._checks(conn, snap, bootstrap=bootstrap)
+            # S9 (finding 2): every setup phase gets only the time left before D, and its completion is accepted
+            # only strictly before D. A phase that ends at or after D discards the connection (below) and refuses.
+            _before(deadline)                          # an acquisition that completed at or after D
+            await _phase(conn.set_isolation_level(psycopg.IsolationLevel.READ_COMMITTED), deadline)
+            await _phase(conn.set_read_only(True), deadline)
+            await _phase(self._checks(conn, snap, bootstrap=bootstrap), deadline)
             if bootstrap:
                 await self._g1_startup(conn)
             if not bootstrap and snap.state != "VERIFIED":
@@ -307,7 +355,7 @@ class Broker:
         bootstrap (the binding is disabled and its connections stopped)."""
         cur = conn.cursor()
         for row_id, query in G1_CHECKS:
-            await cur.execute(query, {"group": self.cfg.group_role})
+            await cur.execute(query, {"group": self.cfg.group_role, "m7_config": PRINCIPAL_ID_PROCONFIG})
             got = await cur.fetchone()
             if got is None or got[0] is not True:
                 raise AdmissionRefused("g1_" + row_id)
@@ -327,6 +375,7 @@ class Broker:
         key = getattr(lease, "id", None)
         if key is not None:
             self._running[key] = asyncio.current_task()
+        token = _DEADLINE.set(deadline)   # S9 (finding 2): D reaches acquisition and every setup phase of this task
         try:
             conn, db = await self.open(snap)
             db.lease_id = key
@@ -337,12 +386,16 @@ class Broker:
                     raise SafeError("temporarily_unavailable")
                 stmt_ms = max(1, min(self.statement_ms, remaining))  # capped by the remaining deadline (D4)
                 try:
-                    await conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}")
+                    await _phase(conn.execute(f"SET LOCAL statement_timeout = {int(stmt_ms)}"), deadline)
                 except asyncio.CancelledError:
                     raise
-                except Exception:  # noqa: BLE001
+                except Exception:  # noqa: BLE001 - a failed or late setup statement: fixed failure
                     raise SafeError("temporarily_unavailable") from None
                 self.last_statement_timeout_ms = int(stmt_ms)
+                # S9 (finding 2): the acceptance check and the creation of the operation are ONE step (no await in
+                # between), so no operation is created or scheduled unless now < D holds in that step.
+                if not _now_ms() < deadline:
+                    raise SafeError("temporarily_unavailable")
                 task = asyncio.ensure_future(operation(conn))
                 done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - _now_ms()) / 1000))
                 if task in done:
@@ -364,6 +417,7 @@ class Broker:
             finally:
                 await asyncio.shield(self.discard(conn, db))
         finally:
+            _DEADLINE.reset(token)
             if key is not None and self._running.get(key) is asyncio.current_task():
                 del self._running[key]
 

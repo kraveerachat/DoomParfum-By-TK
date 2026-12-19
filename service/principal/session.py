@@ -69,6 +69,10 @@ class SessionStore:
     def __init__(self, clock) -> None:
         self._clock = clock
         self._by_verifier: dict[bytes, Session] = {}
+        # S9 (Post-PR42 independent review, finding 3; U03 r7 §5C PH-8, PH-10): called synchronously, in the step
+        # that ends a session by expiry, so that step is the one that observes the expiry for its publication
+        # records (EXPIRED) as well. Never called for an end by revocation.
+        self.on_expired = None
 
     def __len__(self) -> int:
         return len(self._by_verifier)
@@ -128,6 +132,8 @@ class SessionStore:
         s.end_reason = reason
         s.generation += 1
         self._by_verifier.pop(s.verifier, None)
+        if reason == "expired" and self.on_expired is not None:
+            self.on_expired(s)
 
     def sessions_of_login(self, login: str) -> list[Session]:
         return [s for s in self._by_verifier.values() if s.login == login]

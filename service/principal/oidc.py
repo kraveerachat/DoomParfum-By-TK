@@ -6,7 +6,10 @@ its effect can never be separated by another coroutine (AT-09, AT-17, AT-19, AD-
 back-channel; it owns its record between the T3 step and its completion step.
 
 Records: PENDING and IN_EXCHANGE are live; COMPLETED, FAILED, SUPERSEDED and EXPIRED are terminal and never
-change (AT-20 (a)); a terminal record is a non-authorizing tombstone until creation + 300 s (AT-16). Rows of the
+change (AT-20 (a)); a terminal record is a non-authorizing tombstone until creation + 300 s (AT-16). S9 (Post-PR42
+independent review, finding 4): the terminal transition is ONE step (`_terminal`) that also discards every live-only
+field (PKCE verifier, nonce, state, return route, intent, language, configuration version, binding epoch, owner);
+a tombstone keeps only its verifier, lineage, state, purge timing and the session a COMPLETED attempt issued. Rows of the
 AT-20 table are returned as strings ("T0" … "T14") for the deterministic tests; they never reach a response.
 """
 from __future__ import annotations
@@ -117,6 +120,8 @@ class Owned:
     request_deadline: int
     bc_deadline: int
     control: object = None   # S5 (review R2): the owning request's CallbackControl, or None
+    return_route: str = ""   # S9 (finding 4): copied at T3, so the terminal record need not keep them
+    lang: str = ""
 
 
 @dataclass(frozen=True)
@@ -219,6 +224,25 @@ class AuthTransactions:
     def live_count(self) -> int:
         return sum(1 for r in self.records.values() if r.state in LIVE)
 
+    @staticmethod
+    def _terminal(rec: TxnRecord, state: str, session=None) -> None:
+        """S9 (finding 4; AT-16, AT-20 (a)): ONE step. The record becomes terminal and, in the same step, keeps only
+        terminal metadata: its verifier (lookup), lineage, state, creation time (purge timing) and, for COMPLETED,
+        the issued session (AT-11 (e) revocation on a restart). Every live-only field is discarded."""
+        rec.state = state
+        rec.session = session if state == COMPLETED else None
+        rec.code_verifier = rec.nonce = rec.state_param = ""
+        rec.return_route = rec.intent = rec.lang = ""
+        rec.config_version = rec.epoch_start = 0
+        rec.owner = None
+
+    @staticmethod
+    def _compact(lineage: Lineage) -> None:
+        """S9 (finding 4): drop ended sessions from the lineage. Only an active session can need revocation, so
+        the lineage keeps every session revocation still requires, and its size stays bounded by the per-subject
+        session cap across any number of serial renewals."""
+        lineage.sessions = [s for s in lineage.sessions if s.active]
+
     def _lookup(self, handle: str | None) -> TxnRecord | None:
         if not handle:
             return None
@@ -233,7 +257,7 @@ class AuthTransactions:
         now = self.clock.now_ms()
         for rec in list(self.records.values()):
             if rec.state in LIVE and now >= rec.expiry:
-                rec.state = EXPIRED                      # T8
+                self._terminal(rec, EXPIRED)             # T8
                 self._row("T8")
             if rec.state in TERMINAL and now >= rec.created + LIFETIME_MS:
                 del self.records[rec.verifier]           # T13
@@ -275,18 +299,19 @@ class AuthTransactions:
             lineage, row = Lineage(self._lineage_ids), "T1"
         elif found.state in LIVE:
             lineage, row = found.lineage, "T2"
-            found.state = SUPERSEDED                                    # AT-16: terminal in the start's step
+            self._terminal(found, SUPERSEDED)                           # AT-16: terminal in the start's step
         else:
             lineage, row = found.lineage, "T2a"                         # tombstone left unchanged
             cur = lineage.current
             if cur is not None and cur is not found and cur.state in LIVE:
-                cur.state = SUPERSEDED
+                self._terminal(cur, SUPERSEDED)
             if found.state == COMPLETED and found.session is not None and found.session.active:
                 self.authority.revoke_session(found.session, "signin_restart")
         if row in ("T2", "T2a"):
             for s in lineage.sessions:                                  # AT-11 (e): any still-active lineage session
                 if s.active:
                     self.authority.revoke_session(s, "signin_restart")
+            self._compact(lineage)                                      # S9: ended sessions are not retained
         lineage.generation += 1
         handle = _token43()
         rec = TxnRecord(hashlib.sha256(base64.urlsafe_b64decode(handle + "=")).digest(), lineage, lineage.generation,
@@ -319,7 +344,7 @@ class AuthTransactions:
         # that is retained until this instant and turn T8 → T9 into an unmatched T14.
         rec = self._lookup(txn_handle)
         if rec is not None and rec.state in LIVE and self.clock.now_ms() >= rec.expiry:
-            rec.state = EXPIRED                                            # (3) T8 for the found record
+            self._terminal(rec, EXPIRED)                                   # (3) T8 for the found record
             self._row("T8")
         self.purge()                                                       # expiry/purge of the other records
         if rec is None:
@@ -332,14 +357,14 @@ class AuthTransactions:
         rec.owner = token
         if (params.shape != "success" or not hmac.compare_digest(params.state.encode(), rec.state_param.encode())
                 or params.iss != self.cfg.issuer):
-            rec.state = FAILED                                             # T4, incl. a provider denial
+            self._terminal(rec, FAILED)                                    # T4, incl. a provider denial
             return self._row("T4"), None
         rec.state = IN_EXCHANGE                                            # T3
         if session_secret is not None:                                     # AT-06: only the T3 callback revokes
             s = self.authority.sessions.peek(session_secret, self.clock.now_ms())
             if s is not None:
                 self.authority.revoke_session(s, "signin_fixation")
-        return self._row("T3"), Owned(token, rec, request_deadline, bc_deadline)
+        return self._row("T3"), Owned(token, rec, request_deadline, bc_deadline, None, rec.return_route, rec.lang)
 
     # ------------------------------------------------------------------ completion (AT-17) and owner failure
     def complete(self, owned: Owned, proof) -> tuple[str, str | None, object]:
@@ -349,34 +374,34 @@ class AuthTransactions:
             return self._row("T12"), None, None                            # AT-17 (1): no change
         ctl = owned.control
         if ctl is not None and not ctl.live:
-            rec.state = FAILED                                             # S5: the owning request is gone;
+            self._terminal(rec, FAILED)                                             # S5: the owning request is gone;
             return self._row("T7"), None, None                             # nothing is issued for it
         now = self.clock.now_ms()
         if rec.attempt_gen != rec.lineage.generation:
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7"), None, None                             # (2)
         if not now < rec.expiry:
-            rec.state = EXPIRED
+            self._terminal(rec, EXPIRED)
             return self._row("T6"), None, None                             # (3) transaction expiry, strict
         if not now < owned.request_deadline:
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7"), None, None                             # (3) request hard deadline, strict
         if rec.config_version != self.cfg.config_version or not self.cache.key_current(proof.kid, proof.thumbprint):
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7"), None, None                             # (4), PV-27
         login = self.authority.login_for_subject(proof.issuer, proof.subject)
         if (login is None or self.authority.binding_last_change(login) > rec.epoch_start):
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7"), None, None                             # (5) admissible, unchanged since start
         try:
             secret, s = self.authority.issue_session(login)                # (5) VERIFIED snapshot, (6) caps
         except SafeError:
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7"), None, None
         if ctl is not None:
             ctl.issued = s                                                 # S5: same step as the issuance
-        rec.state = COMPLETED
-        rec.session = s
+        self._terminal(rec, COMPLETED, s)
+        self._compact(rec.lineage)
         rec.lineage.sessions.append(s)
         return self._row("T5"), secret, s
 
@@ -385,18 +410,23 @@ class AuthTransactions:
         self.purge()
         rec = owned.record
         if rec.state == IN_EXCHANGE and rec.owner is owned.token:
-            rec.state = FAILED
+            self._terminal(rec, FAILED)
             return self._row("T7")
         return None
 
     # ------------------------------------------------------------------ the callback request
     async def callback(self, *, raw_query: bytes, txn_handle: str | None = None, session_secret: str | None = None,
-                       cookie_parser=None, body_present: bool = False, control=None) -> CallbackResult:
+                       cookie_parser=None, body_present=False, control=None) -> CallbackResult:
         """The callback request. Order (S4, review R2; AT-20 rule (f); U03 r7 §6A AD-4): the budget admission
         is the FIRST step and a refused callback (T11) parses nothing. Only an admitted callback parses its
         cookies (`cookie_parser`, which may raise SafeError for an ambiguous or malformed cookie: no record can
         be named, so T14) and its parameters; a body on the callback is an AT-14 parameter failure. Every such
         failure of an admitted callback is counted (AD-4 (iii)).
+
+        S9 (Post-PR42 independent review, finding 1): `body_present` may be a callable, the request's body
+        classification. It is evaluated only here, after admission and inside the exactly-once cleanup that
+        releases or converts the slot, so no header of the operation is classified before admission and an
+        admitted malformed request converts exactly one slot to a failure.
 
         `control` (S5, review R2): a CallbackControl owned by the enclosing request. Once its `live` is False
         the final compare-and-issue step refuses (T7), so a completion that outlives its request issues nothing;
@@ -406,25 +436,26 @@ class AuthTransactions:
         slot = self.admission.admit_callback()                             # AD-4: F + O < 5, O += 1, one step
         if slot is None:
             return CallbackResult(self._row("T11"), False)                 # T11: no parse, no work, no record
-        cookies_ok = True
-        if cookie_parser is not None:
-            try:
-                txn_handle, session_secret = cookie_parser()
-            except SafeError:
-                cookies_ok, txn_handle, session_secret = False, None, None
-        params = CallbackParams("invalid") if body_present else parse_callback_params(raw_query, self.cfg.issuer)
-        if not cookies_ok:
-            self.purge()
-            row, owned = self._row("T14"), None                            # no usable transaction cookie
-        else:
-            row, owned = self.classify(slot, txn_handle=txn_handle, params=params, session_secret=session_secret,
-                                       request_deadline=request_deadline, bc_deadline=bc_deadline)
-        if owned is not None:
-            owned.control = control
+        owned = None
         won = False
         try:
+            cookies_ok = True
+            if cookie_parser is not None:
+                try:
+                    txn_handle, session_secret = cookie_parser()
+                except SafeError:
+                    cookies_ok, txn_handle, session_secret = False, None, None
+            has_body = body_present() if callable(body_present) else bool(body_present)
+            params = CallbackParams("invalid") if has_body else parse_callback_params(raw_query, self.cfg.issuer)
+            if not cookies_ok:
+                self.purge()
+                row = self._row("T14")                                     # no usable transaction cookie
+            else:
+                row, owned = self.classify(slot, txn_handle=txn_handle, params=params, session_secret=session_secret,
+                                           request_deadline=request_deadline, bc_deadline=bc_deadline)
             if owned is None:
                 return CallbackResult(row, False)
+            owned.control = control
             try:
                 await self.cache.ensure_discovery(bc_deadline)
                 response = await self._exchange(owned, params.code)
@@ -436,8 +467,7 @@ class AuthTransactions:
             if secret is None:
                 return CallbackResult(row, False)
             won = True
-            rec = owned.record
-            return CallbackResult(row, True, rec.return_route, rec.lang,
+            return CallbackResult(row, True, owned.return_route, owned.lang,
                                   (session_cookie(secret), clear_txn_cookie()))
         finally:
             if owned is not None and not won:
