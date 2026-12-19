@@ -147,8 +147,56 @@ def _before(deadline) -> None:
         raise _DeadlineReached()
 
 
+def _retrieve(task) -> None:
+    """Done-callback for a task that is no longer awaited: consume its outcome (no 'never retrieved' warning)."""
+    if not task.cancelled():
+        task.exception()
+
+
+async def _start_before(aw, deadline):
+    """S10 (NEW-1): begin `aw` only in a step with now < D. A phase or operation that was scheduled before D but
+    whose first step falls at or after D never begins: its coroutine is closed unstarted."""
+    if deadline is not None and not _now_ms() < deadline:
+        if asyncio.iscoroutine(aw):
+            aw.close()
+        raise _DeadlineReached()
+    return await aw
+
+
+async def _within(aw, seconds: float):
+    """S10 (NEW-2): await `aw` for at most `seconds`, never longer. asyncio.wait_for waits for a cancelled awaitable
+    to finish, which a slow or cancellation-ignoring step can delay without bound; here the work is cancelled and
+    left to end on its own (its outcome is consumed). Returns (True, result) or (False, None); an exception raised
+    by `aw` propagates. An external cancellation of the caller cancels the work the same way and propagates."""
+    task = asyncio.ensure_future(aw)
+    try:
+        done, _ = await asyncio.wait({task}, timeout=max(0.0, seconds))
+    except asyncio.CancelledError:
+        task.cancel()
+        task.add_done_callback(_retrieve)
+        raise
+    if task in done:
+        return True, task.result()
+    task.cancel()
+    task.add_done_callback(_retrieve)
+    return False, None
+
+
+def _close_late(task) -> None:
+    """Done-callback for an abandoned connection attempt (S10, NEW-2): if it completed after all, close it, so
+    nothing half-open survives the bound."""
+    if task.cancelled() or task.exception() is not None:
+        return
+    try:
+        asyncio.ensure_future(task.result().close()).add_done_callback(_retrieve)
+    except RuntimeError:                               # the loop is gone: the process is ending
+        pass
+
+
 async def _phase(aw, deadline):
-    """Await one setup phase for at most the time left before D, then accept its completion only before D."""
+    """Await one setup phase for at most the time left before D, then accept its completion only before D. The
+    phase begins only before D (S10, NEW-1) and the wait never outlasts D, also if the phase delays its
+    cancellation (S10, NEW-2)."""
     if deadline is None:
         return await aw
     remaining = (deadline - _now_ms()) / 1000
@@ -156,10 +204,9 @@ async def _phase(aw, deadline):
         if asyncio.iscoroutine(aw):
             aw.close()                                 # never started
         raise _DeadlineReached()
-    try:
-        result = await asyncio.wait_for(aw, remaining)
-    except TimeoutError:
-        raise _DeadlineReached() from None
+    finished, result = await _within(_start_before(aw, deadline), remaining)
+    if not finished:
+        raise _DeadlineReached()
     _before(deadline)
     return result
 
@@ -205,6 +252,7 @@ class Broker:
         self.stale_refusals: list = []  # (login, reason) of a superseded generation: recorded, no stop (S5)
         self.leases: list = []    # every DbLease opened (tests, operator correlation); bounded below
         self.late_rejected = 0    # operation results that reached the acceptance step at or after the deadline
+        self.deadline_unstarted = 0   # operations created before D whose first step came at or after D (S10 NEW-1)
         self._running: dict = {}  # authority lease id -> the asyncio task running its database work
 
     # -- connection -------------------------------------------------------------------------------------
@@ -223,14 +271,16 @@ class Broker:
         """A connection attempt that is abandoned (timeout or external cancellation) is cancelled and, if it
         completed anyway, its connection is closed: nothing half-open survives."""
         task.cancel()
-        conn = None
-        try:
-            conn = await asyncio.wait_for(task, self.cancel_ack_ms / 1000)
-        except BaseException:  # noqa: BLE001 - cancelled, failed or still pending after the bound: nothing to keep
-            conn = None
+        # S10 (NEW-2): wait at most the acknowledgement bound, never for the cancellation itself; an attempt that
+        # still completes later has its connection closed then.
+        done, _ = await asyncio.wait({task}, timeout=self.cancel_ack_ms / 1000)
+        if task not in done:
+            task.add_done_callback(_close_late)
+            return
+        conn = None if task.cancelled() or task.exception() is not None else task.result()
         if conn is not None:
             try:
-                await asyncio.wait_for(conn.close(), self.cancel_ack_ms / 1000)
+                await _within(conn.close(), self.cancel_ack_ms / 1000)
             except BaseException:  # noqa: BLE001
                 pass
 
@@ -393,12 +443,17 @@ class Broker:
                     raise SafeError("temporarily_unavailable") from None
                 self.last_statement_timeout_ms = int(stmt_ms)
                 # S9 (finding 2): the acceptance check and the creation of the operation are ONE step (no await in
-                # between), so no operation is created or scheduled unless now < D holds in that step.
+                # between), so no operation is created or scheduled unless now < D holds in that step. S10 (NEW-1):
+                # the operation itself begins only in a step with now < D (its first step can come later than its
+                # creation); otherwise it is never invoked.
                 if not _now_ms() < deadline:
                     raise SafeError("temporarily_unavailable")
-                task = asyncio.ensure_future(operation(conn))
+                task = asyncio.ensure_future(_start_before(operation(conn), deadline))
                 done, _ = await asyncio.wait({task}, timeout=max(0.0, (deadline - _now_ms()) / 1000))
                 if task in done:
+                    if not task.cancelled() and isinstance(task.exception(), _DeadlineReached):
+                        self.deadline_unstarted += 1       # never started: its first step came at or after D
+                        raise SafeError("temporarily_unavailable")
                     if _now_ms() >= deadline:              # completed, but the acceptance step is too late
                         self.late_rejected += 1
                         if not task.cancelled():
@@ -445,7 +500,8 @@ class Broker:
         lease.move(CANCEL_REQUESTED)
         end = loop.time() + self.cancel_ack_ms / 1000
         try:
-            await asyncio.wait_for(conn.cancel_safe(timeout=self.cancel_ack_ms / 1000), self.cancel_ack_ms / 1000)
+            # S10 (NEW-2): bounded by the acknowledgement bound even if the request delays its cancellation
+            await _within(conn.cancel_safe(timeout=self.cancel_ack_ms / 1000), self.cancel_ack_ms / 1000)
         except BaseException:  # noqa: BLE001 - the request itself failed or timed out
             pass
         remaining = end - loop.time()
@@ -472,8 +528,9 @@ class Broker:
         connection reports closed; on a timeout or error the object is dropped and the lease is DISCARDED."""
         ok = False
         try:
-            await asyncio.wait_for(conn.close(), self.cancel_ack_ms / 1000)
-            ok = bool(getattr(conn, "closed", False))
+            # S10 (NEW-2): never longer than the bound, also if the close delays its cancellation
+            finished, _ = await _within(conn.close(), self.cancel_ack_ms / 1000)
+            ok = finished and bool(getattr(conn, "closed", False))
         except BaseException:  # noqa: BLE001
             ok = False
         lease.move(CLOSED if ok else DISCARDED)

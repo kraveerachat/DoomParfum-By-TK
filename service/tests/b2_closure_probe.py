@@ -18,14 +18,18 @@ any failure:
    undefined dynamic symbols are checked for exec*/fork/vfork/clone/posix_spawn*/system/popen imports.
 4. Reachability. The runtime import closure is measured in this process by importing exactly what
    `service.app.main()` imports, through `uvicorn.Config(...).load()` with main()'s fixed arguments. A hit in a
-   loaded module must carry an explicit classification (CLASSIFIED below); an unclassified loaded hit, or a
-   classification that no longer matches a hit, is a failure. Hits in modules outside the closure are listed as
+   loaded module is classified by context derived from tokens and the AST (comment/string text, import statement,
+   `__main__` block) or else by an exact pin in SITES below (file, form, enclosing qualname, line number and line
+   hash), whose gate, if cited, must exist and pass; an unpinned loaded code hit, a pin not observed exactly once,
+   an import that fails or a source that cannot be read is a failure. Hits in modules outside the closure are listed as
    `not_loaded`.
 """
 from __future__ import annotations
 
+import ast
 import base64
 import hashlib
+import io
 import importlib.metadata as md
 import json
 import os
@@ -33,6 +37,7 @@ import re
 import struct
 import sys
 import sysconfig
+import tokenize
 
 sys.path.insert(0, "/app")
 FORMS = {
@@ -44,58 +49,225 @@ FORMS = {
     "multiprocessing": re.compile(r"\bmultiprocessing\b"),
     "asyncio_subprocess": re.compile(r"\bcreate_subprocess_(exec|shell)\b|\bsubprocess_(exec|shell)\b"),
     "find_library": re.compile(r"\bfind_library\b"),
+    "process_pool": re.compile(r"\bProcessPoolExecutor\b|\bconcurrent\.futures\.process\b"),   # S10 (NB2-03)
 }
 NATIVE = re.compile(r"^(exec[lv]p?e?|execvpe|fexecve|fork|vfork|_Fork|clone3?|posix_spawnp?|system|popen)$")
-STDLIB_DEFINITIONS = ("os", "subprocess", "pty", "multiprocessing", "asyncio", "concurrent.futures.process",
-                      "ctypes", "_posixsubprocess")
 
-# (distribution or "stdlib", file, form) -> (class, reason). Classes:
-#   definition - the API's own definition or re-export (callers are scanned separately: any other loaded caller
-#                of an AnyIO process API would be an unclassified hit and fail);
-#   esub1      - the exact E-SUB-1 exception: ctypes.util.find_library('c') and ('pq') from the psycopg.pq import,
-#                each running the fixed '/sbin/ldconfig -p' (measured separately by esub1_probe.py);
-#   gated      - a branch the service cannot take; the gate is machine-checked in GATES below;
-#   text       - a comment, docstring, string table or build variable, not code that creates a process.
-CLASSIFIED: dict = {
-    ("anyio", "anyio/__init__.py", "anyio_process_api"): ("definition", "re-export of run_process/open_process; "
-                                                          "never called (U03-T20 service scan; caller scan here)"),
-    ("psycopg", "psycopg/pq/_pq_ctypes.py", "find_library"): ("esub1", "find_library('c') at psycopg.pq import"),
-    ("psycopg", "psycopg/pq/misc.py", "find_library"): ("esub1", "find_libpq_full_path(): find_library('pq') on "
-                                                        "linux; the win32/darwin names are platform-gated"),
-    ("psycopg", "psycopg/pq/misc.py", "subprocess_module"): ("gated", "pg_config fallback only under "
-                                                             "sys.platform == 'darwin' (GATE platform_linux)"),
-    ("stdlib", "ctypes/util.py", "find_library"): ("esub1", "the E-SUB-1 route itself: _findSoname_ldconfig runs "
-                                                   "the fixed '/sbin/ldconfig -p'"),
-    ("stdlib", "_compat_pickle.py", "multiprocessing"): ("text", "pickle name-mapping string table"),
-    ("stdlib", "_compat_pickle.py", "subprocess_module"): ("text", "pickle name-mapping string table"),
-    ("stdlib", "_sysconfigdata__linux_x86_64-linux-gnu.py", "subprocess_module"): ("text", "build variable strings"),
-    ("stdlib", "logging/__init__.py", "multiprocessing"): ("text", "comments and a sys.modules lookup (no import)"),
-    ("stdlib", "logging/config.py", "multiprocessing"): ("gated", "QueueHandler dictConfig branch; the service "
-                                                         "passes log_config=None and never calls dictConfig with "
-                                                         "a queue (GATE no_dictconfig_queue)"),
-    ("stdlib", "logging/handlers.py", "multiprocessing"): ("text", "docstring"),
-    ("stdlib", "platform.py", "os_process"): ("text", "comment"),
-    ("stdlib", "platform.py", "subprocess_module"): ("gated", "_syscmd_ver (win32-family only), _syscmd_file "
-                                                     "(architecture()), _Processor.from_subprocess (uname "
-                                                     ".processor); GATE no_platform_spawning_callers"),
-    ("stdlib", "socketserver.py", "os_process"): ("gated", "ForkingMixIn; GATE no_forking_server"),
-    ("stdlib", "socketserver.py", "subprocess_module"): ("text", "ForkingMixIn docstring"),
-    ("stdlib", "threading.py", "multiprocessing"): ("text", "comment"),
-    ("stdlib", "uuid.py", "multiprocessing"): ("text", "docstrings"),
-    ("stdlib", "uuid.py", "subprocess_module"): ("gated", "_get_command_stdout for getnode() fallbacks; GATE "
-                                                 "no_uuid1_getnode_callers"),
-    ("uvicorn", "uvicorn/_subprocess.py", "multiprocessing"): ("gated", "spawn context for workers>1 or reload; "
-                                                               "GATE uvicorn_single_process"),
-    ("uvicorn", "uvicorn/_subprocess.py", "subprocess_module"): ("text", "comment"),
-    ("uvicorn", "uvicorn/supervisors/basereload.py", "subprocess_module"): ("gated", "reload supervisor; GATE "
-                                                                            "uvicorn_single_process"),
-    ("uvicorn", "uvicorn/supervisors/multiprocess.py", "multiprocessing"): ("gated", "workers supervisor; GATE "
-                                                                            "uvicorn_single_process"),
-    ("uvicorn", "uvicorn/supervisors/multiprocess.py", "subprocess_module"): ("gated", "workers supervisor; GATE "
-                                                                              "uvicorn_single_process"),
+SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, form, qualname) -> (class, gate, reason,
+                  # {(line, sha256(line.strip())[:16])}); discovered with --discover, reviewed site by site
+    ('anyio', 'anyio/__init__.py', 'anyio_process_api', '<module>'): [
+        ('definition', 'no_process_api_callers', 'AnyIO process API re-export under `if TYPE_CHECKING or not install_lazy_importer()`; lazily imported, module not loaded (gate)',
+         frozenset([(83, '98ae76ee7d94a821'), (84, '94748f262d3c014c')])),
+    ],
+    ('psycopg', 'psycopg/pq/_pq_ctypes.py', 'find_library', '<module>'): [
+        ('esub1', None, 'libc lookup at psycopg import; the measured E-SUB-1 route',
+         frozenset([(32, '71788fa4c9646732')])),
+    ],
+    ('psycopg', 'psycopg/pq/misc.py', 'find_library', 'find_libpq_full_path'): [
+        ('gated', 'platform_linux', 'win32 / darwin branches of find_libpq_full_path',
+         frozenset([(55, '4582e2e7f556aa57'), (59, '93b5859a99baf029')])),
+        ('esub1', None, 'libpq lookup at psycopg import (linux branch); the measured E-SUB-1 route',
+         frozenset([(74, '52d407a46dae15b1')])),
+    ],
+    ('psycopg', 'psycopg/pq/misc.py', 'subprocess_module', 'find_libpq_full_path'): [
+        ('gated', 'platform_linux', 'darwin pg_config fallback: `import subprocess as sp` and its sp.check_output (line 67)',
+         frozenset([(65, '32902ddf5600c477')])),
+    ],
+    ('stdlib', 'asyncio/__init__.py', 'subprocess_module', '<module>'): [
+        ('inert', None, 'star re-export of asyncio.subprocess names at import',
+         frozenset([(19, '3070a72858f69aaa')])),
+        ('inert', None, 'subprocess.__all__ name re-export at import; creates no process',
+         frozenset([(37, '8d9d88d10a1fbaa1')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'asyncio_subprocess', 'BaseEventLoop.subprocess_exec'): [
+        ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
+         frozenset([(1789, 'f4fae616b6764b91')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'asyncio_subprocess', 'BaseEventLoop.subprocess_shell'): [
+        ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
+         frozenset([(1753, '80edf4e997d2a908')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop._log_subprocess'): [
+        ('inert', None, 'constant comparison in a debug-log helper',
+         frozenset([(1744, '90d94afb643f617f')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop.subprocess_exec'): [
+        ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
+         frozenset([(1790, '606728d973900a7d'), (1791, 'a1d116df99666491')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop.subprocess_shell'): [
+        ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
+         frozenset([(1754, 'b16bb7c6709540ba'), (1755, '92118b606cd51011'), (1756, 'dc8e66ad6bd99833')])),
+    ],
+    ('stdlib', 'asyncio/base_events.py', 'subprocess_module', '_format_pipe'): [
+        ('inert', None, 'constant comparison in a repr helper',
+         frozenset([(81, '248f1729f08d8d0c'), (83, 'f22ca041038b7cce')])),
+    ],
+    ('stdlib', 'asyncio/base_subprocess.py', 'subprocess_module', 'BaseSubprocessTransport.__init__'): [
+        ('definition', 'no_process_api_callers', 'transport constructor; runs only under a subprocess_exec/shell call',
+         frozenset([(30, '82fcc01d9d493aea'), (32, '4789c947fd811a5f'), (34, 'eeefbbfe0740e1b2')])),
+    ],
+    ('stdlib', 'asyncio/events.py', 'asyncio_subprocess', 'AbstractEventLoop.subprocess_exec'): [
+        ('definition', 'no_process_api_callers', 'abstract event-loop API signature',
+         frozenset([(575, 'a154c6bcee7ecd23')])),
+    ],
+    ('stdlib', 'asyncio/events.py', 'asyncio_subprocess', 'AbstractEventLoop.subprocess_shell'): [
+        ('definition', 'no_process_api_callers', 'abstract event-loop API signature',
+         frozenset([(568, '80edf4e997d2a908')])),
+    ],
+    ('stdlib', 'asyncio/events.py', 'subprocess_module', 'AbstractEventLoop.subprocess_exec'): [
+        ('definition', 'no_process_api_callers', 'abstract event-loop API signature',
+         frozenset([(576, 'b16bb7c6709540ba'), (577, '92118b606cd51011'), (578, 'dc8e66ad6bd99833')])),
+    ],
+    ('stdlib', 'asyncio/events.py', 'subprocess_module', 'AbstractEventLoop.subprocess_shell'): [
+        ('definition', 'no_process_api_callers', 'abstract event-loop API signature',
+         frozenset([(569, 'b16bb7c6709540ba'), (570, '92118b606cd51011'), (571, 'dc8e66ad6bd99833')])),
+    ],
+    ('stdlib', 'asyncio/subprocess.py', 'asyncio_subprocess', 'create_subprocess_exec'): [
+        ('definition', 'no_process_api_callers', 'asyncio API; process only when called',
+         frozenset([(218, 'c2812df82a3fab12'), (224, '0ffab7e04fb996e5')])),
+    ],
+    ('stdlib', 'asyncio/subprocess.py', 'asyncio_subprocess', 'create_subprocess_shell'): [
+        ('definition', 'no_process_api_callers', 'asyncio API; process only when called',
+         frozenset([(206, '620889f9487bbaf9'), (211, '1a416f04808f9e43')])),
+    ],
+    ('stdlib', 'asyncio/subprocess.py', 'subprocess_module', '<module>'): [
+        ('inert', None, 'PIPE/STDOUT/DEVNULL constant aliases',
+         frozenset([(12, '69016f40ce5bf196'), (13, '09524bb7c4aa6992'), (14, '28e3d98fdc23b412')])),
+    ],
+    ('stdlib', 'asyncio/unix_events.py', 'subprocess_module', '_UnixSubprocessTransport._start'): [
+        ('definition', 'no_process_api_callers', 'unix subprocess transport start; runs only under a subprocess_exec/shell call',
+         frozenset([(851, '71fc808e5732f090'), (858, 'aaebb56517cf3817')])),
+    ],
+    ('stdlib', 'concurrent/futures/__init__.py', 'process_pool', '__getattr__'): [
+        ('definition', 'no_process_api_callers', 'lazy ProcessPoolExecutor attribute (name stays visible after its plain import); process only when constructed',
+         frozenset([(51, '832f42a9e290fdfa'), (55, 'c34c5de7841f62e4')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'find_library', '<module>'): [
+        ('gated', 'platform_linux', 'module-level CDLL(find_library("c")) under the darwin/ios branch',
+         frozenset([(152, 'b77aa7796de94a5b')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'find_library', 'find_library'): [
+        ('gated', 'platform_linux', 'find_library definitions for nt/darwin/aix/emscripten/bsd/sunos branches',
+         frozenset([(55, '643c078f81ec6530'), (137, '643c078f81ec6530'), (174, '643c078f81ec6530'), (189, '643c078f81ec6530'), (318, '643c078f81ec6530'), (377, '5dcce3eed2ca78fb')])),
+        ('esub1', None, 'linux find_library definition; reached only via the E-SUB-1 route',
+         frozenset([(438, '643c078f81ec6530')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'find_library', 'test'): [
+        ('gated', 'ctypes_util_test_main_only', 'ctypes.util.test(), called only from its __main__ block',
+         frozenset([(459, '29556ff8a73a6f72'), (463, '0976d7c94dddfec9'), (464, '155fb283ceb02c9c'), (465, '00b03184177ca92c'), (480, '026a722215d75748'), (485, '1c8aec2b6688490f'), (486, '8ab70038ab0f102a'), (487, '5488a74aedc013dd'), (488, '28dffd4560fd2353'), (492, '6b9afe75dd81fd3f')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', '_findLib_crle'): [
+        ('gated', 'platform_linux', 'sunos5 crle branch',
+         frozenset([(355, 'b2e48e83433f71a9'), (356, '92118b606cd51011'), (357, 'b44c01abc4cb6d6a')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', '_findLib_gcc'): [
+        ('gated', 'esub1_ldconfig_resolves', 'gcc fallback; not reached when ldconfig resolves both E-SUB-1 names',
+         frozenset([(236, 'b2e48e83433f71a9'), (237, '92118b606cd51011'), (238, 'c93f7a5497fcb3c9')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', '_findLib_ld'): [
+        ('gated', 'esub1_ldconfig_resolves', 'ld fallback; not reached when ldconfig resolves both E-SUB-1 names',
+         frozenset([(423, '40bd072b3449623d'), (424, '0f19fdaf13e360d1')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', '_findSoname_ldconfig'): [
+        ('esub1', None, 'ldconfig -p: the child process E-SUB-1 measures',
+         frozenset([(401, '63286c625e1e528e'), (402, 'e8aa2d225536147a'), (403, 'b44c01abc4cb6d6a'), (404, '92118b606cd51011')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', '_get_soname'): [
+        ('gated', 'platform_linux', 'sunos5 dump branch',
+         frozenset([(271, 'ccf8777175a4a220'), (272, '92118b606cd51011'), (273, '0b4a3bd05f63b7db')])),
+        ('gated', 'esub1_ldconfig_resolves', 'objdump fallback; linux find_library returns at _findSoname_ldconfig for both E-SUB-1 names',
+         frozenset([(293, '700df050f08434fa'), (294, '92118b606cd51011'), (295, '0b4a3bd05f63b7db')])),
+    ],
+    ('stdlib', 'ctypes/util.py', 'subprocess_module', 'find_library'): [
+        ('gated', 'platform_linux', 'bsd ldconfig -r branch',
+         frozenset([(324, 'fbf288b99252e66f'), (325, '92118b606cd51011'), (326, '0b4a3bd05f63b7db')])),
+    ],
+    ('stdlib', 'logging/config.py', 'multiprocessing', '_is_queue_like_object'): [
+        ('gated', 'no_dictconfig_queue', 'dictConfig queue-handler helper',
+         frozenset([(506, '14a967e675840b33')])),
+    ],
+    ('stdlib', 'multiprocessing/process.py', 'multiprocessing', '_ParentProcess.is_alive'): [
+        ('inert', None, '`from multiprocessing.connection import wait` in _ParentProcess methods (a wait primitive)',
+         frozenset([(381, '11b36b8164915b58')])),
+    ],
+    ('stdlib', 'multiprocessing/process.py', 'multiprocessing', '_ParentProcess.join'): [
+        ('inert', None, '`from multiprocessing.connection import wait` in _ParentProcess methods (a wait primitive)',
+         frozenset([(392, '11b36b8164915b58')])),
+    ],
+    ('stdlib', 'multiprocessing/util.py', 'multiprocessing', '_cleanup_tests'): [
+        ('definition', 'no_process_api_callers', 'test-suite cleanup helper; no loaded caller (gate)',
+         frozenset([(607, 'bd7e38b83d6de091'), (611, '83439ade43475705')])),
+    ],
+    ('stdlib', 'multiprocessing/util.py', 'subprocess_module', '<module>'): [
+        ('inert', None, 'imports subprocess._args_from_interpreter_flags, a pure argv helper',
+         frozenset([(17, '3daf4e321c5cb09b')])),
+    ],
+    ('stdlib', 'multiprocessing/util.py', 'subprocess_module', 'spawnv_passfds'): [
+        ('definition', 'no_process_api_callers', 'spawn helper; process only when called',
+         frozenset([(582, '41839cdf174b9e0a')])),
+    ],
+    ('stdlib', 'os.py', 'subprocess_module', 'popen'): [
+        ('definition', 'no_process_api_callers', 'os.popen; process only when called',
+         frozenset([(1032, 'd309dc0ed7b9943c'), (1034, '92118b606cd51011'), (1038, 'd309dc0ed7b9943c'), (1040, 'b16bb7c6709540ba')])),
+    ],
+    ('stdlib', 'platform.py', 'subprocess_module', '_Processor.from_subprocess'): [
+        ('gated', 'no_platform_spawning_callers', 'platform helpers that spawn; no loaded caller',
+         frozenset([(922, '4007e6d2b4b243d5'), (924, 'b44c01abc4cb6d6a'), (928, '49110380096dafc6')])),
+    ],
+    ('stdlib', 'platform.py', 'subprocess_module', '_syscmd_file'): [
+        ('gated', 'no_platform_spawning_callers', 'platform helpers that spawn; no loaded caller',
+         frozenset([(755, '55686cb9855e7b1a'), (756, 'b44c01abc4cb6d6a'), (758, '49110380096dafc6')])),
+    ],
+    ('stdlib', 'platform.py', 'subprocess_module', '_syscmd_ver'): [
+        ('gated', 'no_platform_spawning_callers', 'platform helpers that spawn; no loaded caller',
+         frozenset([(304, 'b1adb5badc56ba6e'), (305, 'e8aa2d225536147a'), (306, 'b44c01abc4cb6d6a'), (310, 'f7b8c2082e5e651b')])),
+    ],
+    ('stdlib', 'socketserver.py', 'os_process', 'ForkingMixIn.process_request'): [
+        ('gated', 'no_forking_server', 'ForkingMixIn; no loaded user',
+         frozenset([(617, '583cc311db6dd26a')])),
+    ],
+    ('stdlib', 'subprocess.py', 'os_process', 'Popen._posix_spawn'): [
+        ('definition', 'no_process_api_callers', 'Popen internals; process only when Popen is called',
+         frozenset([(1819, 'c70bd70b3ef0b640')])),
+    ],
+    ('stdlib', 'subprocess.py', 'subprocess_module', '<module>'): [
+        ('definition', 'no_process_api_callers', 'Popen internals; process only when Popen is called',
+         frozenset([(106, '966645f1d9abfc94')])),
+    ],
+    ('stdlib', 'uuid.py', 'subprocess_module', '_get_command_stdout'): [
+        ('gated', 'no_uuid1_getnode_callers', 'getnode helpers; no loaded uuid1/getnode caller',
+         frozenset([(443, '72f5825e984f06aa'), (444, '92118b606cd51011'), (445, 'b44c01abc4cb6d6a'), (451, '7057e48b687921d5')])),
+    ],
+    ('uvicorn', 'uvicorn/_subprocess.py', 'multiprocessing', '<module>'): [
+        ('gated', 'uvicorn_single_process', 'SpawnProcess import for get_subprocess (multi-process / reload only)',
+         frozenset([(12, '5526c8a7af6179b9')])),
+        ('inert', None, 'reducer registration and spawn-context object at import; no process (E-SUB-1 measured)',
+         frozenset([(17, 'f82e7a910c5c69f2'), (18, 'e7a8e18bf583f6f5')])),
+    ],
+    ('uvicorn', 'uvicorn/supervisors/basereload.py', 'subprocess_module', '<module>'): [
+        ('gated', 'uvicorn_single_process', 'reload supervisor; not used with reload off',
+         frozenset([(14, 'dbb3d1c5b9be4c07')])),
+    ],
+    ('uvicorn', 'uvicorn/supervisors/multiprocess.py', 'multiprocessing', '<module>'): [
+        ('gated', 'uvicorn_single_process', 'multi-worker supervisor; not used with workers=1',
+         frozenset([(9, '0a3efff29f764123')])),
+    ],
+    ('uvicorn', 'uvicorn/supervisors/multiprocess.py', 'subprocess_module', '<module>'): [
+        ('gated', 'uvicorn_single_process', 'multi-worker supervisor; not used with workers=1',
+         frozenset([(13, 'dbb3d1c5b9be4c07')])),
+    ],
 }
+
+IMPORT_FAILURES: list = []
+READ_FAILURES: list = []
 # Allowed unclaimed site-packages files (exact): CPython's own placeholder, installed by the interpreter.
 UNCLAIMED_ALLOWED = {"README.txt"}
+
+
+def _read(path: str, errors: str = "strict") -> str:
+    with open(path, encoding="utf-8", errors=errors) as fh:
+        return fh.read()
 
 
 def site_dirs() -> list:
@@ -151,7 +323,7 @@ def runtime_imports() -> list:
     files = ["/app/service/app.py", "/app/service/config.py", *sorted(glob.glob("/app/service/principal/*.py"))]
     mods = []
     for f in files:
-        for node in ast.walk(ast.parse(open(f, encoding="utf-8").read())):
+        for node in ast.walk(ast.parse(_read(f))):
             if isinstance(node, ast.Import):
                 mods += [a.name for a in node.names]
             elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module and node.module != "__future__":
@@ -163,11 +335,16 @@ def runtime_imports() -> list:
 def runtime_closure() -> set:
     """Import every runtime import, then let uvicorn resolve main()'s fixed protocol/loop/lifespan arguments."""
     import importlib
+    failed = []
     for name in runtime_imports():
+        parent, _, attr = name.rpartition(".")
+        if parent and parent in sys.modules and hasattr(sys.modules[parent], attr):
+            continue        # `from pkg import attribute` that is not a submodule (S10, NB2-01: never a blanket skip)
         try:
             importlib.import_module(name)
-        except ModuleNotFoundError:
-            pass            # `from pkg import attribute` (not a submodule)
+        except Exception as exc:  # noqa: BLE001 - recorded, and a failure of the probe (S10, NB2-01)
+            failed.append(f"{name}:{type(exc).__name__}")
+    IMPORT_FAILURES.extend(failed)
     import uvicorn
     import uvicorn.server  # noqa: F401  (uvicorn.run -> Server(config).run())
 
@@ -180,16 +357,91 @@ def runtime_closure() -> set:
             if getattr(m, "__file__", None) and os.path.exists(m.__file__)}, cfg
 
 
+def _code_only(text: str) -> dict:
+    """S10 (NB2-02/03): per line, the code text with comments and string-literal contents blanked (tokenize), so
+    a match that exists only in a comment, docstring or string table is derived, not asserted, to be `text`."""
+    lines = text.splitlines()
+    canvas = {i: [" "] * len(l) for i, l in enumerate(lines, 1)}
+    skip = {tokenize.COMMENT, tokenize.STRING, tokenize.NL, tokenize.NEWLINE, tokenize.INDENT, tokenize.DEDENT,
+            tokenize.ENCODING, tokenize.ENDMARKER}
+    skip |= {getattr(tokenize, n) for n in ("FSTRING_MIDDLE", "TSTRING_MIDDLE") if hasattr(tokenize, n)}
+    for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+        if tok.type in skip or tok.start[0] != tok.end[0]:
+            continue
+        row = canvas.get(tok.start[0])
+        if row is not None:
+            row[tok.start[1]:tok.end[1]] = list(tok.string)
+    return {i: "".join(c) for i, c in canvas.items()}
+
+
+def _plain_import(code_line: str, pat) -> bool:
+    """S10: a single-line import after which every use of a matched name stays spelled with that name, so the
+    form keeps matching it: `import a, b` (no `as`), or `from m import x, y` (no `as`) where the form does not match
+    the source module m. `from subprocess import Popen` (a bare `Popen(` would no longer match), any `as` alias,
+    a star import, a parenthesised or continued import, or a `;` compound is NOT plain and must be pinned."""
+    m = re.fullmatch(r"\s*(?:import\s+(?P<a>[\w., ]+)|from\s+(?P<m>[\w.]+)\s+import\s+(?P<b>[\w, ]+))\s*",
+                     code_line)
+    if not m or re.search(r"\bas\b", code_line):
+        return False
+    return m.group("a") is not None or not pat.search(m.group("m"))
+
+
+def _contexts(text: str) -> tuple:
+    """Per line: the innermost enclosing def/class qualname ('<module>' at top level) and whether the line lies in
+    an `if __name__ == "__main__":` block (never executed when the module is imported)."""
+    tree = ast.parse(text)
+    spans, main = [], set()
+
+    def walk(node, prefix):
+        for ch in ast.iter_child_nodes(node):
+            if isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                q = f"{prefix}.{ch.name}" if prefix else ch.name
+                spans.append((ch.lineno, ch.end_lineno, q))
+                walk(ch, q)
+            else:
+                if (isinstance(ch, ast.If) and isinstance(ch.test, ast.Compare)
+                        and isinstance(ch.test.left, ast.Name) and ch.test.left.id == "__name__"
+                        and len(ch.test.comparators) == 1 and isinstance(ch.test.comparators[0], ast.Constant)
+                        and ch.test.comparators[0].value == "__main__"):
+                    main.update(range(ch.lineno, (ch.end_lineno or ch.lineno) + 1))
+                walk(ch, prefix)
+    walk(tree, "")
+
+    def qual(ln):
+        best = None
+        for a, b, q in spans:
+            if a <= ln <= b and (best is None or a >= best[0]):
+                best = (a, q)
+        return best[1] if best else "<module>"
+    return qual, main
+
+
 def scan_text(path: str) -> list:
+    """Every line matching a FORM, with its derived context. S10 (NB2-01): an unreadable or undecodable source is
+    a recorded failure, never an empty result."""
     try:
-        text = open(path, encoding="utf-8", errors="replace").read()
-    except OSError:
+        with open(path, "rb") as fh:
+            text = fh.read().decode("utf-8")
+        code = _code_only(text)
+        qual, main = _contexts(text)
+    except (OSError, UnicodeDecodeError, SyntaxError, tokenize.TokenError, ValueError) as exc:
+        READ_FAILURES.append(f"{path}:{type(exc).__name__}")
         return []
     hits = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for form, pat in FORMS.items():
             if pat.search(line):
-                hits.append((form, lineno, line.strip()[:160]))
+                cl = code.get(lineno, "")
+                if not pat.search(cl):
+                    ctx = "text"
+                elif _plain_import(cl, pat):
+                    ctx = "import"   # see _plain_import; the imported module's own code is scanned when loaded
+                elif lineno in main:
+                    ctx = "main_guard"
+                else:
+                    ctx = "code"
+                hits.append((form, lineno, line.strip()[:160], ctx, qual(lineno),
+                             hashlib.sha256(line.strip().encode()).hexdigest()[:16]))
     return hits
 
 
@@ -221,7 +473,7 @@ def _callers(loaded_sources: dict, pattern: str, exclude: tuple) -> list:
     for p, (dist, rel) in loaded_sources.items():
         if rel in exclude:
             continue
-        for lineno, line in enumerate(open(p, encoding="utf-8", errors="replace").read().splitlines(), 1):
+        for lineno, line in enumerate(_read(p, "replace").splitlines(), 1):
             if pat.search(line) and not line.lstrip().startswith("#"):
                 out.append(f"{dist}:{rel}:{lineno}")
     return out
@@ -229,7 +481,7 @@ def _callers(loaded_sources: dict, pattern: str, exclude: tuple) -> list:
 
 def gates(loaded_sources: dict, cfg) -> dict:
     """Machine-checked evidence for every `gated` class. Each value: {"ok": bool, "detail": ...}."""
-    app_src = open("/app/service/app.py", encoding="utf-8").read()
+    app_src = _read("/app/service/app.py")
     g = {}
     g["platform_linux"] = {"ok": sys.platform == "linux", "detail": sys.platform}
     c = _callers(loaded_sources, r"\bdictConfig\b|QueueHandler|QueueListener", ("logging/config.py", "logging/handlers.py",
@@ -256,6 +508,40 @@ def gates(loaded_sources: dict, cfg) -> dict:
                               "detail": {"service_authlib_imports": svc_imports, "client_callers": c,
                                          "loaded_by_package_init": [m for m in authlib if "client" in m],
                                          "note": "GHSA-2c3j-qwxw-7hg9 concerns OAuth2Client.fetch_token"}}
+    # S10: the linux find_library route stops at _findSoname_ldconfig for the two E-SUB-1 names, so its gcc/ld/objdump
+    # fallbacks are not reached (this probe process itself runs the two ldconfig lookups, like the psycopg import)
+    import ctypes.util as cu
+    found = {n: cu._findSoname_ldconfig(n) for n in ("c", "pq")}
+    g["esub1_ldconfig_resolves"] = {"ok": all(found.values()), "detail": found}
+    # S10: ctypes.util.test() is called only from that module's `if __name__ == "__main__":` block and by no loaded module
+    src = _read(cu.__file__)
+    _q, main_lines = _contexts(src)
+    calls = [n.lineno for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Name) and n.func.id == "test"]
+    ext = _callers(loaded_sources, r"\butil\.test\(|from\s+ctypes\.util\s+import[^\n]*\btest\b", ("ctypes/util.py",))
+    g["ctypes_util_test_main_only"] = {"ok": bool(calls) and all(c in main_lines for c in calls) and not ext,
+                                       "detail": {"calls": calls, "external": ext}}
+    # S10 (NB2-03): a `definition` site creates a process only when its API is called; no loaded module outside
+    # those defining files calls one, and no process-pool / fork-server / pty module is loaded
+    api = re.compile(r"\bcreate_subprocess_(exec|shell)\s*\(|\.subprocess_(exec|shell)\s*\(|\bos\.popen\s*\("
+                     r"|\bsubprocess\.(Popen|run|call|check_call|check_output|getoutput|getstatusoutput)\s*\("
+                     r"|\b(run|open)_process\s*\(|\bget_subprocess\s*\(|\b_cleanup_tests\s*\(|\bProcessPoolExecutor\s*\(|\bspawnv_passfds\s*\(|\bposix_spawnp?\s*\(|\bfork_exec\s*\(")
+    defining = {("uvicorn", r) for r in ("uvicorn/_subprocess.py", "uvicorn/supervisors/basereload.py",
+                                         "uvicorn/supervisors/multiprocess.py")}
+    defining |= {("stdlib", r) for r in ("asyncio/base_events.py", "asyncio/events.py", "asyncio/subprocess.py", "asyncio/unix_events.py",
+                "asyncio/base_subprocess.py", "concurrent/futures/__init__.py", "os.py", "subprocess.py",
+                "multiprocessing/util.py", "ctypes/util.py", "platform.py", "uuid.py", "socketserver.py",
+                "logging/config.py")}
+    c = []
+    for p, (dist, rel) in loaded_sources.items():
+        if (dist, rel) in defining:
+            continue
+        code = _code_only(_read(p))
+        c += [f"{dist}:{rel}:{n}" for n, line in sorted(code.items()) if api.search(line)]
+    banned = sorted(m for m in ("concurrent.futures.process", "multiprocessing.pool", "multiprocessing.popen_fork",
+                                "multiprocessing.popen_spawn_posix", "multiprocessing.popen_forkserver",
+                                "multiprocessing.forkserver", "pty", "anyio._core._subprocesses") if m in sys.modules)
+    g["no_process_api_callers"] = {"ok": not c and not banned, "detail": {"callers": c, "banned_loaded": banned}}
     single = (cfg.workers == 1 and not cfg.should_reload and "workers=1" in app_src
               and not re.search(r"\breload\s*=", app_src))
     g["uvicorn_single_process"] = {"ok": single, "detail": {"workers": cfg.workers, "reload": cfg.should_reload}}
@@ -273,49 +559,72 @@ def main() -> int:
     owner = file_owner()
     loaded, cfg = runtime_closure()
     stdlib = os.path.realpath(sysconfig.get_paths()["stdlib"])
-    hits, native, used = [], {}, set()
+    hits, native = [], {}
     sources = {p: o for p, o in owner.items() if p.endswith(".py")}
     for p in sorted(loaded):
         if p.startswith(stdlib + os.sep) and p.endswith(".py") and "site-packages" not in p:
             sources[p] = ("stdlib", os.path.relpath(p, stdlib).replace("\\", "/"))
+    seen: dict = {}
+    gates_used: set = set()
     for p, (dist, rel) in sorted(sources.items(), key=lambda kv: kv[1]):
-        for form, lineno, line in scan_text(p):
+        for form, lineno, line, ctx, qual, sha in scan_text(p):
             is_loaded = p in loaded
-            key = (dist, rel, form)
-            cls = CLASSIFIED.get(key)
-            if dist == "stdlib" and cls is None:
-                mod = rel[:-3].replace("/", ".").removesuffix(".__init__")
-                if any(mod == d or mod.startswith(d + ".") for d in STDLIB_DEFINITIONS) and form != "find_library":
-                    cls = ("definition", "standard-library definition of the API itself")
-            if cls is not None:
-                used.add(key)
+            key = (dist, rel, form, qual)
+            gate_name = None
+            if ctx == "text":       # S10: derived from tokens, not asserted
+                cls = ("text", "match only inside a comment or string literal (tokenize)")
+            elif ctx == "import":
+                cls = ("import", "import statement; the imported module's code is scanned when loaded")
+            elif ctx == "main_guard":
+                cls = ("gated", "inside `if __name__ == \"__main__\":` (AST); never executed when imported")
+            else:                   # S10 (NB2-02/03): exact code site: file, form, qualname, line number and hash
+                cls = None
+                for klass_, gate_, reason_, pins_ in SITES.get(key, ()):
+                    if (lineno, sha) in pins_:
+                        cls, gate_name = (klass_, reason_), gate_
+                if cls is not None and is_loaded:
+                    seen[(key, lineno, sha)] = seen.get((key, lineno, sha), 0) + 1
+                    if gate_name is not None:
+                        gates_used.add(gate_name)
             klass = cls[0] if cls else ("UNCLASSIFIED" if is_loaded else "not_loaded")
             hits.append({"dist": dist, "file": rel, "line": lineno, "form": form, "loaded": is_loaded,
+                         "context": ctx, "qualname": qual, "line_sha16": sha, "gate": gate_name,
                          "class": klass, "reason": cls[1] if cls else None, "text": line})
             if klass == "UNCLASSIFIED":
-                failures.append(f"unclassified:{dist}:{rel}:{lineno}:{form}")
+                failures.append(f"unclassified:{dist}:{rel}:{lineno}:{form}:{qual}")
+    if "--discover" in sys.argv:
+        groups: dict = {}
+        for h in hits:
+            if h["loaded"] and h["context"] == "code":
+                groups.setdefault("|".join((h["dist"], h["file"], h["form"], h["qualname"])), []).append(
+                    [h["line"], h["line_sha16"], h["text"]])
+        json.dump(groups, sys.stdout, indent=1, sort_keys=True)
+        return 0
+    # every pinned site must be observed exactly once in the loaded closure (a vanished or moved site is stale)
+    expected = {(key, ln, sha) for key, entries in SITES.items() for _c, _g, _r, pins in entries for ln, sha in pins}
+    stale = sorted(f"{'|'.join(k)}:{ln}:{sha}:{seen.get((k, ln, sha), 0)}" for (k, ln, sha) in expected
+                   if seen.get((k, ln, sha), 0) != 1)
     for p, (dist, rel) in sorted(owner.items(), key=lambda kv: kv[1]):
         if rel.endswith(".so") or ".so." in rel:
             bad = [s for s in elf_undefined(p) if NATIVE.match(s)]
             native[f"{dist}:{rel}"] = {"loaded": p in loaded, "process_symbols": bad}
             if bad:
-                key = (dist, rel, "native")
-                if key in CLASSIFIED:
-                    used.add(key)
-                else:
-                    failures.append(f"native:{dist}:{rel}:{bad}")
+                failures.append(f"native:{dist}:{rel}:{bad}")     # no native classification exists
     gate = gates({p: o for p, o in sources.items() if p in loaded}, cfg)
     failures += [f"gate:{k}" for k, v in gate.items() if not v["ok"]]
-    stale = sorted("|".join(k) for k in CLASSIFIED if k not in used)
+    failures += [f"import:{x}" for x in IMPORT_FAILURES] + [f"read:{x}" for x in READ_FAILURES]
+    failures += [f"gate_unknown:{g}" for g in sorted(gates_used - set(gate))]   # a cited gate must exist and pass
     if stale:
         failures.append("stale_classification")
     summary = {}
     for h in hits:
         summary[h["class"]] = summary.get(h["class"], 0) + 1
-    doc = {"schema": "dpt.b2.closure.s9.v1", "python": sys.version, "completeness": comp,
+    doc = {"schema": "dpt.b2.closure.s10.v1", "python": sys.version, "completeness": comp,
+           "import_failures": IMPORT_FAILURES, "read_failures": READ_FAILURES,
            "runtime_closure_modules": len(loaded), "hit_summary": dict(sorted(summary.items())),
            "loaded_hits": [h for h in hits if h["loaded"]], "not_loaded_hits": [h for h in hits if not h["loaded"]],
-           "native": native, "gates": gate, "classification_table_size": len(CLASSIFIED),
+           "native": native, "gates": gate, "site_table_size": len(SITES),
+           "pinned_sites": sum(len(e[3]) for v in SITES.values() for e in v), "gates_cited": sorted(gates_used),
            "stale_classifications": stale, "failures": failures, "ok": not failures}
     json.dump(doc, sys.stdout, indent=1, sort_keys=True)
     return 0 if not failures else 1

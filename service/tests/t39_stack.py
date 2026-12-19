@@ -398,6 +398,42 @@ def case_failed(f: dict) -> bool:
     return bool(f["static_hits"] or f["secret_hits"] or f["non_dg1"] or f["non_periodic"])
 
 
+MOUNTED_SOURCE = ("database/migrations", "service/provisioning")
+
+
+def blob_listing(root: str, subdirs=MOUNTED_SOURCE) -> list:
+    """S10 (NEW-3): Git blob ids (sha1 over 'blob <size>\\0' + bytes) of every file of the source subtrees this run
+    mounts, as '<blob>  <path>' sorted by path, comparable with `git ls-tree -r --format='%(objectname)  %(path)'
+    <commit> -- database/migrations service/provisioning`. An empty listing is refused."""
+    rows = []
+    for sub in subdirs:
+        for dp, dns, fns in os.walk(os.path.join(root, sub)):
+            dns[:] = sorted(d for d in dns if d != "__pycache__")
+            for fn in sorted(fns):
+                p = os.path.join(dp, fn)
+                with open(p, "rb") as fh:
+                    data = fh.read()
+                blob = hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+                rows.append(blob + "  " + os.path.relpath(p, root).replace(os.sep, "/"))
+    if not rows:
+        raise ValueError("no mounted source files")
+    return sorted(rows, key=lambda r: r.split("  ", 1)[1])
+
+
+def provenance_bound(p: dict) -> bool:
+    """S10 (NEW-3): the result names both images by their immutable ids, the running service container uses the
+    named runtime image, and the mounted-source listing is present and matches its recorded hash."""
+    rows = p.get("mounted_source_blobs") or []
+    return bool(p.get("runtime_image_id") and p.get("test_image_id") and rows
+                and p.get("service_container_image_id") == p.get("runtime_image_id")
+                and p.get("mounted_source_listing_sha256")
+                == hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest())
+
+
+def image_id(ref: str) -> str:
+    return sh("docker", "image", "inspect", "--format", "{{.Id}}", ref).stdout.strip()
+
+
 def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src_dir: str) -> int:
     p = f"dpt-u03-{runid}-t39s"
     net, v_pki, v_cfg, v_act, v_idp = f"{p}-net", f"{p}-pki", f"{p}-cfg", f"{p}-act", f"{p}-idp"
@@ -409,6 +445,12 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
            "log_policy_expected": LOG_POLICY, "per_case": [], "pacing": []}
     created = []
     src = os.path.abspath(src_dir)
+    rows = blob_listing(src)
+    rec["provenance"] = {                       # S10 (NEW-3): exact images and mounted source of this run
+        "runtime_image_ref": runtime_image, "runtime_image_id": image_id(runtime_image),
+        "test_image_ref": test_image, "test_image_id": image_id(test_image), "db_image": DB_IMAGE,
+        "mounted_source_blobs": rows,
+        "mounted_source_listing_sha256": hashlib.sha256(("\n".join(rows) + "\n").encode()).hexdigest()}
     try:
         sh("docker", "network", "create", "--internal", "--subnet", subnet, "--label", f"dpt.run={runid}", net)
         created.append(("network", net))
@@ -493,6 +535,8 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         rec["stdout"], rec["stderr"] = logs.stdout, logs.stderr
         info = json.loads(sh("docker", "inspect", svc).stdout)[0]
         rec["log_config"], rec["running"] = info["HostConfig"]["LogConfig"], info["State"]["Running"]
+        rec["provenance"]["service_container_image_id"] = info.get("Image")
+        rec["provenance"]["service_container_manifest_digest"] = (info.get("ImageManifestDescriptor") or {}).get("digest")
         log_path = info.get("LogPath") or ""
         rec["log_path_basename"] = os.path.basename(log_path)
         lister = (sh("docker", "run", "--rm", "--network", "none", "--user", "0:0", "-v",
@@ -544,6 +588,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         "lifecycle_seen": sorted({json.loads(ln)["diag"] for ln in lines if dg1_closed(ln)}),
         "classes_covered": sorted({c["class"] for c in rec["per_case"]}),
         "issuer_token_requests": rec["issuer_token_requests"],
+        "provenance_bound": provenance_bound(rec["provenance"]),
     }
     c = rec["checks"]
     ok = (c["cases_run"] == len(CASE_CLASSES) and not c["unmapped_cases"] and not c["driver_errors"]
@@ -552,7 +597,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
           and c["log_policy_matches"] and rec["running"] and not rec["leftover_containers"]
           and not rec["leftover_volumes"] and c["persisted_readable"] and c["persisted_malformed_records"] == 0
           and c["persisted_only_dg1_lines"] and c["persisted_matches_streams"]
-          and "start" in c["lifecycle_seen"] and "config_valid" in c["lifecycle_seen"])
+          and "start" in c["lifecycle_seen"] and "config_valid" in c["lifecycle_seen"] and c["provenance_bound"])
     rec["result"] = "PASS" if ok else "FAIL"
     with open(os.path.join(evidence_dir, "t39_stack_running_container.json"), "w", encoding="utf-8") as fh:
         json.dump(rec, fh, indent=1, sort_keys=True)
