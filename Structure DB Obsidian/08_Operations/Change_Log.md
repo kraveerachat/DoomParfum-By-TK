@@ -940,3 +940,26 @@ Docs only. Pushed the independently reviewed head `d21dcb8809c99448b6864014f5799
 New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S6_Split_Review_SANITIZED]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Report]]; [[2026-12-15_DPT-PLAN-011_A1_Core_S2_Summary]].
 
 Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.
+
+## 2026-12-16 — DPT-PLAN-011 standalone W-R7 successor (r5 to r8)
+
+Docs only, local, PROPOSED. New [[Post_PR30_U03_Amendment_WR7_Standalone]] on `plan/p30-u03-wr7-standalone` (from `main` `6c60de3`), head r8 `bf7e9bc`. Three non-author model review rounds (OpenAI Codex, author-assembled bundles; each REJECT; not independent); r8 handed to independent human review. Gates unchanged (W-R7 BLOCKED; PB-1 to PB-3 open). New: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+## 2026-12-19 — DPT-PLAN-011 W-R7 r9 (S9)
+
+Docs only, local, PROPOSED. r9 `81e3fa8` and `be09ecb` address the Post-PR42 consolidated independent review of r8 (BLOCKED):
+- WAL coverage to one target;
+- authority and epoch boundary;
+- recovery F-0..F-3;
+- one scenario table;
+- PB-2 and PB-3 operational.
+
+W-R7 BLOCKED; A1-core and IDX-1 unchanged. New: [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r10 and r11 (S10)
+
+Docs only, local, PROPOSED. r10 `553ae97` and r11 `bb89973` address two author-commissioned non-author model review rounds (REJECT; not independent):
+- r10: walsender exclusion, the worker profile, WAL fields, IL-27..41 and the Owner matrix;
+- r11: P16 rewritten, the NC-W7-22 isolating fixture, the compare-and-set checks named in full in every acceptance mapping, and `wr7-exp5` inventoried.
+
+W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].

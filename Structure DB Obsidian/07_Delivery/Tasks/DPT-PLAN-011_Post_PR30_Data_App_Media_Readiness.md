@@ -610,3 +610,88 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | S6 split independent review (private original) | S2 | `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c` | private |
 
 **Next action:** (1) the Owner verifies PR #41; (2) separate authorization to publish this records commit; (3) Owner merge; (4) after the merge, rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1.
+
+## Session 2026-12-16 (W-R7 standalone) — successor amendment r5 to r8, model review rounds, review handoff
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic C, option (a). **Classification:** C (docs-only planning amendment; own branch `plan/p30-u03-wr7-standalone` from `main` `6c60de3`; PROPOSED).
+
+**Work:** [[Post_PR30_U03_Amendment_WR7_Standalone]] written and revised r5 `d745dce` → r6 `74bbe74` → r7 `92334c6` → r8 `bf7e9bc4d36d75fadf626f31b49dd3bfc147f2d4` (file SHA-256 `15db2f70f80c03d3cf6ca4064ddd5a969ad72dead881ea82aeeaf01134ad11ea`). P0–P8 and the A1 r3 §4.4/§4.5 mechanics copied exactly (four blocks re-verified after each revision); OD-W7-1 (a) and OD-W7-2 (i) kept; the A1-1, A1-3, AT-04-M1 and IDX-1 duplicates dropped; "not merged" wording corrected; P9 restated and marked conditional; PB-1 to PB-3 analysed without end-state substitution, without claiming C-PROV and without accepting risk.
+
+**Reviews:** three rounds by OpenAI Codex (`gpt-5.6-sol`, read-only) on author-assembled bundles: r5, r6 and r7 each **REJECT**; dispositions in the amendment §16. Author-commissioned, non-author model; not independent. r8 not model-reviewed; handoff for an independent human review: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+**Gates:** unchanged. W-R7 / A1-2 BLOCKED; PB-1 to PB-3 unresolved; C-PROV not authorized. **Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (W-R7 standalone):** [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `8d7dcd02903b0c32c511e62e3de8ea5d8bfc30360202e4fbba7c6af514eeeb1a`, summary `a46e5defb10b2fbc5eff5ecf3b845e9e5f9fb195c09e38e4b84afd9bc36bbee2`, handoff `de7bdaa4857276019f5ddbfbc59c29066a90f05c5706a0ef07e096905165ea98`).
+
+**Next action:** (1) Owner decisions OD-W7-3 to OD-W7-7; (2) authorization to publish this branch as one Draft Planning Amendment PR; (3) independent review at `bf7e9bc`.
+
+## Session 2026-12-19 (W-R7 r9, S9): independent-review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation", Topic C. **Classification:** C. Same branch; no new task or PR.
+
+**Input:** Post-PR42 consolidated independent technical review of r8 at `bf7e9bc`, held privately. W-R7 verdict BLOCKED (3 BLOCKER, 2 HIGH).
+
+**Work:**
+- r9 `81e3fa84599e930fd90c79bf670e8776ae7bc212`:
+  - W-3c/W-3d/W-3e;
+  - F-0..F-3 and GT-3b;
+  - §6.13 (a)–(e) and the §6.14 table;
+  - §12 deltas;
+  - OD-W7-3..7 restated;
+  - §16.4 dispositions.
+- Precedence clause `be09ecb837fce592cad8a4084426c34b889180e6`.
+- Final document Git LF SHA-256 `2bd01b7463e665687ae5296a60fc33c3369a18facee8c732048f59631058815f`.
+
+**Gates:** W-R7 PROPOSED r9, **BLOCKED**. PB-1, PB-2 and PB-3 unsatisfied. A1-core and IDX-1 unchanged. No backend W-R7 implementation.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Records (W-R7 r9):** [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+**Next action:** OD-W7-6 (publication and the exact-SHA independent review at `be09ecb`), then OD-W7-3/4/5/7.
+
+## Session 2026-12-20 (W-R7 r10 and r11, S10): delta review rounds 1 and 2
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation", §5. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Reviews:** two author-commissioned non-author model rounds (OpenAI Codex, read-only, bundle-based). Both were REJECT, and neither is independent closure.
+- Round 1 on r9 (records `5bc80eb`): R9-N1..N6.
+- Round 2 on r10 `553ae97`: R2-01..04.
+
+**Work:**
+- r10 `553ae97f5d7bc2d80b6c46a188a4a653d66bcf5b`:
+  - E-attr/C-6b;
+  - E-wprof/C-13 (`max_worker_processes` = 0, run `wr7-exp5`);
+  - E-walcfg;
+  - IL-27..41 and NC-W7-17b/22/23;
+  - the precedence scope;
+  - the §15.1 Owner matrix.
+- r11 `bb899733a7d592436a5aee62a01d88e198f4e226`:
+  - P16 rewritten;
+  - NC-W7-22 isolating fixture IL-35 (c);
+  - the compare-and-set checks named in full in §6.14, §7, §8.3, §10.4 and §12 T45/T47;
+  - §10.5 `wr7-exp5` with its hash.
+- Final document Git LF SHA-256 `a093e8f8ae508c3fe57f9df88166426d4ad0d43dd192ac67ba466823c244d1b3`.
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical);
+- A1-core and IDX-1;
+- OD-W7-1 (a) and OD-W7-2 (i);
+- C-PROV.
+
+No backend implementation of W-R7.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- Independent review pending.
+- OD-W7-3 to OD-W7-7 open.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].
+
+**Next action:**
+1. Publication authorization.
+2. Independent review of r11 at `bb89973`.
+3. Owner decisions OD-W7-3 to OD-W7-7.
