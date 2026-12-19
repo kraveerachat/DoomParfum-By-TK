@@ -695,3 +695,20 @@ No backend implementation of W-R7.
 1. Publication authorization.
 2. Independent review of r11 at `bb89973`.
 3. Owner decisions OD-W7-3 to OD-W7-7.
+
+### 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #44 created 2026-12-19T20:26:55Z (UTC) from `plan/p30-u03-wr7-standalone` at `bca729af16f692dcc07c1df4aee972ffdadc93f3` (new branch; 11 commits, 12 files, +1,431 / −0).
+
+Same operation: PR #42 updated to `e4d2d90`; Draft PR #43 (IMP-APP-01) at `0239cfb`; Draft PR #45 (M6-PX) at `bca980ad`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** W-R7 BLOCKED; PB-1 to PB-3 unsatisfied; independent review pending; OD-W7-3 to OD-W7-7 open.
+
+**Next action:**
+1. Qualified independent review of r11 at `bb89973` (PR #44).
+2. Owner decisions OD-W7-3 to OD-W7-7.
+3. No later commit is pushed without a new authorization.

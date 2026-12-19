@@ -963,3 +963,7 @@ Docs only, local, PROPOSED. r10 `553ae97` and r11 `bb89973` address two author-c
 - r11: P16 rewritten, the NC-W7-22 isolating fixture, the compare-and-set checks named in full in every acceptance mapping, and `wr7-exp5` inventoried.
 
 W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S10 publication (records only)
+
+Draft PR #44 created 2026-12-19T20:26:55Z (UTC) from `plan/p30-u03-wr7-standalone` at `bca729af16f692dcc07c1df4aee972ffdadc93f3` (new branch; 11 commits, 12 files, +1,431 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. W-R7 BLOCKED; PB-1 to PB-3 unsatisfied; independent review pending; OD-W7-3 to OD-W7-7 open.

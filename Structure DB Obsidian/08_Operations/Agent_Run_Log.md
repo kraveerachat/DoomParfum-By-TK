@@ -1320,3 +1320,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 / W-R7 r10 and r11 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (r10, r11); r10/r11 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 run `wr7-exp5` (author-run); byte-identity of §4.1/§6.3/§8.1; validator; privacy scan; `git diff --check` | PROPOSED r11; W-R7 BLOCKED | `553ae97`, `bb89973`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S10 publication | Claude Code | Draft PR #44 (head `bca729af`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
