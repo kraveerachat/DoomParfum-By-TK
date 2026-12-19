@@ -1024,3 +1024,11 @@ Code and tests, local. `54be518` fixes the review findings 1–5 and adds the T4
 Final images `s9b`: full suite 406 OK (skipped 3); T39 phases 1 and 2 PASS; FIPS off; B-2 closure ok; parity exact. B3 re-verified with no pin changed.
 
 U03 BLOCKED; T46 and C-PUBLIC-H BLOCKED. New: [[2026-12-19_IMP-APP-01_S9_Report]], [[2026-12-19_IMP-APP-01_S9_Review_Handoff]], [[2026-12-19_IMP-APP-01_S9_Summary]], [[2026-12-19_S9_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01 S10 integrated continuation
+
+Local, LOCAL_ONLY. Two rounds of author-commissioned non-author model review (Codex, bundle-based; not independent closure). Fixes:
+- `2411024` and `6bf55a6`: round 1;
+- `2aba025`: round 2. Broker factory start and abandoned-task tracking; commit-bound T39 provenance; B-2 service-source scan and attribute pins; T46 artifact reproduction and runner binding.
+
+`s10b` images: fail-closed checks pass; full suite 452 OK (skipped 4), T39 phases 1 and 2 PASS, mutation 8/8. Dependency matrix with no pin change. U03 acceptance BLOCKED. New: [[2026-12-20_IMP-APP-01_S10_Report]], [[2026-12-20_IMP-APP-01_S10_Summary]], [[2026-12-20_S10_Publication_Authorization_Packet]].

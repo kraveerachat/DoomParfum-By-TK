@@ -721,3 +721,54 @@ B3 was re-verified on 2026-12-19. No pin changed, and the Owner pin decisions ar
 1. Independent delta review at `4bee6a8` with the `s9b` images.
 2. Owner pin decisions.
 3. Decision PUB-S9 (publication).
+
+## Session S10 (2026-12-20): integrated continuation
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation" (§1–§4, §7–§11). **Classification:** B: delta-review remediation inside the accepted contracts, on the same task, branch and future PR.
+
+**Start:** records `e4dd574` on code `4bee6a8`. `main` `6c60de3`. Original review preserved: 51,166 bytes, `7a59248d…d7fb`.
+
+**Reviews:** two rounds by fresh Codex sessions, read-only and bundle-based. They are author-commissioned non-author reviews: **NOT independent closure**, and the independent-review blocker is retained.
+- Round 1 on S9: IMP, B-2 and T46 REJECT; PR #42 ACCEPT.
+- Round 2 on the successors: all REJECT.
+
+**Work:**
+- `241102423296b11a3f8b08f9a61d0f716b13394f`: broker `_start_before`, `_within`, `_close_late`; T39 provenance; B-2 site pins (114), gates and image identity; T46 full-row oracle (`test_db_t46_s10.py`).
+- `6bf55a6870532ed4ae5e6532b070c5a727d1ee79` (test-only): T39 phase-1 provenance.
+- `2aba0256e94812acbf2b06638dcbe0bbbda3272c`, after round 2:
+  - factory start (no operation object before the `now < D` check);
+  - abandoned-task tracking;
+  - T39 provenance bound to `git ls-tree` of the commit and to containers started by image id;
+  - B-2 scans the service sources and pins the attribute imports;
+  - T46 reproduced from the serialized artifact, with signature-exact targets and runner DDL bound to `database/local.py`;
+  - compose mounts `database/local.py` read-only.
+- The only runtime file changed in S10 is `service/principal/broker.py`.
+
+**Images `s10b`** (from `2aba025`, 95 files, 0 CR): runtime `sha256:3437ae6dd276a29aef026c0c9e7d59c8f8b85c78a4033a20585f0a919b1b539a`, test `sha256:7c123cfbd07f62782642f1e34d9c2ad695a5d683b0f1ca2796d14a5546223c5b`; parity 16/16 and 87/87.
+
+**Evidence (s10b):**
+- fail-closed check runner (commit-bound tree, mounted-input hashes): AGGREGATE PASS; negative control s10vpy AGGREGATE FAIL, exit 1;
+- mutation 8/8;
+- full suite 452 OK, skipped = 4; T39 phase 1 PASS (34 responses, image ids retained); T39 phase 2 PASS (19 cases, 308 values, 0 hits, provenance bound to `2aba025`).
+
+**Dependencies:** decision matrix. No pin changed. The variants s10vpy, s10val and s10vboth were run; the combined variant ran 440 tests with only the B-2 fail-closed failures.
+
+**T46:** NOT PASSED and not accepted; the disposition packet is in the report.
+
+**Gates:**
+- U03 acceptance BLOCKED.
+- B-2 and B-3 not promoted.
+- T46 NOT PASSED; C-PUBLIC-H BLOCKED; C-PROV unchanged.
+- Raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+- U05–U07 not authorized.
+- Migrations 001–008 unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Records:** [[2026-12-20_IMP-APP-01_S10_Report]] (per-finding reconciliation, dependency matrix, T46 packet, S9 errata), [[2026-12-20_IMP-APP-01_S10_Summary]], [[2026-12-20_S10_Publication_Authorization_Packet]] (PUB-S10; supersedes PUB-S9).
+
+**Next action:**
+1. PUB-S10 decision.
+2. Independent delta review at `2aba025` with the `s10b` images, and of W-R7 r11 and M6-PX r6.
+3. Owner pin decisions (dependency matrix).
+4. The T46 disposition.
