@@ -1305,3 +1305,23 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-15 | DPT-PLAN-011 / A1-core S2 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | NOT APPLICABLE | receipt (new), sanitized review record (new), S2 report and summary (new), task note, Backlog, Change_Log, Agent_Run_Log, Decision_Log, Agent_Tool_Registry | excerpt and frozen-input hashes equal at `d21dcb8`; `git diff --check` clean; validator 38 diagnostics, 0 secret candidates; PR verified via GitHub (OPEN, Draft, MERGEABLE / CLEAN, 0 check runs) | Published; awaiting Owner review | reviewed head `d21dcb8`; records commit LOCAL_ONLY |
+
+## 2026-12-15 — DPT-PLAN-011 / M6-PX (raised by IMP-APP-01 S7)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | DPT-PLAN-011 / M6-PX (IMP-APP-01 S7) | Claude Code | NOT CREATED | NOT APPLICABLE | amendment M6-PX (new), task note, Change_Log, Agent_Run_Log | disposable T11 run t11b (IMP-APP-01 `17b5e33`): S005/S006 identities, default ACL, no reachable path, 007 revocation | PROPOSED; review pending | LOCAL_ONLY |
+
+## 2026-12-16 — DPT-PLAN-011 / M6-PX r2 and r3
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / M6-PX r2 and r3 | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r2, r3); r3 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | static source scans; Codex read-only review of an author-assembled bundle (REJECT; not independent); disposable PostgreSQL 16.16 measurement `m6px-r3` (author-run); validator; privacy scan; `git diff --check` | PROPOSED; gates unchanged | `b6408ef`, `5f31489`, `16fae18`; records commit follows |
+
+## 2026-12-19 — DPT-PLAN-011 / M6-PX r4 (S9)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | DPT-PLAN-011 / M6-PX r4 (S9) | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r4); r4 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | disposable PostgreSQL 16.16 measurement `m6px-r4` (author-run); validator; privacy scan; `git diff --check` | PROPOSED r4; gates unchanged | `7a724b2`, `b8e8f2b`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / M6-PX r5 and r6 (S10)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / M6-PX r5 and r6 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r5, r6); fixture note (new, r5); r5/r6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 runs `m6px-r5`, `m6px-r6`, `m6px-r6-grammar`, `m6px-r6-nc` (author-run); validator; privacy scan; `git diff --check` | PROPOSED r6; gates unchanged | `8f41dd2`, `25fe844`; records commit follows |

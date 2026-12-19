@@ -610,3 +610,115 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 | S6 split independent review (private original) | S2 | `28ea9993046d38cbcc44a12274ce0b39a092ab6b3a3b3c90d64b1a97742e7d5c` | private |
 
 **Next action:** (1) the Owner verifies PR #41; (2) separate authorization to publish this records commit; (3) Owner merge; (4) after the merge, rebase the W-R7 amendment without A1-1, A1-3, AT-04-M1 and IDX-1.
+
+## Session 2026-12-15 (IMP-APP-01 S7) — standalone amendment M6-PX (raw M6 prefix exception) proposed
+
+**Class and route:** class **C** (§3.4, §3.6), docs-only, separately reviewable. New branch `plan/p30-u03-m6-prefix-exception` from verified `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. Independent of A1-core (Draft PR #41) and of the W-R7 proposal; it touches none of their files.
+
+**Authority:** the Owner's IMP-APP-01 S7 instruction (chat, 2026-12-15): prepare a narrowly scoped explicit planning exception for the observed prefix 005/006 states; retain the raw M6 assertion until it is effective; no migration edit; no PR without authorization.
+
+**Work:** new [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]: normative Exception M6-PX (exact sets S005 = 24 and S006 = 30 routines by identity, default ACL, no reachable path, raw reporting preserved, 007 revocation, final state unchanged) and the exact U03-T11 oracle change table. Evidence: IMP-APP-01 S7 `17b5e33` (test-only), disposable run t11b.
+
+**Status:** PROPOSED. Independent review PENDING. Not effective; raw M6 stays CONTRACT-OPEN. `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`.
+
+## Session 2026-12-16 (M6-PX r2 and r3) — merge of main, refinement, non-author review, disposable measurement
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic D. **Classification:** C (continuation of the M6-PX proposal on its own branch; no new task or PR).
+
+**Work:**
+- Merged `main` `6c60de3` at `b6408ef` (log-only conflicts; no line lost).
+- r2 `5f31489`: A1-core merge status (corrects the stale "Draft PR #41" wording), custody by Git blob identity, static source check, condition matrix, AC-M6PX-1..9, NC-M6PX-1..8, dependency analysis.
+- r3 `16fae186eaa238fa94920b4f7f02aa66a5ed4a86`, amendment SHA-256 `1016f29225e0639166e69463220fd7201c239c4947d9df8fef20492e0f1f830e`: stricter conditions 1–3; AC-M6PX-5 bound to the exact trigger fixture; NC-M6PX-3 replaced; NC-M6PX-9..20 added; review dispositions §8.
+
+**Review:** OpenAI Codex (`gpt-5.6-sol`, read-only) on an author-assembled bundle of r2: **REJECT** (1 BLOCKER, 3 MAJOR, 1 MINOR), all accepted in r3. Author-commissioned, non-author model; not independent and not gate approval. r3 not model-reviewed; review handoff in the r3 report §8.
+
+**Measurement:** disposable `m6px-r3` (PostgreSQL 16.16, `--network none`, 001–006 after a custody check; author-run; not U03-T11): reachable M6, M7 and M5 empty at 005 and 006 for a membership-free probe; 196 trigger dependents on 47 relations at 006, identity SHA-256 `9d1f62fc40558b7821c4d14aeb6f5d77b4796feb90b1cc33e16249741694f3ee`; 0 resources left.
+
+**Gates:** unchanged. M6-PX PROPOSED; raw M6 CONTRACT-OPEN; T46 and C-PUBLIC-H BLOCKED; migrations 001–008 unchanged. **Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (M6-PX r3):** [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `d60274c35523c3a8f93a6c8a5e1b5a4a4ca8c61a9c28f7e85ad9d2091080a3a4`, summary `9d6581ab87934fabcfdddaab8e972bbfb55d7a7e15fa960b1edada93bd948f6a`).
+
+**Next action:** (1) independent review at `16fae18`; (2) Owner decision on M6-PX; (3) authorization to publish this branch.
+
+## Session 2026-12-19 (M6-PX r4, S9): independent-review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation", Topic D. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Input:** the Post-PR42 consolidated independent technical review of r3 at `16fae18`, held privately. Verdict ACCEPT-WITH-CHANGES before Owner merge.
+
+**Work:**
+- r4 `7a724b22c05b05543019d5773f71b0ef98444328`:
+  - condition 3 (a)–(g), the M5 user-relation boundary;
+  - system access and the temporary residual bound separately;
+  - the M2 closure, the SET-only check and global M7;
+  - the full `pg_depend` oracle;
+  - PROVISIONAL effectivity without the circular gate;
+  - custody of loaded bytes and a grammar-bounded scanner;
+  - NC-M6PX-9..20b with diagnostics;
+  - §9 dispositions.
+- Consistency fix `b8e8f2b385742840567577cdc82a833c1acddd83` for §4.
+- Final document Git LF SHA-256 `b372cd22e680bb6b0f1837be0e847f3f49bc99de76ab3e036ee50a78810272d6`.
+
+**Measurement:** disposable `m6px-r4` (author-run; not U03-T11):
+- S005/S006 and the 196-trigger fixture reproduced;
+- 0 unresolved `pg_depend` rows;
+- full trigger tuple hash `b219ad8d0a670f85d1ea0e0a7766aa6303e14c762cc5625006683dbfdf03ef03`;
+- 48 persistent user relations with 0 privileges.
+
+**Gates:** unchanged.
+- M6-PX PROPOSED r4.
+- Raw M6 CONTRACT-OPEN.
+- T46 and C-PUBLIC-H BLOCKED.
+- Migrations 001–008 unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (M6-PX r4):** [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]] (with the Owner packet and the review handoff) and [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]].
+
+**Next action:**
+1. OD-M6PX-1: independent review at `b8e8f2b`.
+2. OD-M6PX-3: publication authorization.
+3. OD-M6PX-2: Owner planning merge.
+
+## Session 2026-12-20 (M6-PX r5 and r6, S10): delta review rounds 1 and 2
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation", §6. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Reviews:** two author-commissioned non-author model rounds (OpenAI Codex, read-only, bundle-based). Both were REJECT, and neither is independent closure.
+- Round 1 on r4 `b8e8f2b`: R4-01..05.
+- Round 2 on r5 `8f41dd2`: R2-01..04.
+
+**Work:**
+- r5 `8f41dd252d79311270759d9884cd894733029d34`:
+  - exact M2 edges (condition 3 (d));
+  - the system-access fixture note (189 lines);
+  - the bounded grammar §2.5;
+  - AC-M6PX-3 and AC-M6PX-12;
+  - NC-M6PX-17b.
+- r6 `25fe84444a3a894014a0b3f7c58fcae07970ecc3`:
+  - complete F1;
+  - pinned `%s` sites P-1..P-4, with the false measurement claim withdrawn;
+  - exact diagnostic sets;
+  - NC-M6PX-17c and NC-M6PX-21;
+  - system access compared with the fixture.
+- Final document Git LF SHA-256 `2b16993d4a34a57941cea3dc95f335ef69c007487d017b012ce212397f91d857`.
+
+**Evidence (author-run, non-effective; not U03-T11):**
+- `m6px-r6` passed every assertion.
+- `m6px-r6-grammar`: 27/27 fixtures exact.
+- `m6px-r6-nc`: 20 controls fail as specified, NC-M6PX-2 after its re-targeted rerun `m6px-r6-nc-b`.
+
+**Gates:** unchanged.
+- M6-PX PROPOSED r6.
+- Raw M6 CONTRACT-OPEN.
+- T46 and C-PUBLIC-H BLOCKED.
+- Migrations 001–008 unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]] and [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]].
+
+**Next action:**
+1. OD-M6PX-3: publication authorization.
+2. OD-M6PX-1: independent review at `25fe844`.
+3. OD-M6PX-2: Owner planning merge.
