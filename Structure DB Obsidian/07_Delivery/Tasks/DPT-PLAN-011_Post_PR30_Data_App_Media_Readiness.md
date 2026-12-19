@@ -639,3 +639,43 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Reports (M6-PX r3):** [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `d60274c35523c3a8f93a6c8a5e1b5a4a4ca8c61a9c28f7e85ad9d2091080a3a4`, summary `9d6581ab87934fabcfdddaab8e972bbfb55d7a7e15fa960b1edada93bd948f6a`).
 
 **Next action:** (1) independent review at `16fae18`; (2) Owner decision on M6-PX; (3) authorization to publish this branch.
+
+## Session 2026-12-19 (M6-PX r4, S9): independent-review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation", Topic D. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Input:** the Post-PR42 consolidated independent technical review of r3 at `16fae18`, held privately. Verdict ACCEPT-WITH-CHANGES before Owner merge.
+
+**Work:**
+- r4 `7a724b22c05b05543019d5773f71b0ef98444328`:
+  - condition 3 (a)–(g), the M5 user-relation boundary;
+  - system access and the temporary residual bound separately;
+  - the M2 closure, the SET-only check and global M7;
+  - the full `pg_depend` oracle;
+  - PROVISIONAL effectivity without the circular gate;
+  - custody of loaded bytes and a grammar-bounded scanner;
+  - NC-M6PX-9..20b with diagnostics;
+  - §9 dispositions.
+- Consistency fix `b8e8f2b385742840567577cdc82a833c1acddd83` for §4.
+- Final document Git LF SHA-256 `b372cd22e680bb6b0f1837be0e847f3f49bc99de76ab3e036ee50a78810272d6`.
+
+**Measurement:** disposable `m6px-r4` (author-run; not U03-T11):
+- S005/S006 and the 196-trigger fixture reproduced;
+- 0 unresolved `pg_depend` rows;
+- full trigger tuple hash `b219ad8d0a670f85d1ea0e0a7766aa6303e14c762cc5625006683dbfdf03ef03`;
+- 48 persistent user relations with 0 privileges.
+
+**Gates:** unchanged.
+- M6-PX PROPOSED r4.
+- Raw M6 CONTRACT-OPEN.
+- T46 and C-PUBLIC-H BLOCKED.
+- Migrations 001–008 unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (M6-PX r4):** [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]] (with the Owner packet and the review handoff) and [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]].
+
+**Next action:**
+1. OD-M6PX-1: independent review at `b8e8f2b`.
+2. OD-M6PX-3: publication authorization.
+3. OD-M6PX-2: Owner planning merge.

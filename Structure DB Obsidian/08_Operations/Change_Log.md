@@ -947,3 +947,13 @@ Docs only. New branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9ab` (
 ## 2026-12-16 — DPT-PLAN-011 M6-PX r2 and r3
 
 Docs only, local, PROPOSED. Merged `main` `6c60de3` (`b6408ef`); r2 `5f31489` (custody, source check, acceptance criteria, negative controls); r3 `16fae18` (stricter conditions 1–3, exact trigger fixture, NC-M6PX-9..20) after a non-author model review of r2 (OpenAI Codex, author-assembled bundle; REJECT; not independent). Disposable measurement `m6px-r3`: reachable M6, M7, M5 empty at 005 and 006. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]].
+
+## 2026-12-19 — DPT-PLAN-011 M6-PX r4 (S9)
+
+Docs only, local, PROPOSED. r4 `7a724b2` and `b8e8f2b` address the Post-PR42 consolidated independent review of r3:
+- condition 3 uses the M5 user-relation boundary;
+- full `pg_depend` oracle;
+- PROVISIONAL effectivity;
+- NC-M6PX-9..20b diagnostics.
+
+Disposable measurement `m6px-r4`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]], [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]].
