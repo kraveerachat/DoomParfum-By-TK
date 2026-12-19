@@ -1330,3 +1330,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-19 | DPT-PLAN-011 / A1-core S6 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | review identity (size, SHA-256); S3/S5 blob hashes; PR #42 state read-only; validator 57 → 57; privacy scan; `git diff --check` | review imported; Erratum 2 recorded; gates unchanged | local commit on top of `8fbaee1` (`LOCAL_ONLY`) |
+
+## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42) / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 A1-core (PR #42) / PUB-S10 publication | Claude Code | Draft PR #42 (head `e4d2d90`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |

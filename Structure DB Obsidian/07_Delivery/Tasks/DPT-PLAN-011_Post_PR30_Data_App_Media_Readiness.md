@@ -704,3 +704,20 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 **Reports (A1-core S6):** [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]], [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]] (PUBLIC_SAFE).
 
 **Next action:** (1) Owner authorization to publish `266b7a8`, `8fbaee1` and the S6 commit to PR #42; (2) targeted independent closure of Erratum 2; (3) Owner merge decision.
+
+### 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) at `0239cfb`; Draft PR #44 (W-R7) at `bca729af`; Draft PR #45 (M6-PX) at `bca980ad`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
+
+**Next action:**
+1. Independent closure of the S6 clarification (Erratum 2), if the Owner requires it.
+2. Owner merge decision on PR #42.
+3. No later commit is pushed without a new authorization.

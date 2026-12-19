@@ -976,3 +976,7 @@ Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfu
 ## 2026-12-19 — DPT-PLAN-011 A1-core S6: independent-review import and validator clarification
 
 Docs only, local. Imported the Post-PR42 consolidated independent review for the PR #42 scope (ACCEPT-WITH-CHANGES). Erratum 2 to the S3 Report: the 46→57 validator rise is 11 pre-existing Project_Status targets (the task note's 5 were already counted). The S3 Report is not edited; the 408-line erratum is preserved. New: [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]]; [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
+
+## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication (records only)
+
+Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
