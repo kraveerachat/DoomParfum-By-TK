@@ -303,6 +303,8 @@ If the Owner selects option N (§9.3), these replacements apply, and no operator
 
 ### 6.13 r9 corrections (normative; Post-PR42 consolidated review findings 1 to 5)
 
+**Precedence.** The rule label "W-R7 r8" used in §6 and §12 denotes the §6 rule **as corrected by §6.13 and §6.14**. Where any earlier text of §6, §7 or §12 conflicts with §6.13 or §6.14, §6.13 and §6.14 govern; a conflict found by review is a defect of the earlier text, not a choice.
+
 **(a) WAL coverage (finding 1).** W-3c, W-3d and W-3e above. The witness proves nothing for a range it cannot read completely; it is a fail-closed check bound to one target.
 
 **(b) Authority and the epoch boundary (finding 2).**
