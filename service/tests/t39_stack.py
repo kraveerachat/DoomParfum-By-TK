@@ -153,7 +153,7 @@ srv.serve_forever()
 """
 
 DRIVER = r"""
-import http.client, json, os, ssl, threading, time, urllib.parse
+import http.client as hc, json, os, ssl, threading, time, urllib.parse
 BASE_HOST, BASE_PORT = 'svc', 8080
 ISS = 'https://idp.test/realms/dpt'
 ORIGIN = 'https://app.test'
@@ -163,7 +163,7 @@ STEPS = []
 COUNT = {"starts": 0, "failures": 0}
 
 def http(method, path, headers=None, body=None):
-    c = http.client.HTTPConnection(BASE_HOST, BASE_PORT, timeout=10)
+    c = hc.HTTPConnection(BASE_HOST, BASE_PORT, timeout=10)
     c.request(method, path, body=body, headers=headers or {})
     r = c.getresponse()
     data = r.read()
@@ -172,7 +172,7 @@ def http(method, path, headers=None, body=None):
     return out
 
 def idp(path, obj):
-    c = http.client.HTTPSConnection('idp.test', 443, context=ctx, timeout=10)
+    c = hc.HTTPSConnection('idp.test', 443, context=ctx, timeout=10)
     c.request('POST', path, body=json.dumps(obj).encode(), headers={'Content-Type': 'application/json'})
     r = c.getresponse(); data = r.read(); c.close()
     return json.loads(data)
@@ -380,6 +380,24 @@ CASE_CLASSES = {
 START_RATE, FAILED_BUDGET, WINDOW = 10, 5, 60.0
 
 
+def case_findings(window: str, secrets: list) -> dict:
+    """Per-case log oracle (pure; unit-tested with planted leaks in test_s9_t39_stack_detectors): the service's new
+    stdout/stderr text produced during one case, checked against the static needles, every sensitive value the case
+    used, the closed DG-1 shape, and the rule that only periodic DG-1 events may appear while requests are handled."""
+    new_lines = [ln for ln in window.splitlines() if ln.strip()]
+    return {
+        "new_lines": len(new_lines),
+        "static_hits": [x for x in NEEDLES if x in window],
+        "secret_hits": len([s for s in secrets if s and s in window]),
+        "non_dg1": [ln[:80] for ln in new_lines if not dg1_closed(ln)],
+        "non_periodic": [ln[:80] for ln in new_lines if dg1_closed(ln) and json.loads(ln)["diag"] not in DG1_PERIODIC],
+    }
+
+
+def case_failed(f: dict) -> bool:
+    return bool(f["static_hits"] or f["secret_hits"] or f["non_dg1"] or f["non_periodic"])
+
+
 def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src_dir: str) -> int:
     p = f"dpt-u03-{runid}-t39s"
     net, v_pki, v_cfg, v_act, v_idp = f"{p}-net", f"{p}-pki", f"{p}-cfg", f"{p}-act", f"{p}-idp"
@@ -447,29 +465,22 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
                     break
                 time.sleep(1.0)
             rec["pacing"].append({"case": name, "starts_in_window": len(starts), "failures_in_window": len(fails)})
-            t0 = time.monotonic()
             out = sh(*helper, "-e", f"T39S_CASE={name}", test_image, "-B", "-c", DRIVER, check=False)
             res = json.loads(out.stdout.strip().splitlines()[-1]) if out.stdout.strip() else {
                 "case": name, "steps": [], "secrets": [], "count": {"starts": 0, "failures": 0},
                 "error": "driver: " + out.stderr[-200:]}
-            starts += [t0] * res["count"]["starts"]
-            fails += [t0] * res["count"]["failures"]
+            t1 = time.monotonic()        # stamp AFTER the case: every request it made happened at or before t1, so
+            starts += [t1] * res["count"]["starts"]     # pruning at t1 + WINDOW never forgets a request the
+            fails += [t1] * res["count"]["failures"]    # service's rolling window still counts (S9 run t39s-b)
             cur = sh("docker", "logs", svc)
             new_out, new_err = cur.stdout[seen_out:], cur.stderr[seen_err:]
             seen_out, seen_err = len(cur.stdout), len(cur.stderr)
-            window = new_out + new_err
-            new_lines = [ln for ln in window.splitlines() if ln.strip()]
             secrets = [s for s in res["secrets"] if s]
             rec["per_case"].append({
                 "case": name, "class": cls, "steps": res["steps"], "error": res["error"], "count": res["count"],
                 "secret_count": len(secrets),
                 "secret_sha256": sorted(hashlib.sha256(s.encode()).hexdigest()[:16] for s in secrets),
-                "new_lines": len(new_lines),
-                "static_hits": [x for x in NEEDLES if x in window],
-                "secret_hits": len([s for s in secrets if s in window]),
-                "non_dg1": [ln[:80] for ln in new_lines if not dg1_closed(ln)],
-                "non_periodic": [ln[:80] for ln in new_lines if dg1_closed(ln)
-                                 and json.loads(ln)["diag"] not in DG1_PERIODIC]})
+                **case_findings(new_out + new_err, secrets)})
             rec.setdefault("_all_secrets", []).extend(secrets)
         issued = sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c",
                     "import http.client,ssl,json;c=http.client.HTTPSConnection('idp.test',443,context="
@@ -520,8 +531,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         "unmapped_cases": [c["case"] for c in rec["per_case"] if c["class"] == "UNMAPPED"],
         "driver_errors": [[c["case"], c["error"]] for c in rec["per_case"] if c["error"]],
         "step_failures": step_fail,
-        "per_case_failures": [c["case"] for c in rec["per_case"]
-                              if c["static_hits"] or c["secret_hits"] or c["non_dg1"] or c["non_periodic"]],
+        "per_case_failures": [c["case"] for c in rec["per_case"] if case_failed(c)],
         "global_static_hits": [n for n in NEEDLES if n in blob],
         "global_secret_hits": len([s for s in all_secrets if s and s in blob]),
         "secrets_checked": len(all_secrets),
