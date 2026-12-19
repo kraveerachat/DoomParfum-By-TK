@@ -679,3 +679,46 @@ The branch history holds none of the A1, A1 r2 or A1 r3 commits. A1, A1 r2 and A
 1. OD-M6PX-1: independent review at `b8e8f2b`.
 2. OD-M6PX-3: publication authorization.
 3. OD-M6PX-2: Owner planning merge.
+
+## Session 2026-12-20 (M6-PX r5 and r6, S10): delta review rounds 1 and 2
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation", §6. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Reviews:** two author-commissioned non-author model rounds (OpenAI Codex, read-only, bundle-based). Both were REJECT, and neither is independent closure.
+- Round 1 on r4 `b8e8f2b`: R4-01..05.
+- Round 2 on r5 `8f41dd2`: R2-01..04.
+
+**Work:**
+- r5 `8f41dd252d79311270759d9884cd894733029d34`:
+  - exact M2 edges (condition 3 (d));
+  - the system-access fixture note (189 lines);
+  - the bounded grammar §2.5;
+  - AC-M6PX-3 and AC-M6PX-12;
+  - NC-M6PX-17b.
+- r6 `25fe84444a3a894014a0b3f7c58fcae07970ecc3`:
+  - complete F1;
+  - pinned `%s` sites P-1..P-4, with the false measurement claim withdrawn;
+  - exact diagnostic sets;
+  - NC-M6PX-17c and NC-M6PX-21;
+  - system access compared with the fixture.
+- Final document Git LF SHA-256 `2b16993d4a34a57941cea3dc95f335ef69c007487d017b012ce212397f91d857`.
+
+**Evidence (author-run, non-effective; not U03-T11):**
+- `m6px-r6` passed every assertion.
+- `m6px-r6-grammar`: 27/27 fixtures exact.
+- `m6px-r6-nc`: 20 controls fail as specified, NC-M6PX-2 after its re-targeted rerun `m6px-r6-nc-b`.
+
+**Gates:** unchanged.
+- M6-PX PROPOSED r6.
+- Raw M6 CONTRACT-OPEN.
+- T46 and C-PUBLIC-H BLOCKED.
+- Migrations 001–008 unchanged.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]] and [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]].
+
+**Next action:**
+1. OD-M6PX-3: publication authorization.
+2. OD-M6PX-1: independent review at `25fe844`.
+3. OD-M6PX-2: Owner planning merge.

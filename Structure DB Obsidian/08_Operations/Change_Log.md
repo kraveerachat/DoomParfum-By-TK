@@ -957,3 +957,11 @@ Docs only, local, PROPOSED. r4 `7a724b2` and `b8e8f2b` address the Post-PR42 con
 - NC-M6PX-9..20b diagnostics.
 
 Disposable measurement `m6px-r4`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]], [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX r5 and r6 (S10)
+
+Docs only, local, PROPOSED. r5 `8f41dd2` and r6 `25fe844` address two author-commissioned non-author model review rounds (REJECT; not independent):
+- r5: exact M2 edges, a fail-closed runner, the bounded grammar and the system-access fixture;
+- r6: complete F1, pinned `%s` sites, exact diagnostic sets, and system access compared with the fixture.
+
+Author-run evidence: `m6px-r6`, `m6px-r6-grammar` and `m6px-r6-nc`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]].
