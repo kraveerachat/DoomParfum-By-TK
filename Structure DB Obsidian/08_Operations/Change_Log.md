@@ -1018,3 +1018,13 @@ Owner directions OD-W7-3..7 recorded. `origin/main` `fdd6c41` merged as `cce037f
 ## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S11 publication (records only)
 
 Draft PR #44 updated by fast-forward push `bca729a..be05a9834817cfed710c58a597d5bec562571722` (r12 `30271bc`; 4 new commits; PR now 15 commits, 14 files, +1,731 / −0); title and body updated to r12 (update 2026-12-20T10:04:07Z UTC). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. W-R7 BLOCKED (PB-1..3 unresolved); independent review of r12 pending; nothing implemented.
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r13 (S12)
+
+Docs only, local, PROPOSED. r13 `e256008` addresses the S11 consolidated independent delta review of r12 (REJECT; S11-W7-01..04):
+- WAL coverage from the complete record stream, with the block projection reconciled by record identity;
+- isolated WAL-witness controls under G-ADM; NC-W7-25 order; IL-31 (c);
+- R-r replaced, R-s expanded, 62-row T47 crosswalk;
+- REL_16_16 erratum.
+
+Disposable `wr7-exp6` recorded in §10.6. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r13_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r13_Summary]].

@@ -1360,3 +1360,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #44 (head `be05a98`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r13 (S12)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r13 (S12) | Claude Code | Draft PR #44 (published head `be05a98`; r13 not pushed) | NOT APPLICABLE | amendment (r13); r13 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | byte-identity of §4.1/§6.3/§8.1; disposable `wr7-exp6` (7 of 7); REL_16_16 hashes and cited lines; validator (35, baseline); `git diff --check`; privacy and secret scan | PROPOSED r13; W-R7 BLOCKED | `e256008`; records commit follows |

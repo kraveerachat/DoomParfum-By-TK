@@ -856,3 +856,38 @@ Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, th
 **Next action:**
 1. Qualified independent review of r12 at `30271bc` (exact-SHA handoff on Draft #43).
 2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (W-R7 r13, S12): S11 consolidated independent delta review
+
+**Authority:** Owner instruction "DoomParfum By TK — S12 Targeted Remediation and Acceptance Readiness", §6 (Workstream C). **Classification:** A, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Status:** IN PROGRESS → author work complete; **W-R7 BLOCKED**.
+
+**Review:** the S11 consolidated independent delta review of r12 at `30271bc` (records `be05a98`; held privately, 51,949 bytes, SHA-256 `49c22ebb…e11e2`). Verdict on W-R7: REJECT, with findings S11-W7-01 to S11-W7-03 (HIGH) and S11-W7-04 (LOW erratum).
+
+**Work:**
+- r13 `e2560089fe7f44a99d101a14e7c9aaf029f5eedf`: new normative §6.17:
+  - (a) WAL coverage from W-3b's contiguous record stream through T, with W-3's block projection reconciled by record identity;
+  - (b) controlled detector fixtures and full-flow controls with documented bypasses; NC-W7-25's explicit order; IL-31 (c);
+  - (c) R-r replaced as a whole, R-s expanded, §12.1 62-row T47 crosswalk;
+  - (d) the §10.4 REL_16_16 erratum, with the cited lines re-read (all 16 hashes match).
+- New items: IL-31 (c), IL-47 to IL-49, NC-W7-27 and NC-W7-28.
+- Disposable experiment `wr7-exp6` (§10.6): 7 of 7 checks; run record SHA-256 `1389cff2…bdd5`.
+- Document Git LF SHA-256 `733019400defb934eca66e1cd2abc0b53bb6870f02623d2f099e945b77536d05`.
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical to r12, by section hash);
+- A1-core, IDX-1 and the history;
+- OD-W7-1 to OD-W7-7.
+
+No runtime implementation and no C-PROV.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- T45 and the amended T47 AMENDMENT-DEPENDENT.
+- r13 not reviewed; exact-SHA independent re-review required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `be05a98`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S12 packet, on the IMP-APP-01 branch).
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r13_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r13_Summary]].
