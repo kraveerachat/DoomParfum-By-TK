@@ -721,3 +721,20 @@ Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, th
 1. Independent closure of the S6 clarification (Erratum 2), if the Owner requires it.
 2. Owner merge decision on PR #42.
 3. No later commit is pushed without a new authorization.
+
+### 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): MERGED, post-merge reconciliation (S11, records only)
+
+**Status:** PR #42 **MERGED** by the Human Owner on 2026-12-19T20:56:58Z. Merge commit `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`; head `e4d2d90f6bac25a22188691a3b31bde21fb478bc`; base `main` `6c60de3`. Docs only.
+
+**Review:** the S10 consolidated independent technical review rated the reviewed records head `e4d2d90` **ACCEPT**, eligible for a normal Human Owner merge decision. The review is held privately; 55,524 bytes, SHA-256 `28dc24b6…7c2e`. Its sanitized record is on the IMP-APP-01 branch (S11). No normative acceptance is implied.
+
+**Reconciliation:**
+- The local records commit `56ed8220113eb1edbb60c01504f610bc78f1ecda` records the PUB-S10 publication event. It was not part of the merge and is preserved unchanged.
+- It is carried on the successor branch `docs/dpt-plan-011-pr42-post-merge-records`, which merges `origin/main` `fdd6c41` without content change. This entry is added on top.
+- No new receipt. The A1-core receipts are untouched.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Publication needs a fresh bounded authorization (PUB-S11 packet).
+
+**Blockers (unchanged):** the merge accepts no implementation and changes no gate. W-R7 BLOCKED (r12 local, Draft PR #44). U03 acceptance BLOCKED.
+
+**Next action:** Owner decision on publishing this records successor, under PUB-S11.

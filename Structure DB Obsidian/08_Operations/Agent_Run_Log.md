@@ -1335,3 +1335,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 A1-core (PR #42) / PUB-S10 publication | Claude Code | Draft PR #42 (head `e4d2d90`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / PR #42 post-merge reconciliation (S11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / PR #42 post-merge reconciliation (S11) | Claude Code | PR #42 MERGED (`fdd6c41`) | NOT APPLICABLE | Project_Status (prepend); task note, Change_Log, Agent_Run_Log (append) | validator; `git diff --check`; privacy and secret scan | RECORDED; no gate changed | merge `e7e504c`; records commit follows |

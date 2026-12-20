@@ -980,3 +980,7 @@ Docs only, local. Imported the Post-PR42 consolidated independent review for the
 ## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication (records only)
 
 Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
+
+## 2026-12-20 — DPT-PLAN-011 PR #42 post-merge reconciliation (S11)
+
+Records only, local. PR #42 MERGED on 2026-12-19T20:56:58Z at `fdd6c41` (head `e4d2d90`; S10 review: ACCEPT for the records). The unpublished `56ed822` (the PUB-S10 event) is preserved on the successor branch `docs/dpt-plan-011-pr42-post-merge-records`, with `origin/main` merged. No gate changed.
