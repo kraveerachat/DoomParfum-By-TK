@@ -836,3 +836,20 @@ Details: [[2026-12-20_IMP-APP-01_S11_Report]].
 1. Owner decision PUB-S11.
 2. Owner-commissioned independent re-review at the exact SHAs.
 3. Owner disposition OD-T46-S11.
+
+### 2026-12-20 — IMP-APP-01: PUB-S11 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #43 updated by fast-forward push `0239cfb..7a5cf77c7f88c445437dd273d04b730ec32439f3` (code checkpoint `ac0a4e3`; 10 new commits; PR now 50 commits, 158 files, +284,825 / −0); title and body updated to the S11 head, evidence and blockers (update 2026-12-20T10:04:05Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `7a5cf77`; Draft PR #44 (W-R7) to `be05a98`; Draft PR #45 (M6-PX) to `007478e`; new Draft docs PR #46 (PR #42 post-merge records) at `cf186b4`.
+
+Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` (PR #42 merge verified, 2026-12-19T20:56:58Z), ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit, secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused and no duplicate docs PR. Post-push: every remote head equals the authorized SHA; PRs #43–#46 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (158 / 14 / 13 / 4). CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** U03 acceptance BLOCKED; independent review not closed (S11 corrections unreviewed); B-2/B-3 not promoted; T46 corrected, NOT accepted (OD-T46-S11 pending); C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+
+**Next action:**
+1. Owner commissions the exact-SHA independent re-review per `2026-12-20_IMP-APP-01_S11_Review_Handoff`.
+2. Owner decision OD-T46-S11.
+3. No later commit is pushed without a new authorization.
