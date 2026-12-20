@@ -1014,3 +1014,7 @@ Docs and measurement only, local, PROPOSED. r7 `029fad1` addresses S10-M6-01..03
 - control diagnostics.
 
 Author-run evidence: grammar 39/39, measurement PASS (M6-PX), controls 23/23. `origin/main` merged as `cc95076`. Raw M6 CONTRACT-OPEN. New: [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r7_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S11 publication (records only)
+
+Draft PR #45 updated by fast-forward push `bca980a..007478ec3017bfc4fb96b1e419ab865afa0fdfa1` (r7 `029fad1`; 4 new commits; PR now 15 commits, 13 files, +1,536 / −0); title and body updated to r7 (update 2026-12-20T10:04:09Z UTC). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. Raw M6 CONTRACT-OPEN; successor independent review of r7 pending; OD-M6PX-2 merge decision after review; T46 and C-PUBLIC-H BLOCKED.

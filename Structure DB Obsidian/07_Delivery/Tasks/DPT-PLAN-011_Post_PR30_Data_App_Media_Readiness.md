@@ -868,3 +868,19 @@ Details: [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]].
 1. Independent successor review of r7.
 2. The PUB-S11 decision.
 3. After that review, the OD-M6PX-2 (a) planning merge decision.
+
+### 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S11 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #45 updated by fast-forward push `bca980a..007478ec3017bfc4fb96b1e419ab865afa0fdfa1` (r7 `029fad1`; 4 new commits; PR now 15 commits, 13 files, +1,536 / −0); title and body updated to r7 (update 2026-12-20T10:04:09Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `7a5cf77`; Draft PR #44 (W-R7) to `be05a98`; Draft PR #45 (M6-PX) to `007478e`; new Draft docs PR #46 (PR #42 post-merge records) at `cf186b4`.
+
+Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` (PR #42 merge verified, 2026-12-19T20:56:58Z), ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit, secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused and no duplicate docs PR. Post-push: every remote head equals the authorized SHA; PRs #43–#46 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (158 / 14 / 13 / 4). CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Raw M6 CONTRACT-OPEN; successor independent review of r7 pending; OD-M6PX-2 merge decision after review; T46 and C-PUBLIC-H BLOCKED.
+
+**Next action:**
+1. Qualified independent successor review of r7 at `029fad1` (exact-SHA handoff on Draft #43).
+2. No later commit is pushed without a new authorization.
