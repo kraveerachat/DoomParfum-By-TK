@@ -145,7 +145,9 @@ class S11_B2_ProcessCallers(unittest.TestCase):
         self.assertFalse(M._plain_import("from os import path, fork", pat))
         self.assertTrue(M._plain_import("import os", pat) or not pat.search("import os"))
         c = ctx_of("from os import system\nsystem('x')\n")
-        self.assertEqual(c, {1: "code"})       # the import must be a reviewed site; the bare call cannot hide
+        # the import must be a reviewed site; the bare call cannot hide. S12 (S11-B2-01): the AST resolution now also
+        # reports the bare call on line 2 (strictly stronger than the S11 expectation {1: "code"}).
+        self.assertEqual(c, {1: "code", 2: "code"})
 
 
 if __name__ == "__main__":

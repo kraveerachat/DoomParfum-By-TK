@@ -59,6 +59,61 @@ PROCESS_API = re.compile(
     r"|\b(run|open)_process\s*\(|\bget_subprocess\s*\(|\b_cleanup_tests\s*\(|\bProcessPoolExecutor\s*\("
     r"|\bspawnv_passfds\s*\(|\bposix_spawnp?\s*\(|\bfork_exec\s*\("
     r"|\bos\.(system|exec[lv]p?e?|spawn[lv]p?e?|fork|forkpty)\s*\(|\bpty\.(spawn|fork)\s*\(")
+# S12 (S11-B2-01, HIGH): the line regexes above miss ordinary static import syntax that rebinds a named process API:
+# `import os as o` + `o.system(...)`, a parenthesised or continued multi-line `from os import (system,)` + `system(...)`,
+# `from os import *`. AST resolution of straightforward imports and aliases closes that gap (module-wide and
+# scope-insensitive, so it over-reports rather than under-reports); arbitrary dynamic programs (getattr, importlib,
+# exec) stay out of scope, as the accepted exclusion contract allows. Every resolved reference is a `code` hit (or
+# `main_guard` inside the true body of a main guard) and must therefore be a reviewed, pinned site or the closure
+# fails; the no_process_api_callers gate uses the same resolution.
+OS_PROC_ATTRS = frozenset({
+    "system", "popen", "execl", "execle", "execlp", "execlpe", "execv", "execve", "execvp", "execvpe",
+    "spawnl", "spawnle", "spawnlp", "spawnlpe", "spawnv", "spawnve", "spawnvp", "spawnvpe",
+    "posix_spawn", "posix_spawnp", "fork", "forkpty"})
+PROC_MODULES = {"os": ("os_process", OS_PROC_ATTRS), "posix": ("os_process", OS_PROC_ATTRS),
+                "pty": ("pty_module", frozenset({"spawn", "fork"}))}
+
+
+def ast_process_refs(tree) -> list:
+    """S12 (S11-B2-01): [(form, line, what)] for every reference to a named process API reached through import
+    syntax: an attribute of a module alias (`import os as o; o.system`), a name bound by `from os|posix|pty import`
+    (single- or multi-line, with or without `as`; the binding line itself and every later use), and any name of the
+    API after a star import from those modules. Pure over the parsed module."""
+    mod_alias, name_alias, star = {}, {}, set()
+    refs = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for a in node.names:
+                top = a.name.split(".")[0]
+                if a.asname is None and top in PROC_MODULES:
+                    mod_alias[top] = top                 # `import os` / `import os.path` binds `os`
+                elif a.asname is not None and a.name in PROC_MODULES:
+                    mod_alias[a.asname] = a.name         # `import os as o` (not `import os.path as p`)
+        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module in PROC_MODULES:
+            form, attrs = PROC_MODULES[node.module]
+            for a in node.names:
+                if a.name == "*":
+                    star.add(node.module)
+                    refs.append((form, node.lineno, f"from {node.module} import *"))
+                elif a.name in attrs:
+                    name_alias[a.asname or a.name] = (node.module, a.name)
+                    refs.append((form, getattr(a, "lineno", node.lineno), f"from {node.module} import {a.name}"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in mod_alias:
+            form, attrs = PROC_MODULES[mod_alias[node.value.id]]
+            if node.attr in attrs:
+                refs.append((form, node.lineno, f"{mod_alias[node.value.id]}.{node.attr} via {node.value.id}"))
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            if node.id in name_alias:
+                m, n = name_alias[node.id]
+                refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{n} via {node.id}"))
+            else:
+                for m in star:
+                    if node.id in PROC_MODULES[m][1]:
+                        refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.id} via *"))
+    return sorted(set(refs))
+
+
 NATIVE = re.compile(r"^(exec[lv]p?e?|execvpe|fexecve|fork|vfork|_Fork|clone3?|posix_spawnp?|system|popen)$")
 
 SITES: dict = {   # S11: 12 stdlib asyncio pins relocated for CPython 3.14.11 (identical line text and qualname,
@@ -530,7 +585,17 @@ def scan_text(path: str) -> list:
                     ctx = "code"
                 hits.append((form, lineno, line.strip()[:160], ctx, qual(lineno),
                              hashlib.sha256(line.strip().encode()).hexdigest()[:16]))
-    return hits
+    # S12 (S11-B2-01): references the line forms cannot see (aliases, multi-line imports, star imports)
+    seen = {(h[0], h[1]) for h in hits if h[3] != "text"}
+    lines = text.splitlines()
+    for form, lineno, _what in ast_process_refs(ast.parse(text)):
+        if (form, lineno) in seen:
+            continue
+        seen.add((form, lineno))
+        line = lines[lineno - 1] if 0 < lineno <= len(lines) else ""
+        hits.append((form, lineno, line.strip()[:160], "main_guard" if lineno in main else "code", qual(lineno),
+                     hashlib.sha256(line.strip().encode()).hexdigest()[:16]))
+    return sorted(hits, key=lambda h: (h[1], h[0]))
 
 
 def elf_undefined(path: str) -> list:
@@ -622,8 +687,14 @@ def gates(loaded_sources: dict, cfg) -> dict:
     for p, (dist, rel) in loaded_sources.items():
         if (dist, rel) in defining:
             continue
-        code = _code_only(_read(p))
-        c += [f"{dist}:{rel}:{n}" for n, line in sorted(code.items()) if api.search(line)]
+        text = _read(p)
+        code = _code_only(text)
+        lines = {n for n, line in code.items() if api.search(line)}
+        try:                                             # S12 (S11-B2-01): aliased / multi-line / star references
+            lines |= {n for _f, n, _w in ast_process_refs(ast.parse(text))}
+        except SyntaxError:
+            c.append(f"{dist}:{rel}:unparsable")
+        c += [f"{dist}:{rel}:{n}" for n in sorted(lines)]   # one entry per line (regex and AST may both hit it)
     banned = sorted(m for m in ("concurrent.futures.process", "multiprocessing.pool", "multiprocessing.popen_fork",
                                 "multiprocessing.popen_spawn_posix", "multiprocessing.popen_forkserver",
                                 "multiprocessing.forkserver", "pty", "anyio._core._subprocesses") if m in sys.modules)
