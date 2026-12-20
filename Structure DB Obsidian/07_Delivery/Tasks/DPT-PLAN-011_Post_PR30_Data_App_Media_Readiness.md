@@ -917,3 +917,20 @@ Details: [[2026-12-20_DPT-PLAN-011_M6PX_r8_Report]].
 1. Independent successor review of r8.
 2. The PUB-S12 decision.
 3. After that review, the OD-M6PX-2 (a) planning merge decision.
+
+### 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S12 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #45 updated by fast-forward push `007478e..69a610ee7cc81244a8582e7bc5a5326254dd1b98` (r8 `3eb3f46`; 3 new commits; PR now 18 commits, 15 files, +1,778 / −0); title and body updated to r8 (update 2026-12-20T14:31:02Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `4adbfa4`; Draft PR #44 (W-R7) to `b7aa2a9`; Draft PR #45 (M6-PX) to `69a610e`.
+
+Authority: fresh one-time Owner exception PUB-S12 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (8 / 3 / 3), secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused (one PR per branch) and no new PR. Push: one non-forced push of the three exact SHAs (2026-12-20T14:29Z UTC); titles and bodies updated (2026-12-20T14:31Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (168 / 16 / 15); each PR body equals the prepared text. CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Raw M6 CONTRACT-OPEN; the exception is not effective; independent successor review of r8 pending; T46 and C-PUBLIC-H BLOCKED.
+
+**Next action:**
+1. Qualified independent successor review of r8 at `3eb3f46` (exact-SHA handoff on Draft #43).
+2. After that review, the OD-M6PX-2 (a) planning merge decision.
+3. No later commit is pushed without a new authorization.

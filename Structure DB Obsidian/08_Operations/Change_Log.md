@@ -1026,3 +1026,7 @@ Docs and measurement only, local, PROPOSED. r8 `3eb3f46` addresses S11-M6-01 and
 - the literal 009 predicate and the NC-M6PX-8b, 8c and 11b controls.
 
 Author-run evidence: grammar 58/58, measurement PASS (M6-PX), controls 26 of 26. Raw M6 CONTRACT-OPEN. New: [[2026-12-20_DPT-PLAN-011_M6PX_r8_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r8_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S12 publication (records only)
+
+Draft PR #45 updated by fast-forward push `007478e..69a610ee7cc81244a8582e7bc5a5326254dd1b98` (r8 `3eb3f46`; 3 new commits; PR now 18 commits, 15 files, +1,778 / −0); title and body updated to r8 (update 2026-12-20T14:31:02Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. Raw M6 CONTRACT-OPEN; the exception is not effective; independent successor review of r8 pending; T46 and C-PUBLIC-H BLOCKED.
