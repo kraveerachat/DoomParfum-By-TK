@@ -806,3 +806,37 @@ Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, th
 1. Qualified independent review of r11 at `bb89973` (PR #44).
 2. Owner decisions OD-W7-3 to OD-W7-7.
 3. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (W-R7 r12, S11): S10 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S11 Integrated Technical Remediation and Integration", §2 and §5. **Classification:** C, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Review:** the S10 consolidated independent technical review of r11 at `bb89973` (records `bca729a`; held privately, 55,524 bytes, SHA-256 `28dc24b6…7c2e`). Verdict on W-R7: REJECT, with findings S10-W7-01 to S10-W7-05.
+
+**Work:**
+- r12 `30271bc`: new normative §6.16:
+  - (a) locked insertion frontier, bounded flush wait, coverage for both scans;
+  - (b) C-PROV admission epoch AE-1 to AE-3, the gate G-ADM and the C-12 recheck;
+  - (c) GT-4a ledger ownership in every GT;
+  - (d) predicate tests and full-flow controls;
+  - (e) a T47 binding for every §11 row.
+- New items: IL-42 to IL-46, IL-31 (b), NC-W7-24 to NC-W7-26, PR-1b and PR-2a.
+- Owner directions OD-W7-3 to OD-W7-7 recorded in §15.
+- Document Git LF SHA-256 `d95643e8207e5ed59c7ac4b76b640b32b4c10e1edf5ebfe2ce6a3d3adc62b994`.
+- Merge of `origin/main` `fdd6c41`: `cce037f` (both sides of the append-only logs kept).
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical);
+- A1-core and IDX-1;
+- OD-W7-1 (a) and OD-W7-2 (i).
+
+No backend implementation and no C-PROV.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- r12 not reviewed; exact-SHA independent re-review required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `bca729af`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S11 packet).
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r12_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r12_Summary]].

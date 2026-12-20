@@ -1003,3 +1003,14 @@ W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r10_r11
 ## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S10 publication (records only)
 
 Draft PR #44 created 2026-12-19T20:26:55Z (UTC) from `plan/p30-u03-wr7-standalone` at `bca729af16f692dcc07c1df4aee972ffdadc93f3` (new branch; 11 commits, 12 files, +1,431 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. W-R7 BLOCKED; PB-1 to PB-3 unsatisfied; independent review pending; OD-W7-3 to OD-W7-7 open.
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r12 (S11)
+
+Docs only, local, PROPOSED. r12 `30271bc` addresses the S10 consolidated independent review of r11 (REJECT; S10-W7-01..05):
+- locked WAL insertion frontier;
+- C-PROV admission epoch with G-ADM;
+- ledger ownership in every GT;
+- predicate versus full-flow controls;
+- T47 bindings.
+
+Owner directions OD-W7-3..7 recorded. `origin/main` `fdd6c41` merged as `cce037f`. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r12_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r12_Summary]].

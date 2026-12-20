@@ -1350,3 +1350,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S10 publication | Claude Code | Draft PR #44 (head `bca729af`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r12 (S11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r12 (S11) | Claude Code | Draft PR #44 (published head `bca729af`; r12 not pushed) | NOT APPLICABLE | amendment (r12); r12 report and summary (new); task note, Change_Log, Agent_Run_Log (append); merge of `origin/main` | byte-identity of §4.1/§6.3/§8.1; validator (35, baseline); `git diff --check`; privacy and secret scan | PROPOSED r12; W-R7 BLOCKED | `30271bc`, `cce037f`; records commit follows |
