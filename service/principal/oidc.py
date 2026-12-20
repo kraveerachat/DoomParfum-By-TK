@@ -74,7 +74,7 @@ def clear_txn_cookie() -> str:
 
 
 def pkce_challenge(verifier: str) -> str:
-    """PKCE S256 via Authlib 1.9.11's RFC 7636 primitive (the one Authlib use; S2 direction D1)."""
+    """PKCE S256 via Authlib 1.9.12's RFC 7636 primitive (the one Authlib use; S2 direction D1)."""
     return create_s256_code_challenge(verifier)
 
 

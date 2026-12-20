@@ -1,11 +1,14 @@
 # DoomParfum service lock — IMP-APP-01 (B-2), generated 2026-12-04 from PyPI release metadata.
-# Exactly the 20-distribution closure of POST30-STACK-ADR-1 r4 §4.1 for CPython 3.14.10 on Linux.
+# Exactly the 20-distribution closure of POST30-STACK-ADR-1 r4 §4.1 for CPython 3.14.11 on Linux (S11: was 3.14.10).
 # Install ONLY with: pip install --require-hashes --no-deps --only-binary=:all: -r requirements.lock
 # Difference from an unconstrained resolve on 2026-12-04: the resolver picked idna 3.21; this lock keeps
 # the ADR's idna 3.20 (no advisory applies to either). Hashes: every file PyPI lists for each version.
 # S2 (2026-12-05, Owner direction D1): authlib 1.9.10 -> 1.9.11 is the one bounded change to the ADR r4
 # closure. It fixes GHSA-vg67-6p2g-mfhc, GHSA-2c3j-qwxw-7hg9, GHSA-j9px-qhmf-w8c3 and GHSA-7j7q-pr24-2r3f.
 # Its requires_dist is unchanged, so the other 19 pins are unchanged. See the IMP-APP-01 S2 report.
+# S11 (2026-12-20, Owner direction): authlib 1.9.11 -> 1.9.12 (PyPI 2026-12-16; both file hashes as PyPI lists
+# them) and CPython 3.14.10 -> 3.14.11 (base image digest). Not claimed to fix GHSA-2c3j-qwxw-7hg9 (fetch_token,
+# not used). Other 19 pins unchanged.
 # B-2 condition kept: anyio 4.16.0 (GHSA-g36m-r6gw-cj73, no fix; subprocess APIs excluded).
 
 annotated-doc==0.0.7 \
@@ -17,9 +20,9 @@ annotated-types==0.8.0 \
 anyio==4.16.0 \
     --hash=sha256:59bb03251907983d1603d27c3087ddb1e93299ea2163adcdba37899a4fb12ffb \
     --hash=sha256:c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
-authlib==1.9.11 \
-    --hash=sha256:be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636 \
-    --hash=sha256:d1948a155562ffe4090ff68f3475d1708f141fc3774ae7d45ccfb3fdaa8fa5b0
+authlib==1.9.12 \
+    --hash=sha256:a280b16ca395aedf037c8e0137349f2302369a8f0b07b66cf184c9b10f7108e0 \
+    --hash=sha256:b963a6dec9d0412ec1566432083d2772c7b06e6fc617192043381a031386b44e
 cffi==2.1.1 \
     --hash=sha256:046bfc24911b37851ee1b51aab8bffe713d89c68c6a057b09484ce9fd5f69b4e \
     --hash=sha256:06c72bb76605a4b0cd0aad6930b69d4baf7dd5d806cfc409b824191099700e66 \

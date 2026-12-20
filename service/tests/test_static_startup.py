@@ -212,9 +212,9 @@ class T21_T22_T23_T26_Startup(unittest.TestCase):
                 startup.check_workers(1)
 
     def test_D1_authlib_allowlist(self):
-        """S2 / D1: Authlib 1.9.11, imported only for the RFC 7636 PKCE primitive; any extra Authlib module
+        """S2 / D1: Authlib 1.9.12, imported only for the RFC 7636 PKCE primitive; any extra Authlib module
         (for example its JOSE, client or OIDC code paths named by the four 2026-12-02 advisories) is refused."""
-        self.assertEqual(md.version("authlib"), "1.9.11")
+        self.assertEqual(md.version("authlib"), "1.9.12")
         startup.check_authlib()
         self.assertEqual(startup.authlib_extra_modules(), set())
         with mock.patch.dict(sys.modules, {"authlib.jose": sys.modules.get("json")}):

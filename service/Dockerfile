@@ -1,6 +1,6 @@
 # DoomParfum read service — P30-U03 (IMP-APP-01). Linux container only (direction W1).
 # Base image pinned by index digest (POST30-STACK-ADR-1 r4 §2, re-verified at B-2 on 2026-12-04).
-FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS runtime
+FROM python:3.14.11-slim-trixie@sha256:f184ac0582d6fbb935f7398493e0e2dc0a378afb0ee0ce9fe9cf42529e419f76 AS runtime
 
 # libpq route L2 (ADR r4 §4.2): the shared library only, from a fixed Debian snapshot so a rebuild
 # resolves the same package even after the normal mirrors move on. No -dev package, no compiler.

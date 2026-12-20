@@ -61,7 +61,8 @@ PROCESS_API = re.compile(
     r"|\bos\.(system|exec[lv]p?e?|spawn[lv]p?e?|fork|forkpty)\s*\(|\bpty\.(spawn|fork)\s*\(")
 NATIVE = re.compile(r"^(exec[lv]p?e?|execvpe|fexecve|fork|vfork|_Fork|clone3?|posix_spawnp?|system|popen)$")
 
-SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, form, qualname) -> (class, gate, reason,
+SITES: dict = {   # S11: 12 stdlib asyncio pins relocated for CPython 3.14.11 (identical line text and qualname,
+                  # derived from the probe's stale/unclassified evidence), one vanished pin removed. S10 (NB2-02/03): every loaded code site, by (dist, file, form, qualname) -> (class, gate, reason,
                   # {(line, sha256(line.strip())[:16])}); discovered with --discover, reviewed site by site
     ('anyio', 'anyio/__init__.py', 'anyio_process_api', '<module>'): [
         ('definition', 'no_process_api_callers', 'AnyIO process API re-export under `if TYPE_CHECKING or not install_lazy_importer()`; lazily imported, module not loaded (gate)',
@@ -89,23 +90,23 @@ SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, for
     ],
     ('stdlib', 'asyncio/base_events.py', 'asyncio_subprocess', 'BaseEventLoop.subprocess_exec'): [
         ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
-         frozenset([(1789, 'f4fae616b6764b91')])),
+         frozenset([(1795, 'f4fae616b6764b91')])),
     ],
     ('stdlib', 'asyncio/base_events.py', 'asyncio_subprocess', 'BaseEventLoop.subprocess_shell'): [
         ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
-         frozenset([(1753, '80edf4e997d2a908')])),
+         frozenset([(1759, '80edf4e997d2a908')])),
     ],
     ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop._log_subprocess'): [
         ('inert', None, 'constant comparison in a debug-log helper',
-         frozenset([(1744, '90d94afb643f617f')])),
+         frozenset([(1750, '90d94afb643f617f')])),
     ],
     ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop.subprocess_exec'): [
         ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
-         frozenset([(1790, '606728d973900a7d'), (1791, 'a1d116df99666491')])),
+         frozenset([(1796, '606728d973900a7d'), (1797, 'a1d116df99666491')])),
     ],
     ('stdlib', 'asyncio/base_events.py', 'subprocess_module', 'BaseEventLoop.subprocess_shell'): [
         ('definition', 'no_process_api_callers', 'event-loop API; process only when called',
-         frozenset([(1754, 'b16bb7c6709540ba'), (1755, '92118b606cd51011'), (1756, 'dc8e66ad6bd99833')])),
+         frozenset([(1760, 'b16bb7c6709540ba'), (1761, '92118b606cd51011'), (1762, 'dc8e66ad6bd99833')])),
     ],
     ('stdlib', 'asyncio/base_events.py', 'subprocess_module', '_format_pipe'): [
         ('inert', None, 'constant comparison in a repr helper',
@@ -133,11 +134,11 @@ SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, for
     ],
     ('stdlib', 'asyncio/subprocess.py', 'asyncio_subprocess', 'create_subprocess_exec'): [
         ('definition', 'no_process_api_callers', 'asyncio API; process only when called',
-         frozenset([(218, 'c2812df82a3fab12'), (224, '0ffab7e04fb996e5')])),
+         frozenset([(219, 'c2812df82a3fab12'), (225, '0ffab7e04fb996e5')])),
     ],
     ('stdlib', 'asyncio/subprocess.py', 'asyncio_subprocess', 'create_subprocess_shell'): [
         ('definition', 'no_process_api_callers', 'asyncio API; process only when called',
-         frozenset([(206, '620889f9487bbaf9'), (211, '1a416f04808f9e43')])),
+         frozenset([(207, '620889f9487bbaf9'), (212, '1a416f04808f9e43')])),
     ],
     ('stdlib', 'asyncio/subprocess.py', 'subprocess_module', '<module>'): [
         ('inert', None, 'PIPE/STDOUT/DEVNULL constant aliases',
@@ -151,10 +152,8 @@ SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, for
         ('definition', 'no_process_api_callers', 'lazy ProcessPoolExecutor attribute (name stays visible after its plain import); process only when constructed',
          frozenset([(51, '832f42a9e290fdfa'), (55, 'c34c5de7841f62e4')])),
     ],
-    ('stdlib', 'ctypes/util.py', 'find_library', '<module>'): [
-        ('gated', 'platform_linux', 'module-level CDLL(find_library("c")) under the darwin/ios branch',
-         frozenset([(152, 'b77aa7796de94a5b')])),
-    ],
+    # S11 (CPython 3.14.11): the darwin/ios module-level `CDLL(find_library("c"))` site (3.14.10 line 152,
+    # b77aa7796de94a5b) no longer exists; 3.14.11 has `ctypes.CDLL(None)` there (no form match). Pin removed.
     ('stdlib', 'ctypes/util.py', 'find_library', 'find_library'): [
         ('gated', 'platform_linux', 'find_library definitions for nt/darwin/aix/emscripten/bsd/sunos branches',
          frozenset([(55, '643c078f81ec6530'), (137, '643c078f81ec6530'), (174, '643c078f81ec6530'), (189, '643c078f81ec6530'), (318, '643c078f81ec6530'), (377, '5dcce3eed2ca78fb')])),

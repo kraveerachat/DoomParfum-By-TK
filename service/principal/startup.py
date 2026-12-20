@@ -46,8 +46,8 @@ def check_telemetry() -> None:
         raise StartupRefused("opentelemetry-api is not exactly 1.45.2")
 
 
-AUTHLIB_VERSION = "1.9.11"
-# The exact import closure of `authlib.oauth2.rfc7636` in Authlib 1.9.11 (observed in the runtime image,
+AUTHLIB_VERSION = "1.9.12"
+# The exact import closure of `authlib.oauth2.rfc7636` in Authlib 1.9.12 (observed in the runtime image,
 # IMP-APP-01 S2). Loading it does not load authlib.jose, authlib.oidc, authlib.integrations, the RFC 7591 /
 # 7592 registration modules or OAuth 1: the code paths of the four 2026-12-02 advisories stay unloaded.
 AUTHLIB_ALLOWED = frozenset({
@@ -73,10 +73,10 @@ def authlib_extra_modules() -> set:
 
 
 def check_authlib() -> None:
-    """S2 direction D1 (replaces the S1 "never import Authlib" guard): Authlib exactly 1.9.11, used only for
+    """S2 direction D1 (replaces the S1 "never import Authlib" guard): Authlib exactly 1.9.12, used only for
     the RFC 7636 S256 primitive; any other loaded Authlib module refuses start-up."""
     if importlib.metadata.version("authlib") != AUTHLIB_VERSION:
-        raise StartupRefused("authlib is not exactly 1.9.11")
+        raise StartupRefused("authlib is not exactly 1.9.12")
     from authlib.oauth2.rfc7636 import create_s256_code_challenge  # noqa: PLC0415,F401
     if authlib_extra_modules():
         raise StartupRefused("an Authlib module outside the PKCE primitive is loaded")

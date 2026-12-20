@@ -3,7 +3,7 @@ proof", §6B BC-7; U03-T24, T41, T42 cache part).
 
 Library boundary (PV-18, stack ADR r4 §4.6, IMP-APP-01 S2 direction D1): joserfc 1.8.0 verifies the JWS
 signature with an explicit algorithm list and nothing else; its decoded header and claims are never read
-(PV-21). Every PV rule is the service's own code. The PKCE S256 challenge uses Authlib 1.9.11's RFC 7636
+(PV-21). Every PV rule is the service's own code. The PKCE S256 challenge uses Authlib 1.9.12's RFC 7636
 primitive (`oidc.py`). No other Authlib module is used.
 
 Clocks: `now_ms` is the monotonic clock (cache ages, deadlines); token times use the wall clock in whole
