@@ -896,3 +896,20 @@ Details: [[2026-12-20_IMP-APP-01_S12_Report]]. Readiness: [[2026-12-20_IMP-APP-0
 1. Owner decision PUB-S12.
 2. Owner closes access gaps A1–A4 and commissions the exact-SHA independent review of S12.
 3. PR #46 remains for the Owner's records-only merge decision.
+
+### 2026-12-20 — IMP-APP-01: PUB-S12 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #43 updated by fast-forward push `7a5cf77..4adbfa48abb3fe469a323eda1bb3884852824e08` (code checkpoint `8e01a0c`; 8 new commits; PR now 58 commits, 168 files, +286,866 / −0); title and body updated to the S12 head, evidence and blockers (update 2026-12-20T14:30:59Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `4adbfa4`; Draft PR #44 (W-R7) to `b7aa2a9`; Draft PR #45 (M6-PX) to `69a610e`.
+
+Authority: fresh one-time Owner exception PUB-S12 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (8 / 3 / 3), secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused (one PR per branch) and no new PR. Push: one non-forced push of the three exact SHAs (2026-12-20T14:29Z UTC); titles and bodies updated (2026-12-20T14:31Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (168 / 16 / 15); each PR body equals the prepared text. CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** U03 acceptance BLOCKED; S12 corrections not independently reviewed; B-2 not promoted; B-3 INSUFFICIENT EVIDENCE; T46 review input only, NOT formally accepted; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3 unresolved).
+
+**Next action:**
+1. Owner closes access gaps A1–A4 and commissions the exact-SHA independent review per `2026-12-20_IMP-APP-01_S12_Review_Handoff` (code `8e01a0c`, images s12d).
+2. PR #46 remains for the Owner's records-only merge decision.
+3. No later commit is pushed without a new authorization.

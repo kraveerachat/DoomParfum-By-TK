@@ -1107,3 +1107,7 @@ U03 BLOCKED. New:
 - [[2026-12-20_IMP-APP-01_S12_Review_Handoff]];
 - [[2026-12-20_IMP-APP-01_S12_Review_Environment_Readiness]];
 - [[2026-12-20_S12_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01: PUB-S12 publication (records only)
+
+Draft PR #43 updated by fast-forward push `7a5cf77..4adbfa48abb3fe469a323eda1bb3884852824e08` (code checkpoint `8e01a0c`; 8 new commits; PR now 58 commits, 168 files, +286,866 / −0); title and body updated to the S12 head, evidence and blockers (update 2026-12-20T14:30:59Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; S12 corrections not independently reviewed; B-2 not promoted; B-3 INSUFFICIENT EVIDENCE; T46 review input only, NOT formally accepted; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3 unresolved).
