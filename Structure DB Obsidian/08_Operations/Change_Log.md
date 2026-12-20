@@ -1028,3 +1028,7 @@ Docs only, local, PROPOSED. r13 `e256008` addresses the S11 consolidated indepen
 - REL_16_16 erratum.
 
 Disposable `wr7-exp6` recorded in §10.6. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r13_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r13_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S12 publication (records only)
+
+Draft PR #44 updated by fast-forward push `be05a98..b7aa2a992fc39ad1f2c5811626eca0abc0774776` (r13 `e256008`; 3 new commits; PR now 18 commits, 16 files, +2,046 / −0); title and body updated to r13 (update 2026-12-20T14:31:01Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. W-R7 BLOCKED (PB-1..3 unresolved); independent review of r13 pending; nothing implemented.
