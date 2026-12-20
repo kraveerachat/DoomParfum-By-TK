@@ -1072,3 +1072,18 @@ Local, LOCAL_ONLY. Two rounds of author-commissioned non-author model review (Co
 ## 2026-12-20 — IMP-APP-01: PUB-S10 publication (records only)
 
 Draft PR #43 created 2026-12-19T20:26:52Z (UTC) from `feat/p30-u03-disposable-principal` at `0239cfb80bb4d5286239f35545280e8f0c492c02` (new branch; 40 commits, 143 files, +160,178 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. U03 acceptance BLOCKED; independent review not closed (S10 Codex rounds are not independent; round 2 all REJECT); B-2 not satisfied; T46 NOT PASSED; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+
+## 2026-12-20 — IMP-APP-01 S11: S10 review remediation, dependency directions, final images
+
+Local and unpushed:
+- Fixes for S10-BE-01..03, S10-B2-01 and S10-T46-01, each RED → GREEN.
+- CPython 3.14.11 and Authlib 1.9.12 per Owner direction.
+- Merge of `origin/main` `fdd6c41` (`ac0a4e3`).
+
+On the s11b images: full regression 499 OK (4 skips explained); checks AGGREGATE PASS; T39 phases 1 and 2 PASS; mutation 8/8; H1 rerun.
+
+U03 BLOCKED. New:
+- [[2026-12-20_IMP-APP-01_S10_Consolidated_Review_Record]];
+- [[2026-12-20_IMP-APP-01_S11_Report]], [[2026-12-20_IMP-APP-01_S11_Summary]];
+- [[2026-12-20_IMP-APP-01_S11_Review_Handoff]];
+- [[2026-12-20_S11_Publication_Authorization_Packet]].

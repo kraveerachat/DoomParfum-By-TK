@@ -12,6 +12,22 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-20 — S11: IMP-APP-01 remediation, W-R7 r12, M6-PX r7 (all local; U03 BLOCKED)
+
+- **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** PR #42 MERGED on 2026-12-19T20:56:58Z (docs only).
+- **IMP-APP-01 S11.** The S10 consolidated review findings were corrected, each RED → GREEN. CPython 3.14.11 and Authlib 1.9.12 adopted per Owner direction. Keycloak ≥ 26.8.3 recorded as the commissioning minimum only. The s11b final images pass the author-run full regression and all checks. Details: [[2026-12-20_IMP-APP-01_S11_Report]].
+- **W-R7 r12 and M6-PX r7** are proposed on their branches (Draft PRs #44 and #45 not yet updated).
+- **Gates:**
+  - U03 acceptance BLOCKED;
+  - W-R7 BLOCKED (PB-1..3);
+  - T46 and C-PUBLIC-H BLOCKED;
+  - raw M6 CONTRACT-OPEN;
+  - B-2 and B-3 not promoted;
+  - U05, U06 and U07 not authorized.
+- **Next:**
+  1. PUB-S11 ([[2026-12-20_S11_Publication_Authorization_Packet]]).
+  2. An Owner-commissioned independent exact-SHA re-review ([[2026-12-20_IMP-APP-01_S11_Review_Handoff]]).
+
 ## 2026-12-16 — DPT-PLAN-011 A1-core S4: post-merge records in Draft PR #42
 
 Supersedes the publication and next-action statements for the reconciliation in the entry below, which stays as history.

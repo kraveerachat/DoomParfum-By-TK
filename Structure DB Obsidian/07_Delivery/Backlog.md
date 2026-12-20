@@ -540,3 +540,14 @@ Supersedes the "A1-core S3 reconciliation" row of the preceding section for PR s
 | Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | head `ebab200`, 10 files, MERGEABLE / CLEAN, 0 checks; S4 records local on top | Owner review (and independent review if required); publication of the S4 records; Owner merge |
+
+## 2026-12-20 — PR Workstream Index update (S11)
+
+Supersedes the earlier rows for these workstreams, for PR state and next action only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core post-merge records | DOCS | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) **MERGED** (`fdd6c41`, 2026-12-19T20:56:58Z) | `docs/dpt-plan-011-a1-core-post-merge`; successor `docs/dpt-plan-011-pr42-post-merge-records` (local) | `main` | merged; reconciliation records local (`cf186b4`) | PUB-S11 scope 4 (optional) |
+| IMP-APP-01 | IMPLEMENTATION | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (`0239cfb8`) | `feat/p30-u03-disposable-principal` | `main` `fdd6c41` merged | S11 author remediation complete; U03 BLOCKED | PUB-S11; independent exact-SHA re-review |
+| DPT-PLAN-011 / W-R7 standalone | PLAN AMENDMENT | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft (`bca729af`) | `plan/p30-u03-wr7-standalone` | `main` `fdd6c41` merged | r12 PROPOSED; W-R7 BLOCKED | PUB-S11; independent re-review of r12 |
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) Draft (`bca980ad`) | `plan/p30-u03-m6-prefix-exception` | `main` `fdd6c41` merged | r7 PROPOSED; raw M6 CONTRACT-OPEN | PUB-S11; independent re-review of r7 |

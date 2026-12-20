@@ -789,3 +789,50 @@ Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, th
 1. Qualified independent delta review of PR #43 at `2aba025`/`0239cfb` with the `s10b` images.
 2. Owner pin decisions and the T46 disposition.
 3. No later commit is pushed without a new authorization.
+
+## Session S11 (2026-12-20): integrated technical remediation and integration
+
+**Authority:** Owner instruction "DoomParfum By TK — S11 Integrated Technical Remediation and Integration". Same task, branch and Draft PR #43.
+
+**Status:** IN PROGRESS → author work complete; **U03 acceptance BLOCKED**.
+
+**Review:** the S10 consolidated independent technical review of `2aba025` (held privately; `28dc24b6…7c2e`). Its verdicts: backend REJECT, B-2 REJECT, B-3 ACCEPT-WITH-CHANGES, T46 ACCEPT-WITH-CHANGES as candidate. Sanitized record and ledger: [[2026-12-20_IMP-APP-01_S10_Consolidated_Review_Record]].
+
+**Work (local commits):**
+- `8707609` S10-BE-01;
+- `5ea01fa` S10-BE-02;
+- `12d7600` S10-BE-03;
+- `9e6bcdb` S10-B2-01;
+- `8c0afc4` dependencies per Owner direction (CPython 3.14.11, Authlib 1.9.12);
+- `cc1ef73` S10-T46-01;
+- `5fe7069` T47 tests for identifier-only tombstones;
+- `ac0a4e3ebeecbb258dd0581f38ee7312b0deba94` merge of `origin/main` `fdd6c41`.
+
+**Evidence (author-run, final images `s11b` from `ac0a4e3`):**
+- full regression 499: OK, 4 skipped (explained), 0 failures;
+- checks AGGREGATE PASS; parity exact; mutation 8/8;
+- T39 phase 1 PASS (34) and phase 2 PASS (33);
+- H1 within bounds.
+
+Details: [[2026-12-20_IMP-APP-01_S11_Report]].
+
+**Owner directions recorded:**
+- CPython 3.14.11 and Authlib 1.9.12 adopted;
+- AnyIO 4.16.0 kept on condition;
+- PG test image kept;
+- Keycloak ≥ 26.8.3 as the commissioning minimum, digest-pinned at commissioning (**not commissioned**);
+- T46 retained and corrected, acceptance deferred.
+
+**Blockers:**
+- independent exact-SHA re-review of S11 ([[2026-12-20_IMP-APP-01_S11_Review_Handoff]]);
+- W-R7 (PB-1..3) for T45 and the amended T47;
+- the T46 formal gate and C-PUBLIC-H;
+- raw M6 (M6-PX r7);
+- B-2 and B-3 promotion.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #43 at `0239cfb8`; `AGENT_CREDENTIAL_REQUIRED`. Request: [[2026-12-20_S11_Publication_Authorization_Packet]].
+
+**Next action:**
+1. Owner decision PUB-S11.
+2. Owner-commissioned independent re-review at the exact SHAs.
+3. Owner disposition OD-T46-S11.
