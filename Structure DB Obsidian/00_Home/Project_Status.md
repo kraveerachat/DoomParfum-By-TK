@@ -12,6 +12,23 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-20 — S12: IMP-APP-01 targeted remediation, W-R7 r13, M6-PX r8 (all local; U03 BLOCKED)
+
+- **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** Draft PRs #43–#46 are at their PUB-S11 heads (`7a5cf77`, `be05a98`, `007478e`, `cf186b4`); PR #46 is not merged.
+- **IMP-APP-01 S12.** The S11 review findings S11-BE-01, S11-BE-02 and S11-B2-01 were corrected, each RED → GREEN. The final s12d images (from `8e01a0c`) pass the author-run full regression (546), all 12 checks, mutation 8/8, and T39 phases 1 and 2. Details: [[2026-12-20_IMP-APP-01_S12_Report]].
+- **W-R7 r13** (`e2560089`) and **M6-PX r8** (`3eb3f46`) are proposed on their branches (Draft PRs #44 and #45 not yet updated).
+- **T46:** OD-T46-S11(a) recorded; candidate is review input only.
+- **Gates:**
+  - U03 acceptance BLOCKED;
+  - W-R7 BLOCKED (PB-1..3);
+  - T46 and C-PUBLIC-H BLOCKED;
+  - raw M6 CONTRACT-OPEN;
+  - B-2 not promoted; B-3 INSUFFICIENT EVIDENCE;
+  - U05, U06 and U07 not authorized.
+- **Next:**
+  1. PUB-S12 ([[2026-12-20_S12_Publication_Authorization_Packet]]).
+  2. An Owner-commissioned independent exact-SHA review of S12 ([[2026-12-20_IMP-APP-01_S12_Review_Handoff]]).
+
 ## 2026-12-20 — S11: IMP-APP-01 remediation, W-R7 r12, M6-PX r7 (all local; U03 BLOCKED)
 
 - **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** PR #42 MERGED on 2026-12-19T20:56:58Z (docs only).

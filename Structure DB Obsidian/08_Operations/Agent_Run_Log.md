@@ -1411,3 +1411,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | IMP-APP-01 / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #43 (head `7a5cf77`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — IMP-APP-01 S12
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | IMP-APP-01 S12 | Claude Code | NOT APPLICABLE | Draft PR #43 (published head `7a5cf77c`; S12 not pushed) | `service/principal/broker.py`, `service/tests/*` (BE-01, BE-02, B2-01, T39 watcher, test doubles); records (S11 review record, S12 report, summary, handoff, readiness package, PUB-S12 packet, task note, logs, Backlog, Project_Status) | RED/GREEN per finding; s12d full regression 546 OK (4 skips); checks AGGREGATE PASS; parity; mutation 8/8; T39 phases 1 and 2 PASS; H1; T46 regression; validator; `git diff --check`; privacy and secret scans | author work complete; U03 BLOCKED | `9ea3d82`..`8e01a0c`; records commit follows |

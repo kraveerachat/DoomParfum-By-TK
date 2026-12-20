@@ -551,3 +551,14 @@ Supersedes the earlier rows for these workstreams, for PR state and next action 
 | IMP-APP-01 | IMPLEMENTATION | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (`0239cfb8`) | `feat/p30-u03-disposable-principal` | `main` `fdd6c41` merged | S11 author remediation complete; U03 BLOCKED | PUB-S11; independent exact-SHA re-review |
 | DPT-PLAN-011 / W-R7 standalone | PLAN AMENDMENT | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft (`bca729af`) | `plan/p30-u03-wr7-standalone` | `main` `fdd6c41` merged | r12 PROPOSED; W-R7 BLOCKED | PUB-S11; independent re-review of r12 |
 | DPT-PLAN-011 / M6-PX | PLAN AMENDMENT | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) Draft (`bca980ad`) | `plan/p30-u03-m6-prefix-exception` | `main` `fdd6c41` merged | r7 PROPOSED; raw M6 CONTRACT-OPEN | PUB-S11; independent re-review of r7 |
+
+## 2026-12-20 — PR Workstream Index update (S12)
+
+Supersedes the S11 rows for these workstreams, for PR state and next action only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / PR #42 post-merge records | DOCS | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Draft (`cf186b4`) | `docs/dpt-plan-011-pr42-post-merge-records` | `main` `fdd6c41` | not merged; not modified in S12 | Owner records-only merge decision |
+| IMP-APP-01 | IMPLEMENTATION | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (`7a5cf77c`) | `feat/p30-u03-disposable-principal` | `main` `fdd6c41` merged | S12 author remediation complete (code `8e01a0c`, local); U03 BLOCKED | PUB-S12; independent exact-SHA review of S12 |
+| DPT-PLAN-011 / W-R7 standalone | PLAN AMENDMENT | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft (`be05a983`) | `plan/p30-u03-wr7-standalone` | `main` `fdd6c41` merged | r13 PROPOSED (`e2560089`, local); W-R7 BLOCKED | PUB-S12; independent review of r13 |
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) Draft (`007478ec`) | `plan/p30-u03-m6-prefix-exception` | `main` `fdd6c41` merged | r8 PROPOSED (`3eb3f46`, local); raw M6 CONTRACT-OPEN | PUB-S12; independent review of r8 |

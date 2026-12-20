@@ -853,3 +853,46 @@ Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, th
 1. Owner commissions the exact-SHA independent re-review per `2026-12-20_IMP-APP-01_S11_Review_Handoff`.
 2. Owner decision OD-T46-S11.
 3. No later commit is pushed without a new authorization.
+
+## Session S12 (2026-12-20): targeted remediation and acceptance readiness
+
+**Authority:** Owner instruction "DoomParfum By TK — S12 Targeted Remediation and Acceptance Readiness". Same task, branch and Draft PR #43; continuation of the W-R7 (#44) and M6-PX (#45) amendments. No new task and no new PR.
+
+**Status:** IN PROGRESS → author work complete; **U03 acceptance BLOCKED**.
+
+**Review:** the S11 consolidated independent delta review (held privately; `49c22ebb…e11e2`, 51,949 bytes, 233 lines). Sanitized record and ledger: [[2026-12-20_IMP-APP-01_S11_Consolidated_Review_Record]]. S10-BE-02 and S10-T46-01 were resolved independently and are not reopened.
+
+**Work (local commits):**
+- `9ea3d82` S11-BE-01 (proven disposal; synchronous check and reserve; default limit 9);
+- `6a89927` S11-BE-02 (three in-flight broker faults, refresh waiters, explicit predicates, full envelopes);
+- `805bbff` S11-B2-01 (AST resolution of aliased and multi-line process-API imports);
+- `20a0870` pins for the 16 stdlib `os.py` definition sites made visible by `805bbff`;
+- `825a7b4` two DB test doubles of `_acquire` forward every argument (test-only);
+- `8e01a0c06cee7ff3b504c5b27ed81c4b0de30f96` the T39 bootstrap lock wait is observed by a watcher started before the reload (test-only).
+
+**Evidence (author-run, final images `s12d` from `8e01a0c`):**
+- full regression 546: OK, 4 skipped (explained), 0 failures;
+- checks AGGREGATE PASS (12 checks); parity exact; mutation 8/8;
+- T39 phase 1 PASS (34) and phase 2 PASS (37);
+- H1 within bounds;
+- superseded attempts kept: s12a closure FAIL, s12b full regression FAIL, s12c T39 phase 2 FAIL, each corrected by the next commit.
+
+Details: [[2026-12-20_IMP-APP-01_S12_Report]]. Readiness: [[2026-12-20_IMP-APP-01_S12_Review_Environment_Readiness]].
+
+**Owner decisions recorded:** OD-T46-S11(a), the candidate is review input only (T46 not accepted; C-PUBLIC-H not PASS). No dependency changes; CPython 3.14.11, Authlib 1.9.12, conditional AnyIO 4.16.0, the PG image digest and Keycloak ≥ 26.8.3 preserved.
+
+**Related amendments (local):** W-R7 r13 `e2560089` with records `b7aa2a99` (`2026-12-20_DPT-PLAN-011_WR7_r13_Report` (on its own branch)); M6-PX r8 `3eb3f46` with records `69a610e` (`2026-12-20_DPT-PLAN-011_M6PX_r8_Report` (on its own branch)).
+
+**Blockers:**
+- independent exact-SHA review of S12 ([[2026-12-20_IMP-APP-01_S12_Review_Handoff]]) and access gaps A1–A4;
+- W-R7 (PB-1..3) for T45 and the amended T47;
+- the T46 formal gate and C-PUBLIC-H;
+- raw M6 (M6-PX r8);
+- B-2 promotion and B-3 (INSUFFICIENT EVIDENCE).
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #43 at `7a5cf77c`; `AGENT_CREDENTIAL_REQUIRED`. Request: [[2026-12-20_S12_Publication_Authorization_Packet]].
+
+**Next action:**
+1. Owner decision PUB-S12.
+2. Owner closes access gaps A1–A4 and commissions the exact-SHA independent review of S12.
+3. PR #46 remains for the Owner's records-only merge decision.
