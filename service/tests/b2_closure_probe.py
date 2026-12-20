@@ -51,6 +51,14 @@ FORMS = {
     "find_library": re.compile(r"\bfind_library\b"),
     "process_pool": re.compile(r"\bProcessPoolExecutor\b|\bconcurrent\.futures\.process\b"),   # S10 (NB2-03)
 }
+# S10 (NB2-03) caller check; S11 (S10-B2-01): also every os-level process API named by the os_process form and the
+# pty spawners (os.system, os.exec*, os.spawn*, os.fork, os.forkpty), not only the subprocess family
+PROCESS_API = re.compile(
+    r"\bcreate_subprocess_(exec|shell)\s*\(|\.subprocess_(exec|shell)\s*\(|\bos\.popen\s*\("
+    r"|\bsubprocess\.(Popen|run|call|check_call|check_output|getoutput|getstatusoutput)\s*\("
+    r"|\b(run|open)_process\s*\(|\bget_subprocess\s*\(|\b_cleanup_tests\s*\(|\bProcessPoolExecutor\s*\("
+    r"|\bspawnv_passfds\s*\(|\bposix_spawnp?\s*\(|\bfork_exec\s*\("
+    r"|\bos\.(system|exec[lv]p?e?|spawn[lv]p?e?|fork|forkpty)\s*\(|\bpty\.(spawn|fork)\s*\(")
 NATIVE = re.compile(r"^(exec[lv]p?e?|execvpe|fexecve|fork|vfork|_Fork|clone3?|posix_spawnp?|system|popen)$")
 
 SITES: dict = {   # S10 (NB2-02/03): every loaded code site, by (dist, file, form, qualname) -> (class, gate, reason,
@@ -444,7 +452,28 @@ def _plain_import(code_line: str, pat) -> bool:
                      code_line)
     if not m or re.search(r"\bas\b", code_line):
         return False
-    return m.group("a") is not None or not pat.search(m.group("m"))
+    if m.group("a") is not None:
+        return True
+    if pat.search(m.group("m")):
+        return False
+    # S11 (S10-B2-01): `from os import system` matches the form only through the module-qualified spelling; a bare
+    # `system(` afterwards would not match it, so such an import is NOT plain (it must be a reviewed, pinned site).
+    names = [n.strip() for n in m.group("b").split(",") if n.strip()]
+    return all(pat.search(n) or not pat.search(f"from {m.group('m')} import {n}") for n in names)
+
+
+def _is_main_guard(test) -> bool:
+    """S11 (S10-B2-01): exactly `__name__ == "__main__"` (either operand order): one comparison, operator ast.Eq.
+    Any other comparison (`!=`, `is`, chained, a compound `and`/`or` test) is not a main guard."""
+    if not (isinstance(test, ast.Compare) and len(test.ops) == 1 and isinstance(test.ops[0], ast.Eq)
+            and len(test.comparators) == 1):
+        return False
+    a, b = test.left, test.comparators[0]
+    def is_name(x):
+        return isinstance(x, ast.Name) and x.id == "__name__"
+    def is_main(x):
+        return isinstance(x, ast.Constant) and x.value == "__main__"
+    return (is_name(a) and is_main(b)) or (is_main(a) and is_name(b))
 
 
 def _contexts(text: str) -> tuple:
@@ -460,11 +489,10 @@ def _contexts(text: str) -> tuple:
                 spans.append((ch.lineno, ch.end_lineno, q))
                 walk(ch, q)
             else:
-                if (isinstance(ch, ast.If) and isinstance(ch.test, ast.Compare)
-                        and isinstance(ch.test.left, ast.Name) and ch.test.left.id == "__name__"
-                        and len(ch.test.comparators) == 1 and isinstance(ch.test.comparators[0], ast.Constant)
-                        and ch.test.comparators[0].value == "__main__"):
-                    main.update(range(ch.lineno, (ch.end_lineno or ch.lineno) + 1))
+                if isinstance(ch, ast.If) and _is_main_guard(ch.test) and ch.body:
+                    # S11 (S10-B2-01): only the TRUE body is main-only; the `if` line itself (its test runs on
+                    # import) and the `else`/`elif` branch (which runs on import) stay ordinary code
+                    main.update(range(ch.body[0].lineno, (ch.body[-1].end_lineno or ch.body[-1].lineno) + 1))
                 walk(ch, prefix)
     walk(tree, "")
 
@@ -584,9 +612,7 @@ def gates(loaded_sources: dict, cfg) -> dict:
                                        "detail": {"calls": calls, "external": ext}}
     # S10 (NB2-03): a `definition` site creates a process only when its API is called; no loaded module outside
     # those defining files calls one, and no process-pool / fork-server / pty module is loaded
-    api = re.compile(r"\bcreate_subprocess_(exec|shell)\s*\(|\.subprocess_(exec|shell)\s*\(|\bos\.popen\s*\("
-                     r"|\bsubprocess\.(Popen|run|call|check_call|check_output|getoutput|getstatusoutput)\s*\("
-                     r"|\b(run|open)_process\s*\(|\bget_subprocess\s*\(|\b_cleanup_tests\s*\(|\bProcessPoolExecutor\s*\(|\bspawnv_passfds\s*\(|\bposix_spawnp?\s*\(|\bfork_exec\s*\(")
+    api = PROCESS_API
     defining = {("uvicorn", r) for r in ("uvicorn/_subprocess.py", "uvicorn/supervisors/basereload.py",
                                          "uvicorn/supervisors/multiprocess.py")}
     defining |= {("stdlib", r) for r in ("asyncio/base_events.py", "asyncio/events.py", "asyncio/subprocess.py", "asyncio/unix_events.py",
