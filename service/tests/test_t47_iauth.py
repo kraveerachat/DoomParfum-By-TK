@@ -84,7 +84,7 @@ class T47_IAUTH(unittest.TestCase):
         ra, ha = e.start()
         self.assertEqual(e.callback(ha, e.query(ra.location)).row, "T5")
         done = e.rec(ha)
-        s_a = done.session
+        s_a = e.issued[done.session_id]                                    # S11: tombstones hold identifiers
         order = []
         orig = e.authority.revoke_session
 
@@ -96,7 +96,7 @@ class T47_IAUTH(unittest.TestCase):
         self.assertEqual(rb.row, "T2a")
         self.assertFalse(s_a.active)
         self.assertEqual(order[0], (s_a, 1))                                # revoked before B's record exists
-        self.assertEqual((done.state, done.session), (O.COMPLETED, s_a))    # tombstone and association unchanged
+        self.assertEqual((done.state, done.session_id), (O.COMPLETED, s_a.sid))    # tombstone and association unchanged
         self.assertEqual((e.rec(hb).state, e.rec(hb).lineage, e.rec(hb).attempt_gen), (O.PENDING, done.lineage, 2))
         self.assertEqual(rb.set_cookies, (O.txn_cookie(hb),))               # the only Set-Cookie
 
@@ -120,7 +120,7 @@ class T47_IAUTH(unittest.TestCase):
                 self.assertEqual(res.set_cookies, ())
                 self.assertEqual(res.row, "T6" if variant == "own_check" else "T12")
                 self.assertEqual(rec.state, O.EXPIRED)
-                self.assertEqual(rec.session, None)
+                self.assertEqual(rec.session_id, None)
 
     def test_A04_own_binding_change(self):
         e = Env()
@@ -214,7 +214,7 @@ class T47_IAUTH(unittest.TestCase):
                 jar.apply(ra.set_cookies)
                 res_a = e.callback(jar.txn(), e.query(ra.location))          # A wins
                 self.assertTrue(res_a.ok)
-                s_a = e.rec(ha).session
+                s_a = e.issued[e.rec(ha).session_id]
                 rb, hb = e.start(txn=jar.txn() if correlated else None)      # B's start, before A's headers apply
                 jar.apply(rb.set_cookies)                                   # B's transaction cookie ...
                 jar.apply(res_a.set_cookies)                                # ... then A's clearing header, last
@@ -246,10 +246,10 @@ class T47_IAUTH(unittest.TestCase):
         q = e.query(r.location)
         res = e.callback(h, q)
         secret = res.set_cookies[0].split(";")[0].split("=", 1)[1]
-        s_a = e.rec(h).session
+        s_a = e.issued[e.rec(h).session_id]
         res2 = e.callback(h, q, session=secret)                             # replay carrying S_A's own cookie
         self.assertEqual((res2.row, res2.ok, res2.set_cookies), ("T9", False, ()))
-        self.assertEqual((e.rec(h).state, e.rec(h).session), (O.COMPLETED, s_a))
+        self.assertEqual((e.rec(h).state, e.rec(h).session_id), (O.COMPLETED, s_a.sid))
         self.assertTrue(s_a.active)                                         # the replay revokes nothing
         self.assertEqual(len(e.authority.sessions.sessions_of_login(e.mgr.login)), 1)   # no second session
         e.start(txn=h)
@@ -326,7 +326,7 @@ class T47_IAUTH(unittest.TestCase):
             await asyncio.sleep(0)
         asyncio.run(scenario())
         self.assertEqual(e.rec(h).state, O.FAILED)                          # the owner's finally step
-        self.assertEqual(e.rec(h).session, None)
+        self.assertEqual(e.rec(h).session_id, None)
         self.assertEqual((e.adm.outstanding, e.adm.failures), (0, 1))
         self.assertEqual(len(e.authority.sessions.sessions_of_login(e.mgr.login)), 0)
 
@@ -335,14 +335,14 @@ class T47_IAUTH(unittest.TestCase):
         ra, ha = e.start()
         e.callback(ha, e.query(ra.location))
         done = e.rec(ha)
-        s_a = done.session
+        s_a = e.issued[done.session_id]                                    # S11: tombstones hold identifiers
         rc, hc = e.start(txn=ha)
         self.assertEqual((e.rec(hc).state, e.rec(hc).attempt_gen), (O.PENDING, 2))
         self.assertFalse(s_a.active)
         qc = e.query(rc.location)
         rb, hb = e.start(txn=ha)                                            # A's cookie again (restored or replayed)
         self.assertEqual(rb.row, "T2a")
-        self.assertEqual((done.state, done.session), (O.COMPLETED, s_a))    # tombstone unchanged
+        self.assertEqual((done.state, done.session_id), (O.COMPLETED, s_a.sid))    # tombstone unchanged
         self.assertEqual(e.rec(hc).state, O.SUPERSEDED)                     # C: the different live current attempt
         self.assertEqual((e.rec(hb).state, e.rec(hb).attempt_gen), (O.PENDING, 3))
         self.assertFalse(s_a.active)                                        # idempotent
@@ -472,7 +472,7 @@ class T47_IAUTH(unittest.TestCase):
                     self.assertEqual(e.rec(txn).state, O.SUPERSEDED)
                 if variant == "T2a":
                     self.assertEqual(e.rec(txn).state, O.COMPLETED)
-                    self.assertFalse(e.rec(txn).session.active)             # AT-11 (e)
+                    self.assertFalse(e.issued[e.rec(txn).session_id].active)             # AT-11 (e)
         e = Env()                                                           # (4) well-formed, matches nothing
         _, s_y = e.session(e.other.login)
         res, h = e.start(session="A" * 43)
