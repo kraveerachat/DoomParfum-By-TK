@@ -1013,6 +1013,42 @@ New (records-only local commit): [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planni
 
 Appended: task note, Backlog, Agent_Run_Log, Decision_Log, Agent_Tool_Registry. No normative change; no merge.
 
+## 2026-12-16 — DPT-PLAN-011 A1-core records successor published; PR #41 Ready for Review
+
+Docs only. Fast-forwarded `plan/p30-u03-a1-core` from `d21dcb8809c99448b6864014f5799801d72f27e5` to the records-only successor `aa9ff425971d74750487fb33ebf1e8515dd8519a` under a fresh one-time Owner exception (account `kraveerachat`, expired). Updated the PR #41 description additively and marked PR #41 Ready for Review. GitHub: OPEN, not Draft, head `aa9ff425971d74750487fb33ebf1e8515dd8519a`, base `main` `31fe9ab`, 14 files, +660 / −0, MERGEABLE / CLEAN, 0 checks reported, auto-merge off. Not merged.
+
+This entry is a local, uncommitted append. Its publication is deferred to post-merge reconciliation. No normative change.
+
+## 2026-12-16 — DPT-PLAN-011 A1-core S3: PR #41 merged; post-merge reconciliation (local)
+
+Docs only. The Human Owner merged PR #41 into `main` at 2026-12-15T18:57:15Z: merge commit `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, parents `31fe9ab` and `aa9ff42`. Verified on GitHub.
+
+Separate events, all verified on GitHub:
+1. **Records successor published:** `aa9ff425971d74750487fb33ebf1e8515dd8519a` fast-forwarded onto `plan/p30-u03-a1-core`. The exact push time is not exposed by the GitHub API; it preceded event 2.
+2. **Draft to Ready:** `ready_for_review` at 2026-12-15T18:49:10Z.
+3. **Exception expired:** the one-time publishing exception for `kraveerachat` expired when the push, the description update and Ready for Review were complete. No credential was used afterwards.
+4. **Owner merge:** 2026-12-15T18:57:15Z, merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`.
+
+Effective from the merge: A1-1 / E-SUB-1, A1-3 (exact success bodies), AT-04-M1 r3 and annex index entry IDX-1. Unchanged: A1-2 / W-R7 (PB-1 to PB-3 open), M6-PX, T45 and amended T47, T46, C-PUBLIC-H, C-PROV, U03 implementation acceptance, U01 / G-IND and every other external gate. The merge accepts no implementation evidence; B-2 still needs independently reviewed image-bound evidence. The receipt [[2026-12-15_153545_DPT-PLAN-011_A1_Core_Planning]] is unchanged; no second receipt.
+
+The 2026-12-16 entry above was written before the merge. It is carried into this checkpoint unchanged; its "2026-12-16" is the local date of the 2026-12-15 UTC events.
+
+Branch `docs/dpt-plan-011-a1-core-post-merge` from `main` `6c60de3`. One local checkpoint: `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED` / `AGENT_CREDENTIAL_REQUIRED`. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Summary]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]]. Appended: task note, Project_Status, Backlog, Decision_Log, Agent_Run_Log.
+
+## 2026-12-16 — DPT-PLAN-011 A1-core S4: S3 reconciliation published as Draft PR #42
+
+Docs only. Pushed exactly `ebab200a2ed59581c634d8ea97b545318392b678` (non-forced, new branch `docs/dpt-plan-011-a1-core-post-merge`) and created Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) to `main`, under a fresh one-time Owner exception (account `kraveerachat`). The exception expired after those two operations. Verified on GitHub: OPEN, Draft, head `ebab200a2ed59581c634d8ea97b545318392b678`, base `main` `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 10 files, +408 / −0, MERGEABLE / CLEAN, 0 check runs and 0 commit statuses (no CI result), auto-merge off, no review decision. Not marked Ready; not merged.
+
+These S4 records are a local commit on top of `ebab200`: `LOCAL_ONLY` / `NOT_PUSHED`. Their publication needs separate authorization. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S4_Summary]].
+
+## 2026-12-16 — DPT-PLAN-011 A1-core S5: PR #42 review and S3 erratum
+
+Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) (head `ebab200`, +408 / −0). Non-author model review (OpenAI Codex, author-assembled bundle): ACCEPT-WITH-CHANGES. Erratum to the S3 Report: 408 lines added, not 214 (the S3 Report is not edited). S3/S4 record hashes verified against their Git blobs. New: [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Report]]; [[2026-12-16_DPT-PLAN-011_A1_Core_S5_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
+
+## 2026-12-19 — DPT-PLAN-011 A1-core S6: independent-review import and validator clarification
+
+Docs only, local. Imported the Post-PR42 consolidated independent review for the PR #42 scope (ACCEPT-WITH-CHANGES). Erratum 2 to the S3 Report: the 46→57 validator rise is 11 pre-existing Project_Status targets (the task note's 5 were already counted). The S3 Report is not edited; the 408-line erratum is preserved. New: [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]]; [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
+
 ## 2026-12-16 — IMP-APP-01 S8: post-A1-core integration, conformance and successor images
 
 Local only; verdict BLOCKED. Merged `main` `6c60de3` (`cd7e980`). A1-core conformance tests `e8a0452`; the implementation already conformed. A non-author model review (OpenAI Codex, author-assembled bundle; REJECT on the proof; not independent) led to test-only strengthening `b844061` (8 of 8 seeded mutants killed, against 1 of 8 before). s8b images from `b844061`: parity, E-SUB-1, T29, start-up, full suite 339 OK (skipped = 3) and T39 PASS. No B-2, B-3 or U03 acceptance is claimed. New: [[2026-12-16_IMP-APP-01_S8_Report]], [[2026-12-16_IMP-APP-01_S8_Summary]], [[2026-12-16_IMP-APP-01_S8_Review_Handoff]].
