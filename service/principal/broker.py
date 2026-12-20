@@ -42,11 +42,14 @@ STATEMENT_MS = 3000
 LOCK_MS = 1000
 IDLE_TX_MS = 2000
 REQUEST_DEADLINE_MS = 5000
-# S11 (S10-BE-01): while this many connections have a cleanup that is not yet proven (work on them resisted
-# cancellation past the acknowledgement bound, or a connection attempt completed late), new connections are refused
-# before any acquisition: the service fails closed instead of accumulating unproven backends (U03 r7 §5 "on any
-# uncertainty, discard"; retained fail-closed recovery direction).
-QUARANTINE_LIMIT = 4
+# S11 (S10-BE-01) / S12 (S11-BE-01): the bound on physical connections whose cleanup is not yet proven, LIVE OR
+# QUARANTINED. A slot is reserved in the same synchronous step as this check, before any acquisition, and is released
+# only when the cleanup is proven (the close completed and the connection reports closed, or the attempt produced no
+# connection). A failed, unproven or still-running close keeps its slot until proof or an operator stop; concurrent
+# requests can never exceed the bound (U03 r7 §5 "on any uncertainty, discard"). Value: U03 r7 §14 E8, the per-LOGIN
+# connection limit 9 (8 in flight plus 1 for the admission self-checks); S11 used 4 for quarantined connections only,
+# which a strict live-plus-quarantined bound would have turned into a cap below the frozen 8 in-flight reads.
+QUARANTINE_LIMIT = 9
 
 OPEN, CANCEL_REQUESTED, CANCEL_ACKED, CLOSED, DISCARDED = (
     "OPEN", "CANCEL_REQUESTED", "CANCEL_ACKED", "CLOSED", "DISCARDED")
@@ -194,7 +197,7 @@ class _ConnLife:
     until it has ended, so the terminal disposal can prove that nothing else is acting on the connection before it is
     closed, and the broker can quarantine the connection while that is not yet proven."""
 
-    __slots__ = ("conn", "tasks", "disposed", "close_started", "reaper")
+    __slots__ = ("conn", "tasks", "disposed", "close_started", "reaper", "connect_task")
 
     def __init__(self, conn=None) -> None:
         self.conn = conn
@@ -202,6 +205,7 @@ class _ConnLife:
         self.disposed = False
         self.close_started = False
         self.reaper = None
+        self.connect_task = None    # S12: the connection attempt, while no connection is known yet
 
     def track(self, task):
         self.tasks.add(task)
@@ -211,6 +215,17 @@ class _ConnLife:
 
     def live(self) -> set:
         return {t for t in self.tasks if not t.done()}
+
+    def proven(self) -> bool:
+        """S12 (S11-BE-01): the cleanup is proven only by observation: nothing acts on the connection any more AND
+        either no connection was ever produced, or the close was started, has ended and the connection reports
+        closed. A finished close task by itself (raised, returned with the connection still open) proves nothing."""
+        if self.live():
+            return False
+        if self.conn is None:
+            t = self.connect_task
+            return t is None or t.cancelled() or t.exception() is not None
+        return self.close_started and bool(getattr(self.conn, "closed", False))
 
 
 async def _within(aw, seconds: float, life: _ConnLife | None = None):
@@ -296,13 +311,46 @@ class Broker:
         self.late_rejected = 0    # operation results that reached the acceptance step at or after the deadline
         self.deadline_unstarted = 0   # operations created before D whose first step came at or after D (S10 NEW-1)
         self._running: dict = {}  # authority lease id -> the asyncio task running its database work
-        # S11 (S10-BE-01): connection owners whose cleanup is not yet proven (quarantined); bounded by the limit.
+        # S11 (S10-BE-01): connection owners disposed of but whose cleanup is not yet proven (quarantined).
         self.quarantine: set = set()
+        # S12 (S11-BE-01): every connection owner holding a slot: reserved before acquisition, released only on proof.
+        self._reserved: set = set()
         self.quarantine_limit = QUARANTINE_LIMIT
 
     def cleanup_pending(self) -> int:
-        """Connections (or late connection attempts) whose cleanup is not yet proven: observable, fail-closed bound."""
+        """Connections (or late connection attempts) disposed of whose cleanup is not yet proven (quarantined)."""
         return len(self.quarantine)
+
+    def unproven_connections(self) -> int:
+        """S12: slots held, i.e. connections not yet proven closed, live or quarantined; never above the limit."""
+        return len(self._reserved)
+
+    def _release(self, life: _ConnLife) -> None:
+        self._reserved.discard(life)
+        self.quarantine.discard(life)
+
+    def _settle(self, life: _ConnLife) -> None:
+        """Release the slot if the cleanup is proven; otherwise keep the connection quarantined (counted)."""
+        if life.proven():
+            self._release(life)
+        else:
+            self._quarantine(life)
+
+    def _recheck(self) -> None:
+        """Re-observe quarantined connections whose reaper has ended: release those now proven closed."""
+        for life in list(self.quarantine):
+            if (life.reaper is None or life.reaper.done()) and life.proven():
+                self._release(life)
+
+    def _reserve(self) -> _ConnLife:
+        """Check the bound and reserve a slot in ONE synchronous step (no await): concurrent requests cannot all pass
+        the check before any of them is counted (S12, S11-BE-01). Refused requests acquire nothing."""
+        self._recheck()
+        if len(self._reserved) >= self.quarantine_limit:
+            raise SafeError("temporarily_unavailable")
+        life = _ConnLife()
+        self._reserved.add(life)
+        return life
 
     # -- connection -------------------------------------------------------------------------------------
     def _conninfo(self, snap) -> dict:
@@ -316,15 +364,14 @@ class Broker:
                              f"-c statement_timeout={self.statement_ms} -c lock_timeout={self.lock_ms} "
                              f"-c idle_in_transaction_session_timeout={self.idle_tx_ms}"))
 
-    async def _drain_connect(self, task) -> None:
+    async def _drain_connect(self, task, life: _ConnLife) -> None:
         """A connection attempt that is abandoned (timeout or external cancellation) is cancelled and, if it
         completed anyway, its connection is closed: nothing half-open survives."""
         task.cancel()
         # S10 (NEW-2): wait at most the acknowledgement bound, never for the cancellation itself. S11 (S10-BE-01): an
         # attempt that is still running is quarantined (tracked, counted against the fail-closed limit) and its
         # connection, if it completes after all, is closed by the quarantine reaper, never by an untracked task.
-        life = _ConnLife()
-        life.track(task)
+        # S12 (S11-BE-01): the attempt is owned by the request's reserved slot `life`, released only on proof.
         done, _ = await asyncio.wait({task}, timeout=self.cancel_ack_ms / 1000)
         if task not in done:
             self._quarantine(life, connect_task=task)
@@ -333,10 +380,11 @@ class Broker:
         if conn is not None:
             life.conn = conn
             await self._close(life)
+        self._settle(life)
 
-    async def _acquire(self, snap):
+    async def _acquire(self, snap, life: _ConnLife):
         """≤ acquire_ms or a fixed failure; a half-open connection is closed on the way out, also when the
-        caller is cancelled while waiting (S4, review R1)."""
+        caller is cancelled while waiting (S4, review R1). S12: the attempt is tracked by the reserved slot `life`."""
         wait_s = self.acquire_ms / 1000
         deadline = _DEADLINE.get()
         if deadline is not None:                       # S9 (finding 2): never wait past the request deadline D
@@ -344,14 +392,16 @@ class Broker:
             if wait_s <= 0:
                 raise TimeoutError("deadline")         # no connection attempt is started at or after D
         task = asyncio.ensure_future(psycopg.AsyncConnection.connect(autocommit=False, **self._conninfo(snap)))
+        life.connect_task = task
+        life.track(task)
         try:
             done, _ = await asyncio.wait({task}, timeout=wait_s)
         except asyncio.CancelledError:
-            await asyncio.shield(self._drain_connect(task))
+            await asyncio.shield(self._drain_connect(task, life))
             raise
         if task in done:
             return task.result()  # raises psycopg.OperationalError on refusal
-        await asyncio.shield(self._drain_connect(task))
+        await asyncio.shield(self._drain_connect(task, life))
         raise TimeoutError("acquisition")
 
     async def open(self, snap, *, bootstrap: bool = False):
@@ -364,16 +414,18 @@ class Broker:
             raise SafeError("temporarily_unavailable")
         if not bootstrap and snap.state != "VERIFIED":
             raise SafeError("temporarily_unavailable")
-        if len(self.quarantine) >= self.quarantine_limit:
-            raise SafeError("temporarily_unavailable")    # S11: unproven cleanups reached the limit: fail closed
+        life = self._reserve()      # S12 (S11-BE-01): check and reserve in one step; refused requests acquire nothing
         try:
-            conn = await self._acquire(snap)
+            conn = await self._acquire(snap, life)
         except asyncio.CancelledError:
+            self._settle(life)
             raise
         except Exception:  # noqa: BLE001 - any acquisition failure is the same fixed failure
+            self._settle(life)
             raise SafeError("temporarily_unavailable") from None
+        life.conn = conn
         lease = DbLease(snap.login)
-        lease.life = life = _ConnLife(conn)
+        lease.life = life
         try:
             lease.backend_pid = conn.info.backend_pid
         except Exception:  # noqa: BLE001
@@ -605,6 +657,7 @@ class Broker:
             return
         ok = await self._close(life)
         lease.move(CLOSED if ok else DISCARDED)
+        self._settle(life)     # S12 (S11-BE-01): only a proven close releases the slot; otherwise quarantined
 
     async def _close(self, life: _ConnLife) -> bool:
         """Close the connection once, within the acknowledgement bound. A close that does not finish in time is
@@ -617,17 +670,19 @@ class Broker:
             # S10 (NEW-2): never longer than the bound, also if the close delays its cancellation
             finished, _ = await _within(conn.close(), self.cancel_ack_ms / 1000, life)
             ok = finished and bool(getattr(conn, "closed", False))
-        except BaseException:  # noqa: BLE001
+        except asyncio.CancelledError:
+            raise                                        # the caller decides; the close task stays tracked
+        except BaseException:  # noqa: BLE001 - a close that raised proves nothing (S12: the slot stays held)
             ok = False
-        if life.live():
-            self._quarantine(life)
         return ok
 
     def _quarantine(self, life: _ConnLife, *, connect_task=None) -> None:
-        """Track a connection whose cleanup is not yet proven; a reaper closes it once its work has ended."""
+        """Track a connection whose cleanup is not yet proven; a reaper closes it once its work has ended. S12: the
+        connection keeps its reserved slot while quarantined, also after its reaper has ended without proof."""
         if life in self.quarantine:
             return
         self.quarantine.add(life)
+        self._reserved.add(life)
         try:
             life.reaper = asyncio.ensure_future(self._reap(life, connect_task))
         except RuntimeError:                             # no running loop: the process is ending
@@ -658,7 +713,10 @@ class Broker:
                     except asyncio.CancelledError:
                         cancelled = True
         finally:
-            self.quarantine.discard(life)
+            # S12 (S11-BE-01): released only on proof; a failed or unproven close stays quarantined and counted until
+            # it is proven (re-observed at the next admission) or the operator stops the service.
+            if life.proven():
+                self._release(life)
         if cancelled:
             raise asyncio.CancelledError()
 
