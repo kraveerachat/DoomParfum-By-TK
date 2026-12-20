@@ -884,3 +884,36 @@ Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, th
 **Next action:**
 1. Qualified independent successor review of r7 at `029fad1` (exact-SHA handoff on Draft #43).
 2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (M6-PX r8, S12): S11 consolidated independent delta review
+
+**Authority:** Owner instruction "DoomParfum By TK — S12 Targeted Remediation and Acceptance Readiness", §7. Classification C, continuing Draft PR #45.
+
+**Review:** the S11 consolidated independent delta review of r7 at `029fad1` (held privately; `49c22ebb…e11e2`). Verdict: ACCEPT-WITH-CHANGES; findings S11-M6-01 and S11-M6-02.
+
+**Work:**
+- r8 `3eb3f469441e93c60f9af8a00b61d2007b683187`:
+  - `U&` decoding, F1 builtins and identifier-constructed calls in the §2.5 grammar;
+  - the literal 009 predicate under a custody lapse;
+  - NC-M6PX-8b, 8c and 11b; the exact 26-control inventory.
+
+**Evidence (author-run, disposable, `--network none`):**
+- grammar 58 of 58;
+- measurement `PASS (M6-PX)`;
+- negative controls 26 of 26;
+- RED against r7 for S11-M6-01 and S11-M6-02.
+
+Details: [[2026-12-20_DPT-PLAN-011_M6PX_r8_Report]].
+
+**Unchanged:**
+- migrations 001–008;
+- the relaxation;
+- raw M6 CONTRACT-OPEN;
+- T46 and C-PUBLIC-H BLOCKED.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #45 still at `007478ec`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S12).
+
+**Next action:**
+1. Independent successor review of r8.
+2. The PUB-S12 decision.
+3. After that review, the OD-M6PX-2 (a) planning merge decision.

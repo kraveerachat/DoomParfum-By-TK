@@ -1365,3 +1365,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | DPT-PLAN-011 M6-PX / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #45 (head `007478e`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / M6-PX r8 (S12)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / M6-PX r8 (S12) | Claude Code | Draft PR #45 (published head `007478ec`; r8 not pushed) | NOT APPLICABLE | amendment (r8); r8 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | grammar 58/58; measurement PASS (M6-PX); negative controls 26 of 26; RED against r7; validator (35, baseline); `git diff --check`; privacy scan | PROPOSED r8; raw M6 CONTRACT-OPEN | `3eb3f46`; records commit follows |
