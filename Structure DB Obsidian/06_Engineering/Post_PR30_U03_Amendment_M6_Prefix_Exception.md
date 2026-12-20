@@ -5,12 +5,12 @@ type: planning_amendment
 status: proposed
 owner: human-owner
 updated: 2026-12-20
-revision: r6
+revision: r7
 tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r6)
+# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r7)
 
 > **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core, which became effective when the Owner merged PR #41 (merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 2026-12-15). It is **not** part of the W-R7 proposal either. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
 
@@ -29,12 +29,24 @@ source_of_truth: "../../README.md"
 - AC-M6PX-3 requires full classification with fail-closed behaviour. NC-M6PX-17's expected diagnostics follow the grammar, and NC-M6PX-17b adds nine fixtures.
 - AC-M6PX-12 states the fail-closed measurement-runner requirements. §3.2 states its hash convention.
 - New author-run evidence: `m6px-r5` measures probe, G and L at 005–009 with hard assertions, and `m6px-r5-grammar` runs the classifier over 001–009 and the fixtures. |
-| r6 | this revision | Addresses the S10 round-2 author-commissioned non-author delta review of r5 (verdict REJECT; §12). The relaxation is not widened. **Changes strictness and evidence only:**
+| r6 | `25fe844` | Addresses the S10 round-2 author-commissioned non-author delta review of r5 (verdict REJECT; §12). The relaxation is not widened. **Changes strictness and evidence only:**
 - §2.5 F1 must consume the whole `EXECUTE` expression: the balanced `format(…)` call must be followed by `;`, `INTO`, `USING` or the end of the body. Trailing concatenation fails closed.
 - §2.5 parses every `format` specifier exactly. Every `%s` site must be one of four pinned sites (P-1 to P-4, five placeholders), each bound to its statement, literal and argument text by SHA-256 and to a stated closed value domain. Any other `%s` fails closed. r5's claim that measurement covers `%s` is withdrawn as false.
 - AC-M6PX-3 and AC-M6PX-11 require exact diagnostic sets. NC-M6PX-17b's expected sets are corrected, and NC-M6PX-17c adds ten fixtures.
 - AC-M6PX-12: system access is compared with the companion fixture's exact line set, with its 189 lines and SHA-256 asserted separately, never with the run's own probe. NC-M6PX-21 shows the difference.
 - New author-run evidence: `m6px-r6`, `m6px-r6-grammar` and the negative-control run `m6px-r6-nc`. |
+| r7 | this revision | Addresses the S10 consolidated independent technical review of r6 at `25fe844` (records `bca980a`; verdict ACCEPT-WITH-CHANGES before planning merge; §13). The relaxation is not widened. **Changes strictness, oracle completeness and evidence only:**
+- §2.5 classifies every statement inside a routine or `DO` body with a bounded statement grammar. A nested direct `GRANT`/`REVOKE` is shaped like a top-level one, so a nested `GRANT` naming `dpt_guard` fails. An unknown body statement fails closed, and a nested `CREATE ROLE` may carry only negative attributes. A SQL-executing builtin is recognized also as a quoted identifier (S10-M6-01).
+- Condition 3 (b) and AC-M6PX-4: the system-access line carries column-only `INSERT`, `UPDATE` and `REFERENCES` as well as column `SELECT`. The fixture's 189 lines and SHA-256 are unchanged, because PostgreSQL 16.16 grants none of them by default (S10-M6-02).
+- The measured diagnostics are made exact (S10-M6-03):
+  - NC-M6PX-7 is executed at comparator level.
+  - A custody failure applies the literal M6 at every prefix and reports why (AC-M6PX-8), instead of stopping.
+  - M5 table and column-only privileges are distinct, each with its source (`direct`, `PUBLIC(explicit)`, `member:<role>`).
+  - Condition 5 names the extra or missing final routine, and every condition-5 failure also reports "provisional 005/006 not promoted".
+  - Raw at 001–004 (AC-M6PX-7) is asserted in the same run.
+  - Every control has a forbidden-diagnostic list, which enforces "secondary none".
+- r6's count "27 fixtures" is corrected to 26 fixtures plus one pin-mutation control. r7 has 39 fixtures plus that control.
+- New author-run evidence: `m6px-r7`, `m6px-r7-grammar`, the negative-control run `m6px-r7-nc`, and RED runs against the unchanged r6 tools. |
 
 ## 1. Why this amendment exists
 
@@ -88,14 +100,19 @@ Each condition is checked on the disposable measurement (one fresh disposable Po
 
 - **AC-M6PX-1.** At 005 and 006, for G and L, the raw set equals S005 / S006 exactly, and the SHA-256 of the sorted identity list joined by LF without a trailing LF *(r5: stated convention)* equals the value in §3.
 - **AC-M6PX-2.** Every routine of the set has `proacl IS NULL` at that prefix.
-- **AC-M6PX-3** *(r5, replaces r4)*. The condition-2 classifier of §2.5 classifies **every** statement of migrations 001 up to the prefix, every routine and `DO` body and every dynamic-SQL site, with no unclassified item; it finds no `GRANT` naming `dpt_guard` (any quoting or letter case) and no forbidden token in an F1 literal. Any unclassified statement, body or dynamic form (including concatenated text, a variable, a non-literal first `format` argument, a literal with several statements and a SQL-executing builtin) fails closed. *(r6)* So does an F1 call whose expression continues after the closing parenthesis of `format`, an invalid `format` specifier, and any `%s` site that is not one of the pinned sites P-1 to P-4 of §2.5 with all four hashes equal; a pin that no longer matches any site also fails. The classifier passes its own fixtures NC-M6PX-15 to 17c, each with **exactly** the named diagnostic set (no missing and no extra diagnostic) and does **not** fire on the comment and error-message occurrences of the word "grant" in 005 and 006 (§3.1). A format-string-only scanner does not satisfy this criterion.
-- **AC-M6PX-4.** At 005 and 006, for G and L, by effective predicates: reachable M6 is empty; M5 is empty on every persistent user relation of every schema (table, column and sequence privileges); the system-relation privileges equal the exact line set of [[Post_PR30_U03_Amendment_M6_Prefix_Exception_System_Access_Fixture]] *(r5)* (reported separately, never counted as M5); `TEMPORARY`/`CONNECT` are reported as the `PUBLIC`-default residual; the `pg_auth_members` edges are exactly those of condition 3 (d) *(r5)*; no SET-only role path exists; M7 is empty globally (no reachable `prosecdef` routine in any schema); and neither role holds USAGE on `dpt_guard` or `dpt`.
+- **AC-M6PX-3** *(r5, replaces r4)*. The condition-2 classifier of §2.5 classifies **every** statement of migrations 001 up to the prefix, every routine and `DO` body and every dynamic-SQL site, with no unclassified item; it finds no `GRANT` naming `dpt_guard` (any quoting or letter case) and no forbidden token in an F1 literal. Any unclassified statement, body or dynamic form (including concatenated text, a variable, a non-literal first `format` argument, a literal with several statements and a SQL-executing builtin) fails closed. *(r6)* So does an F1 call whose expression continues after the closing parenthesis of `format`, an invalid `format` specifier, and any `%s` site that is not one of the pinned sites P-1 to P-4 of §2.5 with all four hashes equal; a pin that no longer matches any site also fails. The classifier passes its own fixtures NC-M6PX-15 to 17c, each with **exactly** the named diagnostic set (no missing and no extra diagnostic) and does **not** fire on the comment and error-message occurrences of the word "grant" in 005 and 006 (§3.1). A format-string-only scanner does not satisfy this criterion. *(r7, S10-M6-01)* Inside every routine and `DO` body, every statement is classified by the body grammar of §2.5:
+  - A nested direct `GRANT` or `REVOKE` is checked exactly like a top-level one.
+  - An unknown body statement fails `cond2:unclassified body statement`.
+  - A nested `CREATE ROLE` with any attribute other than the negative ones fails.
+  - A SQL-executing builtin fails also when written as a quoted identifier.
+  - The classifier passes NC-M6PX-17d with exact diagnostic sets, and the pin-mutation control.
+- **AC-M6PX-4.** At 005 and 006, for G and L, by effective predicates: reachable M6 is empty; M5 is empty on every persistent user relation of every schema (table, column and sequence privileges); the system-relation privileges equal the exact line set of [[Post_PR30_U03_Amendment_M6_Prefix_Exception_System_Access_Fixture]] *(r5; r7: the line also carries column-only `INSERT`, `UPDATE` and `REFERENCES`, S10-M6-02)* (reported separately, never counted as M5); `TEMPORARY`/`CONNECT` are reported as the `PUBLIC`-default residual; the `pg_auth_members` edges are exactly those of condition 3 (d) *(r5)*; no SET-only role path exists; M7 is empty globally (no reachable `prosecdef` routine in any schema); and neither role holds USAGE on `dpt_guard` or `dpt`.
 - **AC-M6PX-5.** Every `pg_depend` row referencing a routine in the set, of every class and dependency type, resolves to an exact qualified identity and is of a permitted class (trigger, policy, rewrite rule, column default, constraint) on a relation where the role has no privilege. At 005 there are none. At 006 they are **exactly** the fixture of §3: 196 rows, all `pg_trigger` with `deptype = 'n'`, on 47 relations of schema `dpt`, 13 distinct functions; the trigger identity list and *(r4)* the full trigger tuple list (relation, trigger name, timing, level, events, constraint-trigger flag, function) each have the SHA-256 given there. Any other count, class, type or tuple fails. A legitimate change needs a new revision of this amendment; there is no recount allowance.
 - **AC-M6PX-6.** The T11 report lists, for 005 and 006 and for each role, the raw set by identity, its ACL source (`default PUBLIC`) and every dependent, and labels the prefix result `PASS (M6-PX)`, never plain `PASS`.
-- **AC-M6PX-7.** At 001–004, 007 and 008 the raw set is empty; at 009 and final it is exactly `dpt_guard.principal_id()`.
-- **AC-M6PX-8.** The migration custody check of §3.2 passes before any measurement, on the ordered file names, their hashes **and the bytes actually loaded** into the disposable server *(r4)*; if it fails, the run applies the literal M6 at every prefix and reports why.
-- **AC-M6PX-10 (r4).** The 005/006 results are reported PROVISIONAL until condition 5 passes at 007, 008 and 009 in the same run; only then are they reported `PASS (M6-PX)`. A run that stops before 009 never reports `PASS (M6-PX)`.
-- **AC-M6PX-11 (r4; r6 exact sets).** Every negative control reports its expected primary diagnostic, and the secondary diagnostic where §2.4 names one; a control that fails for a different reason does not count. *(r6)* For the scanner fixtures (NC-M6PX-15 to 17c) the reported diagnostic set must **equal** the set §2.4 names. For a measured control, every diagnostic §2.4 names must be reported, and a run that stops on an apply error instead does not count.
+- **AC-M6PX-7.** At 001–004, 007 and 008 the raw set is empty; at 009 and final it is exactly `dpt_guard.principal_id()`. *(r7)* All of these prefixes are asserted in the same run as 005 and 006.
+- **AC-M6PX-8.** The migration custody check of §3.2 passes before any measurement, on the ordered file names, their hashes **and the bytes actually loaded** into the disposable server *(r4)*; if it fails, the run applies the literal M6 at every prefix and reports why. *(r7, S10-M6-03)* The runner does not stop on a custody failure. It records the custody failures, sets the rule to "literal (custody lapse)", measures every prefix, and fails every prefix whose raw set is not empty under the literal rule (`literal-M6:<prefix>:<role> raw not empty`). 005 and 006 can then never pass. Only a prefix set that is not one file per 001–009 is refused as not measurable.
+- **AC-M6PX-10 (r4).** The 005/006 results are reported PROVISIONAL until condition 5 passes at 007, 008 and 009 in the same run; only then are they reported `PASS (M6-PX)`. A run that stops before 009 never reports `PASS (M6-PX)`. *(r7)* When conditions 1 to 4 hold at 005 and 006 but condition 5 fails, the run reports the secondary diagnostic "provisional 005/006 not promoted" and labels 005/006 `PROVISIONAL, not promoted`.
+- **AC-M6PX-11 (r4; r6 exact sets).** Every negative control reports its expected primary diagnostic, and the secondary diagnostic where §2.4 names one; a control that fails for a different reason does not count. *(r6)* For the scanner fixtures (NC-M6PX-15 to 17c) the reported diagnostic set must **equal** the set §2.4 names. For a measured control, every diagnostic §2.4 names must be reported, and a run that stops on an apply error instead does not count. *(r7)* Where §2.4 says "secondary none", the control also lists the diagnostics that must **not** appear, and a control that reports one of them does not count.
 - **AC-M6PX-12 (r5).** The measurement runner fails closed. Specifically:
   - It stops on the first error.
   - It requires exactly one file per prefix 001–009, verifies each Git blob id against §3.2 before loading, and loads only the LF-normalised bytes it hashed.
@@ -104,6 +121,10 @@ Each condition is checked on the disposable measurement (one fresh disposable Po
   - It asserts every expected set, count, identity, edge and hash, and rejects unresolved or forbidden rows.
   - *(r6)* It loads the companion fixture's line list, asserts its 189 lines, their order and its SHA-256 `e2db2f1f…3424` before any measurement, and compares each role's system-access list at 005 and 006 with that line set, reporting missing and extra lines. The run's own probe is never the oracle.
   - It removes its container.
+  - *(r7)* It reports the raw set per prefix and role with its ACL source and asserts that report (condition 4).
+  - *(r7)* It reports M5 table and column-only privileges separately, with their source.
+  - *(r7)* It asserts raw at 001–004 in the same run.
+  - *(r7)* It applies the literal-M6 fallback on a custody failure.
   - A run that does not hold every assertion reports FAIL with the failed assertions listed. A hash or count is never reported as reproduced unless it was compared.
 - **AC-M6PX-9.** Every negative control of §2.4 makes the condition check fail, in its own disposable scratch database, and the clean measurement passes in the same run.
 
@@ -121,24 +142,26 @@ Each control is applied only in a separate disposable scratch database created f
 | NC-M6PX-4 | `GRANT EXECUTE` on one S005 routine to G (explicit ACL) | 005 | conditions 1 and 2: non-default ACL |
 | NC-M6PX-5 | `GRANT USAGE ON SCHEMA dpt_guard` to G | 005 | condition 3: schema USAGE, reachable M6 not empty |
 | NC-M6PX-6 | create a dependent of a non-permitted class (for example a cast or operator using an S005 routine) | 005 | condition 3: dependent class |
-| NC-M6PX-7 | suppress the raw-set listing in the report (comparator-level mutation) | 005 | condition 4: raw reporting missing |
-| NC-M6PX-8 | measure against a migration tree whose 001–008 blob identities differ from §3.2 (copy with one byte changed, scratch only) | all | custody lapse: literal M6 applies, 005/006 fail |
-| NC-M6PX-9 | `GRANT SELECT` on one dependent relation (for example `dpt.access_scopes`) to G; *(r4)* and a separate column-only control: `GRANT SELECT (id)` on one dependent relation to G | 006 | primary `cond3:M5 table privilege` (column-only run: `cond3:M5 column privilege`); no secondary |
+| NC-M6PX-7 | suppress the raw-set listing in the report (comparator-level mutation) *(r7: executed; the runner's raw report is removed at 005 after measurement, before the comparison)* | 005 | condition 4: raw reporting missing *(r7: `cond4:005:<role> raw reporting missing or wrong` for every role)* |
+| NC-M6PX-8 | measure against a migration tree whose 001–008 blob identities differ from §3.2 (copy with one byte changed, scratch only) | all | custody lapse: literal M6 applies, 005/006 fail *(r7: primary `custody:003_provenance.sql blob`; secondary `literal-M6:005:<role> raw not empty` and `literal-M6:006:<role> raw not empty`; forbidden: any condition-1 or condition-3 diagnostic, since the M6-PX rule is not applied)* |
+| NC-M6PX-9 | `GRANT SELECT` on one dependent relation (for example `dpt.access_scopes`) to G; *(r4)* and a separate column-only control: `GRANT SELECT (id)` on one dependent relation to G | 006 | primary `cond3:M5 table privilege` (column-only run: `cond3:M5 column privilege`); no secondary *(r7: each with `source direct`; the other M5 kind is forbidden)* |
 | NC-M6PX-10 | `GRANT USAGE ON SCHEMA dpt` to G, with no relation privilege | 006 | primary `cond3:dependent-schema USAGE`; secondary none (M5 stays empty, isolating the schema rule) |
 | NC-M6PX-11 | create in schema `public` a `SECURITY DEFINER` function owned by the migration owner that calls an S005 routine, leaving its default `PUBLIC` EXECUTE; *(r4)* the body is plpgsql (no `pg_depend` row), so the global M7 check is exercised separately from the dependency class | 005 | primary `cond3:M7 reachable definer public.<name>()`; secondary none. A SQL-standard-body variant adds secondary `cond3:forbidden dependent class pg_proc` |
-| NC-M6PX-12 | `GRANT INSERT` on one dependent relation to `PUBLIC` | 006 | primary `cond3:M5 table privilege` with source `PUBLIC(explicit)`; secondary none |
-| NC-M6PX-13 | (a) create a scratch role with `UPDATE` on one dependent relation and grant G membership in it WITH INHERIT TRUE, SET FALSE; (b) *(r4)* the same role granted WITH INHERIT FALSE, SET TRUE and no direct privilege of G | 006 | (a) primary `cond3:M5 table privilege` via `member:<role>`, secondary `cond3:M2 closure`; (b) primary `cond3:SET-only path <role>`, secondary `cond3:M2 closure` (M5 stays empty: an inherited predicate cannot see it) |
+| NC-M6PX-12 | `GRANT INSERT` on one dependent relation to `PUBLIC` | 006 | primary `cond3:M5 table privilege` with source `PUBLIC(explicit)`; secondary none *(r7: the source is reported; column-only M5 forbidden)* |
+| NC-M6PX-13 | (a) create a scratch role with `UPDATE` on one dependent relation and grant G membership in it WITH INHERIT TRUE, SET FALSE; (b) *(r4)* the same role granted WITH INHERIT FALSE, SET TRUE and no direct privilege of G | 006 | (a) primary `cond3:M5 table privilege` via `member:<role>` *(r7: reported as `source member:nc13`)*, secondary `cond3:M2 closure`; (b) primary `cond3:SET-only path <role>`, secondary `cond3:M2 closure` (M5 stays empty: an inherited predicate cannot see it) |
 | NC-M6PX-14 | create a view over one dependent relation in a schema G can use, grant G `INSERT` on the view, and *(r4)* make it genuinely usable (auto-updatable, owner holds `INSERT` on the base relation) | 006 | primary `cond3:M5 table privilege` on the view; partition-parent and foreign-key-action paths are covered by the same predicate because any such path needs a privilege on some persistent user relation |
 | NC-M6PX-15 | scanner fixture (synthetic text, never a migration file): `GRANT EXECUTE ON FUNCTION dpt_guard.principal_id() TO dpt_runtime;` | fixture | primary `cond2:GRANT naming dpt_guard` (direct statement) |
 | NC-M6PX-16 | scanner fixtures: the same statement with `"dpt_guard"` quoted (exact), with unquoted `DPT_Guard` (folds to `dpt_guard`), and *(r4)* a clean control with quoted `"DPT_Guard"` (case-sensitive, a different schema) | fixture | first two: primary `cond2:GRANT naming dpt_guard`; the quoted mixed-case control must pass the scanner (and is caught, if executed, by condition 1/3 measurement) |
 | NC-M6PX-17 | scanner fixtures: `DO $$ BEGIN EXECUTE format('GRANT USAGE ON SCHEMA %I TO dpt_runtime', 'dpt_guard'); END $$;`, *(r4)* an `EXECUTE 'GR' \|\| 'ANT …'` concatenation, and one unknown dynamic form (`EXECUTE v_sql` with a variable of unknown content) | fixture | *(r5, per §2.5)* the format fixture: primary `cond2:unclassified dynamic form` (a leading `GRANT` is not an F1 class); the concatenation and the variable: primary `cond2:unclassified dynamic SQL` (fail closed before any token test). r4's `cond2:dynamic GRANT` remains the diagnostic for a `GRANT` token inside an otherwise classified F1 literal (NC-M6PX-17b (a)) |
 | NC-M6PX-17b | *(r5)* scanner fixtures: (a) `EXECUTE format('SELECT 1; GRANT USAGE ON SCHEMA dpt_guard TO x')`; (b) `EXECUTE format(f \|\| ' USAGE …')` (non-literal first argument); (c) `ALTER DEFAULT PRIVILEGES IN SCHEMA dpt_guard GRANT EXECUTE ON FUNCTIONS TO x`; (d) `GRANT dpt_runtime TO dpt_catalogue_reader`; (e) `SELECT query_to_xml('GRANT …', true, true, '')`; (f) a routine body in single quotes; (g) a routine in `plpython3u`; (h) `ALTER FUNCTION dpt_guard.principal_id() OWNER TO x`; (i) `SET ROLE dpt_runtime` | fixture | (a) primary `cond2:dynamic literal with several statements`, secondary `cond2:dynamic GRANT`; (b) `cond2:unclassified dynamic SQL`; (c), (h), (i) `cond2:unclassified statement`; (d) `cond2:role membership grant/revoke`; (e) `cond2:SQL-executing builtin`; (f) `cond2:routine body not dollar-quoted`; (g) `cond2:routine language`. *(r6, exact sets)* (a) is {`cond2:dynamic literal with several statements`, `cond2:dynamic GRANT`, `cond2:dynamic form naming dpt_guard`}; (f) is {`cond2:routine body not dollar-quoted`, `cond2:routine body count`}; each other item is the one diagnostic named |
 | NC-M6PX-17c | *(r6)* scanner fixtures: (k) `EXECUTE format('SELECT 1') \|\| '; GRANT USAGE ON SCHEMA dpt_guard TO x'` (trailing concatenation); (l) `EXECUTE format('SELECT 1; %s', v)` with `v` holding a `GRANT`; (m) `EXECUTE format('SELECT %s', v)`; (n) `%1$s`; (o) `%-5s`; (p) `%d`; (q) an unclosed `format(`; (r) the literal of P-2 in a statement other than the pinned one; (s) a clean F1 followed by `INTO` and `USING`; (t) a clean F1 containing `%%` | fixture | (k), (q) {`cond2:unclassified dynamic SQL`}; (l) {`cond2:dynamic literal with several statements`, `cond2:unpinned %s site`}; (m), (n), (o), (r) {`cond2:unpinned %s site`}; (p) {`cond2:dynamic literal format spec`}; (s), (t) none (clean controls) |
-| NC-M6PX-18 | after prefix 007 (custody unchanged), `GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA dpt_guard TO PUBLIC`, as if the 007 revoke were undone | 007 | primary `cond5:raw set not empty at 007`; secondary `provisional 005/006 not promoted` |
-| NC-M6PX-19 | after prefix 008 (custody unchanged), `GRANT EXECUTE` on one 008 routine to `PUBLIC` | 008 | primary `cond5:raw set not empty at 008`; secondary `provisional 005/006 not promoted` |
-| NC-M6PX-20 | after prefix 009 (custody unchanged), `GRANT EXECUTE` on one more `dpt_guard` routine to G | 009 | primary `cond5:extra final routine`; secondary `provisional 005/006 not promoted` |
-| NC-M6PX-20b | *(r4)* after prefix 009 (custody unchanged), `REVOKE EXECUTE ON FUNCTION dpt_guard.principal_id() FROM` G | 009 | primary `cond5:missing required routine principal_id()`; secondary `provisional 005/006 not promoted` |
+| NC-M6PX-18 | after prefix 007 (custody unchanged), `GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA dpt_guard TO PUBLIC`, as if the 007 revoke were undone | 007 | primary `cond5:raw set not empty at 007`; secondary `provisional 005/006 not promoted` *(r7: both asserted)* |
+| NC-M6PX-19 | after prefix 008 (custody unchanged), `GRANT EXECUTE` on one 008 routine to `PUBLIC` | 008 | primary `cond5:raw set not empty at 008`; secondary `provisional 005/006 not promoted` *(r7: both asserted)* |
+| NC-M6PX-20 | after prefix 009 (custody unchanged), `GRANT EXECUTE` on one more `dpt_guard` routine to G | 009 | primary `cond5:extra final routine` *(r7: named, `dpt_guard.is_curator()`)*; secondary `provisional 005/006 not promoted`; *(r7)* `missing` forbidden |
+| NC-M6PX-20b | *(r4)* after prefix 009 (custody unchanged), `REVOKE EXECUTE ON FUNCTION dpt_guard.principal_id() FROM` G | 009 | primary `cond5:missing required routine principal_id()`; secondary `provisional 005/006 not promoted`; *(r7)* `extra` forbidden |
 | NC-M6PX-21 | *(r6)* after prefix 005, `REVOKE SELECT ON pg_catalog.pg_settings FROM PUBLIC`: a system-access change that is equal for every role and prefix | 005 | primary `cond3(b): system access differs from the fixture` at 005 and 006 for every role. r5's runner compared each role with its own 005 probe and would have passed this |
+| NC-M6PX-17d | *(r7, S10-M6-01)* scanner fixtures: (u) a nested direct `GRANT USAGE ON SCHEMA dpt_guard` in a `DO` body; (v) a nested `GRANT EXECUTE ON FUNCTION "dpt_guard".principal_id()` in a plpgsql function; (w) the same inside `IF … THEN`, with `DPT_GUARD` unquoted; (x) a nested `GRANT` in a `LANGUAGE sql` body; (y) a nested membership `GRANT`; (z) `SELECT "query_to_xml"(…)`; (aa) `PERFORM pg_catalog."query_to_xml"(…)` in a body; (ab) a nested `SET ROLE`; (ac) a nested `ALTER DEFAULT PRIVILEGES … GRANT EXECUTE`; (ad) a nested `CALL`; (ae) a nested `CREATE ROLE … IN ROLE`; (af) clean: `RAISE NOTICE` text and a comment containing "grant … dpt_guard"; (ag) clean: the 001 pattern `IF NOT EXISTS … THEN CREATE ROLE x NOLOGIN NOSUPERUSER NOBYPASSRLS` | fixture | exact sets: (u) to (x) {`cond2:GRANT naming dpt_guard`}; (y) {`cond2:role membership grant/revoke`}; (z), (aa) {`cond2:SQL-executing builtin`}; (ab) to (ad) {`cond2:unclassified body statement`}; (ae) {`cond2:nested CREATE ROLE option`}; (af), (ag) none |
+| NC-M6PX-22 | *(r7, S10-M6-02)* after prefix 005, `GRANT REFERENCES (oid) ON pg_catalog.pg_namespace TO PUBLIC`: a column-only system privilege on an already readable relation; variant 22b: `GRANT UPDATE (rolname) ON pg_catalog.pg_authid TO PUBLIC`, on a relation with no default access | 005 | primary `cond3(b): system access differs from the fixture` at 005 and 006 for every role. r6's line had column `SELECT` only and would have passed both (RED run) |
 
 NC-M6PX-15 to 17c run against the scanner alone, on synthetic text. *(r6)* NC-M6PX-2 drops a routine that no later migration references (with its dependent triggers), so that migrations 007 to 009 still load; dropping a routine that 007 grants on stops the run at an apply error, which AC-M6PX-11 does not count. The real migrations are the clean fixture: the scanner must pass them, comments and error-message strings included. NC-M6PX-18 to 20b keep the custody check passing, so a failure is attributable to the comparator and not to custody (finding M6PX-03).
 
@@ -168,6 +191,22 @@ Anything else fails `cond2:unclassified statement`. That covers, for example, `A
 
 **Bodies.** Every `CREATE … FUNCTION` and `DO` body must be one dollar-quoted string in `plpgsql` or `sql`. It is lexed and scanned as code, and a nested dollar string inside it fails. A dollar string outside a body fails.
 
+*(r7, S10-M6-01)* **Body statements.** Every statement of a body, split on `;`, is classified after its plpgsql control prefixes are removed. The prefixes are:
+- `<<label>>`, `DECLARE`, `BEGIN`, `EXCEPTION`, `ELSE`, `LOOP`;
+- `IF`, `ELSIF` or `WHEN` … `THEN`, scanned at parenthesis depth 0 and outside `CASE … END` expressions;
+- `FOR`, `FOREACH` or `WHILE` … `LOOP`;
+- `CASE` … `WHEN` as a statement.
+
+The remainder must be one of the following; anything else fails `cond2:unclassified body statement`:
+- `END [IF|LOOP|CASE|label]`.
+- In the `DECLARE` section, a declaration (a name followed by a type).
+- `SELECT`, `PERFORM`, `INSERT INTO`, `UPDATE`, `DELETE FROM`, `WITH`, `RETURN`, `RAISE`, `EXECUTE`, `NULL`, `CONTINUE`, `EXIT`, `GET DIAGNOSTICS` or `ASSERT`. `EXECUTE` is further limited by the dynamic-SQL rule below.
+- A plpgsql assignment (`target`, optionally followed by `.field` parts and one subscript, then `:= expr`).
+- `GRANT` or `REVOKE`, checked exactly as at top level, so a nested `GRANT` naming `dpt_guard` fails `cond2:GRANT naming dpt_guard`.
+- `CREATE ROLE <name>` with only `NOLOGIN`, `NOSUPERUSER`, `NOBYPASSRLS`, `NOCREATEDB`, `NOCREATEROLE`, `NOREPLICATION`, `INHERIT` or `NOINHERIT`. Any other clause (for example `IN ROLE`, `ROLE`, `ADMIN`, `LOGIN`, `SUPERUSER`, `PASSWORD`) fails `cond2:nested CREATE ROLE option`.
+
+In a body, `EXECUTE` followed by `ON` is the privilege word of a nested `GRANT`/`REVOKE`, not dynamic SQL; that statement is classified by the rule above.
+
 **Dynamic SQL.** Inside a body, every `EXECUTE` must be one of two forms; anything else fails `cond2:unclassified dynamic SQL`:
 - `EXECUTE FUNCTION`/`PROCEDURE`: the static trigger clause.
 - **F1**, `EXECUTE format('<one string literal>' [, args…])`. *(r6)* The parenthesis that opens `format` must have a matching close, and the token after it must be `;`, `INTO`, `USING` or the end of the body; anything else (for example `|| '…'`) fails `cond2:unclassified dynamic SQL`. Every `%` in the literal must start a PostgreSQL format specifier, `%[n$][-][width]` followed by `s`, `I` or `L`, or be `%%`; anything else fails `cond2:dynamic literal format spec`. The literal is lexed with `%I`, `%L` and `%s` replaced by neutral tokens, and it must satisfy all of the following:
@@ -176,7 +215,7 @@ Anything else fails `cond2:unclassified statement`. That covers, for example, `A
   - It contains none of `GRANT REVOKE OWNER ROLE AUTHORIZATION DEFINER PRIVILEGES POLICY DO FUNCTION PROCEDURE LANGUAGE EXTENSION COPY EXECUTE`. The one exception is `EXECUTE FUNCTION` in the two trigger classes.
   - Outside the trigger classes it does not name `dpt_guard`.
 
-**Other executing calls.** `format(…)` outside F1 is an expression (F2). Its text can reach the server only through `EXECUTE`, which F1 limits. A call to a SQL-executing builtin (`query_to_xml*`, `cursor_to_xml*`, `dblink*`, `lo_import`, `lo_export`, `pg_read_file`, `pg_read_binary_file`) fails anywhere.
+**Other executing calls.** `format(…)` outside F1 is an expression (F2). Its text can reach the server only through `EXECUTE`, which F1 limits. A call to a SQL-executing builtin (`query_to_xml*`, `cursor_to_xml*`, `dblink*`, `lo_import`, `lo_export`, `pg_read_file`, `pg_read_binary_file`) fails anywhere. *(r7, S10-M6-01)* This holds whether the name is unquoted or a quoted identifier (compared case-insensitively, which rejects conservatively).
 
 *(r6, replaces r5's "Residual, stated")* **Pinned `%s` sites.** A `%s` argument is inserted without quoting, so the static grammar must bound it. r5 claimed that measured conditions 1 and 3 cover it. That claim was false: a generated `GRANT USAGE ON SCHEMA dpt_guard TO` an unrelated role changes no S005/S006 ACL and no privilege of G or L. r6 therefore admits a `%s` site only if it is one of the four sites below. Each is pinned by the SHA-256 of the canonical token list of its whole top-level statement (which freezes every assignment of the argument variables), of the literal and of the argument tokens, and by its placeholder count. Any other site fails `cond2:unpinned %s site`. A pin with no matching site is stale and fails. A change to a pinned statement needs a new revision of this amendment.
 
@@ -195,7 +234,9 @@ The four statement, literal and argument hashes are kept with the classifier in 
 - **`GRANT` naming `dpt_guard`:** 0 in 001–006, 10 in 007 (after the prefixes), 2 in 009.
 - **Fixtures:** all of NC-M6PX-15 to 17b gave their named primary diagnostic. The quoted mixed-case control passed.
 
-*(r6) Author-run check `m6px-r6-grammar` (non-effective).* Every statement of 001–009 is classified, and every F1 call is complete. The `%s` sites found are exactly P-1 to P-4, five placeholders, and no pin is stale. All 27 fixtures of NC-M6PX-15 to 17c give exactly their named diagnostic sets. A copy of the migrations with one type constant of P-1 changed fails, with `cond2:unpinned %s site` and a stale-pin failure.
+*(r6) Author-run check `m6px-r6-grammar` (non-effective).* Every statement of 001–009 is classified, and every F1 call is complete. The `%s` sites found are exactly P-1 to P-4, five placeholders, and no pin is stale. All 27 fixtures of NC-M6PX-15 to 17c give exactly their named diagnostic sets. A copy of the migrations with one type constant of P-1 changed fails, with `cond2:unpinned %s site` and a stale-pin failure. *(r7 correction: "27 fixtures" was 26 fixtures plus that one pin-mutation control.)*
+
+*(r7) Author-run check `m6px-r7-grammar` (non-effective).* Every statement of 001–009 is classified, including every body statement; per-file statement counts now include body statements (001: 34, 002: 24, 003: 46, 004: 118, 005: 242, 006: 172, 007: 464, 008: 32, 009: 7). The F1 sites, the `%s` sites (exactly P-1 to P-4, five placeholders, none stale) and the `GRANT` naming `dpt_guard` counts (0 in 001–006, 10 in 007, 2 in 009) are unchanged. 39 of 39 fixtures (NC-M6PX-15 to 17d) give exactly their diagnostic sets. The pin-mutation control, now built into the classifier, fails with exactly `cond2:unpinned %s site` at 005 statement 19 and one stale pin. RED: the unchanged r6 classifier misses all 11 new negative fixtures of NC-M6PX-17d (for example it reports nothing for a nested direct `GRANT` naming `dpt_guard` or for a quoted `query_to_xml`), and passes the two clean ones.
 
 The implementation of this classifier, once the amendment is effective, is a test-only change on the IMP-APP-01 branch.
 
@@ -298,7 +339,7 @@ What it unblocks once effective: raw M6 at prefixes 005/006 changes from CONTRAC
 
 ## 6. Delivery route
 
-Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. It now includes the merge of `main` `6c60de3` (commit `b6408ef`). Publication: one docs-only Draft Planning Amendment PR **when the Owner authorizes it** (none is authorized now; `AGENT_CREDENTIAL_REQUIRED`). It is independent of the merged A1-core and of the W-R7 successor, and touches neither's files. Merge order relative to W-R7 is the Owner's choice; neither depends on the other.
+Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. It now includes the merge of `main` `6c60de3` (commit `b6408ef`). Publication: one docs-only Draft Planning Amendment PR **when the Owner authorizes it** (none is authorized now; `AGENT_CREDENTIAL_REQUIRED`). *(r7)* Published as Draft PR #45 under the one-time PUB-S10 exception (r6 records head `bca980a`; publication verified; the exception has expired). r7 continues on the same branch and PR (OD-M6PX-3); pushing r7 needs a fresh bounded authorization. It is independent of the merged A1-core and of the W-R7 successor, and touches neither's files. Merge order relative to W-R7 is the Owner's choice; neither depends on the other.
 
 ## 7. Evidence references (public-safe)
 
@@ -317,6 +358,27 @@ Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created fr
 - *(r6)* Measurement `m6px-r6` (author-run, 2026-12-20, same image and isolation): output SHA-256 `47259d2dfb078fc814facbb797e985945de72f2f7a67c74919d58b436a664f39`, launcher SHA-256 `2b4ad13f5470ce9cbad2f7ceacc197be01eb3a97d19590b5647b7076519b83de`. All assertions held. The system-access lists of the probe, G and L at 005 and 006 equal the fixture's 189 lines.
 - *(r6)* Grammar check `m6px-r6-grammar`: output SHA-256 `b8dd9c2c360ffefceff1ab72200878ba47a0767431182cb02433baabe90f971f`, classifier SHA-256 `ceb04287fac8cf8dad2293495fa3fcb5857687da78e4381b0959f02070db2230`, pin-mutation output SHA-256 `35c7e446a9593580359842aae3cda379acba9b5848e710aee2ace0d489457122`.
 - *(r6)* Negative-control run `m6px-r6-nc` (author-run, disposable, one scratch cluster per control; each control injected into the unchanged r6 launcher): NC-M6PX-1 to 6, 8, 9 (and the column-only 9b), 10 to 14 (13 (a) and (b)), 18 to 20b and the new NC-M6PX-21. 19 of 20 failed with every expected diagnostic. NC-M6PX-2 did not count: its first wrapper dropped `dpt_guard.can_use_asset(uuid,text)`, which 007 grants on, so the run stopped at an apply error. That is fail-closed, but it is the wrong diagnostic under AC-M6PX-11. The corrected wrapper drops `dpt_guard.invalidate_assets()` with its three triggers. Its rerun `m6px-r6-nc-b` failed with `cond1:006` and `cond3:006 dependent count`, as expected. Results SHA-256 `88ad4aa21774c17fb8706c6c5fac9e5a2981042651da3819e3f7f23839816ccf` (first run, wrapper `bfb59dc2…103b`) and `f484b5d28f27c010889c2d6f8ad01ca4dddb242b1ab6927ce0ab09980b083e61` (NC-M6PX-2 rerun, wrapper `9b6af334…cb23`). NC-M6PX-7 (report-level suppression) needs the T11 report and was not run. No container was left.
+- *(r7)* Grammar check `m6px-r7-grammar` (author-run, 2026-12-20, non-effective):
+  - output SHA-256 `39a4855d2ef72ebc49ca0ca68fd1083a0f6586f9b967c6467d50c25ddbfdb1aa`; classifier SHA-256 `d2167e1e5a79eec3cd4b4c238d7540e7868507d96a6ceab89846056e372d7dee`;
+  - all 39 fixtures (NC-M6PX-15 to 17d) give exactly their named diagnostic sets;
+  - the pin-mutation control holds;
+  - every body statement of 001–009 is classified (counts in §2.5).
+- *(r7)* RED for S10-M6-01: the unchanged r6 classifier misses all 11 new NC-M6PX-17d negatives. Output SHA-256 `b379d10ae9eea8e5b45ca02c522735aef390520e3b080a94912d012b047bcb8b`; RED launcher SHA-256 `a8660876450a300ac5b52e2bfa8ef2b2358adb6c3fce293fa34d2ddfe20ada02`.
+- *(r7)* Measurement `m6px-r7` (author-run, 2026-12-20, PostgreSQL 16.16 pinned image `ce811508…`, `--network none`, disposable, container removed):
+  - output SHA-256 `f3c4107b29b72c6067bf555c11e51e3c12249a9ac4c3ca122feaea63633b0be3`; launcher SHA-256 `5a82453fde93e066096360db41ba7a3961818c2a36f9fa25e7a08ca210b95171`;
+  - status `PASS (M6-PX)`, with conditions 1 to 5 in one run: raw empty at 001–004, 007 and 008; exactly `dpt_guard.principal_id()` at 009;
+  - S005 and S006 hashes as in §3; trigger identity `9d1f62fc…`; tuple `b219ad8d…`; dependency hash `f639b737…`;
+  - the system-access lists of the probe, G and L at 005 and 006 equal the fixture's 189 lines (`e2db2f1f…`), now including the column-only INSERT, UPDATE and REFERENCES classes;
+  - 48 persistent user relations, with no M5 privilege.
+- *(r7)* RED for S10-M6-02: the unchanged r6 measurement with NC-M6PX-22 and 22b injected **passes** (rc 0, `ok` true), which shows the gap. Output SHA-256 `1a8e607e5cdb58fe365cf3bee2ca55665b4b1670c6d85f788f9099fc9bdf5339`.
+- *(r7)* Negative-control run `m6px-r7-nc` (author-run, disposable, one scratch cluster per control, each injected into the unchanged r7 measurement):
+  - **23 controls**: NC-M6PX-1 to 14 (9b, 13a, 13b), 18 to 20b, 21, 22 and 22b. The scanner fixtures are counted under the grammar check;
+  - result SHA-256 `376bb57d49bf9ed81e8a6a3d871ddbc80dc467e437cf898f929532427fe0ea14`; runner v1 SHA-256 `5ee8aae9e010ced575f12923353c90977d69bafecc8fb2218b548cc1d37b9f2b`;
+  - 22 of 23 failed with every expected diagnostic and no forbidden one, including NC-M6PX-7 (raw report suppressed, now executed) and NC-M6PX-8 (custody lapse with the literal-M6 fallback diagnostics).
+  - **NC-M6PX-14 did not count in that run.** The measurement did fail with `cond3:006:dpt_catalogue_reader M5 table privilege nc14 source direct`, but the runner's expected literal named `public.nc14`. `regclass` text leaves out the schema of a relation visible on the search path.
+  - Runner v2 (SHA-256 `1618e2dfb9259aad3d506c44ba1d4659f7b1124a85f3593f05bdf310dafafe03`) corrects only that literal and adds the L consequence (`source member:dpt_catalogue_reader`). NC-M6PX-14 rerun `m6px-r7-nc-v2`: passed. Result SHA-256 `7f39ed2f84b1058dc3b004f01a210b3590f01968cc22d6b9d285688c611a1bb3`.
+  - **Total: 23 of 23**, with the v1 failure of NC-M6PX-14 kept.
+  - **Limitation:** relation names in M5 diagnostics are search-path-dependent `regclass` text. The search path is fixed within a run. A successor may schema-qualify them.
 - PostgreSQL privilege model and default ACLs: https://www.postgresql.org/docs/16/ddl-priv.html; role membership (INHERIT and SET options): https://www.postgresql.org/docs/16/role-membership.html
 
 ## 8. Review dispositions (r2 review)
@@ -370,6 +432,13 @@ Raw M6 stays **CONTRACT-OPEN** until an independent review of r5 and the Owner's
 
 None of these decisions is taken here. Recommended order: OD-M6PX-3 (or a bundle), then OD-M6PX-1, then OD-M6PX-2.
 
+**Owner directions of 2026-12-20 (r7; recorded).**
+- **OD-M6PX-1.** The S10 consolidated independent technical review of r6 is recorded as completed, with its limitations: it reviewed r6 at `25fe844` with records `bca980a` and confirmed findings from normative text and retained scripts. Its verdict was ACCEPT-WITH-CHANGES before the planning merge. A successor independent review of r7 at its exact SHA is required.
+- **OD-M6PX-2.** Proceed toward (a), the ordinary Human merge of the docs-only planning amendment, **conditional** on the corrections of S10-M6-01 to S10-M6-03 (this revision) being accepted by that successor review. (b), a migration-history rewrite, is not pursued. Migrations 001–008 stay immutable.
+- **OD-M6PX-3.** The publication of PR #45 (Draft, r6 records `bca980a`, under PUB-S10) is recorded as verified. r7 continues on PR #45; no duplicate PR.
+
+Raw M6 stays **CONTRACT-OPEN** until the amendment is effective; U03-T11 keeps its explicit skip.
+
 ## 12. Review dispositions (r5, S10 round-2 delta review)
 
 Review of r5 at `8f41dd2`. The reviewer was author-commissioned and non-author (OpenAI Codex), read-only and bundle-based, and verified no file, hash or run. This is **not** independent closure. Verdict: **REJECT**. On the r4 findings it judged R4-01 and R4-05 closed, R4-02 and R4-04 partially closed and R4-03 not closed. The new findings below carry the remaining parts.
@@ -382,3 +451,28 @@ Review of r5 at `8f41dd2`. The reviewer was author-commissioned and non-author (
 | R2-04 fixtures pass when the primary code merely appears | LOW | Accepted. Exact diagnostic sets (AC-M6PX-3, AC-M6PX-11). NC-M6PX-17b (a) and (f) corrected to their full sets |
 
 The relaxation is unchanged: only S005/S006, only default `PUBLIC` EXECUTE, only prefixes 005 and 006. Raw M6 stays **CONTRACT-OPEN** until an independent review and the Owner's ordinary Human merge. T46 stays **BLOCKED**, C-PUBLIC-H **BLOCKED** and C-PROV open. Migrations 001–008 are not changed. r6 is not re-reviewed in this session.
+
+## 13. Review dispositions (r6, S10 consolidated independent technical review)
+
+The review of r6 at `25fe844` (records `bca980a`) was Owner-commissioned: a fresh, isolated, non-author Codex AI review. It is held privately; 55,524 bytes, SHA-256 `28dc24b66b97bf48a5ce2020c55226540322ada453d373e7f32e2b61360a7c2e`. Verdict: **ACCEPT-WITH-CHANGES before planning merge**. Raw M6 stays CONTRACT-OPEN and the exception is not effective.
+
+The reviewer ran no fresh disposable PostgreSQL; it reconciled the retained values and confirmed them exactly. It judged R4-01, R4-05 and the Round-2 F1 corrections resolved, M6-3 effectivity closed in design, and R4-02, R4-03 and R4-04 partial, carried by the findings below.
+
+| Finding | Severity | Disposition in r7 (author claim; not independently verified) |
+|---|---|---|
+| S10-M6-01: nested body statements not classified (direct `GRANT`, quoted SQL-executing builtins) | HIGH | Accepted. §2.5 adds body statements: every body statement is classified after its control prefixes are removed, or is rejected. Nested direct `GRANT` uses the same shape check as top-level statements, nested `CREATE ROLE` has a bounded option set, and quoted builtin identifiers are recognized (AC-M6PX-3). NC-M6PX-17d (u) to (ag). RED on r6 (11 of 11 missed); GREEN on r7 (39 of 39) (§7) |
+| S10-M6-02: column-only INSERT, UPDATE and REFERENCES on system relations escaped the fixture | HIGH | Accepted. The system-access line set covers all effective column privilege types, as `+colINSERT`, `+colUPDATE` and `+colREFERENCES` for column-only grants (AC-M6PX-4 and 12; fixture note r7). The fixture's 189 lines are unchanged. NC-M6PX-22 and 22b: RED on r6 (passes), GREEN on r7 (both rejected) (§7) |
+| S10-M6-03: incomplete control diagnostics | MEDIUM | Accepted:<br>• NC-M6PX-7 is executed at comparator level;<br>• NC-M6PX-8 requires the literal-M6 fallback (AC-M6PX-8);<br>• NC-M6PX-9 and 9b separate table and column-only M5;<br>• NC-M6PX-12, 13 and 14 report the privilege source;<br>• NC-M6PX-18 to 20b require the secondary `provisional 005/006 not promoted` (AC-M6PX-10), and NC-M6PX-20 and 20b name the routine and forbid the opposite diagnostic;<br>• raw is asserted at 001–004 in the same run (AC-M6PX-7);<br>• each control has a forbidden list (AC-M6PX-11).<br>Full run: 23 of 23 (§7) |
+
+**Owner directions of 2026-12-20 (recorded in §11):**
+- OD-M6PX-1: the completed review is recorded with its limitations, and a successor review is required.
+- OD-M6PX-2: proceed toward (a), the normal Human merge of the bounded planning exception, on condition that these corrections are verified.
+- OD-M6PX-3: the verified PUB-S10 publication of Draft PR #45 is recorded, and r7 continues there.
+
+**Unchanged:**
+- The relaxation: only S005/S006, only default `PUBLIC` EXECUTE, only prefixes 005 and 006.
+- Migrations 001–008.
+- Raw M6 is **CONTRACT-OPEN** until an independent review of r7 and the Owner's ordinary Human merge.
+- T46 and C-PUBLIC-H stay **BLOCKED**; C-PROV stays open.
+
+r7 has not been independently reviewed.

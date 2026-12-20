@@ -5,7 +5,7 @@ type: planning_amendment_fixture
 status: proposed
 owner: human-owner
 updated: 2026-12-20
-revision: r5
+revision: r7
 tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, fixture, public-safe]
 source_of_truth: "../../README.md"
 ---
@@ -14,12 +14,12 @@ source_of_truth: "../../README.md"
 
 > **PROPOSED, part of [[Post_PR30_U03_Amendment_M6_Prefix_Exception]] r5. Not effective until that amendment is independently reviewed and the Human Owner merges it.** Author-measured on a disposable PostgreSQL 16.16 cluster (run `m6px-r5`, 2026-12-20, pinned image `postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a`, `--network none`). Not independently reproduced.
 
-**Domain.** Every `pg_class` row of kind `r`, `p`, `v`, `m` or `f` in schemas `pg_catalog` and `information_schema` (140 and 69 relations) on which the role holds **any** effective privilege: a table privilege (`has_table_privilege` for each of SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) or column-level SELECT (`has_any_column_privilege`).
+**Domain.** Every `pg_class` row of kind `r`, `p`, `v`, `m` or `f` in schemas `pg_catalog` and `information_schema` (140 and 69 relations) on which the role holds **any** effective privilege: a table privilege (`has_table_privilege` for each of SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER) or column-level SELECT (`has_any_column_privilege`). *(r7, S10-M6-02)* The domain also includes a relation on which the role holds a **column-only** `INSERT`, `UPDATE` or `REFERENCES` privilege (`has_any_column_privilege` true while `has_table_privilege` for that type is false).
 
 **Line format.** `schema.relation|table privileges|column SELECT|PUBLIC ACL`. Fields:
 - The qualified name is built with `quote_ident`.
 - Table privileges are those held, in the order listed above, joined by `,`, or empty.
-- Column SELECT is `colSELECT` or `-`.
+- Column SELECT is `colSELECT` or `-`. *(r7)* It is followed by `+colINSERT`, `+colUPDATE` and `+colREFERENCES`, in that order, for each column-only privilege of that type. PostgreSQL 16.16 grants none of them by default, so no line below carries one, and the 189 lines and their SHA-256 are unchanged from r5 (run `m6px-r7`).
 - PUBLIC ACL is `PUBLIC:` followed by the privilege types granted to `PUBLIC` in the relation's ACL (`aclexplode`, grantee 0), sorted and joined by `,`.
 
 **Hash convention.** The lines are sorted (code-point order) and joined by LF with no trailing LF. The SHA-256 of that text is `e2db2f1f5f1788de05272afaf35bdf3c6ccea683cde29258a7315209b62c3424`. Relations with no privilege at all are omitted.
