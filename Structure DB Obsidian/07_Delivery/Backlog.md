@@ -510,3 +510,33 @@ Supersedes the A1-core row of the 2026-12-14 section for PR state only.
 | Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C, standalone split) | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | `plan/p30-u03-a1-core` | `main` `31fe9ab` | Independent review READY at `d21dcb8`; Draft PR OPEN; `planning_review_ready` receipt recorded locally | Owner verification and merge; records commit awaits publication authorization |
+
+## 2026-12-16 — PR Workstream Index update: A1-core Ready for Review
+
+Supersedes the A1-core row of the 2026-12-15 section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C, standalone split) | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Ready for Review | `plan/p30-u03-a1-core` | `main` `31fe9ab` | Head `aa9ff425971d74750487fb33ebf1e8515dd8519a` (records successor, reviewed `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef`); FINAL_REVIEW_SHA `d21dcb8809c99448b6864014f5799801d72f27e5`; 14 files; MERGEABLE / CLEAN; 0 checks | Human Owner merge; then post-merge reconciliation and the W-R7 amendment rebase |
+
+## 2026-12-16 — PR Workstream Index update: A1-core merged (A1-core S3)
+
+Supersedes the A1-core row of the 2026-12-16 Ready-for-Review section for PR state only. Local branches have no PR.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core | PLAN AMENDMENT (class C) | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) **MERGED** | `plan/p30-u03-a1-core` | merged into `main` at `6c60de3` (2026-12-15T18:57:15Z) | A1-1 / E-SUB-1, A1-3, AT-04-M1 r3, IDX-1 effective | None; post-merge reconciliation below |
+| DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | none | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | one local checkpoint, `LOCAL_ONLY` | Owner publication decision |
+| DPT-PLAN-011 / W-R7 (A1 r4) | PLAN AMENDMENT (class C) | none | `plan/p30-u03-amendment-a1` | `31fe9ab`; rebase needed | PROPOSED; W-R7 BLOCKED (PB-1 to PB-3); no independent review; carries duplicates of the merged items | Planning session: duplicate removal route, review, Owner decisions |
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT (class C) | none | `plan/p30-u03-m6-prefix-exception` | `31fe9ab`; rebase needed | PROPOSED; raw M6 CONTRACT-OPEN; no independent review | Review and Owner publication decision |
+| IMP-APP-01 | IMPLEMENTATION | none | `feat/p30-u03-disposable-principal` | `31fe9ab`; rebase needed | S7 author work; verdict BLOCKED; Scope A integration now possible but not authorized | Independent review; authorized Scope A integration |
+
+Handoff: [[2026-12-16_DPT-PLAN-011_A1_Core_S3_Next_Session_Handoff]].
+
+## 2026-12-16 — PR Workstream Index update: S3 reconciliation published (A1-core S4)
+
+Supersedes the "A1-core S3 reconciliation" row of the preceding section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | head `ebab200`, 10 files, MERGEABLE / CLEAN, 0 checks; S4 records local on top | Owner review (and independent review if required); publication of the S4 records; Owner merge |
