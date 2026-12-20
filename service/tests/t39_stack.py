@@ -742,6 +742,21 @@ elif action == 'lockwaiters':
     with Cluster().admin() as c:
         out['lockwaiters'] = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s AND "
                                        "wait_event_type='Lock'", (arg,)).fetchone()[0]
+elif action == 'lockwait_watch':
+    # S12 (T39 r2): poll inside ONE container, started before the SIGHUP, until a backend of the LOGIN is seen waiting
+    # on a lock (or 8 s pass). A single sample from a fresh container lands after the 1000 ms lock bound has ended.
+    t0, n, samples = time.monotonic(), 0, 0
+    with Cluster().admin() as c:
+        print(json.dumps({"watching": True}), flush=True)
+        while time.monotonic() - t0 < 8.0:
+            samples += 1
+            n = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s AND "
+                          "wait_event_type='Lock'", (arg,)).fetchone()[0]
+            if n >= 1:
+                break
+            time.sleep(0.02)
+    out.update({'lockwaiters': n, 'lockwait_samples': samples,
+                'lockwait_seen_after_ms': round((time.monotonic() - t0) * 1000) if n else None})
 elif action == 'rolcreatedb':
     with Cluster().admin() as c:
         out['rolcreatedb'] = c.execute("SELECT rolcreatedb FROM pg_roles WHERE rolname=%s", (arg,)).fetchone()[0]
@@ -1006,6 +1021,28 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             sh("docker", "kill", "-s", "HUP", svc)
             time.sleep(SETTLE_S)
 
+        def lock_watch_start():
+            # S12 (T39 r2): the lock-wait observer runs from before the SIGHUP (see OPERATOR 'lockwait_watch')
+            name = f"{p}-lockwatch"
+            sh("docker", "run", "-d", "--name", name, "--label", f"dpt.run={runid}", "--network", net, "--user",
+               "0:0", "-e", "DPT_DB_HOST=db", "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "--entrypoint",
+               "python", test_image, "-B", "-c", OPERATOR, "lockwait_watch", login)
+            created.append(("container", name))
+            for _ in range(100):                        # wait until it is connected and polling
+                if '"watching": true' in sh("docker", "logs", name, check=False).stdout:
+                    break
+                time.sleep(0.1)
+            return name
+
+        def lock_watch_result(name):
+            sh("docker", "wait", name, check=False)
+            lines = sh("docker", "logs", name, check=False).stdout.strip().splitlines()
+            sh("docker", "rm", "-f", name, check=False)
+            try:
+                return json.loads(lines[-1])
+            except (IndexError, ValueError):
+                return {"action": "lockwait_watch", "error": "no result"}
+
         def lock_holder(hold_s, tl):
             name = f"{p}-lock"
             sh("docker", "run", "-d", "--name", name, "--label", f"dpt.run={runid}", "--network", net, "--user",
@@ -1115,19 +1152,19 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
                 sh("docker", "unpause", db); tl.append({"db": "unpaused"})
             elif case == "db_t10_lock_timeout":
                 name = lock_holder(6, tl)
+                watch = lock_watch_start()               # S12 (T39 r2): observing from before the reload
                 tl.append({"remount": op("remount", login).get("record_version"), "why": "dpt.users locked"})
                 sh("docker", "kill", "-s", "HUP", svc)
-                time.sleep(0.4)                          # S12: observe the verification actually waiting on the lock
-                tl.append(op("lockwaiters", login))
+                tl.append(lock_watch_result(watch))      # the verification actually waited on the lock
                 time.sleep(SETTLE_S)
                 sh("docker", "wait", name, check=False); sh("docker", "rm", "-f", name, check=False)
                 tl.append({"lock": "released"})
             elif case == "db_t37_bootstrap_frozen_db":
                 name = lock_holder(30, tl)
+                watch = lock_watch_start()               # S12 (T39 r2): observing from before the reload
                 tl.append({"remount": op("remount", login).get("record_version"), "why": "lock wait then freeze"})
                 sh("docker", "kill", "-s", "HUP", svc)
-                time.sleep(0.4)                          # the verification is now waiting on the lock
-                tl.append(op("lockwaiters", login))
+                tl.append(lock_watch_result(watch))      # returns on the first observed lock wait
                 sh("docker", "pause", db); tl.append({"db": "paused during lock wait"})
                 tl.append({"db_paused_observed": paused()})
                 time.sleep(8.0)                          # bootstrap bounds elapse while the server is frozen
