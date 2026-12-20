@@ -273,6 +273,66 @@ SITES: dict = {   # S11: 12 stdlib asyncio pins relocated for CPython 3.14.11 (i
         ('definition', 'no_process_api_callers', 'os.popen; process only when called',
          frozenset([(1032, 'd309dc0ed7b9943c'), (1034, '92118b606cd51011'), (1038, 'd309dc0ed7b9943c'), (1040, 'b16bb7c6709540ba')])),
     ],
+    ('stdlib', 'os.py', 'os_process', '<module>'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os builds its process API from the posix C module by star import at import; creates no process',
+         frozenset([(55, 'e58b1a2653d666ff')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', '_execvpe'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): exec helper selects os.execve/os.execv for the exec*p* wrappers; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(619, '4644e3a982627f44'), (622, '0a5d5c2713c5f0a2')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', '_spawnvef'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): spawn helper forks inside the spawn* wrappers; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(898, 'e0edf3b3dcaa2eba')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'execl'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.execl wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(572, '9a60ec496c4dd674')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'execle'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.execle wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(580, 'de869c66b7ed0431')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'execlp'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.execlp wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(587, 'f3dff92065c2b3d8')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'execlpe'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.execlpe wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(596, '5934e2c6acc7f76e')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnl'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnl wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(975, '5aea845c6517a792')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnle'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnle wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(986, '92247dcfaead6d16')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnlp'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnlp wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(1003, '7eeb1a9f285e3ac3')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnlpe'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnlpe wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(1014, 'e6fc7fe34aa2b913')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnv'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnv wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(926, '85518bf133494b4a')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnve'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnve wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(936, 'ea72e75be1bb4183')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnvp'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnvp wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(948, 'a87f5a29a36132d2')])),
+    ],
+    ('stdlib', 'os.py', 'os_process', 'spawnvpe'): [
+        ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os.spawnvpe wrapper body; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(958, 'e6c07a773365da9a')])),
+    ],
     ('stdlib', 'platform.py', 'subprocess_module', '_Processor.from_subprocess'): [
         ('gated', 'no_platform_spawning_callers', 'platform helpers that spawn; no loaded caller',
          frozenset([(922, '4007e6d2b4b243d5'), (924, 'b44c01abc4cb6d6a'), (928, '49110380096dafc6')])),
