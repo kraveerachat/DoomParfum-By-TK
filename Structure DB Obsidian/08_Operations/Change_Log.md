@@ -1005,3 +1005,12 @@ Author-run evidence: `m6px-r6`, `m6px-r6-grammar` and `m6px-r6-nc`. Raw M6 CONTR
 ## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S10 publication (records only)
 
 Draft PR #45 created 2026-12-19T20:26:57Z (UTC) from `plan/p30-u03-m6-prefix-exception` at `bca980ad59a644ecfe9e2a58c495910d87289df8` (new branch; 11 commits, 11 files, +1,242 / −0). OD-M6PX-3 (publication) is satisfied for this exact SHA only. Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Raw M6 CONTRACT-OPEN; independent review pending; T46 and C-PUBLIC-H BLOCKED.
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX r7 (S11)
+
+Docs and measurement only, local, PROPOSED. r7 `029fad1` addresses S10-M6-01..03:
+- body-statement grammar;
+- column-only system privileges;
+- control diagnostics.
+
+Author-run evidence: grammar 39/39, measurement PASS (M6-PX), controls 23/23. `origin/main` merged as `cc95076`. Raw M6 CONTRACT-OPEN. New: [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r7_Summary]].

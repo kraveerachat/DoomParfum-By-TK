@@ -833,3 +833,38 @@ Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, th
 1. OD-M6PX-1: qualified independent review of r6 at `25fe844` (PR #45).
 2. OD-M6PX-2: Owner merge decision.
 3. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (M6-PX r7, S11): S10 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S11 Integrated Technical Remediation and Integration", §2 and §6. Classification C, continuing Draft PR #45.
+
+**Review:** the S10 consolidated independent technical review of r6 at `25fe844` (held privately; `28dc24b6…7c2e`). Verdict: ACCEPT-WITH-CHANGES before planning merge; findings S10-M6-01 to S10-M6-03.
+
+**Work:**
+- merge of `origin/main` `fdd6c41`: `cc95076`;
+- r7 `029fad108d9fd1b4a7383afa690cea16deec5779`:
+  - body-statement grammar;
+  - column-only system privileges;
+  - control diagnostics, NC7 and the literal-M6 fallback;
+  - Owner directions OD-M6PX-1 to 3 recorded.
+
+**Evidence (author-run, disposable, `--network none`):**
+- grammar 39 of 39;
+- measurement `PASS (M6-PX)`;
+- negative controls 23 of 23 (the NC-14 v1 expectation-literal failure kept);
+- RED against r6 for S10-M6-01 and S10-M6-02.
+
+Details: [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]].
+
+**Unchanged:**
+- migrations 001–008;
+- the relaxation;
+- raw M6 CONTRACT-OPEN;
+- T46 and C-PUBLIC-H BLOCKED.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #45 still at `bca980ad`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S11).
+
+**Next action:**
+1. Independent successor review of r7.
+2. The PUB-S11 decision.
+3. After that review, the OD-M6PX-2 (a) planning merge decision.
