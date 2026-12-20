@@ -1306,6 +1306,31 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-15 | DPT-PLAN-011 / A1-core S2 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Draft | NOT APPLICABLE | receipt (new), sanitized review record (new), S2 report and summary (new), task note, Backlog, Change_Log, Agent_Run_Log, Decision_Log, Agent_Tool_Registry | excerpt and frozen-input hashes equal at `d21dcb8`; `git diff --check` clean; validator 38 diagnostics, 0 secret candidates; PR verified via GitHub (OPEN, Draft, MERGEABLE / CLEAN, 0 check runs) | Published; awaiting Owner review | reviewed head `d21dcb8`; records commit LOCAL_ONLY |
 
+## 2026-12-16 — DPT-PLAN-011 / A1-core S3 (final records publication)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / A1-core S3 | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) Ready for Review | NOT APPLICABLE | none in Git (push of the existing commit only); local uncommitted appends: Change_Log, Agent_Run_Log, Decision_Log, Agent_Tool_Registry, Backlog, task note | records review `fb605d6616ca369aec9ed8cc501e9cb05a12f1e56c373372e0fd26ead69c57ef` (6 045 B, READY FOR RECORDS PUBLICATION) and receipt `c739475ba61368cfd064f77d7943534a8cd086147086093915cab09f56825e66` (5 947 B, FINAL_REVIEW_SHA `d21dcb8809c99448b6864014f5799801d72f27e5`) verified; clean worktree; direct ancestry; 10 records paths, 14 PR paths matching the local diff; `git diff --check` clean; validator 46 diagnostics (38 plus 8 pre-existing `Decision_Log.md` targets); 0 secret-pattern candidates | PUBLISHED (fast-forward); PR #41 OPEN, not Draft, MERGEABLE / CLEAN, 0 checks; NOT MERGED | `aa9ff425971d74750487fb33ebf1e8515dd8519a` |
+
+## 2026-12-16 — DPT-PLAN-011 / A1-core S3 (post-merge reconciliation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / A1-core S3 (post-merge) | Claude Code | [#41](https://github.com/kraveerachat/DoomParfum-By-TK/pull/41) MERGED (`6c60de3`) | NOT APPLICABLE | the six publication-record appends carried byte for byte (diff SHA-256 `a4a8185465a1…`); S3 report, summary and next-session handoff (new); task note, Project_Status, Backlog, Decision_Log, Change_Log, Agent_Run_Log (append) | GitHub merge and parents verified; tree of `6c60de3` equals `aa9ff42`; receipt `c739475b…` and records review `fb605d66…` verified unchanged; normative and frozen files unchanged; `git diff --check` clean; validator and secret scan in the S3 report | RECONCILED LOCALLY; no gate promoted | this checkpoint, `LOCAL_ONLY` (SHA recorded by the next session or the PR) |
+
+## 2026-12-16 — DPT-PLAN-011 / A1-core S4 (publication of the S3 reconciliation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / A1-core S4 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | published: none new (push of the existing `ebab200`); local: S4 report and summary (new), task note, Project_Status, Backlog, Decision_Log, Agent_Tool_Registry, Change_Log, Agent_Run_Log | checkpoint, base and 10-file scope revalidated; validator 57 (2 inherited + 55 pre-existing targets, 0 new), 0 secrets; `git diff --check` clean; receipt `c739475b…` and merged normative files unchanged; identity `kraveerachat` via `gh` | PUBLISHED as Draft PR #42; NOT MERGED | published `ebab200a2ed59581c634d8ea97b545318392b678`; S4 records `LOCAL_ONLY` |
+
+## 2026-12-16 — DPT-PLAN-011 / A1-core S5 (PR #42 review and erratum)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / A1-core S5 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S5 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | PR #42 state read-only; Codex read-only review of an author-assembled bundle (ACCEPT-WITH-CHANGES; not independent human review); `git diff --numstat` for the erratum; record hashes from Git blobs; validator, privacy scan, `git diff --check` | review imported; erratum recorded; gates unchanged | local commit on top of `266b7a8` (`LOCAL_ONLY`) |
+
+## 2026-12-19 — DPT-PLAN-011 / A1-core S6 (independent-review import, Erratum 2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | DPT-PLAN-011 / A1-core S6 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | review identity (size, SHA-256); S3/S5 blob hashes; PR #42 state read-only; validator 57 → 57; privacy scan; `git diff --check` | review imported; Erratum 2 recorded; gates unchanged | local commit on top of `8fbaee1` (`LOCAL_ONLY`) |
+
 ## 2026-12-16 — DPT-PLAN-011 / W-R7 standalone successor (r5 to r8)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
