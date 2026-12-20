@@ -38,9 +38,9 @@ def _driver_case_names() -> set:
 
 class S11_T39_Crosswalk(unittest.TestCase):
     def test_every_phase2_case_is_defined_classified_and_crosswalked(self):
-        defined = _driver_case_names() | set(P2.DB_CASES)
+        defined = _driver_case_names() | set(P2.DB_CASES) | set(P2.BROKER_CASES)   # S12: + broker cases
         self.assertEqual(defined, set(P2.CASE_CLASSES))
-        bound = {c for row in X.CROSSWALK if row[2] == "phase2" for c in row[3]}
+        bound = {c for row in X.CROSSWALK if row[2] in ("phase2", "phase2b") for c in row[3]}
         self.assertEqual(bound, set(P2.CASE_CLASSES))
 
     def test_every_phase1_class_is_crosswalked(self):
@@ -67,12 +67,17 @@ class S11_T39_Crosswalk(unittest.TestCase):
             self.assertFalse(key in rows and key in nd, item)
         for key, (_, reason, ask) in nd.items():
             self.assertTrue(reason and ask.startswith("Owner clarification requested"), key)
-        self.assertEqual(set(nd), {"U03-T10 statement timeout"})
+        # S12 (S11-BE-02): every U03-T10 path is now driven; the one remaining NOT_DRIVEN item is the r5 boundary
+        self.assertEqual(set(nd), {"U03-T42 r5 refresh result at D_r - 1 ms, at D_r and after D_r"})
 
     def test_every_phase2_row_asserts_status_cookie_envelope_and_logs(self):
         for row in X.CROSSWALK:
             if row[2] == "phase2":
                 self.assertLessEqual(set(X.P2_ASSERTS), set(row[4]), row[0])
+            if row[2] == "phase2b":                                    # S12: broker cases assert the mechanism
+                self.assertEqual(set(X.B_ASSERTS), set(row[4]), row[0])
+            if row[2] == "phase2" and set(row[3]) <= set(P2.DB_CASES):
+                self.assertLessEqual(set(X.DB_PREDICATES), set(row[4]), row[0])
 
     def test_timing_bounded_rows_match_driver_bounds(self):
         for mode, kind in {k[3:]: v for k, v in ((("bc_" + m), b) for m, b in

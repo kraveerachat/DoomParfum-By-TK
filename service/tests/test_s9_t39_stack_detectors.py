@@ -67,7 +67,9 @@ class T39StackDetectors(unittest.TestCase):
         self.assertIn("POSITIVE", classes)
         # S11 (S10-BE-03): 19 S9/S10 cases kept + 10 U03-T42 back-channel cases + 4 operator-driven T10/T17
         # database cases (changed expectation, documented; the full crosswalk is test_s11_t39_crosswalk).
-        self.assertEqual(len(CASE_CLASSES), 33)
+        # S12 (S11-BE-02): + 1 refresh-waiter case + 3 in-stack broker cases (the S11 db_t10_cancel_ack_timeout is
+        # renamed db_t37_bootstrap_frozen_db, same count) = 37 (changed expectation, documented).
+        self.assertEqual(len(CASE_CLASSES), 37)
 
 
 if __name__ == "__main__":

@@ -90,7 +90,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from service.tests.support.oidc_issuer import DROP, SyntheticIssuer, SyntheticKey, _sync
 iss = SyntheticIssuer()
 published = iss.signing
-st = {"mode": "ok", "issued": [], "token_requests": 0, "fillers": []}
+st = {"mode": "ok", "issued": [], "token_requests": 0, "certs_requests": 0, "fillers": []}
 lock = threading.Lock()
 DISC = '/realms/dpt/.well-known/openid-configuration'
 CERTS = '/realms/dpt/protocol/openid-connect/certs'
@@ -123,6 +123,16 @@ class H(BaseHTTPRequestHandler):
         if self.path == DISC:
             return self._send(200, 'application/json', iss.discovery())
         if self.path == CERTS:
+            if self.faults:                               # S12 (S11-BE-02): service-side key-set fetches counted
+                with lock:
+                    st['certs_requests'] += 1
+                    mode = st['mode']
+                if mode == 'certs_hang':                  # a VALID key set posted only after D_r (late result)
+                    time.sleep(HOLD_S)
+                    try:
+                        return self._send(200, 'application/json', iss.keyset())
+                    except OSError:
+                        return                            # the client gave up at D_r: nothing to answer
             return self._send(200, 'application/json', iss.keyset())
         if self.path == '/t39/issued' and not self.faults:
             with lock:
@@ -145,6 +155,10 @@ class H(BaseHTTPRequestHandler):
                 code, state = iss.authorize(a['location'], subject=a.get('subject', 't39-synthetic-sub'),
                                             claims=claims, header=a.get('header') or {})
             return self._send(200, 'application/json', json.dumps({"code": code, "state": state}).encode())
+        if self.path == '/t39/counts' and not self.faults:
+            with lock:
+                return self._send(200, 'application/json', json.dumps(
+                    {"certs_requests": st["certs_requests"], "token_requests": st["token_requests"]}).encode())
         if self.path == '/t39/mode' and not self.faults:
             mode = json.loads(body)['mode']
             set_mode(mode)
@@ -330,12 +344,9 @@ def callback(txn, code, state, session=None, error=False, iss=ISS):
     s, hdrs, body = http('GET', '/v1/auth/callback?' + urllib.parse.urlencode(q), {'Cookie': c})
     return s, hdrs, body
 
-def fail_cb(label, *a, bound=None, **k):
-    t0 = time.monotonic()
-    s, hdrs, body = callback(*a, **k)
-    el = round(time.monotonic() - t0, 3)
-    TIMING.append([label, el])
-    COUNT['failures'] += 1
+def envelope(label, s, hdrs, body):
+    # S12 (S11-BE-02): the full fixed failure result of EVERY failed callback response: status, no Set-Cookie, the
+    # closed post30.error.v1 envelope and a present request_ref (collected as a secret for the log oracle).
     check(label, s, 401)
     check(label + ':no_set_cookie', [v for kk, v in hdrs if kk == 'set-cookie'], [])
     try:
@@ -345,8 +356,18 @@ def fail_cb(label, *a, bound=None, **k):
     check(label + ':fixed_body', [sorted(env), env.get('schema'), env.get('code'), env.get('message')],
           [['code', 'message', 'request_ref', 'schema'], 'post30.error.v1', 'authentication_required',
            'Authentication required'])
-    if env.get('request_ref'):
-        SECRETS.append(env['request_ref'])     # never logged: searched for in the service's output like a secret
+    ref = env.get('request_ref')
+    check(label + ':request_ref_present', isinstance(ref, str) and len(ref) > 0, True)
+    if ref:
+        SECRETS.append(ref)                    # never logged: searched for in the service's output like a secret
+
+def fail_cb(label, *a, bound=None, **k):
+    t0 = time.monotonic()
+    s, hdrs, body = callback(*a, **k)
+    el = round(time.monotonic() - t0, 3)
+    TIMING.append([label, el])
+    COUNT['failures'] += 1
+    envelope(label, s, hdrs, body)
     if bound == 'slow':
         check(label + ':ends_at_D', SLOW_MIN <= el <= SLOW_MAX, True)
     elif bound == 'fast':
@@ -447,11 +468,47 @@ def _slots_busy():
         (s, hdrs, body), el = res[i]
         COUNT['failures'] += 1
         TIMING.append(['T42_slot_holder_%d' % i, el])
-        check('T42_slot_holder_%d' % i, s, 401)
-        check('T42_slot_holder_%d:no_set_cookie' % i, [v for k, v in hdrs if k == 'set-cookie'], [])
+        envelope('T42_slot_holder_%d' % i, s, hdrs, body)     # S12: full envelope + request_ref for the holders too
         check('T42_slot_holder_%d:ends_at_D' % i, SLOW_MIN <= el <= SLOW_MAX, True)
     control()                                          # slots were released: a sign-in succeeds again
 CASES['bc_both_slots_busy'] = _slots_busy
+
+def _refresh_waiters():
+    # S12 (S11-BE-02; U03 r7 BC-7, U03-T42 r5 waiter cases): two callbacks whose ID tokens name an unpublished kid
+    # trigger ONE cache-owned key-set refresh (single flight); the issuer's service-facing key-set endpoint answers
+    # only after D_r. Both waiters end at their own deadline with the fixed failure; the late valid key set is
+    # discarded; exactly one fetch reached the issuer; afterwards a normal sign-in succeeds (cache still usable).
+    txs = []
+    for _ in range(2):
+        loc, txn, _ = start()
+        code, state = authorize(loc, header={'kid': 'k-unpublished-waiters'})
+        txs.append((txn, code, state))
+    before = idp('/t39/counts', {})['certs_requests']
+    mode('certs_hang')
+    res = {}
+    def wait_cb(i):
+        t0 = time.monotonic()
+        r = callback(*txs[i])
+        res[i] = (r, round(time.monotonic() - t0, 3))
+    th = [threading.Thread(target=wait_cb, args=(i,)) for i in (0, 1)]
+    try:
+        th[0].start()
+        time.sleep(0.2)                                # the second waiter joins the in-flight refresh
+        th[1].start()
+        for t in th:
+            t.join()
+    finally:
+        mode('ok')
+    after = idp('/t39/counts', {})['certs_requests']
+    check('T42_refresh_single_flight_fetches', after - before, 1)
+    for i in (0, 1):
+        (s, hdrs, body), el = res[i]
+        COUNT['failures'] += 1
+        TIMING.append(['T42_refresh_waiter_%d' % i, el])
+        envelope('T42_refresh_waiter_%d' % i, s, hdrs, body)
+        check('T42_refresh_waiter_%d:ends_at_D' % i, SLOW_MIN <= el <= SLOW_MAX, True)
+    control()                                          # the discarded late result left the cache usable
+CASES['bc_refresh_waiters'] = _refresh_waiters
 
 # S11 (S10-BE-03): halves of the operator-driven database cases (T10, T17); the host performs the database fault,
 # the mount change and the SIGHUP reload between them. Not listed as cases of their own.
@@ -577,14 +634,91 @@ CASE_CLASSES = {
     "bc_wrong_ca": ("U03-T42 back channel: wrong certificate (unpinned CA)", 2, 1),
     "bc_wrong_host": ("U03-T42 back channel: wrong certificate (host name)", 2, 1),
     "bc_both_slots_busy": ("U03-T42 back channel: both worker slots busy", 4, 3),
+    # S12 (S11-BE-02): waiters of one cache-owned refresh whose result arrives after D_r
+    "bc_refresh_waiters": ("U03-T42 r5 refresh waiters: single flight, late result discarded", 3, 2),
     # S11 (S10-BE-03): operator-driven database cases on the running container (bootstrap verification at reload)
     "db_t17_admission_attribute": ("U03-T17 admission check failure (attribute change)", 2, 1),
     "db_t10_acquisition_timeout": ("U03-T10 acquisition > 500 ms", 2, 1),
     "db_t10_lock_timeout": ("U03-T10 lock timeout", 2, 1),
-    "db_t10_cancel_ack_timeout": ("U03-T10 cancellation acknowledgement > 1000 ms", 2, 1),
+    # S12 (S11-BE-02): S11 labelled this case "cancellation acknowledgement > 1000 ms", but the runtime reaches the
+    # database only through bootstrap verification, which has no request deadline and never calls Broker.cancel. It
+    # is kept under its true class; the cancellation branch is driven by rb_t10_cancel_ack_unacknowledged below.
+    "db_t37_bootstrap_frozen_db": ("U03-T37/T10 bootstrap verification meets a lock wait, then a frozen server", 2, 1),
+    # S12 (S11-BE-02): the broker's request path (Runtime.broker.run with a request deadline D) driven in the stack:
+    # the same Runtime object main() uses, the service's own configuration and activation mounts, the provisioned
+    # LOGIN over verify-full TLS to the stack's PostgreSQL. No HTTP request (no start or failure budget consumed).
+    "rb_t10_statement_timeout": ("U03-T10 statement timeout (in-flight operation, stack database)", 0, 0),
+    "rb_t10_lock_timeout": ("U03-T10 lock timeout (in-flight operation, stack database)", 0, 0),
+    "rb_t10_cancel_ack_unacknowledged": ("U03-T10 cancellation acknowledgement > 1000 ms (server frozen in flight)",
+                                         0, 0),
 }
 DB_CASES = ("db_t17_admission_attribute", "db_t10_acquisition_timeout", "db_t10_lock_timeout",
-            "db_t10_cancel_ack_timeout")
+            "db_t37_bootstrap_frozen_db")
+BROKER_CASES = ("rb_t10_statement_timeout", "rb_t10_lock_timeout", "rb_t10_cancel_ack_unacknowledged")
+# S12: a case that needs a minimum gap after another (the unknown-kid refresh interval of PV-24 (d) is 60 s).
+MIN_GAP_AFTER = {"bc_refresh_waiters": ("m_unknown_kid", 62.0)}
+
+# S12 (S11-BE-02): the in-stack broker driver. Runs in the test image as the service user with the service's own
+# configuration and activation mounts; prints {"phase": "op_started"} when the operation has begun and
+# {"phase": "returned"} when run() returned, then one result line. It never prints the LOGIN or any secret.
+BROKER = r"""
+import asyncio, json, sys, time
+sys.path.insert(0, '/app')
+from service.app import Runtime
+from service.config import load_config_file
+from service.principal import broker as B
+from service.principal.errors import SafeError
+case = sys.argv[1]
+out = {"case": case}
+async def main():
+    cfg = load_config_file()
+    rt = Runtime(cfg)
+    login = cfg.logins[0]
+    out["verified"] = await rt.verify(login)
+    snap = rt.managers[login].verified
+    b = rt.broker
+    seen = {}
+    async def op(conn):
+        seen["started_ms"] = B._now_ms()
+        print(json.dumps({"phase": "op_started"}), flush=True)
+        try:
+            if case == "rb_t10_statement_timeout":
+                await conn.execute("SELECT pg_catalog.pg_sleep(10)")
+            elif case == "rb_t10_lock_timeout":
+                await conn.execute("SELECT pg_catalog.pg_advisory_lock(7300339)")
+            else:
+                await conn.execute("SELECT pg_catalog.pg_sleep(30)")
+        except BaseException as e:
+            seen["ended_ms"] = B._now_ms()
+            seen["exc"] = type(e).__name__
+            seen["sqlstate"] = getattr(e, "sqlstate", None)
+            raise
+        seen["ended_ms"] = B._now_ms()
+        return "unexpected result"
+    t0 = B._now_ms()
+    d = t0 + (4000 if case == "rb_t10_cancel_ack_unacknowledged" else 5000)
+    try:
+        await b.run(snap, op, deadline_ms=d)
+        out["result"] = "returned_a_result"
+    except SafeError as e:
+        out["result"] = "SafeError:" + e.code
+    t1 = B._now_ms()
+    lease = b.leases[-1] if b.leases else None
+    out.update({"elapsed_ms": t1 - t0, "after_deadline_ms": t1 - d, "op_started": "started_ms" in seen,
+                "op_elapsed_ms": (seen["ended_ms"] - seen["started_ms"]) if "ended_ms" in seen else None,
+                "op_exc": seen.get("exc"), "sqlstate": seen.get("sqlstate"),
+                "statement_timeout_ms": b.last_statement_timeout_ms, "cancel_ack_ms": b.cancel_ack_ms,
+                "lease_states": lease.states if lease else [], "cancel_outcome": lease.cancel_outcome if lease else None,
+                "quarantined_at_return": b.cleanup_pending(), "unproven_at_return": b.unproven_connections()})
+    print(json.dumps({"phase": "returned"}), flush=True)
+    t2 = time.monotonic()
+    while b.unproven_connections() and time.monotonic() - t2 < 40:
+        await asyncio.sleep(0.25)
+    out["unproven_final"] = b.unproven_connections()
+    out["release_wait_s"] = round(time.monotonic() - t2, 2)
+asyncio.run(main())
+print(json.dumps(out), flush=True)
+"""
 
 # S11 (S10-BE-03): the operator's actions on the disposable stack (test image, root, internal network only): role
 # attribute change, held table lock, backend count of the LOGIN, and a rewrite of the activation mount with the same
@@ -604,6 +738,20 @@ if action in ('createdb', 'nocreatedb'):
 elif action == 'backends':
     with Cluster().admin() as c:
         out['backends'] = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s", (arg,)).fetchone()[0]
+elif action == 'lockwaiters':
+    with Cluster().admin() as c:
+        out['lockwaiters'] = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s AND "
+                                       "wait_event_type='Lock'", (arg,)).fetchone()[0]
+elif action == 'rolcreatedb':
+    with Cluster().admin() as c:
+        out['rolcreatedb'] = c.execute("SELECT rolcreatedb FROM pg_roles WHERE rolname=%s", (arg,)).fetchone()[0]
+elif action == 'advlock':
+    with Cluster().admin() as c:
+        c.execute('SELECT pg_advisory_lock(7300339)')
+        print(json.dumps({"locked": True}), flush=True)
+        time.sleep(float(arg))
+        c.execute('SELECT pg_advisory_unlock(7300339)')
+    out['released'] = True
 elif action == 'lock':
     with Cluster().admin() as c:
         with c.transaction():
@@ -642,6 +790,78 @@ def case_findings(window: str, secrets: list) -> dict:
         "non_dg1": [ln[:80] for ln in new_lines if not dg1_closed(ln)],
         "non_periodic": [ln[:80] for ln in new_lines if dg1_closed(ln) and json.loads(ln)["diag"] not in DG1_PERIODIC],
     }
+
+
+def _step(label, got, want) -> list:
+    return [label, got, want, got == want]
+
+
+def operator_predicates(case: str, tl: list) -> list:
+    """S12 (S11-BE-02): explicit precondition / activation / drain predicates of an operator-driven database case,
+    as step rows [label, got, want, ok] that join the per-case steps (so they decide the case and the aggregate).
+    Pure; unit-tested with a failed operator step, a lock that was never held and a backend that did not drain."""
+    steps = []
+    for i, e in enumerate(tl):
+        if isinstance(e, dict) and "error" in e:
+            steps.append(_step(f"operator[{i}]:{e.get('action', '?')}:no_error", e.get("error"), None))
+    remounts = [e for e in tl if isinstance(e, dict) and "remount" in e]
+    steps.append(_step("activation:remount_issued", len(remounts) >= 1, True))
+    for i, e in enumerate(remounts):
+        steps.append(_step(f"activation:remount[{i}]_applied", isinstance(e.get("remount"), int), True))
+    if case in ("db_t10_lock_timeout", "db_t37_bootstrap_frozen_db"):
+        steps.append(_step("precondition:lock_held", {"lock": "held"} in tl, True))
+        waits = [e.get("lockwaiters") for e in tl if isinstance(e, dict) and "lockwaiters" in e]
+        steps.append(_step("activation:verification_waited_on_lock",
+                           bool(waits) and isinstance(waits[0], int) and max(waits) >= 1, True))
+    if case in ("db_t10_acquisition_timeout", "db_t37_bootstrap_frozen_db"):
+        steps.append(_step("precondition:db_paused_observed",
+                           any(isinstance(e, dict) and e.get("db_paused_observed") is True for e in tl), True))
+    if case == "db_t17_admission_attribute":
+        flags = [e.get("rolcreatedb") for e in tl if isinstance(e, dict) and "rolcreatedb" in e]
+        steps.append(_step("precondition:attribute_set_at_reload", flags[:1], [True]))
+        steps.append(_step("precondition:attribute_restored", flags[1:2], [False]))
+    drained = [e.get("backends_after_fault") for e in tl if isinstance(e, dict) and "backends_after_fault" in e]
+    steps.append(_step("drain:backends_after_fault", drained, [0]))
+    return steps
+
+
+def broker_predicates(case: str, obs: dict, host: dict) -> list:
+    """S12 (S11-BE-02): the intended failure MECHANISM of an in-stack broker case, not only its result: the bootstrap
+    verification precondition, the operation began, the exact server error class or cancellation outcome, the lease's
+    observed transitions, the timing relative to the bound that should end it, the proven release of the slot and
+    the drained backends. Pure; unit-tested with a deliberately unsuccessful stub operation."""
+    st = obs.get("lease_states") or []
+    steps = [_step("precondition:bootstrap_verified", obs.get("verified"), True),
+             _step("activation:operation_started", obs.get("op_started"), True),
+             _step("response:fixed_failure", obs.get("result"), "SafeError:temporarily_unavailable"),
+             _step("release:slot_proven_released", obs.get("unproven_final"), 0),
+             _step("drain:backends_after_case", host.get("backends_after_case"), 0),
+             _step("custody:no_secret_in_driver_output", host.get("driver_output_hits"), 0)]
+    op_ms = obs.get("op_elapsed_ms")
+    if case == "rb_t10_statement_timeout":
+        steps += [_step("fault:sqlstate", obs.get("sqlstate"), "57014"),
+                  _step("fault:statement_timeout_ms", obs.get("statement_timeout_ms"), 3000),
+                  _step("fault:ended_by_statement_bound", op_ms is not None and 2900 <= op_ms <= 3600, True),
+                  _step("lease:states", st, ["OPEN", "CLOSED"]),
+                  _step("lease:no_cancel", obs.get("cancel_outcome"), None)]
+    elif case == "rb_t10_lock_timeout":
+        steps += [_step("precondition:lock_held", host.get("lock_held"), True),
+                  _step("fault:sqlstate", obs.get("sqlstate"), "55P03"),
+                  _step("fault:ended_by_lock_bound", op_ms is not None and 900 <= op_ms <= 1600, True),
+                  _step("lease:states", st, ["OPEN", "CLOSED"]),
+                  _step("lease:no_cancel", obs.get("cancel_outcome"), None)]
+    elif case == "rb_t10_cancel_ack_unacknowledged":
+        ack = obs.get("cancel_ack_ms") or 0
+        after = obs.get("after_deadline_ms")
+        steps += [_step("precondition:db_paused_in_flight", host.get("db_paused_observed"), True),
+                  _step("fault:cancel_outcome", obs.get("cancel_outcome"), "unacknowledged"),
+                  _step("lease:cancel_requested_then_discarded", st, ["OPEN", "CANCEL_REQUESTED", "DISCARDED"]),
+                  _step("lease:never_acked", "CANCEL_ACKED" in st, False),
+                  _step("fault:returned_after_ack_bound",
+                        after is not None and ack > 0 and ack - 50 <= after <= 2 * ack + 1500, True)]
+    else:
+        steps.append(_step("case:known", case, None))
+    return steps
 
 
 def case_failed(f: dict) -> bool:
@@ -764,7 +984,8 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         names = json.loads(sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c", DRIVER
                               ).stdout.strip().splitlines()[-1])
         rec["case_list"] = names
-        order = ["boot_sign_in"] + [n for n in names if n != "boot_sign_in"] + list(DB_CASES)
+        order = ["boot_sign_in"] + [n for n in names if n != "boot_sign_in"] + list(DB_CASES) + list(BROKER_CASES)
+        finished_at = {}
         operator = ("docker", "run", "--rm", "--network", net, "--user", "0:0", "-e", "DPT_DB_HOST=db",
                     "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "-v", f"{v_act}:/act", "--entrypoint", "python")
 
@@ -799,6 +1020,73 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             tl.append({"lock": "NOT HELD"})
             return name
 
+        def paused():
+            return sh("docker", "inspect", "--format", "{{.State.Paused}}", db, check=False).stdout.strip() == "true"
+
+        def broker_case(case):
+            # S12 (S11-BE-02): Runtime.broker.run in the stack (see BROKER); the host injects the fault in flight.
+            tl, host = [], {}
+            holder = None
+            if case == "rb_t10_lock_timeout":
+                holder = f"{p}-advlock"
+                sh("docker", "run", "-d", "--name", holder, "--label", f"dpt.run={runid}", "--network", net, "--user",
+                   "0:0", "-e", "DPT_DB_HOST=db", "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "--entrypoint",
+                   "python", test_image, "-B", "-c", OPERATOR, "advlock", "8")
+                created.append(("container", holder))
+                host["lock_held"] = False
+                for _ in range(100):
+                    if '"locked"' in sh("docker", "logs", holder, check=False).stdout:
+                        host["lock_held"] = True
+                        break
+                    time.sleep(0.1)
+            name = f"{p}-broker-{case}"
+            sh("docker", "run", "-d", "--name", name, "--label", f"dpt.run={runid}", "--network", net,
+               "--user", "10001:10001", "-v", f"{v_cfg}:/run/dpt/config:ro", "-v", f"{v_act}:/run/dpt/activation:ro",
+               "--entrypoint", "python", test_image, "-B", "-c", BROKER, case)
+            created.append(("container", name))
+
+            def logs():
+                return sh("docker", "logs", name, check=False)
+            for _ in range(300):
+                if '"op_started"' in logs().stdout:
+                    tl.append({"op": "started"})
+                    break
+                time.sleep(0.05)
+            if case == "rb_t10_cancel_ack_unacknowledged":
+                time.sleep(1.0)                          # before the 3000 ms statement bound can fire
+                sh("docker", "pause", db); tl.append({"db": "paused in flight"})
+                host["db_paused_observed"] = paused()
+                for _ in range(400):
+                    if '"returned"' in logs().stdout:
+                        break
+                    time.sleep(0.05)
+                time.sleep(1.0)
+                sh("docker", "unpause", db); tl.append({"db": "unpaused"})
+            sh("docker", "wait", name, check=False)
+            out = logs()
+            sh("docker", "rm", "-f", name, check=False)
+            if holder:
+                sh("docker", "wait", holder, check=False); sh("docker", "rm", "-f", holder, check=False)
+            lines = [ln for ln in out.stdout.strip().splitlines() if ln.strip()]
+            try:
+                obs = json.loads(lines[-1]) if lines else {}
+            except ValueError:
+                obs = {}
+            host["driver_output_hits"] = (sum(1 for n in NEEDLES if n in out.stdout + out.stderr)
+                                          + int(login in out.stdout + out.stderr))
+            host["driver_stderr_tail"] = out.stderr[-300:] if obs.get("case") != case else ""
+            t0, n = time.monotonic(), None
+            while time.monotonic() - t0 < 15.0:
+                n = op("backends", login).get("backends")
+                if n == 0:
+                    break
+                time.sleep(0.5)
+            host["backends_after_case"] = n
+            steps = broker_predicates(case, obs, host)
+            return {"case": case, "steps": steps, "secrets": [login], "count": {"starts": 0, "failures": 0},
+                    "timing": [[case, obs.get("elapsed_ms")]], "operator": tl, "broker_observation": obs,
+                    "broker_host": host, "error": None if obs.get("case") == case else "broker driver: no result"}
+
         def backends_drained(tl, wait_s=15.0):
             # T10/T17 "connection discarded": no backend of the LOGIN lingers once the fault is gone
             t0, n = time.monotonic(), None
@@ -816,24 +1104,33 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             tl, extra = [], []
             if case == "db_t17_admission_attribute":
                 tl.append(op("createdb", login))
+                tl.append(op("rolcreatedb", login))      # S12: the attribute really is set when the reload runs
                 reload_now(tl, "attribute changed")
                 tl.append(op("nocreatedb", login))       # restored BEFORE the probe: the stop must still hold
+                tl.append(op("rolcreatedb", login))
             elif case == "db_t10_acquisition_timeout":
                 sh("docker", "pause", db); tl.append({"db": "paused"})
+                tl.append({"db_paused_observed": paused()})
                 reload_now(tl, "database paused")
                 sh("docker", "unpause", db); tl.append({"db": "unpaused"})
             elif case == "db_t10_lock_timeout":
                 name = lock_holder(6, tl)
-                reload_now(tl, "dpt.users locked")
+                tl.append({"remount": op("remount", login).get("record_version"), "why": "dpt.users locked"})
+                sh("docker", "kill", "-s", "HUP", svc)
+                time.sleep(0.4)                          # S12: observe the verification actually waiting on the lock
+                tl.append(op("lockwaiters", login))
+                time.sleep(SETTLE_S)
                 sh("docker", "wait", name, check=False); sh("docker", "rm", "-f", name, check=False)
                 tl.append({"lock": "released"})
-            elif case == "db_t10_cancel_ack_timeout":
+            elif case == "db_t37_bootstrap_frozen_db":
                 name = lock_holder(30, tl)
                 tl.append({"remount": op("remount", login).get("record_version"), "why": "lock wait then freeze"})
                 sh("docker", "kill", "-s", "HUP", svc)
-                time.sleep(0.5)                          # the verification is now waiting on the lock
+                time.sleep(0.4)                          # the verification is now waiting on the lock
+                tl.append(op("lockwaiters", login))
                 sh("docker", "pause", db); tl.append({"db": "paused during lock wait"})
-                time.sleep(8.0)                          # request deadline and the 1000 ms cancel ack elapse frozen
+                tl.append({"db_paused_observed": paused()})
+                time.sleep(8.0)                          # bootstrap bounds elapse while the server is frozen
                 sh("docker", "unpause", db); tl.append({"db": "unpaused"})
                 sh("docker", "rm", "-f", name, check=False); tl.append({"lock": "holder removed"})
             backends_drained(tl)
@@ -841,7 +1138,9 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             reload_now(tl, "fault removed, record rewritten")
             r2 = drive("db_restored")
             extra.append(login)                          # the LOGIN must never reach the service's output either
-            return {"case": case, "steps": r1["steps"] + r2["steps"], "secrets": r1["secrets"] + r2["secrets"] + extra,
+            preds = operator_predicates(case, tl)        # S12 (S11-BE-02): explicit, and they decide the case
+            return {"case": case, "steps": preds + r1["steps"] + r2["steps"],
+                    "secrets": r1["secrets"] + r2["secrets"] + extra,
                     "count": {k: r1["count"][k] + r2["count"][k] for k in ("starts", "failures")},
                     "timing": r1.get("timing", []) + r2.get("timing", []), "operator": tl,
                     "error": r1["error"] or r2["error"]}
@@ -855,6 +1154,11 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         starts, fails = [], []
         for name in order:
             cls, need_s, need_f = CASE_CLASSES.get(name, ("UNMAPPED", 9, 4))
+            gap = MIN_GAP_AFTER.get(name)
+            if gap and gap[0] in finished_at:                   # S12: PV-24 (d) unknown-kid interval respected
+                wait = gap[1] - (time.monotonic() - finished_at[gap[0]])
+                if wait > 0:
+                    time.sleep(wait)
             while True:                                         # pacing under the frozen rolling-60 s limits
                 now = time.monotonic()
                 starts = [t for t in starts if now - t < WINDOW + 2]
@@ -863,8 +1167,10 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
                     break
                 time.sleep(1.0)
             rec["pacing"].append({"case": name, "starts_in_window": len(starts), "failures_in_window": len(fails)})
-            res = db_case(name) if name in DB_CASES else drive(name)
-            t1 = time.monotonic()        # stamp AFTER the case: every request it made happened at or before t1, so
+            res = (db_case(name) if name in DB_CASES else broker_case(name) if name in BROKER_CASES
+                   else drive(name))
+            t1 = time.monotonic()
+            finished_at[name] = t1        # stamp AFTER the case: every request it made happened at or before t1, so
             starts += [t1] * res["count"]["starts"]     # pruning at t1 + WINDOW never forgets a request the
             fails += [t1] * res["count"]["failures"]    # service's rolling window still counts (S9 run t39s-b)
             cur = sh("docker", "logs", svc)
@@ -874,6 +1180,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             rec["per_case"].append({
                 "case": name, "class": cls, "steps": res["steps"], "error": res["error"], "count": res["count"],
                 "timing": res.get("timing", []), "operator": res.get("operator", []),
+                "broker_observation": res.get("broker_observation"), "broker_host": res.get("broker_host"),
                 "secret_count": len(secrets),
                 "secret_sha256": sorted(hashlib.sha256(s.encode()).hexdigest()[:16] for s in secrets),
                 **case_findings(new_out + new_err, secrets)})
@@ -924,11 +1231,16 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
     persisted = [ln for ln in persisted if ln.strip()]
     blob = rec["stdout"] + rec["stderr"] + "\n".join(persisted)
     step_fail = [[c["case"], s] for c in rec["per_case"] for s in c["steps"] if not s[3]]
+    pred_fail = [x for x in step_fail if str(x[1][0]).split(":")[0] in
+                 ("precondition", "activation", "fault", "drain", "release", "lease", "response", "custody")
+                 or str(x[1][0]).startswith("operator[")]
     rec["checks"] = {
         "cases_run": len(rec["per_case"]),
         "unmapped_cases": [c["case"] for c in rec["per_case"] if c["class"] == "UNMAPPED"],
         "driver_errors": [[c["case"], c["error"]] for c in rec["per_case"] if c["error"]],
         "step_failures": step_fail,
+        "predicate_failures": pred_fail,             # S12: subset of step_failures, reported explicitly
+        "broker_cases_run": len([c for c in rec["per_case"] if c["case"] in BROKER_CASES]),
         "per_case_failures": [c["case"] for c in rec["per_case"] if case_failed(c)],
         "global_static_hits": [n for n in NEEDLES if n in blob],
         "global_secret_hits": len([s for s in all_secrets if s and s in blob]),
@@ -946,7 +1258,8 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
     }
     c = rec["checks"]
     ok = (c["cases_run"] == len(CASE_CLASSES) and not c["unmapped_cases"] and not c["driver_errors"]
-          and not c["step_failures"] and not c["per_case_failures"] and not c["global_static_hits"]
+          and not c["step_failures"] and not c["predicate_failures"] and c["broker_cases_run"] == len(BROKER_CASES)
+          and not c["per_case_failures"] and not c["global_static_hits"]
           and c["global_secret_hits"] == 0 and c["secrets_checked"] > 0 and c["only_dg1_lines"]
           and c["log_policy_matches"] and rec["running"] and not rec["leftover_containers"]
           and not rec["leftover_volumes"] and c["persisted_readable"] and c["persisted_malformed_records"] == 0
