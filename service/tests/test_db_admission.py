@@ -152,9 +152,9 @@ class DbAdmission(unittest.TestCase):
         attempts = []
         orig = b._acquire
 
-        async def counting(s):
+        async def counting(s, *a, **k):  # S12: forwards every argument (S11-BE-01 added the reserved slot `life`)
             attempts.append(s.login)
-            return await orig(s)
+            return await orig(s, *a, **k)
         b._acquire = counting
         for s in (None, self.cl.snapshot(login, snap.secret, snap.role_oid, snap.actor_ref, state="UNVERIFIED")):
             with self.assertRaises(SafeError):

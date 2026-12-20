@@ -274,9 +274,9 @@ class S4Runtime(unittest.TestCase):
         calls: list = []
         orig = rt.broker._acquire
 
-        async def counted(snap):
+        async def counted(snap, *a, **k):  # S12: forwards every argument (S11-BE-01 added the reserved slot `life`)
             calls.append(snap.load_seq)
-            return await orig(snap)
+            return await orig(snap, *a, **k)
         rt.broker._acquire = counted
         return calls
 
