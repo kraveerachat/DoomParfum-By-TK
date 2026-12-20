@@ -58,6 +58,11 @@ os.chown('/act', 10001, 10001)
 ca = TestCA('dpt-u03 t39 stack issuer CA')
 cert, key = ca.issue(['idp.test'])
 open('/idp/cert.pem', 'wb').write(cert); open('/idp/key.pem', 'wb').write(key)
+other = TestCA('dpt-u03 t39 stack UNPINNED CA')                # S11 (BE-03) T42 wrong certificate: unpinned CA
+c2, k2 = other.issue(['idp.test'])
+open('/idp/wrongca_cert.pem', 'wb').write(c2); open('/idp/wrongca_key.pem', 'wb').write(k2)
+c3, k3 = ca.issue(['other.test'])                              # pinned CA, wrong host name
+open('/idp/wronghost_cert.pem', 'wb').write(c3); open('/idp/wronghost_key.pem', 'wb').write(k3)
 open('/cfg/idp_ca.crt', 'wb').write(ca.cert_pem())
 open('/cfg/db_ca.crt', 'wb').write(open('/pki/ca.crt', 'rb').read())
 open('/cfg/client.secret', 'w').write(SECRET + '\n')
@@ -75,30 +80,42 @@ open('/cfg/service.json', 'w').write(json.dumps(cfg))
 for d in ('/cfg', '/idp'):
     for f in os.listdir(d):
         os.chmod(os.path.join(d, f), 0o444)
-print(json.dumps({"provisioned": True, "login_prefix_ok": login.startswith('dpta_')}))
+print(json.dumps({"provisioned": True, "login_prefix_ok": login.startswith('dpta_'), "login": login}))
 """
 
 ISSUER_SERVER = r"""
-import json, ssl, sys, threading, time
+import json, socket, ssl, sys, threading, time
 sys.path.insert(0, '/app')
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from service.tests.support.oidc_issuer import DROP, SyntheticIssuer, SyntheticKey, _sync
 iss = SyntheticIssuer()
 published = iss.signing
-st = {"mode": "ok", "issued": [], "token_requests": 0}
+st = {"mode": "ok", "issued": [], "token_requests": 0, "fillers": []}
 lock = threading.Lock()
 DISC = '/realms/dpt/.well-known/openid-configuration'
 CERTS = '/realms/dpt/protocol/openid-connect/certs'
 TOKEN = '/realms/dpt/protocol/openid-connect/token'
+HOLD_S = 6.5                                  # beyond the service's back-channel deadline (4000 ms)
+
+def tls(cert, key):
+    c = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    c.load_cert_chain(cert, key)
+    return c
+CTX = {'ok': tls('/idp/cert.pem', '/idp/key.pem'),
+       'wrong_ca': tls('/idp/wrongca_cert.pem', '/idp/wrongca_key.pem'),        # idp.test, unpinned CA
+       'wrong_host': tls('/idp/wronghost_cert.pem', '/idp/wronghost_key.pem')}  # pinned CA, other.test
 
 class H(BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
+    faults = False                            # only the service-facing listener (443) injects faults
     def log_message(self, *a):
         pass
-    def _send(self, status, ctype, body):
+    def _send(self, status, ctype, body, extra=()):
         self.send_response(status)
         self.send_header('Content-Type', ctype)
         self.send_header('Content-Length', str(len(body)))
+        for k, v in extra:
+            self.send_header(k, v)
         self.send_header('Connection', 'close')
         self.end_headers()
         self.wfile.write(body)
@@ -107,51 +124,147 @@ class H(BaseHTTPRequestHandler):
             return self._send(200, 'application/json', iss.discovery())
         if self.path == CERTS:
             return self._send(200, 'application/json', iss.keyset())
-        if self.path == '/t39/issued':
+        if self.path == '/t39/issued' and not self.faults:
             with lock:
                 return self._send(200, 'application/json', json.dumps({"issued": st["issued"],
                                   "token_requests": st["token_requests"]}).encode())
         self._send(404, 'application/json', b'{}')
+    def _token(self, body):
+        with lock:
+            status, ctype, raw = _sync(iss.token_post(body, {"Authorization": self.headers['Authorization']}, 0))
+            if status == 200:
+                t = json.loads(raw)
+                st['issued'] += [t['id_token'], t['access_token']]
+        return status, ctype, raw
     def do_POST(self):
         body = self.rfile.read(int(self.headers.get('Content-Length', '0')))
-        if self.path == '/t39/authorize':
+        if self.path == '/t39/authorize' and not self.faults:
             a = json.loads(body)
             claims = {k: (DROP if v == '__DROP__' else v) for k, v in (a.get('claims') or {}).items()}
             with lock:
                 code, state = iss.authorize(a['location'], subject=a.get('subject', 't39-synthetic-sub'),
                                             claims=claims, header=a.get('header') or {})
             return self._send(200, 'application/json', json.dumps({"code": code, "state": state}).encode())
-        if self.path == '/t39/mode':
+        if self.path == '/t39/mode' and not self.faults:
             mode = json.loads(body)['mode']
-            with lock:
-                st['mode'] = mode
-                iss.signing = SyntheticKey('k1') if mode == 'badsig' else published   # unpublished key, same kid
+            set_mode(mode)
             return self._send(200, 'application/json', b'{}')
-        if self.path == TOKEN:
+        if self.path == TOKEN and self.faults:
             with lock:
                 st['token_requests'] += 1
                 mode = st['mode']
-            if mode == '500':
-                return self._send(500, 'application/json', b'{"error":"server_error"}')
-            if mode == 'hang':
-                time.sleep(6.5)                          # beyond the service's back-channel deadline (4000 ms)
-                return self._send(500, 'application/json', b'{"error":"server_error"}')
-            if mode == 'slow':
-                time.sleep(1.5)
-            with lock:
-                status, ctype, raw = _sync(iss.token_post(body, {"Authorization": self.headers['Authorization']}, 0))
-                if status == 200:
-                    t = json.loads(raw)
-                    st['issued'] += [t['id_token'], t['access_token']]
-            return self._send(status, ctype, raw)
+            try:
+                return self._fault(mode, body)
+            except OSError:
+                return                                    # the client gave up (deadline): nothing to answer
         self._send(404, 'application/json', b'{}')
+    def _fault(self, mode, body):
+        if mode == '500':
+            return self._send(500, 'application/json', b'{"error":"server_error"}')
+        if mode == 'hang':                                # no response within D (also: both worker slots busy)
+            time.sleep(HOLD_S)
+            return self._send(500, 'application/json', b'{"error":"server_error"}')
+        if mode == 'redirect':
+            return self._send(302, 'application/json', b'', extra=(('Location', 'https://idp.test' + TOKEN),))
+        if mode == 'oversize_declared':                   # declared length above the 65536-byte cap
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', '70000')
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.write(b'{' + b' ' * 69998 + b'}')
+            return
+        if mode == 'oversize_undeclared':                 # no length, close-delimited, above the cap
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.write(b'{' + b' ' * 69998 + b'}')
+            self.close_connection = True
+            return
+        if mode == 'slow_headers':                        # status line, then the headers stall beyond D
+            self.wfile.write(b'HTTP/1.1 200 OK\r\n')
+            self.wfile.flush()
+            time.sleep(HOLD_S)
+            return
+        if mode == 'slow_drip':                           # a VALID token response whose body drips past D
+            status, ctype, raw = self._token(body)
+            self.send_response(status)
+            self.send_header('Content-Type', ctype)
+            self.send_header('Content-Length', str(len(raw)))
+            self.send_header('Connection', 'close')
+            self.end_headers()
+            self.wfile.flush()
+            end = time.monotonic() + HOLD_S
+            for i in range(len(raw)):
+                if time.monotonic() > end:
+                    return
+                self.wfile.write(raw[i:i + 1])
+                self.wfile.flush()
+                time.sleep(0.25)
+            return
+        if mode == 'slow':
+            time.sleep(1.5)
+        status, ctype, raw = self._token(body)
+        return self._send(status, ctype, raw)
 
-srv = ThreadingHTTPServer(('0.0.0.0', 443), H)
-ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
-ctx.load_cert_chain('/idp/cert.pem', '/idp/key.pem')
-srv.socket = ctx.wrap_socket(srv.socket, server_side=True)
+class Faulty(H):
+    faults = True
+
+class Srv(ThreadingHTTPServer):
+    daemon_threads = True
+    request_queue_size = 4
+    def __init__(self, addr, handler, faults):
+        self.faults = faults
+        super().__init__(addr, handler)
+    def get_request(self):
+        if self.faults and st['mode'] == 'slow_connect':
+            time.sleep(0.05)                              # stop accepting: the backlog stays full, SYNs drop
+            raise OSError('not accepting')
+        return self.socket.accept()
+    def finish_request(self, request, client_address):
+        mode = st['mode'] if self.faults else 'ok'
+        try:
+            if mode == 'slow_handshake':                  # TCP accepted, the TLS handshake never answered within D
+                time.sleep(HOLD_S)
+                return
+            try:
+                conn = CTX.get(mode, CTX['ok']).wrap_socket(request, server_side=True)
+            except OSError:
+                return                                    # the client refused the certificate (expected)
+            try:
+                conn.settimeout(15)
+                self.RequestHandlerClass(conn, client_address, self)
+            except OSError:
+                pass                                      # the client went away (deadline): expected
+            finally:
+                conn.close()
+        finally:
+            try:
+                request.close()
+            except OSError:
+                pass
+
+def set_mode(mode):
+    with lock:
+        old = st['fillers']
+        st['fillers'] = []
+        st['mode'] = mode
+        iss.signing = SyntheticKey('k1') if mode == 'badsig' else published   # unpublished key, same kid
+    for s in old:
+        s.close()
+    if mode == 'slow_connect':                            # fill the accept queue so further connects stall
+        for _ in range(12):
+            s = socket.socket()
+            s.setblocking(False)
+            s.connect_ex(('127.0.0.1', 443))
+            st['fillers'].append(s)
+
+svc_side = Srv(('0.0.0.0', 443), Faulty, True)            # the service's issuer endpoint (fault injection)
+control = Srv(('0.0.0.0', 8443), H, False)                # driver control and authorization, never faulted
+threading.Thread(target=control.serve_forever, daemon=True).start()
 print(json.dumps({"issuer": "listening"}), flush=True)
-srv.serve_forever()
+svc_side.serve_forever()
 """
 
 DRIVER = r"""
@@ -163,6 +276,10 @@ ctx = ssl.create_default_context(cafile='/cfg/idp_ca.crt')
 SECRETS = []                         # every sensitive value this case used (searched for in the service logs)
 STEPS = []
 COUNT = {"starts": 0, "failures": 0}
+TIMING = []                          # S11 (BE-03): elapsed seconds of each failed callback
+D_S = 4.0                            # the service's back-channel deadline D (BC-1: admission + 4000 ms)
+SLOW_MIN, SLOW_MAX = D_S - 0.5, D_S + 1.0   # a stalled phase is ended AT D (not earlier, not unbounded)
+FAST_MAX = 2.0                              # a refused response / certificate / full worker budget fails fast
 
 def http(method, path, headers=None, body=None):
     c = hc.HTTPConnection(BASE_HOST, BASE_PORT, timeout=10)
@@ -174,7 +291,7 @@ def http(method, path, headers=None, body=None):
     return out
 
 def idp(path, obj):
-    c = hc.HTTPSConnection('idp.test', 443, context=ctx, timeout=10)
+    c = hc.HTTPSConnection('idp.test', 8443, context=ctx, timeout=10)   # S11: control listener, never faulted
     c.request('POST', path, body=json.dumps(obj).encode(), headers={'Content-Type': 'application/json'})
     r = c.getresponse(); data = r.read(); c.close()
     return json.loads(data)
@@ -213,11 +330,27 @@ def callback(txn, code, state, session=None, error=False, iss=ISS):
     s, hdrs, body = http('GET', '/v1/auth/callback?' + urllib.parse.urlencode(q), {'Cookie': c})
     return s, hdrs, body
 
-def fail_cb(label, *a, **k):
-    s, hdrs, _ = callback(*a, **k)
+def fail_cb(label, *a, bound=None, **k):
+    t0 = time.monotonic()
+    s, hdrs, body = callback(*a, **k)
+    el = round(time.monotonic() - t0, 3)
+    TIMING.append([label, el])
     COUNT['failures'] += 1
     check(label, s, 401)
     check(label + ':no_set_cookie', [v for kk, v in hdrs if kk == 'set-cookie'], [])
+    try:
+        env = json.loads(body or b'{}')
+    except ValueError:
+        env = {}
+    check(label + ':fixed_body', [sorted(env), env.get('schema'), env.get('code'), env.get('message')],
+          [['code', 'message', 'request_ref', 'schema'], 'post30.error.v1', 'authentication_required',
+           'Authentication required'])
+    if env.get('request_ref'):
+        SECRETS.append(env['request_ref'])     # never logged: searched for in the service's output like a secret
+    if bound == 'slow':
+        check(label + ':ends_at_D', SLOW_MIN <= el <= SLOW_MAX, True)
+    elif bound == 'fast':
+        check(label + ':fails_fast', el <= FAST_MAX, True)
 
 def sign_in(label='sign_in', session=None):
     loc, txn, _ = start()
@@ -249,7 +382,7 @@ def control():
         end(sec)
 
 def matched(label, *, claims=None, header=None, subject=None, token_mode=None, state_override=None,
-            code_override=None, error=False, iss=ISS):
+            code_override=None, error=False, iss=ISS, bound=None):
     loc, txn, _ = start()
     kw = {}
     if claims: kw['claims'] = claims
@@ -258,7 +391,7 @@ def matched(label, *, claims=None, header=None, subject=None, token_mode=None, s
     code, state = authorize(loc, **kw)
     if token_mode: mode(token_mode)
     try:
-        fail_cb(label, txn, code_override or code, state_override or state, error=error, iss=iss)
+        fail_cb(label, txn, code_override or code, state_override or state, error=error, iss=iss, bound=bound)
     finally:
         if token_mode: mode('ok')
     control()
@@ -277,8 +410,62 @@ CASES = {
  'm_unknown_kid': lambda: matched('T7_unknown_kid_cache_refresh', header={'kid': 'k-unpublished'}),
  'm_bad_signature': lambda: matched('T7_bad_signature', token_mode='badsig'),
  'm_unbound_subject': lambda: matched('T7_unbound_subject', subject='t39-unbound-sub'),
- 'm_backchannel_deadline': lambda: matched('T7_backchannel_deadline', token_mode='hang'),
+ 'm_backchannel_deadline': lambda: matched('T7_backchannel_deadline', token_mode='hang', bound='slow'),
 }
+
+# S11 (S10-BE-03): the U03-T42 fault set driven through the running container. Each mode is injected by the
+# synthetic issuer's service-facing listener only; status, cookie, fixed body, timing bound and logs are asserted.
+T42_MODES = {'slow_connect': 'slow', 'slow_handshake': 'slow', 'slow_headers': 'slow', 'slow_drip': 'slow',
+             'oversize_declared': 'fast', 'oversize_undeclared': 'fast', 'redirect': 'fast',
+             'wrong_ca': 'fast', 'wrong_host': 'fast'}
+for _m, _b in T42_MODES.items():
+    CASES['bc_' + _m] = (lambda m=_m, b=_b: matched('T42_' + m, token_mode=m, bound=b))
+
+def _slots_busy():
+    txs = []
+    for _ in range(3):
+        loc, txn, _ = start()
+        code, state = authorize(loc)
+        txs.append((txn, code, state))
+    mode('hang')
+    res = {}
+    def hold(i):
+        t0 = time.monotonic()
+        r = callback(*txs[i])
+        res[i] = (r, round(time.monotonic() - t0, 3))
+    th = [threading.Thread(target=hold, args=(i,)) for i in (0, 1)]
+    try:
+        for t in th:
+            t.start()
+        time.sleep(1.0)                                # both worker slots now hold a stalled token request
+        fail_cb('T42_both_slots_busy_third_attempt', *txs[2], bound='fast')
+    finally:
+        for t in th:
+            t.join()
+        mode('ok')
+    for i in (0, 1):
+        (s, hdrs, body), el = res[i]
+        COUNT['failures'] += 1
+        TIMING.append(['T42_slot_holder_%d' % i, el])
+        check('T42_slot_holder_%d' % i, s, 401)
+        check('T42_slot_holder_%d:no_set_cookie' % i, [v for k, v in hdrs if k == 'set-cookie'], [])
+        check('T42_slot_holder_%d:ends_at_D' % i, SLOW_MIN <= el <= SLOW_MAX, True)
+    control()                                          # slots were released: a sign-in succeeds again
+CASES['bc_both_slots_busy'] = _slots_busy
+
+# S11 (S10-BE-03): halves of the operator-driven database cases (T10, T17); the host performs the database fault,
+# the mount change and the SIGHUP reload between them. Not listed as cases of their own.
+def _db_refused():
+    loc, txn, _ = start()
+    code, state = authorize(loc)
+    fail_cb(os.environ.get('T39S_LABEL', 'db_refused'), txn, code, state)
+
+def _db_restored():
+    sec = sign_in('restored_sign_in')
+    check('restored_status_active', status(sec) if sec else None, (200, True))
+    if sec:
+        end(sec)
+HELPERS = {'db_refused': _db_refused, 'db_restored': _db_restored}
 
 def _replay():
     loc, txn, _ = start()
@@ -357,10 +544,11 @@ if name == 'list':
     raise SystemExit(0)
 err = None
 try:
-    CASES[name]()
+    (CASES.get(name) or HELPERS[name])()
 except Exception as e:
     err = type(e).__name__ + ': ' + str(e)[:200]
-print(json.dumps({"case": name, "steps": STEPS, "secrets": SECRETS, "count": COUNT, "error": err}))
+print(json.dumps({"case": name, "steps": STEPS, "secrets": SECRETS, "count": COUNT, "timing": TIMING,
+                  "error": err}))
 """
 
 # Each case's class (the accepted negative class it binds) and the budget it consumes: (starts, failures).
@@ -378,7 +566,67 @@ CASE_CLASSES = {
     "s_end_and_reuse": ("ISSUED session end/reuse (LO-01, LO-02)", 1, 0),
     "s_at11_start_revokes": ("ISSUED AT-11", 2, 0), "s_at06_fixation_revoked": ("ISSUED AT-06", 2, 0),
     "s_issuance_cap": ("ISSUED issuance failure (cap)", 5, 1),
+    # S11 (S10-BE-03): U03-T42 back-channel fault set, each a matched T7 failure followed by a control sign-in
+    "bc_slow_connect": ("U03-T42 back channel: slow connect", 2, 1),
+    "bc_slow_handshake": ("U03-T42 back channel: slow handshake", 2, 1),
+    "bc_slow_headers": ("U03-T42 back channel: slow headers", 2, 1),
+    "bc_slow_drip": ("U03-T42 back channel: slow-drip body", 2, 1),
+    "bc_oversize_declared": ("U03-T42 back channel: oversized body (declared)", 2, 1),
+    "bc_oversize_undeclared": ("U03-T42 back channel: oversized body (undeclared)", 2, 1),
+    "bc_redirect": ("U03-T42 back channel: redirect", 2, 1),
+    "bc_wrong_ca": ("U03-T42 back channel: wrong certificate (unpinned CA)", 2, 1),
+    "bc_wrong_host": ("U03-T42 back channel: wrong certificate (host name)", 2, 1),
+    "bc_both_slots_busy": ("U03-T42 back channel: both worker slots busy", 4, 3),
+    # S11 (S10-BE-03): operator-driven database cases on the running container (bootstrap verification at reload)
+    "db_t17_admission_attribute": ("U03-T17 admission check failure (attribute change)", 2, 1),
+    "db_t10_acquisition_timeout": ("U03-T10 acquisition > 500 ms", 2, 1),
+    "db_t10_lock_timeout": ("U03-T10 lock timeout", 2, 1),
+    "db_t10_cancel_ack_timeout": ("U03-T10 cancellation acknowledgement > 1000 ms", 2, 1),
 }
+DB_CASES = ("db_t17_admission_attribute", "db_t10_acquisition_timeout", "db_t10_lock_timeout",
+            "db_t10_cancel_ack_timeout")
+
+# S11 (S10-BE-03): the operator's actions on the disposable stack (test image, root, internal network only): role
+# attribute change, held table lock, backend count of the LOGIN, and a rewrite of the activation mount with the same
+# binding and credential (record_version + 1) so that the SIGHUP reload re-verifies the binding.
+OPERATOR = r"""
+import json, os, sys, time
+sys.path.insert(0, '/app')
+from psycopg import sql
+from service.tests.support.dbharness import Cluster
+from service.tests.test_db_integrated import Mount
+action, arg = sys.argv[1], sys.argv[2]
+out = {"action": action}
+if action in ('createdb', 'nocreatedb'):
+    with Cluster().admin() as c:
+        c.execute(sql.SQL('ALTER ROLE {} ' + action.upper()).format(sql.Identifier(arg)))
+    out['done'] = True
+elif action == 'backends':
+    with Cluster().admin() as c:
+        out['backends'] = c.execute("SELECT count(*) FROM pg_stat_activity WHERE usename=%s", (arg,)).fetchone()[0]
+elif action == 'lock':
+    with Cluster().admin() as c:
+        with c.transaction():
+            c.execute('LOCK TABLE dpt.users IN ACCESS EXCLUSIVE MODE')
+            print(json.dumps({"locked": True}), flush=True)
+            time.sleep(float(arg))
+    out['released'] = True
+elif action == 'remount':
+    d = os.path.join('/act', arg)
+    b = json.load(open(os.path.join(d, 'binding.json')))
+    a = json.load(open(os.path.join(d, 'activation.json')))
+    m = Mount('/act', arg, b['role_oid'], b['actor_ref'], b['subject'])
+    m.secrets = {int(f.split('.')[1]): open(os.path.join(d, f)).read() for f in os.listdir(d)
+                 if f.startswith('credential.')}
+    m.record_version = a['record_version']
+    m.write(binding_version=b['binding_version'], generation=b['credential_generation'], state='ACTIVE')
+    for root, dirs, files in os.walk('/act'):
+        for n in dirs + files:
+            os.chown(os.path.join(root, n), 10001, 10001)
+    out['record_version'] = m.record_version
+print(json.dumps(out))
+"""
+SETTLE_S = 3.0          # a reload's bootstrap verification ends within ACQUIRE + checks; generous fixed wait
 START_RATE, FAILED_BUDGET, WINDOW = 10, 5, 60.0
 
 
@@ -499,6 +747,8 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
                    "-v", f"{src}/service/provisioning:/app/service/provisioning:ro", "--entrypoint", "python",
                    test_image, "-B", "-c", SETUP, db_ip, idp_ip)
         rec["setup"] = json.loads(setup.stdout.strip().splitlines()[-1])
+        login = rec["setup"].pop("login")          # synthetic disposable LOGIN; the record keeps only its hash
+        rec["setup"]["login_sha256_16"] = hashlib.sha256(login.encode()).hexdigest()[:16]
         sh("docker", "run", "-d", "--name", idp, "--label", f"dpt.run={runid}", "--network", net, "--ip", idp_ip,
            "--user", "0:0", "-v", f"{v_idp}:/idp:ro", "--entrypoint", "python", test_image, "-B", "-c",
            ISSUER_SERVER)
@@ -514,7 +764,87 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
         names = json.loads(sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c", DRIVER
                               ).stdout.strip().splitlines()[-1])
         rec["case_list"] = names
-        order = ["boot_sign_in"] + [n for n in names if n != "boot_sign_in"]
+        order = ["boot_sign_in"] + [n for n in names if n != "boot_sign_in"] + list(DB_CASES)
+        operator = ("docker", "run", "--rm", "--network", net, "--user", "0:0", "-e", "DPT_DB_HOST=db",
+                    "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "-v", f"{v_act}:/act", "--entrypoint", "python")
+
+        def drive(case, label=None):
+            env = ("-e", f"T39S_CASE={case}") + (("-e", f"T39S_LABEL={label}") if label else ())
+            out = sh(*helper, *env, test_image, "-B", "-c", DRIVER, check=False)
+            return json.loads(out.stdout.strip().splitlines()[-1]) if out.stdout.strip() else {
+                "case": case, "steps": [], "secrets": [], "count": {"starts": 0, "failures": 0}, "timing": [],
+                "error": "driver: " + out.stderr[-200:]}
+
+        def op(action, arg):
+            r = sh(*operator, test_image, "-B", "-c", OPERATOR, action, arg, check=False)
+            return json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else {
+                "action": action, "error": r.stderr[-200:]}
+
+        def reload_now(tl, why):
+            tl.append({"remount": op("remount", login).get("record_version"), "why": why})
+            sh("docker", "kill", "-s", "HUP", svc)
+            time.sleep(SETTLE_S)
+
+        def lock_holder(hold_s, tl):
+            name = f"{p}-lock"
+            sh("docker", "run", "-d", "--name", name, "--label", f"dpt.run={runid}", "--network", net, "--user",
+               "0:0", "-e", "DPT_DB_HOST=db", "-e", "DPT_PKI=/pki", "-v", f"{v_pki}:/pki:ro", "--entrypoint",
+               "python", test_image, "-B", "-c", OPERATOR, "lock", str(hold_s))
+            created.append(("container", name))
+            for _ in range(100):
+                if '"locked"' in sh("docker", "logs", name, check=False).stdout:
+                    tl.append({"lock": "held"})
+                    return name
+                time.sleep(0.1)
+            tl.append({"lock": "NOT HELD"})
+            return name
+
+        def backends_drained(tl, wait_s=15.0):
+            # T10/T17 "connection discarded": no backend of the LOGIN lingers once the fault is gone
+            t0, n = time.monotonic(), None
+            while time.monotonic() - t0 < wait_s:
+                n = op("backends", login).get("backends")
+                if n == 0:
+                    break
+                time.sleep(0.5)
+            tl.append({"backends_after_fault": n, "drain_s": round(time.monotonic() - t0, 1)})
+            return n
+
+        def db_case(case):
+            # S11 (S10-BE-03): fault -> remount + SIGHUP (the reload's bootstrap verification meets the fault) ->
+            # fault removed -> refused sign-in (the generation stays stopped) -> remount + SIGHUP -> sign-in works.
+            tl, extra = [], []
+            if case == "db_t17_admission_attribute":
+                tl.append(op("createdb", login))
+                reload_now(tl, "attribute changed")
+                tl.append(op("nocreatedb", login))       # restored BEFORE the probe: the stop must still hold
+            elif case == "db_t10_acquisition_timeout":
+                sh("docker", "pause", db); tl.append({"db": "paused"})
+                reload_now(tl, "database paused")
+                sh("docker", "unpause", db); tl.append({"db": "unpaused"})
+            elif case == "db_t10_lock_timeout":
+                name = lock_holder(6, tl)
+                reload_now(tl, "dpt.users locked")
+                sh("docker", "wait", name, check=False); sh("docker", "rm", "-f", name, check=False)
+                tl.append({"lock": "released"})
+            elif case == "db_t10_cancel_ack_timeout":
+                name = lock_holder(30, tl)
+                tl.append({"remount": op("remount", login).get("record_version"), "why": "lock wait then freeze"})
+                sh("docker", "kill", "-s", "HUP", svc)
+                time.sleep(0.5)                          # the verification is now waiting on the lock
+                sh("docker", "pause", db); tl.append({"db": "paused during lock wait"})
+                time.sleep(8.0)                          # request deadline and the 1000 ms cancel ack elapse frozen
+                sh("docker", "unpause", db); tl.append({"db": "unpaused"})
+                sh("docker", "rm", "-f", name, check=False); tl.append({"lock": "holder removed"})
+            backends_drained(tl)
+            r1 = drive("db_refused", label=case + ":refused_after_fault")
+            reload_now(tl, "fault removed, record rewritten")
+            r2 = drive("db_restored")
+            extra.append(login)                          # the LOGIN must never reach the service's output either
+            return {"case": case, "steps": r1["steps"] + r2["steps"], "secrets": r1["secrets"] + r2["secrets"] + extra,
+                    "count": {k: r1["count"][k] + r2["count"][k] for k in ("starts", "failures")},
+                    "timing": r1.get("timing", []) + r2.get("timing", []), "operator": tl,
+                    "error": r1["error"] or r2["error"]}
         for _ in range(100):                                   # wait for the service to answer before the baseline
             if sh("docker", "logs", svc).stdout.count('"diag"') >= 2 and '"start"' in sh("docker", "logs", svc).stdout:
                 break
@@ -533,10 +863,7 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
                     break
                 time.sleep(1.0)
             rec["pacing"].append({"case": name, "starts_in_window": len(starts), "failures_in_window": len(fails)})
-            out = sh(*helper, "-e", f"T39S_CASE={name}", test_image, "-B", "-c", DRIVER, check=False)
-            res = json.loads(out.stdout.strip().splitlines()[-1]) if out.stdout.strip() else {
-                "case": name, "steps": [], "secrets": [], "count": {"starts": 0, "failures": 0},
-                "error": "driver: " + out.stderr[-200:]}
+            res = db_case(name) if name in DB_CASES else drive(name)
             t1 = time.monotonic()        # stamp AFTER the case: every request it made happened at or before t1, so
             starts += [t1] * res["count"]["starts"]     # pruning at t1 + WINDOW never forgets a request the
             fails += [t1] * res["count"]["failures"]    # service's rolling window still counts (S9 run t39s-b)
@@ -546,12 +873,13 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
             secrets = [s for s in res["secrets"] if s]
             rec["per_case"].append({
                 "case": name, "class": cls, "steps": res["steps"], "error": res["error"], "count": res["count"],
+                "timing": res.get("timing", []), "operator": res.get("operator", []),
                 "secret_count": len(secrets),
                 "secret_sha256": sorted(hashlib.sha256(s.encode()).hexdigest()[:16] for s in secrets),
                 **case_findings(new_out + new_err, secrets)})
             rec.setdefault("_all_secrets", []).extend(secrets)
         issued = sh(*helper, "-e", "T39S_CASE=list", test_image, "-B", "-c",
-                    "import http.client,ssl,json;c=http.client.HTTPSConnection('idp.test',443,context="
+                    "import http.client,ssl,json;c=http.client.HTTPSConnection('idp.test',8443,context="
                     "ssl.create_default_context(cafile='/cfg/idp_ca.crt'),timeout=10);c.request('GET','/t39/issued');"
                     "print(c.getresponse().read().decode())")
         iss = json.loads(issued.stdout.strip().splitlines()[-1])

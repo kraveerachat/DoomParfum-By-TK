@@ -65,7 +65,9 @@ class T39StackDetectors(unittest.TestCase):
         self.assertTrue(any(c.startswith("AT-08/T7") for c in classes))
         self.assertTrue(any(c.startswith("ISSUED") for c in classes))
         self.assertIn("POSITIVE", classes)
-        self.assertEqual(len(CASE_CLASSES), 19)
+        # S11 (S10-BE-03): 19 S9/S10 cases kept + 10 U03-T42 back-channel cases + 4 operator-driven T10/T17
+        # database cases (changed expectation, documented; the full crosswalk is test_s11_t39_crosswalk).
+        self.assertEqual(len(CASE_CLASSES), 33)
 
 
 if __name__ == "__main__":
