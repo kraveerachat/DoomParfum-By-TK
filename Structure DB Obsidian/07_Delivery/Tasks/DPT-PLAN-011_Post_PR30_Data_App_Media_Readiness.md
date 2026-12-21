@@ -985,3 +985,116 @@ Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `krav
 **Next action:**
 1. Qualified independent review of r9 at `c8203ed` (handoff on Draft #43).
 2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-21 (M6-PX S14): planning closeout of r9 (PLANNING_REVIEW_READY)
+
+State: CLOSED. Result: PASS (closeout); PLANNING_REVIEW_READY recorded locally.
+Task ID / Session ID: DPT-PLAN-011 Amendment M6-PX / S14 (continuation of the S13 author session).
+Agent / Role: Claude Code, author-side documentation and closeout (not a reviewer).
+Intake class (§3.6): A, continuing Draft PR #45.
+Applicable plan: the U03 plan merged by PR #39 (`31fe9ab`); this amendment r9.
+Branch / PR (verified state): `plan/p30-u03-m6-prefix-exception`; Draft PR #45 OPEN at `7a39324475c6717a132c7fbd9eed23486ee55b32`, base `main` `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, clean, 0 reviews, 0 checks.
+Starting SHA: `6e38fb3d1c90f8b26c18cfc0860ee002ddfb0b1f` (the PUB-S13 records commit, preserved).
+
+#### Plan / Why / Scope
+Owner instruction "DoomParfum By TK — S14 Targeted Remediation and M6-PX Planning Closeout", workstream A. The S13 consolidated independent review returned ACCEPT for M6-PX r9. Scope: closeout and documentation only. The r9 technical text is not changed.
+
+#### Expected changes / Expected evidence
+- records only:
+  - sanitized review record;
+  - receipt;
+  - PR description;
+  - report and summary;
+  - log and status appends.
+- evidence: hash verification and static checks.
+
+#### Dependencies / Do-not-touch
+- The normative r9 document and its fixture.
+- Migrations 001–008; `service/`; existing receipts.
+- PRs #43, #44, #46 and #8; GitHub (no writes).
+
+#### Work performed / Implementation details
+Closeout as in [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]]:
+- The review (`cdb1928b…6b11`, 41,431 bytes) and its 196-entry evidence manifest (`449d5536…8611`, 196/196) were verified.
+- The r9 blobs are equal at `c8203ed`, `7a39324` and HEAD.
+- The review is reconciled into [[2026-12-21_DPT-PLAN-011_M6PX_S13_Independent_Review_SANITIZED]].
+- The Planning Acceptance Gate passes.
+- One receipt was created: [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]].
+- The final PR description was prepared: [[2026-12-21_DPT-PLAN-011_M6PX_PR45_Final_Description]].
+
+#### Exact files/systems changed
+- New:
+  - the sanitized review record, S14 report, S14 summary and PR description under `08_Operations/Reports|Summaries/DPT-PLAN-011/`;
+  - the receipt under `08_Operations/Receipts/`.
+- Append: this note, [[Backlog]], [[Decision_Log]], [[Project_Status]], [[Change_Log]], [[Agent_Run_Log]].
+
+#### Decisions made (proposed vs Owner-verified)
+- **Owner (2026-12-21):**
+  - accepts the disclosed continuing non-author lead provenance of the S13 technical delta review, subject to the governing independent-review requirements and the verified fresh isolated scopes (not formal G-IND);
+  - accepts B-3 on the exact s13a images and `d3301de` (recorded on #43);
+  - approves OD-T42-S13 (a) (recorded on #43).
+- **OD-M6PX-1 (independent review):** DELIVERED. ACCEPT at `c8203ed`.
+- **OD-M6PX-2 (a):** the Owner's conditional direction toward the ordinary Human merge has its condition (independent verification of the corrections) met. The merge decision is the Owner's and is pending.
+- **OD-M6PX-3:** publication of this checkpoint needs PUB-S14.
+- **Agent decision:** the normative document stays byte-identical to the reviewed blob, including its `status: proposed` heading and the r9-time §15.1 sentence. The receipt supersedes that sentence.
+
+#### Findings / Defects discovered / Fixes applied
+- S12-M6-01: RESOLVED (independently verified).
+- S11-M6-02: RESOLVED (preserved).
+- No open M6-PX finding.
+- No new defect found in closeout.
+
+#### Tests & Evidence (commands, counts, exit, logs)
+- `python database/validate_docs.py`: 57 diagnostics = the branch baseline 35 + 22 unresolved `.json` wiki links that already exist on `main` in Project_Status (11), Decision_Log (8) and Backlog (3); these files enter the validator's changed-file scope because this checkpoint appends to them; 0 diagnostics come from added lines.
+- Added-line privacy and secret scan: 0 private-data or secret hits (the only matches of the name pattern are the public repository URL).
+- `git diff --check`: clean.
+- `git diff --name-only fdd6c41 -- database service` and the existing receipts: empty.
+- GitHub read-only state as above.
+
+#### Tests not executed (and why)
+- Runtime tests: NOT RUN in S14. None apply to a docs-only closeout; the independent runtime evidence is cited.
+- The effective T11/T46 integration: NOT RUN; it is only possible after the merge.
+
+#### Result (PASS / PARTIAL / BLOCKED)
+PASS for the closeout; PLANNING_REVIEW_READY (local).
+
+#### Security / privacy implications
+None. Public-safe records only; the private review is cited by SHA-256.
+
+#### Known limitations / Remaining work
+- The exception is not effective until the Owner merge.
+- Raw M6 stays CONTRACT-OPEN until the T11/T46 test-only integration and condition 5 pass in the same run on #43.
+- T46 and C-PUBLIC-H stay BLOCKED; C-PROV is open.
+
+#### Current task status / Next recommended action
+ACCEPTANCE PENDING (Owner).
+1. PUB-S14 publication of this checkpoint and the replacement description.
+2. Ready for Review, then Human Owner merge.
+3. Post-merge record, then integration on #43.
+
+#### Git checkpoint SHA / Next session / Handoff
+This records commit is LOCAL_ONLY / NOT_PUSHED. Its SHA is in the PUB-S14 packet; a record cannot contain its own SHA.
+
+#### Execution report and session summary (files, SHA-256, PUBLIC_SAFE or SANITIZED; a private report by SHA-256 only; §4.7)
+Consolidated M6-PX reports index (the r3 to r9 sessions did not list one; this index supersedes their inline links for §4.7 item 9). SHA-256 of the committed bytes:
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]] | r2/r3 | `d60274c35523c3a8f93a6c8a5e1b5a4a4ca8c61a9c28f7e85ad9d2091080a3a4` | PUBLIC_SAFE |
+| [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]] | r2/r3 | `9d6581ab87934fabcfdddaab8e972bbfb55d7a7e15fa960b1edada93bd948f6a` | PUBLIC_SAFE |
+| [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]] | r4 (S9) | `673424f002f63cd4d986f9dfda195a46a90d5fd5300df781d0e45d559aa80b19` | PUBLIC_SAFE |
+| [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]] | r4 (S9) | `ade271e1cbc55212d32cbac0deaec4b9311a2a9b5a5b3c1f1de03f66478edd0f` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]] | r5/r6 (S10) | `0042572829528427e5a090228873e863886866f2ef7073ad7007e4c1ba2486dd` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]] | r5/r6 (S10) | `3466a767d8dd59ac79b247300920f8ad6362b0c82359db1cc4e84eb876665b57` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]] | r7 (S11) | `0a296fae91fdbedb1555c4be50d8eba412a9802da18a080dd85bfc63ff22b862` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r7_Summary]] | r7 (S11) | `5742fb8faca17b7262e1ad2e7e9e4c90bef14adc7c6200111a88773a7647c07d` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r8_Report]] | r8 (S12) | `031b8dadc5b41094d53f6ce965fec9c7daf56150f878ea38d2ec35a1c4767e7d` | PUBLIC_SAFE |
+| [[2026-12-20_DPT-PLAN-011_M6PX_r8_Summary]] | r8 (S12) | `362ca921506fbb89e4e149492d3bbbcd4fc17de36282bbd9cc46ae00541254d2` | PUBLIC_SAFE |
+| [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]] | r9 (S13) | `2a8493375b9f09f308057e8014cd269f5c9f90ced056ace1b201fab115849fcf` | PUBLIC_SAFE |
+| [[2026-12-21_DPT-PLAN-011_M6PX_r9_Summary]] | r9 (S13) | `cbd08f2291008512113a364a2b28b0a6091acdbfea1ded478b575165399b7010` | PUBLIC_SAFE |
+| [[2026-12-21_DPT-PLAN-011_M6PX_S13_Independent_Review_SANITIZED]] | S14 | `e814cc9193dbd928dbdf07b1e4bcbc24754e974a63ab6d65c590ccc1d4b504c2` | SANITIZED (private original `cdb1928b14e044363f8b59cfcfc3a6cdbf553444e1d41635b53c489987446b11`, PRIVATE_EVIDENCE_NOT_PUBLISHED) |
+| [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]] | S14 | `19f9aaa1f1dc8e7a081aea704cdddf005db34802b474b4ca61cba5c6ada0ee14` | PUBLIC_SAFE |
+| [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Summary]] | S14 | `6cfb31b33ac2111efb04464559c2a5915c24b6b3a8c408891be76be43dfc4da5` | PUBLIC_SAFE |
+| [[2026-12-21_DPT-PLAN-011_M6PX_PR45_Final_Description]] | S14 | `3c952613b50ec09f6d951d942e0b695e03c28a4b3afce5270fa27917e7e63aa6` | PUBLIC_SAFE |
+| [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]] | S14 (receipt) | `add8936aa3ffce8e87dec961a6c487b5c64dfa5040001cf520ca625674c83dc4` | PUBLIC_SAFE |
+| private review original (not in the repository) | S13 independent review | `cdb1928b14e044363f8b59cfcfc3a6cdbf553444e1d41635b53c489987446b11` | PRIVATE |

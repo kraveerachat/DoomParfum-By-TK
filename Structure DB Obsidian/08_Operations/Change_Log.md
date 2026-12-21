@@ -1043,3 +1043,13 @@ Author-run evidence: grammar 73/73, measurement PASS (M6-PX), controls 26 of 26.
 ## 2026-12-21 — DPT-PLAN-011 M6-PX: PUB-S13 publication (records only)
 
 Draft PR #45 updated by fast-forward push `69a610e..7a39324475c6717a132c7fbd9eed23486ee55b32` (r9 `c8203ed`; 3 new commits); title and body updated to r9. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. Raw M6 CONTRACT-OPEN.
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX S14 closeout (records only)
+
+The S13 independent review ACCEPTED r9 at `c8203ed`, and it is reconciled. Added:
+- [[2026-12-21_DPT-PLAN-011_M6PX_S13_Independent_Review_SANITIZED]];
+- the receipt [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]] (`planning_review_ready`);
+- [[2026-12-21_DPT-PLAN-011_M6PX_PR45_Final_Description]];
+- [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]] and [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Summary]].
+
+The normative text is unchanged and the exception is not effective. LOCAL_ONLY.

@@ -651,3 +651,18 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Owner decisions:** fresh one-time exception under DEVELOPMENT_WORKFLOW §5.6 for the Owner account `kraveerachat`, limited to a non-forced push of exactly `ebab200a2ed59581c634d8ea97b545318392b678` to `docs/dpt-plan-011-a1-core-post-merge` and one docs-only Draft PR to `main`. No other account, force push, tags, writes to `main`, merge, approval, auto-merge, settings change, or change to the merged A1-core and IDX-1 files or the receipts. The PR stays Draft. Publication is not independent review or merge approval. The exception expired after the push and the PR creation ([#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42)).
 - **Agent decisions (not Owner decisions):** push through the `gh` credential helper with the username pinned; the PR description states the 57 validator diagnostics and their attribution, and that no independent review exists. [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX: S14 planning closeout
+
+- **Owner decisions (S14 instruction, 2026-12-21):**
+  - accepts, for the S13 technical delta review, the disclosed continuing non-author lead provenance, subject to the governing independent-review requirements and the verified fresh isolated reviewer scopes; this is not strict fresh-lead eligibility and not formal G-IND;
+  - directs the closeout of PR #45 for its Human Owner planning merge;
+  - keeps PR #45 Draft until authorized publication of the complete closeout checkpoint.
+- **Recorded dispositions:**
+  - OD-M6PX-1: DELIVERED (ACCEPT for r9 at `c8203ed`);
+  - OD-M6PX-2 (a): its condition is met; the merge decision is the Owner's and is pending;
+  - OD-M6PX-3: needs PUB-S14.
+- **Agent decisions (not Owner decisions):**
+  - the receipt status `planning_review_ready` is supported by the evidence ([[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]]);
+  - the normative document is not edited, so the merged bytes are the reviewed bytes.
+- [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
