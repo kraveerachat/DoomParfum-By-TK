@@ -1247,7 +1247,9 @@ def main(runid: str, runtime_image: str, test_image: str, evidence_dir: str, src
     finally:
         for kind, name in reversed(created):
             if kind == "container":
-                sh("docker", "rm", "-f", name, check=False)
+                # S13 (S12 review housekeeping): -v also removes the container's anonymous volumes (the
+                # PostgreSQL image's data VOLUME), so a disposable run leaves no unlabelled volume behind
+                sh("docker", "rm", "-fv", name, check=False)
             elif kind == "volume":
                 sh("docker", "volume", "rm", name, check=False)
             else:
