@@ -12,6 +12,24 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-21 — S13: IMP-APP-01 root-cause remediation, W-R7 r14, M6-PX r9 (all local; U03 BLOCKED)
+
+- **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** Draft PRs #43–#46 are at `4adbfa48`, `b7aa2a99`, `69a610ee` and `cf186b4c`; PR #46 is not merged.
+- **IMP-APP-01 S13.** S12-BE-01 and S12-B2-01 were corrected at their root cause, each RED → GREEN. The s13a images (from `d3301de`) pass the author-run full regression (578), 13 of 13 checks, mutation 8/8, T39 phases 1 and 2, and H1. Details: [[2026-12-21_IMP-APP-01_S13_Report]].
+- **W-R7 r14** (`2adcda7`) and **M6-PX r9** (`c8203ed`) are proposed on their branches.
+- **B-3:** Owner-accepted at the s12d binding; s13a needs successor verification.
+- **Pending Owner decision:** OD-T42-S13.
+- **Gates:**
+  - U03 acceptance BLOCKED;
+  - W-R7 BLOCKED (PB-1..3);
+  - T46 and C-PUBLIC-H BLOCKED;
+  - raw M6 CONTRACT-OPEN;
+  - B-2 not formally accepted;
+  - U05, U06 and U07 not authorized.
+- **Next:**
+  1. PUB-S13 ([[2026-12-21_S13_Publication_Authorization_Packet]]).
+  2. A fresh successor review ([[2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff]]).
+
 ## 2026-12-20 — S12: IMP-APP-01 targeted remediation, W-R7 r13, M6-PX r8 (all local; U03 BLOCKED)
 
 - **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** Draft PRs #43–#46 are at their PUB-S11 heads (`7a5cf77`, `be05a98`, `007478e`, `cf186b4`); PR #46 is not merged.

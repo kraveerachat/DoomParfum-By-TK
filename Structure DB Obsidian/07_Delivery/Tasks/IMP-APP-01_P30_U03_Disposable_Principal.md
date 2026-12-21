@@ -913,3 +913,53 @@ Authority: fresh one-time Owner exception PUB-S12 (option (a)) for account `krav
 1. Owner closes access gaps A1–A4 and commissions the exact-SHA independent review per `2026-12-20_IMP-APP-01_S12_Review_Handoff` (code `8e01a0c`, images s12d).
 2. PR #46 remains for the Owner's records-only merge decision.
 3. No later commit is pushed without a new authorization.
+
+## Session S13 (2026-12-21): root-cause remediation and acceptance closure
+
+**Authority:** Owner instruction "DoomParfum By TK — S13 Root-Cause Remediation and Acceptance Closure". Same task, branch and Draft PR #43; continuation of the W-R7 (#44) and M6-PX (#45) amendments. No new task and no new PR.
+
+**Status:** IN PROGRESS → author work complete; **U03 acceptance BLOCKED**.
+
+**Starting point:** local `0245209` (PUB-S12 records; published head `4adbfa48`).
+
+**Review:** the S12 consolidated independent runtime verification and delta review (held privately; `8d58ec55…c55c7`, 49,895 bytes). Its 185-file evidence manifest was rehashed with 0 mismatches. Sanitized record and ledger: [[2026-12-21_IMP-APP-01_S12_Independent_Review_Record]]. The independently resolved findings are not reopened.
+
+**Work (local commits):**
+- `5224bf0` S12-BE-01 (cleanup ownership from the lifecycle; broker-owned disposal and drain);
+- `eeaad1e` S12-B2-01 (set-union binding scanner; the shutil `copystat.lookup` pin with its AST gate);
+- `d3301dec30e5a23f0ee9cb48cd1ac47d747b5d1d`, the T39 teardown with `docker rm -fv` (harness only).
+
+**Evidence (author-run, fresh, final images `s13a` from `d3301de`):**
+- full regression 578: OK, 4 skipped (explained), 0 failures;
+- checks 13/13; parity 16/102; mutation 8/8;
+- T39 phase 1 PASS (34) and phase 2 PASS (37);
+- H1 within bounds;
+- the T46 modules pass, with the frozen row byte-equal to S12.
+
+Details: [[2026-12-21_IMP-APP-01_S13_Report]].
+
+**Owner decisions recorded:**
+- B-3 is accepted at the s12d / `8e01a0c` binding; s13a needs successor verification (DR-S13-1).
+- No dependency changes.
+- **Pending:** OD-T42-S13. See [[2026-12-21_IMP-APP-01_S13_Decision_Records]].
+
+**PR #46:** not merged; not modified. Its local `c20b5e7` stays local (DR-S13-4).
+
+**Related amendments (local):**
+- W-R7 r14 `2adcda7`, records `248f517` (`2026-12-21_DPT-PLAN-011_WR7_r14_Report`, on its own branch);
+- M6-PX r9 `c8203ed`, records `7a39324` (`2026-12-21_DPT-PLAN-011_M6PX_r9_Report`, on its own branch).
+
+**Blockers:**
+- the successor independent review of S13 ([[2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff]]);
+- B-2 acceptance and B-3 at s13a;
+- OD-T42-S13;
+- W-R7 (PB-1..3) for T45 and the amended T47;
+- raw M6 (M6-PX r9);
+- the T46 formal gate and C-PUBLIC-H.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #43 at `4adbfa48`; `AGENT_CREDENTIAL_REQUIRED`. Request: [[2026-12-21_S13_Publication_Authorization_Packet]].
+
+**Next action:**
+1. Owner decision PUB-S13.
+2. Owner decisions OD-T42-S13 and B-3 at s13a.
+3. Owner commissions a fresh successor reviewer.

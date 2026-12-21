@@ -1111,3 +1111,11 @@ U03 BLOCKED. New:
 ## 2026-12-20 — IMP-APP-01: PUB-S12 publication (records only)
 
 Draft PR #43 updated by fast-forward push `7a5cf77..4adbfa48abb3fe469a323eda1bb3884852824e08` (code checkpoint `8e01a0c`; 8 new commits; PR now 58 commits, 168 files, +286,866 / −0); title and body updated to the S12 head, evidence and blockers (update 2026-12-20T14:30:59Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; S12 corrections not independently reviewed; B-2 not promoted; B-3 INSUFFICIENT EVIDENCE; T46 review input only, NOT formally accepted; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3 unresolved).
+
+## 2026-12-21 — IMP-APP-01 S13: root-cause remediation (local)
+
+`5224bf0` (S12-BE-01: lifecycle-owned cleanup), `eeaad1e` (S12-B2-01: set-union binding scanner, with an exact shutil pin and AST gate), `d3301de` (T39 teardown `docker rm -fv`).
+
+s13a images: author-run full regression 578 OK, checks 13/13, T39 PASS, H1 within bounds. B-3 Owner-accepted at s12d; s13a needs successor verification. OD-T42-S13 pending.
+
+New: [[2026-12-21_IMP-APP-01_S13_Report]], [[2026-12-21_IMP-APP-01_S13_Summary]], [[2026-12-21_IMP-APP-01_S12_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S13_Decision_Records]], [[2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff]], [[2026-12-21_S13_Publication_Authorization_Packet]]. U03 BLOCKED.
