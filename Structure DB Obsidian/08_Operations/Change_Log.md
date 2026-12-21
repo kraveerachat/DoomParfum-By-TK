@@ -984,3 +984,7 @@ Docs only, local. New: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], the task note 
 ## 2026-12-22 — DPT-PLAN-014 S2: publication as Draft #47 and local D-V12-1 correction
 
 Published `3056e0d` as Draft [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) under the Owner's one-time exception, which has now expired. The Owner's proposed design direction is recorded in the PR description. Local and unpublished: plan r2 records that same-site POST search also needs a POST allow-list on the two catalogue routes, an origin check and content rules, and adds acceptance V12-A17. Earlier records are not edited.
+
+## 2026-12-22 — DPT-PLAN-014 S3: r3 reconciliation and planning closeout
+
+Docs only, local. The authorized push of `32d79a6` was not performed: the Owner's search-transport consistency gate failed (R-V12-13 and V12-A14 still stated unqualified method refusal; §21 had no rollback for the change). r3 `7e6fa9b` reconciles them and records the Owner's direction in §14. Closeout: S2 and S3 reports and summaries, and the task's one receipt [[2026-12-22_030912_DPT-PLAN-014_Mock_Catalogue_V1_2_Planning]]. Earlier records are not edited.
