@@ -955,3 +955,36 @@ Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `krav
 **Next action:**
 1. Qualified independent review of r14 at `2adcda7` (handoff on Draft #43).
 2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-21 (W-R7 r15, S14): S13 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S14 Targeted Remediation and M6-PX Planning Closeout", Workstream C. **Classification:** A, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Status:** IN PROGRESS → author work complete; **W-R7 BLOCKED**.
+
+**Starting point:** local records head `32bb2c7` (PUB-S13 records; parent `248f517`, which is Draft #44's published head).
+
+**Review:** the S13 consolidated independent runtime verification and delta review of r14 at `2adcda7` (held privately, 41,431 bytes, SHA-256 `cdb1928b…6b11`; manifest of 196 entries re-verified). Verdict on W-R7 r14: REJECT. S12-W7-01 is resolved; S12-W7-02 and S12-W7-03 are partly resolved, with named residuals.
+
+**Owner decision (S14):** the disclosed continuing non-author lead reviewer provenance is accepted, subject to the governing independent-review requirements and the verified fresh isolated reviewer scopes. No strict fresh-lead eligibility and no formal G-IND are claimed.
+
+**Work:** r15 at `27e144b`, with the corrections made in place:
+- §6.6: C's order;
+- §6.17 (b): first actual refusal; target weakening and collateral bypass; the void rule; (F1); (F2) with PR-1a; IL-8's survivor; NC-W7-25 under B-H;
+- §11: the IL, NC and per-check rows;
+- §6.1, §6.4 (vi), §6.18 (c) and §12.2 (5): a fresh trusted epoch after refusal and recovery;
+- §12: R-s item (8).
+
+**Checks:** copied blocks byte-identical; 49 IL rows bound; NC-W7-1 to NC-W7-28 with NC-W7-17b present; 62 T47 rows; validator 35 = baseline; `git diff --check` clean; privacy and secret scan clean.
+
+**Unchanged:** §6.17 (a) (4), A1-core, IDX-1, the history, OD-W7-1 to OD-W7-7, and C-PROV's status. No runtime implementation.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- T45 and the amended T47 AMENDMENT-DEPENDENT.
+- r15 not reviewed; a focused successor review is required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `248f517`; publication needs a fresh authorization (PUB-S14 packet, on the IMP-APP-01 branch).
+
+**Reports:** [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]] and [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].

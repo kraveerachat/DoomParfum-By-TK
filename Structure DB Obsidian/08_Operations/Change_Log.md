@@ -1046,3 +1046,13 @@ Disposable `wr7-exp7` is recorded in §10.7. W-R7 BLOCKED; PB-1..PB-3 unsatisfie
 ## 2026-12-21 — DPT-PLAN-011 W-R7: PUB-S13 publication (records only)
 
 Draft PR #44 updated by fast-forward push `b7aa2a9..248f51749e3b950e440c749e7efca4b63e58e8ed` (r14 `2adcda7`; 4 new commits); title and body updated to r14. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. W-R7 BLOCKED.
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r15 (S14)
+
+W-R7 r15 (`27e144b`) corrects the S13 review's residuals of S12-W7-02 and S12-W7-03 in place, with no new precedence layer:
+- C's check order (§6.6);
+- first actual refusal, target weakening versus collateral bypass, and a void rule; (F1) refused at or before the first GT; (F2) with PR-1a; IL-8's survivor; NC-W7-25 under B-H (§6.17 (b), §11);
+- a fresh trusted epoch after refusal and recovery (§6.1, §6.4 (vi), §6.18 (c), §12.2 (5));
+- R-s item (8) scoped (§12).
+
+W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].
