@@ -1131,3 +1131,9 @@ Draft PR #43 updated by fast-forward push `4adbfa4..fad585680d246bfc56516bf2d0f4
 Owner decisions recorded: B-3 at s13a; OD-T42-S13 (a); provenance.
 
 New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]], [[2026-12-21_IMP-APP-01_S13_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S14_Decision_Records]], [[2026-12-21_IMP-APP-01_S14_Successor_Review_Handoff]], [[2026-12-21_S14_Publication_Authorization_Packet]]. U03 BLOCKED. LOCAL_ONLY.
+
+## 2026-12-22 — IMP-APP-01: PUB-S14 publication (records only)
+
+- Draft PR #43 updated by a fast-forward push, `fad5856..84513e7ef962001418c2ba54960de347e9da0197` (B-2 `821ff41`); title and body updated to S14.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. #43 stays Draft; nothing was merged.
+- New local note: [[2026-12-22_IMP-APP-01_S14_Consolidated_Successor_Review_Handoff]].

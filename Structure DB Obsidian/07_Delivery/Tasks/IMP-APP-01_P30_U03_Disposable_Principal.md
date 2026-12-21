@@ -1027,3 +1027,53 @@ Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `krav
 2. The Owner's #45 merge (independent of #43 and #44).
 3. Owner commissioning, or not, of a successor review limited to S14.
 4. No commit is pushed without a new authorization.
+
+### 2026-12-22 — IMP-APP-01: PUB-S14 publication event (records only)
+
+**Status:** published as Draft. The S14 correction is not yet reviewed by a qualified independent reviewer; nothing is merged.
+
+**Event:** Draft PR #43 updated by a fast-forward push, `fad5856..84513e7ef962001418c2ba54960de347e9da0197`: the B-2 correction `821ff41` and 3 new commits. The PR now has 66 commits, 183 files, +289,820 / −0. The title and body were updated to S14, with the evidence classes, the scanner counterexamples and controls, and the full s13a and s14b image bindings.
+
+**Consolidated successor-review handoff:** prepared locally in this commit, [[2026-12-22_IMP-APP-01_S14_Consolidated_Successor_Review_Handoff]]. It is not published.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `84513e7`; Draft PR #44 (W-R7) to `87be1cc`; PR #45 (M6-PX) to `8a4aa0f` and marked Ready for Review.
+
+**Authority:** a fresh one-time Owner exception, PUB-S14 option (a). It covers the account `kraveerachat`, the three branches and the exact SHAs only. For #45 the Owner chose merge-preparation option (i), with Ready for Review allowed only once every planning-readiness requirement is verified. The exception expired when this operation ended.
+
+**Pre-push checks:**
+- the publishing identity;
+- remote heads #43 `fad5856`, #44 `248f517`, #45 `7a39324`, all as expected;
+- `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`;
+- fast-forward eligibility: 3 / 3 / 2 new commits, no merges;
+- the path scope of every newly exposed commit;
+- the secret and privacy scan of the newly exposed added lines: 0 hits. The one pattern match is a synthetic `class C:` fixture string in a test;
+- migrations 001–008 and the existing receipts unchanged; `git diff --check` clean;
+- `validate_docs.py` reports 44 / 35 / 57 diagnostics. **These are not clean results.** Every diagnostic was traced to `main`: an unresolved wiki link whose text is on `main` and in no added line, or one of 2 stale-evidence diagnostics that `main` itself produces. For #45, an untouched `main` checkout with only Project_Status, Decision_Log and Backlog in the validator's scope reproduced exactly the 22 extra diagnostics.
+
+**#45 readiness, verified:**
+- the r9 normative and fixture blobs (`9cad72ed…` / `0de4fb23…`) are identical at `c8203ed`, `7a39324` and `8a4aa0f`;
+- since r9 there are records-only insertions: +714 / −0;
+- exactly one new receipt, with FINAL_REVIEW_SHA `c8203ed` and every §4.6 minimum field;
+- the sanitized review record contains no agent ID or private location;
+- the Owner decisions and the checklist are present, and every Planning PR template section is in the live body;
+- no unresolved planning blocker.
+
+**Push:** one atomic, non-forced fast-forward push of the exact SHAs. Titles and bodies were then updated, and #45 was marked Ready for Review at 2026-12-21T18:23:02Z UTC.
+
+**Post-push:**
+- every remote head equals the authorized SHA;
+- #43 and #44 are OPEN and Draft; #45 is OPEN and Ready for Review;
+- base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, not merged;
+- each PR's changed-file list equals the local diff to `main`: 183 / 20 / 25;
+- each live body equals the prepared text.
+
+**Not done:** no merge, no new PR, no privilege change, no private evidence published, no Docker volume cleanup. `main`, PR #8 and PR #46 (still `cf186b4`) are unchanged.
+
+This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers:** U03 acceptance BLOCKED; B-2 awaits successor review; B-3 bound to s13a only (s14b not extended); formal T39 (including the D_r reading), T46 and C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN until the #45 merge and the T11/T46 integration; W-R7 BLOCKED (PB-1..3).
+
+**Next action:**
+1. Owner merge decision on #45 at `8a4aa0f`.
+2. Owner commissions the successor review of the S14 changes per the consolidated handoff.
+3. No later commit is pushed without a new authorization.
