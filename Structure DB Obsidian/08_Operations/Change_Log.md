@@ -1039,3 +1039,7 @@ Docs and measurement only, local, PROPOSED. r9 `c8203ed` addresses S12-M6-01:
 - NC-M6PX-17f.
 
 Author-run evidence: grammar 73/73, measurement PASS (M6-PX), controls 26 of 26. Raw M6 CONTRACT-OPEN. New: [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]], [[2026-12-21_DPT-PLAN-011_M6PX_r9_Summary]].
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX: PUB-S13 publication (records only)
+
+Draft PR #45 updated by fast-forward push `69a610e..7a39324475c6717a132c7fbd9eed23486ee55b32` (r9 `c8203ed`; 3 new commits); title and body updated to r9. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. Raw M6 CONTRACT-OPEN.

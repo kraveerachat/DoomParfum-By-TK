@@ -969,3 +969,19 @@ Details: [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]].
 1. Independent successor review of r9.
 2. The PUB-S13 decision.
 3. After that review, the OD-M6PX-2 (a) planning merge decision.
+
+### 2026-12-21 — DPT-PLAN-011 M6-PX: PUB-S13 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #45 updated by fast-forward push `69a610e..7a39324475c6717a132c7fbd9eed23486ee55b32` (r9 `c8203ed`; 3 new commits; PR now 21 commits, 17 files, +2,034 / −0); title and body updated to r9.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `fad5856`; Draft PR #44 (W-R7) to `248f517`; Draft PR #45 (M6-PX) to `7a39324`.
+
+Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs (remote #43 `4adbfa48`, #44 `b7aa2a99`, #45 `69a610ee` as expected), `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (5 / 4 / 3), secret and privacy scan of the newly exposed diffs (0 hits), validators at baseline (44 / 35 / 35), `git diff --check` clean, migrations 001–008, receipts and accepted normative documents unchanged, existing PRs reused and no new PR. Push: three non-forced fast-forward pushes of the exact SHAs; titles and bodies updated to S13, W-R7 r14 and M6-PX r9 (completed by 2026-12-21T12:16:35Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge; each PR's changed-file list equals the local diff to `main` (176 / 18 / 17); each PR body equals the prepared text. CI: none configured (0 checks on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published, no Docker volume cleanup. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** raw M6 CONTRACT-OPEN; successor independent review of r9 pending; T46 and C-PUBLIC-H BLOCKED.
+
+**Next action:**
+1. Qualified independent review of r9 at `c8203ed` (handoff on Draft #43).
+2. No later commit is pushed without a new authorization.
