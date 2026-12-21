@@ -13,7 +13,12 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 Planning only. `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-014_Mock_Catalogue_V1_2]].
 
-> **Revision r2 (local correction, 2026-12-22).** The publication preflight found that D-V12-1 (a) needs a method allow-list change as well as the CSP change: the V1.1 proxy answers every method except GET and HEAD with 405. r2 corrects §12, §14, §15, §16 and §20 to say so. r1 is published as Draft PR #47 head `3056e0d`. r2 is unpublished until the Owner authorizes it.
+> **Revisions (2026-12-22).**
+> - **r1:** the initial proposal.
+> - **r2:** D-V12-1 (a) needs a method allow-list change as well as the CSP change, because the V1.1 proxy answers every method except GET and HEAD with 405. r2 corrects §12, §14, §15 (new V12-A17), §16 and §20.
+> - **r3:** reconciles R-V12-13, V12-A14 and §21 with r2, and records the Owner's design direction in §14.
+>
+> Publication state is kept in the task note, not in this plan.
 
 V1.2 extends the merged V1.1 mock frontend. It **does not** amend [[DPT-PLAN-012_Luxury_Frontend_Editorial]] or [[DPT-PLAN-013_Frontend_V1_1_Amendment]]: every token, rule, font, header, route type and approved translation stays in force. Where V1.2 changes an accepted V1.1 behaviour, the change is listed in §13 and takes effect only if the Owner accepts it by merging this plan.
 
@@ -82,7 +87,7 @@ No third category is allowed. V1.2 therefore builds the catalogue on the shapes 
 | R-V12-10 | **Synthetic truthfulness:** every synthetic record and its provenance say they are synthetic. No mock path may emit a "reviewed" provenance kind, a real source, a licence, a URL, a score or a rating |
 | R-V12-11 | **English and Thai** for all new UI chrome. New Thai strings stay `draft` until the Owner reviews them. Record values are shown as recorded with their own language tag, never machine-translated (SUS-1 §9) |
 | R-V12-12 | **Isolation:** one server-only mode setting; a V1.2 build is `mock`. The live mode is not implemented. Fixture and mock-adapter modules are listed for the live-build exclusion check (BJ-07) |
-| R-V12-13 | **Security headers:** V1.1 privacy and security headers kept (CSP, `no-store`, noindex, method refusal, `prefetch={false}`); no new network egress; no client-side dataset on the catalogue route |
+| R-V12-13 | **Security headers and methods:** V1.1 privacy and security behaviour kept: the CSP, `no-store`, noindex, GET/HEAD-only routes with 405 and `Allow`, and `prefetch={false}`. The **only** exception is the bounded D-V12-1 change (§12, §14, V12-A17): CSP `form-action 'self'`, and POST accepted on `/explore` and `/th/explore` alone. No new network egress; no client-side dataset on the catalogue route |
 | R-V12-14 | **Accessibility:** WCAG 2.1 AA target (§11). No conformance claim without the stated tests |
 
 ## 5. Architecture: one read port, two adapters (one implemented)
@@ -201,7 +206,7 @@ Layout as in the V1.1 Explore wireframes: header, mock notice, h1, search, toolb
 - **Search:**
   - an explicit submit, by button or Enter, renders page 1 on the server;
   - there is no instant client-side filtering on the live-shaped path;
-  - the query transport is decision D-V12-1.
+  - the query transport follows D-V12-1 (§14): a same-site POST to `/explore` or `/th/explore`, under the rules of V12-A17.
 - **Toolbar:** one control per declared capability: Brand, Concentration, Note, Family (mock extra) and Sort.
   - Filter values come from the reader's own option list. In the mock this is derived from the synthetic set; the live reader declares none.
   - Invalid or undeclared filter values give V1.1's "This filter is unavailable" with Reset.
@@ -304,7 +309,7 @@ Labels:
 
 ## 12. Security, privacy and data-rights constraints (preserved)
 - **No network or storage:** no network call from the UI server or the browser to anything but itself; no service URL, credential or `NEXT_PUBLIC_*` identifier (BJ-03); no service worker, `localStorage`, IndexedDB or query history (PC-05).
-- **Headers and privacy:** `no-store` and noindex on every page; `prefetch={false}` on catalogue and detail links (PC-04); no query text in the URL or logs if D-V12-1 (a) is chosen.
+- **Headers and privacy:** `no-store` and noindex on every page; `prefetch={false}` on catalogue and detail links (PC-04); no query text in the URL or logs (D-V12-1 (a), V12-A17).
 - **CSP and methods:** both unchanged, except the bounded D-V12-1 (a) change in §14, made with Owner approval:
   - CSP `form-action 'self'`;
   - POST accepted **only** on `/explore` and `/th/explore`;
@@ -333,6 +338,12 @@ Labels:
 | D-V12-5 | Header instant search (C12-03) | **Submit-only** | Keep instant results as mock-only (a throwaway path) |
 | D-V12-6 | Thai drafts for new strings | **Agent drafts, Owner reviews in one batch** | The Owner supplies the Thai text |
 
+**Owner direction (2026-12-22).**
+- The recommended option for each of D-V12-1 to D-V12-6. D-V12-1 is directed subject to preserving the existing security requirements, with the header and method change documented for review (§12, V12-A14, V12-A17).
+- C12-01 to C12-06 accepted in principle.
+
+Both are subject to final planning acceptance at the merge of this plan. This is not an implementation authorization. DATA-01, DATA-04 and SEQ-01 are kept separate (§19).
+
 ## 15. Acceptance criteria (all NOT RUN; for the implementation task)
 | ID | Pass condition |
 |---|---|
@@ -349,7 +360,7 @@ Labels:
 | V12-A11 | Language switch keeps declared filters and sort, drops the handle and query, and works without scripting |
 | V12-A12 | V1.1 V01–V16 rerun on both languages, as amended by §13. The V1.1 receipt counts (`npm test` 122; Playwright 305 each in Chrome and Edge, candidate `53d0126`) are a baseline, not a target; a changed or removed test needs a stated reason |
 | V12-A13 | Accessibility per §11 with automated axe checks on every new state; keyboard-only paging and filtering |
-| V12-A14 | Headers and isolation unchanged: CSP (plus D-V12-1 if (a)), `no-store`, noindex, method refusal, no egress; clean `npm ci`, uncached image build, Docker preview smoke on `localhost:3000` |
+| V12-A14 | Headers, methods and isolation unchanged except the D-V12-1 change (§14):<br>• every CSP directive other than `form-action` (which becomes `'self'`) is byte-identical to V1.1, including the per-request nonce;<br>• `no-store` and noindex on every page;<br>• GET/HEAD-only with 405 and `Allow` on every route except the two catalogue POST routes covered by V12-A17;<br>• no egress;<br>• clean `npm ci`, uncached image build, Docker preview smoke on `localhost:3000` |
 | V12-A15 | Initial JS at most 200 KiB gzip per route and CLS at most 0.1 in both languages (V14 budgets) |
 | V12-A16 | Owner review of the new EN/TH strings recorded; no `draft` string shipped as reviewed |
 | V12-A17 | Under D-V12-1 (a): POST is refused with 405 and `Allow` on every route except `/explore` and `/th/explore`. A cross-origin or missing `Origin`, a wrong content type, an over-bound query or an undeclared field gives the fixed `invalid_request` view with no echo. The query appears in no URL, `Location` header, access-log line or client storage. Refresh and back navigation never resubmit the form |
@@ -418,4 +429,5 @@ None blocks this plan. They govern the real-data lane. The wording templates in 
 ## 21. Boundaries and rollback
 - **No change:** no application code in this PR; no change to `web/`, `database/`, `service/`, migrations, receipts, PR #8, #43 to #46, U01, U03 or any review state.
 - **Nothing external:** no external data, network fetch, dependency change, image generation, deployment or publication.
-- **Rollback:** revert the documentation PR. There is no runtime effect.
+- **Rollback of this plan:** revert the documentation PR. There is no runtime effect.
+- **Rollback of the D-V12-1 change, for IMP-WEB-03:** the change must stay confined to three places: the proxy method allow-list, the CSP `form-action` value and the catalogue form handler. Reverting those three restores V1.1's GET/HEAD-only routes and `form-action 'none'`. Falling back to option (b) or (c) needs a new Owner decision.
