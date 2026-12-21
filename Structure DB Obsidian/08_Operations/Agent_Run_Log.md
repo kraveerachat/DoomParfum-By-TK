@@ -1426,3 +1426,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | IMP-APP-01 S13 (root-cause remediation and acceptance closure) | Claude Code | NOT APPLICABLE | Draft PR #43 (published head `4adbfa48`; S13 not pushed) | `service/principal/broker.py`; `service/tests/b2_closure_probe.py`; `t39_driver.py`; `t39_stack.py`; 2 new test modules; S13 records (S12 review record, report, summary, decision records, handoff, PUB-S13 packet); task note, Project_Status, Backlog, Change_Log, Agent_Run_Log | RED → GREEN for S12-BE-01 and S12-B2-01; s13a 13/13 checks, parity, mutation 8/8, T39 34/37, full regression 578 OK, H1 within bounds; validator 44 baseline; diff-check; privacy and secret scan | author work complete; U03 BLOCKED; LOCAL_ONLY | code `d3301de`; records commit follows |
+
+## 2026-12-21 — IMP-APP-01 / PUB-S13 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | IMP-APP-01 / PUB-S13 publication | Claude Code | NOT APPLICABLE | Draft PR #43 (head `fad5856`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope, secret/privacy scan, validators, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |

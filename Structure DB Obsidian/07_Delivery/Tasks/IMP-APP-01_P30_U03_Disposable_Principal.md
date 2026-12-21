@@ -963,3 +963,21 @@ Details: [[2026-12-21_IMP-APP-01_S13_Report]].
 1. Owner decision PUB-S13.
 2. Owner decisions OD-T42-S13 and B-3 at s13a.
 3. Owner commissions a fresh successor reviewer.
+
+### 2026-12-21 — IMP-APP-01: PUB-S13 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #43 updated by fast-forward push `4adbfa4..fad585680d246bfc56516bf2d0f40347397c900d` (code checkpoint `d3301de`; 5 new commits; PR now 63 commits, 176 files, +288,363 / −0); title and body updated to S13, with the evidence classes and the OD-T42-S13 decision matrix.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `fad5856`; Draft PR #44 (W-R7) to `248f517`; Draft PR #45 (M6-PX) to `7a39324`.
+
+Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs (remote #43 `4adbfa48`, #44 `b7aa2a99`, #45 `69a610ee` as expected), `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (5 / 4 / 3), secret and privacy scan of the newly exposed diffs (0 hits), validators at baseline (44 / 35 / 35), `git diff --check` clean, migrations 001–008, receipts and accepted normative documents unchanged, existing PRs reused and no new PR. Push: three non-forced fast-forward pushes of the exact SHAs; titles and bodies updated to S13, W-R7 r14 and M6-PX r9 (completed by 2026-12-21T12:16:35Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge; each PR's changed-file list equals the local diff to `main` (176 / 18 / 17); each PR body equals the prepared text. CI: none configured (0 checks on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published, no Docker volume cleanup. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** U03 acceptance BLOCKED; S13 corrections awaiting successor review; B-2 not formally accepted; B-3 accepted for the S12 binding only, s13a pending successor verification and an Owner decision; OD-T42-S13 pending (not selected); T46 review input only, NOT formally accepted; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3).
+
+**Next action:**
+1. Owner decisions OD-T42-S13 and B-3 at s13a.
+2. Owner commissions a fresh successor review per `2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff` (code `d3301de`, images s13a).
+3. PR #46 remains for the Owner's records-only merge decision.
+4. No later commit is pushed without a new authorization.

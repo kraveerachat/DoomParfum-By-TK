@@ -1119,3 +1119,7 @@ Draft PR #43 updated by fast-forward push `7a5cf77..4adbfa48abb3fe469a323eda1bb3
 s13a images: author-run full regression 578 OK, checks 13/13, T39 PASS, H1 within bounds. B-3 Owner-accepted at s12d; s13a needs successor verification. OD-T42-S13 pending.
 
 New: [[2026-12-21_IMP-APP-01_S13_Report]], [[2026-12-21_IMP-APP-01_S13_Summary]], [[2026-12-21_IMP-APP-01_S12_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S13_Decision_Records]], [[2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff]], [[2026-12-21_S13_Publication_Authorization_Packet]]. U03 BLOCKED.
+
+## 2026-12-21 — IMP-APP-01: PUB-S13 publication (records only)
+
+Draft PR #43 updated by fast-forward push `4adbfa4..fad585680d246bfc56516bf2d0f40347397c900d` (code `d3301de`; 5 new commits; 176 files, +288,363 / −0); title and body updated to S13. Bounded one-time Owner exception PUB-S13 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; B-3 accepted for S12 only; OD-T42-S13 pending.
