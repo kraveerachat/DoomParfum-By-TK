@@ -4,13 +4,13 @@ project: DoomParfum By TK
 type: planning_amendment
 status: proposed
 owner: human-owner
-updated: 2026-12-20
-revision: r8
+updated: 2026-12-21
+revision: r9
 tags: [doomparfum, planning-amendment, application, p30-u03, privileges, m6, t11, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r8)
+# Post-PR30 U03 Amendment M6-PX: raw M6 exception for migration prefixes 005 and 006 (PROPOSED, r9)
 
 > **PROPOSED. Documentation only. Not effective until it is independently reviewed and the Human Owner merges it.** This is a standalone, separately reviewable docs-only planning amendment (class C, `DEVELOPMENT_WORKFLOW.md` §3.4 and §3.6). It is **not** part of Amendment A1-core, which became effective when the Owner merged PR #41 (merge `6c60de365e55b7d46ec1ff561631a206ca8ef1eb`, 2026-12-15). It is **not** part of the W-R7 proposal either. Until it is effective, the literal raw M6 rule of [[Post_PR30_U03_Application_Principal_Contract_r7]] §7.6 stays the acceptance baseline, and the implementation keeps reporting raw M6 as **CONTRACT-OPEN**. No migration is changed. No privilege, role or database is changed.
 
@@ -35,7 +35,7 @@ source_of_truth: "../../README.md"
 - AC-M6PX-3 and AC-M6PX-11 require exact diagnostic sets. NC-M6PX-17b's expected sets are corrected, and NC-M6PX-17c adds ten fixtures.
 - AC-M6PX-12: system access is compared with the companion fixture's exact line set, with its 189 lines and SHA-256 asserted separately, never with the run's own probe. NC-M6PX-21 shows the difference.
 - New author-run evidence: `m6px-r6`, `m6px-r6-grammar` and the negative-control run `m6px-r6-nc`. |
-| r7 | this revision | Addresses the S10 consolidated independent technical review of r6 at `25fe844` (records `bca980a`; verdict ACCEPT-WITH-CHANGES before planning merge; §13). The relaxation is not widened. **Changes strictness, oracle completeness and evidence only:**
+| r7 | `029fad1` | Addresses the S10 consolidated independent technical review of r6 at `25fe844` (records `bca980a`; verdict ACCEPT-WITH-CHANGES before planning merge; §13). The relaxation is not widened. **Changes strictness, oracle completeness and evidence only:**
 - §2.5 classifies every statement inside a routine or `DO` body with a bounded statement grammar. A nested direct `GRANT`/`REVOKE` is shaped like a top-level one, so a nested `GRANT` naming `dpt_guard` fails. An unknown body statement fails closed, and a nested `CREATE ROLE` may carry only negative attributes. A SQL-executing builtin is recognized also as a quoted identifier (S10-M6-01).
 - Condition 3 (b) and AC-M6PX-4: the system-access line carries column-only `INSERT`, `UPDATE` and `REFERENCES` as well as column `SELECT`. The fixture's 189 lines and SHA-256 are unchanged, because PostgreSQL 16.16 grants none of them by default (S10-M6-02).
 - The measured diagnostics are made exact (S10-M6-03):
@@ -47,13 +47,18 @@ source_of_truth: "../../README.md"
   - Every control has a forbidden-diagnostic list, which enforces "secondary none".
 - r6's count "27 fixtures" is corrected to 26 fixtures plus one pin-mutation control. r7 has 39 fixtures plus that control.
 - New author-run evidence: `m6px-r7`, `m6px-r7-grammar`, the negative-control run `m6px-r7-nc`, and RED runs against the unchanged r6 tools. |
-| r8 | this revision | Addresses the S11 consolidated independent delta review of r7 at `029fad1` (records `007478e`; verdict ACCEPT-WITH-CHANGES; §14). The relaxation is not widened. **Changes strictness, oracle completeness and evidence only:**
+| r8 | `3eb3f46` | Addresses the S11 consolidated independent delta review of r7 at `029fad1` (records `007478e`; verdict ACCEPT-WITH-CHANGES; §14). The relaxation is not widened. **Changes strictness, oracle completeness and evidence only:**
 - §2.5 lexing recognizes PostgreSQL Unicode-escaped identifiers and strings (`U&"…"`, `U&'…'`, with an optional `UESCAPE`) and decodes them before any comparison. An invalid escape, an invalid `UESCAPE` character or an unterminated form fails closed (`cond2:lex`). So a `U&` spelling of `dpt_guard` in a top-level or nested `GRANT`, or of a SQL-executing builtin, is caught (S11-M6-01).
 - §2.5 F1: the literal is checked for SQL-executing builtins in any spelling (`cond2:SQL-executing builtin in dynamic form`). A `%I` placeholder whose next token is `(` builds a call from an identifier and fails `cond2:identifier-constructed call in dynamic form` (S11-M6-01). No real migration has that shape.
 - AC-M6PX-8: under a custody lapse the literal M6 also evaluates the final predicate at 009: exactly `dpt_guard.principal_id()` for G and L, none for the probe (`literal-M6:009:<role> extra final routine` or `missing required routine`). New controls NC-M6PX-8b and 8c reach it (S11-M6-02).
 - §2.4: NC-M6PX-11b is a separate control for the SQL-standard-body `SECURITY DEFINER` variant of NC-M6PX-11, with a class-named secondary diagnostic. NC-M6PX-6's dependent-class diagnostic names its class. The measured inventory is stated exactly: **26 distinct measured controls** (S11-M6-02).
 - NC-M6PX-17e adds 19 scanner fixtures (16 negative, 3 clean); 58 in total.
 - New author-run evidence: `m6px-r8-grammar`, `m6px-r8`, the negative-control run `m6px-r8-nc`, and RED runs against the unchanged r7 tools. |
+| r9 | this revision | Addresses the S12 consolidated independent runtime verification and delta review of r8 at `3eb3f46` (records `69a610e`; verdict ACCEPT-WITH-CHANGES; §15). The relaxation is not widened. **Changes the condition-2 grammar's strictness and evidence only** (S12-M6-01):
+- §2.5 lexing: block comments nest, and the main lexer and the `UESCAPE` look-ahead now share one depth-aware comment scanner. A nested comment between a `U&` token and its `UESCAPE` clause can no longer end the comment early and hide the escape character. An unterminated nested comment fails `cond2:lex`.
+- §2.5 F1: a `%I` placeholder is now marked without surrounding whitespace, so identifier characters next to it stay part of the same token. Any identifier or quoted identifier that contains a `%I` placeholder (as a prefix, suffix or infix, or after a schema qualifier), followed by `(` after any comments, fails `cond2:identifier-constructed call in dynamic form`. The name is built from an argument, so the grammar refuses it instead of guessing the name.
+- NC-M6PX-17f adds 15 scanner fixtures (12 negative, 3 clean): 73 in total, the 58 earlier ones unchanged.
+- New author-run evidence: `m6px-r9-grammar`, a RED run of the unchanged r8 classifier, a measurement `m6px-r9-measure` and the negative-control run `m6px-r9-nc` with the unchanged r8 runners. Migrations 001–009 and the measurement runners are unchanged. |
 
 ## 1. Why this amendment exists
 
@@ -116,6 +121,8 @@ Each condition is checked on the disposable measurement (one fresh disposable Po
   - *(r8, S11-M6-01)* A Unicode-escaped identifier or string (`U&"…"`, `U&'…'`, optional `UESCAPE`) is decoded before every comparison, so it is compared exactly like its plain spelling. An escape the lexer cannot decode fails closed.
   - *(r8, S11-M6-01)* An F1 literal that names a SQL-executing builtin, in any spelling, fails `cond2:SQL-executing builtin in dynamic form`. An F1 literal in which the token after a `%I` placeholder is `(` fails `cond2:identifier-constructed call in dynamic form`, because the call target would be built from an argument.
   - *(r8)* The classifier passes NC-M6PX-17e with exact diagnostic sets: 58 fixtures in total, the 39 earlier ones unchanged.
+  - *(r9, S12-M6-01)* Comments are skipped the same way everywhere, nested to any depth, including between a `U&` token and its `UESCAPE` clause; an unterminated nested comment fails `cond2:lex`. An F1 literal in which an identifier or quoted identifier that contains a `%I` placeholder (prefix, suffix, infix or qualified) is followed by `(` fails `cond2:identifier-constructed call in dynamic form`.
+  - *(r9)* The classifier passes NC-M6PX-17f with exact diagnostic sets: 73 fixtures in total, the 58 earlier ones unchanged.
 - **AC-M6PX-4.** At 005 and 006, for G and L, by effective predicates: reachable M6 is empty; M5 is empty on every persistent user relation of every schema (table, column and sequence privileges); the system-relation privileges equal the exact line set of [[Post_PR30_U03_Amendment_M6_Prefix_Exception_System_Access_Fixture]] *(r5; r7: the line also carries column-only `INSERT`, `UPDATE` and `REFERENCES`, S10-M6-02)* (reported separately, never counted as M5); `TEMPORARY`/`CONNECT` are reported as the `PUBLIC`-default residual; the `pg_auth_members` edges are exactly those of condition 3 (d) *(r5)*; no SET-only role path exists; M7 is empty globally (no reachable `prosecdef` routine in any schema); and neither role holds USAGE on `dpt_guard` or `dpt`.
 - **AC-M6PX-5.** Every `pg_depend` row referencing a routine in the set, of every class and dependency type, resolves to an exact qualified identity and is of a permitted class (trigger, policy, rewrite rule, column default, constraint) on a relation where the role has no privilege. At 005 there are none. At 006 they are **exactly** the fixture of §3: 196 rows, all `pg_trigger` with `deptype = 'n'`, on 47 relations of schema `dpt`, 13 distinct functions; the trigger identity list and *(r4)* the full trigger tuple list (relation, trigger name, timing, level, events, constraint-trigger flag, function) each have the SHA-256 given there. Any other count, class, type or tuple fails. A legitimate change needs a new revision of this amendment; there is no recount allowance.
 - **AC-M6PX-6.** The T11 report lists, for 005 and 006 and for each role, the raw set by identity, its ACL source (`default PUBLIC`) and every dependent, and labels the prefix result `PASS (M6-PX)`, never plain `PASS`.
@@ -175,9 +182,10 @@ Each control is applied only in a separate disposable scratch database created f
 | NC-M6PX-21 | *(r6)* after prefix 005, `REVOKE SELECT ON pg_catalog.pg_settings FROM PUBLIC`: a system-access change that is equal for every role and prefix | 005 | primary `cond3(b): system access differs from the fixture` at 005 and 006 for every role. r5's runner compared each role with its own 005 probe and would have passed this |
 | NC-M6PX-17d | *(r7, S10-M6-01)* scanner fixtures: (u) a nested direct `GRANT USAGE ON SCHEMA dpt_guard` in a `DO` body; (v) a nested `GRANT EXECUTE ON FUNCTION "dpt_guard".principal_id()` in a plpgsql function; (w) the same inside `IF … THEN`, with `DPT_GUARD` unquoted; (x) a nested `GRANT` in a `LANGUAGE sql` body; (y) a nested membership `GRANT`; (z) `SELECT "query_to_xml"(…)`; (aa) `PERFORM pg_catalog."query_to_xml"(…)` in a body; (ab) a nested `SET ROLE`; (ac) a nested `ALTER DEFAULT PRIVILEGES … GRANT EXECUTE`; (ad) a nested `CALL`; (ae) a nested `CREATE ROLE … IN ROLE`; (af) clean: `RAISE NOTICE` text and a comment containing "grant … dpt_guard"; (ag) clean: the 001 pattern `IF NOT EXISTS … THEN CREATE ROLE x NOLOGIN NOSUPERUSER NOBYPASSRLS` | fixture | exact sets: (u) to (x) {`cond2:GRANT naming dpt_guard`}; (y) {`cond2:role membership grant/revoke`}; (z), (aa) {`cond2:SQL-executing builtin`}; (ab) to (ad) {`cond2:unclassified body statement`}; (ae) {`cond2:nested CREATE ROLE option`}; (af), (ag) none |
 | NC-M6PX-17e | *(r8, S11-M6-01)* scanner fixtures NC17ah to NC17az: (ah) a top-level `GRANT … ON FUNCTION U&"dpt\005fguard".principal_id()`; (ai) a nested `GRANT` in a `DO` body with lower-case `u&"\0064pt_guard"`; (aj) the same with a custom `UESCAPE '!'`; (ak) a 6-digit `\+00005f` escape; (al) a `U&` spelling of `query_to_xml` called in `SELECT`; (am) the same with a custom `UESCAPE`; (an) to (aq) F1 literals that call `query_to_xml` plain, as a quoted identifier, as a `U&` identifier, and with the whole format string written as `U&'…'`; (ar) `format('SELECT %I(…)', 'query_to_xml', …)`; (as) `format('SELECT pg_catalog.%1$I (…)', v, …)`; (at) to (aw) an invalid escape, an invalid `UESCAPE` character (`+`), code point zero and a lone surrogate; clean: (ax) a `U&` spelling of another schema, (ay) a doubled escape character, (az) an F1 literal whose `%I` arguments are identifiers that are not called (one of them the text `query_to_xml`) | fixture | exact sets: (ah) to (ak) {`cond2:GRANT naming dpt_guard`}; (al), (am) {`cond2:SQL-executing builtin`}; (an) to (aq) {`cond2:SQL-executing builtin in dynamic form`}; (ar), (as) {`cond2:identifier-constructed call in dynamic form`}; (at) to (aw) {`cond2:lex`}; (ax) to (az) none |
+| NC-M6PX-17f | *(r9, S12-M6-01)* scanner fixtures NC17ba to NC17bo. Nested comments before `UESCAPE`: (ba) a top-level `GRANT USAGE ON SCHEMA U&"dpt!005fguard" /* a /* b */ c */ UESCAPE '!'`; (bb) the same in a `DO` body; (bc) a `U&` spelling of `query_to_xml` with a custom escape after a nested comment, called in `SELECT`; (bd) three levels of nested comment and a line comment before `UESCAPE`; (be) an unterminated nested comment before `UESCAPE`; (bf) an F1 literal that calls a `U&` spelling of `query_to_xml` with a nested comment before `UESCAPE`. `%I` adjacency in F1: (bg) `%I_xml(…)` with argument `'query_to'`; (bh) `query_to_%I(…)`; (bi) positional infix `query%1$I_xml (…)`; (bj) quoted `"%I_xml"(…)`; (bk) `%I /* c /* d */ */ (…)`; (bl) `pg_catalog.%I_xml(…)`. Clean: (bm) an F1 literal with `%I_v` and `%I_id` that are not called; (bn) a `U&` spelling of another schema after a nested comment; (bo) a `GRANT` naming `dpt_guard` entirely inside a nested comment | fixture | exact sets: (ba), (bb), (bd) {`cond2:GRANT naming dpt_guard`}; (bc) {`cond2:SQL-executing builtin`}; (be) {`cond2:lex`}; (bf) {`cond2:SQL-executing builtin in dynamic form`}; (bg) to (bl) {`cond2:identifier-constructed call in dynamic form`}; (bm) to (bo) none |
 | NC-M6PX-22 | *(r7, S10-M6-02)* after prefix 005, `GRANT REFERENCES (oid) ON pg_catalog.pg_namespace TO PUBLIC`: a column-only system privilege on an already readable relation; variant 22b: `GRANT UPDATE (rolname) ON pg_catalog.pg_authid TO PUBLIC`, on a relation with no default access | 005 | primary `cond3(b): system access differs from the fixture` at 005 and 006 for every role. r6's line had column `SELECT` only and would have passed both (RED run) |
 
-NC-M6PX-15 to 17e run against the scanner alone, on synthetic text. *(r6)* NC-M6PX-2 drops a routine that no later migration references (with its dependent triggers), so that migrations 007 to 009 still load; dropping a routine that 007 grants on stops the run at an apply error, which AC-M6PX-11 does not count. The real migrations are the clean fixture: the scanner must pass them, comments and error-message strings included. NC-M6PX-18 to 20b keep the custody check passing, so a failure is attributable to the comparator and not to custody (finding M6PX-03).
+NC-M6PX-15 to 17f run against the scanner alone, on synthetic text. *(r6)* NC-M6PX-2 drops a routine that no later migration references (with its dependent triggers), so that migrations 007 to 009 still load; dropping a routine that 007 grants on stops the run at an apply error, which AC-M6PX-11 does not count. The real migrations are the clean fixture: the scanner must pass them, comments and error-message strings included. NC-M6PX-18 to 20b keep the custody check passing, so a failure is attributable to the comparator and not to custody (finding M6PX-03).
 
 
 ### 2.5 Condition-2 bounded grammar (r5; r6 complete F1 and pinned `%s`)
@@ -193,6 +201,8 @@ The classifier reads migrations 001 up to the prefix after CRLF→LF normalisati
 - positional parameters, numbers and operators.
 
 An `E'…'` string, an unterminated token or an unknown character fails closed. Statements are split on `;` outside quoted text.
+
+*(r9, S12-M6-01)* **Comments.** A block comment nests: each `/*` inside it opens a further level, and it ends only at the `*/` that closes the outermost level. One comment scanner is used wherever the lexer skips comments, including the look-ahead from a `U&` token to its `UESCAPE` clause. r8's look-ahead stopped at the first `*/`, so a nested comment could hide the escape character, and the token was then decoded with the default escape. An unterminated block comment, at any depth, fails `cond2:lex`.
 
 *(r8, S11-M6-01)* **Unicode escapes.** `U&"…"` identifiers and `U&'…'` strings are recognized, with an optional `UESCAPE '<c>'` after them (comments and whitespace may come between). The escape character, `\` by default, introduces `XXXX` or `+XXXXXX` hexadecimal code points; a doubled escape character is the character itself; UTF-16 surrogate pairs are combined. The decoded text replaces the token, so `U&"\0064pt_guard"` is the identifier `dpt_guard` (kept exact, as for any quoted identifier). An invalid code point (including zero), a lone surrogate, an escape character that is a hexadecimal digit, `+`, a quote or whitespace, or a truncated escape fails `cond2:lex`.
 
@@ -232,6 +242,7 @@ In a body, `EXECUTE` followed by `ON` is the privilege word of a nested `GRANT`/
   - Outside the trigger classes it does not name `dpt_guard`.
   - *(r8, S11-M6-01)* It names no SQL-executing builtin (the list below, in any spelling); otherwise it fails `cond2:SQL-executing builtin in dynamic form`.
   - *(r8, S11-M6-01)* No `%I` placeholder (positional or not) has `(` as its next token. Such a literal builds the name of a called routine from an argument, which the static grammar cannot bound, so it fails `cond2:identifier-constructed call in dynamic form`. No migration 001–009 has this shape.
+  - *(r9, S12-M6-01)* The `%I` placeholder is marked in the lexed literal **without** surrounding whitespace, so adjacent identifier characters stay part of one token. Any identifier or quoted identifier that contains the marker, at the start, the end, in the middle or after a schema qualifier, and whose next token (after comments) is `(`, fails `cond2:identifier-constructed call in dynamic form`. r8 padded the marker, so `%I_xml(…)` read as a placeholder followed by an uncalled identifier, and the literal passed even though the argument `'query_to'` makes the call `query_to_xml(…)`. Where a marker sits next to identifier characters that are not called, for example `dpt.%I_v`, nothing is reported. No migration 001–009 has a marked identifier in call position.
 
 **Other executing calls.** `format(…)` outside F1 is an expression (F2). Its text can reach the server only through `EXECUTE`, which F1 limits. A call to a SQL-executing builtin (`query_to_xml*`, `cursor_to_xml*`, `dblink*`, `lo_import`, `lo_export`, `pg_read_file`, `pg_read_binary_file`) fails anywhere. *(r7, S10-M6-01)* This holds whether the name is unquoted or a quoted identifier (compared case-insensitively, which rejects conservatively). *(r8)* It also holds for a `U&` spelling, after decoding, and inside an F1 literal.
 
@@ -257,6 +268,8 @@ The four statement, literal and argument hashes are kept with the classifier in 
 *(r7) Author-run check `m6px-r7-grammar` (non-effective).* Every statement of 001–009 is classified, including every body statement; per-file statement counts now include body statements (001: 34, 002: 24, 003: 46, 004: 118, 005: 242, 006: 172, 007: 464, 008: 32, 009: 7). The F1 sites, the `%s` sites (exactly P-1 to P-4, five placeholders, none stale) and the `GRANT` naming `dpt_guard` counts (0 in 001–006, 10 in 007, 2 in 009) are unchanged. 39 of 39 fixtures (NC-M6PX-15 to 17d) give exactly their diagnostic sets. The pin-mutation control, now built into the classifier, fails with exactly `cond2:unpinned %s site` at 005 statement 19 and one stale pin. RED: the unchanged r6 classifier misses all 11 new negative fixtures of NC-M6PX-17d (for example it reports nothing for a nested direct `GRANT` naming `dpt_guard` or for a quoted `query_to_xml`), and passes the two clean ones.
 
 *(r8) Author-run check `m6px-r8-grammar` (non-effective).* 58 of 58 fixtures (NC-M6PX-15 to 17e) give exactly their diagnostic sets, and the pin-mutation control holds. For the real migrations, the classes, the dynamic sites, the `%s` pins, the pin control and the results of all 39 r7 fixtures are byte-equal to `m6px-r7-grammar`. The per-file statement counts are unchanged. RED: the unchanged r7 classifier misses all 16 new negative fixtures (15 give no diagnostic; NC17aq gives only the generic `cond2:unclassified dynamic SQL`) and passes the three clean ones.
+
+*(r9) Author-run check `m6px-r9-grammar` (non-effective).* 73 of 73 fixtures (NC-M6PX-15 to 17f) give exactly their diagnostic sets, and the pin-mutation control holds. For the real migrations, the per-file findings, statement classes, statement counts, dynamic sites and `%s` pins are equal to `m6px-r8-grammar`, and so are the results of all 58 r8 fixtures. RED: the unchanged r8 classifier gets 10 of the 15 new fixtures wrong: (ba) to (bd), (bf), (bg), (bi), (bj) and (bl) give no diagnostic, and (be) gives `cond2:GRANT naming dpt_guard` instead of `cond2:lex`. It already catches (bh) and (bk), and it passes the three clean ones.
 
 The implementation of this classifier, once the amendment is effective, is a test-only change on the IMP-APP-01 branch.
 
@@ -359,7 +372,7 @@ What it unblocks once effective: raw M6 at prefixes 005/006 changes from CONTRAC
 
 ## 6. Delivery route
 
-Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. It now includes the merge of `main` `6c60de3` (commit `b6408ef`). Publication: one docs-only Draft Planning Amendment PR **when the Owner authorizes it** (none is authorized now; `AGENT_CREDENTIAL_REQUIRED`). *(r7)* Published as Draft PR #45 under the one-time PUB-S10 exception (r6 records head `bca980a`; publication verified; the exception has expired). r7 continues on the same branch and PR (OD-M6PX-3); pushing r7 needs a fresh bounded authorization. *(r8)* r7 was published under PUB-S11 (records `007478e`; the exception has expired). r8 continues on the same branch and PR; pushing it needs a fresh bounded authorization (PUB-S12). It is independent of the merged A1-core and of the W-R7 successor, and touches neither's files. Merge order relative to W-R7 is the Owner's choice; neither depends on the other.
+Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created from `main` `31fe9abf7cfb7b02e1b62925a62f829ab1f2cbe0`. It now includes the merge of `main` `6c60de3` (commit `b6408ef`). Publication: one docs-only Draft Planning Amendment PR **when the Owner authorizes it** (none is authorized now; `AGENT_CREDENTIAL_REQUIRED`). *(r7)* Published as Draft PR #45 under the one-time PUB-S10 exception (r6 records head `bca980a`; publication verified; the exception has expired). r7 continues on the same branch and PR (OD-M6PX-3); pushing r7 needs a fresh bounded authorization. *(r8)* r7 was published under PUB-S11 (records `007478e`; the exception has expired). r8 continues on the same branch and PR; pushing it needs a fresh bounded authorization (PUB-S12). *(r9)* r8 was published under PUB-S12 (records `69a610e`; the exception has expired). r9 continues on the same branch and PR; pushing it needs a fresh bounded authorization (PUB-S13). It is independent of the merged A1-core and of the W-R7 successor, and touches neither's files. Merge order relative to W-R7 is the Owner's choice; neither depends on the other.
 
 ## 7. Evidence references (public-safe)
 
@@ -412,6 +425,13 @@ Class **C**, its own branch `plan/p30-u03-m6-prefix-exception`, first created fr
   - **26 controls**: NC-M6PX-1 to 14 (8b, 8c, 9b, 11b, 13a, 13b), 18 to 20b, 21, 22 and 22b. The scanner fixtures are counted under the grammar check;
   - result SHA-256 `29b1bd024199dc0a4862af1538fa09970dd45480ab50b996917a12d8b8824226`; runner SHA-256 `a324d08e2507c1fea6bde9ef8bfa7ae7098ea51367e5758a1bbf4079badca1fb`;
   - **26 of 26 controls count** in one run (rc 0): each reports every diagnostic §2.4 names, and none of its forbidden diagnostics; no apply-error stop; no scratch container left. There was no failed attempt.
+- *(r9)* Grammar check `m6px-r9-grammar` (author-run, 2026-12-21, non-effective; migrations at the last commit that touched them, `ed35f19`):
+  - output SHA-256 `b7cd2c02742712902788f9a09b535db5ca8fe54fc4cc7b9f5e6b6e65b32b8541`; classifier SHA-256 `1fd0c273d8e5afe245e1152e995b035f06786f63aa9c77e938127d81596acb9e`;
+  - 73 of 73 fixtures (NC-M6PX-15 to 17f) give exactly their named diagnostic sets; the pin-mutation control holds;
+  - for 001–009 the per-file findings, classes, counts, dynamic sites and `%s` pins, and the 58 r8 fixture results, are equal to `m6px-r8-grammar`.
+- *(r9)* RED for S12-M6-01: the unchanged r8 classifier on the 15 NC-M6PX-17f fixtures gets 10 wrong (see §2.5); it already catches (bh) and (bk) and passes the 3 clean ones. Output SHA-256 `6524bfc8be807219d7b3ca932494b1e2f9aff3edf785cec69ee80c04457ebb91`; RED launcher SHA-256 `f645974f3db54d49068cfbac8a2516f38b906a18f579785625d1a02b4f97be7c`.
+- *(r9)* Measurement `m6px-r9-measure` (author-run, 2026-12-21, with the unchanged r8 runner SHA-256 `b77446b5…aebed6be`; PostgreSQL 16.16 pinned image `ce811508…`, `--network none`, disposable): output SHA-256 `d21babdc184151b0ff7b109de02aea6a6b1edfaea9b21898dcc052244c82782f`. Status `PASS (M6-PX)`, 0 failures, 0 custody failures, no container left. The output equals `m6px-r8` in every field except the disposable server's `system_identifier`. This is a regression check: r9 does not change the measurement.
+- *(r9)* Negative-control run `m6px-r9-nc` (author-run, 2026-12-21, unchanged r8 runner SHA-256 `a324d08e…badca1fb`): **26 of 26 controls count** (rc 0); result SHA-256 `29b1bd024199dc0a4862af1538fa09970dd45480ab50b996917a12d8b8824226`, byte-equal to `m6px-r8-nc` and to the result that the S12 reviewer's own run reproduced. The anonymous volumes of the disposable containers were removed after the run, by their exact identities.
 - PostgreSQL privilege model and default ACLs: https://www.postgresql.org/docs/16/ddl-priv.html; role membership (INHERIT and SET options): https://www.postgresql.org/docs/16/role-membership.html
 
 ## 8. Review dispositions (r2 review)
@@ -532,4 +552,40 @@ The reviewer re-ran the r7 classifier in memory over the exact migrations (39 of
 - Raw M6 is **CONTRACT-OPEN** until an independent review of r8 and the Owner's ordinary Human merge.
 - T46 and C-PUBLIC-H stay **BLOCKED**; C-PROV stays open.
 
-r8 has not been independently reviewed.
+*(r9 note)* S11-M6-01 is now PARTIAL, and S11-M6-02 is RESOLVED, according to the S12 review (§15). Neither is reopened.
+
+## 15. Review dispositions (r8, S12 consolidated independent runtime verification and delta review)
+
+The review of r8 at `3eb3f46` (records `69a610e`) was Owner-commissioned and independent of the author. It is held privately; 49,895 bytes, SHA-256 `8d58ec55280d8cf564c18944ba7f1a07a509ee8240deccc0108b6c11209d55c7`. Verdict on M6-PX r8: **ACCEPT-WITH-CHANGES**; #45 stays Draft for two bounded grammar corrections. Raw M6 stays CONTRACT-OPEN and the exception is not effective.
+
+The reviewer re-ran the r8 classifier in memory (58 of 58 and the pin control) and the exact r7 classifier (42 of 58: the 39 original fixtures and the 3 clean ones). It replayed all 26 retained measured outputs and ran the launcher itself: 26 of 26, result SHA-256 `29b1bd…4226`.
+
+| Finding | Severity | Disposition in r9 (author claim; not independently verified) |
+|---|---|---|
+| S11-M6-02 (literal 009 fallback, NC-M6PX-11b, control inventory) | — | **RESOLVED** by the S12 review with independent grammar and PostgreSQL evidence. Not reopened; the r9 negative-control run reproduces the same result byte for byte |
+| S11-M6-01 (`U&` and F1 builtins) | — | The S12 review found it **PARTIAL**: the 16 r8 negatives are corrected, and the two remaining bypasses are recorded as S12-M6-01 |
+| S12-M6-01 (1): the `UESCAPE` look-ahead skips a comment to the first `*/`, unlike the nesting main lexer, so a nested comment before `UESCAPE` hides a custom escape character (no findings for `dpt_guard` in a top-level `GRANT`, or for `query_to_xml` directly and in F1) | HIGH | Accepted. §2.5 **Comments**: one depth-aware comment scanner is shared by the main lexer and the `UESCAPE` look-ahead, and an unterminated nested comment fails `cond2:lex` (AC-M6PX-3). NC-M6PX-17f (ba) to (bf), with (bn) and (bo) as clean controls. RED on r8 (all 6 wrong); GREEN on r9 (§7) |
+| S12-M6-01 (2): the padded `%I` marker loses identifier adjacency, so `format('SELECT %I_xml(%L, …)', 'query_to', …)` gives no finding although it builds `query_to_xml(…)` | HIGH | Accepted, by refusing rather than reconstructing the name. §2.5 F1: the marker is unpadded, and any identifier or quoted identifier containing it in call position fails `cond2:identifier-constructed call in dynamic form` (AC-M6PX-3). NC-M6PX-17f (bg) to (bl), with (bm) as the clean control. RED on r8 (4 of 6 wrong; (bh) and (bk) were already caught); GREEN on r9 (§7) |
+
+### 15.1 Readiness assessment (author, r9)
+
+| Item | State |
+|---|---|
+| Condition-2 grammar (§2.5) | r9 corrects both S12-M6-01 bypasses; 73 of 73 fixtures; the real migrations are classified exactly as under r8. **Needs an independent review at r9's exact SHA**, which is OD-M6PX-1 |
+| Measurement and measured controls (conditions 1, 3, 4 and 5; AC-M6PX-1, 2, 4 to 8, 10 to 12) | unchanged since r8; S11-M6-02 independently RESOLVED; r9 re-runs: measurement equal to r8 apart from `system_identifier`, and 26 of 26 controls byte-equal |
+| Migrations 001–008, 009 and the receipts | unchanged (last commit touching migrations `ed35f19`; 009 blob `951babad…`); no new 009 semantics |
+| Effectivity | **not effective**. Requires: an independent review of r9; then the Owner's ordinary Human merge of the planning amendment (OD-M6PX-2 (a)); then the test-only classifier and the T11/T46 effective rule on the IMP-APP-01 branch, with condition 5 in the same run before implementation acceptance |
+| Raw M6 | **CONTRACT-OPEN** |
+
+**Owner directions (unchanged; §11):**
+- OD-M6PX-1: a successor independent review of r9 at its exact SHA is required.
+- OD-M6PX-2: proceed toward (a), the normal Human merge of the bounded planning exception, on condition that the corrections are verified; no migration-history rewrite.
+- OD-M6PX-3: the PUB-S12 publication of Draft PR #45 (`69a610e`) is recorded; r9 continues there.
+
+**Unchanged:**
+- The relaxation: only S005/S006, only default `PUBLIC` EXECUTE, only prefixes 005 and 006.
+- Migrations 001–008.
+- Raw M6 is **CONTRACT-OPEN** until an independent review of r9 and the Owner's ordinary Human merge.
+- T46 and C-PUBLIC-H stay **BLOCKED**; C-PROV stays open.
+
+r9 has not been independently reviewed.
