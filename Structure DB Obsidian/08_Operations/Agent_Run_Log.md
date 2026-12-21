@@ -1390,3 +1390,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | DPT-PLAN-011 / M6-PX S14 (closeout) | Claude Code | Draft PR #45 (live head `7a39324`) | NOT APPLICABLE | sanitized review record, receipt, PR description, S14 report and summary (new); task note, Backlog, Decision_Log, Project_Status, Change_Log, Agent_Run_Log (append) | review and manifest hashes (196/196); r9 blobs equal to FINAL_REVIEW_SHA; validator 57 (35 baseline + 22 pre-existing links newly in scope; 0 from added lines); privacy scan; `git diff --check` | PLANNING_REVIEW_READY (local) | this records commit, LOCAL_ONLY |
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX / PUB-S14 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 M6-PX / PUB-S14 publication | Claude Code | PR #45, Ready for Review (head `8a4aa0f`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, fast-forward, newly exposed scope, secret/privacy scan, migrations/receipts, `git diff --check`, validator diagnostics traced to `main` (44 / 35 / 57, not clean); post-push heads, PR state, file lists and body equality verified | published; Ready for Review; exception expired; this records commit LOCAL_ONLY | records commit follows |

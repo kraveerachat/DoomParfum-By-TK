@@ -1053,3 +1053,8 @@ The S13 independent review ACCEPTED r9 at `c8203ed`, and it is reconciled. Added
 - [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]] and [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Summary]].
 
 The normative text is unchanged and the exception is not effective. LOCAL_ONLY.
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX: PUB-S14 publication (records only)
+
+- PR #45 updated by a fast-forward push, `7a39324..8a4aa0f74b13deb651512c4170a3d3cdfa34c860`; the final description was published and the PR marked Ready for Review after the readiness checks.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. Nothing was merged; the Owner merge target is `8a4aa0f`.

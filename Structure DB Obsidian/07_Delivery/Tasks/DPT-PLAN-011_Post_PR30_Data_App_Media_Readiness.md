@@ -1098,3 +1098,55 @@ Consolidated M6-PX reports index (the r3 to r9 sessions did not list one; this i
 | [[2026-12-21_DPT-PLAN-011_M6PX_PR45_Final_Description]] | S14 | `3c952613b50ec09f6d951d942e0b695e03c28a4b3afce5270fa27917e7e63aa6` | PUBLIC_SAFE |
 | [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]] | S14 (receipt) | `add8936aa3ffce8e87dec961a6c487b5c64dfa5040001cf520ca625674c83dc4` | PUBLIC_SAFE |
 | private review original (not in the repository) | S13 independent review | `cdb1928b14e044363f8b59cfcfc3a6cdbf553444e1d41635b53c489987446b11` | PRIVATE |
+
+### 2026-12-22 — DPT-PLAN-011 M6-PX: PUB-S14 publication event (records only)
+
+**Status:** published and Ready for Review (planning). Not merged; the merge is the Human Owner's.
+
+**Event:** PR #45 updated by a fast-forward push, `7a39324..8a4aa0f74b13deb651512c4170a3d3cdfa34c860`: the closeout and the immutable planning receipt, 2 new commits. The PR now has 25 files, +2,574 / −0. The title and the final description were published, and the PR was marked Ready for Review.
+
+**Owner merge target:** `8a4aa0f74b13deb651512c4170a3d3cdfa34c860`.
+
+**Receipt:** the receipt `2026-12-21_221500_DPT-PLAN-011_M6PX_Planning` is unchanged. This event is recorded here, not in it.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `84513e7`; Draft PR #44 (W-R7) to `87be1cc`; PR #45 (M6-PX) to `8a4aa0f` and marked Ready for Review.
+
+**Authority:** a fresh one-time Owner exception, PUB-S14 option (a). It covers the account `kraveerachat`, the three branches and the exact SHAs only. For #45 the Owner chose merge-preparation option (i), with Ready for Review allowed only once every planning-readiness requirement is verified. The exception expired when this operation ended.
+
+**Pre-push checks:**
+- the publishing identity;
+- remote heads #43 `fad5856`, #44 `248f517`, #45 `7a39324`, all as expected;
+- `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`;
+- fast-forward eligibility: 3 / 3 / 2 new commits, no merges;
+- the path scope of every newly exposed commit;
+- the secret and privacy scan of the newly exposed added lines: 0 hits. The one pattern match is a synthetic `class C:` fixture string in a test;
+- migrations 001–008 and the existing receipts unchanged; `git diff --check` clean;
+- `validate_docs.py` reports 44 / 35 / 57 diagnostics. **These are not clean results.** Every diagnostic was traced to `main`: an unresolved wiki link whose text is on `main` and in no added line, or one of 2 stale-evidence diagnostics that `main` itself produces. For #45, an untouched `main` checkout with only Project_Status, Decision_Log and Backlog in the validator's scope reproduced exactly the 22 extra diagnostics.
+
+**#45 readiness, verified:**
+- the r9 normative and fixture blobs (`9cad72ed…` / `0de4fb23…`) are identical at `c8203ed`, `7a39324` and `8a4aa0f`;
+- since r9 there are records-only insertions: +714 / −0;
+- exactly one new receipt, with FINAL_REVIEW_SHA `c8203ed` and every §4.6 minimum field;
+- the sanitized review record contains no agent ID or private location;
+- the Owner decisions and the checklist are present, and every Planning PR template section is in the live body;
+- no unresolved planning blocker.
+
+**Push:** one atomic, non-forced fast-forward push of the exact SHAs. Titles and bodies were then updated, and #45 was marked Ready for Review at 2026-12-21T18:23:02Z UTC.
+
+**Post-push:**
+- every remote head equals the authorized SHA;
+- #43 and #44 are OPEN and Draft; #45 is OPEN and Ready for Review;
+- base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, not merged;
+- each PR's changed-file list equals the local diff to `main`: 183 / 20 / 25;
+- each live body equals the prepared text.
+
+**Not done:** no merge, no new PR, no privilege change, no private evidence published, no Docker volume cleanup. `main`, PR #8 and PR #46 (still `cf186b4`) are unchanged.
+
+This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers:** None for the #45 planning merge. After the merge, raw M6 stays CONTRACT-OPEN until the effective T11/T46 test-only integration on #43, with condition 5 at 007, 008 and 009 in the same run. T46 and C-PUBLIC-H stay BLOCKED.
+
+**Next action:**
+1. Human Owner review and merge of #45 at `8a4aa0f` (the Owner only).
+2. After a verified merge: the post-merge record, then the T11/T46 integration on #43.
+3. No later commit is pushed without a new authorization.
