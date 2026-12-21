@@ -66,6 +66,10 @@ PROCESS_API = re.compile(
 # exec) stay out of scope, as the accepted exclusion contract allows. Every resolved reference is a `code` hit (or
 # `main_guard` inside the true body of a main guard) and must therefore be a reviewed, pinned site or the closure
 # fails; the no_process_api_callers gate uses the same resolution.
+# S14 (S13-B2-01, HIGH): literal module imports (`__import__('os')`, `import_module('os')`, `sys.modules['os']`) and
+# constant getattr are now resolved as receivers and bindings, every assignment target is bound, and an untracked
+# flow of a process-module value is reported fail-closed (see ast_process_refs); only dynamic module NAMES, exec/eval
+# and cross-module attributes other than `<x>.os|posix|pty` stay out of scope.
 OS_PROC_ATTRS = frozenset({
     "system", "popen", "execl", "execle", "execlp", "execlpe", "execv", "execve", "execvp", "execvpe",
     "spawnl", "spawnle", "spawnlp", "spawnlpe", "spawnv", "spawnve", "spawnvp", "spawnvpe",
@@ -74,36 +78,96 @@ PROC_MODULES = {"os": ("os_process", OS_PROC_ATTRS), "posix": ("os_process", OS_
                 "pty": ("pty_module", frozenset({"spawn", "fork"}))}
 
 
+def _is_sys_modules(e) -> bool:
+    return isinstance(e, ast.Attribute) and e.attr == "modules" and isinstance(e.value, ast.Name) \
+        and e.value.id == "sys"
+
+
+def _const_str(e):
+    return e.value if isinstance(e, ast.Constant) and isinstance(e.value, str) else None
+
+
 def _import_target(value):
-    """`__import__('os')` / `importlib.import_module('os')` (one constant argument naming a process module) -> 'os'."""
-    if isinstance(value, ast.Call) and value.args and isinstance(value.args[0], ast.Constant) \
-            and value.args[0].value in PROC_MODULES:
-        f = value.func
-        if (isinstance(f, ast.Name) and f.id in ("__import__", "import_module")) or \
-                (isinstance(f, ast.Attribute) and f.attr == "import_module"):
-            return value.args[0].value
+    """S14 (S13-B2-01): a literal module expression naming a process module -> that module, else None.
+    `__import__('<m>'…)` (the builtin or any `….__import__`; it returns the TOP package, so `__import__('os.path')`
+    is `os`), `import_module('<m>')` / `importlib.import_module('<m>')`, the module name given positionally or as
+    `name=`; `sys.modules['<m>']` and `sys.modules.get('<m>'…)`. A non-constant module name is a dynamic import,
+    out of scope as the accepted exclusion contract allows."""
+    if isinstance(value, ast.Subscript) and _is_sys_modules(value.value):
+        m = _const_str(value.slice)
+        return m if m in PROC_MODULES else None
+    if not isinstance(value, ast.Call):
+        return None
+    f = value.func
+    fname = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
+    if fname == "get" and _is_sys_modules(f.value if isinstance(f, ast.Attribute) else None) and value.args:
+        m = _const_str(value.args[0])
+        return m if m in PROC_MODULES else None
+    if fname in ("__import__", "import_module"):
+        arg = value.args[0] if value.args else next((k.value for k in value.keywords if k.arg == "name"), None)
+        m = _const_str(arg)
+        if m is not None:
+            m = m.split(".")[0] if fname == "__import__" else m
+            return m if m in PROC_MODULES else None
     return None
 
 
-def ast_process_refs(tree) -> list:
-    """S12 (S11-B2-01): [(form, line, what)] for every reference to a named process API reached through import
-    syntax: an attribute of a module alias (`import os as o; o.system`), a name bound by `from os|posix|pty import`
-    (single- or multi-line, with or without `as`; the binding line itself and every later use), and any name of the
-    API after a star import from those modules. Pure over the parsed module.
+def _is_getattr(node) -> bool:
+    if not (isinstance(node, ast.Call) and len(node.args) >= 2):
+        return False
+    f = node.func
+    return (isinstance(f, ast.Name) and f.id == "getattr") or \
+        (isinstance(f, ast.Attribute) and f.attr == "getattr" and isinstance(f.value, ast.Name)
+         and f.value.id == "builtins")
 
-    S13 (S12-B2-01, HIGH): the binding model. A name maps to the SET of every process binding it receives anywhere
-    in the module, never to the last one walked: ('mod', m) for a process module, ('api', m, attr) for a process
-    API. Sources: import / import-as, from-import (any layout, `as`), and plain single-name assignment or walrus
-    whose value is a bound name, `<bound module>.<api>`, `getattr(<bound module>, '<api>')` or
-    `__import__`/`import_module('<module>')`, propagated to a fixed point. Scope, order, control flow and later
-    rebinding to other values are ignored, so a use is reported when ANY binding makes it a process API (union,
-    over-approximation). `getattr(<bound module>, <non-constant>)` cannot be resolved and is reported (fail closed).
-    Out of scope, as the accepted exclusion contract allows: attribute/container stores (`self.x = os`), calls
-    returning modules, exec/eval and cross-module re-exports (a re-export's own `from os import ...` line is itself a
-    reported site that must be a reviewed pin)."""
+
+# S14 (S13-B2-01): a process-module value passed as the FIRST argument of these builtins is inspected, not kept.
+SAFE_ARG0_CALLS = frozenset({"getattr", "hasattr", "isinstance", "type", "id", "repr", "str", "callable", "dir"})
+# a member access on a process module that yields its namespace (dynamic lookup) is reported as unresolved
+NAMESPACE_ATTRS = frozenset({"__dict__", "__getattribute__", "__getattr__"})
+
+
+def ast_process_refs(tree) -> list:
+    """[(form, line, what)] for every reference to a named process API the module makes through import syntax,
+    bindings and receiver expressions. Pure over the parsed module.
+
+    S12 (S11-B2-01): attribute of a module alias (`import os as o; o.system`), a name bound by `from os|posix|pty
+    import` (any layout, `as`; the binding line and every later use), any name of the API after a star import.
+
+    S13 (S12-B2-01): the binding model. A name maps to the SET of every process binding it receives anywhere in the
+    module, never to the last one walked: ('mod', m) for a process module, ('api', m, attr) for a process API.
+    Scope, order, control flow and later rebinding to other values are ignored (union, over-approximation),
+    propagated to a fixed point.
+
+    S14 (S13-B2-01, HIGH): the expression and binding model as a whole.
+    * One recursive evaluator `ev` gives the bindings any expression can carry: a bound name (or a star-imported
+      API name), a walrus (its value), a literal module import (`_import_target`), an attribute of a process
+      module that names an API, an attribute NAMED like a process module (`<x>.os`: a re-export, over-approximated
+      as that module), `getattr(<module>, '<api>')` plus the bindings of its default, and both branches of a
+      conditional or boolean expression.
+    * Bindings: EVERY target of an assignment (chained `a = b = v`; tuple/list targets paired element-wise with an
+      equal-length literal, otherwise every name in the pattern receives every element; starred names), annotated
+      assignment, walrus, `for`/comprehension targets over a literal container (every element), parameter
+      defaults (positional and keyword-only, functions and lambdas), and `from <any> import os|posix|pty [as n]`.
+    * Events, for ANY receiver expression: `<expr>.<api>` and `getattr(<expr>, '<api>')` where `<expr>` evaluates
+      to a process module; `getattr(<module>, <non-constant>)` and `<module>.__dict__`/`__getattribute__`/
+      `__getattr__` are unresolved and reported (fail closed); every load of a name bound to a process API.
+    * Fail closed: a process-module value that flows where the model cannot follow it is reported as an
+      unresolved reference: an attribute or subscript store, a name bound to a container holding it, a container
+      element that no destructuring target receives, a call argument (except the first argument of
+      SAFE_ARG0_CALLS), a keyword or starred argument, return/yield/await/lambda body, augmented assignment, a class
+      base, `with`/`raise`, or any other position not listed as safe. Safe positions: an attribute receiver, a
+      tracked binding source, a call's function, a comparison operand, a statement expression, an `if`/`while`/
+      `assert` test, `not`, an f-string field, a subscript index or base, `del`.
+    Out of scope, as the accepted exclusion contract allows: dynamic module names (`__import__(x)`), exec/eval,
+    and values flowing through other modules' attributes other than `<x>.os|posix|pty`."""
     bind: dict = {}
     star: set = set()
     refs = []
+    parent: dict = {}
+    for node in ast.walk(tree):
+        for ch in ast.iter_child_nodes(node):
+            parent[id(ch)] = node
 
     def add(name, target) -> bool:
         s = bind.setdefault(name, set())
@@ -120,59 +184,159 @@ def ast_process_refs(tree) -> list:
                     add(top, ("mod", top))               # `import os` / `import os.path` binds `os`
                 elif a.asname is not None and a.name in PROC_MODULES:
                     add(a.asname, ("mod", a.name))       # `import os as o` (not `import os.path as p`)
-        elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module in PROC_MODULES:
-            form, attrs = PROC_MODULES[node.module]
-            for a in node.names:
-                if a.name == "*":
-                    star.add(node.module)
-                    refs.append((form, node.lineno, f"from {node.module} import *"))
-                elif a.name in attrs:
-                    add(a.asname or a.name, ("api", node.module, a.name))
-                    refs.append((form, getattr(a, "lineno", node.lineno), f"from {node.module} import {a.name}"))
+        elif isinstance(node, ast.ImportFrom):
+            if node.level == 0 and node.module in PROC_MODULES:
+                form, attrs = PROC_MODULES[node.module]
+                for a in node.names:
+                    if a.name == "*":
+                        star.add(node.module)
+                        refs.append((form, node.lineno, f"from {node.module} import *"))
+                    elif a.name in attrs:
+                        add(a.asname or a.name, ("api", node.module, a.name))
+                        refs.append((form, getattr(a, "lineno", node.lineno), f"from {node.module} import {a.name}"))
+            for a in node.names:                         # S14: `from <any> import os [as n]` (re-export)
+                if a.name in PROC_MODULES:
+                    add(a.asname or a.name, ("mod", a.name))
 
-    def mods(expr):
-        return {t[1] for t in bind.get(expr.id, ()) if t[0] == "mod"} if isinstance(expr, ast.Name) else set()
+    def mods(targets) -> set:
+        return {t[1] for t in targets if t[0] == "mod"}
 
-    def value_targets(value) -> set:
-        """Process bindings a single assigned value carries (empty when none)."""
-        if isinstance(value, ast.Name):
-            return set(bind.get(value.id, ()))
-        if isinstance(value, ast.Attribute):
-            return {("api", m, value.attr) for m in mods(value.value) if value.attr in PROC_MODULES[m][1]}
-        m = _import_target(value)
+    def ev(e) -> set:
+        """Process bindings expression `e` can evaluate to (empty when none)."""
+        if isinstance(e, ast.Name):
+            out = set(bind.get(e.id, ()))
+            out |= {("api", m, e.id) for m in star if e.id in PROC_MODULES[m][1]}
+            return out
+        if isinstance(e, ast.NamedExpr):
+            return ev(e.value)
+        if isinstance(e, ast.IfExp):
+            return ev(e.body) | ev(e.orelse)
+        if isinstance(e, ast.BoolOp):
+            return set().union(*(ev(v) for v in e.values))
+        m = _import_target(e)
         if m is not None:
             return {("mod", m)}
-        if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "getattr" \
-                and len(value.args) >= 2 and isinstance(value.args[1], ast.Constant):
-            return {("api", m, value.args[1].value) for m in mods(value.args[0])
-                    if value.args[1].value in PROC_MODULES[m][1]}
+        if isinstance(e, ast.Attribute):
+            out = {("api", m, e.attr) for m in mods(ev(e.value)) if e.attr in PROC_MODULES[m][1]}
+            if e.attr in PROC_MODULES:
+                out.add(("mod", e.attr))
+            return out
+        if _is_getattr(e):
+            a = _const_str(e.args[1])
+            out = set()
+            if a is not None:
+                out = {("api", m, a) for m in mods(ev(e.args[0])) if a in PROC_MODULES[m][1]}
+                if a in PROC_MODULES:
+                    out.add(("mod", a))
+            if len(e.args) >= 3:
+                out |= ev(e.args[2])
+            return out
         return set()
 
-    assigns = []
+    def leaves(e, through_containers: bool) -> list:
+        """The expression nodes a value assigned from `e` may come from (transparent through conditional, boolean
+        and walrus expressions; through literal containers and starred elements only when asked)."""
+        if isinstance(e, ast.NamedExpr):
+            return leaves(e.value, through_containers)
+        if isinstance(e, ast.IfExp):
+            return leaves(e.body, through_containers) + leaves(e.orelse, through_containers)
+        if isinstance(e, ast.BoolOp):
+            return [x for v in e.values for x in leaves(v, through_containers)]
+        if through_containers and isinstance(e, (ast.Tuple, ast.List, ast.Set)):
+            return [x for v in e.elts for x in leaves(v, True)]
+        if through_containers and isinstance(e, ast.Starred):
+            return leaves(e.value, True)
+        return [e]
+
+    def names_in(t) -> list:
+        if isinstance(t, ast.Name):
+            return [t.id]
+        if isinstance(t, (ast.Tuple, ast.List)):
+            return [n for x in t.elts for n in names_in(x)]
+        if isinstance(t, ast.Starred):
+            return names_in(t.value)
+        return []
+
+    def only_names(t) -> bool:
+        if isinstance(t, ast.Name):
+            return True
+        if isinstance(t, (ast.Tuple, ast.List)):
+            return all(only_names(x) for x in t.elts)
+        if isinstance(t, ast.Starred):
+            return only_names(t.value)
+        return False
+
+    pairs = []          # (name, [source expression nodes]): name receives the union of their bindings
+    tracked: set = set()
+
+    def bind_target(t, value, marks: set) -> None:
+        """Pair target pattern `t` with value `value`; `marks` collects the source nodes a NAME receives."""
+        if isinstance(t, ast.Name):
+            src = leaves(value, False)
+            pairs.append((t.id, src))
+            marks.update(id(x) for x in src)
+        elif isinstance(t, (ast.Tuple, ast.List)) and isinstance(value, (ast.Tuple, ast.List)) \
+                and len(t.elts) == len(value.elts) \
+                and not any(isinstance(x, ast.Starred) for x in list(t.elts) + list(value.elts)):
+            for a, b in zip(t.elts, value.elts):
+                bind_target(a, b, marks)
+        elif isinstance(t, (ast.Tuple, ast.List, ast.Starred)):
+            src = leaves(value, True)                  # unpaired destructuring: every name, every element
+            for n in names_in(t):
+                pairs.append((n, src))
+            if only_names(t):
+                marks.update(id(x) for x in src)
+        # attribute / subscript store: nothing bound, nothing marked (an escape if the value is a process module)
+
     for node in ast.walk(tree):
-        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            assigns.append((node.targets[0].id, node.value))
-        elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)) and isinstance(node.target, ast.Name) \
-                and node.value is not None:
-            assigns.append((node.target.id, node.value))
+        if isinstance(node, ast.Assign):
+            per = []
+            for t in node.targets:                     # S14: every target, not only a single Name
+                s: set = set()
+                bind_target(t, node.value, s)
+                per.append(s)
+            tracked |= set.intersection(*per) if per else set()
+        elif isinstance(node, ast.AnnAssign) and node.value is not None:
+            s = set()
+            bind_target(node.target, node.value, s)
+            tracked |= s
+        elif isinstance(node, ast.NamedExpr):
+            pairs.append((node.target.id, leaves(node.value, False)))
+        elif isinstance(node, (ast.For, ast.AsyncFor, ast.comprehension)) \
+                and isinstance(node.iter, (ast.Tuple, ast.List, ast.Set)):
+            src = [x for v in node.iter.elts for x in leaves(v, True)]
+            for n in names_in(node.target):
+                pairs.append((n, src))
+            if only_names(node.target):
+                tracked |= {id(x) for x in src}
+        elif isinstance(node, ast.arguments):
+            pos = list(node.posonlyargs) + list(node.args)
+            for a, d in list(zip(pos[len(pos) - len(node.defaults):], node.defaults)) + \
+                    [(a, d) for a, d in zip(node.kwonlyargs, node.kw_defaults) if d is not None]:
+                src = leaves(d, False)
+                pairs.append((a.arg, src))
+                tracked |= {id(x) for x in src}
+
     changed = True
     while changed:                                       # fixed point: every binding set only grows, finitely
         changed = False
-        for name, value in assigns:
-            for target in value_targets(value):
-                changed |= add(name, target)
+        for name, src in pairs:
+            for x in src:
+                for target in ev(x):
+                    changed |= add(name, target)
 
     for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
-            for m in sorted(mods(node.value)):
+        if isinstance(node, ast.Attribute):
+            for m in sorted(mods(ev(node.value))):
                 if node.attr in PROC_MODULES[m][1]:
-                    refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.attr} via {node.value.id}"))
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr" \
-                and len(node.args) >= 2:
-            for m in sorted(mods(node.args[0])):
-                a = node.args[1]
-                if not isinstance(a, ast.Constant) or a.value in PROC_MODULES[m][1]:
-                    what = a.value if isinstance(a, ast.Constant) else "<unresolved>"
+                    refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.attr}"))
+                elif node.attr in NAMESPACE_ATTRS:
+                    refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.attr} <unresolved>"))
+        elif _is_getattr(node):
+            for m in sorted(mods(ev(node.args[0]))):
+                a = _const_str(node.args[1])
+                if a is None or a in PROC_MODULES[m][1] or a in NAMESPACE_ATTRS:
+                    what = a if a is not None else "<unresolved>"
                     refs.append((PROC_MODULES[m][0], node.lineno, f"getattr({m}, {what})"))
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
             for t in sorted(bind.get(node.id, ())):
@@ -181,6 +345,51 @@ def ast_process_refs(tree) -> list:
             for m in sorted(star):
                 if node.id in PROC_MODULES[m][1]:
                     refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.id} via *"))
+
+    def safe(n) -> bool:
+        """Whether the process-module value of expression node `n` stays inside the model (see docstring)."""
+        if id(n) in tracked:
+            return True
+        cur = n
+        while True:
+            p = parent.get(id(cur))
+            if isinstance(p, ast.IfExp) and cur is not p.test or isinstance(p, ast.BoolOp) \
+                    or isinstance(p, ast.NamedExpr) and cur is p.value \
+                    or _is_getattr(p) and len(p.args) >= 3 and cur is p.args[2]:
+                cur = p                                   # transparent: the enclosing expression decides
+                continue
+            break
+        if p is None:
+            return True
+        if isinstance(p, ast.Attribute):
+            return cur is p.value
+        if isinstance(p, ast.Call):
+            if cur is p.func:
+                return True
+            f = p.func
+            fname = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else None
+            return bool(p.args) and cur is p.args[0] and fname in SAFE_ARG0_CALLS
+        if isinstance(p, (ast.Compare, ast.Expr, ast.UnaryOp, ast.FormattedValue, ast.Delete)):
+            return True
+        if isinstance(p, (ast.If, ast.While, ast.Assert)) or isinstance(p, ast.IfExp):
+            return cur is p.test
+        if isinstance(p, ast.comprehension):
+            return cur in p.ifs
+        if isinstance(p, ast.Subscript):
+            return True                                   # `<module>[…]` or `d[<module>]`: not a stored value
+        return False                                      # every other position: fail closed
+
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.NamedExpr, ast.IfExp, ast.BoolOp)):
+            continue                                      # transparent; their leaves are checked
+        if not isinstance(getattr(node, "ctx", ast.Load()), ast.Load):
+            continue                                      # a store/delete target is not a value being read
+        if not isinstance(node, ast.expr):
+            continue
+        ms = mods(ev(node))
+        if ms and not safe(node):
+            for m in sorted(ms):
+                refs.append((PROC_MODULES[m][0], node.lineno, f"untracked {m} module value <unresolved>"))
     return sorted(set(refs))
 
 
@@ -346,10 +555,14 @@ SITES: dict = {   # S11: 12 stdlib asyncio pins relocated for CPython 3.14.11 (i
     ('stdlib', 'os.py', 'os_process', '<module>'): [
         ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): os builds its process API from the posix C module by star import at import; creates no process',
          frozenset([(55, 'e58b1a2653d666ff')])),
+        ('inert', None, 'S14 (S13-B2-01 fail-closed: a process-module value passed as a call argument): `import posix` then `__all__.extend(_get_exports_list(posix))`; the helper returns the module\'s public names (strings) for __all__, the module object is not kept and no process API is called through it; then `del posix`',
+         frozenset([(73, '8053a6da9d4abd54')])),
     ],
     ('stdlib', 'os.py', 'os_process', '_execvpe'): [
         ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): exec helper selects os.execve/os.execv for the exec*p* wrappers; process only when called; no loaded non-defining caller (gate)',
          frozenset([(619, '4644e3a982627f44'), (622, '0a5d5c2713c5f0a2')])),
+        ('definition', 'no_process_api_callers', 'S14 (S13-B2-01 binding resolution: `exec_func = execve` / `exec_func = execv`, both star-imported from posix): the two calls of the exec function selected at 619/622 inside the exec*p* helper; process only when called; no loaded non-defining caller (gate)',
+         frozenset([(627, '1974d27850646aa6'), (637, '60fdac689643b93b')])),
     ],
     ('stdlib', 'os.py', 'os_process', '_spawnvef'): [
         ('definition', 'no_process_api_callers', 'S12 (S11-B2-01 AST resolution): spawn helper forks inside the spawn* wrappers; process only when called; no loaded non-defining caller (gate)',
@@ -755,6 +968,40 @@ def elf_undefined(path: str) -> list:
     return sorted(set(out))
 
 
+# S14 (S13-B2-02): the exact CPython 3.14.11 shutil.copystat lookup definitions the shutil gate accepts (compared as
+# ASTs parsed by the running interpreter, so positions and formatting do not matter; anything else fails closed).
+SHUTIL_LOOKUP_DEFS = (
+    "def lookup(name):\n    return getattr(os, name, _nop)\n",
+    "def lookup(name):\n    fn = getattr(os, name, _nop)\n    if fn in os.supports_follow_symlinks:\n"
+    "        return fn\n    return _nop\n",
+)
+
+
+def _bindings(node, ident: str) -> list:
+    """[(line, kind)] of every place under `node` (nested scopes included) that binds or declares `ident`: a
+    store/delete target (any assignment, walrus, for/with/comprehension target, augmented assignment), a function
+    or lambda parameter, a def/class name, a global/nonlocal declaration, an import alias, an except handler name or
+    a match capture. Over-approximating on purpose: a nested binding is reported even when it is local."""
+    out = []
+    for n in ast.walk(node):
+        if isinstance(n, ast.Name) and n.id == ident and not isinstance(n.ctx, ast.Load):
+            out.append((n.lineno, "name"))
+        elif isinstance(n, ast.arg) and n.arg == ident:
+            out.append((n.lineno, "arg"))
+        elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and n.name == ident:
+            out.append((n.lineno, "def"))
+        elif isinstance(n, (ast.Global, ast.Nonlocal)) and ident in n.names:
+            out.append((n.lineno, "decl"))
+        elif isinstance(n, ast.alias) and (n.asname or n.name.split(".")[0]) == ident:
+            out.append((getattr(n, "lineno", 0), "import"))
+        elif isinstance(n, ast.ExceptHandler) and n.name == ident:
+            out.append((n.lineno, "except"))
+        elif isinstance(n, (ast.MatchAs, ast.MatchStar)) and n.name == ident or \
+                isinstance(n, ast.MatchMapping) and n.rest == ident:
+            out.append((n.lineno, "match"))
+    return out
+
+
 def _callers(loaded_sources: dict, pattern: str, exclude: tuple) -> list:
     pat, out = re.compile(pattern), []
     for p, (dist, rel) in loaded_sources.items():
@@ -838,13 +1085,30 @@ def gates(loaded_sources: dict, cfg) -> dict:
                              and isinstance(a[0].value, str) else None)
             elif isinstance(n, ast.Name) and n.id == "lookup" and isinstance(n.ctx, ast.Load) and id(n) not in funcs:
                 escapes.append(n.lineno)
-        defs = sorted(sh_qual(n.lineno) + "|" + ",".join(x.arg for x in n.args.args) for n in ast.walk(sh_tree)
-                      if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "lookup")
+        lookup_nodes = [n for n in ast.walk(sh_tree)
+                        if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "lookup"]
+        defs = sorted(sh_qual(n.lineno) + "|" + ",".join(x.arg for x in n.args.args) for n in lookup_nodes)
+        # S14 (S13-B2-02, MEDIUM): prove `name` reaches both getattr calls unmodified and the free names resolve to
+        # the module's os, the builtin getattr and copystat's _nop. (1) Each lookup definition equals, as an AST
+        # (decorators, arguments, defaults and body), one of the two exact CPython 3.14.11 definitions, one each.
+        # (2) Nothing in either lookup (body, decorators, defaults, nested scopes) binds `name`. (3) In the whole
+        # module, `os` is bound only by its one import, `getattr` never, `_nop` only by copystat's one `def`.
+        want = sorted(ast.dump(ast.parse(s).body[0]) for s in SHUTIL_LOOKUP_DEFS)
+        exact = sorted(ast.dump(n) for n in lookup_nodes) == want
+        param_rebinds = sorted({ln for n in lookup_nodes for part in (n.body, n.decorator_list, n.args.defaults,
+                                                                       n.args.kw_defaults)
+                                for x in part if x is not None for ln, _k in _bindings(x, "name")})
+        free = {i: _bindings(sh_tree, i) for i in ("os", "getattr", "_nop")}
+        free_ok = ([k for _l, k in free["os"]] == ["import"] and free["getattr"] == []
+                   and [k for _l, k in free["_nop"]] == ["def"]
+                   and all(sh_qual(ln) == "copystat._nop" for ln, _k in free["_nop"]))
         sh_ok = (unresolved == [431, 436] and all(sh_qual(n) == "copystat.lookup" for n in unresolved)
                  and bool(names) and all(isinstance(x, str) and x not in OS_PROC_ATTRS for x in names)
-                 and not escapes and defs == ["copystat.lookup|name", "copystat.lookup|name"])
+                 and not escapes and defs == ["copystat.lookup|name", "copystat.lookup|name"]
+                 and exact and not param_rebinds and free_ok)
         sh_detail.update({"unresolved_getattr_lines": unresolved, "lookup_names": names, "escapes": escapes,
-                          "lookup_defs": defs})
+                          "lookup_defs": defs, "lookup_bodies_exact": exact, "param_rebinds": param_rebinds,
+                          "free_name_bindings": {k: sorted(v) for k, v in free.items()}})
     g["shutil_copystat_lookup_constant"] = {"ok": sh_ok, "detail": sh_detail}
     sh_allowed = {"stdlib:shutil.py:431", "stdlib:shutil.py:436"} if sh_ok else set()
     c = []

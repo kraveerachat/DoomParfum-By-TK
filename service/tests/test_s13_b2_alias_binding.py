@@ -256,6 +256,8 @@ class S13_B2_NegativeControls(unittest.TestCase):
 
 
 
+# S14: the second lookup body is now the exact CPython 3.14.11 body (it was `fn = …; return fn`), because the S14
+# gate (S13-B2-02) accepts only the two exact lookup definitions; the getattr lines stay at 431 and 436.
 SHUTIL_SHAPE = """\
 import os
 def copystat(src, dst, *, follow_symlinks=True):
@@ -270,7 +272,9 @@ def copystat(src, dst, *, follow_symlinks=True):
         # *and* it supports follow_symlinks
         def lookup(name):
             fn = getattr(os, name, _nop)
-            return fn
+            if fn in os.supports_follow_symlinks:
+                return fn
+            return _nop
     st = lookup("stat")(src)
     lookup("utime")(dst)
     lookup(%s)(dst)
