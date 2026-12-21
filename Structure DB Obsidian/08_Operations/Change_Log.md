@@ -976,3 +976,7 @@ Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfu
 ## 2026-12-19 — DPT-PLAN-011 A1-core S6: independent-review import and validator clarification
 
 Docs only, local. Imported the Post-PR42 consolidated independent review for the PR #42 scope (ACCEPT-WITH-CHANGES). Erratum 2 to the S3 Report: the 46→57 validator rise is 11 pre-existing Project_Status targets (the task note's 5 were already counted). The S3 Report is not edited; the 408-line erratum is preserved. New: [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]]; [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
+
+## 2026-12-22 — DPT-PLAN-014 S1: Mock Catalogue V1.2 planning package
+
+Docs only, local. New: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], the task note [[DPT-PLAN-014_Mock_Catalogue_V1_2]], the S1 report and the summary. The plan builds a synthetic-data catalogue on the accepted POST30-READ-1 shapes behind one server-only read port, with declared capabilities, a fixture-to-backend migration and a separate data-readiness lane. It changes no code and no earlier record. `IMPLEMENTATION_NOT_STARTED=YES`.
