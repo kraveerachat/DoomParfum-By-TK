@@ -551,3 +551,11 @@ New rows only; earlier rows are not changed. PR #45 verified OPEN (Ready for Rev
 | IMP-WEB-03 (proposed ID) | IMPLEMENT | NOT CREATED | not created | merged DPT-PLAN-014 | NOT STARTED | Intake after that merge |
 
 [[DPT-PLAN-014_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-014 published as Draft #47 (S2)
+
+Supersedes the DPT-PLAN-014 row of the preceding section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c41` | head `3056e0d`, 7 files, MERGEABLE at creation; local r2 correction (D-V12-1 method allow-list) unpublished | Owner: planning review; decide on publishing r2; merge |

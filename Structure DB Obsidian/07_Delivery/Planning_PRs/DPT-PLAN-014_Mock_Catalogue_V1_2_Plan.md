@@ -13,6 +13,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 Planning only. `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-014_Mock_Catalogue_V1_2]].
 
+> **Revision r2 (local correction, 2026-12-22).** The publication preflight found that D-V12-1 (a) needs a method allow-list change as well as the CSP change: the V1.1 proxy answers every method except GET and HEAD with 405. r2 corrects §12, §14, §15, §16 and §20 to say so. r1 is published as Draft PR #47 head `3056e0d`. r2 is unpublished until the Owner authorizes it.
+
 V1.2 extends the merged V1.1 mock frontend. It **does not** amend [[DPT-PLAN-012_Luxury_Frontend_Editorial]] or [[DPT-PLAN-013_Frontend_V1_1_Amendment]]: every token, rule, font, header, route type and approved translation stays in force. Where V1.2 changes an accepted V1.1 behaviour, the change is listed in §13 and takes effect only if the Owner accepts it by merging this plan.
 
 ## 1. Inputs and identity
@@ -302,7 +304,11 @@ Labels:
 
 ## 12. Security, privacy and data-rights constraints (preserved)
 - **No network or storage:** no network call from the UI server or the browser to anything but itself; no service URL, credential or `NEXT_PUBLIC_*` identifier (BJ-03); no service worker, `localStorage`, IndexedDB or query history (PC-05).
-- **Headers and privacy:** `no-store` and noindex on every page; `prefetch={false}` on catalogue and detail links (PC-04); no query text in the URL or logs if D-V12-1 (a) is chosen; CSP unchanged except as D-V12-1 requires, with Owner approval.
+- **Headers and privacy:** `no-store` and noindex on every page; `prefetch={false}` on catalogue and detail links (PC-04); no query text in the URL or logs if D-V12-1 (a) is chosen.
+- **CSP and methods:** both unchanged, except the bounded D-V12-1 (a) change in §14, made with Owner approval:
+  - CSP `form-action 'self'`;
+  - POST accepted **only** on `/explore` and `/th/explore`;
+  - GET and HEAD everywhere else, with 405 and `Allow` as today.
 - **No data reaches the client:** no dataset, cursor internals, provenance list or fixture prose (BJ-02, BJ-04 scan extended to the mock build).
 - **No real data:** no real records, sources, rights or images. Synthetic data only, marked at every entry point (product principle 3).
 - **Untouched:** U01, U03, M6-PX, W-R7, PR #8, the database, migrations, receipts and the deferred independent reviews.
@@ -320,7 +326,7 @@ Labels:
 ## 14. Owner decisions for this plan
 | ID | Question | Recommended | Alternatives |
 |---|---|---|---|
-| D-V12-1 | How the search query travels | **(a)** Same-origin POST submission rendered on the server; later pages via opaque handles. The query stays out of the URL, history and access logs (READ-BUDGET-1). Needs the mock CSP `form-action 'self'`, which SUS-1 already plans for live | (b) GET `?q=`: bookmarkable and simplest, but the query lands in the URL, history and logs; (c) keep V1.1's in-memory client query for the mock only (a mock-only path; contradicts §2) |
+| D-V12-1 | How the search query travels | **(a)** Same-origin POST submission rendered on the server; later pages via opaque handles. The query stays out of the URL, history and access logs (READ-BUDGET-1). Needs two bounded mock changes. (1) CSP `form-action 'self'`, which SUS-1 already plans for live. (2) The proxy method allow-list gains POST on `/explore` and `/th/explore` only; every other route keeps GET and HEAD with 405 and `Allow`. Rules for an accepted POST: a same-origin `Origin` check (the SUS-1 SP-06 pattern); `application/x-www-form-urlencoded` only; the READ-1 query bound plus declared filter and sort fields, with anything else giving the fixed `invalid_request` view; no redirect that places the query in a URL; refresh and later pages use the response-scoped handle (BJ-06), not a form resubmission | (b) GET `?q=`: bookmarkable and simplest, but the query lands in the URL, history and logs; (c) keep V1.1's in-memory client query for the mock only (a mock-only path; contradicts §2) |
 | D-V12-2 | Detail reference | **UUID references now (C12-01)** | Keep slugs in the mock and change at live time (two code paths) |
 | D-V12-3 | Dataset size | **48 records** (12 V1.1 + 36 new) | 24 (3 pages); 96 (more paging stress; more Owner review load) |
 | D-V12-4 | V1.1 family filter and editorial extras | **Keep as the declared mock-only capability `extras`**, visually separate, with no live path | Drop them from catalogue and detail now (Home and Notes keep their family content) |
@@ -346,6 +352,7 @@ Labels:
 | V12-A14 | Headers and isolation unchanged: CSP (plus D-V12-1 if (a)), `no-store`, noindex, method refusal, no egress; clean `npm ci`, uncached image build, Docker preview smoke on `localhost:3000` |
 | V12-A15 | Initial JS at most 200 KiB gzip per route and CLS at most 0.1 in both languages (V14 budgets) |
 | V12-A16 | Owner review of the new EN/TH strings recorded; no `draft` string shipped as reviewed |
+| V12-A17 | Under D-V12-1 (a): POST is refused with 405 and `Allow` on every route except `/explore` and `/th/explore`. A cross-origin or missing `Origin`, a wrong content type, an over-bound query or an undeclared field gives the fixed `invalid_request` view with no echo. The query appears in no URL, `Location` header, access-log line or client storage. Refresh and back navigation never resubmit the form |
 
 ## 16. Minimum implementation scope and task map
 **Proposed task:** `IMP-WEB-03`. The ID is unallocated until the implementation intake re-verifies it; it was free in every ref on 2026-12-22. One branch from merged `main`, one Draft PR, internal checkpoints, one receipt.
@@ -355,7 +362,7 @@ Labels:
 | CP0 | Verify the plan merge SHA; rerun the V1.1 suites on `main` | Recorded counts; no source change |
 | CP1 Contract | `read/contract.ts`, `read/validate.ts`, the port, capabilities, mode setting | Validator unit tests including V12-A01 negatives |
 | CP2 Mock data | Synthetic V2 fixtures, fixture validator, mock adapter, cursor codec | V12-A03, A04, A10; coverage matrix |
-| CP3 Catalogue | Server-rendered `/explore` with search, declared filters, sort, paging and states; header search submit | V12-A02, A05 (catalogue), A07, A08 |
+| CP3 Catalogue | Server-rendered `/explore` with search, declared filters, sort, paging and states; header search submit | V12-A02, A05 (catalogue), A07, A08, A17 |
 | CP4 Detail | Profile detail, note pyramid, placeholder, disclosure, extras block, UUID references | V12-A05, A06, A09 |
 | CP5 Language and Owner batch | New strings in EN and TH drafts; one Owner review batch | V12-A11, A16 |
 | CP6 Verification | V12-A12 to A15, Docker rebuild, the frontend tool audit per project rules, records, independent review | Exact SHA; PR ready for Owner review |
@@ -402,7 +409,7 @@ None blocks this plan. They govern the real-data lane. The wording templates in 
 
 ## 20. Risks and open questions
 - **Owner review of the V1.1 changes:** C12-01 to C12-06 change accepted behaviour and need Owner acceptance.
-- **D-V12-1 (a)** changes one CSP directive in the mock; it needs a focused header test.
+- **D-V12-1 (a)** changes one CSP directive and the method allow-list of two routes in the mock. It needs the focused header, method and origin tests of V12-A17. Live POST handling remains SUS-1's.
 - **Live-like paging in the mock:** the mock cursor imitates live rules but is not the service's cursor. Live cursor binding and lifetime stay the service's (READ-BUDGET-1), and are tested in U06 and U07.
 - **Denylist coverage:** a real-name denylist cannot be exhaustive. The Owner reviews the synthetic name list once in CP2.
 - **Out-of-date contract:** POST30-READ-1 is accepted design but not implemented. If a later revision changes the DTOs, the contract types and validator follow. The plan binds READ-1 as of `fdd6c41`.

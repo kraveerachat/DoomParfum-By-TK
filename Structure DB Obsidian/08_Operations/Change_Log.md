@@ -980,3 +980,7 @@ Docs only, local. Imported the Post-PR42 consolidated independent review for the
 ## 2026-12-22 — DPT-PLAN-014 S1: Mock Catalogue V1.2 planning package
 
 Docs only, local. New: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], the task note [[DPT-PLAN-014_Mock_Catalogue_V1_2]], the S1 report and the summary. The plan builds a synthetic-data catalogue on the accepted POST30-READ-1 shapes behind one server-only read port, with declared capabilities, a fixture-to-backend migration and a separate data-readiness lane. It changes no code and no earlier record. `IMPLEMENTATION_NOT_STARTED=YES`.
+
+## 2026-12-22 — DPT-PLAN-014 S2: publication as Draft #47 and local D-V12-1 correction
+
+Published `3056e0d` as Draft [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) under the Owner's one-time exception, which has now expired. The Owner's proposed design direction is recorded in the PR description. Local and unpublished: plan r2 records that same-site POST search also needs a POST allow-list on the two catalogue routes, an origin check and content rules, and adds acceptance V12-A17. Earlier records are not edited.

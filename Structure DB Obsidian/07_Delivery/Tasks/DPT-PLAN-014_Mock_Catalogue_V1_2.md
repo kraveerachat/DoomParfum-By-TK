@@ -2,7 +2,7 @@
 id: DPT-PLAN-014
 project: DoomParfum By TK
 type: task
-status: ready-for-review
+status: in-review
 owner: human-owner
 updated: 2026-12-22
 tags: [doomparfum, planning, frontend, catalogue, mock-only]
@@ -14,11 +14,11 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ## Current Task
 
 - **Type:** PLANNING, documentation only. Agent: Claude Code (primary development agent).
-- **State:** READY FOR REVIEW (local only). Session S1, 2026-12-22 Asia/Bangkok.
+- **State:** DRAFT PR OPEN, awaiting Owner planning review. S1 published 2026-12-22 as Draft [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47), head `3056e0d48a7186ae9ffc72790f7a7cab92e6ca5c`, under the Owner's one-time publishing exception (now expired). The S2 correction is local only.
 - **Branch:** `plan/dpt-plan-014-mock-catalogue-v1-2`, in its own worktree; target `main`.
 - **Starting / base SHA:** `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` (the latest `main`, verified 2026-12-22).
 - **PR #45:** OPEN, Ready for Review at `8a4aa0f`, **not merged**, verified 2026-12-22. This plan does not depend on it.
-- **Planning PR:** NOT CREATED; no publication authority. **Implementation:** NOT STARTED (`IMPLEMENTATION_NOT_STARTED=YES`).
+- **Planning PR:** [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft (base `main`, 7 files, +640 / −0, MERGEABLE at creation). **Implementation:** NOT STARTED (`IMPLEMENTATION_NOT_STARTED=YES`).
 - **Governing request:** the Owner's "Mock Catalogue V1.2 Planning" brief of 2026-12-22, which approves local drafting of this planning package. Gate P applies.
 - **Production mutation allowed:** NO.
 
@@ -55,7 +55,8 @@ No claim that U03 or any deferred independent review is complete.
 
 | Session | Purpose | State | Result | Checkpoint | Evidence |
 |---|---|---|---|---|---|
-| S1 | V1.2 planning package | READY FOR REVIEW (local) | Plan, task note, report, summary and register rows; no runtime claim | Reported in [[2026-12-22_DPT-PLAN-014_S1_Report]] and the final handoff (a commit cannot contain its own SHA) | [[2026-12-22_DPT-PLAN-014_S1_Summary]] |
+| S1 | V1.2 planning package | PUBLISHED (Draft #47) | Plan, task note, report, summary and register rows; no runtime claim | `3056e0d48a7186ae9ffc72790f7a7cab92e6ca5c` | [[2026-12-22_DPT-PLAN-014_S1_Summary]] |
+| S2 | Publication of S1 and the local D-V12-1 correction (plan r2) | LOCAL, unpublished | Preflight verified; #47 opened; plan r2 adds the POST method allow-list, origin and content rules and V12-A17 | Reported in the session handoff | This note; Change_Log; Agent_Run_Log |
 
 ## Reports
 
@@ -68,13 +69,20 @@ No receipt yet. A planning task's one receipt is written at closeout, after the 
 
 ## Owner decisions requested
 
-- D-V12-1 to D-V12-6 (plan §14).
-- Acceptance of the V1.1 behaviour changes C12-01 to C12-06 (plan §13).
+**Owner direction, 2026-12-22.** Proposed, subject to final review of the published plan; recorded in the #47 description:
+- the six recommended choices D-V12-1 to D-V12-6: same-site POST search with the header change documented for review; ID-based detail routes; 48 records; capability-dependent family filter and extras; header search submits to the catalogue; Thai drafts for one consolidated review;
+- C12-01 to C12-06 accepted in principle.
+
+These directions do not authorize implementation before the merge. DATA-01, DATA-04 and SEQ-01 are kept separate.
+
+Still open:
+- final review of the published plan, including D-V12-1 to D-V12-6 (plan §14) and C12-01 to C12-06 (plan §13);
+- whether to publish the r2 correction to #47, which needs a new authorization.
 
 DATA-01, DATA-04 and SEQ-01 stay UNANSWERED. None blocks this plan (plan §19).
 
 ## Next action
 
-1. The Owner reviews the plan locally and decides whether to authorize one push of `plan/dpt-plan-014-mock-catalogue-v1-2` and one Draft planning PR.
+1. The Owner reviews #47 and decides whether to authorize a fast-forward push of the local r2 correction checkpoint to #47.
 2. Human merge is Gate P.
 3. After merge, an `IMP-WEB-03` intake re-verifies the task ID and base SHA, then follows plan §16.
