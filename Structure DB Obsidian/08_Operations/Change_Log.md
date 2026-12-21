@@ -1042,3 +1042,7 @@ W-R7 r14 (`2adcda7`) corrects S12-W7-01 to S12-W7-03 in place, with no new prece
 - a topic map (§6.18), and readiness separated from qualification with the acceptance order (§14.1).
 
 Disposable `wr7-exp7` is recorded in §10.7. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r14_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r14_Summary]].
+
+## 2026-12-21 — DPT-PLAN-011 W-R7: PUB-S13 publication (records only)
+
+Draft PR #44 updated by fast-forward push `b7aa2a9..248f51749e3b950e440c749e7efca4b63e58e8ed` (r14 `2adcda7`; 4 new commits); title and body updated to r14. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. W-R7 BLOCKED.
