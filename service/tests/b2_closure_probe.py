@@ -74,21 +74,52 @@ PROC_MODULES = {"os": ("os_process", OS_PROC_ATTRS), "posix": ("os_process", OS_
                 "pty": ("pty_module", frozenset({"spawn", "fork"}))}
 
 
+def _import_target(value):
+    """`__import__('os')` / `importlib.import_module('os')` (one constant argument naming a process module) -> 'os'."""
+    if isinstance(value, ast.Call) and value.args and isinstance(value.args[0], ast.Constant) \
+            and value.args[0].value in PROC_MODULES:
+        f = value.func
+        if (isinstance(f, ast.Name) and f.id in ("__import__", "import_module")) or \
+                (isinstance(f, ast.Attribute) and f.attr == "import_module"):
+            return value.args[0].value
+    return None
+
+
 def ast_process_refs(tree) -> list:
     """S12 (S11-B2-01): [(form, line, what)] for every reference to a named process API reached through import
     syntax: an attribute of a module alias (`import os as o; o.system`), a name bound by `from os|posix|pty import`
     (single- or multi-line, with or without `as`; the binding line itself and every later use), and any name of the
-    API after a star import from those modules. Pure over the parsed module."""
-    mod_alias, name_alias, star = {}, {}, set()
+    API after a star import from those modules. Pure over the parsed module.
+
+    S13 (S12-B2-01, HIGH): the binding model. A name maps to the SET of every process binding it receives anywhere
+    in the module, never to the last one walked: ('mod', m) for a process module, ('api', m, attr) for a process
+    API. Sources: import / import-as, from-import (any layout, `as`), and plain single-name assignment or walrus
+    whose value is a bound name, `<bound module>.<api>`, `getattr(<bound module>, '<api>')` or
+    `__import__`/`import_module('<module>')`, propagated to a fixed point. Scope, order, control flow and later
+    rebinding to other values are ignored, so a use is reported when ANY binding makes it a process API (union,
+    over-approximation). `getattr(<bound module>, <non-constant>)` cannot be resolved and is reported (fail closed).
+    Out of scope, as the accepted exclusion contract allows: attribute/container stores (`self.x = os`), calls
+    returning modules, exec/eval and cross-module re-exports (a re-export's own `from os import ...` line is itself a
+    reported site that must be a reviewed pin)."""
+    bind: dict = {}
+    star: set = set()
     refs = []
+
+    def add(name, target) -> bool:
+        s = bind.setdefault(name, set())
+        if target in s:
+            return False
+        s.add(target)
+        return True
+
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             for a in node.names:
                 top = a.name.split(".")[0]
                 if a.asname is None and top in PROC_MODULES:
-                    mod_alias[top] = top                 # `import os` / `import os.path` binds `os`
+                    add(top, ("mod", top))               # `import os` / `import os.path` binds `os`
                 elif a.asname is not None and a.name in PROC_MODULES:
-                    mod_alias[a.asname] = a.name         # `import os as o` (not `import os.path as p`)
+                    add(a.asname, ("mod", a.name))       # `import os as o` (not `import os.path as p`)
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module in PROC_MODULES:
             form, attrs = PROC_MODULES[node.module]
             for a in node.names:
@@ -96,21 +127,60 @@ def ast_process_refs(tree) -> list:
                     star.add(node.module)
                     refs.append((form, node.lineno, f"from {node.module} import *"))
                 elif a.name in attrs:
-                    name_alias[a.asname or a.name] = (node.module, a.name)
+                    add(a.asname or a.name, ("api", node.module, a.name))
                     refs.append((form, getattr(a, "lineno", node.lineno), f"from {node.module} import {a.name}"))
+
+    def mods(expr):
+        return {t[1] for t in bind.get(expr.id, ()) if t[0] == "mod"} if isinstance(expr, ast.Name) else set()
+
+    def value_targets(value) -> set:
+        """Process bindings a single assigned value carries (empty when none)."""
+        if isinstance(value, ast.Name):
+            return set(bind.get(value.id, ()))
+        if isinstance(value, ast.Attribute):
+            return {("api", m, value.attr) for m in mods(value.value) if value.attr in PROC_MODULES[m][1]}
+        m = _import_target(value)
+        if m is not None:
+            return {("mod", m)}
+        if isinstance(value, ast.Call) and isinstance(value.func, ast.Name) and value.func.id == "getattr" \
+                and len(value.args) >= 2 and isinstance(value.args[1], ast.Constant):
+            return {("api", m, value.args[1].value) for m in mods(value.args[0])
+                    if value.args[1].value in PROC_MODULES[m][1]}
+        return set()
+
+    assigns = []
     for node in ast.walk(tree):
-        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in mod_alias:
-            form, attrs = PROC_MODULES[mod_alias[node.value.id]]
-            if node.attr in attrs:
-                refs.append((form, node.lineno, f"{mod_alias[node.value.id]}.{node.attr} via {node.value.id}"))
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+            assigns.append((node.targets[0].id, node.value))
+        elif isinstance(node, (ast.AnnAssign, ast.NamedExpr)) and isinstance(node.target, ast.Name) \
+                and node.value is not None:
+            assigns.append((node.target.id, node.value))
+    changed = True
+    while changed:                                       # fixed point: every binding set only grows, finitely
+        changed = False
+        for name, value in assigns:
+            for target in value_targets(value):
+                changed |= add(name, target)
+
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name):
+            for m in sorted(mods(node.value)):
+                if node.attr in PROC_MODULES[m][1]:
+                    refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.attr} via {node.value.id}"))
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr" \
+                and len(node.args) >= 2:
+            for m in sorted(mods(node.args[0])):
+                a = node.args[1]
+                if not isinstance(a, ast.Constant) or a.value in PROC_MODULES[m][1]:
+                    what = a.value if isinstance(a, ast.Constant) else "<unresolved>"
+                    refs.append((PROC_MODULES[m][0], node.lineno, f"getattr({m}, {what})"))
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
-            if node.id in name_alias:
-                m, n = name_alias[node.id]
-                refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{n} via {node.id}"))
-            else:
-                for m in star:
-                    if node.id in PROC_MODULES[m][1]:
-                        refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.id} via *"))
+            for t in sorted(bind.get(node.id, ())):
+                if t[0] == "api":
+                    refs.append((PROC_MODULES[t[1]][0], node.lineno, f"{t[1]}.{t[2]} via {node.id}"))
+            for m in sorted(star):
+                if node.id in PROC_MODULES[m][1]:
+                    refs.append((PROC_MODULES[m][0], node.lineno, f"{m}.{node.id} via *"))
     return sorted(set(refs))
 
 
@@ -344,6 +414,10 @@ SITES: dict = {   # S11: 12 stdlib asyncio pins relocated for CPython 3.14.11 (i
     ('stdlib', 'platform.py', 'subprocess_module', '_syscmd_ver'): [
         ('gated', 'no_platform_spawning_callers', 'platform helpers that spawn; no loaded caller',
          frozenset([(304, 'b1adb5badc56ba6e'), (305, 'e8aa2d225536147a'), (306, 'b44c01abc4cb6d6a'), (310, 'f7b8c2082e5e651b')])),
+    ],
+    ('stdlib', 'shutil.py', 'os_process', 'copystat.lookup'): [
+        ('gated', 'shutil_copystat_lookup_constant', 'S13 (S12-B2-01 binding model): `getattr(os, name, _nop)` with a non-constant name is unresolved and reported fail-closed; every caller of copystat\'s nested lookup passes a constant non-process os name (stat/utime/chmod/chflags) and lookup never escapes (gate)',
+         frozenset([(431, '7416850f94a05062'), (436, 'bc9d0ec529a43dba')])),
     ],
     ('stdlib', 'socketserver.py', 'os_process', 'ForkingMixIn.process_request'): [
         ('gated', 'no_forking_server', 'ForkingMixIn; no loaded user',
@@ -743,6 +817,36 @@ def gates(loaded_sources: dict, cfg) -> dict:
                 "asyncio/base_subprocess.py", "concurrent/futures/__init__.py", "os.py", "subprocess.py",
                 "multiprocessing/util.py", "ctypes/util.py", "platform.py", "uuid.py", "socketserver.py",
                 "logging/config.py")}
+    # S13 (S12-B2-01): the binding model reports `getattr(<os>, <non-constant>)` fail-closed. shutil.copystat's nested
+    # lookup(name) is the only such loaded site; it is accepted only while this AST gate proves every lookup call
+    # passes one constant non-process os name, lookup never escapes as a value, and the unresolved getattr lines are
+    # exactly inside it. The two exact lines are then allowed in no_process_api_callers below; nothing else is.
+    sh = [p for p, o in loaded_sources.items() if o == ("stdlib", "shutil.py")]
+    sh_detail: dict = {"loaded": bool(sh)}
+    sh_ok = False
+    if sh:
+        sh_text = _read(sh[0])
+        sh_tree = ast.parse(sh_text)
+        sh_qual, _m = _contexts(sh_text)
+        unresolved = sorted({n for _f, n, w in ast_process_refs(sh_tree) if w.endswith("<unresolved>)")})
+        funcs = {id(n.func) for n in ast.walk(sh_tree) if isinstance(n, ast.Call)}
+        names, escapes = [], []
+        for n in ast.walk(sh_tree):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id == "lookup":
+                a = n.args
+                names.append(a[0].value if len(a) == 1 and not n.keywords and isinstance(a[0], ast.Constant)
+                             and isinstance(a[0].value, str) else None)
+            elif isinstance(n, ast.Name) and n.id == "lookup" and isinstance(n.ctx, ast.Load) and id(n) not in funcs:
+                escapes.append(n.lineno)
+        defs = sorted(sh_qual(n.lineno) + "|" + ",".join(x.arg for x in n.args.args) for n in ast.walk(sh_tree)
+                      if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.name == "lookup")
+        sh_ok = (unresolved == [431, 436] and all(sh_qual(n) == "copystat.lookup" for n in unresolved)
+                 and bool(names) and all(isinstance(x, str) and x not in OS_PROC_ATTRS for x in names)
+                 and not escapes and defs == ["copystat.lookup|name", "copystat.lookup|name"])
+        sh_detail.update({"unresolved_getattr_lines": unresolved, "lookup_names": names, "escapes": escapes,
+                          "lookup_defs": defs})
+    g["shutil_copystat_lookup_constant"] = {"ok": sh_ok, "detail": sh_detail}
+    sh_allowed = {"stdlib:shutil.py:431", "stdlib:shutil.py:436"} if sh_ok else set()
     c = []
     for p, (dist, rel) in loaded_sources.items():
         if (dist, rel) in defining:
@@ -758,7 +862,10 @@ def gates(loaded_sources: dict, cfg) -> dict:
     banned = sorted(m for m in ("concurrent.futures.process", "multiprocessing.pool", "multiprocessing.popen_fork",
                                 "multiprocessing.popen_spawn_posix", "multiprocessing.popen_forkserver",
                                 "multiprocessing.forkserver", "pty", "anyio._core._subprocesses") if m in sys.modules)
-    g["no_process_api_callers"] = {"ok": not c and not banned, "detail": {"callers": c, "banned_loaded": banned}}
+    allowed_c = sorted(set(c) & sh_allowed)
+    c = [x for x in c if x not in sh_allowed]
+    g["no_process_api_callers"] = {"ok": not c and not banned, "detail": {"callers": c, "banned_loaded": banned,
+                                                                         "allowed_by_gate": allowed_c}}
     single = (cfg.workers == 1 and not cfg.should_reload and "workers=1" in app_src
               and not re.search(r"\breload\s*=", app_src))
     g["uvicorn_single_process"] = {"ok": single, "detail": {"workers": cfg.workers, "reload": cfg.should_reload}}
