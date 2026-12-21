@@ -316,6 +316,8 @@ class Broker:
         # S12 (S11-BE-01): every connection owner holding a slot: reserved before acquisition, released only on proof.
         self._reserved: set = set()
         self.quarantine_limit = QUARANTINE_LIMIT
+        # S13 (S12-BE-01): cleanup steps (drains, disposals) running as their own tasks, referenced until they end.
+        self._cleanups: set = set()
 
     def cleanup_pending(self) -> int:
         """Connections (or late connection attempts) disposed of whose cleanup is not yet proven (quarantined)."""
@@ -374,7 +376,7 @@ class Broker:
         # S12 (S11-BE-01): the attempt is owned by the request's reserved slot `life`, released only on proof.
         done, _ = await asyncio.wait({task}, timeout=self.cancel_ack_ms / 1000)
         if task not in done:
-            self._quarantine(life, connect_task=task)
+            self._quarantine(life)      # S13 (S12-BE-01): the reaper takes the attempt from the owner (life)
             return
         conn = None if task.cancelled() or task.exception() is not None else task.result()
         if conn is not None:
@@ -397,11 +399,11 @@ class Broker:
         try:
             done, _ = await asyncio.wait({task}, timeout=wait_s)
         except asyncio.CancelledError:
-            await asyncio.shield(self._drain_connect(task, life))
+            await asyncio.shield(self._detach(self._drain_connect(task, life)))
             raise
         if task in done:
             return task.result()  # raises psycopg.OperationalError on refusal
-        await asyncio.shield(self._drain_connect(task, life))
+        await asyncio.shield(self._detach(self._drain_connect(task, life)))
         raise TimeoutError("acquisition")
 
     async def open(self, snap, *, bootstrap: bool = False):
@@ -636,7 +638,13 @@ class Broker:
         the connection is cancelled and given the acknowledgement bound to end. If all have ended, the connection is
         closed (Terminate) within the bound: CLOSED only when the close completed and the connection reports closed.
         If any is still running, the connection is NOT closed underneath it: the lease is DISCARDED and the
-        connection quarantined until that work ends, then closed by the quarantine reaper. Bounded for the caller."""
+        connection quarantined until that work ends, then closed by the quarantine reaper. Bounded for the caller.
+        S13 (S12-BE-01): the disposal is never interrupted by its caller. It runs as its own task; a caller that is
+        cancelled (once or repeatedly) only stops waiting for it, and the disposal still completes and settles the
+        slot (released on proof, otherwise quarantined with a live reaper)."""
+        await asyncio.shield(self._detach(self._dispose(conn, lease)))
+
+    async def _dispose(self, conn, lease: DbLease) -> None:
         life = lease.life
         if life is None:
             life = lease.life = _ConnLife(conn)
@@ -676,22 +684,36 @@ class Broker:
             ok = False
         return ok
 
-    def _quarantine(self, life: _ConnLife, *, connect_task=None) -> None:
+    def _detach(self, coro):
+        """S13 (S12-BE-01): run a cleanup step (connection drain, disposal) as its own task that no caller's
+        cancellation can interrupt. The broker keeps a reference until it has ended and consumes its outcome."""
+        task = asyncio.ensure_future(coro)
+        self._cleanups.add(task)
+        task.add_done_callback(self._cleanups.discard)
+        task.add_done_callback(_retrieve)
+        return task
+
+    def _quarantine(self, life: _ConnLife) -> None:
         """Track a connection whose cleanup is not yet proven; a reaper closes it once its work has ended. S12: the
-        connection keeps its reserved slot while quarantined, also after its reaper has ended without proof."""
-        if life in self.quarantine:
+        connection keeps its reserved slot while quarantined, also after its reaper has ended without proof.
+        S13 (S12-BE-01): idempotent and information-free. The reaper derives everything (the connection, a late
+        connection attempt) from the owner `life`, never from the call site that happened to quarantine first, so a
+        repeated cancellation that quarantines the slot early cannot drop the cleanup of a later connection. A
+        quarantined slot whose reaper has ended without proof gets a new reaper when quarantined again."""
+        if life in self.quarantine and life.reaper is not None and not life.reaper.done():
             return
         self.quarantine.add(life)
         self._reserved.add(life)
         try:
-            life.reaper = asyncio.ensure_future(self._reap(life, connect_task))
+            life.reaper = asyncio.ensure_future(self._reap(life))
         except RuntimeError:                             # no running loop: the process is ending
             self.quarantine.discard(life)
 
-    async def _reap(self, life: _ConnLife, connect_task) -> None:
+    async def _reap(self, life: _ConnLife) -> None:
         """Wait (unbounded: every awaited task is tracked) until no task acts on the connection, then close it once.
         Survives an external cancellation (event-loop shutdown) without closing under live work: it keeps waiting
-        and re-raises the cancellation afterwards."""
+        and re-raises the cancellation afterwards. S13: a connection attempt that completed after all is taken from
+        the owner (`life.connect_task`), whoever quarantined the slot."""
         cancelled = False
         try:
             while live := life.live():
@@ -699,9 +721,10 @@ class Broker:
                     await asyncio.wait(live)
                 except asyncio.CancelledError:
                     cancelled = True
-            if connect_task is not None and life.conn is None and not connect_task.cancelled() \
-                    and connect_task.exception() is None:
-                life.conn = connect_task.result()      # a late connection attempt completed after all
+            attempt = life.connect_task
+            if attempt is not None and life.conn is None and attempt.done() and not attempt.cancelled() \
+                    and attempt.exception() is None:
+                life.conn = attempt.result()           # a late connection attempt completed after all
             if life.conn is not None and not life.close_started:
                 try:
                     await self._close(life)
