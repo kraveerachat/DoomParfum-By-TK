@@ -988,3 +988,51 @@ Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `krav
 **Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `248f517`; publication needs a fresh authorization (PUB-S14 packet, on the IMP-APP-01 branch).
 
 **Reports:** [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]] and [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].
+
+### 2026-12-22 — DPT-PLAN-011 W-R7: PUB-S14 publication event (records only)
+
+**Status:** published as Draft. r15 is not yet reviewed by a qualified independent reviewer; nothing is merged.
+
+**Event:** Draft PR #44 updated by a fast-forward push, `248f517..87be1cc50563e1687d37551d15bd3bddd65f659a`: r15 `27e144bd3d4e78581adccabdf6feafe623c38156` and 3 new commits. The PR now has 20 files, +2,705 / −0. The title and body were updated to r15.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `84513e7`; Draft PR #44 (W-R7) to `87be1cc`; PR #45 (M6-PX) to `8a4aa0f` and marked Ready for Review.
+
+**Authority:** a fresh one-time Owner exception, PUB-S14 option (a). It covers the account `kraveerachat`, the three branches and the exact SHAs only. For #45 the Owner chose merge-preparation option (i), with Ready for Review allowed only once every planning-readiness requirement is verified. The exception expired when this operation ended.
+
+**Pre-push checks:**
+- the publishing identity;
+- remote heads #43 `fad5856`, #44 `248f517`, #45 `7a39324`, all as expected;
+- `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`;
+- fast-forward eligibility: 3 / 3 / 2 new commits, no merges;
+- the path scope of every newly exposed commit;
+- the secret and privacy scan of the newly exposed added lines: 0 hits. The one pattern match is a synthetic `class C:` fixture string in a test;
+- migrations 001–008 and the existing receipts unchanged; `git diff --check` clean;
+- `validate_docs.py` reports 44 / 35 / 57 diagnostics. **These are not clean results.** Every diagnostic was traced to `main`: an unresolved wiki link whose text is on `main` and in no added line, or one of 2 stale-evidence diagnostics that `main` itself produces. For #45, an untouched `main` checkout with only Project_Status, Decision_Log and Backlog in the validator's scope reproduced exactly the 22 extra diagnostics.
+
+**#45 readiness, verified:**
+- the r9 normative and fixture blobs (`9cad72ed…` / `0de4fb23…`) are identical at `c8203ed`, `7a39324` and `8a4aa0f`;
+- since r9 there are records-only insertions: +714 / −0;
+- exactly one new receipt, with FINAL_REVIEW_SHA `c8203ed` and every §4.6 minimum field;
+- the sanitized review record contains no agent ID or private location;
+- the Owner decisions and the checklist are present, and every Planning PR template section is in the live body;
+- no unresolved planning blocker.
+
+**Push:** one atomic, non-forced fast-forward push of the exact SHAs. Titles and bodies were then updated, and #45 was marked Ready for Review at 2026-12-21T18:23:02Z UTC.
+
+**Post-push:**
+- every remote head equals the authorized SHA;
+- #43 and #44 are OPEN and Draft; #45 is OPEN and Ready for Review;
+- base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, not merged;
+- each PR's changed-file list equals the local diff to `main`: 183 / 20 / 25;
+- each live body equals the prepared text.
+
+**Not done:** no merge, no new PR, no privilege change, no private evidence published, no Docker volume cleanup. `main`, PR #8 and PR #46 (still `cf186b4`) are unchanged.
+
+This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers:** W-R7 BLOCKED; PB-1, PB-2 and PB-3 unchanged and unsatisfied; C-PROV unchanged and not authorized; T45 and the amended T47 amendment-dependent; a focused successor review of r15 is pending.
+
+**Next action:**
+1. Owner commissions the focused successor review of r15 at `27e144b`.
+2. PB-1..3 only under separate Owner authorization.
+3. No later commit is pushed without a new authorization.

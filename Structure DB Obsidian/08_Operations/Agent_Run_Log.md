@@ -1385,3 +1385,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | DPT-PLAN-011 / W-R7 r15 (S14) | Claude Code | Draft PR #44 (published head `248f517`; r15 not pushed) | NOT APPLICABLE | amendment (r15); r15 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | byte-identity of §4.1/§6.3/§8.1; traceability counts (49 IL, NC-W7-1..28 + 17b, 62 T47); validator 35 = baseline; diff-check; privacy/secret scan | author work complete; W-R7 BLOCKED; successor review required | `27e144bd3d4e78581adccabdf6feafe623c38156` (records commit follows) |
+
+## 2026-12-22 — DPT-PLAN-011 W-R7 / PUB-S14 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 W-R7 / PUB-S14 publication | Claude Code | Draft PR #44 (head `87be1cc`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, fast-forward, newly exposed scope, secret/privacy scan, migrations/receipts, `git diff --check`, validator diagnostics traced to `main` (44 / 35 / 57, not clean); post-push heads, PR state, file lists and body equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |

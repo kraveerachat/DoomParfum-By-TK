@@ -1056,3 +1056,8 @@ W-R7 r15 (`27e144b`) corrects the S13 review's residuals of S12-W7-02 and S12-W7
 - R-s item (8) scoped (§12).
 
 W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].
+
+## 2026-12-22 — DPT-PLAN-011 W-R7: PUB-S14 publication (records only)
+
+- Draft PR #44 updated by a fast-forward push, `248f517..87be1cc50563e1687d37551d15bd3bddd65f659a` (r15 `27e144b`); title and body updated to r15.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. #44 stays Draft; nothing was merged.
