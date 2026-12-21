@@ -1032,3 +1032,13 @@ Disposable `wr7-exp6` recorded in §10.6. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. 
 ## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S12 publication (records only)
 
 Draft PR #44 updated by fast-forward push `be05a98..b7aa2a992fc39ad1f2c5811626eca0abc0774776` (r13 `e256008`; 3 new commits; PR now 18 commits, 16 files, +2,046 / −0); title and body updated to r13 (update 2026-12-20T14:31:01Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. W-R7 BLOCKED (PB-1..3 unresolved); independent review of r13 pending; nothing implemented.
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r14 (S13)
+
+W-R7 r14 (`2adcda7`) corrects S12-W7-01 to S12-W7-03 in place, with no new precedence layer:
+- per-record, two-way block-reference multisets (§6.17 (a) (4));
+- one guard inventory with predicate fixtures and full-flow controls, IL-42 / NC-W7-24 isolated without a bypass, and IL-6 to IL-8 as (P), (F1) and (F2) (§6.17 (b), §11);
+- R-r phase by phase with the offset t_N + V_N, and R-e, R-l and R-o option-conditional (§12, §12.1, §12.2);
+- a topic map (§6.18), and readiness separated from qualification with the acceptance order (§14.1).
+
+Disposable `wr7-exp7` is recorded in §10.7. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r14_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r14_Summary]].
