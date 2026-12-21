@@ -1431,3 +1431,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-21 | IMP-APP-01 / PUB-S13 publication | Claude Code | NOT APPLICABLE | Draft PR #43 (head `fad5856`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope, secret/privacy scan, validators, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-21 — IMP-APP-01 S14
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | IMP-APP-01 S14 (B-2 remediation; consolidated closeout) | Claude Code | NOT APPLICABLE | Draft PR #43 (published head `fad5856`; S14 not pushed) | `service/tests/b2_closure_probe.py`; `service/tests/test_s13_b2_alias_binding.py`; new `service/tests/test_s14_b2_expression_binding.py`; S14 records (S13 review record, decision records, handoff, report, summary, PUB-S14 packet); task note, Project_Status, Backlog, Change_Log, Agent_Run_Log | review and manifest hashes verified; RED 18/27 → GREEN 106; s14b baked 82 + 24; closure ok on both images; parity 16/16 and 103/103; full regression 605 OK; image identity vs s13a; validator 44 baseline; diff-check; privacy and secret scan | author work complete; U03 BLOCKED; LOCAL_ONLY | code `821ff41`; records commit follows |

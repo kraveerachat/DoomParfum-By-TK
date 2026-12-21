@@ -981,3 +981,49 @@ Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `krav
 2. Owner commissions a fresh successor review per `2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff` (code `d3301de`, images s13a).
 3. PR #46 remains for the Owner's records-only merge decision.
 4. No later commit is pushed without a new authorization.
+
+### 2026-12-21 — IMP-APP-01 S14: targeted remediation (B-2) and the S14 consolidated closeout
+
+**Status:** author work complete; LOCAL_ONLY; the corrections await successor review; U03 BLOCKED.
+
+**Verified first:**
+- the private S13 consolidated review (41,431 bytes, `cdb1928b…6b11`) and its manifest (196 of 196 entries);
+- the remote heads `main` `fdd6c41`, #43 `fad5856`, #44 `248f517` and #45 `7a39324`;
+- the PUB-S13 records commits preserved (`1c11609`, `32bb2c7`, `6e38fb3`).
+
+**Owner decisions recorded** ([[2026-12-21_IMP-APP-01_S14_Decision_Records]]):
+- DR-S14-1: B-3, image-bound to s13a / `d3301de`;
+- DR-S14-2: OD-T42-S13 (a), with the clarified envelope. T42 needs no amendment; a possible T39 stimulus clarification is identified, not made;
+- DR-S14-3: provenance, with no strict fresh-lead or G-IND claim.
+
+**B-2 (`821ff4181d0bb243342110834106f555e2abaa49`, test tree only):**
+- S13-B2-01 and S13-B2-02 are fixed with a fail-closed recursive expression resolver and a stricter shutil gate; 2 `os.py` pins are appended (134 / 63);
+- RED: 18 of 27 fail on the `d3301de` tree. GREEN: 106 OK; s14b baked 82 + 24 OK;
+- closure ok on both images; full regression **605 OK** (4 explained skips); T46 frozen row byte-equal;
+- volumes 153 / 153; mutation, T39 and H1 not re-run (no service, harness or runtime change).
+
+**Images:** s14b (from `821ff41`, cached build, nothing fetched) has the s13a runtime platform manifest, config and layers. Only the attestation, and so the OCI index, differs. B-3 is not carried to s14b.
+
+**Workstreams A and C (other branches):**
+- M6-PX closeout and receipt `8a4aa0f` (#45): PLANNING_REVIEW_READY;
+- W-R7 r15 `27e144b` + `87be1cc` (#44).
+
+**Records:**
+- [[2026-12-21_IMP-APP-01_S14_Report]] and [[2026-12-21_IMP-APP-01_S14_Summary]];
+- [[2026-12-21_IMP-APP-01_S13_Independent_Review_Record]];
+- [[2026-12-21_IMP-APP-01_S14_Successor_Review_Handoff]];
+- [[2026-12-21_S14_Publication_Authorization_Packet]].
+
+**Blockers:**
+- U03 acceptance BLOCKED;
+- B-2 not formally accepted;
+- W-R7 BLOCKED (PB-1..3);
+- raw M6 CONTRACT-OPEN;
+- formal T39, T46 and C-PUBLIC-H BLOCKED;
+- U05–U07 not authorized.
+
+**Next action:**
+1. Owner decision PUB-S14.
+2. The Owner's #45 merge (independent of #43 and #44).
+3. Owner commissioning, or not, of a successor review limited to S14.
+4. No commit is pushed without a new authorization.

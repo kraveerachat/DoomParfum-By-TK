@@ -1123,3 +1123,11 @@ New: [[2026-12-21_IMP-APP-01_S13_Report]], [[2026-12-21_IMP-APP-01_S13_Summary]]
 ## 2026-12-21 — IMP-APP-01: PUB-S13 publication (records only)
 
 Draft PR #43 updated by fast-forward push `4adbfa4..fad585680d246bfc56516bf2d0f40347397c900d` (code `d3301de`; 5 new commits; 176 files, +288,363 / −0); title and body updated to S13. Bounded one-time Owner exception PUB-S13 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; B-3 accepted for S12 only; OD-T42-S13 pending.
+
+## 2026-12-21 — IMP-APP-01 S14: B-2 remediation and S14 records (local)
+
+`821ff41` (S13-B2-01/02: fail-closed expression resolver, a stricter shutil gate, 2 appended `os.py` pins; test tree only). RED 18 of 27 on `d3301de` → GREEN 106; full regression 605 OK (4 skips). s14b keeps the s13a runtime platform manifest, config and layers; B-3 stays bound to s13a.
+
+Owner decisions recorded: B-3 at s13a; OD-T42-S13 (a); provenance.
+
+New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]], [[2026-12-21_IMP-APP-01_S13_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S14_Decision_Records]], [[2026-12-21_IMP-APP-01_S14_Successor_Review_Handoff]], [[2026-12-21_S14_Publication_Authorization_Packet]]. U03 BLOCKED. LOCAL_ONLY.

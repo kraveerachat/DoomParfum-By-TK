@@ -12,6 +12,22 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-21 — S14: B-2 remediation, W-R7 r15, M6-PX r9 closeout (all local; U03 BLOCKED)
+
+- **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** Draft PRs #43–#45 are at `fad58568`, `248f5174` and `7a393244`; PR #46 (`cf186b4c`) is unchanged.
+- **IMP-APP-01 S14.** S13-B2-01/02 are fixed at `821ff41` (test tree only): RED 18 of 27 → GREEN 106; full regression 605 OK. s14b reproduces the s13a runtime platform image; B-3 stays bound to s13a. Details: [[2026-12-21_IMP-APP-01_S14_Report]].
+- **Owner decisions recorded:** B-3 at s13a; OD-T42-S13 (a); disclosed provenance.
+- **M6-PX r9:** closeout and receipt `8a4aa0f`, ready for the Owner's planning merge of #45.
+- **W-R7 r15:** `27e144b`, awaiting a focused successor review.
+- **Gates:**
+  - U03 acceptance BLOCKED;
+  - W-R7 BLOCKED (PB-1..3);
+  - T46 and C-PUBLIC-H BLOCKED;
+  - raw M6 CONTRACT-OPEN;
+  - B-2 not formally accepted;
+  - U05, U06 and U07 not authorized.
+- **Next:** PUB-S14 ([[2026-12-21_S14_Publication_Authorization_Packet]]), the #45 merge, and a successor review of the S14 changes.
+
 ## 2026-12-21 — S13: IMP-APP-01 root-cause remediation, W-R7 r14, M6-PX r9 (all local; U03 BLOCKED)
 
 - **`main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`.** Draft PRs #43–#46 are at `4adbfa48`, `b7aa2a99`, `69a610ee` and `cf186b4c`; PR #46 is not merged.
