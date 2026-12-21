@@ -1441,3 +1441,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | IMP-APP-01 / PUB-S14 publication | Claude Code | NOT APPLICABLE | Draft PR #43 (head `84513e7`) | task note, Change_Log, Agent_Run_Log (append); new consolidated handoff note | identity, exact SHAs, `main`, fast-forward, newly exposed scope, secret/privacy scan, migrations/receipts, `git diff --check`, validator diagnostics traced to `main` (44 / 35 / 57, not clean); post-push heads, PR state, file lists and body equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-22 — IMP-APP-01 / status reconciliation and functional checkpoint
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-APP-01 / status reconciliation | Claude Code | NOT APPLICABLE | Draft PR #43 (head `84513e7`) | task note, Change_Log, Agent_Run_Log (append) | service tree identity; s14b offline checkpoint: scanner 82 OK, S9 closure 24 OK, closure ok both images; GitHub state read unauthenticated | checkpoint matches S14; author verification only; LOCAL_ONLY | records commit follows |

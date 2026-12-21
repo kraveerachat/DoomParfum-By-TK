@@ -1137,3 +1137,7 @@ New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]]
 - Draft PR #43 updated by a fast-forward push, `fad5856..84513e7ef962001418c2ba54960de347e9da0197` (B-2 `821ff41`); title and body updated to S14.
 - Authority: the bounded one-time Owner exception PUB-S14, now expired. #43 stays Draft; nothing was merged.
 - New local note: [[2026-12-22_IMP-APP-01_S14_Consolidated_Successor_Review_Handoff]].
+
+## 2026-12-22 — IMP-APP-01: status reconciliation and functional checkpoint (records only)
+
+- Author-run offline checkpoint on the s14b images matched S14; no code change since `821ff41`. PR #45 not yet merged. LOCAL_ONLY.

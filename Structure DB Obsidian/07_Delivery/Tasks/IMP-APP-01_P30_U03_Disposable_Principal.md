@@ -1077,3 +1077,15 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 1. Owner merge decision on #45 at `8a4aa0f`.
 2. Owner commissions the successor review of the S14 changes per the consolidated handoff.
 3. No later commit is pushed without a new authorization.
+
+### 2026-12-22 — IMP-APP-01: status reconciliation and functional checkpoint (records only)
+
+**Status:** Draft; PR #45 not yet merged (Ready for Review at `8a4aa0f`, verified unauthenticated); `main` unchanged at `fdd6c41`. Not reviewed; not merged.
+
+**Checkpoint (author-run; not independent acceptance):** the `service/` tree is identical (`5e934af8`) at `821ff41`, `84513e7` and `a9e808e`, so the S14 full regression (605 OK, 4 explained skips) still applies to the published head. A consolidated offline re-check on the exact s14b images (`--network none`, read-only) matched S14 exactly: scanner suites 82 OK; S9 closure 24 OK; closure probe ok on both images (671 modules, 246 loaded / 178 not-loaded, 134 pins / 63 keys, 0 failures, 0 stale; runtime output byte-equal to test output). The private evidence folder has 6 entries in its own SHA256SUMS. Mutation, T39 and H1 were not re-run (no service, harness or runtime change).
+
+**Status reconciliation:** the `main` Project_Status still ends at 2026-12-16 (PR #42 Draft). The PR #42 merge (`fdd6c41`) is recorded only on Draft #46, and S10–S14 and PUB-S10 to PUB-S14 only on the unmerged #43–#45 branches. A single docs-only status reconciliation is proposed after the #45 merge.
+
+**Blockers (unchanged):** U03 BLOCKED; B-2 awaits successor review; B-3 bound to s13a; formal T39, T46 and C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3).
+
+**Next action:** Owner merge of #45 at `8a4aa0f`. This records commit is LOCAL_ONLY.
