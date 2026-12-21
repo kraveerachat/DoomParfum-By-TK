@@ -934,3 +934,38 @@ Authority: fresh one-time Owner exception PUB-S12 (option (a)) for account `krav
 1. Qualified independent successor review of r8 at `3eb3f46` (exact-SHA handoff on Draft #43).
 2. After that review, the OD-M6PX-2 (a) planning merge decision.
 3. No later commit is pushed without a new authorization.
+
+## Session 2026-12-21 (M6-PX r9, S13): S12 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S13 Root-Cause Remediation and Acceptance Closure", §7. Classification C, continuing Draft PR #45.
+
+**Review:** the S12 consolidated independent runtime verification and delta review of r8 at `3eb3f46` (held privately; `8d58ec55…c55c7`). Verdict: ACCEPT-WITH-CHANGES; S11-M6-02 RESOLVED; S11-M6-01 PARTIAL; new finding S12-M6-01 (HIGH, two grammar bypasses).
+
+**Work:**
+- r9 `c8203ede210292036285ac433e29e1ecb2dfc6db`:
+  - depth-aware comment scanning shared with the `UESCAPE` look-ahead;
+  - an unpadded `%I` marker, with any marked identifier in call position failing closed;
+  - NC-M6PX-17f (15 fixtures);
+  - the §15 dispositions and the §15.1 readiness assessment.
+
+**Evidence (author-run, disposable, `--network none`, fresh in S13):**
+- grammar 73 of 73;
+- RED on r8: 10 of 15 wrong;
+- measurement `PASS (M6-PX)`;
+- negative controls 26 of 26, byte-equal to S12;
+- the 27 anonymous volumes from these runs removed by exact identity.
+
+Details: [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]].
+
+**Unchanged:**
+- migrations 001–008 and the receipts; no new 009 semantics;
+- the relaxation;
+- raw M6 CONTRACT-OPEN;
+- T46 and C-PUBLIC-H BLOCKED.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #45 still at `69a610e`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S13).
+
+**Next action:**
+1. Independent successor review of r9.
+2. The PUB-S13 decision.
+3. After that review, the OD-M6PX-2 (a) planning merge decision.

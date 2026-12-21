@@ -1030,3 +1030,12 @@ Author-run evidence: grammar 58/58, measurement PASS (M6-PX), controls 26 of 26.
 ## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S12 publication (records only)
 
 Draft PR #45 updated by fast-forward push `007478e..69a610ee7cc81244a8582e7bc5a5326254dd1b98` (r8 `3eb3f46`; 3 new commits; PR now 18 commits, 15 files, +1,778 / −0); title and body updated to r8 (update 2026-12-20T14:31:02Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. Raw M6 CONTRACT-OPEN; the exception is not effective; independent successor review of r8 pending; T46 and C-PUBLIC-H BLOCKED.
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX r9 (S13)
+
+Docs and measurement only, local, PROPOSED. r9 `c8203ed` addresses S12-M6-01:
+- depth-aware comment scanning before `UESCAPE`;
+- `%I` identifier adjacency in call position, which now fails closed;
+- NC-M6PX-17f.
+
+Author-run evidence: grammar 73/73, measurement PASS (M6-PX), controls 26 of 26. Raw M6 CONTRACT-OPEN. New: [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]], [[2026-12-21_DPT-PLAN-011_M6PX_r9_Summary]].
