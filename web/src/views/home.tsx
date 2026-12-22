@@ -8,6 +8,7 @@ import { ScentFolio } from "@/components/scent-folio";
 import { localize, textLang, type Locale } from "@/i18n/locale";
 import { MESSAGES } from "@/i18n/messages";
 import { articlesFor, catalogueFor, fixtureSet } from "@/server/catalogue";
+import { UI_MODE } from "@/server/mode";
 
 export function homeMetadata(locale: Locale): Metadata {
   const t = MESSAGES[locale];
@@ -15,6 +16,8 @@ export function homeMetadata(locale: Locale): Metadata {
 }
 
 export function HomeView({ locale }: { locale: Locale }) {
+  // The shell already shows the unavailable view; nothing of the mock may reach the response either.
+  if (UI_MODE !== "mock") return null;
   const t = MESSAGES[locale];
   const catalogue = catalogueFor(locale);
   const articles = articlesFor(locale);

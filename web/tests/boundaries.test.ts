@@ -63,3 +63,10 @@ test("colors come from tokens", () => {
   // The theme colour in the document head moved from app/layout.tsx to the shared root shell (V1.1).
   assert.deepEqual(hits(/#[0-9a-f]{6}\b/i, ["app/globals.css", "components/root-shell.tsx"]), []);
 });
+
+test("5.5: in any mode but mock, the views that hold V1.1 mock content render nothing", () => {
+  for (const name of ["views/home.tsx", "views/notes.tsx", "views/about.tsx"]) {
+    const text = sources.find((s) => s.name === name)!.text;
+    assert.match(text, /function \w+View\([^\n]*\{\r?\n(?:\s*\/\/[^\n]*\n)?\s*if \(UI_MODE !== "mock"\) return null;/, name);
+  }
+});

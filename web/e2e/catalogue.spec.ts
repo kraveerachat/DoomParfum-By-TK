@@ -149,3 +149,66 @@ test("V12-A15: the longest name, the no-results state and an open filter panel p
   await search(page, "zzz");
   expect((await axe(page)).violations.map((v) => v.id)).toEqual([]);
 });
+
+test("V12-A13: search, filter and paging work with the keyboard alone, with a visible focus", async ({ page }) => {
+  await ready(page, "/explore");
+  const to = async (name: string) => {
+    for (let i = 0; i < 60; i += 1) {
+      await page.keyboard.press("Tab");
+      const el = await page.evaluate(() => {
+        const a = document.activeElement as HTMLElement;
+        const label = (a as HTMLInputElement).labels?.[0]?.textContent ?? a.textContent ?? "";
+        return { label: label.trim(), ring: getComputedStyle(a).outlineStyle };
+      });
+      if (el.label === name) return expect(el.ring, name).toBe("solid");
+    }
+    throw new Error(`no focus stop for ${name}`);
+  };
+  await to("Family");
+  await page.keyboard.type("Ember");
+  await to("Apply");
+  await send(page, () => page.keyboard.press("Enter"));
+  await expect(page).toHaveURL(/\/explore\?family=mock-family-ember$/);
+  await to("Next page");
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main nav [aria-current='page']")).toHaveText("Page 2");
+});
+
+test("V12-A05: every field state has its own words in both languages, and an empty list never reads as none", async ({ page }) => {
+  const seen = { en: new Map<string, Set<string>>(), th: new Map<string, Set<string>>() };
+  for (const [lang, prefix] of [["en", ""], ["th", "/th"]] as const) {
+    for (let n = 1; n <= 49; n += 1) {
+      const html = (await page.request.get(record(n, prefix)).then((r) => r.text())).replace(/<script\b[\s\S]*?<\/script>/g, "");
+      const fields = await page.evaluate((text) => {
+        const doc = new DOMParser().parseFromString(text, "text/html");
+        return [...doc.querySelectorAll("[data-record-sheet] [data-field], [data-layer] [data-field]")].map((el) => {
+          const list = el.querySelector("ul");
+          const state = (el as HTMLElement).dataset.field!;
+          return [list ? `${state} list` : state === "incomplete" ? "incomplete empty" : state, list ? el.querySelector("p")!.textContent! : state === "usable" ? "value" : el.textContent!] as const;
+        });
+      }, html);
+      for (const [state, text] of fields) seen[lang].set(state, (seen[lang].get(state) ?? new Set()).add(text));
+    }
+  }
+  const flat = (m: Map<string, Set<string>>) => Object.fromEntries([...m].map(([k, v]) => [k, [...v]]).sort());
+  expect(flat(seen.en)).toEqual({
+    "incomplete empty": ["No notes recorded; this list may be incomplete"],
+    "incomplete list": ["This list may be incomplete"],
+    unavailable: ["Not available"],
+    unknown: ["Not recorded"],
+    usable: ["value"],
+  });
+  expect(Object.keys(flat(seen.th))).toEqual(Object.keys(flat(seen.en)));
+  expect(new Set(Object.values(flat(seen.th)).flat()).size).toBe(5);
+});
+
+test("V12-A06: the layers keep their order at every width and general notes stay outside them", async ({ page }) => {
+  await ready(page, record(10));
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const tops = await page.locator("[data-layer]").evaluateAll((els) => els.map((e) => [(e as HTMLElement).dataset.layer, e.getBoundingClientRect().top] as const));
+    expect(tops.map(([l]) => l)).toEqual(["top", "heart", "base", "general"]);
+    expect([...tops].sort((a, b) => a[1] - b[1])).toEqual(tops);
+    await expect(page.locator("[data-layer] [data-layer]")).toHaveCount(0);
+  }
+});

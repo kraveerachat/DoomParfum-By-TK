@@ -103,7 +103,7 @@ test.describe("A06 isolation, cache and network", () => {
 });
 
 test.describe("A12 performance and motion", () => {
-  for (const { path } of ROUTES) {
+  for (const path of ROUTES.flatMap((r) => [r.path, `/th${r.path === "/" ? "" : r.path}`])) {
     test(`${path} initial JS and layout shift within budget`, async ({ page }, info) => {
       let bytes = 0;
       const session = await page.context().newCDPSession(page);
