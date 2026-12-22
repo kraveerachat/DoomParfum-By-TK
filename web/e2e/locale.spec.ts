@@ -528,7 +528,7 @@ test.describe("CP4 selections (Owner, 2026-11-26)", () => {
     await expect(page.locator("[data-layer='heart'] [data-field='unknown']")).toHaveCount(1);
     await expect(page.locator("[data-layer='base'] [data-field='incomplete']")).toHaveCount(1);
     await ready(page, "/th/perfume/00000001-0000-4000-8000-000000000010");
-    await expect(page.locator("[data-record-sheet] dt")).toHaveText(["แบรนด์", "ความเข้มข้น", "ปีที่ออก"]);
+    await expect(page.locator("[data-record-sheet] dt")).toHaveText(["แบรนด์", "ความเข้มข้น", "ปีที่เปิดตัว"]);
     await expect(page.locator("[data-layer='base'] li a > span:first-child")).toHaveText(["Ondrith", "Marovane", "Luthmere"]);
   });
 
