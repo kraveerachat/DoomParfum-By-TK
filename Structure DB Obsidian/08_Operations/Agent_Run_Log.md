@@ -1445,3 +1445,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-015 / S8 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50), [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51), [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) Drafts | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | records only | Preflight and read-back of four heads; merge simulation | Published; waiting for reviewers; records LOCAL_ONLY | this commit |
+
+## 2026-12-22 — DPT-PLAN-015 S9 (I1 manufacturer reference)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-015 / S9 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `cc52963` | N/A | documentation only | Official site and list read; product pages HTTP 429; field comparison | House supported, product partly, edition open; LOCAL_ONLY | this commit |

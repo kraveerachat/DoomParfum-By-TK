@@ -55,6 +55,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S6 | Publication event; retrieval R1; review packages; unit proposals | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `1e0879ad0c5b0315f0e91ae82d80d7290b676a9a`; records on top | [[2026-12-22_DPT-PLAN-015_S6_Report]] |
 | S7 | Publication event; `perfumes.csv`; first-record review; U01 handoff; live texts | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `9ff5812f13eccc6d4c1c10cf3dbebd115f48d25c`; records on top | [[2026-12-22_DPT-PLAN-015_S7_Report]] |
 | S8 | Publication event; Owner directions; merge queue | CLOSED | Records only; LOCAL_ONLY | the commit that contains this row | Session S8 below |
+| S9 | I1: manufacturer reference for the first record | CLOSED | Evidence recorded, one look by a person open; LOCAL_ONLY | the commit that contains this row | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 
 ## Reports
 
@@ -169,3 +170,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `cc529634c1
 - **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all inherited, none new; privacy scan 0 hits. Not a clean validator result.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states of S7.
 - **Next action:** Owner merges #46; reviewers for #48, #51, #52 and U01 r14.
+
+### Session S9: manufacturer reference (I1)
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `80e5c469dc3cce7800a63b3c473036c0342658fd`. This entry and the evidence note are the full record.
+
+- **Plan and scope:** the Owner's decision I1 of 2026-12-22.
+- **Work:** official site identified and confirmed by an independent list; terms and access rules read; product pages refused our requests and were not forced; facts compared with the record; key and name collisions checked over all 1,479 perfumes.
+- **Finding:** the record describes "9 AM", not the separately sold "9 AM – Pour Femme". The edition stays open.
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all inherited, none new; privacy scan 0 hits. Not a clean validator result.
+- **Security and privacy:** no page or image of the maker is kept; no personal data was sent.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; all gates and unit states.
+- **Next action:** one look at the product page by a person; otherwise as in S8.

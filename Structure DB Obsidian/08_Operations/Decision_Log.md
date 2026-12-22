@@ -704,3 +704,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - **L1: option R is preferred.** A missing record redirects to a localized page that is a complete, genuine HTTP 404 and needs no JavaScript. Accepted limits: the first response is a redirect, and the browser address changes. It takes effect only after an independent planning review and the Owner's approval of the amendment;
   - **I1:** original photos of the perfume box and bottle, if available; otherwise a request for an authorized official product reference.
 - **Not decided:** the live texts, VAL1, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: I1 approved, scope of the pilot
+
+- **I1 APPROVED:** authorized official manufacturer references may be used to verify identity and edition of `afnan-9-am`. Ownership of the perfume or photos by the Owner are not required. This replaces the I1 direction in the entry above.
+- **Scope:** the dataset of 1,479 perfumes, 160 houses and 420 materials and the registry of 226 brand candidates are preserved. The five-record pilot is a validation sample, not a replacement for the full catalogue.
+- **Not included:** import, acceptance of claims, rights to store or show. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]].

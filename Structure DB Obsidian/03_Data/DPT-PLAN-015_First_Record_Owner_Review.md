@@ -81,7 +81,7 @@ Questions 4 to 7 have the same state for every field below, so the tables do not
 | **I1** | How may proof of identity be collected? **(a)** The Owner photographs the box and bottle, if they own this perfume. **(b)** One look at the house's own product page, recorded with address and time. | It can be prepared before BatchA, so the first record does not wait for it later | Accepting the identity; using the photo as a page image |
 | **U3** | Who will answer the claims? If the Owner does, each record says `OWNER_SELF`, meaning that no independent person checked it | Names the person before BatchA | Starting the review |
 
-**Recommendation for I1: (a) if a bottle is at hand, otherwise (b).** A photo of the box usually shows name, house and concentration together, and it needs no outside permission.
+**I1 was answered on 2026-12-22:** official manufacturer references; photos are not required. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]]. The earlier recommendation is kept for the record: (a) if a bottle is at hand, otherwise (b). A photo of the box usually shows name, house and concentration together, and it needs no outside permission.
 
 ## 6. What the Owner decides later
 
