@@ -623,3 +623,11 @@ Follow-up items for the validator, separate and without a task ID:
 F1 to F3 stay open. F2 also stops the tool on every branch that does not contain the newest `main`.
 
 [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 reviewed
+
+| Task | Type | PR | Published head | State | Next |
+|---|---|---|---|---|---|
+| IMP-OPS-01 | IMPL | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft | `71d73db`, code `9055644` | Non-author source review: ACCEPT WITH FINDINGS. ACCEPTANCE PENDING | Owner decision OPS1; receipt; merge |
+
+After the merge: `main` into #48, #50 and #51, rehearsed without a new message. [[IMP-OPS-01_Validator_Attachments]]
