@@ -1435,3 +1435,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | IMP-WEB-03 / S4 | Claude Code | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft (head `e0e5c51`) | `web/` texts and tests; localization approval, report, summary (new); task note; logs (append) | 215 unit; Edge 330/330; Chrome 330/330 | ACCEPTANCE PENDING (local) | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S5 (integration and review preparation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S5 | Claude Code | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft (head `e0e5c51`) | review handoff, report, summary (new); task note; Backlog, Change_Log, Agent_Run_Log (append) | `web/` tree identical; demo walk EN/TH; Edge 115/115; S4 suites reused | ACCEPTANCE PENDING (local) | integration `da7df33`; records commit on top |

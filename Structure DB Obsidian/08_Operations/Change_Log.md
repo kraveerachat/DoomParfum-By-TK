@@ -1090,3 +1090,7 @@ Local only. 19 Thai texts replaced, the refused-search text widened, older wordi
 ## 2026-12-22 — IMP-WEB-03 S4: final Owner wording
 
 Local only. T1, T2, T7 and interface text 39 take the Owner's final Thai; T3 to T6 are approved unchanged. No Thai text is a draft any more (V12-A16 met). Candidate `1f54af83276ca871594c402473c6a69fa2ff3080`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]]
+
+## 2026-12-22 — IMP-WEB-03 S5: `main` integrated, review prepared
+
+Local only. `main` `de3e190` (PRs #45 and #49) is merged into the branch without a change in `web/`. The demo was checked again and the independent functional review is prepared. [[2026-12-22_IMP-WEB-03_S5_Report]]

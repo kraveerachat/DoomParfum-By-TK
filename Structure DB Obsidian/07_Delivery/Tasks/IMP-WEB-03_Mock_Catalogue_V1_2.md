@@ -15,7 +15,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S4 complete 2026-12-22. Final Owner wording applied. ACCEPTANCE PENDING: independent review.
+- **State:** S5 complete 2026-12-22. `main` integrated, candidate `1f54af8` unchanged. ACCEPTANCE PENDING: independent review.
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
 - Branch `feat/imp-web-03-mock-catalogue-v1-2`, worktree `.local/worktrees/imp-web-03-mock-catalogue-v1-2`.
@@ -78,6 +78,7 @@ CP0 to CP5 done. CP6 done except independent review. The unit and complete brows
 | S2 | Publish the S1 checkpoint | CLOSED | Draft #48 | `e0e5c51` | Publication event below |
 | S3 | Apply the Owner corrections | CLOSED | COMPLETE (independent review open) | code `9864eb69ae6e75017c502434f32dad4f2139b1a5`; records on top | [[2026-12-22_IMP-WEB-03_S3_Report]] |
 | S4 | Apply the final Owner wording | CLOSED | COMPLETE (independent review open) | code `1f54af83276ca871594c402473c6a69fa2ff3080`; records on top | [[2026-12-22_IMP-WEB-03_S4_Report]] |
+| S5 | Integrate `main`, verify the demo, prepare the review | CLOSED | COMPLETE (independent review open) | integration `da7df330e381c6906fc1a9a92fcac37ca8ce6a59`; code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S5_Report]] |
 
 ### Session S1: build, verify and demonstrate V1.2
 
@@ -104,6 +105,9 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 | [[2026-12-22_IMP-WEB-03_S4_Report]] | S4 | `4a484b64b9c6c1cf0500836b04e22a8c09e9ea4f6dbde41efb6d91df4760aa87` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_S4_Summary]] | S4 | `bf12c0144fb9038c16b589df9a5985ddc28494e3c64f576c8665482be8d2e595` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]] | S4 | `1796383dd9d6d12cfba19c324ae5751b436a460542a006c3c0516a5d3ede5fdf` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]] | S5 | `87277935ab7c2030b87b85c2ab8010a360b1d691b6faf7a01fe6a559711debd2` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S5_Report]] | S5 | `7e4a7924655e7654de8ae8e2e4bc054d8da99f8f1d9b2ca223f7c9abbf8607a5` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S5_Summary]] | S5 | `aa77a164c5ee58f76469a62612e5ae2e159041aad42204ee38d3c05575285f63` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |
 
 ## Latest Git Checkpoint / SHA
@@ -139,3 +143,13 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `d95ee15efc
 - **Decisions:** [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]].
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** independent review of `1f54af83276ca871594c402473c6a69fa2ff3080`. Publication needs a new authorization.
+
+### Session S5: integration and review preparation
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `7b12fc916aec1b713c93691799fd3ec5125118c8`.
+
+- **Plan and scope:** the Owner's consolidated instruction of 2026-12-22, IMP-WEB-03 part. Merge `main`, verify the demo, prepare the review. No change in `web/`.
+- **Work, checks, tests not run, tools:** [[2026-12-22_IMP-WEB-03_S5_Report]].
+- **Decisions:** none.
+- **Security and privacy:** no change. Specialized security verification stays deferred.
+- **Next action:** the Owner commissions the independent functional review with [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]]. Publication needs a new authorization.
