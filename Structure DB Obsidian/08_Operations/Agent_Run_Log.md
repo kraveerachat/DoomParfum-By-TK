@@ -1425,3 +1425,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-015 / S4 | Claude Code | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) MERGED (`de3e190`) | NOT APPLICABLE | four planning documents, report, summary, handoff (new); task note; Project_Status, Backlog, Decision_Log, Change_Log, Agent_Run_Log | counts and names compared with the merged register, map and migrations; validator; `git diff --check`; privacy scan | Ready for Owner review; LOCAL_ONLY | content `c5e12c1`; records commit follows |
+
+## 2026-12-22 — DPT-PLAN-015 S5 (publication and live-catalogue readiness)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-015 / S5 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `d389172` | #43, #44 updated; #48 on hold; IMP-WEB-04 local | six new planning documents and this task's records | Remote heads verified; validator 52 inherited, 0 new; scans 0 | Ready for Owner decisions; LOCAL_ONLY | content `ba032e0cee4bb46225694fcfe41820889f8a0961` |

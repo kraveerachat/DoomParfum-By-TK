@@ -35,7 +35,7 @@ Everything that waits for the Owner after session S5. It replaces the order and 
 |---|---|
 | **(a) As it is** | A normal push of 8 commits. The older wording is visible in the history, not on the site or in the final files. All commit numbers in the records stay valid. Scan: no secret, no private path |
 | (b) One combined commit | The older wording stays private. The reviewed commit `1f54af8` would not exist on GitHub, so the records and the review would need a second set of numbers. The local history is kept, but the branches part ways |
-| (c) Hold | #48 on GitHub stays out of date. A reviewer must work on this computer, and V1.2 cannot be merged |
+| (c) Hold | #48 on GitHub stays out of date and conflicts with `main`; the held branch already solves that. A reviewer must work on this computer, and V1.2 cannot be merged |
 
 None of the three needs a force-push. A later merge with a merge commit would carry the old wording into `main`'s history under (a).
 

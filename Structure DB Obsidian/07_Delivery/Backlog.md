@@ -603,3 +603,18 @@ Supersedes the preceding sections for state only.
 | DPT-PLAN-015 / S4 follow-up | PLAN | NOT CREATED | `docs/dpt-plan-015-live-catalogue-preparation` | #49 / `de3e190` | Ready for Owner review; LOCAL_ONLY | Owner decisions A1 to A6; publication decision |
 
 [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: after the bounded publication (S5)
+
+Supersedes the preceding sections for state only.
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 records | DOCS | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Ready for Review | `docs/dpt-plan-011-pr42-post-merge-records` | `main` | `3d0dcee` | Owner: merge decision P2 |
+| DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `d389172` published; S5 LOCAL_ONLY | Owner decisions |
+| DPT-PLAN-011 / W-R7 | PLAN | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft | `plan/p30-u03-wr7-standalone` | `main` | `cb34a1f`; BLOCKED (PB-1 to PB-3) | Owner route decision |
+| IMP-APP-01 / U03 | IMPL | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft | `feat/p30-u03-disposable-principal` | `main` | `1f2642e`; BLOCKED | Successor review S1 |
+| IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft, HOLD | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `e0e5c51` published; candidate `1f54af8` local | P1, then the functional review |
+| IMP-WEB-04 | SPIKE | NOT CREATED | `feat/imp-web-04-localized-404-spike` | `de3e190` | BLOCKED on L1; LOCAL_ONLY | Owner decision L1 |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]

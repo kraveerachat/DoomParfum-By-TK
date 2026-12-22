@@ -672,3 +672,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Owner decision:** PR #49 merged on 2026-12-22T11:00:28Z as `de3e1906668012c405116e5b28c156cfe760b57b`. This accepts the readiness plan as planning.
 - **Not decided:** DATA-01, DATA-04 and SEQ-01 (PENDING, inside U01 BatchA); whether the Owner is an "independent" reviewer; every item in [[DPT-PLAN-015_Owner_Decision_Packet_S4]].
 - PR #45 was merged on the same day (`c8a5181`). Its record belongs to DPT-PLAN-011.
+
+## 2026-12-22 — Human Owner: bounded publication, hold on #48, 404 prototype
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one normal push for #43, #44, #46 and the DPT-PLAN-015 follow-up, #46 to Ready for Review. Used; ended;
+  - #48 on hold; its history is not rewritten;
+  - a bounded 404 prototype on synthetic data, if the workflow permits it. Done as IMP-WEB-04; LR-08-B is BLOCKED.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S5]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.

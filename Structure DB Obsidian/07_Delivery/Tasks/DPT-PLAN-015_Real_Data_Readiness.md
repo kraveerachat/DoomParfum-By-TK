@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 follow-up documents ready for Owner review, local only.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 follow-up published as Draft #50 (`d389172`). S5 documents ready for Owner decisions, local only.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -51,6 +51,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S2 | Publish S1 as Draft #49 | CLOSED | Published | `42a176e` (local record) | Publication event below |
 | S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | `c6c12eb24983c65bb48598703e8621297ae7ab8d` | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
 | S4 | Record the merge; prepare the live catalogue | CLOSED | Ready for Owner review; LOCAL_ONLY | `c5e12c10a0b08f2b832ba7c9f3893fda2f2b162a`; records on top | [[2026-12-22_DPT-PLAN-015_S4_Report]] |
+| S5 | Publication; evidence recovery; review readiness; live matrix | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `ba032e0cee4bb46225694fcfe41820889f8a0961`; records on top | [[2026-12-22_DPT-PLAN-015_S5_Report]] |
 
 ## Reports
 
@@ -64,6 +65,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S4_Next_Session_Handoff]] | S4 | `6d62c312ca1a03adffa084a4d891144295957c032bdb311135e63c0e29fa20dc` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S4_Summary]] | S4 | `5ac7d2827b0fc1b2154b3a135b08a1492119a3130ccf4aead48869c342dc19c2` | PUBLIC_SAFE |
 | [[2026-12-22_Consolidated_Publication_Authorization_Packet]] | S4 | `851f35599937ac1bced61eb81d730e70d13c57a19b334c2de73ce946c3caf951` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S5_Report]] | S5 | `ffda6d200819dd467b65669def87a132f08b74d8e7670b1d8e729992c1eed314` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S5_Next_Session_Handoff]] | S5 | `4aa40032a26267e543b3d37100a34d667b5ed9067dbbaddad21751c60131fa74` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S5_Summary]] | S5 | `56476f0639f8b891126d86586665d72f64cfeef2967031e0f8e46d7966afe9fe` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -101,3 +105,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Branch `docs/dpt-plan-01
 - **Decisions:** none. Open ones: [[DPT-PLAN-015_Owner_Decision_Packet_S4]].
 - **Security and privacy:** no source value, private location or personal data is repeated.
 - **Next action:** Owner decisions A1 to A6. Continuation: [[2026-12-22_DPT-PLAN-015_S4_Next_Session_Handoff]].
+
+### Session S5: publication and readiness
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `d3891724ac86d8d0c05b8be7cb758822d8cbc3e5`.
+
+- **Publication event:** the Owner authorized one push. Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) created at `d389172`, base `main` `de3e190`, MERGEABLE / CLEAN, 14 files. The authorization is used and has ended. This supersedes "PR NOT CREATED" in S4.
+- **Plan and scope:** the Owner's instruction of 2026-12-22, parts 1 to 10. Documentation on this branch; code only in IMP-WEB-04.
+- **Work, findings, checks, tools:** [[2026-12-22_DPT-PLAN-015_S5_Report]].
+- **Decisions:** none taken here. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S5]].
+- **Security and privacy:** no source value beyond record keys and house name, no private location, no personal data.
+- **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S5_Next_Session_Handoff]].

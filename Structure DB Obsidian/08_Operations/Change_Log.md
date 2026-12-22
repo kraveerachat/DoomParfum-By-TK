@@ -1082,3 +1082,7 @@ Documentation only, local. Plan revision 2 updates the PR states and next steps,
 ## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
 
 Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S5: publication, evidence and readiness
+
+Records the bounded publication of #43, #44, #46 and #50 and the hold on #48. Adds the retrieval evidence report, the 46-claim register, the U01 and U02 review handoff, the mock-to-live matrix, the data and media inventory and a new decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S5_Report]]

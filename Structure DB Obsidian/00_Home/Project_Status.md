@@ -12,6 +12,30 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-22 — Current truth after the publication of #43, #44, #46 and #50
+
+Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub on 2026-12-22.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Published by the Owner's one-time authorization, now ended:** #46 `3d0dcee` (Ready for Review), #50 `d389172` (new Draft), #44 `cb34a1f`, #43 `1f2642e`.
+- **On hold:** #48 stays at `e0e5c51` and conflicts with `main`. The local branch is complete and solves the conflict. Owner decision P1.
+- **Deferred:** #8.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 author-tested again on current browsers; review package ready, independent review pending |
+| Localized 404 for live pages | LR-08-B BLOCKED on Next.js 16.4.6 for missing records (IMP-WEB-04, local). Owner decision L1 |
+| Real data | Retrieval record of 2026-11-10 found; Owner decision R. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| U01 | BLOCKED. The planning part of r14 is ready to be reviewed; the security review is not commissioned |
+| U03 | BLOCKED. B-2 awaits its successor review; B-3, formal T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, L1 and UP-G1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** nine Owner decisions in [[DPT-PLAN-015_Owner_Decision_Packet_S5]].
+
+[[2026-12-22_DPT-PLAN-015_S5_Report]]
+
 ## 2026-12-22 — Current truth after PRs #45, #47 and #49
 
 Supersedes the Git, PR and next-action statements of the entries below, which stay as history. Verified on GitHub on 2026-12-22.
