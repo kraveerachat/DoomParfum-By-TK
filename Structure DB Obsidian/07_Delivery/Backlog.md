@@ -578,3 +578,11 @@ Supersedes the DPT-PLAN-014 and IMP-WEB-03 rows of the preceding sections for st
 | IMP-WEB-03 | IMPLEMENT | NOT CREATED | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING at `fe046df`; LOCAL_ONLY | Owner review batch; independent review |
 
 [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S3
+
+Supersedes the IMP-WEB-03 row above for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING; local candidate `9864eb6`, published head `e0e5c51` | Independent review; publication decision |

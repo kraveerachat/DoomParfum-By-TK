@@ -43,7 +43,7 @@ To stop it, use `docker compose down` in the same folder. After a code change, u
 | Make the window narrow, or use a phone view | One column, with the filters behind **Filter and sort** |
 | <http://localhost:3000/explore?family=x> | "This filter is unavailable" with a reset button |
 
-If a results page has been open for more than a minute, reloading it says the page is no longer available. That is intended (question C1 in the review batch).
+If a results page has been open for more than a minute, reloading it says the page is no longer available. That is intended: the Owner kept the 60-second limit.
 
 ## What is mock only
 

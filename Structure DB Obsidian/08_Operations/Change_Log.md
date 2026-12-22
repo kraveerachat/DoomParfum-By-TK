@@ -992,3 +992,7 @@ Docs only, local. The authorized push of `32d79a6` was not performed: the Owner'
 ## 2026-12-22 — IMP-WEB-03 S1: Mock Catalogue V1.2 built locally
 
 Local only. The merged DPT-PLAN-014 is implemented at `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`: a read contract with a strict validator, 48 listed synthetic records, a server-side catalogue in English and Thai, and record pages by reference. Demo: `http://localhost:3000`. Pending: Owner review batch, independent review. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — IMP-WEB-03 S3: Owner corrections applied
+
+Local only. 19 Thai texts replaced, the refused-search text widened, older wording about empty note lists corrected, 32 unused strings removed. Candidate `9864eb69ae6e75017c502434f32dad4f2139b1a5`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Decisions]]
