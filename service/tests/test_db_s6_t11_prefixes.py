@@ -14,10 +14,12 @@ contract text and the migration sources, never from an observation of this serve
   policies naming G or L and the FORCE RLS count (expected count derived statically from the migration files).
 
 Both M6 predicates are preserved (the review's instruction). The RAW predicate is compared with the contract's literal
-M6 text. Where they differ (the review measured this at prefixes 005 and 006: PUBLIC-default EXECUTE on dpt_guard
-routines until 007 revokes it, with no USAGE on dpt_guard), the difference is an OPEN CONTRACT QUESTION, not a test
-defect: `test_M6_raw_execute_literal` then SKIPS with the exact per-prefix list, so the result is visible as not
-passed and is never reported as conformance. Resolving it is a governance decision (see the S6 report).
+M6 text at every prefix except 005 and 006. There PUBLIC holds PostgreSQL's default EXECUTE on the dpt_guard routines
+until 007 revokes it, which was an open contract question until S14. S15: planning amendment M6-PX r9 is effective (the
+Owner merged PR #45), so `test_M6_raw_execute_literal` ASSERTS instead of skipping: the literal rule at every other
+prefix, and at 005/006 the M6-PX rule of support/m6px.py, conditions 1 to 5 in this same run. The result is labelled
+`PASS (M6-PX)`, never plain PASS, and the raw set, its ACL source and every dependent stay in the report. Negative
+controls: test_db_s6_t11_m6px_controls.py; the condition-2 classifier: test_m6px_grammar.py. Author-run evidence.
 
 Stated limitation, unchanged from S5: L and G are cluster-level roles; the scratch database per prefix shares them.
 The prefix results are DB-local with the roles held fixed, not a fresh-cluster delta. Disposable only."""
@@ -30,10 +32,12 @@ import unittest
 
 from psycopg import sql
 
+from service.tests.support import m6px
 from service.tests.support.dbharness import APP_DB, GROUP, MIGRATIONS, Cluster, evidence, requires_db, unique_login
 
 OBS: dict = {}
 SCRATCH_DB = "dpt_u03_s6t11"
+PROBE = "dpt_t11_m6px_probe"                             # membership-free NOLOGIN role (M6-PX condition 3)
 PRINCIPAL = "dpt_guard.principal_id()"
 PREDEFINED = ("pg_read_all_data", "pg_write_all_data", "pg_read_all_settings", "pg_read_all_stats",
               "pg_stat_scan_tables", "pg_monitor", "pg_signal_backend", "pg_read_server_files",
@@ -262,7 +266,15 @@ class S6_T11_Prefixes(unittest.TestCase):
         cls.cl = Cluster().ensure()
         cls.login = unique_login()
         cls.secret, cls.oid, cls.actor = cls.cl.provision(cls.login)
-        cls.result = cls._run_prefixes()
+        with cls.cl.admin("postgres") as c:
+            c.execute(sql.SQL("CREATE ROLE {} NOLOGIN").format(sql.Identifier(PROBE)))
+        try:
+            with m6px.only_member(cls.cl.admin, cls.login) as set_aside:
+                cls.result = cls._run_prefixes()
+            cls.result["m6px"]["members_of_G_set_aside"] = len(set_aside)
+        finally:
+            with cls.cl.admin("postgres") as c:
+                c.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(PROBE)))
 
     @classmethod
     def tearDownClass(cls):
@@ -275,6 +287,12 @@ class S6_T11_Prefixes(unittest.TestCase):
                                "the migration sources; DB-local scratch database, cluster roles held fixed",
                      "login": "L (synthetic)", "prefixes": {}}
         roles = {"L": cls.login, "G": GROUP}
+        loaded = m6px.load_migrations(MIGRATIONS)            # the exact bytes sent to the server (M6-PX custody)
+        records, custody_failures = m6px.custody(loaded)
+        grammar_report, grammar_failures = m6px.condition2(loaded)
+        px_roles = {"probe": PROBE, "G": GROUP, "L": cls.login}
+        px = {"custody": records, "custody_failures": custody_failures, "condition2": grammar_report,
+              "condition2_failures": grammar_failures, "login": cls.login, "prefix": {}}
         with cls.cl.admin("postgres") as c:
             c.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(SCRATCH_DB)))
             c.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(SCRATCH_DB)))
@@ -285,7 +303,7 @@ class S6_T11_Prefixes(unittest.TestCase):
                 for path in files:
                     if path.name.startswith("009"):
                         break
-                    text = path.read_text("utf-8").replace("\r\n", "\n")
+                    text = loaded[path.name].decode("utf-8")
                     digest = hashlib.sha256(text.encode()).hexdigest()
                     with c.transaction():
                         c.execute("SELECT pg_advisory_xact_lock(1900102)")
@@ -299,7 +317,9 @@ class S6_T11_Prefixes(unittest.TestCase):
                         mism, raw = compare(pfx, who, got)
                         out["prefixes"][pfx][who] = {"rows": got, "mismatches": mism, "raw_m6_contract": raw,
                                                      "extra": measure_extra(c, role)}
+                    px["prefix"][pfx] = m6px.measure_prefix(c, pfx, px_roles)      # before the dynamic controls
                     if pfx == "008":
+                        px["custody_failures"] += m6px.ledger_failures(c, records[:8], "scratch")
                         out["controls_008"] = cls._dynamic_controls(c)
         finally:
             with cls.cl.admin("postgres") as c:
@@ -312,6 +332,9 @@ class S6_T11_Prefixes(unittest.TestCase):
                 mism, raw = compare("009", who, got)
                 out["prefixes"]["009"][who] = {"rows": got, "mismatches": mism, "raw_m6_contract": raw,
                                                "extra": measure_extra(c, role)}
+            px["custody_failures"] += m6px.ledger_failures(c, records, "run")
+            px["prefix"]["009"] = m6px.measure_prefix(c, "009", px_roles)
+            px["server_version_num"] = c.execute("SHOW server_version_num").fetchone()[0]
             out["principal_id_config"] = c.execute(
                 "SELECT proconfig FROM pg_proc WHERE oid = 'dpt_guard.principal_id()'::regprocedure").fetchone()[0]
         with cls.cl.connect_as(cls.login, cls.secret) as lc:                 # M7 return binding, as L itself
@@ -322,6 +345,8 @@ class S6_T11_Prefixes(unittest.TestCase):
         except Exception as exc:  # noqa: BLE001 - the class name is the recorded outcome
             out["L_connect_postgres"] = "refused:" + type(exc).__name__
         out["expected_prefixes"] = [f.name[:3] for f in files]
+        px.update(m6px.evaluate(px))
+        out["m6px"] = px
         OBS["t11_prefixes"] = out
         return out
 
@@ -403,9 +428,8 @@ class S6_T11_Prefixes(unittest.TestCase):
         self.assertEqual(k["M13_rls_with_privilege"], ["ok", 0])             # control 2: FORCE RLS, no policy
 
     def test_S7_M6_prefix_exception_candidate_conditions(self):
-        """Evidence for the PROPOSED raw-M6 prefix exception (docs-only amendment, not effective). It does NOT make
-        raw M6 pass: `test_M6_raw_execute_literal` keeps its CONTRACT-OPEN skip until an exception is effective.
-        Conditions, each from the sources: (1) at 005 and 006 the raw set is exactly the dpt_guard routines the
+        """The S7 candidate check of the raw-M6 prefix exception, kept unchanged as a second, source-derived reading. The
+        effective rule is the stricter M6-PX r9 check in `test_M6_raw_execute_literal` (S15). Conditions, each from the sources: (1) at 005 and 006 the raw set is exactly the dpt_guard routines the
         migrations created so far, every one with the default ACL (proacl NULL: owner + PUBLIC EXECUTE), as no
         GRANT names dpt_guard before 007; (2) none is reachable: no schema USAGE (M4), and every dependent object is
         a trigger, policy, rule, default or constraint of a relation on which the role has no privilege and whose
@@ -484,15 +508,30 @@ class S6_T11_Prefixes(unittest.TestCase):
         self.assertIn("M11_acl_deps", dirty)
 
     def test_M6_raw_execute_literal(self):
-        """The RAW `has_function_privilege` predicate against M6's literal text. A difference is an open contract
-        question (see the module docstring): reported by an explicit skip with the exact list, never as a pass."""
-        open_ = {f"{p}/{w}": {"observed_count": len(v[w]["raw_m6_contract"]["observed"]),
-                              "reachable": v[w]["rows"]["M6_reachable"]}
-                 for p, v in self.result["prefixes"].items() for w in ("L", "G") if v[w]["raw_m6_contract"]}
-        OBS["raw_m6_contract_open"] = open_
-        if open_:
-            self.skipTest("CONTRACT-OPEN (M6 raw EXECUTE at intermediate prefixes; governance decision required): "
-                          + ", ".join(f"{k}={v['observed_count']}" for k, v in sorted(open_.items())))
+        """The RAW `has_function_privilege` predicate: M6's literal text at every prefix other than 005 and 006, and the
+        effective M6-PX rule (conditions 1 to 5, one run) at 005 and 006. Any deviation fails; nothing is skipped."""
+        px = self.result["m6px"]
+        literal = {f"{p}/{w}": v[w]["raw_m6_contract"] for p, v in self.result["prefixes"].items() for w in ("L", "G")
+                   if p not in ("005", "006") and v[w]["raw_m6_contract"]}
+        OBS["raw_m6"] = {"literal_deviations": literal, "rule": px["rule"], "status_005_006": px["status_005_006"],
+                         "failures": px["failures"]}
+        self.assertEqual(px["server_version_num"], "160016")
+        self.assertEqual(literal, {})
+        self.assertEqual(px["failures"], [])
+        self.assertEqual((px["rule"], px["status_005_006"]), ("M6-PX", m6px.PASS))
+
+    def test_M6PX_report_keeps_the_raw_result(self):
+        """AC-M6PX-6 and condition 4: at 005/006 the report names every raw routine, its ACL source and dependent; the
+        literal difference is still recorded for both roles, so the allowance is never a silent switch."""
+        px = self.result["m6px"]["prefix"]
+        for p, count, dependents in (("005", 24, 0), ("006", 30, 196)):
+            for w in ("G", "L"):
+                report = px[p][w]["raw_report"]
+                self.assertEqual(len(report), count, (p, w))
+                self.assertEqual({x["acl_source"] for x in report}, {"default PUBLIC"}, (p, w))
+                self.assertEqual(sorted(self.result["prefixes"][p][w]["raw_m6_contract"]["observed"]),
+                                 [x["routine"] for x in report], (p, w))
+            self.assertEqual(len(px[p]["objects"]["depend_rows"]), dependents, p)
 
 
 if __name__ == "__main__":
