@@ -651,3 +651,16 @@ Supersedes the preceding sections for state only.
 | – | [#8](https://github.com/kraveerachat/DoomParfum-By-TK/pull/8) | `84dccb1` | Deferred | – |
 
 After each merge, the next PR needs `main` merged in, because all add lines to the same logs.
+
+## 2026-12-22 — PR Workstream Index update: after the merge of #46
+
+| Order | PR | Published head | State | Before the merge |
+|---|---|---|---|---|
+| done | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) records | `3d0dcee` | MERGED (`101df04`) | – |
+| 1 | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) DPT-OPS-005 plan | `ab091df`; r2 LOCAL_ONLY | Draft | Independent planning review; VAL1 |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `dc5088e`; r3 LOCAL_ONLY | Draft | Independent planning review; L1 |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) live catalogue preparation, U02 policy | `cc52963`; S8 to S10 LOCAL_ONLY | Draft | Independent planning review of the U02 policy; the rest is planning |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `2facfd2`; S9 LOCAL_ONLY | Draft, code `1f54af8` | Independent functional review |
+| – | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44), [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) U03 | `cb34a1f`, `1f2642e` | Drafts | Deferred security review; not in this queue |
+
+The order is a recommendation. After each merge the others need `main` again, because all add lines to the same logs.

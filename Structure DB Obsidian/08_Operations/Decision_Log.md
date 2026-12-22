@@ -710,3 +710,13 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **I1 APPROVED:** authorized official manufacturer references may be used to verify identity and edition of `afnan-9-am`. Ownership of the perfume or photos by the Owner are not required. This replaces the I1 direction in the entry above.
 - **Scope:** the dataset of 1,479 perfumes, 160 houses and 420 materials and the registry of 226 brand candidates are preserved. The five-record pilot is a validation sample, not a replacement for the full catalogue.
 - **Not included:** import, acceptance of claims, rights to store or show. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]].
+
+## 2026-12-22 — Human Owner: merge of PR #46, directions for product identity
+
+- **Owner decision:** PR #46 merged on 2026-12-22T15:57:11Z as `101df04687d638f8abab24cc23f67588a4722703`. Records only; it accepts no implementation and no gate.
+- **Owner directions** (instruction of 2026-12-22):
+  - the scope of 1,479 perfumes, 160 houses, 420 materials and 226 brand candidates stays; ownership of a perfume is not required;
+  - no further automated request to the maker's address that answered HTTP 429;
+  - no invented editions; DATA-02 is changed only through a reviewed and approved plan;
+  - option R stays the proposed direction for the localized 404, with its tradeoff written down.
+- **Not decided:** the U02 policy, L1, VAL1, the 44 live texts, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.

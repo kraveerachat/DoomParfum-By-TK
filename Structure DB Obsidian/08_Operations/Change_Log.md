@@ -1110,3 +1110,7 @@ Records the bounded publication of #48 and #50 and the one approved retrieval of
 ## 2026-12-22 — DPT-PLAN-015 S7: review readiness and the first real record
 
 Records the bounded publication of #48, #50 and #51 and the one approved retrieval of `perfumes.csv`. Adds the field-by-field review of the first record, the U01 planning-review handoff, a U02 proposal, 44 draft live texts, the shortest path to one real record and a new decision packet. Corrects the text count of S6. No claim, right or gate changed. [[2026-12-22_DPT-PLAN-015_S7_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S10: PR #46 merged; U02 policy r2
+
+`main` `101df04` integrated. The U02 proposal becomes an identity and edition policy for all 1,479 records, for independent review; DATA-02 is unchanged. Documentation only. [[DPT-PLAN-015_U02_Task_Proposal]]

@@ -56,6 +56,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S7 | Publication event; `perfumes.csv`; first-record review; U01 handoff; live texts | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `9ff5812f13eccc6d4c1c10cf3dbebd115f48d25c`; records on top | [[2026-12-22_DPT-PLAN-015_S7_Report]] |
 | S8 | Publication event; Owner directions; merge queue | CLOSED | Records only; LOCAL_ONLY | the commit that contains this row | Session S8 below |
 | S9 | I1: manufacturer reference for the first record | CLOSED | Evidence recorded, one look by a person open; LOCAL_ONLY | the commit that contains this row | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
+| S10 | #46 merge reconciliation; `main` integrated; U02 policy r2 | CLOSED | U02 ready for planning review; LOCAL_ONLY | the commit that contains this row | [[DPT-PLAN-015_U02_Task_Proposal]] and session S10 below |
 
 ## Reports
 
@@ -78,6 +79,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S7_Report]] | S7 | `a437c53ef79f03983a228cb18bd25a870448aaf937d3a21cce7e00f8c7bcbf15` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S7_Next_Session_Handoff]] | S7 | `a52a98cbd4ddffd01b9247ab90811655ca96878fefc6cb8a45c388ac59880464` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S7_Summary]] | S7 | `c1c975d62fa533504916e5eb56d695d14a8e96c2e95b16dff42b63e51134ef10` | PUBLIC_SAFE |
+| [[DPT-PLAN-015_U02_Task_Proposal]] r2 | S10 | `f1546c5ed0b1778462d1dfe0dafe60a354ee56d3c8fb6f92c32abc37bd3f9011` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -182,3 +184,26 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `80e5c469dc
 - **Security and privacy:** no page or image of the maker is kept; no personal data was sent.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; all gates and unit states.
 - **Next action:** one look at the product page by a person; otherwise as in S8.
+
+### Session S10: PR #46 merged, U02 identity and edition policy
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `dfa215bd101baaeba2e3929049ae7487f5cb23fc`. This entry is the full record; there is no separate report.
+
+- **Merge event, read on GitHub at 2026-12-22T16:43:35Z:** PR [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) MERGED by the Human Owner on 2026-12-22T15:57:11Z. Merge commit `101df04687d638f8abab24cc23f67588a4722703`, head `3d0dceec5e48720cd965759e0106b208396d25bd` as published. Four documents. The files on `main` equal those of the head.
+- **Plan and scope:** the Owner's instruction of 2026-12-22 (post-PR #46 integration and product identity policy). Documentation only.
+- **Integration:** `main` `101df04` merged into the four open branches. Only documents with appended entries were in conflict. A line-by-line comparison shows that no entry of either side is lost. Receipts and migrations are unchanged; the `web/` tree of V1.2 is still `2eb8ece744bb2575c8c3457dee821047e7844338`. #43 and #44 were not touched.
+
+| PR | Published head | Merge of `main` (local) | Then |
+|---|---|---|---|
+| #48 | `2facfd24070cb8a3bc81431170f5011367e22e29` | `f10916f01fec86a3374e8ceb678d32fa1b5c8614` | Review handoff updated |
+| #50 | `cc529634c1fa88a75952b3578ffc4f7f09725cdb` | `b905979d20441bfa628422e707e41e7058345859` | This session; S8 `80e5c46` and S9 `dfa215b` are included |
+| #51 | `dc5088e408429e31f4b1eaedc74f538e10e82836` | `946aca569185775aaa6fe600b38486db8c8923c8` | Amendment r3 |
+| #52 | `ab091df20d26e3be75fea8a69b95a1194a74c37a` | `cabfbfb9a7c7f61d751a7c931f9e7225c181d773` | Plan r2 |
+
+- **Policy:** [[DPT-PLAN-015_U02_Task_Proposal]] r2 covers identity, edition, similar names, merging, conflicting notes and the way through all 1,479 records. DATA-02 is not changed; four questions for the planning reviewer are in its section 8.
+- **I1, evidence against acceptance:** the house is supported by its own site and an independent list; name and concentration only by search results; the edition is not checked. **Accepted: nothing.** No further automated request was sent to the maker's site.
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Not run:** independent review, database tests. **Tools:** Git, GitHub CLI (reading), Python.
+- **Security and privacy:** source values are limited to keys, names and counts needed for the rules; private files are unchanged.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; the 44 live texts; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states.
+- **Next action:** publication decision; independent reviews of #48, #51, #52, U01 r14 and the U02 policy; one look at the product page by a person.

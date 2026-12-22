@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-22 — Current truth after the merge of PR #46
+
+Supersedes the PR statements of the entries below; the table of areas in the entry "after session S7" stays valid. Read on GitHub at 2026-12-22T16:43:35Z.
+
+- **`main` = `101df04687d638f8abab24cc23f67588a4722703`.** #46 merged by the Human Owner on 2026-12-22T15:57:11Z.
+- **Drafts:** #48 `2facfd2`, #50 `cc52963`, #51 `dc5088e`, #52 `ab091df`. As published, they conflict with `main` in their logs. **Solved locally on all four branches;** publication needs an authorization.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **New, all proposed:** U02 identity and edition policy for the whole catalogue; revision r3 of the 404 amendment; revision r2 of the validator plan.
+- **Next:** publication decision, then reviews by non-authors. Details: [[DPT-PLAN-015_Real_Data_Readiness]], session S10.
+
 ## 2026-12-22 — Current truth after the publication of #48, #50, #51 and #52
 
 Supersedes the PR statements of the entry below; its table of areas stays valid. Verified on GitHub at 2026-12-22T15:40:19Z.
