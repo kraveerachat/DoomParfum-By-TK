@@ -567,3 +567,14 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c41` | remote head `3056e0d`; local r2 `32d79a6`, r3 `7e6fa9b`, closeout with receipt (`planning_review_ready`) | Owner: authorize one fast-forward push and description update; final review; Ready; merge |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 allocated and built (S1)
+
+Supersedes the DPT-PLAN-014 and IMP-WEB-03 rows of the preceding sections for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) | `plan/dpt-plan-014-mock-catalogue-v1-2` | `fdd6c41` | MERGED `fd8404e` | None |
+| IMP-WEB-03 | IMPLEMENT | NOT CREATED | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING at `fe046df`; LOCAL_ONLY | Owner review batch; independent review |
+
+[[IMP-WEB-03_Mock_Catalogue_V1_2]]

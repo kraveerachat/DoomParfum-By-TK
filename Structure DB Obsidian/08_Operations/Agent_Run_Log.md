@@ -1345,3 +1345,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-014 / S3 | Claude Code | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | NOT APPLICABLE | plan (r3); S2 and S3 reports and summaries, receipt (new); task note (update); Backlog, Change_Log, Agent_Run_Log (append) | preflight of `32d79a6` (identity, ancestry, paths, diff check, privacy, validator) passed; consistency gate FAIL, so no push; post-r3 matrix passed; validator 0 new | planning_review_ready (local) | r3 `7e6fa9b`; closeout reported in the handoff |
+
+## 2026-12-22 — IMP-WEB-03 S1 (Mock Catalogue V1.2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S1 | Claude Code | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) MERGED | NOT CREATED | `web/`; task note, report, summary, Owner batch, demo guide (new); Backlog, Change_Log, Agent_Run_Log (append) | 214 unit; Chrome 329/329; Edge 328/329 (one timeout, 15/15 on repeat); image scan clean | ACCEPTANCE PENDING (local) | code `fe046df` |
