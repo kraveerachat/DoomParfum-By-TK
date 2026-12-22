@@ -92,7 +92,7 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
-| [[2026-12-22_IMP-WEB-03_S1_Report]] | S1 | `dedb67e5df6c42bf901f56cb137c0f10816b28c73f5203737c5eceb8b7b74fe5` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S1_Report]] | S1 | `17acfe2e72d1e76949b2f1551d21fc457a047e7f6edfd53b8e47ad657f4cb5d6` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_S1_Summary]] | S1 | `4d12a2a216ca4855082a28285d23d9ef7278947cf986f82cee1f9a864ed65848` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Owner_Review_Batch]] | S1 | `d97badb2e55271e59c50e2b823e2f5f370c7b6baa19e86100647c04c7ef03c10` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |

@@ -61,7 +61,7 @@ The bilingual mock catalogue is built and runs locally in Docker. 16 of 17 accep
 | Output scan of the image | No violation |
 | Build with `DPT_UI_MODE=live`, six pages | Unavailable view, no mock text |
 | Visual check, 15 screenshots, 1440, 1280 and 375 px, EN and TH | No open layout defect; files stay in `web/.artifacts/shots/v12` (not in Git) |
-| `python database/validate_docs.py` | Exit 1 with 33 diagnostics, the same number as on `main`; none names an IMP-WEB-03 file |
+| `python database/validate_docs.py` | Exit 1 with 33 diagnostics, all inherited: 31 older unresolved links in the three appended logs and 2 stale test-source entries. None names an IMP-WEB-03 file |
 | Impeccable detector 0.1.27, three rendered pages | One finding, the ivory background. It is the approved token, so nothing changed |
 
 NOT RUN: screen reader, physical phone, Firefox and Safari, independent review, specialized security verification.
