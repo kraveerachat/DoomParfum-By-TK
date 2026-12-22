@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S6 published as Draft #50 (`ca23e96`). S7 ready for Owner decisions, local only.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S7 published as Draft #50 (`cc52963`). Ready for Owner review.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -54,6 +54,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S5 | Publication; evidence recovery; review readiness; live matrix | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `ba032e0cee4bb46225694fcfe41820889f8a0961`; records on top | [[2026-12-22_DPT-PLAN-015_S5_Report]] |
 | S6 | Publication event; retrieval R1; review packages; unit proposals | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `1e0879ad0c5b0315f0e91ae82d80d7290b676a9a`; records on top | [[2026-12-22_DPT-PLAN-015_S6_Report]] |
 | S7 | Publication event; `perfumes.csv`; first-record review; U01 handoff; live texts | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `9ff5812f13eccc6d4c1c10cf3dbebd115f48d25c`; records on top | [[2026-12-22_DPT-PLAN-015_S7_Report]] |
+| S8 | Publication event; Owner directions; merge queue | CLOSED | Records only; LOCAL_ONLY | the commit that contains this row | Session S8 below |
 
 ## Reports
 
@@ -148,3 +149,23 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `ca23e969a0
 - **Decisions by the Owner:** publication of three exact heads and R-CSV. Both done. Preparing draft live texts was approved; the texts themselves are not. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S7]].
 - **Security and privacy:** the retrieved file is held privately. No source value beyond record keys and house name, no private location, no personal data.
 - **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S7_Next_Session_Handoff]].
+
+### Session S8: publication and transition to review
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `cc529634c1fa88a75952b3578ffc4f7f09725cdb`. This entry is the full record; there is no separate report.
+
+- **Publication event:** one Owner authorization for four exact heads, used and ended. One atomic, non-forced push. Read back from GitHub at 2026-12-22T15:40:19Z: all OPEN, Draft, no conflict with `main`, no auto-merge, not merged. This supersedes "LOCAL_ONLY" for S7.
+
+| PR | From | To |
+|---|---|---|
+| #48 | `96d020003d21e3aa0db12785fe116665f2c0b180` | `2facfd24070cb8a3bc81431170f5011367e22e29`, code still `1f54af8` |
+| #50 | `ca23e969a0e2c2ac22c2733865cb96b91c985276` | `cc529634c1fa88a75952b3578ffc4f7f09725cdb` |
+| #51 | `3cd6881479d6d75c375966534ca759871d459fd5` | `dc5088e408429e31f4b1eaedc74f538e10e82836`, revision 2 |
+| [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52), new | – | `ab091df20d26e3be75fea8a69b95a1194a74c37a`, DPT-OPS-005 |
+
+- **Owner directions:** option R is the preferred planning direction for L1, subject to independent review and approval of the amendment. For I1, the Owner's own photos of box and bottle come first, otherwise an evidence request for an official product reference. Neither accepts anything.
+- **Merge order, simulated:** #46 merges without conflict. After it, each of #43, #44, #48, #50, #51 and #52 needs `main` merged in, because all add lines to the same logs. The conflicts are in log and note files only.
+- **Work:** the live-text batch now names the place of each text. No wording changed.
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all inherited, none new; privacy scan 0 hits. Not a clean validator result.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states of S7.
+- **Next action:** Owner merges #46; reviewers for #48, #51, #52 and U01 r14.

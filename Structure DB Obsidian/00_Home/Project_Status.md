@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-22 — Current truth after the publication of #48, #50, #51 and #52
+
+Supersedes the PR statements of the entry below; its table of areas stays valid. Verified on GitHub at 2026-12-22T15:40:19Z.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Drafts, authorization ended:** #48 `2facfd2`, #50 `cc52963`, #51 `dc5088e` (revision 2), new #52 `ab091df` (validator plan).
+- **Ready for the Owner's merge:** #46 `3d0dcee`, first in the queue.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **Owner direction:** option R for the localized 404, not yet approved as an amendment.
+- **Next:** reviews by non-authors. Details: [[DPT-PLAN-015_Real_Data_Readiness]], session S8.
+
 ## 2026-12-22 — Current truth after session S7
 
 Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub at 2026-12-22T15:22:40Z.

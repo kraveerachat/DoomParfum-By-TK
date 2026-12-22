@@ -695,3 +695,12 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - R-CSV: one bounded retrieval of `perfumes.csv`, kept private, without import. Done;
   - draft live texts for Home, Notes and About may be prepared, apart from the accepted mock. Done; the wording is not approved.
 - **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S7]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of four checkpoints, direction for the localized 404
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one non-forced push for #48, #50, #51 and a new Draft PR for DPT-OPS-005 (#52), at exact heads. Used; ended.
+- **Owner directions, not approvals:**
+  - **L1: option R is preferred.** A missing record redirects to a localized page that is a complete, genuine HTTP 404 and needs no JavaScript. Accepted limits: the first response is a redirect, and the browser address changes. It takes effect only after an independent planning review and the Owner's approval of the amendment;
+  - **I1:** original photos of the perfume box and bottle, if available; otherwise a request for an authorized official product reference.
+- **Not decided:** the live texts, VAL1, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
