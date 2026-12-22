@@ -575,3 +575,19 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c41` | remote head `3056e0d`; local r2 `32d79a6`, r3 `7e6fa9b`, closeout with receipt (`planning_review_ready`) | Owner: authorize one fast-forward push and description update; final review; Ready; merge |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-015 allocated (S1)
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-015 | PLAN | NOT CREATED | `plan/dpt-plan-015-real-data-readiness` | #47 / `fd8404e` | Ready for Owner review; LOCAL_ONLY | Owner review; publication decision |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-015 closeout (S3)
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-015 | PLAN | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | `plan/dpt-plan-015-real-data-readiness` | #47 / `fd8404e` | remote head `04195db`; plan revision 2 and closeout LOCAL_ONLY | Owner: publication decision, planning review |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]
