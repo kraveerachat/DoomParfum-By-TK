@@ -12,6 +12,31 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-22 — Current truth after session S7
+
+Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub at 2026-12-22T15:22:40Z.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Published, authorization ended:** #48 `96d0200`, #50 `ca23e96` and the new #51 `3cd6881`, all Drafts without conflict.
+- **Ready for the Owner's merge:** #46 `3d0dcee`.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 author-tested; review checklist ready; reviewer not named |
+| Localized 404 for live pages | BLOCKED. Revision 2 recommends a redirect that works without JavaScript; Owner decision L1 |
+| Real data | All seven source files retrieved with real times. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| Live texts | 44 drafts wait for the Owner |
+| U01 | BLOCKED. Handoff for the planning reviewer ready; no reviewer commissioned |
+| U03 | BLOCKED. B-2 awaits its successor review; B-3, T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, L1, UP-G1 and D-LIVE-1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** [[DPT-PLAN-015_Owner_Decision_Packet_S7]].
+
+[[2026-12-22_DPT-PLAN-015_S7_Report]]
+
 ## 2026-12-22 — Current truth after session S6
 
 Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub at 2026-12-22T14:43Z.

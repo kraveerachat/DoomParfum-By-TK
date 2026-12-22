@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 and S5 published as Draft #50 (`bf6a394`). S6 ready for Owner decisions, local only.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S6 published as Draft #50 (`ca23e96`). S7 ready for Owner decisions, local only.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -53,6 +53,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S4 | Record the merge; prepare the live catalogue | CLOSED | Ready for Owner review; LOCAL_ONLY | `c5e12c10a0b08f2b832ba7c9f3893fda2f2b162a`; records on top | [[2026-12-22_DPT-PLAN-015_S4_Report]] |
 | S5 | Publication; evidence recovery; review readiness; live matrix | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `ba032e0cee4bb46225694fcfe41820889f8a0961`; records on top | [[2026-12-22_DPT-PLAN-015_S5_Report]] |
 | S6 | Publication event; retrieval R1; review packages; unit proposals | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `1e0879ad0c5b0315f0e91ae82d80d7290b676a9a`; records on top | [[2026-12-22_DPT-PLAN-015_S6_Report]] |
+| S7 | Publication event; `perfumes.csv`; first-record review; U01 handoff; live texts | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `9ff5812f13eccc6d4c1c10cf3dbebd115f48d25c`; records on top | [[2026-12-22_DPT-PLAN-015_S7_Report]] |
 
 ## Reports
 
@@ -72,6 +73,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S6_Report]] | S6 | `881dc979677f31b4c9688bd1a79c12007bdb1813b073eeac578897a3754ba031` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S6_Next_Session_Handoff]] | S6 | `925f5d02f1018b033a0c9679f125ac65f5612d96e663b332653362356c83ed5a` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S6_Summary]] | S6 | `636dea899e966bcb4178ffdece42a9d82c35ac5d65352db4a16e1bf9cd520234` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S7_Report]] | S7 | `a437c53ef79f03983a228cb18bd25a870448aaf937d3a21cce7e00f8c7bcbf15` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S7_Next_Session_Handoff]] | S7 | `a52a98cbd4ddffd01b9247ab90811655ca96878fefc6cb8a45c388ac59880464` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S7_Summary]] | S7 | `c1c975d62fa533504916e5eb56d695d14a8e96c2e95b16dff42b63e51134ef10` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -132,3 +136,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `bf6a394ce7
 - **Decisions by the Owner:** P1 (publish #48 as it is) and R1 (one retrieval of six files). Both done. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S6]].
 - **Security and privacy:** the retrieved files are held privately. No source value beyond record keys and house name, no private location, no personal data.
 - **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S6_Next_Session_Handoff]].
+
+### Session S7: review readiness and the first real record
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `ca23e969a0e2c2ac22c2733865cb96b91c985276`.
+
+- **Publication event:** #50 moved from `bf6a394` to `ca23e96`, together with #48 and the new #51, by one Owner authorization, now ended. All stay Drafts. This supersedes "LOCAL_ONLY" for S6.
+- **Plan and scope:** the Owner's instruction of 2026-12-22 (review readiness and first live record), parts 1 to 5 and 9 to 11. Documentation here; parts 6 to 8 are on their own branches.
+- **Work, findings, corrections, tools:** [[2026-12-22_DPT-PLAN-015_S7_Report]].
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Decisions by the Owner:** publication of three exact heads and R-CSV. Both done. Preparing draft live texts was approved; the texts themselves are not. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S7]].
+- **Security and privacy:** the retrieved file is held privately. No source value beyond record keys and house name, no private location, no personal data.
+- **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S7_Next_Session_Handoff]].

@@ -687,3 +687,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - P1: publish #48 with its history as it is, and #50, by normal pushes at exact heads. Used; ended;
   - R1: one bounded retrieval of six named files, kept private, without import. Done.
 - **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S6]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of #48, #50 and #51, retrieval R-CSV
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one normal push of three exact heads and one new Draft PR for the 404 amendment. Used; ended;
+  - R-CSV: one bounded retrieval of `perfumes.csv`, kept private, without import. Done;
+  - draft live texts for Home, Notes and About may be prepared, apart from the accepted mock. Done; the wording is not approved.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S7]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.

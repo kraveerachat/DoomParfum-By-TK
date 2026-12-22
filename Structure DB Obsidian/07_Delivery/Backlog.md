@@ -627,3 +627,13 @@ Supersedes the preceding sections for state only.
 | DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `bf6a394` published; S6 LOCAL_ONLY | Owner decisions |
 | IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `c68b5b9` published, code `1f54af8`; S7 LOCAL_ONLY | Functional review |
 | DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED; LOCAL_ONLY | Owner decision L1 |
+
+## 2026-12-22 — PR Workstream Index update: after DPT-PLAN-015 S7
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 records | PLAN | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Ready for Review | `docs/dpt-plan-011-pr42-post-merge-records` | `main` | `3d0dcee` | Owner merge |
+| DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `ca23e96` published; S7 LOCAL_ONLY | Owner decisions |
+| IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `96d0200` published, code `1f54af8`; S8 LOCAL_ONLY | Functional review |
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft | `plan/p30-sus1-lr08-localized-404` | `de3e190` | `3cd6881` published; revision 2 LOCAL_ONLY | Owner decision L1 |
+| DPT-OPS-005 | PLAN | NOT CREATED | `plan/dpt-ops-005-validator-binary-files` | `de3e190` | PROPOSED; LOCAL_ONLY | Owner decision VAL1 |

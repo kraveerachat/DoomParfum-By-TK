@@ -1090,3 +1090,7 @@ Records the bounded publication of #43, #44, #46 and #50 and the hold on #48. Ad
 ## 2026-12-22 — DPT-PLAN-015 S6: live data foundation
 
 Records the bounded publication of #48 and #50 and the one approved retrieval of six source files. Adds the U01 planning review package, the packet for the first real record, task proposals for U04 to U07, dependencies for U08 to U12 and a new decision packet. Corrects what an accepted U01 claim means. No claim accepted, no right granted. [[2026-12-22_DPT-PLAN-015_S6_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S7: review readiness and the first real record
+
+Records the bounded publication of #48, #50 and #51 and the one approved retrieval of `perfumes.csv`. Adds the field-by-field review of the first record, the U01 planning-review handoff, a U02 proposal, 44 draft live texts, the shortest path to one real record and a new decision packet. Corrects the text count of S6. No claim, right or gate changed. [[2026-12-22_DPT-PLAN-015_S7_Report]]
