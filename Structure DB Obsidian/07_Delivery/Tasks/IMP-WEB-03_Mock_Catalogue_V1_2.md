@@ -15,7 +15,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S3 complete 2026-12-22. Owner corrections applied. ACCEPTANCE PENDING: independent review; the Owner confirms the exact Thai of seven C5 texts.
+- **State:** S4 complete 2026-12-22. Final Owner wording applied. ACCEPTANCE PENDING: independent review.
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
 - Branch `feat/imp-web-03-mock-catalogue-v1-2`, worktree `.local/worktrees/imp-web-03-mock-catalogue-v1-2`.
@@ -61,14 +61,14 @@ V12-A01 to V12-A17 of the plan. Author evidence; not an independent acceptance.
 | V12-A13 | Met (automated part) | axe on every new state; keyboard-only search, filter and paging. Screen reader and physical phone: NOT RUN |
 | V12-A14 | Met | Only `form-action` differs in the policy; methods, `Allow`, `no-store` and noindex checked per route |
 | V12-A15 | Met | JS at most 200 KiB and CLS at most 0.1 on five routes in both languages |
-| V12-A16 | Met for the 52 reviewed texts; seven C5 texts open | The Owner answered the batch on 2026-12-22 and the answers are applied and tested ([[2026-12-22_IMP-WEB-03_Owner_Decisions]]). The C5 texts follow the approved meaning and stay `draft` until the Owner confirms their Thai wording |
+| V12-A16 | Met | The Owner reviewed all Thai text on 2026-12-22; no text is a draft and tests pin the wording ([[2026-12-22_IMP-WEB-03_Owner_Decisions]], [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]]) |
 | V12-A17 | Met | 23 refusal cases (unit); real requests, no echo, no search text in address, headers or container log (0 lines) |
 
 ## Task Map
 
 CP0 baseline · CP1 contract and port · CP2 synthetic data and mock adapter · CP3 catalogue · CP4 detail · CP5 language and Owner batch · CP6 verification.
 
-CP0 to CP5 done. CP6 done except independent review. All evidence was repeated on the S3 candidate.
+CP0 to CP5 done. CP6 done except independent review. The unit and complete browser suites were repeated on the S4 candidate.
 
 ## Session Register
 
@@ -77,6 +77,7 @@ CP0 to CP5 done. CP6 done except independent review. All evidence was repeated o
 | S1 | Build, verify and demonstrate V1.2 | CLOSED | PARTIAL (Owner and independent review open) | code `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`; the records commit is on top | [[2026-12-22_IMP-WEB-03_S1_Report]] |
 | S2 | Publish the S1 checkpoint | CLOSED | Draft #48 | `e0e5c51` | Publication event below |
 | S3 | Apply the Owner corrections | CLOSED | COMPLETE (independent review open) | code `9864eb69ae6e75017c502434f32dad4f2139b1a5`; records on top | [[2026-12-22_IMP-WEB-03_S3_Report]] |
+| S4 | Apply the final Owner wording | CLOSED | COMPLETE (independent review open) | code `1f54af83276ca871594c402473c6a69fa2ff3080`; records on top | [[2026-12-22_IMP-WEB-03_S4_Report]] |
 
 ### Session S1: build, verify and demonstrate V1.2
 
@@ -100,11 +101,14 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 | [[2026-12-22_IMP-WEB-03_S3_Report]] | S3 | `49f7f28d9061cce811d91e123aea321d35dce08694c1db35ff879ca0cca8f480` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_S3_Summary]] | S3 | `9bfd7bc2724fe830807e2e85e9fcf55b71bd20cb1b67863792b3748e758c30bb` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Owner_Decisions]] | S3 | `f5f92c517a3c0c89ac188b0b382b396df1032cda9d69e0e4b54ef18d61645227` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S4_Report]] | S4 | `4a484b64b9c6c1cf0500836b04e22a8c09e9ea4f6dbde41efb6d91df4760aa87` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S4_Summary]] | S4 | `bf12c0144fb9038c16b589df9a5985ddc28494e3c64f576c8665482be8d2e595` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]] | S4 | `1796383dd9d6d12cfba19c324ae5751b436a460542a006c3c0516a5d3ede5fdf` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |
 
 ## Latest Git Checkpoint / SHA
 
-Code `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`. LOCAL_ONLY / NOT_PUSHED.
+Code `1f54af83276ca871594c402473c6a69fa2ff3080`. LOCAL_ONLY / NOT_PUSHED. Published head of #48: `e0e5c515b4151b270285c1a09eabbe3917798e57`.
 
 ## Publication event (2026-12-22, S2)
 
@@ -125,3 +129,13 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `736a3f0b8b
 - **Decisions:** [[2026-12-22_IMP-WEB-03_Owner_Decisions]].
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** independent review of `9864eb69ae6e75017c502434f32dad4f2139b1a5`. Publication needs a new authorization.
+
+### Session S4: final wording
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `d95ee15efc06b59a69cd524f7b6c3753b0bacb10`.
+
+- **Plan and scope:** the Owner's instruction of 2026-12-22, Workstream A; texts, review marks and tests in `web/`, and these records.
+- **Work, tests, merge preparation, tools:** [[2026-12-22_IMP-WEB-03_S4_Report]].
+- **Decisions:** [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]].
+- **Security and privacy:** no change. Specialized security verification stays deferred.
+- **Next action:** independent review of `1f54af83276ca871594c402473c6a69fa2ff3080`. Publication needs a new authorization.
