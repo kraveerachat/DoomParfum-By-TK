@@ -1420,3 +1420,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-015 / S3 | Claude Code | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | N/A (planning) | Outline, S3 report and summary (new); plan, brief, task note (update); Backlog, Change_Log, Agent_Run_Log (append) | Documentation checks in the S3 report | Ready for Owner review (local) | The commit that contains this entry |
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S1 (localized 404 amendment)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / LR-08 S1 | Claude Code (author) | NOT CREATED | N/A (planning) | Amendment, evidence, report, summary (new); task note, Backlog, Change_Log, Agent_Run_Log (append) | Test app measurements in the evidence note | Proposed; Owner decision L1 open; LOCAL_ONLY | The commit that contains this entry |

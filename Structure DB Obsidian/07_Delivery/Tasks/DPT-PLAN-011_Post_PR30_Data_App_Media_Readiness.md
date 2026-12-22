@@ -1169,3 +1169,22 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 **What changes for the merge:** the receipt names base `fdd6c41`, and the earlier Owner merge target was `8a4aa0f`. Both stay true for their date. If this checkpoint is published, the new target is the published head, and the PR description must name it. The accepted review still covers the same bytes, so no new review of the r9 content is needed. The Owner decides on the merge.
 
 **Not done:** no M6-PX implementation, no specialized security verification, no change to #43, #44 or #46. LOCAL_ONLY.
+
+## Session 2026-12-22 (LR-08 S1): localized 404 amendment
+
+State: CLOSED. Agent: Claude Code (author). Class C, standalone. Branch `plan/p30-sus1-lr08-localized-404`, starting SHA `de3e1906668012c405116e5b28c156cfe760b57b`. PR NOT CREATED, LOCAL_ONLY.
+
+- **Authority:** the Owner's instruction of 2026-12-22, part 7: prepare the amendment and the acceptance criteria for Owner review.
+- **Scope:** documents only. Do not touch: contract r8, the live application, the mock, UP-G1, U03 and the security controls.
+- **Work, checks, tests not run, tools:** [[2026-12-22_DPT-PLAN-011_LR08_S1_Report]].
+- **Decisions:** none. Owner decision L1 is open.
+- **Result:** proposal ready for review. LR-08 stays BLOCKED until a merge.
+- **Security and privacy:** the group of record causes keeps one answer. Two wordings become exact: which address may appear in a 404, and what is compared.
+- **Next action:** Owner answers L1 and, if wanted, authorizes a Draft Planning PR; then an independent planning review.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] | LR08-S1 | `cf5ea90575309f9591d4797d3b0f4c2767eec17da7319b4bcbaafb8fba563f64` | PUBLIC_SAFE |
+| [[2026-12-22_LR08_Localized_404_Evidence]] | LR08-S1 | `05726340b1463fc53e4cc5de57ad21814bf753d440eb35abe407f968e9c03d07` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S1_Report]] | LR08-S1 | `43f2ad8623eacb39ef627a0513ec490165e83d803cb0acf640948bb8817af45c` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S1_Summary]] | LR08-S1 | `1dbf0ef91e05ad7ed7224e4e978dce7d729830a7b50adb4e18ac6977bcd913be` | PUBLIC_SAFE |

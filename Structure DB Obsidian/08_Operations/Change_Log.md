@@ -1078,3 +1078,7 @@ Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers t
 ## 2026-12-22 — DPT-PLAN-015 S3: planning closeout
 
 Documentation only, local. Plan revision 2 updates the PR states and next steps, records the Owner's proposed directions as non-answers, and adds [[DPT-PLAN-015_Field_Review_Batch_Outline]] for the 46 claims. No claim accepted, no right granted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S3_Report]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S1: localized 404 amendment proposed
+
+Documentation only, local. Proposes how a missing live record is answered while the open Next.js fault exists. Contract r8 is not edited. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]

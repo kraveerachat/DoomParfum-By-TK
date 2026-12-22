@@ -591,3 +591,9 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | DPT-PLAN-015 | PLAN | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | `plan/dpt-plan-015-real-data-readiness` | #47 / `fd8404e` | remote head `04195db`; plan revision 2 and closeout LOCAL_ONLY | Owner: publication decision, planning review |
 
 [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision L1; independent planning review |
