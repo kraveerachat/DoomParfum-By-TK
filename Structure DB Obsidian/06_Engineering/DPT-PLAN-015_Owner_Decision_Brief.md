@@ -72,4 +72,6 @@ None of these accepts a fact, writes to a database, grants a right or starts an 
 
 Answer each row separately with the packet name, revision, hash, row, option, scope, "Operational / implementation authorization: NONE", and the date. The packet does not accept a general "approve all". The quoted texts are templates copied from the packet, not answers.
 
-What you can do now: decide who the DATA-01 reviewer will be.
+## Proposed Owner directions (2026-12-22)
+
+The Owner prefers the recommended option in all three rows and intends to review the 46 claims in person. This is a direction for later, **not** an answer: the rows stay PENDING until BatchA is authorized and each row is answered in the form above. The packet asks for an "Owner-designated independent human reviewer"; U01 must confirm how the Owner fits that role. The review itself is prepared in [[DPT-PLAN-015_Field_Review_Batch_Outline]].

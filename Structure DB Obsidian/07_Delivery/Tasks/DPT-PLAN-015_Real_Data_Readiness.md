@@ -13,10 +13,10 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S1 complete 2026-12-22. Ready for Owner review.
+- **State:** S3 planning closeout complete 2026-12-22 (plan revision 2). Ready for Owner review.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
-- Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. LOCAL_ONLY / NOT_PUSHED. PR NOT CREATED.
+- Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
 - Production mutation allowed: NO.
 
 ## Goal / Why
@@ -25,7 +25,7 @@ Show the Owner exactly what separates the mock catalogue from the first real rec
 
 ## In Scope
 
-A reconciled unit map, a register for the five existing candidates, a decision brief, PR states and a transition roadmap.
+A reconciled unit map, a register for the five existing candidates, a decision brief, PR states a transition roadmap, and an outline for the field review.
 
 ## Out of Scope / Do-not-touch
 
@@ -37,17 +37,19 @@ PR #47 merged. DPT-GATE-012 (U01) and IMP-APP-01 (U03) are read, not changed.
 
 ## Acceptance Criteria + Evidence Needed
 
-P15-1 to P15-5 in [[DPT-PLAN-015_Real_Data_Readiness_Plan]] §6. Author check done; Owner review pending.
+P15-1 to P15-5 in [[DPT-PLAN-015_Real_Data_Readiness_Plan]] §6. Author check repeated in S3, all met; Owner review pending.
 
 ## Task Map
 
-C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap. All written.
+C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field-review outline. All written.
 
 ## Session Register
 
 | Session | Purpose | State | Result | Checkpoint SHA | Evidence |
 |---|---|---|---|---|---|
 | S1 | Write the package | CLOSED | Ready for Owner review | the commit that contains this note | [[2026-12-22_DPT-PLAN-015_S1_Report]] |
+| S2 | Publish S1 as Draft #49 | CLOSED | Published | `42a176e` (local record) | Publication event below |
+| S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | the commit that adds the S3 report | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
 
 ## Reports
 
@@ -55,10 +57,12 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap. All writte
 |---|---|---|---|
 | [[2026-12-22_DPT-PLAN-015_S1_Report]] | S1 | `4d0cdc4ec8e59b2b7bead5099bee12ab4915a2b2a95ace885dcdf5140d930bfb` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S1_Summary]] | S1 | `d869a4ef98fde25240a4deef52328610cc9bb112ad3adae8d809d50561ee62f7` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S3_Report]] | S3 | `2f930535224f2faaea7d8291819305aa6caaa83fca1e2825560da3ec30a4f6bd` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S3_Summary]] | S3 | `23716be620b5a98c393364ccbcf32ac00accb73c09fb2e9753fab6c4652969d4` | PUBLIC_SAFE |
 
 ## Handoff
 
-Next action: the Owner reviews the three documents. Open: DATA-01, DATA-04, SEQ-01 (PENDING, inside U01 BatchA); publication not authorized.
+Next action: the Owner decides on publishing S2 and S3 to #49, then reviews the plan, register, brief and outline. Open: DATA-01, DATA-04, SEQ-01 (PENDING, inside U01 BatchA); whether the Owner counts as the independent reviewer (U01).
 
 ## Publication event (2026-12-22, S2)
 

@@ -992,3 +992,7 @@ Docs only, local. The authorized push of `32d79a6` was not performed: the Owner'
 ## 2026-12-22 — DPT-PLAN-015 S1: real-data readiness planning
 
 Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers the source and rights state of the five candidate records, and prepares DATA-01, DATA-04 and SEQ-01, which stay unanswered. No claim accepted, no right granted. [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — DPT-PLAN-015 S3: planning closeout
+
+Documentation only, local. Plan revision 2 updates the PR states and next steps, records the Owner's proposed directions as non-answers, and adds [[DPT-PLAN-015_Field_Review_Batch_Outline]] for the 46 claims. No claim accepted, no right granted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S3_Report]]

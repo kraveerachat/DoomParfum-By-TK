@@ -13,7 +13,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 Documentation only. This plan reconciles existing records. It accepts no data, answers no decision row, changes no contract, and authorizes no U05 to U13 work.
 
-Companions: [[DPT-PLAN-015_Five_Record_Source_and_Rights_Register]] and [[DPT-PLAN-015_Owner_Decision_Brief]].
+Companions: [[DPT-PLAN-015_Five_Record_Source_and_Rights_Register]], [[DPT-PLAN-015_Owner_Decision_Brief]] and [[DPT-PLAN-015_Field_Review_Batch_Outline]].
+
+Revision 2, 2026-12-22: project status updated, field-review outline and Owner directions added. The unit map, the register and the decision options are unchanged.
 
 ## 1. Where real data stands
 
@@ -33,7 +35,7 @@ The base is [[Post_PR30_Dependency_and_Gate_Map]], merged. Its 13 units and 22 p
 | U04 | Writing reviewed claims to the canonical tables | U01, U02, U03 | NOT STARTED | All three units, then its own contract |
 | U05 | Read-only catalogue repository | U03, U04 | NOT STARTED | U03 and U04 accepted |
 | U06 | Read-only service | U05 | NOT STARTED. Read contract READ-1 accepted as design | U05 |
-| U07 | Private web pages | U06 | Mock part built: IMP-WEB-01 and -02 merged, IMP-WEB-03 local at `a9a373f`, acceptance pending. Live part BLOCKED | U06, live-rendering check LR-08-B and gate UP-G1 |
+| U07 | Private web pages | U06 | Mock part built: IMP-WEB-01 and -02 merged, IMP-WEB-03 in Draft #48, acceptance pending. Live part BLOCKED | U06, live-rendering check LR-08-B and gate UP-G1 |
 | U08 | Intake of licensed original images | U02, U03, U04 | NOT STARTED. MEDIA-01 and -02 accepted as design | Rights evidence for each asset and an intake approval |
 | U09 | Private image delivery | U06, U07, U08 | NOT STARTED | U08 and display rights |
 | U10 | Input readiness for matching | U02, U04 | NOT STARTED | DATA-04, closure evidence and vocabulary contract |
@@ -45,18 +47,22 @@ The register now stands at 12 rows accepted as design and 3 unanswered (DATA-01,
 
 **No duplicate work:** U01 continues in DPT-GATE-012, U03 in IMP-APP-01. This plan does not open a second U01 or U02 task.
 
-## 3. Open pull requests, read on 2026-12-22
+## 3. Open pull requests, second reading on 2026-12-22
 
-`main` moved from `fdd6c41` to `fd8404e` when #47 merged. Every branch below started from `fdd6c41` and now conflicts with `main`, only in shared append-only logs. Nothing was merged, pushed or changed on GitHub.
+`main` is `fd8404e` (PR #47). #43 to #46 started from `fdd6c41` and conflict with it, only in shared append-only logs. These states will age; check GitHub before acting on them.
 
-| PR | State | Head | Files | Conflicting files | Depends on |
+| PR | State | Head on GitHub | Merges into `main`? | Local work not published | Depends on |
 |---|---|---|---|---|---|
-| #43 IMP-APP-01 U03 | Draft | `84513e7e` | 183 | Backlog, Agent_Run_Log, Change_Log | #45, W-R7, deferred reviews |
-| #44 W-R7 correction | Draft | `87be1cc5` | 20 | Agent_Run_Log, Change_Log | Its own acceptance (W-R7 is BLOCKED) |
-| #45 M6 prefix exception | Ready for review | `8a4aa0f7` | 25 | Backlog, Agent_Run_Log, Change_Log | Independent of #43 and #44 |
-| #46 post-merge records for #42 | Draft | `cf186b4c` | 4 | Agent_Run_Log, Change_Log | Record only |
+| #43 IMP-APP-01 U03 | Draft | `84513e7e` | Conflict: Backlog, Agent_Run_Log, Change_Log | Records only | #45, W-R7, deferred reviews |
+| #44 W-R7 correction | Draft | `87be1cc5` | Conflict: Agent_Run_Log, Change_Log | Records only | Its own acceptance (W-R7 is BLOCKED) |
+| #45 M6 prefix exception | Ready for review; planning content independently accepted | `8a4aa0f7` | Conflict: Backlog, Agent_Run_Log, Change_Log | Reconciled with `main` in `c2ce52d`; reviewed documents and receipt unchanged | Independent of #43 and #44 |
+| #46 post-merge records for #42 | Draft | `cf186b4c` | Conflict: Agent_Run_Log, Change_Log | None | Record only |
+| #48 IMP-WEB-03 | Draft | `e0e5c515` | Yes | Owner corrections, code `9864eb6` | Independent review |
+| #49 this plan | Draft | `04195db1` | Yes | This revision | Owner planning review |
 
-Suggested order: #45, #44, #43; #46 at any point. Each conflict is resolved by keeping both sets of entries, using a merge of `main` into the branch and no history rewrite. That changes the PR head, so evidence bound to the old head must be restated. Each update needs the Owner's publication approval. #8 stays open and deferred.
+#8 stays open and deferred.
+
+**Suggested order:** #45, #49, then #48 after its independent review; #44 and #43 when their own gates allow; #46 at any point. The reconciled #45 has no conflict with #48 or #49. #48 and #49 conflict with each other in the three logs, so the later one needs the same kind of reconciliation: keep both sets of entries, merge `main` into the branch, rewrite no history. Each update needs the Owner's publication approval.
 
 ## 4. From mock to live in nine stages
 
@@ -90,12 +96,21 @@ A stage starts only when the one before it is accepted, except where noted. This
 
 Not built yet: sign-in, session handling, a service client, revocation while a page is open, and browser cache clearing at sign-out.
 
-## 5. Work that can proceed now
+## 5. Owner directions and work that can proceed
 
-1. The Owner's review of IMP-WEB-03, then its independent review.
-2. The Owner's decision on #45.
+**Proposed Owner directions, stated on 2026-12-22.** They are not BatchA answers, and the three rows stay PENDING:
+
+- DATA-01: `DATA01-REVIEW46-NO-PROMOTION`
+- DATA-04: `DATA04-UNKNOWN-NO-CLOSURE`
+- SEQ-01: `SEQ01-SMALL-READONLY-UNITS`
+
+The Owner intends to review the 46 claims in person once the task and its gate are authorized. The canonical field packet asks for an "Owner-designated independent human reviewer". U01 must settle whether the Owner meets that condition, or whether a second person confirms the answers.
+
+**Work that can proceed now:**
+
+1. The Owner's decision on #45 and on this plan.
+2. Independent review of IMP-WEB-03.
 3. Independent review of U01 contract r14, the first step towards any real record.
-4. The Owner names a human reviewer for DATA-01, so the review can start once BatchA is authorized.
 
 ## 6. Acceptance of this plan
 
