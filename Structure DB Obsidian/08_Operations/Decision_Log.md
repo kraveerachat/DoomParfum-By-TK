@@ -743,3 +743,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - no invented editions; DATA-02 is changed only through a reviewed and approved plan;
   - option R stays the proposed direction for the localized 404, with its tradeoff written down.
 - **Not decided:** the U02 policy, L1, VAL1, the 44 live texts, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of PR #53, scope of the next sprint
+
+- **Owner decision:** PR #53 merged on 2026-12-22T20:25:25Z as `12f829a4e07907031d65060aceaef2b9aa1fa5a4`. It accepts the validator repair with OBS-01 and F1 to F3 open. It closes no other gate.
+- **Owner directions** (instruction of 2026-12-23): the full real catalogue stays the goal and the five records are a sample; brands are reviewed step by step, without invented classifications and without automatic acceptance; Home, Notes and About are prepared as pages without data; U08 to U13 are planned, not built.
+- **Not decided:** D-LIVE-1, the 44 texts, L1, the U02 policy, the order of houses, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.

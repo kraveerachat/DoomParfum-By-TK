@@ -11,7 +11,7 @@ source_of_truth: "../../README.md"
 
 # DPT-PLAN-015: milestones for U01 to U13
 
-State on 2026-12-22, `main` `de3e190`. The 13 units and 22 prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. Milestones only group them. Nothing here authorizes work.
+**Newer state: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], 2026-12-23.** This page keeps the state of 2026-12-22, `main` `de3e190`. The 13 units and 22 prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. Milestones only group them. Nothing here authorizes work.
 
 ## 1. The shortest way to a live catalogue
 

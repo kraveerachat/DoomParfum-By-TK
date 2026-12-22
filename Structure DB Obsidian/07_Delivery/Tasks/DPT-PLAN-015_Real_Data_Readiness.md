@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning-merged-follow-up-local
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S7 published as Draft #50 (`cc52963`). Ready for Owner review.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S10 published as Draft #50 (`b7456f8`); S11 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -207,3 +207,26 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `dfa215bd10
 - **Security and privacy:** source values are limited to keys, names and counts needed for the rules; private files are unchanged.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; the 44 live texts; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states.
 - **Next action:** publication decision; independent reviews of #48, #51, #52, U01 r14 and the U02 policy; one look at the product page by a person.
+
+### Session S11: merge of PR #53 and the real catalogue foundation
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b7456f8e25a209c12f64964e323bf0bf34d51282`. This entry is the full record; there is no separate report.
+
+- **Publication event:** #48, #50 and #51 stand on GitHub at `b43d8bef8e765200599fa72bda2483d755f42cef`, `b7456f8e25a209c12f64964e323bf0bf34d51282` and `fe4c757e532a84f38525ad948de2bff6856ddbbf`. This supersedes "LOCAL_ONLY" for S8 to S10.
+- **Merge event:** PR [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) MERGED by the Human Owner on 2026-12-22T20:25:25Z as `12f829a4e07907031d65060aceaef2b9aa1fa5a4`. Details: [[IMP-OPS-01_Validator_Attachments]], S4.
+- **Plan and scope:** the Owner's instruction of 2026-12-23 (post-PR53 consolidated catalogue advancement). Documentation only; no retrieval, no import, no unit started.
+- **Integration:** `main` merged into the three open branches. Only logs and status notes were in conflict. A line comparison shows that no entry of either side is lost. Receipts, migrations and evidence are unchanged. #8, #43 and #44 were not touched.
+
+| PR | Published head | Merge of `main` (local) | After it (local) |
+|---|---|---|---|
+| #48 | `b43d8bef8e765200599fa72bda2483d755f42cef` | `9293215d686b6a7e103a3bf69677ef6a0c6899b3` | `1a33491974f0821e9656aa677b57fcd287aeaa59`: review package |
+| #50 | `b7456f8e25a209c12f64964e323bf0bf34d51282` | `9723b8c952f2170004d15101b08ed2391df84bd7` | This session |
+| #51 | `fe4c757e532a84f38525ad948de2bff6856ddbbf` | `937c87aa883c7a4888719e5535020fc3207a0d84` | `f6ca6455481c4bcf6dbe4a70ebcf82825333c66a`: review handoff, r3 unchanged |
+
+- **New documents:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]] (state, all units, blockers, shortest way), [[DPT-PLAN-015_Catalogue_Expansion_Plan]] (order for 1,479 perfumes), [[DPT-PLAN-015_Live_Text_Owner_Table]] (44 texts on one page, wording unchanged) and [[DPT-PLAN-015_U02_Planning_Review_Handoff]].
+- **Findings from the retained files:** the source's house labels mix origin and market position and are not our classification; it has no label for "counter"; no house has the country Thailand or Indonesia, so Thai brands need other sources. The three sorting groups of the policy were counted again: 812, 472 and 195.
+- **Checks on the records:** documentation validator 52 diagnostics (`IMP-P1-01`) and 51 (`IMP-P1-02`): the same numbers as after the merge, none new; 0 secret candidates; `git diff --check` clean; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Not run:** independent reviews, database tests, unit and browser tests (no code changed). **Tools:** Git, GitHub CLI (reading), Python.
+- **Security and privacy:** only totals and a few house names from the private files are named; the list by house stays private.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; 0 of 44 texts approved; DATA-01, DATA-04 and SEQ-01 PENDING; U02 policy r2 as published; all gates and unit states.
+- **Next action:** publication decision for three exact heads; reviewers for #48, #51, the U02 policy and U01 r14; the texts; one look at the maker's page by a person.

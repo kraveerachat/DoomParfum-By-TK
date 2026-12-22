@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Current truth after the merge of PR #53
+
+Supersedes the PR statements of the entries below.
+
+- **`main` = `12f829a4e07907031d65060aceaef2b9aa1fa5a4`.** [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) (IMP-OPS-01, validator repair) merged by the Human Owner on 2026-12-22T20:25:25Z. OBS-01 and F1 to F3 stay open.
+- **Drafts:** #48 `b43d8be`, #50 `b7456f8`, #51 `fe4c757`. All three have `main` and new review documents **locally only**; publication needs an authorization.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **Real data:** 0 accepted claims, 0 stored records. The real catalogue keeps its scope of 1,479 perfumes and 160 houses.
+- **All units, blockers and the shortest way:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **Next:** publication decision; independent reviews of #48, #51, the U02 policy and U01 r14; the Owner's reading of the live texts.
+
 ## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
 
 - **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.
