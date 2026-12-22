@@ -294,3 +294,7 @@ Tools: Python and Git. No tool was installed. No separate report: this note is t
 1. The Owner authorizes the publication of the closeout checkpoint to #52.
 2. The Owner reviews the plan and merges #52. That makes **VAL1** final.
 3. IMP-OPS-01 starts. Until it is merged, each run with left-out images must say so.
+
+## Merge event (2026-12-22)
+
+PR [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) was published at `37065b0b4d9246a3ca33a524e9408b955e6a5afd` and MERGED by the Human Owner (`kraveerachat`) on 2026-12-22T19:49:44Z, merge commit `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. **VAL1 is final: the plan is accepted.** This supersedes the LOCAL_ONLY and pending statements above; the receipt is unchanged. The implementation is recorded in [[IMP-OPS-01_Validator_Attachments]].
