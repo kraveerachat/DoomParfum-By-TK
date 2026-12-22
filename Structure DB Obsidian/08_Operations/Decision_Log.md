@@ -666,3 +666,13 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - the receipt status `planning_review_ready` is supported by the evidence ([[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]]);
   - the normative document is not edited, so the merged bytes are the reviewed bytes.
 - [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-23 — Human Owner: DPT-OPS-005 is the next implementation priority
+
+- **Owner directions** (instruction of 2026-12-23):
+  - DPT-OPS-005 is the next priority implementation task;
+  - **VAL1:** the scope of revision 2 with its 27 cases is preferred and kept. The decision becomes final with the Owner's merge of PR #52;
+  - three older validator weaknesses stay separate follow-up items and are stated openly;
+  - a read-only planning assessment by ChatGPT counts as conditional guidance only, not as test evidence or security acceptance.
+- **Not decided:** the merge of #52. No change to the tool is authorized before it. All other workstreams and gates are unchanged.
+- [[DPT-OPS-005_Validator_Binary_Files]]

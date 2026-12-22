@@ -1094,3 +1094,15 @@ New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364
 ## 2026-12-22 — DPT-PLAN-011 M6-PX: PR #45 merged; post-merge record (local)
 
 - PR #45 merged 2026-12-22T11:00:11Z as `c8a5181`. M6-PX r9 is effective as a planning amendment. The test integration on IMP-APP-01 is authorized; no implementation gate is accepted. `main` `de3e190` merged into this branch.
+
+## 2026-12-22 — DPT-OPS-005: validator and binary files (proposal)
+
+Documentation only, local. Explains why `validate_docs.py` stops at images and fonts and proposes a small, tested change. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-22 — DPT-OPS-005 S2: `main` integrated, plan revision r2
+
+Records Draft #52 at `ab091df`. The plan now gives a wrong file type its own message and lets the run continue after a wrong text encoding. Documentation only; the tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — DPT-OPS-005 S3: planning closeout
+
+The validator plan is ready for the Owner's review. One wrong statement about added messages is corrected; the implementation task IMP-OPS-01 is prepared, not started. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
