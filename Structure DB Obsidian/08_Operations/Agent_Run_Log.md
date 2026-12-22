@@ -1455,3 +1455,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-OPS-005 / S3 | Claude Code (author) | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) Draft at `6cab9c3` | NOT CREATED | Task note, receipt, Backlog, Decision_Log, Change_Log, Agent_Run_Log | 27 of 27 cases with the printed diff; both modes compared | `planning_review_ready`; LOCAL_ONLY | The commits that contain this entry and the receipt |
+
+## 2026-12-23 — IMP-OPS-01 S1 (validator repair)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-OPS-01 / S1 | Claude Code (author) | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED (`f22d671`) | NOT CREATED | `database/validate_docs.py`, `database/tests/test_validate_docs.py`, records | 27 of 27 (20 failed before); 51 offline tests; #48 with 44 of 44 screenshots | ACCEPTANCE PENDING; LOCAL_ONLY | code `9055644` |

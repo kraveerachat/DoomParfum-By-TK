@@ -612,3 +612,14 @@ Follow-up items for the validator, separate and without a task ID:
 - **F3:** a failed whitespace check stops the tool without its own report.
 
 [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 implemented
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED (`f22d671`) | `plan/dpt-ops-005-validator-binary-files` | – | Accepted | – |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments` | `f22d671` | Code `9055644`, LOCAL_ONLY; ACCEPTANCE PENDING | Publication; independent code review |
+
+F1 to F3 stay open. F2 also stops the tool on every branch that does not contain the newest `main`.
+
+[[IMP-OPS-01_Validator_Attachments]]

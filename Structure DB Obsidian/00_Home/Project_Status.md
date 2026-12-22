@@ -12,6 +12,12 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Validator repair: plan merged, implementation waits for review
+
+- **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.
+- **IMP-OPS-01:** implemented and tested by the author at `9055644`, LOCAL_ONLY. Independent code review pending; no PR yet.
+- **All other workstreams and gates are unchanged.** Details: [[IMP-OPS-01_Validator_Attachments]].
+
 ## 2026-12-21 — DPT-PLAN-011 M6-PX S14: r9 independently accepted; PLANNING_REVIEW_READY (local)
 
 Supersedes the M6-PX statements of the entries below for current state only.
