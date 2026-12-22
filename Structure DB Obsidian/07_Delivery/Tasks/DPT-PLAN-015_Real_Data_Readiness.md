@@ -63,6 +63,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S4_Report]] | S4 | `e609a9139cef63b47729b09277bee37cf7dbe04a5cde2e9cdb9a3d7387202848` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S4_Next_Session_Handoff]] | S4 | `6d62c312ca1a03adffa084a4d891144295957c032bdb311135e63c0e29fa20dc` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S4_Summary]] | S4 | `5ac7d2827b0fc1b2154b3a135b08a1492119a3130ccf4aead48869c342dc19c2` | PUBLIC_SAFE |
+| [[2026-12-22_Consolidated_Publication_Authorization_Packet]] | S4 | `851f35599937ac1bced61eb81d730e70d13c57a19b334c2de73ce946c3caf951` | PUBLIC_SAFE |
 
 ## Receipt
 
