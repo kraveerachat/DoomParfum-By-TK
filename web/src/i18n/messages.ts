@@ -1,8 +1,9 @@
 /**
  * Interface text in English and Thai (DPT-PLAN-013 4.3). One shape: a missing Thai key fails the type
  * check. Plain strings only, so the active dictionary can be handed to client components. The Owner
- * reviewed and approved every Thai string word for word on 2026-11-28 (IMP-WEB-02 S6 translation
- * review); a changed string needs the Owner's review again. Fictional proper names are never translated.
+ * reviewed and approved the V1.1 Thai strings word for word on 2026-11-28 (IMP-WEB-02 S6 translation
+ * review); a changed string needs the Owner's review again. IMP-WEB-03 removed the strings no page uses
+ * any more (C6) and changed the two in THAI_DRAFTS (C5). Fictional proper names are never translated.
  */
 import { catalogueEn, catalogueTh, type CatalogueMessages } from "./catalogue-messages.ts";
 import type { Locale } from "./locale.ts";
@@ -75,16 +76,13 @@ export const en = {
     folioTop: "What a record lists first. In this mock it is only an order of reading, like the opening line of a page.",
     folioHeart:
       "What a record keeps in the middle. Some studies in this mock list two labels here, and some never supplied any.",
-    folioBase: "What a record lists last. In this mock an empty base is an answer, and an unknown base is still a question.",
+    folioBase: "What a record lists last. In this mock an empty base list means that no notes have been recorded there yet, not that there are none.",
     folioDrawing: "{layer}, illustrative drawing",
     journal: "From the scent notebook",
     journalIntro: "Sample articles, written for this mock.",
     journalAll: "Read the scent notebook",
   },
   explore: {
-    lead: "Every study in this mock, listed by name. Narrow the list by family or note.",
-    searchLabel: "Search mock catalogue",
-    searchHelp: "Searches the names, house and descriptions of fictional studies.",
     filterToggle: "Filter and sort",
     family: "Family",
     note: "Note",
@@ -94,49 +92,25 @@ export const en = {
     sortAsc: "Name A–Z",
     sortDesc: "Name Z–A",
     activeFilters: "Active filters",
-    removeFamily: ", remove family filter",
-    removeNote: ", remove note filter",
     clearAll: "Clear all",
     listHeading: "Mock studies",
-    filterUnavailable: "Filter unavailable",
     invalidTitle: "This filter is unavailable",
-    invalidText: "The link asks for a family or note that does not exist in this mock.",
     resetFilters: "Reset filters",
-    unsuppliedCount: "Relationship not supplied",
-    unsuppliedTitle: "Relationship not supplied for {note} in this mock",
-    unsuppliedText: "No study lists it, and some studies have layers that were never supplied.",
-    clearFilters: "Clear filters",
-    noResults: "No mock studies fit these filters.",
-    noResultsText: "A study matches a note only when the note is written in one of its lists.",
-    noData: "No mock studies are available",
     noDataLink: "About this mock",
   },
   detail: {
     breadcrumb: "Breadcrumb",
     explore: "Explore",
-    visualAlt: "Abstract study drawn for this fictional record",
     family: "Family",
-    unknown: "Unknown",
-    descriptionUnknown: "Description not supplied in this mock",
     allNotes: "Read about the notes",
     layersHeading: "Three layers",
     layersNote: "Illustrative labels. No amounts are recorded.",
-    notSupplied: "Not supplied in this mock",
-    emptyLayer: "No entries in this mock layer",
-    emptyList: "No entries in this mock list",
     emptyEntries: "No entries",
     browseNote: ", browse mock studies",
-    generalNotesNote: "Listed for the whole record, outside the layers.",
     accords: "Accords",
-    accordsNote: "Fictional descriptors, without weights.",
-    record: "About this mock record",
     recordId: "Record",
-    recordKind: "Kind",
-    recordKindValue: "Locally authored fixture, entirely synthetic",
     recordVersion: "Version",
     recordFor: "Authored for",
-    recordRights: "Rights",
-    recordRightsValue: "Original project material",
     back: "Back to the mock catalogue",
   },
   notes: {
@@ -155,10 +129,6 @@ export const en = {
   },
   search: {
     title: "Search",
-    description: "Results update as you type and cover fictional studies only.",
-    help: "Fictional studies only",
-    none: "No mock fragrances found",
-    clear: "Clear search",
   },
   profile: {
     title: "Profile",
@@ -185,10 +155,9 @@ export const en = {
     purposeText:
       "A fragrance record mixes several kinds of information: what a thing is called, which notes it declares, what people say about it, who sells it and whether you own it. Those belong in different places. This notebook is designed so that none of them can stand in for another.",
     demonstrates: "What this mock demonstrates",
-    demo1: "Browsing and filtering a small set of fictional studies.",
     demo2: "Reading top, heart and base layers as labels, with general notes and accords kept apart.",
     demo3: "Following a note to every study that lists it.",
-    demo4: "Telling an unknown field from one that was authored as empty.",
+    demo4: "Telling a field that was not recorded from a list in which no notes have been recorded yet.",
     scope: "What remains future",
     scopeText1:
       "Nothing here connects to a real catalogue, an account or a store. Scent matching, the private catalogue, permission to use outside sources, account security, the cart and the collection are separate pieces of work. Each has its own approval, and this mock approves none of them.",
@@ -201,6 +170,9 @@ export const en = {
       "The drawings, records and articles were made for this project. Type is set in Bodoni Moda, Fahkwang and Noto Sans Thai under the SIL Open Font License 1.1, and icons come from Lucide under the ISC license. All of it is served from this computer.",
   },
 };
+
+/** Reworded for C5 on the meaning the Owner approved on 2026-12-22; the exact Thai wording awaits review. */
+export const THAI_DRAFTS = ["home.folioBase", "about.demo4"] as const;
 
 export type Messages = typeof en;
 
@@ -273,16 +245,13 @@ export const th: Shape<Messages> = {
     folioIntro: "ภาพเหล่านี้ใช้ประกอบคำอธิบายเท่านั้น ทุกภาพมีจำนวนเส้นเท่ากัน เพราะแต่ละระดับระบุเพียงชื่อโน้ต ไม่ใช่ปริมาณ",
     folioTop: "โน้ตที่บันทึกไว้เป็นลำดับแรก ในฉบับจำลองนี้หมายถึงลำดับการอ่านเท่านั้น เหมือนบรรทัดแรกของหน้ากระดาษ",
     folioHeart: "โน้ตที่บันทึกไว้ในระดับกลาง บางแบบศึกษาระบุไว้สองชื่อ ขณะที่บางแบบศึกษาไม่ได้ระบุข้อมูลในระดับนี้",
-    folioBase: "โน้ตที่บันทึกไว้เป็นลำดับสุดท้าย ในฉบับจำลองนี้ การระบุว่าไม่มีรายการเบสโน้ตคือคำตอบ ส่วนเบสโน้ตที่ไม่ได้ระบุยังคงเป็นคำถาม",
+    folioBase: "โน้ตที่บันทึกไว้เป็นลำดับสุดท้าย ในฉบับจำลองนี้ หากรายการเบสโน้ตว่าง หมายความว่ายังไม่มีการบันทึกโน้ต ไม่ได้หมายความว่าไม่มีเบสโน้ต",
     folioDrawing: "ภาพประกอบ: {layer}",
     journal: "จากสมุดบันทึกกลิ่น",
     journalIntro: "บทความตัวอย่างที่เขียนขึ้นสำหรับฉบับจำลองนี้",
     journalAll: "อ่านสมุดบันทึกกลิ่น",
   },
   explore: {
-    lead: "แบบศึกษาทั้งหมดในฉบับจำลองนี้ เรียงตามชื่อ เลือกดูตามตระกูลกลิ่นหรือโน้ตได้",
-    searchLabel: "ค้นหาในแคตตาล็อกจำลอง",
-    searchHelp: "ค้นหาจากชื่อ แบรนด์ หรือคำบรรยายของแบบศึกษาสมมติ",
     filterToggle: "ตัวกรองและการเรียงลำดับ",
     family: "ตระกูลกลิ่น",
     note: "โน้ต",
@@ -292,49 +261,25 @@ export const th: Shape<Messages> = {
     sortAsc: "ชื่อ A–Z",
     sortDesc: "ชื่อ Z–A",
     activeFilters: "ตัวกรองที่เลือก",
-    removeFamily: " ล้างตัวกรองตระกูลกลิ่น",
-    removeNote: " ล้างตัวกรองโน้ต",
     clearAll: "ล้างทั้งหมด",
     listHeading: "แบบศึกษาจำลอง",
-    filterUnavailable: "ใช้ตัวกรองนี้ไม่ได้",
     invalidTitle: "ใช้ตัวกรองนี้ไม่ได้",
-    invalidText: "ลิงก์นี้ระบุตระกูลกลิ่นหรือโน้ตที่ไม่มีในฉบับจำลองนี้",
     resetFilters: "ล้างตัวกรอง",
-    unsuppliedCount: "ไม่ได้ระบุความเชื่อมโยง",
-    unsuppliedTitle: "ฉบับจำลองนี้ไม่ได้ระบุความเชื่อมโยงของ {note}",
-    unsuppliedText: "ไม่มีแบบศึกษาใดระบุโน้ตนี้ และบางแบบศึกษายังไม่ได้ระบุข้อมูลกลิ่นในบางระดับ",
-    clearFilters: "ล้างตัวกรอง",
-    noResults: "ไม่พบแบบศึกษาที่ตรงกับตัวกรอง",
-    noResultsText: "แบบศึกษาจะตรงกับตัวกรองโน้ตก็ต่อเมื่อมีชื่อโน้ตนั้นอยู่ในรายการใดรายการหนึ่งของแบบศึกษา",
-    noData: "ยังไม่มีแบบศึกษาจำลอง",
     noDataLink: "เกี่ยวกับฉบับจำลองนี้",
   },
   detail: {
     breadcrumb: "เส้นทางนำทาง",
     explore: "สำรวจ",
-    visualAlt: "ภาพศึกษานามธรรมที่วาดขึ้นสำหรับบันทึกสมมตินี้",
     family: "ตระกูลกลิ่น",
-    unknown: "ไม่ทราบ",
-    descriptionUnknown: "ฉบับจำลองนี้ไม่ได้ระบุคำบรรยาย",
     allNotes: "อ่านเกี่ยวกับโน้ตกลิ่น",
     layersHeading: "โครงสร้างกลิ่น 3 ระดับ",
     layersNote: "ชื่อโน้ตใช้ประกอบการอธิบายเท่านั้น ไม่มีการบันทึกปริมาณ",
-    notSupplied: "ไม่ได้ระบุ",
-    emptyLayer: "ไม่มีรายการในระดับนี้",
-    emptyList: "ไม่มีรายการ",
     emptyEntries: "ไม่มีรายการ",
     browseNote: " ดูแบบศึกษาที่มีโน้ตนี้",
-    generalNotesNote: "เป็นโน้ตที่ระบุสำหรับบันทึกทั้งรายการ โดยแยกจากโครงสร้างกลิ่น 3 ระดับ",
     accords: "แอคคอร์ด",
-    accordsNote: "คำบรรยายสมมติ ไม่มีการให้น้ำหนัก",
-    record: "เกี่ยวกับบันทึกจำลองนี้",
     recordId: "รหัสบันทึก",
-    recordKind: "ประเภท",
-    recordKindValue: "ข้อมูลตัวอย่างสมมติทั้งหมดที่จัดทำขึ้นภายในโครงการ",
     recordVersion: "เวอร์ชัน",
     recordFor: "จัดทำสำหรับ",
-    recordRights: "สิทธิ์",
-    recordRightsValue: "ผลงานต้นฉบับของโครงการ",
     back: "กลับไปยังแคตตาล็อกจำลอง",
   },
   notes: {
@@ -353,10 +298,6 @@ export const th: Shape<Messages> = {
   },
   search: {
     title: "ค้นหา",
-    description: "ผลการค้นหาจะอัปเดตขณะพิมพ์ โดยแสดงเฉพาะแบบศึกษาสมมติ",
-    help: "เฉพาะแบบศึกษาสมมติ",
-    none: "ไม่พบน้ำหอมจำลอง",
-    clear: "ล้างคำค้นหา",
   },
   profile: {
     title: "โปรไฟล์",
@@ -383,10 +324,9 @@ export const th: Shape<Messages> = {
     purposeText:
       "บันทึกน้ำหอมหนึ่งรายการประกอบด้วยข้อมูลหลายประเภท ทั้งชื่อ โน้ตที่ระบุ ความคิดเห็นของผู้คน ผู้จำหน่าย และสถานะการเป็นเจ้าของ ข้อมูลเหล่านี้ควรจัดเก็บแยกจากกัน สมุดบันทึกนี้จึงออกแบบให้ข้อมูลแต่ละประเภทไม่ถูกนำมาใช้แทนกัน",
     demonstrates: "สิ่งที่ฉบับจำลองนี้แสดง",
-    demo1: "การเลือกดูและกรองแบบศึกษาสมมติชุดเล็ก ๆ",
     demo2: "การอ่านรายชื่อโน้ตตามโครงสร้างท็อปโน้ต ฮาร์ตโน้ต และเบสโน้ต โดยแยกโน้ตทั่วไปและแอคคอร์ดออกจากกัน",
     demo3: "การเลือกดูแบบศึกษาทุกรายการที่ระบุโน้ตนั้น",
-    demo4: "การแยกข้อมูลที่ไม่ได้ระบุ ออกจากข้อมูลที่บันทึกไว้ว่าว่างเปล่า",
+    demo4: "การแยกข้อมูลที่ไม่ได้บันทึก ออกจากรายการที่ยังไม่มีการบันทึกโน้ต",
     scope: "สิ่งที่ยังต้องพัฒนาในอนาคต",
     scopeText1:
       "ฉบับจำลองนี้ไม่ได้เชื่อมต่อกับแคตตาล็อกจริง บัญชีผู้ใช้ หรือร้านค้า ระบบจับคู่กลิ่น แคตตาล็อกส่วนตัว สิทธิ์ในการใช้แหล่งข้อมูลภายนอก ความปลอดภัยของบัญชี ตะกร้า และคอลเลกชัน ล้วนเป็นงานแยกส่วนที่ต้องได้รับการอนุมัติแยกกัน ฉบับจำลองนี้ไม่ถือเป็นการอนุมัติงานใดในส่วนเหล่านั้น",

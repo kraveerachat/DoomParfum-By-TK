@@ -10,7 +10,7 @@ import { validateOverlay } from "../src/fixtures/validate-overlay.ts";
 import { buildCatalogue } from "../src/fixtures/view-model.ts";
 import { CATALOGUE_THAI_REVIEW, catalogueEn, catalogueTh } from "../src/i18n/catalogue-messages.ts";
 import { hasThai, localeOf, localize, logicalPath, textLang } from "../src/i18n/locale.ts";
-import { en, th } from "../src/i18n/messages.ts";
+import { en, th, THAI_DRAFTS } from "../src/i18n/messages.ts";
 
 test("locale paths: English keeps V1 paths, Thai lives under /th only", () => {
   assert.equal(localeOf("/"), "en");
@@ -135,42 +135,54 @@ test("V06: Thai queries stay within the 120 code point limit and match literally
   assert.deepEqual(filterNotes(view.notes, "(.*)", null), []);
 });
 
-test("V12-A16: the V1.2 text is complete in both languages, Thai is Thai, and it is still marked draft", () => {
+const sha256 = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).digest("hex");
+
+// The Owner reviewed these 52 strings on 2026-12-22: 33 as drafted, 19 with a replacement. Editing one
+// changes the digest: return the mark to "draft", get the Owner's review, then update both.
+const REVIEWED_CATALOGUE_SHA256 = "3331f6ed2dcbcf856a37fe0548b44a18ffcd3873c29d497dc81b23d49e81b41c";
+test("V12-A16: the V1.2 text is complete in both languages, Thai is Thai, and it is exactly the reviewed wording", () => {
   assert.deepEqual(Object.keys(catalogueTh), Object.keys(catalogueEn));
   for (const [key, text] of Object.entries(catalogueTh)) {
     assert.ok(hasThai(text), key);
     const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
     assert.deepEqual(slots(text), slots(catalogueEn[key as keyof typeof catalogueEn]), key);
   }
-  // Only the Owner's recorded review changes this mark.
-  assert.equal(CATALOGUE_THAI_REVIEW, "draft");
+  assert.equal(CATALOGUE_THAI_REVIEW, "reviewed");
+  assert.equal(Object.keys(catalogueTh).length, 52);
+  assert.equal(sha256(Object.entries(catalogueTh)), REVIEWED_CATALOGUE_SHA256);
 });
 
-// The Owner approved exactly these Thai strings on 2026-11-28 (IMP-WEB-02 S6, 192 entries: 160 interface,
-// 32 fixture prose), and the prose carries the "reviewed" mark that lets it join English search (4.5).
-// Editing any Thai string changes this digest: get the Owner's review of the new wording, then update the
-// digest (and, for prose, return the text to draft until it is approved).
-const APPROVED_THAI_SHA256 = "5638f83b3069aa750d020f3c1ea9c46f505893cd8d16105c6a5786bd7757f61c";
-test("V02/4.3: the Thai text is exactly the Owner-approved wording, and the prose carries the Owner record", () => {
-  const strings: string[] = [];
-  const walk = (v: unknown): void => {
-    if (typeof v === "string") return void strings.push(v);
-    if (Array.isArray(v)) return void v.forEach(walk);
-    if (v && typeof v === "object") for (const k of Object.keys(v)) walk((v as Record<string, unknown>)[k]);
+// The Owner approved the V1.1 Thai text on 2026-11-28 (IMP-WEB-02 S6, 192 entries, digest 5638f83b...).
+// IMP-WEB-03 removed 32 of its strings that no page uses (C6) and reworded the entries named here (C5) on
+// the meaning the Owner approved on 2026-12-22. Those stay drafts until the Owner has read the Thai
+// wording. The digest pins all other entries, which are unchanged. Editing one needs the Owner's review.
+const APPROVED_THAI_SHA256 = "843d04938409e75aafa91d6c077bd6654bc9902b0842e07dd13642830b7df534";
+const DRAFTS = ["home.folioBase", "about.demo4", "mock-perfume-001.description", "mock-article-002.title", "mock-article-002.excerpt", "mock-article-002.body"];
+test("V02/4.3: the Thai text is exactly the Owner-approved wording, and only the C5 texts are drafts", () => {
+  const approved: [string, string][] = [];
+  const drafts: string[] = [...THAI_DRAFTS];
+  const walk = (v: unknown, path: string): void => {
+    if (typeof v === "string") return void (drafts.includes(path) || approved.push([path, v]));
+    for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, path ? `${path}.${k}` : k);
   };
-  walk(th);
-  const prose: string[] = [];
-  const marks: string[] = [];
+  walk(th, "");
+  assert.equal(approved.length, 126);
   for (const group of [thaiOverlay.families, thaiOverlay.notes, thaiOverlay.perfumes, thaiOverlay.articles]) {
-    for (const id of Object.keys(group)) {
-      for (const field of Object.values((group as Loose)[id] as Record<string, Loose>)) {
-        prose.push(...([] as string[]).concat(field.th));
-        marks.push(field.review === "reviewed" ? field.reviewRecord : "draft");
+    for (const [id, entry] of Object.entries(group as Loose)) {
+      for (const [name, field] of Object.entries(entry as Record<string, Loose>)) {
+        if (field.review === "draft") drafts.push(`${id}.${name}`);
+        else {
+          assert.match(field.reviewRecord, /^Owner approval 2026-11-28, IMP-WEB-02 S6/);
+          approved.push([`${id}.${name}`, JSON.stringify(field.th)]);
+        }
       }
     }
   }
-  assert.equal(strings.length, 160);
-  assert.equal(prose.length, 32);
-  assert.equal(createHash("sha256").update(JSON.stringify([strings, prose])).digest("hex"), APPROVED_THAI_SHA256);
-  assert.ok(marks.every((m) => m.startsWith("Owner approval 2026-11-28, IMP-WEB-02 S6")), "every approved prose text carries the Owner record");
+  assert.deepEqual(drafts, DRAFTS);
+  assert.equal(sha256(approved), APPROVED_THAI_SHA256);
+});
+
+test("C5: no text says that an empty note list means that there are no notes", () => {
+  const all = JSON.stringify([en, th, fixtures, thaiOverlay]);
+  for (const old of [/authored as empty/i, /The second is an answer/, /is an answer/, /not unknown/i, /คือคำตอบ/, /เบสโน้ตไม่มีรายการ/, /ว่างเปล่า/]) assert.doesNotMatch(all, old);
 });

@@ -92,6 +92,25 @@ test("V12-A17: every refusal is one fixed redirect that repeats nothing", async 
 test("V12-A17: a refused search explains itself", async ({ page }) => {
   await ready(page, "/explore?page=invalid");
   await expect(page.locator("[data-state='invalid-request']")).toContainText("This search was not accepted");
+  // The page covers every refusal, not only a search that is too long.
+  await expect(page.locator("[data-state='invalid-request']")).toContainText("Check the search text and the options you chose.");
+});
+
+test("V12-A16: the Thai pages show the wording the Owner reviewed", async ({ page }) => {
+  for (const [path, texts] of [
+    ["/th/explore", ["ข้อมูลน้ำหอมจำลอง ค้นหาจากชื่อหรือแบรนด์ หรือใช้ตัวกรองเพื่อจำกัดผลลัพธ์", "ค้นหาเฉพาะชื่อน้ำหอมและแบรนด์", "ไม่มีภาพให้แสดง"]],
+    ["/th/explore?page=invalid", ["ไม่สามารถดำเนินการค้นหานี้ได้", "ตรวจสอบคำค้นหาและตัวเลือก (คำค้นหาต้องไม่เกิน 128 อักขระ) แล้วลองค้นหาใหม่จากแคตตาล็อก"]],
+    [`/th/explore?page=${"A".repeat(22)}`, ["หน้าผลลัพธ์นี้หมดอายุแล้ว", "ระบบเก็บหน้าผลลัพธ์ไว้ชั่วคราว กรุณาเริ่มใหม่จากหน้าแรกของผลลัพธ์"]],
+    ["/th/explore?family=x", ["ลิงก์นี้ใช้ตัวกรองหรือลำดับการเรียงที่แคตตาล็อกไม่รองรับ"]],
+    [`/th${record(1)}`, ["ปีที่เปิดตัว", "ไม่ได้บันทึกข้อมูล", "ยังไม่มีการบันทึกโน้ต รายการนี้อาจไม่ครบถ้วน", "เป็นโน้ตโดยรวมของน้ำหอม ไม่ได้ใช้แทนโน้ตในแต่ละชั้นที่ขาดข้อมูล", "เกี่ยวกับน้ำหอมรายการนี้", "สร้างขึ้นเพื่อการสาธิตเท่านั้น ไม่มีแหล่งข้อมูลจริง"]],
+    [`/th${record(39)}`, ["ไม่สามารถแสดงข้อมูลได้"]],
+    ["/th/about", ["ทดลองค้นหา กรอง และเปลี่ยนหน้าจากชุดข้อมูลจำลองที่มีขนาดใหญ่ขึ้น"]],
+  ] as const) {
+    await ready(page, path);
+    for (const text of texts) await expect(page.locator("main").getByText(text, { exact: true }).first(), `${path} ${text}`).toBeAttached();
+  }
+  await page.getByRole("button", { name: "ค้นหาในแคตตาล็อกจำลอง" }).click();
+  await expect(page.getByRole("dialog")).toContainText("ส่งคำค้นหาไปยังแคตตาล็อก โดยค้นหาเฉพาะชื่อน้ำหอมและแบรนด์");
 });
 
 test("the filters open from their button on a phone and keep their state", async ({ page }) => {

@@ -1,7 +1,7 @@
 /**
  * Thai overlay for fixture prose (DPT-PLAN-013 4.3). Keyed by existing IDs; it adds no record, name,
  * note, relationship or state, and gives no text to a field whose state is unknown. Every text below
- * is a translation of the English source that the Owner reviewed and approved word for word
+ * is a translation of the English source. Those marked reviewed were approved by the Owner word for word
  * (2026-11-28). Only the Owner marks text reviewed; a changed text goes back to draft until re-approved.
  */
 import type { ThaiOverlay } from "./types.ts";
@@ -9,6 +9,9 @@ import type { ThaiOverlay } from "./types.ts";
 const OWNER_REVIEW = "Owner approval 2026-11-28, IMP-WEB-02 S6 Thai translation review (192 entries)";
 const reviewed = (th: string) => ({ th, review: "reviewed", reviewRecord: OWNER_REVIEW }) as const;
 const reviewedBody = (th: readonly string[]) => ({ th, review: "reviewed", reviewRecord: OWNER_REVIEW }) as const;
+// Reworded for C5 on the meaning the Owner approved on 2026-12-22; the exact Thai wording awaits review.
+const draft = (th: string) => ({ th, review: "draft" }) as const;
+const draftBody = (th: readonly string[]) => ({ th, review: "draft" }) as const;
 
 export const thaiOverlay: ThaiOverlay = {
   synthetic: true,
@@ -32,8 +35,8 @@ export const thaiOverlay: ThaiOverlay = {
   },
   perfumes: {
     "mock-perfume-001": {
-      description: reviewed(
-        "บันทึกสมมติที่จงใจให้ข้อมูลไม่ครบ โดยไม่ได้ระบุฮาร์ตโน้ต แต่ระบุไว้อย่างชัดเจนว่าเบสโน้ตไม่มีรายการ ทั้งสองสถานะจึงมีความหมายต่างกันโดยเจตนา",
+      description: draft(
+        "บันทึกสมมติที่จงใจให้ข้อมูลไม่ครบ ไม่ได้บันทึกข้อมูลฮาร์ตโน้ตไว้ และยังไม่มีการบันทึกโน้ตในรายการเบสโน้ต ทั้งสองกรณีไม่ได้หมายความว่าไม่มีโน้ตในระดับนั้น",
       ),
     },
     "mock-perfume-002": {
@@ -83,11 +86,11 @@ export const thaiOverlay: ThaiOverlay = {
       ]),
     },
     "mock-article-002": {
-      title: reviewed("ไม่มีรายการ ไม่ได้หมายความว่าไม่ทราบ"),
-      excerpt: reviewed("บันทึกสองรายการอาจดูว่างเหมือนกัน แต่มีความหมายตรงข้ามกัน"),
-      body: reviewedBody([
-        "Paper study A ไม่ได้ระบุฮาร์ตโน้ต แต่ระบุไว้อย่างชัดเจนว่าเบสโน้ตไม่มีรายการ อย่างแรกคือคำถามที่ยังไม่มีใครตอบ ส่วนอย่างหลังคือคำตอบ",
-        "แคตตาล็อกจำนวนมากมักรวมสองอย่างนี้ไว้เป็นช่องว่างเดียว แล้วผู้อ่านก็เติมช่องนั้นด้วยการคาดเดา สมุดบันทึกนี้แยกทั้งสองไว้ อย่างหนึ่งบอกว่าไม่ได้ระบุ อีกอย่างบอกว่าไม่มีรายการ",
+      title: draft("รายการว่างไม่ได้หมายความว่าไม่มีโน้ต"),
+      excerpt: draft("สองระดับอาจดูว่างเหมือนกัน แต่ไม่ได้บอกว่าไม่มีโน้ต"),
+      body: draftBody([
+        "Paper study A ไม่ได้บันทึกข้อมูลฮาร์ตโน้ตไว้ และยังไม่มีการบันทึกโน้ตในรายการเบสโน้ต อย่างแรกคือไม่มีข้อมูลเลย ส่วนอย่างหลังคือรายการที่ยังไม่มีการบันทึกโน้ต ซึ่งอาจไม่ครบถ้วน",
+        "แคตตาล็อกจำนวนมากมักแสดงทั้งสองกรณีเป็นช่องว่างเหมือนกัน ผู้อ่านจึงอาจเข้าใจว่าไม่มีโน้ต สมุดบันทึกนี้ใช้ข้อความที่ต่างกัน และไม่มีข้อความใดบอกว่าน้ำหอมนั้นไม่มีโน้ต",
         "ความระมัดระวังเดียวกันใช้กับตระกูลกลิ่น คำบรรยาย หรือภาพ เมื่อมีสิ่งใดขาดไป หน้านั้นจะบอกว่าขาดอะไร และปล่อยไว้อย่างนั้น",
       ]),
     },

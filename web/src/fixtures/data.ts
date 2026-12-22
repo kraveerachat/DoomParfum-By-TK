@@ -28,7 +28,7 @@ const drafts: readonly Draft[] = [
     slug: "paper-study-a",
     name: "Paper study A",
     description: known(
-      "A fictional record kept deliberately incomplete. Its heart was never supplied, and its base was authored as empty. The two read differently on purpose.",
+      "A fictional record kept deliberately incomplete. Nothing was recorded about its heart, and its base list holds no notes yet. Neither says that the layer has none.",
     ),
     family: BRIGHT,
     top: n(1),
@@ -222,11 +222,11 @@ export const fixtures: FixtureSet = {
     {
       id: "mock-article-002",
       anchor: "journal-empty-is-not-unknown",
-      title: "Empty is not unknown",
-      excerpt: "Two records can look equally bare and mean opposite things.",
+      title: "An empty list does not mean no notes",
+      excerpt: "Two layers can look equally bare, and neither says that there are no notes.",
       body: [
-        "Paper study A has a heart that was never supplied and a base that was authored as empty. The first is a question nobody has answered. The second is an answer.",
-        "Catalogues often flatten the two into one blank space, and a reader then fills that space with a guess. This notebook keeps them apart: one says it was not supplied, the other says it has no entries.",
+        "Paper study A has no information about its heart, and its base list holds no notes. The first was not recorded at all. The second is a list in which no notes have been recorded, and it may be incomplete.",
+        "Catalogues often show both as one blank space, and a reader then takes the blank to mean that there are no notes. This notebook words them differently, and neither wording says that a fragrance contains no notes.",
         "The same care applies to a family, a description or a picture. When something is missing, the page says what is missing and leaves it there.",
       ],
       ...mark,

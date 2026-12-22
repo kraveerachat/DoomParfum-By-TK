@@ -1,9 +1,9 @@
 /**
- * Interface text added by IMP-WEB-03 (DPT-PLAN-014 8.5). It is kept apart from the Owner-approved V1.1
- * dictionary, whose exact wording a test pins. The Thai text here is an agent draft: only the Owner
- * marks it reviewed (V12-A16).
+ * Interface text added by IMP-WEB-03 (DPT-PLAN-014 8.5). It is kept apart from the V1.1 dictionary. The
+ * Owner reviewed the 52 Thai strings on 2026-12-22 (V12-A16: 33 as drafted, 19 replaced) and a test pins
+ * that wording. A changed string goes back to "draft" until the Owner has reviewed it again.
  */
-export const CATALOGUE_THAI_REVIEW: "draft" | "reviewed" = "draft";
+export const CATALOGUE_THAI_REVIEW: "draft" | "reviewed" = "reviewed";
 
 export const catalogueEn = {
   lead: "Synthetic records. Search for a name or a brand, or narrow the list.",
@@ -38,7 +38,7 @@ export const catalogueEn = {
   expiredAction: "Go to the first page",
   invalidFilterText: "The link asks for a filter or an order that this catalogue does not offer.",
   refused: "This search was not accepted",
-  refusedText: "A search can have up to 128 characters. Start again from the catalogue.",
+  refusedText: "Check the search text and the options you chose. The search text can have up to 128 characters. Then search again from the catalogue.",
   refusedAction: "Return to the catalogue",
   unavailable: "The catalogue is temporarily unavailable",
   unavailableText: "Nothing can be shown at the moment. Try again later.",
@@ -62,14 +62,14 @@ export const catalogueEn = {
 export type CatalogueMessages = { readonly [K in keyof typeof catalogueEn]: string };
 
 export const catalogueTh: CatalogueMessages = {
-  lead: "รายการสมมติ ค้นหาจากชื่อหรือแบรนด์ หรือใช้ตัวกรองเพื่อจำกัดรายการ",
+  lead: "ข้อมูลน้ำหอมจำลอง ค้นหาจากชื่อหรือแบรนด์ หรือใช้ตัวกรองเพื่อจำกัดผลลัพธ์",
   searchLabel: "ค้นหาจากชื่อหรือแบรนด์",
-  searchHelp: "ค้นหาเฉพาะชื่อรายการและแบรนด์",
+  searchHelp: "ค้นหาเฉพาะชื่อน้ำหอมและแบรนด์",
   search: "ค้นหา",
   apply: "ใช้ตัวกรอง",
   brand: "แบรนด์",
   concentration: "ความเข้มข้น",
-  releaseYear: "ปีที่ออก",
+  releaseYear: "ปีที่เปิดตัว",
   allBrands: "ทุกแบรนด์",
   allConcentrations: "ทุกระดับความเข้มข้น",
   removeFilter: "(ล้างตัวกรองนี้)",
@@ -80,38 +80,38 @@ export const catalogueTh: CatalogueMessages = {
   pages: "หน้าผลลัพธ์",
   next: "หน้าถัดไป",
   first: "กลับไปหน้าแรกของผลลัพธ์",
-  notRecorded: "ไม่มีการบันทึก",
-  notAvailable: "ไม่พร้อมแสดง",
+  notRecorded: "ไม่ได้บันทึกข้อมูล",
+  notAvailable: "ไม่สามารถแสดงข้อมูลได้",
   incomplete: "รายการนี้อาจไม่ครบถ้วน",
-  incompleteEmpty: "ยังไม่มีโน้ตที่บันทึกไว้ รายการนี้อาจไม่ครบถ้วน",
+  incompleteEmpty: "ยังไม่มีการบันทึกโน้ต รายการนี้อาจไม่ครบถ้วน",
   noResults: "ไม่พบรายการที่ตรงกับการค้นหา",
   noResultsText: "ระบบค้นหาเฉพาะชื่อและแบรนด์ ส่วนตัวกรองโน้ตจะพบรายการก็ต่อเมื่อมีการบันทึกโน้ตนั้นไว้",
   clear: "ล้างคำค้นหาและตัวกรอง",
   empty: "ยังไม่มีรายการให้แสดง",
-  emptyText: "แคตตาล็อกนี้ยังไม่มีข้อมูล",
-  expired: "หน้านี้ไม่พร้อมใช้งานแล้ว",
-  expiredText: "ระบบเก็บหน้าผลลัพธ์ไว้เพียงช่วงสั้น ๆ โปรดเริ่มใหม่จากหน้าแรก",
+  emptyText: "แคตตาล็อกนี้ยังไม่มีรายการให้แสดง",
+  expired: "หน้าผลลัพธ์นี้หมดอายุแล้ว",
+  expiredText: "ระบบเก็บหน้าผลลัพธ์ไว้ชั่วคราว กรุณาเริ่มใหม่จากหน้าแรกของผลลัพธ์",
   expiredAction: "ไปหน้าแรกของผลลัพธ์",
-  invalidFilterText: "ลิงก์นี้ระบุตัวกรองหรือลำดับที่ไม่มีในแคตตาล็อกนี้",
-  refused: "ไม่สามารถรับคำค้นหานี้ได้",
-  refusedText: "คำค้นหามีได้ไม่เกิน 128 อักขระ โปรดเริ่มใหม่จากแคตตาล็อก",
+  invalidFilterText: "ลิงก์นี้ใช้ตัวกรองหรือลำดับการเรียงที่แคตตาล็อกไม่รองรับ",
+  refused: "ไม่สามารถดำเนินการค้นหานี้ได้",
+  refusedText: "ตรวจสอบคำค้นหาและตัวเลือก (คำค้นหาต้องไม่เกิน 128 อักขระ) แล้วลองค้นหาใหม่จากแคตตาล็อก",
   refusedAction: "กลับไปยังแคตตาล็อก",
   unavailable: "แคตตาล็อกไม่พร้อมใช้งานชั่วคราว",
   unavailableText: "ขณะนี้ยังไม่สามารถแสดงข้อมูลได้ โปรดลองอีกครั้งภายหลัง",
-  imageUnavailable: "ไม่มีภาพ",
-  dialogText: "ส่งคำค้นหาไปยังแคตตาล็อก โดยค้นหาเฉพาะชื่อรายการและแบรนด์",
-  generalNote: "เป็นโน้ตของรายการทั้งหมด ไม่นำไปเติมในระดับที่ขาดข้อมูล",
-  about: "เกี่ยวกับรายการนี้",
+  imageUnavailable: "ไม่มีภาพให้แสดง",
+  dialogText: "ส่งคำค้นหาไปยังแคตตาล็อก โดยค้นหาเฉพาะชื่อน้ำหอมและแบรนด์",
+  generalNote: "เป็นโน้ตโดยรวมของน้ำหอม ไม่ได้ใช้แทนโน้ตในแต่ละชั้นที่ขาดข้อมูล",
+  about: "เกี่ยวกับน้ำหอมรายการนี้",
   kind: "ประเภท",
   kindSynthetic: "รายการสมมติ",
   source: "แหล่งที่มา",
-  sourceSynthetic: "เขียนขึ้นสำหรับการสาธิตนี้ ไม่มีแหล่งที่มาจริง",
+  sourceSynthetic: "สร้างขึ้นเพื่อการสาธิตเท่านั้น ไม่มีแหล่งข้อมูลจริง",
   kindReviewed: "ข้อมูลที่ผ่านการตรวจทาน",
   licence: "สัญญาอนุญาต",
-  attribution: "การอ้างอิงที่มา",
+  attribution: "การให้เครดิตแหล่งที่มา",
   reviewedOn: "วันที่ตรวจทาน",
   rightsCheckedOn: "วันที่ตรวจสอบสิทธิ์",
   extras: "บันทึกประกอบฉบับจำลอง",
   extrasText: "เขียนขึ้นสำหรับฉบับจำลองนี้เท่านั้น แคตตาล็อกจริงจะไม่แสดงส่วนนี้",
-  aboutDemo: "การค้นหา กรอง และเปิดดูรายการสมมติชุดใหญ่ขึ้นทีละหน้า",
+  aboutDemo: "ทดลองค้นหา กรอง และเปลี่ยนหน้าจากชุดข้อมูลจำลองที่มีขนาดใหญ่ขึ้น",
 };
