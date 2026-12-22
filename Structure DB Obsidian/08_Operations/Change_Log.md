@@ -1122,3 +1122,7 @@ Draft #48 published at `c68b5b9` (Owner decision P1). Adds the reviewer entry pa
 ## 2026-12-22 — IMP-WEB-03 S8: publication event and review checklist
 
 Draft #48 published at `96d0200`. Adds one functional-review checklist for the unchanged candidate `1f54af8`, local only. [[2026-12-22_IMP-WEB-03_S8_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S9: `main` integrated, review handoff updated
+
+Records Draft #48 at `2facfd2`. The functional-review handoff names the current checkpoint and asks about the spoken order of the list cards. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]

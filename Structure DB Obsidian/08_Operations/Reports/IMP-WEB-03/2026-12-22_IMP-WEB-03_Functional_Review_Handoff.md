@@ -24,9 +24,15 @@ For the independent reviewer of Mock Catalogue V1.2. The reviewer must not be an
 | Running image | `sha256:ba6c6701a90d52b75db49beb4b95f0278b1a34b37cae6eef2e99332f0849c1b3`, container `doomparfum-web`, `127.0.0.1:3000` only |
 | Change | 77 files under `web/`, +3353 / −1115 |
 
-The branch now also contains `main` at `de3e190` (merge `da7df330e381c6906fc1a9a92fcac37ca8ce6a59`). That merge brought in documents only. Its `web/` tree is the same tree as above, so a review of the candidate also covers the merged branch.
+### Which checkpoint to use
 
-PR #48 still shows an older checkpoint, `e0e5c51`. Do not review that one.
+| Item | Value |
+|---|---|
+| Pull request | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), Draft |
+| Published head when this handoff was updated, 2026-12-22 | `2facfd24070cb8a3bc81431170f5011367e22e29` |
+| After that | `main` `101df04687d638f8abab24cc23f67588a4722703` merged at `f10916f01fec86a3374e8ceb678d32fa1b5c8614`, and records. Documents only |
+
+A later head is fine as long as its `web/` tree is the one above: `git rev-parse <head>:web`. **If the tree differs, stop and ask.** Older heads named in earlier documents (`e0e5c51`, `c68b5b9`, `96d0200`) are history; use this table.
 
 ## What is already established, and by whom
 
@@ -42,7 +48,7 @@ PR #48 still shows an older checkpoint, `e0e5c51`. Do not review that one.
 1. Confirm the two tree hashes with `git rev-parse <commit>:web`.
 2. Read the plan's criteria, then the diff of `web/` from the baseline to the candidate.
 3. Rerun the checks below.
-4. Walk through [[IMP-WEB-03_Local_Demo_Guide]] in English and Thai, once on a wide window and once at 375 px.
+4. Work through [[2026-12-22_IMP-WEB-03_Functional_Review_Checklist]], with [[IMP-WEB-03_Local_Demo_Guide]], in English and Thai, once on a wide window and once at 375 px.
 5. Look closely at the places where a defect is most likely or most costly:
    - `src/proxy.ts`: the one accepted POST, and the value that lets the proxy recognize its own forward.
    - `src/server/search-form.ts`: what is refused, and that a refusal never repeats the search text.
@@ -61,6 +67,21 @@ npx playwright test
 ```
 
 The browser tests use `http://localhost:3000`. Set `E2E_ORIGIN` to test another loopback address.
+
+## Accessibility observation, needs the reviewer's opinion
+
+**A card in the list is announced with its picture text first, then its name.** Seen by the author in Chrome's accessibility data on 2026-12-22, on the first page of the list. No screen reader was used.
+
+| Page | Name of the link | Cards |
+|---|---|---|
+| `/explore` | "Image not available Ash pencil study" | 10 of 10 |
+| `/th/explore` | "ไม่มีภาพให้แสดง Ash pencil study" | 10 of 10 |
+| `/`, `/th`, selected cards | "Glass study H", without picture text | Not affected |
+
+- **Cause:** picture area and title are one link, and the picture area comes first (`src/components/catalogue-entry.tsx`).
+- **Effect:** somebody who moves from link to link hears the same words before every name. The name is not missing, each name is also a heading of its own, and the automatic accessibility check reports nothing.
+- **Question:** acceptable for a mock, or a finding? If it is a finding, does it block acceptance?
+- **Nothing was changed.** A correction would alter the approved code, so it needs a finding of the review or a decision of the Owner. Line 29 of the checklist asks the same question.
 
 ## What the answer should contain
 

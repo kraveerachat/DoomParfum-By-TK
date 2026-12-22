@@ -16,7 +16,7 @@ One page to work through. For the independent reviewer named by the Owner; **not
 | Item | Value |
 |---|---|
 | Code | `1f54af83276ca871594c402473c6a69fa2ff3080`, `web/` tree `2eb8ece744bb2575c8c3457dee821047e7844338` |
-| Pull request | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), Draft, head `96d020003d21e3aa0db12785fe116665f2c0b180`. Same `web/` tree. This replaces the head named in the start page |
+| Pull request | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), Draft. The current head and how to check it: [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]], "Which checkpoint to use". The `web/` tree must be the one above |
 | Open it | <http://localhost:3000>, in Chrome or Edge. If it does not open: [[IMP-WEB-03_Local_Demo_Guide]] |
 | Mark each line | **OK**, **Fault** or **Not checked** |
 
