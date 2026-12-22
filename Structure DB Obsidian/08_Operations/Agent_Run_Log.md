@@ -1421,6 +1421,26 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-015 / S3 | Claude Code | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | N/A (planning) | Outline, S3 report and summary (new); plan, brief, task note (update); Backlog, Change_Log, Agent_Run_Log (append) | Documentation checks in the S3 report | Ready for Owner review (local) | The commit that contains this entry |
 
+## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42) / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 A1-core (PR #42) / PUB-S10 publication | Claude Code | Draft PR #42 (head `e4d2d90`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / PR #42 post-merge reconciliation (S11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / PR #42 post-merge reconciliation (S11) | Claude Code | PR #42 MERGED (`fdd6c41`) | NOT APPLICABLE | Project_Status (prepend); task note, Change_Log, Agent_Run_Log (append) | validator; `git diff --check`; privacy and secret scan | RECORDED; no gate changed | merge `e7e504c`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 PR #42 post-merge / PUB-S11 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 PR #42 post-merge / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #46 (head `cf186b4`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-22 — DPT-PLAN-011 / PR #45 post-merge reconciliation
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / PR #45 post-merge reconciliation | Claude Code | PR #45 MERGED (`c8a5181`) | NOT APPLICABLE | merge of `main` `de3e190`; task note, Change_Log, Agent_Run_Log (append) | GitHub merge facts; reviewed blobs and receipt unchanged; no line lost; `git diff --check` clean | RECORDED; no implementation gate changed; LOCAL_ONLY | merge `7066787`; records commit follows |
+
 ## 2026-12-22 — DPT-PLAN-015 S4 (merge record and live-catalogue preparation)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
