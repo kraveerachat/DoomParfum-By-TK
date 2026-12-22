@@ -1098,3 +1098,7 @@ New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364
 ## 2026-12-22 — DPT-OPS-005: validator and binary files (proposal)
 
 Documentation only, local. Explains why `validate_docs.py` stops at images and fonts and proposes a small, tested change. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-22 — DPT-OPS-005 S2: `main` integrated, plan revision r2
+
+Records Draft #52 at `ab091df`. The plan now gives a wrong file type its own message and lets the run continue after a wrong text encoding. Documentation only; the tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
