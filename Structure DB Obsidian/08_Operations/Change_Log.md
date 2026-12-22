@@ -1090,3 +1090,7 @@ Records only, local. PR #42 MERGED on 2026-12-19T20:56:58Z at `fdd6c41` (head `e
 ## 2026-12-20 — DPT-PLAN-011: PUB-S11 publication of the PR #42 post-merge records (records only)
 
 New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364900f311b4a32ddfebff3efbfa1` and Draft docs PR #46 created 2026-12-20T10:04:12Z (UTC) against `main` (3 commits, 4 files, +58 / −0; no equivalent PR existed). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. Docs only; changes no gate. U03 acceptance BLOCKED.
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX: PR #45 merged; post-merge record (local)
+
+- PR #45 merged 2026-12-22T11:00:11Z as `c8a5181`. M6-PX r9 is effective as a planning amendment. The test integration on IMP-APP-01 is authorized; no implementation gate is accepted. `main` `de3e190` merged into this branch.

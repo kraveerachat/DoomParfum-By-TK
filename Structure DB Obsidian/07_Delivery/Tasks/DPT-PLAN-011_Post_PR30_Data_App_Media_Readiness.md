@@ -1219,3 +1219,26 @@ Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, th
 **Next action:**
 1. Owner merge decision on Draft PR #46.
 2. No later commit is pushed without a new authorization.
+
+### 2026-12-22 — DPT-PLAN-011 M6-PX (PR #45): MERGED, post-merge reconciliation (records only)
+
+**Merge, verified on GitHub on 2026-12-22**
+
+| Item | Value |
+|---|---|
+| PR | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45), merged by the Human Owner (`kraveerachat`) |
+| Merged at | 2026-12-22T11:00:11Z |
+| Merge commit | `c8a51815142aecb9f893a6092bc63a3251355487` |
+| Merged head | `4b797036c827d886dd6939f7f4417558e2bcc2e5`, equal to the published head; 25 files |
+| Receipt | [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]], `planning_review_ready`, FINAL_REVIEW_SHA `c8203ede210292036285ac433e29e1ecb2dfc6db`; unchanged. No second receipt |
+| Reviewed text on `main` | Amendment blob `9cad72ed…` and fixture blob `0de4fb23…`, as reviewed |
+
+**Effective from this merge (planning acceptance):** the exception M6-PX r9. For U03-T11 and T46 at migration prefixes 005 and 006 only, the raw `EXECUTE` of the exact routine sets S005 and S006 through the default `PUBLIC` grant is accepted, if all five conditions hold in the same run. The amendment file still prints PROPOSED; this entry and the merge are the record of its effect.
+
+**Now authorized:** the test-only integration of M6-PX into U03-T11 on IMP-APP-01 (PR #43).
+
+**Not accepted by this merge:** any implementation. The integration needs its own evidence and independent review. U03 acceptance, B-2, B-3 beyond its bound image, formal T39, T46, C-PUBLIC-H, C-PROV, W-R7 and U01 / G-IND are unchanged.
+
+**This branch:** `main` `de3e1906668012c405116e5b28c156cfe760b57b` merged at `7066787f4ca54b1a77a6ba8663e1fbcd07c58d1d` (parents `c20b5e7`, `de3e190`); all entries of both sides kept. PR #49 (DPT-PLAN-015) is recorded in its own task.
+
+**Next action:** Owner merge decision on Draft PR #46. LOCAL_ONLY; publication needs a new authorization.
