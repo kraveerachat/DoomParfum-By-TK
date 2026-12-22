@@ -1094,3 +1094,7 @@ Local only. T1, T2, T7 and interface text 39 take the Owner's final Thai; T3 to 
 ## 2026-12-22 — IMP-WEB-03 S5: `main` integrated, review prepared
 
 Local only. `main` `de3e190` (PRs #45 and #49) is merged into the branch without a change in `web/`. The demo was checked again and the independent functional review is prepared. [[2026-12-22_IMP-WEB-03_S5_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S6: functional review package
+
+Records only. Adds the review package for the unchanged candidate `1f54af8` and records the Owner's hold on publishing #48. [[2026-12-22_IMP-WEB-03_S6_Report]]
