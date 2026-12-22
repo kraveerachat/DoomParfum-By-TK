@@ -1102,3 +1102,7 @@ Documentation only, local. Explains why `validate_docs.py` stops at images and f
 ## 2026-12-22 — DPT-OPS-005 S2: `main` integrated, plan revision r2
 
 Records Draft #52 at `ab091df`. The plan now gives a wrong file type its own message and lets the run continue after a wrong text encoding. Documentation only; the tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — DPT-OPS-005 S3: planning closeout
+
+The validator plan is ready for the Owner's review. One wrong statement about added messages is corrected; the implementation task IMP-OPS-01 is prepared, not started. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]

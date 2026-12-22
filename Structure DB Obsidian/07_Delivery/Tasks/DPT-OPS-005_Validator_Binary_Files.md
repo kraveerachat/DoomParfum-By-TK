@@ -15,17 +15,18 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** revision r2 ready for an independent planning review. **The tool is not changed.**
+- **State:** planning closeout done; ready for the Owner's review and merge. **The tool is not changed.**
 - **Type:** PLANNING, documentation only. Agent: Claude Code. Intake class B.
 - **ID check:** no branch, note or PR used DPT-OPS-005 on 2026-12-22.
-- **Branch:** `plan/dpt-ops-005-validator-binary-files`, from `main` `de3e1906668012c405116e5b28c156cfe760b57b`. Draft [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52), published at `ab091df20d26e3be75fea8a69b95a1194a74c37a` (r1). r2 is LOCAL_ONLY.
-- **Authority:** the Owner's instruction of 2026-12-22 (V1.2 review readiness sprint), part 7. r2: the Owner's instruction of 2026-12-22 (post-PR #46 integration), planning findings.
+- **Branch:** `plan/dpt-ops-005-validator-binary-files`, from `main` `de3e1906668012c405116e5b28c156cfe760b57b`. Draft [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52), published at `ab091df20d26e3be75fea8a69b95a1194a74c37a` (r1) and `6cab9c3944f002cbc10fa28c7a0c42bb4971031e` (r2). The closeout is LOCAL_ONLY.
+- **Authority:** the Owner's instruction of 2026-12-22 (V1.2 review readiness sprint), part 7. Closeout: the Owner's instruction of 2026-12-23, which makes this the next priority. r2: the Owner's instruction of 2026-12-22 (post-PR #46 integration), planning findings.
 - **Production mutation:** NO.
 
 | Revision | Change |
 |---|---|
 | r1, `ab091df` | Images and fonts no longer stop the tool |
 | **r2** | **A wrong file type gets its own message**, also when the content is text: r1 let a text file named `.png` pass without a word. **Wrong text encoding no longer ends the run**, in any file the tool reads: r1 still stopped at a Markdown file that was not UTF-8 |
+| Closeout | The change and the 27 cases are those of r2. One wrong statement under "Limits" is corrected, the acceptance follows it, and the implementation task is added |
 
 ## The problem
 
@@ -196,37 +197,100 @@ In a first run, three cases gave more messages than the author had listed. The e
 - **The result is still not clean.** The 33 inherited messages stay; this change neither solves nor hides them.
 - Only the beginning of an attachment is compared. A damaged image with a correct beginning passes.
 - A secret inside compressed image data, or visible in the picture, is not found. People still have to look at screenshots.
-- `database/evidence/test_results.json` names an older hash of the tool. `main` already reports this as stale; the change adds no message.
+- **One added message in the second mode.** The tool can run in two modes. Measured on #48 and on this branch:
 
-**Three older weaknesses, seen during the test and not part of this change.** They need the Owner's word before they are added:
+| Mode | Before | After |
+|---|---|---|
+| Default, `IMP-P1-01` | 33 | 33, the same. The recorded evidence was already older than the tool |
+| `--task IMP-P1-02` | 31, with images left out on #48 | 32. **New and correct:** `Stale test source evidence: database/validate_docs.py` |
 
-| Weakness | Effect |
+  The message says that the recorded database tests ran with the earlier tool. It stays visible. The hash in `scento_test_results.json` must not be edited to silence it; only a new run of those tests may replace the evidence. r2 wrongly said that no message is added, because only the default mode had been compared.
+
+**Three older weaknesses, seen during the test and not part of this change.** The Owner decided on 2026-12-23 that they stay **separate follow-up items**. They have no task ID yet:
+
+| No. | Weakness | Effect |
+|---|---|---|
+| F1 | A changed file with non-English letters in its name | **Skipped without a message,** also by the secret search |
+| F2 | A deleted Markdown file | The tool stops without a report |
+| F3 | Faulty spacing in an uncommitted change (`git diff --check`) | The tool stops without its own report |
+
+F1 matters most, because nothing shows that a file was left out. **Until F1 to F3 are solved, no run of this tool may be called complete coverage,** also after this change.
+
+## Implementation task IMP-OPS-01 (prepared, NOT STARTED)
+
+| Item | Value |
 |---|---|
-| A changed file with non-English letters in its name | **Skipped without a message,** also by the secret search |
-| A deleted Markdown file | The tool stops without a report |
-| Faulty spacing in an uncommitted change (`git diff --check`) | The tool stops without its own report |
+| ID, class | `IMP-OPS-01`, class B. Not used by any branch, commit or note on 2026-12-23; check again at the start |
+| **May start when** | #52 is MERGED by the Human Owner and the merge SHA is verified on `main` |
+| Branch | `fix/imp-ops-01-validator-attachments`, from the then current `main`. One Draft PR; pushing needs its own authorization |
+| **Files in scope** | `database/validate_docs.py`; `database/tests/test_validate_docs.py` (new); the task's own records |
+| **Out of scope** | F1 to F3, the inherited messages, evidence files, migrations, receipts, `web/`, `service/`, all other PRs |
 
-The first one matters most, because nothing shows that a file was left out.
+**Steps**
 
-## Scope, acceptance and rollback of the later implementation
+1. Verify the merge; create the task note and the branch.
+2. Write the 27 cases as tests and run them against the unchanged tool. The cases for wrong types and encodings must fail.
+3. Apply the diff of this plan. If `main` changed the tool in the meantime, stop and compare first.
+4. Run the 27 cases, then the existing offline database tests that do not need a database.
+5. Compare old and new tool in both modes on a branch without attachments.
+6. Run the new tool on a throwaway copy of the current #48 head with **nothing left out**.
+7. Record the results, open the Draft PR if authorized, and hand over to a non-author for code review.
 
-- **In:** `database/validate_docs.py` and one test file with the 27 cases above. **Out:** everything else, also the inherited messages.
-- **Accepted when:** the 27 cases pass, the result for a branch without attachments is unchanged, and #48 runs without leaving anything out.
-- **Review:** ordinary code review by a non-author. **Rollback:** revert one commit.
+**Rules for the tests:** they work in a temporary copy of the repository and never change tracked files of the working copy. When a case edits an existing file, the expected result is that of the same edit in correct encoding, plus the new message. PNG and WOFF2 come from files on `main`; the WebP file is made by the test, and real WebP files are covered by step 6.
+
+**Accepted when**
+
+| No. | Condition |
+|---|---|
+| 1 | 27 of 27 cases pass |
+| 2 | Default mode on a branch without attachments: the messages are the same as before |
+| 3 | Mode `IMP-P1-02`: the same, plus exactly the one stale-evidence message named under "Limits" |
+| 4 | #48: a full report, all 44 screenshots listed as searched, no new message. The result is still not clean |
+| 5 | The PR states the limits and F1 to F3 openly |
+| 6 | A non-author reviewed the code at its exact SHA |
+
+**Rollback:** revert one commit. No data, database or website effect.
+
+**After its merge:** #48 takes in `main` and is checked in full. Its `web/` tree does not change by that.
+
+## Planning readiness
+
+| Requirement of `DEVELOPMENT_WORKFLOW.md` §3.2 and §11.1 | State |
+|---|---|
+| Problem, scope, dependencies, acceptance, rollback | Met |
+| Traceability | A workflow tool; no product requirement (Rxx) is touched |
+| Feasibility | Met: the printed diff applies and was tested |
+| Decisions approved or openly deferred | Scope chosen by the Owner; F1 to F3 deferred; VAL1 becomes final with the merge |
+| Data rights, privacy, security, migration | No data, rights, access or migration effect. The secret search keeps its patterns and covers more files |
+| Documents checked | Met, see session S3 |
+| Independent planning review | **None.** For a planning PR the workflow requires the Owner's review and merge; an independent review is required for the implementation |
+
+**ChatGPT planning assessment:** the Owner reports a read-only assessment by ChatGPT and classes it as *conditional guidance*. Its text was not given to this session and is not on GitHub, so no finding of it is quoted or answered here. It is neither reproduced test evidence nor a security acceptance.
 
 ## Session Register
 
 | Session | Purpose | State | Result | Evidence |
 |---|---|---|---|---|
 | S1 | Find the cause, test a change outside the repository, write the proposal | CLOSED | Ready for Owner review; Published as Draft #52 | This note |
-| S2 | `main` integrated; revision r2 after the Owner's findings | CLOSED | Ready for planning review; LOCAL_ONLY | This note |
+| S2 | `main` integrated; revision r2 after the Owner's findings | CLOSED | Published as r2 in #52 | This note |
+| S3 | Planning closeout, implementation task prepared | CLOSED | `planning_review_ready`; LOCAL_ONLY | This note and the receipt |
 
-Tools: Python and Git. No tool was installed. No separate report: this note is the full record of S1 and S2.
+Tools: Python and Git. No tool was installed. No separate report: this note is the full record of S1 to S3.
 
 **S2.** Agent: Claude Code (author), 2026-12-22. Starting SHA `ab091df20d26e3be75fea8a69b95a1194a74c37a`. `main` `101df04687d638f8abab24cc23f67588a4722703` merged at `cabfbfb9a7c7f61d751a7c931f9e7225c181d773`; two log files needed a manual merge, and all entries of both sides are kept. The findings came with the Owner's instruction; GitHub shows no review or comment on #52. Checks on the records: `git diff --check` clean; documentation validator 33 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
 
+**S3.** Agent: Claude Code (author), 2026-12-23. Class A. Starting SHA `6cab9c3944f002cbc10fa28c7a0c42bb4971031e`.
+
+- **Publication event:** r2 was pushed to #52 on 2026-12-22 (UTC) by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for S2.
+- **State read on GitHub, 2026-12-23:** #52 OPEN, Draft, no conflict, 0 reviews, 0 comments; `main` `101df04687d638f8abab24cc23f67588a4722703`.
+- **Tests, author evidence:** the diff was taken from this note as published and applied in throwaway copies, now removed. On #48 at `b43d8bef8e765200599fa72bda2483d755f42cef`: 27 of 27 cases, 44 attachments searched. Both modes compared on #48 and on this branch, see "Limits".
+- **Found and corrected:** r2's statement that no message is added.
+- **Checks on the records:** `git diff --check` clean; documentation validator 41 diagnostics (`IMP-P1-01`) and 39 (`IMP-P1-02`), all on text that `main` already has, none new. Eight more than in S2, because the Decision Log is now a changed file and its older links are checked too. Not a clean result. 0 secret candidates; privacy scan of the added lines 0 hits. The printed diff is byte-identical to r2, SHA-256 `2c68701645771341cfd9d10c5455adc4dea72acdb5cbfcb4e6a667243ec69cb3`.
+- **Not run:** implementation, independent review, database tests. **Tools:** Python, Git, GitHub CLI (reading only).
+- **Not updated here:** `Project_Status.md`. #50 already changes it; the merge of #52 is recorded there afterwards.
+
 ## Handoff
 
-1. An independent planning review of r2. None has taken place.
-2. Owner decision **VAL1**: accept this plan by merging #52, and say whether the three older weaknesses should be added first.
-3. Then one small implementation PR. Until it is merged, each run with left-out images must say so.
+1. The Owner authorizes the publication of the closeout checkpoint to #52.
+2. The Owner reviews the plan and merges #52. That makes **VAL1** final.
+3. IMP-OPS-01 starts. Until it is merged, each run with left-out images must say so.

@@ -597,3 +597,18 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | DPT-OPS-005 | PLAN | NOT CREATED | `plan/dpt-ops-005-validator-binary-files` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision VAL1 |
+
+## 2026-12-23 — PR Workstream Index update: DPT-OPS-005 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) Draft | `plan/dpt-ops-005-validator-binary-files` | `de3e190`, `main` `101df04` merged in | `6cab9c3` published; closeout LOCAL_ONLY | Owner: publication, review, merge |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments`, not created | After the merge of #52 | NOT STARTED | Validator repair, 27 cases |
+
+Follow-up items for the validator, separate and without a task ID:
+
+- **F1:** changed files with non-English names are skipped without a message.
+- **F2:** a deleted documentation file stops the tool without a report.
+- **F3:** a failed whitespace check stops the tool without its own report.
+
+[[DPT-OPS-005_Validator_Binary_Files]]
