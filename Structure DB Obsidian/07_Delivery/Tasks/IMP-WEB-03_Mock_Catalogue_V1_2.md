@@ -100,3 +100,13 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 ## Latest Git Checkpoint / SHA
 
 Code `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`. LOCAL_ONLY / NOT_PUSHED.
+
+## Publication event (2026-12-22, S2)
+
+Supersedes the `NOT_PUSHED` and `PR NOT CREATED` entries above for state only.
+
+- The Owner authorized one publication of this exact checkpoint. The authorization is used and has expired.
+- Published head `e0e5c515b4151b270285c1a09eabbe3917798e57`, Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), base `main` `fd8404e`, MERGEABLE at creation. Remote head and Draft state verified after creation.
+- Preflight: scope, `git diff --check`, scan of all newly exposed commits (0 secrets, 0 private paths), 33 inherited validator diagnostics, and migrations, receipts and test evidence identical to `main`.
+- This entry is LOCAL_ONLY. It is a successor of the published head and must not be pushed without a new authorization.
+- Next: Owner review batch (V12-A16), then independent review. Acceptance stays pending; no receipt.
