@@ -1450,3 +1450,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | IMP-WEB-03 / S7 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `c68b5b9` | records and screenshots only | 44 of 44 pages: status, language, axe, no sideways scrolling | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S8 (publication event, review checklist)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S8 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `96d0200` | records only | 215 unit; checklist expectations tried in Chrome | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |

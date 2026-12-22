@@ -628,3 +628,9 @@ Supersedes the IMP-WEB-03 row above for state only.
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `c68b5b9`, code `1f54af8` | Owner names the functional reviewer |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S8
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `96d0200`, code `1f54af8`; S8 LOCAL_ONLY | Owner names the functional reviewer |

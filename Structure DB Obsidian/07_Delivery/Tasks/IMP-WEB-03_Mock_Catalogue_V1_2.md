@@ -15,13 +15,13 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S7 complete 2026-12-22. Candidate `1f54af8` unchanged; #48 published at `c68b5b9`, Draft. ACCEPTANCE PENDING: independent functional review, not commissioned.
+- **State:** S8 complete 2026-12-22. Candidate `1f54af8` unchanged; #48 published at `96d0200`, Draft. ACCEPTANCE PENDING: independent functional review, not commissioned.
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
 - Branch `feat/imp-web-03-mock-catalogue-v1-2`, worktree `.local/worktrees/imp-web-03-mock-catalogue-v1-2`.
 - Starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1` (PR #47 merge, equal to remote `main`). Starting `web/` tree `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c` (the accepted V1.1).
 - Approved plan: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]] (PR #47 MERGED 2026-12-22; planning checkpoint `56e17cb8cced2d1170215a835946201c5e8e3a14`, specification `7e6fa9b425f187a3469dc0d3739ce238f7d086f2`; both verified as ancestors of `main`).
-- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `c68b5b9ac07cbcd3fbe039183cbeb6e0664817da`. Later commits are LOCAL_ONLY.
+- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `96d020003d21e3aa0db12785fe116665f2c0b180`. Later commits are LOCAL_ONLY.
 - Production mutation allowed: NO.
 
 ## Goal / Why
@@ -81,6 +81,7 @@ CP0 to CP5 done. CP6 done except independent review. The unit and complete brows
 | S5 | Integrate `main`, verify the demo, prepare the review | CLOSED | COMPLETE (independent review open) | integration `da7df330e381c6906fc1a9a92fcac37ca8ce6a59`; code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S5_Report]] |
 | S6 | Review package; publication hold | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S6_Report]] |
 | S7 | Publication event; review handoff with screenshots | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S7_Report]] |
+| S8 | Publication event; review checklist | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S8_Report]] |
 
 ### Session S1: build, verify and demonstrate V1.2
 
@@ -117,11 +118,14 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 | [[2026-12-22_IMP-WEB-03_S7_Report]] | S7 | `8825a381d4e0f2fc04aee887b17ba6fc8f2b574ab2a0997ae17d57c1b8d5c43d` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_S7_Summary]] | S7 | `2058b8979239cfbbb254aaa91139e2ccf658ad2479c67f3d3c104378c4d830b4` | PUBLIC_SAFE |
 | [[IMP-WEB-03_S7_Screenshot_Index]] | S7 | `467bee4e52c41068d5e9c0a99bc75c5be0c1602a901ce363d89321024337cbb8` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_Functional_Review_Checklist]] | S8 | `92f66ab8f13c31830b80b61307aa644bfa31c3911ebae6cf5c9883c0870bcf9f` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S8_Report]] | S8 | `7cee7450956f7039341bac8f1981f3745c10789bc01aebc912e602c6dc01e6cd` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_S8_Summary]] | S8 | `e2da2c47cb5636f6fd8b5228d41f3fd1a4ed0ffac8140b6b7063cbe9ef2459ba` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |
 
 ## Latest Git Checkpoint / SHA
 
-Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `c68b5b9ac07cbcd3fbe039183cbeb6e0664817da`. The S7 records are LOCAL_ONLY.
+Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `96d020003d21e3aa0db12785fe116665f2c0b180`. The S8 records are LOCAL_ONLY.
 
 ## Publication event (2026-12-22, S2)
 
@@ -182,3 +186,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `c68b5b9ac0
 - **Decision:** P1, publish the history as it is. Used; the authorization has ended.
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** the Owner names an independent functional reviewer, who starts with [[2026-12-22_IMP-WEB-03_Review_Start]].
+
+### Session S8: publication event and review checklist
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `96d020003d21e3aa0db12785fe116665f2c0b180`.
+
+- **Plan and scope:** the Owner's instruction of 2026-12-22 (review readiness and first live record), parts 2 and 6. Records only.
+- **Work, checks, tests not run, tools:** [[2026-12-22_IMP-WEB-03_S8_Report]].
+- **Checks on the records:** `git diff --check` clean; documentation validator with the 44 images left out: 33 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Decision:** the Owner authorized one push of `96d0200`. Used; the authorization has ended.
+- **Security and privacy:** no change. Specialized security verification stays deferred.
+- **Next action:** the Owner names an independent functional reviewer, who works through [[2026-12-22_IMP-WEB-03_Functional_Review_Checklist]].
