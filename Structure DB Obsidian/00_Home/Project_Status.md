@@ -12,6 +12,19 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-21 — DPT-PLAN-011 M6-PX S14: r9 independently accepted; PLANNING_REVIEW_READY (local)
+
+Supersedes the M6-PX statements of the entries below for current state only.
+
+- **M6-PX r9** (`c8203ed`) is ACCEPTED for planning readiness by the S13 consolidated independent review (non-author; provenance accepted by the Owner; not formal G-IND).
+- **Receipt:** [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]] (`planning_review_ready`, FINAL_REVIEW_SHA `c8203ed`).
+- **Draft PR #45** stays at `7a39324`; the closeout records are LOCAL_ONLY.
+- **Not effective** until the Human Owner merge. Raw M6 stays CONTRACT-OPEN until the T11/T46 test-only integration with condition 5 in the same run on #43.
+- **Unchanged:** T46 and C-PUBLIC-H BLOCKED; C-PROV; W-R7; U03 implementation acceptance; U01 / G-IND.
+- **Next:** PUB-S14, then the Owner merge decision on PR #45.
+
+[[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]]
+
 ## 2026-12-20 — DPT-PLAN-011 A1-core: PR #42 MERGED (post-merge reconciliation, S11)
 
 - **PR [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) MERGED** by the Human Owner on 2026-12-19T20:56:58Z. Merge commit `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, head `e4d2d90f6bac25a22188691a3b31bde21fb478bc`, docs only. The S10 consolidated independent review rated the reviewed records **ACCEPT**. The merge accepts no implementation and changes no gate.
