@@ -682,3 +682,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Owner decision:** PR #52 merged on 2026-12-22T19:49:44Z as `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. The plan DPT-OPS-005 with revision 2 and its 27 cases is accepted, and IMP-OPS-01 may be implemented locally.
 - **Not included:** publication or acceptance of the implementation, F1 to F3, any other PR or gate.
 - [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — Human Owner: OPS1 = A, evidence for IMP-OPS-01 sufficient
+
+- **Owner decision:** the ChatGPT non-author source review and the recorded author tests are sufficient for IMP-OPS-01 under the acceptance conditions of the merged plan DPT-OPS-005. The final receipt may be written.
+- **Stays disclosed:** OBS-01. No non-author has run the full tests.
+- **Not included:** complete validator coverage, security approval, G-IND, F1 to F3, publication, the merge of #53, any other PR or gate.
+- [[IMP-OPS-01_Validator_Attachments]]

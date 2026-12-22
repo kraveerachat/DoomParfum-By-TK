@@ -2,7 +2,7 @@
 id: IMP-OPS-01
 project: DoomParfum By TK
 type: implementation_task
-status: acceptance-pending
+status: agent-verified-human-review-pending
 owner: human-owner
 updated: 2026-12-23
 planning_pr: 52
@@ -15,7 +15,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** implemented and tested by the author. A non-author source review gives ACCEPT WITH FINDINGS. **ACCEPTANCE PENDING:** Owner decision OPS1 below.
+- **State:** implemented and tested by the author. A non-author source review gives ACCEPT WITH FINDINGS, and the Owner accepts the evidence as sufficient (**OPS1 = A**). Receipt: [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. **Open:** publication and the Owner's merge.
 - **Approved plan:** [[DPT-OPS-005_Validator_Binary_Files]], PR [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52), MERGED by the Human Owner on 2026-12-22T19:49:44Z, merge commit `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. The files on `main` equal the reviewed head `37065b0b4d9246a3ca33a524e9408b955e6a5afd`.
 - **Branch:** `fix/imp-ops-01-validator-attachments`, starting SHA `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. Draft [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53), published at `71d73db973719ccc11dae1e851faaa621e5cef0c`. Later commits are LOCAL_ONLY.
 - **Reviewed code:** `90556445657c183ac008e8d338f719fcb674c310`. Later commits add records only.
@@ -75,7 +75,7 @@ Author evidence, 2026-12-23, Windows 11, Python 3.11. No CI exists.
 | 3. Second mode: only the one named message | Met |
 | 4. #48 complete, 44 screenshots, no new message | Met |
 | 5. Limits stated in the PR | Met in the description of #53 |
-| 6. A non-author reviewed the code at its exact SHA | Source review done, see below. **Whether it is sufficient is decision OPS1** |
+| 6. A non-author reviewed the code at its exact SHA | Met by the source review below; accepted as sufficient by the Owner, OPS1 = A |
 
 ## Known limits
 
@@ -123,17 +123,19 @@ Author evidence, 2026-12-23, Windows 11, Python 3.11. No CI exists.
 | #48 with 44 screenshots | 44 of 44 | **Not run** |
 | Database tests, security review, G-IND | Not run | Not run. **No security approval, no G-IND closure** |
 
-**OBS-01, open:** no non-author has run the full test suite, because the reviewer had no local copy of the repository. It is a limit of the evidence, not a fault found in the code.
+**OBS-01, a disclosed limit that stays open:** no non-author has run the full test suite, because the reviewer had no local copy of the repository. It is a limit of the evidence, not a fault found in the code.
 
 The author checked the facts of the report that can be compared: file hash, number of diff parts, number of tests and equality of the code at both SHAs are correct.
 
-**Is a mandatory check still missing?** The merged plan asks for a non-author review of the code at its exact SHA. It does not ask that the reviewer runs the tests again. The review meets this wording, but it names its own limits and leaves the judgement to the Owner. So one decision remains and no further test is mandatory by itself.
+**Is a mandatory check still missing?** The merged plan asks for a non-author review of the code at its exact SHA. It does not ask that the reviewer runs the tests again. The review meets this wording, but it names its own limits and leaves the judgement to the Owner. So no further test is mandatory by itself, and the Owner decided OPS1.
 
-### Owner decision OPS1
+### Owner decision OPS1: A
+
+**Decided by the Human Owner on 2026-12-23.** The source review and the author's tests are sufficient under the acceptance conditions of the plan. The decision does not turn author tests into independent ones, and it is no security approval, no G-IND closure and no merge.
 
 | Option | Meaning | Then |
 |---|---|---|
-| **A, recommended** | The source review together with the author's test evidence is enough for this tool. OBS-01 stays recorded | Receipt, publication, Owner's merge |
+| **A, chosen** | The source review together with the author's test evidence is enough for this tool. OBS-01 stays recorded | Receipt, publication, Owner's merge |
 | **B** | First, somebody other than the author runs the 27 cases at `9055644`. The Owner can do this: one command, about one minute | The result is recorded; then as in A |
 
 Reason for A: the change concerns only a checking tool, equals the approved diff, and one revert removes it. B gives stronger evidence at small cost.
@@ -142,11 +144,11 @@ Reason for A: the change concerns only a checking tool, equals the approved diff
 python -m unittest discover -s database/tests -p test_validate_docs.py
 ```
 
-**No receipt yet.** The workflow allows one receipt when acceptance is complete. It follows after OPS1.
+The one final receipt is [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]].
 
 ## Prepared: after the merge of #53
 
-**Starts only when the Owner's merge is verified on GitHub.** Rehearsed on 2026-12-23 in throwaway clones with `71d73db` in place of the new `main`. No branch was changed.
+**Starts only when the Owner's merge is verified on GitHub.** Rehearsed on 2026-12-23 in throwaway clones, first with `71d73db` and again with the closeout content of session S3 in place of the new `main`. No branch was changed.
 
 | PR | Head used | Files with additions on both sides | Result with the new tool, nothing left out |
 |---|---|---|---|
@@ -158,11 +160,11 @@ In all three: no line lost, no new message, receipts, migrations and evidence un
 
 | Step | PR | Work |
 |---|---|---|
-| 1 | All | Verify the merge; merge `main` into each branch; keep both sides of the logs |
+| 1 | All | Verify the merge and that `database/` on `main` equals `9055644`; merge `main` into each branch without a rebase; keep both sides of the logs |
 | 2 | #48 | Regular check in both modes with all screenshots; confirm the `web/` tree; name the new head in the functional review handoff. The website and its texts stay as approved |
 | 3 | #50 | Record the merge and the open decisions in the real-data readiness note. 43 DEFER, 3 UNKNOWN, 0 ACCEPT stay |
 | 4 | #51 | Record the merge in the localized-404 session. The amendment r3 stays unchanged and unapproved |
-| 5 | All | Checks, local commits, one publication packet |
+| 5 | All | Checks, local commits, one publication packet with three exact SHAs. Pushing needs a new Owner authorization |
 
 Not part of it: U01 to U13, #8, #43, #44, and every review that is still pending.
 
@@ -172,6 +174,7 @@ Not part of it: U01 to U13, #8, #43, #44, and every review that is still pending
 |---|---|---|---|---|
 | S1 | Implementation, tests, check of #48, review handoff | CLOSED | Author checks met; published as Draft #53 | This note |
 | S2 | Source review recorded and compared with the plan; continuation prepared | CLOSED | ACCEPTANCE PENDING on OPS1; LOCAL_ONLY | This note and [[2026-12-23_IMP-OPS-01_Non_Author_Source_Review]], SHA-256 `bf05c8a1a2a843bed063e9f514023c7110cf4b1e796bb652e3b20caf5dfc2017`, PUBLIC_SAFE |
+| S3 | OPS1 recorded, receipt, closeout, publication packet | CLOSED | `agent_verified_human_review_pending`; LOCAL_ONLY | This note and [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]], SHA-256 `451143359770a2342289c135be1ab16dc1162ff6e34eba97d511c575f55fef5b`, PUBLIC_SAFE |
 
 This note is the full record of S1; there is no separate report. **Authority:** the Owner's instruction of 2026-12-23, phase 3. **Tools:** Git, Python `unittest`, GitHub CLI (reading only); nothing installed. **Checks on the records:** the new tool on this branch gives 52 diagnostics (`IMP-P1-01`), all on text that `main` already has, and 51 (`IMP-P1-02`): 50 inherited and the one expected message. None else is new; not a clean result. 0 secret candidates; `git diff --check` clean; privacy scan 0 hits.
 
@@ -185,9 +188,17 @@ No receipt yet: it follows after the independent review.
 - **Checks on the records:** regular validator 52 messages in the default mode and 51 in the second mode, the same numbers as in S1 and no new one; `git diff --check` without a finding; no secret found; receipts and migrations unchanged. This is not a clean result.
 - **Not run:** independent execution of the tests, database tests, security review. **Tools:** Git, Python, GitHub CLI (reading only); nothing installed.
 
+**S3.** Agent: Claude Code (author), 2026-12-23. Starting SHA `a6ed7c4bc4807772d6a9eb56fe2f84da357f5ee3`.
+
+- **Authority:** the Owner's instruction "Approve OPS1 Option A". It allows local records and commits, no push and no merge.
+- **State read on GitHub:** #53 OPEN, Draft, no conflict, not merged, head `71d73db973719ccc11dae1e851faaa621e5cef0c`. `main` `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.
+- **This supersedes** "ACCEPTANCE PENDING" and "No receipt yet" in S1 and S2.
+- **Code:** unchanged since `90556445657c183ac008e8d338f719fcb674c310`. The 27 and 51 tests were not repeated.
+- **Checks on the records:** regular validator 52 messages in the default mode and 51 in the second mode, none new; `git diff --check` without a finding; no secret found; earlier receipts and migrations unchanged. This is not a clean result. The rehearsal for #48, #50 and #51 was repeated with this content and gave the results in the table above.
+- **Not run:** independent execution of the tests, database tests, security review. **Tools:** Git, Python, GitHub CLI (reading only); nothing installed.
+
 ## Next action
 
-1. The Owner answers **OPS1**.
-2. The author writes the receipt and returns one exact SHA for publication to #53.
-3. The Owner merges #53.
-4. The prepared continuation starts for #48, #50 and #51.
+1. The Owner authorizes the publication of the exact closeout SHA to #53.
+2. The Owner reviews and merges #53.
+3. The prepared continuation starts for #48, #50 and #51.
