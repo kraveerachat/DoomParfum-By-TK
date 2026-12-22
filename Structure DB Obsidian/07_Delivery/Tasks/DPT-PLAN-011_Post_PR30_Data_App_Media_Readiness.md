@@ -1301,3 +1301,21 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
 | [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r3 | LR08-S3 | `265cce1f28c2cce312335e483c8cbaf59925984dbbcdaa6425f256c534aa3f0c` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S4): `main` integrated, review handoff for r3
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `fe4c757e532a84f38525ad948de2bff6856ddbbf`. This entry is the full record; there is no separate report.
+
+- **Publication event:** r3 was published in Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) at `fe4c757` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S3. S4 is LOCAL_ONLY.
+- **Merge event:** `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4` (PR #53 MERGED) merged at `937c87aa883c7a4888719e5535020fc3207a0d84`. Backlog and two logs had additions on both sides; all lines are kept.
+- **Authority and scope:** the Owner's instruction of 2026-12-23 (post-PR #53 catalogue sprint), part 7. Documents only.
+- **Work:** r3 compared with contract r8 and both evidence files. **r3 is unchanged.** Tradeoff and twelve criteria are clear. Three points for the reviewer: O-1, a remaining contradiction with r8 §10B, to be settled before a merge; O-2 and O-3, small additions to the criteria. Two statements about R follow from the design and are not measured directly.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git, curl.
+- **Checks on the records:** `git diff --check` clean; validator 38 messages, all on text that `main` already has, and 37 in the second mode, one of them expected; none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean result.
+- **Decisions:** none. Direction R preferred; L1 open; LR-08 stays BLOCKED until an independent planning review and the Owner's merge.
+- **Security and privacy:** no protected control changes.
+- **Next action:** the Owner names the planning reviewer.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_r3_Planning_Review_Handoff]] | LR08-S4 | `de87324c801523bbe4e07a4d48d4e8db85fe20faed92db75600e5ed41d05ef6c` | PUBLIC_SAFE |
