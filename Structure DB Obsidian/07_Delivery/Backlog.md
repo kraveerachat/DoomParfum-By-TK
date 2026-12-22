@@ -592,6 +592,54 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 
 [[DPT-PLAN-015_Real_Data_Readiness]]
 
+## 2026-12-22 — PR Workstream Index update: DPT-OPS-005
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | NOT CREATED | `plan/dpt-ops-005-validator-binary-files` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision VAL1 |
+
+## 2026-12-23 — PR Workstream Index update: DPT-OPS-005 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) Draft | `plan/dpt-ops-005-validator-binary-files` | `de3e190`, `main` `101df04` merged in | `6cab9c3` published; closeout LOCAL_ONLY | Owner: publication, review, merge |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments`, not created | After the merge of #52 | NOT STARTED | Validator repair, 27 cases |
+
+Follow-up items for the validator, separate and without a task ID:
+
+- **F1:** changed files with non-English names are skipped without a message.
+- **F2:** a deleted documentation file stops the tool without a report.
+- **F3:** a failed whitespace check stops the tool without its own report.
+
+[[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 implemented
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED (`f22d671`) | `plan/dpt-ops-005-validator-binary-files` | – | Accepted | – |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments` | `f22d671` | Code `9055644`, LOCAL_ONLY; ACCEPTANCE PENDING | Publication; independent code review |
+
+F1 to F3 stay open. F2 also stops the tool on every branch that does not contain the newest `main`.
+
+[[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 reviewed
+
+| Task | Type | PR | Published head | State | Next |
+|---|---|---|---|---|---|
+| IMP-OPS-01 | IMPL | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft | `71d73db`, code `9055644` | Non-author source review: ACCEPT WITH FINDINGS. ACCEPTANCE PENDING | Owner decision OPS1; receipt; merge |
+
+After the merge: `main` into #48, #50 and #51, rehearsed without a new message. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 ready for the Owner
+
+| Task | Type | PR | Published head | State | Next |
+|---|---|---|---|---|---|
+| IMP-OPS-01 | IMPL | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft | `71d73db`, code `9055644` | OPS1 = A; receipt written; closeout LOCAL_ONLY | Publication; Owner's merge |
+
+F1 to F3 and OBS-01 stay open. After the merge, #48, #50 and #51 take in `main`. [[IMP-OPS-01_Validator_Attachments]]
+
 ## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08
 
 | Task | Type | PR | Branch | Base | State | Next |

@@ -1095,6 +1095,30 @@ New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364
 
 - PR #45 merged 2026-12-22T11:00:11Z as `c8a5181`. M6-PX r9 is effective as a planning amendment. The test integration on IMP-APP-01 is authorized; no implementation gate is accepted. `main` `de3e190` merged into this branch.
 
+## 2026-12-22 — DPT-OPS-005: validator and binary files (proposal)
+
+Documentation only, local. Explains why `validate_docs.py` stops at images and fonts and proposes a small, tested change. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-22 — DPT-OPS-005 S2: `main` integrated, plan revision r2
+
+Records Draft #52 at `ab091df`. The plan now gives a wrong file type its own message and lets the run continue after a wrong text encoding. Documentation only; the tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — DPT-OPS-005 S3: planning closeout
+
+The validator plan is ready for the Owner's review. One wrong statement about added messages is corrected; the implementation task IMP-OPS-01 is prepared, not started. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — IMP-OPS-01 S1: validator repair implemented
+
+`database/validate_docs.py` checks images and fonts by type, names wrong file types and keeps reporting after a wrong text encoding. 27 new tests. Independent review pending. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — IMP-OPS-01 S2: source review recorded
+
+Records Draft #53 and the non-author source review (ACCEPT WITH FINDINGS, tests not run by the reviewer). The code is unchanged. Owner decision OPS1 is open. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — IMP-OPS-01 S3: closeout
+
+Records Owner decision OPS1 = A and adds the final receipt [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. The code is unchanged. OBS-01 and F1 to F3 stay disclosed.
+
 ## 2026-12-22 — DPT-PLAN-011 LR-08 S1: localized 404 amendment proposed
 
 Documentation only, local. Proposes how a missing live record is answered while the open Next.js fault exists. Contract r8 is not edited. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
