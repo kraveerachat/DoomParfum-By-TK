@@ -1,0 +1,151 @@
+/** DPT-PLAN-014 acceptance criteria that need a browser or the running server (V12-A03 to V12-A17). */
+import AxeBuilder from "@axe-core/playwright";
+import { entryNames, expect, noOverflow, noteRef, ORIGIN, raw, ready, record, search, send, test } from "./helpers";
+
+const axe = (page: Parameters<typeof ready>[0]) => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
+
+for (const [locale, next, first, more] of [
+  ["", "Next page", "Back to first page", "More results available"],
+  ["/th", "หน้าถัดไป", "กลับไปหน้าแรกของผลลัพธ์", "ยังมีผลลัพธ์เพิ่มเติม"],
+] as const) {
+  test(`V12-A03: ${locale || "/en"} pages through all 48 records and back to the first page`, async ({ page }) => {
+    await ready(page, `${locale}/explore`);
+    const ids: string[] = [];
+    for (let n = 1; ; n += 1) {
+      await expect(page.locator("main nav [aria-current='page']")).toContainText(String(n));
+      ids.push(...(await page.locator("[data-entry]").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.entry!))));
+      const link = page.getByRole("link", { name: next });
+      if (n === 5) {
+        await expect(link).toHaveCount(0);
+        await expect(page.locator("main")).not.toContainText(more);
+        break;
+      }
+      await expect(page.locator("main")).toContainText(more);
+      await link.click();
+    }
+    expect(ids).toHaveLength(48);
+    expect(new Set(ids).size).toBe(48);
+    // Nothing on the last page states a total.
+    expect(await page.locator("[data-result-status]").innerText()).toMatch(/41–48$/);
+    await page.getByRole("link", { name: first }).click();
+    await expect(page).toHaveURL(`${ORIGIN}${locale}/explore`);
+  });
+}
+
+test("V12-A04: Back and reload keep the page; an unknown handle shows its own state with a way back", async ({ page }) => {
+  await ready(page, "/explore?family=mock-family-ember");
+  await page.getByRole("link", { name: "Next page" }).click();
+  await expect(page.locator("main nav [aria-current='page']")).toHaveText("Page 2");
+  const second = await entryNames(page);
+  await page.reload();
+  expect(await entryNames(page)).toEqual(second);
+  await page.locator("[data-entry] a").first().click();
+  await expect(page.locator("h1")).toHaveText(second[0]!);
+  await page.goBack();
+  await expect.poll(() => entryNames(page)).toEqual(second);
+  await expect(page).toHaveTitle(/Page 2/);
+  await ready(page, "/explore?family=mock-family-ember&page=AAAAAAAAAAAAAAAAAAAAAA");
+  await expect(page.locator("[data-state='expired']")).toBeVisible();
+  await expect(page.locator("[data-entry]")).toHaveCount(0);
+  await page.getByRole("link", { name: "Go to the first page" }).click();
+  await expect(page).toHaveURL(/\/explore\?family=mock-family-ember$/);
+  await expect(page.locator("[data-entry]")).toHaveCount(10);
+});
+
+test("V12-A17: the form works without scripting, in both languages, with filters visible", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 375, height: 800 }, baseURL: ORIGIN });
+  const page = await context.newPage();
+  for (const [path, button] of [["/explore", "Search"], ["/th/explore", "ค้นหา"]] as const) {
+    await page.goto(path);
+    await expect(page.locator("main select")).toHaveCount(5);
+    await expect(page.locator("main select").first()).toBeVisible();
+    await page.locator("main form").getByRole("textbox").fill("glass");
+    await page.locator("main form").getByRole("button", { name: button, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}\\?page=[\\w-]{22}$`));
+    expect(await entryNames(page)).toEqual(["Glass study G", "Glass study H", "Glass study I"]);
+  }
+  await context.close();
+});
+
+test("V12-A17: every refusal is one fixed redirect that repeats nothing", async () => {
+  const { host } = new URL(ORIGIN);
+  const form = { origin: `http://${host}`, "content-type": "application/x-www-form-urlencoded" };
+  for (const [name, headers] of [
+    ["no origin", { "content-type": form["content-type"] }],
+    ["foreign origin", { ...form, origin: "http://example.test" }],
+    ["cross-site", { ...form, "sec-fetch-site": "cross-site" }],
+    ["plain text", { ...form, "content-type": "text/plain" }],
+  ] as const) {
+    const response = await raw("POST", "/th/explore", headers, "query=probe-value");
+    expect(response.status, name).toBe(303);
+    expect(response.headers.location, name).toBe("/th/explore?page=invalid");
+    expect(response.headers["cache-control"], name).toContain("no-store");
+    expect(response.headers["set-cookie"], name).toBeUndefined();
+    expect(response.body, name).not.toContain("probe-value");
+  }
+  const taken = await raw("POST", "/explore", form, "query=probe-value");
+  expect(taken.status).toBe(303);
+  expect(String(taken.headers.location)).toMatch(/^\/explore\?page=[\w-]{22}$/);
+  expect(JSON.stringify(taken.headers) + taken.body).not.toContain("probe-value");
+});
+
+test("V12-A17: a refused search explains itself", async ({ page }) => {
+  await ready(page, "/explore?page=invalid");
+  await expect(page.locator("[data-state='invalid-request']")).toContainText("This search was not accepted");
+});
+
+test("the filters open from their button on a phone and keep their state", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await ready(page, "/explore");
+  const toggle = page.getByRole("button", { name: "Filter and sort" });
+  await expect(page.locator("#explore-filters")).toBeHidden();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.locator("main").getByLabel("Concentration", { exact: true }).selectOption("Cologne");
+  await send(page, () => page.getByRole("button", { name: "Apply" }).click());
+  await expect(page).toHaveURL(/\/explore\?concentration=Cologne$/);
+  await expect(page.getByRole("link", { name: "Cologne (remove this filter)" })).toBeVisible();
+});
+
+test("a detail page names its provenance and links its notes to the catalogue", async ({ page }) => {
+  await ready(page, record(13));
+  await page.getByText("About this record").click();
+  await expect(page.locator("details dl")).toContainText("Synthetic record");
+  await expect(page.locator("details dl")).toContainText("There is no real source.");
+  await expect(page.locator("details dl")).not.toContainText(/licen[cs]e|reviewed/i);
+  const link = page.locator("[data-layer='top'] a").first();
+  const note = (await link.getAttribute("href"))!;
+  expect(note).toMatch(/^\/explore\?note=00000003-/);
+  await link.click();
+  await expect(page.getByRole("link", { name: "Night ledger study" })).toBeVisible();
+});
+
+const LONG = `/explore?note=${noteRef(12)}`;
+for (const path of ["/th/explore", record(13), record(49), record(13, "/th"), "/explore?page=invalid", "/th/explore?page=x", LONG]) {
+  test(`V12-A15: axe and reflow ${path}`, async ({ page }) => {
+    await ready(page, path);
+    expect((await axe(page)).violations.map((v) => `${v.id}: ${v.nodes[0]?.html}`)).toEqual([]);
+    for (const width of [320, 375, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 800 });
+      expect(await noOverflow(page), String(width)).toEqual({ scroll: 0, bad: [] });
+    }
+  });
+}
+
+test("V12-A15: the longest name, the no-results state and an open filter panel pass axe and reflow at 320", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await ready(page, "/explore");
+  await page.getByRole("button", { name: "Filter and sort" }).click();
+  expect((await axe(page)).violations.map((v) => v.id)).toEqual([]);
+  expect(await noOverflow(page)).toEqual({ scroll: 0, bad: [] });
+  await search(page, "shelf label");
+  const [name] = await entryNames(page);
+  expect(name).toHaveLength(256);
+  expect(await noOverflow(page)).toEqual({ scroll: 0, bad: [] });
+  await page.locator("[data-entry] a").first().click();
+  await expect(page.locator("h1")).toHaveText(name!);
+  expect(await noOverflow(page)).toEqual({ scroll: 0, bad: [] });
+  await ready(page, "/explore");
+  await search(page, "zzz");
+  expect((await axe(page)).violations.map((v) => v.id)).toEqual([]);
+});

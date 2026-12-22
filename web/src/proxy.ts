@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { fixtures } from "./fixtures/data.ts";
-import { LOCALE_HEADER, localeOf, localize } from "./i18n/locale.ts";
+import { LOCALE_HEADER, localeOf, localize, logicalPath } from "./i18n/locale.ts";
+import { PROFILE_REFS } from "./mock/refs.ts";
 
 /** Owned static files. A missing one still falls through to the HTML 404, so it keeps the policy. */
 const OWNED_ASSET = /^\/(?:studies\/[a-z-]+\.svg|icon\.svg)$/;
@@ -15,15 +15,30 @@ const OWNED_ASSET = /^\/(?:studies\/[a-z-]+\.svg|icon\.svg)$/;
 const UNMATCHED = "/_unavailable";
 
 /**
- * A detail address and its slug; only slugs in the fixtures have a page. This must stay the same
- * set the detail view looks up (`fixtureSet` in server/catalogue.ts, the validated `fixtures`):
- * a slug accepted here but missing there would reach notFound() and its error document again.
+ * A detail address and its reference; only the synthetic references have a page. This must stay the
+ * same set the reader knows (src/mock/validate.ts enforces it): a reference accepted here but missing
+ * there would reach notFound() and its error document again. Mock-only; a live proxy has no such list.
  */
 const DETAIL = /^(?:\/th)?\/perfume\/([^/]+)$/;
-const SLUGS = new Set(fixtures.perfumes.map((p) => p.slug));
 
 /** Nothing in this mock accepts a write, so only reads are answered with a page. */
 const READS = ["GET", "HEAD"];
+
+/**
+ * The one exception (DPT-PLAN-014 D-V12-1): the catalogue search form posts to the catalogue's own
+ * address, so that the search text is in no URL. It is handed to an internal route that has no public
+ * address; app/catalogue-search/route.ts checks the origin, the content type and every field.
+ */
+const FORM_PATHS = ["/explore", "/th/explore"];
+const FORM_TARGET = "/catalogue-search";
+
+/**
+ * Next.js sends a rewrite back to itself over HTTP when the server is bound to 127.0.0.1, because the
+ * target then names "localhost". This proxy runs again on that second request. The value is new for each
+ * process and never leaves the server, so only the proxy's own forward is let through.
+ */
+const FORWARD_HEADER = "x-doomparfum-forward";
+const FORWARD = crypto.randomUUID();
 
 const decodes = (pathname: string) => {
   try {
@@ -56,26 +71,38 @@ export function proxy(request: NextRequest) {
     "object-src 'none'",
     "frame-src 'none'",
     "frame-ancestors 'none'",
-    "form-action 'none'",
+    "form-action 'self'",
     "base-uri 'self'",
   ].join("; ");
 
   const headers = new Headers(request.headers);
   headers.set("x-nonce", nonce);
   headers.set("Content-Security-Policy", policy);
+  const forwarded = request.method === "POST" && pathname === FORM_TARGET && request.headers.get(FORWARD_HEADER) === FORWARD;
+  headers.delete(FORWARD_HEADER);
   // Derived from the path only; this replaces any value the client sent (DPT-PLAN-013 4.2).
-  headers.set(LOCALE_HEADER, localeOf(pathname));
+  if (!forwarded) headers.set(LOCALE_HEADER, localeOf(pathname));
 
   const unavailable = () =>
     NextResponse.rewrite(new URL(localize(localeOf(pathname), UNMATCHED), request.url), { request: { headers } });
 
   const answer = () => {
-    if (!READS.includes(request.method)) return new NextResponse(null, { status: 405, headers: { Allow: READS.join(", ") } });
+    if (forwarded) return NextResponse.next({ request: { headers } });
+    const takesForm = FORM_PATHS.includes(pathname);
+    if (takesForm && request.method === "POST") {
+      headers.set(FORWARD_HEADER, FORWARD);
+      return NextResponse.rewrite(new URL(FORM_TARGET, request.url), { request: { headers } });
+    }
+    if (!READS.includes(request.method)) {
+      const allowed = takesForm ? [...READS, "POST"] : READS;
+      return new NextResponse(null, { status: 405, headers: { Allow: allowed.join(", ") } });
+    }
     // The optimizer is unused. Refusing it here keeps its handler, and its disk cache, unreachable.
     if (pathname.startsWith("/_next/image")) return new NextResponse(null, { status: 404 });
     // An address that cannot be decoded gets the 404 page of its path's language, by a path no route
     // uses, so no route parameter is decoded from it. The "/th" prefix is plain ASCII.
     if (!decodes(pathname)) return unavailable();
+    if (logicalPath(decodeURIComponent(pathname)) === FORM_TARGET) return unavailable();
     // Redirected here, not by the framework, so that the response carries the headers below.
     if (pathname !== "/" && pathname.endsWith("/")) {
       const url = new URL(request.url);
@@ -83,10 +110,10 @@ export function proxy(request: NextRequest) {
       url.pathname = `/${pathname.replace(/^[/\\]+|\/+$/g, "")}`;
       return NextResponse.redirect(url, 308);
     }
-    // An unknown slug would otherwise reach notFound() in the page, which the framework can only send
+    // An unknown reference would otherwise reach notFound() in the page, which the framework can only send
     // as its error document, without `lang` and empty without scripting (IMP-WEB-02 S7).
-    const slug = DETAIL.exec(pathname)?.[1];
-    if (slug !== undefined && !SLUGS.has(decodeURIComponent(slug))) return unavailable();
+    const ref = DETAIL.exec(pathname)?.[1];
+    if (ref !== undefined && !PROFILE_REFS.has(decodeURIComponent(ref))) return unavailable();
     return NextResponse.next({ request: { headers } });
   };
   const response = answer();

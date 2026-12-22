@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import { expect, focused, noOverflow, ready, ROUTES, test } from "./helpers";
 
-const ALL = [...ROUTES.map((r) => r.path), "/perfume/stone-study-k", "/perfume/paper-study-l", "/explore?note=mock-note-009", "/explore?family=x"];
+const ALL = [...ROUTES.map((r) => r.path), "/perfume/00000001-0000-4000-8000-000000000011", "/perfume/00000001-0000-4000-8000-000000000012", "/explore?note=mock-note-009", "/explore?family=x"];
 const axe = (page: Page) => new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]).analyze();
 
 test.describe("A05 keyboard and focus", () => {
@@ -222,7 +222,7 @@ test.describe("A08 reflow", () => {
   });
 
   test("Thai headings use Thai metrics", async ({ page }) => {
-    await ready(page, "/perfume/paper-study-l");
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000012");
     const h1 = await page.locator("h1").evaluate((el) => {
       const s = getComputedStyle(el);
       return { lang: el.getAttribute("lang"), spacing: s.letterSpacing, ratio: parseFloat(s.lineHeight) / parseFloat(s.fontSize), face: s.fontFamily };

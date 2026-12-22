@@ -1,6 +1,6 @@
-import { expect, ORIGIN, ready, ROUTES, test } from "./helpers";
+import { expect, noteRef, ORIGIN, ready, ROUTES, search, test } from "./helpers";
 
-const FORBIDDEN = /paper-study|mock-perfume-0|mock-note-0|Ivrel|Luthmere|mock atelier/;
+const FORBIDDEN = /paper-study|mock-perfume-0|mock-note-0|Ivrel|Luthmere|mock atelier|0000000[123]-0000-4000-8000|Quarrow|Isenmere/;
 
 test.describe("A06 isolation, cache and network", () => {
   for (const { path } of [...ROUTES, { path: "/perfume/nope" }]) {
@@ -12,7 +12,7 @@ test.describe("A06 isolation, cache and network", () => {
       expect(h["cache-control"]).toContain("no-store");
       expect(h["x-robots-tag"]).toContain("noindex");
       expect(h["x-powered-by"]).toBeUndefined();
-      for (const part of ["default-src 'self'", "object-src 'none'", "frame-src 'none'", "frame-ancestors 'none'", "form-action 'none'", "base-uri 'self'", "connect-src 'self'", "font-src 'self'", "img-src 'self'", "worker-src 'none'"]) {
+      for (const part of ["default-src 'self'", "object-src 'none'", "frame-src 'none'", "frame-ancestors 'none'", "form-action 'self'", "base-uri 'self'", "connect-src 'self'", "font-src 'self'", "img-src 'self'", "worker-src 'none'"]) {
         expect(csp).toContain(part);
       }
       expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|strict-dynamic|https?:|ws:|\*/);
@@ -47,15 +47,16 @@ test.describe("A06 isolation, cache and network", () => {
       await expect(page.locator("h1")).toBeFocused();
     }
     await page.getByRole("link", { name: "Soft study" }).click();
-    await page.locator("main").getByLabel("Note", { exact: true }).selectOption("mock-note-002");
-    await page.locator("main input").fill("linen");
+    await page.locator("main").getByLabel("Note", { exact: true }).selectOption(noteRef(2));
+    await search(page, "linen");
     await page.getByRole("link", { name: "Linen study E" }).click();
     await expect(page.locator("h1")).toHaveText("Linen study E");
 
     for (const r of requests) {
       expect(new URL(r.url).origin).toBe(ORIGIN);
-      expect(r.method).toBe("GET");
-      expect(decodeURIComponent(r.url)).not.toMatch(/glass(?!-)|q=|query/);
+      // V1.2: the one form of the catalogue is the only write, and it stays on the catalogue address (C12-07).
+      expect(r.method === "GET" || (r.method === "POST" && r.url === `${ORIGIN}/explore`), `${r.method} ${r.url}`).toBe(true);
+      expect(decodeURIComponent(r.url)).not.toMatch(/glass(?!-)|linen(?!-)|q=|query/);
     }
     const stored = await page.evaluate(async () => ({
       local: localStorage.length,
@@ -97,6 +98,7 @@ test.describe("A06 isolation, cache and network", () => {
     const post = await request.post("/explore", { form: { q: "probe-value" } });
     expect(post.headers()["cache-control"]).toContain("no-store");
     expect(await post.text()).not.toContain("probe-value");
+    expect((await request.get("/catalogue-search")).status()).toBe(404);
   });
 });
 

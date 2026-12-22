@@ -1,6 +1,6 @@
 /** Frontend V1.1 (DPT-PLAN-013): two languages, sticky header, language selector, heading focus. */
 import type { Page } from "@playwright/test";
-import { expect, noOverflow, ORIGIN, raw, ready, test } from "./helpers";
+import { entryNames, noteRef, search, expect, noOverflow, ORIGIN, raw, ready, test } from "./helpers";
 
 /** Rows of the header grid, counted from the tops of its visible parts relative to the brand. */
 const headerRows = (page: Page) =>
@@ -15,7 +15,7 @@ const headerRows = (page: Page) =>
 const PAIRS = [
   ["/", "/th", "Home · DoomParfum By TK", "หน้าแรก · DoomParfum By TK"],
   ["/explore", "/th/explore", "Explore mock fragrances · DoomParfum By TK", "สำรวจน้ำหอมจำลอง · DoomParfum By TK"],
-  ["/perfume/paper-study-a", "/th/perfume/paper-study-a", "Paper study A · Mock study · DoomParfum By TK", "Paper study A · แบบศึกษาจำลอง · DoomParfum By TK"],
+  ["/perfume/00000001-0000-4000-8000-000000000001", "/th/perfume/00000001-0000-4000-8000-000000000001", "Paper study A · Mock study · DoomParfum By TK", "Paper study A · แบบศึกษาจำลอง · DoomParfum By TK"],
   ["/notes", "/th/notes", "Notes · DoomParfum By TK", "โน้ตกลิ่น · DoomParfum By TK"],
   ["/about", "/th/about", "About · DoomParfum By TK", "เกี่ยวกับเรา · DoomParfum By TK"],
 ] as const;
@@ -66,7 +66,7 @@ const MISSING = [
   ["/a/b/c", "en"],
   ["/perfume/no-such-study", "en"],
   ["/perfume/Paper-Study-A", "en"],
-  ["/perfume/paper-study-a/x", "en"],
+  ["/perfume/00000001-0000-4000-8000-000000000001/x", "en"],
   ["/en", "en"],
   ["/en/explore", "en"],
   ["/TH", "en"],
@@ -161,10 +161,10 @@ test.describe("V01/4.2 server-rendered 404 documents (S9 regression)", () => {
     }
   });
 
-  test("a valid slug written with an escape is still its page", async () => {
+  test("a valid reference written with an escape is still its page", async () => {
     for (const [path, lang] of [
-      ["/perfume/paper%2Dstudy-a", "en"],
-      ["/th/perfume/%70aper-study-a", "th"],
+      ["/perfume/00000001%2D0000-4000-8000-000000000001", "en"],
+      ["/th/perfume/%300000001-0000-4000-8000-000000000001", "th"],
     ] as const) {
       const response = await raw("GET", path);
       expect(response.status).toBe(200);
@@ -234,7 +234,7 @@ const strayLatin = (page: Page) =>
   });
 
 test.describe("V02 translation coverage", () => {
-  for (const path of ["/th", "/th/explore", "/th/perfume/paper-study-c", "/th/perfume/glass-study-i", "/th/notes", "/th/about", "/th/nope"]) {
+  for (const path of ["/th", "/th/explore", "/th/perfume/00000001-0000-4000-8000-000000000003", "/th/perfume/00000001-0000-4000-8000-000000000009", "/th/notes", "/th/about", "/th/nope"]) {
     test(`${path} has no unmarked English`, async ({ page, problems }) => {
       await ready(page, path);
       expect(await strayLatin(page)).toEqual([]);
@@ -259,12 +259,14 @@ const langHref = (page: Page, lang: "th" | "en") => page.locator(`header a[hrefl
 
 test.describe("V05 language switch", () => {
   test("keeps the page, slug, recognized filters and the fragment, both ways", async ({ page }) => {
-    await ready(page, "/explore?family=mock-family-soft&note=mock-note-002");
-    expect(await langHref(page, "th")).toBe("/th/explore?family=mock-family-soft&note=mock-note-002");
-    await ready(page, "/explore?family=floral&note=mock-note-002");
-    expect(await langHref(page, "th")).toBe("/th/explore?note=mock-note-002");
-    await ready(page, "/perfume/paper-study-c");
-    expect(await langHref(page, "th")).toBe("/th/perfume/paper-study-c");
+    const note = `note=${noteRef(2)}`;
+    await ready(page, `/explore?family=mock-family-soft&${note}`);
+    expect(await langHref(page, "th")).toBe(`/th/explore?${note}&family=mock-family-soft`);
+    // A page handle belongs to one language's address, so the switch starts at the first page (C12-03).
+    await ready(page, `/explore?${note}&page=x&utm=1`);
+    expect(await langHref(page, "th")).toBe(`/th/explore?${note}`);
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000003");
+    expect(await langHref(page, "th")).toBe("/th/perfume/00000001-0000-4000-8000-000000000003");
     await ready(page, "/about#credits");
     expect(await langHref(page, "th")).toBe("/th/about#credits");
     await ready(page, "/th/notes");
@@ -274,9 +276,9 @@ test.describe("V05 language switch", () => {
   });
 
   test("is a document navigation that works and writes no cookie or storage", async ({ page, context }) => {
-    await ready(page, "/perfume/paper-study-c");
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000003");
     await page.locator('header a[hreflang="th"]:visible').first().click();
-    await expect(page).toHaveURL(`${ORIGIN}/th/perfume/paper-study-c`);
+    await expect(page).toHaveURL(`${ORIGIN}/th/perfume/00000001-0000-4000-8000-000000000003`);
     await expect(page.locator("html")).toHaveAttribute("lang", "th");
     expect(await context.cookies()).toEqual([]);
     expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
@@ -292,7 +294,7 @@ test.describe("V05 language switch", () => {
     await context.close();
   });
 
-  for (const path of ["/th", "/th/explore", "/th/perfume/paper-study-b", "/th/notes", "/th/about"]) {
+  for (const path of ["/th", "/th/explore", "/th/perfume/00000001-0000-4000-8000-000000000002", "/th/notes", "/th/about"]) {
     test(`${path}: every internal link stays in Thai except the English language link`, async ({ page }) => {
       await page.goto(path);
       const hrefs = await page.locator("a[href^='/']").evaluateAll((els) => els.map((e) => [e.getAttribute("href"), e.getAttribute("hreflang")]));
@@ -303,31 +305,19 @@ test.describe("V05 language switch", () => {
 });
 
 test.describe("V06 search in Thai", () => {
-  test("Thai pages find studies by Thai text and by the English source", async ({ page }) => {
-    await ready(page, "/th/explore");
-    const input = page.getByRole("textbox", { name: "ค้นหาในแคตตาล็อกจำลอง" });
-    await input.fill("หมึกยามดึก");
-    await expect(page.locator("[data-entry]")).toHaveCount(1);
-    await input.fill("late ink");
-    await expect(page.locator("[data-entry]")).toHaveCount(1);
-    await input.fill("ไม่มีคำนี้เลย");
-    await expect(page.getByText("ไม่พบแบบศึกษาที่ตรงกับตัวกรอง")).toBeVisible();
-  });
-
-  // Every overlay text is Owner-reviewed since S6, so English pages find it for a Thai query and only
-  // then (4.5). The draft path, which must not widen English results, is covered in tests/locale.test.ts.
-  test("English pages find reviewed Thai text only for a Thai query", async ({ page }) => {
-    await ready(page, "/explore");
-    const box = page.getByRole("textbox", { name: "Search mock catalogue" });
-    const slugs = () => page.locator("[data-entry]").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.entry));
-    await box.fill("หมึก");
-    await expect(page.locator("[data-entry]")).toHaveCount(1);
-    expect(await slugs()).toEqual(["paper-study-c"]);
-    await box.fill("late ink");
-    expect(await slugs()).toEqual(["paper-study-c"]);
-    await box.fill("ไม่มีคำนี้เลย");
-    await expect(page.locator("[data-entry]")).toHaveCount(0);
-  });
+  // C12-05: the catalogue searches names and brands in every script, not descriptions or notes.
+  for (const [path, box] of [["/explore", "Search by name or brand"], ["/th/explore", "ค้นหาจากชื่อหรือแบรนด์"]] as const) {
+    test(`${path} finds a record by a Thai name and a Thai brand, not by a description`, async ({ page }) => {
+      await ready(page, path);
+      await expect(page.locator("main").getByRole("textbox", { name: box })).toBeVisible();
+      await search(page, "หน้าต่าง");
+      expect(await entryNames(page)).toEqual(["แบบศึกษาหน้าต่างบานเก่า"]);
+      await search(page, "สำนักจำลอง");
+      await expect(page.locator("[data-entry]")).toHaveCount(5);
+      await search(page, "หมึกยามดึก");
+      await expect(page.locator("[data-state='no-results']")).toBeVisible();
+    });
+  }
 });
 
 test.describe("V07 sticky header", () => {
@@ -503,7 +493,7 @@ test.describe("CP4 selections (Owner, 2026-11-26)", () => {
     expect(await page.locator("main p").first().evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/^"?Noto Sans Thai/);
     expect(fonts.some((f) => f.startsWith("fahkwang-thai-300"))).toBe(true);
     // A Latin name on a Thai page keeps Bodoni Moda 400.
-    await ready(page, "/th/perfume/paper-study-c");
+    await ready(page, "/th/perfume/00000001-0000-4000-8000-000000000003");
     const name = await page.locator("main h1").evaluate((el) => [el.getAttribute("lang"), getComputedStyle(el).fontFamily, getComputedStyle(el).fontWeight]);
     expect(name).toEqual(["en", expect.stringMatching(/^"?Bodoni Moda/), "400"]);
   });
@@ -529,17 +519,17 @@ test.describe("CP4 selections (Owner, 2026-11-26)", () => {
   });
 
   test("T3: the record sheet shows the record's own fields with distinct unknown and empty states", async ({ page }) => {
-    await ready(page, "/perfume/paper-study-a");
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000001");
     const sheet = page.locator("[data-record-sheet]");
-    await expect(sheet.locator("dt")).toHaveText(["Family", "Top", "Heart", "Base", "General notes", "Accords"]);
-    await expect(sheet.locator("dd")).toHaveText(["Bright study", "Ivrel", "Not supplied in this mock", "No entries", "Not supplied in this mock", "Not supplied in this mock"]);
-    await expect(sheet.locator("dd[data-field='unknown']").first()).toHaveCSS("font-style", "italic");
-    // The same record in the layer section below says the same things.
+    // C12-04: the sheet now holds the three single-value fields of the read contract.
+    await expect(sheet.locator("dt")).toHaveText(["Brand", "Concentration", "Release year"]);
+    await expect(sheet.locator("dd")).toHaveText(["DoomParfum mock atelier", "Not recorded", "Not recorded"]);
+    await expect(sheet.locator("dd [data-field='unknown']").first()).toHaveCSS("font-style", "italic");
     await expect(page.locator("[data-layer='heart'] [data-field='unknown']")).toHaveCount(1);
-    await expect(page.locator("[data-layer='base'] [data-field='empty']")).toHaveCount(1);
-    await ready(page, "/th/perfume/stone-study-j");
-    await expect(page.locator("[data-record-sheet] dt")).toHaveText(["ตระกูลกลิ่น", "ท็อปโน้ต", "ฮาร์ตโน้ต", "เบสโน้ต", "โน้ตทั่วไป", "แอคคอร์ด"]);
-    await expect(page.locator("[data-record-sheet] dd").nth(3)).toHaveText("Ondrith, Marovane, Luthmere");
+    await expect(page.locator("[data-layer='base'] [data-field='incomplete']")).toHaveCount(1);
+    await ready(page, "/th/perfume/00000001-0000-4000-8000-000000000010");
+    await expect(page.locator("[data-record-sheet] dt")).toHaveText(["แบรนด์", "ความเข้มข้น", "ปีที่ออก"]);
+    await expect(page.locator("[data-layer='base'] li a > span:first-child")).toHaveText(["Ondrith", "Marovane", "Luthmere"]);
   });
 
   test("T4: the compact toolbar keeps visible labels, full borders and 44px controls on one row", async ({ page }) => {
@@ -553,11 +543,12 @@ test.describe("CP4 selections (Owner, 2026-11-26)", () => {
         return { sameRow: Math.abs(label.top + label.height / 2 - (box.top + box.height / 2)) < 4, height: box.height, border: getComputedStyle(select).borderTopStyle, top: Math.round(box.top) };
       }),
     );
-    expect(fields).toHaveLength(3);
+    // V1.2 adds brand and concentration: five labelled controls in two rows of three with Apply.
+    expect(fields).toHaveLength(5);
     for (const f of fields) expect(f).toMatchObject({ sameRow: true, border: "solid" });
     for (const f of fields) expect(f.height).toBeGreaterThanOrEqual(44);
-    expect(new Set(fields.map((f) => f.top)).size).toBe(1);
-    await expect(page.getByText("Searches the names, house and descriptions of fictional studies.")).toBeVisible();
+    expect(new Set(fields.map((f) => f.top)).size).toBe(2);
+    await expect(page.getByText("Only record names and brands are searched.")).toBeVisible();
   });
 
   for (const [path, width] of [["/explore", 1440], ["/th/explore", 1440], ["/explore", 1280], ["/th/explore", 1280]] as const) {

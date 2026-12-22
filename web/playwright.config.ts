@@ -9,5 +9,5 @@ export default defineConfig({
   workers: 4,
   retries: 0,
   reporter: [["list"], ["json", { outputFile: ".artifacts/e2e.json" }]],
-  use: { baseURL: process.env.E2E_ORIGIN ?? "http://localhost:3000", channel: "chrome", viewport: { width: 1280, height: 900 } },
+  use: { baseURL: process.env.E2E_ORIGIN ?? "http://localhost:3000", channel: process.env.E2E_CHANNEL ?? "chrome", viewport: { width: 1280, height: 900 } },
 });

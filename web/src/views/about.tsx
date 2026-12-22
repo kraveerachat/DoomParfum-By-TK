@@ -50,7 +50,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                 {t.demonstrates}
               </h2>
               <ul className="mt-5 max-w-[62ch] [&>li]:border-divider [&>li]:border-b [&>li]:py-3 [&>li:last-child]:border-b-0 [&>li:last-child]:pb-0">
-                <li>{t.demo1}</li>
+                <li>{MESSAGES[locale].catalogue.aboutDemo}</li>
                 <li>{t.demo2}</li>
                 <li>{t.demo3}</li>
                 <li>{t.demo4}</li>

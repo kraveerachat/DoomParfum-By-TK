@@ -4,6 +4,7 @@
  * reviewed and approved every Thai string word for word on 2026-11-28 (IMP-WEB-02 S6 translation
  * review); a changed string needs the Owner's review again. Fictional proper names are never translated.
  */
+import { catalogueEn, catalogueTh, type CatalogueMessages } from "./catalogue-messages.ts";
 import type { Locale } from "./locale.ts";
 
 export const en = {
@@ -398,8 +399,9 @@ export const th: Shape<Messages> = {
   },
 };
 
-export const MESSAGES: Record<Locale, Shape<Messages>> = { en, th };
-export type Dictionary = Shape<Messages>;
+/** The approved V1.1 text, with the V1.2 additions under their own key and review state. */
+export type Dictionary = Shape<Messages> & { readonly catalogue: CatalogueMessages };
+export const MESSAGES: Record<Locale, Dictionary> = { en: { ...en, catalogue: catalogueEn }, th: { ...th, catalogue: catalogueTh } };
 
 /** Replaces {name} placeholders. Values are plain text; nothing is parsed as markup. */
 export function format(template: string, values: Record<string, string | number>): string {

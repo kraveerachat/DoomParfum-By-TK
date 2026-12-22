@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { exploreHref } from "@/catalogue/search";
+import { catalogueHref } from "@/catalogue/href";
 import { SyntheticNotice } from "@/components/mock-label";
 import { PerfumeEntry } from "@/components/perfume-entry";
 import { ScentFolio } from "@/components/scent-folio";
@@ -78,7 +78,7 @@ export function HomeView({ locale }: { locale: Locale }) {
               className="group/family border-divider border-b w640:border-gold-500 w640:border-s w640:first:border-s-0 w640:border-b-0"
             >
               <Link
-                href={exploreHref({ family: family.id, note: null }, href("/explore"))}
+                href={catalogueHref(href("/explore"), { family: family.id })}
                 prefetch={false}
                 data-focus-key={`family-${family.id}`}
                 className="group can-hover:bg-gold-50 flex h-full items-center gap-6 py-6 transition-colors duration-(--motion-feedback) w640:flex-col w640:items-start w640:px-6 w640:py-8 w640:group-first/family:ps-0 w1024:px-8 w1024:py-12"

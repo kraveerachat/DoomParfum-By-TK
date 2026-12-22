@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useT } from "@/i18n/client";
 import { localize } from "@/i18n/locale";
-import { LanguageLinks, type FilterIds } from "./language-links";
+import { LanguageLinks, type AddressKeys } from "./language-links";
 import { isCurrent, NAV_LINKS } from "./nav-links";
 import { Dialog, DialogHeader, DialogPanel, DialogTitle } from "./ui/dialog";
 
@@ -17,7 +17,7 @@ export type OverlayDialogProps = {
 
 export const keepFocus = (event: Event) => event.preventDefault();
 
-export function MenuDialog({ open, onClose, onNavigate, filterIds }: OverlayDialogProps & { filterIds: FilterIds }) {
+export function MenuDialog({ open, onClose, onNavigate, addressKeys }: OverlayDialogProps & { addressKeys: AddressKeys }) {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useT();
@@ -37,7 +37,7 @@ export function MenuDialog({ open, onClose, onNavigate, filterIds }: OverlayDial
           <DialogTitle className="text-entry font-medium">{t.nav.menuTitle}</DialogTitle>
         </DialogHeader>
         <div className="px-4 pt-2 md:px-6">
-          <LanguageLinks filterIds={filterIds} size="full" className="lang-segment" />
+          <LanguageLinks addressKeys={addressKeys} size="full" className="lang-segment" />
         </div>
         <nav aria-label={t.nav.menuList} className="px-4 pt-6 pb-8 md:px-6">
           <ul className="rule-section">
