@@ -46,7 +46,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, and how a mistake is undone | U01, U02, U03 |
 | **U05**, reading | Two read functions and their rules | Which rows the application may read | U03, U04 |
 | **U06**, service | Two operations, limits, shared test cases | Nothing new; READ-1 is the design | U05 |
-| **U07**, pages | What V1.2 can reuse, five tasks, draft texts | L1, UP-G1, D-LIVE-1, texts | U06 |
+| **U07**, pages | What V1.2 can reuse, five tasks, draft texts | L1, UP-G1, texts | U06 |
 
 Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 
@@ -106,7 +106,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | B7 | U05 and U06 built and reviewed | Agent, reviewers |
 | B8 | V1.2 (#48) reviewed and merged, as the base of the live pages | Functional reviewer, Owner |
 | B9 | L1 and amendment r3 (#51) reviewed and merged | Planning reviewer, Owner |
-| B10 | D-LIVE-1 and the 44 texts; permission to show; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
+| B10 | The 44 texts; permission to show; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
 
 **Can wait:** images, matching, collection, deployment outside this computer, a Thai display font, concentration and notes of the first perfume, the other 40 claims, the validator follow-ups F1 to F3, more mock pages.
 
@@ -137,7 +137,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **U02-R** | Who reviews the identity policy? | The same | [[DPT-PLAN-015_U02_Planning_Review_Handoff]] |
 | **U2** | Who does the planning review of U01 r14? | The same; the Owner hands over the private files | [[DPT-PLAN-015_U01_Planning_Review_Handoff]] |
 | **S1** | Commission the U03 successor review? | Yes. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
-| **TXT, D-LIVE-1** | The 44 texts and the three pages without data | One reading | [[DPT-PLAN-015_Live_Text_Owner_Table]] |
+| **TXT** | The 44 texts. D-LIVE-1, the three pages without data, is approved in principle since 2026-12-23 | One reading | [[DPT-PLAN-015_Live_Text_Owner_Table]] |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 
 **Later:** U1 (security review of r14), U3 (who answers the claims) and W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.

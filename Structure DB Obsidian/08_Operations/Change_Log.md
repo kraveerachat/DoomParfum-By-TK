@@ -1142,3 +1142,7 @@ Records the bounded publication of #48, #50 and #51 and the one approved retriev
 ## 2026-12-23 — DPT-PLAN-015 S11: merge of #53 recorded; real catalogue foundation
 
 `main` `12f829a` integrated. Closes out IMP-OPS-01. Adds the state of all units with blockers and shortest way, an order for reviewing 1,479 perfumes, one Owner table for the 44 live texts and a review handoff for the U02 policy. Documentation only; no claim, right or gate changed. [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]]
+
+## 2026-12-23 — DPT-PLAN-015 S12: publication recorded; D-LIVE-1 and LT-13
+
+Records the bounded publication of #48, #50 and #51, the approval in principle of D-LIVE-1 and the Owner's Thai phrase for LT-13. Documentation only. [[DPT-PLAN-015_Live_Text_Owner_Table]]

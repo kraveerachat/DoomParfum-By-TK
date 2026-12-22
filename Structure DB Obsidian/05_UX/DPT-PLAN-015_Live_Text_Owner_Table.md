@@ -11,7 +11,7 @@ source_of_truth: "../../README.md"
 
 # Texts for the live website: Owner table
 
-For the Human Owner. All 44 draft texts, LT-01 to LT-44, on one page. The wording is copied without a change from [[DPT-PLAN-015_Live_Text_Review_Batch]], which also shows today's text and the reason for each change. **Nothing here is approved, and no code was changed.** The approved V1.2 texts stay as they are.
+For the Human Owner. All 44 draft texts, LT-01 to LT-44, on one page. The wording is the same as in [[DPT-PLAN-015_Live_Text_Review_Batch]], which also shows today's text and the reason for each change. **No text is approved yet, and no code was changed.** Answered on 2026-12-23: D-LIVE-1 in principle, and the Thai phrase for LT-13. The approved V1.2 texts stay as they are.
 
 ## 1. What needs your answer
 
@@ -26,17 +26,17 @@ For the Human Owner. All 44 draft texts, LT-01 to LT-44, on one page. The wordin
 
 | Decision | Question | Recommendation |
 |---|---|---|
-| **D-LIVE-1** | Do Home, Notes and About show honest fixed text in the first live version, as in section 2? | **Yes** |
+| **D-LIVE-1** | Do Home, Notes and About show honest fixed text in the first live version, as in section 2? | **APPROVED IN PRINCIPLE** by the Owner on 2026-12-23. Not the texts, not the building |
 | **TXT-A** | Approve group A | **Yes** |
 | **TXT-B, TXT-C** | Approve or correct each text | Mark only the ones you want to change |
 
 **Three points to look at first**
 
 1. **"Reviewed" is a promise.** LT-01, LT-09, LT-10, LT-15, LT-18, LT-28 and LT-42 say that information is reviewed or approved. They can go live only when the service enforces that.
-2. **LT-13:** is "กลิ่นที่แหล่งข้อมูลกล่าวถึง" the right expression for a note as an impression?
+2. **LT-13:** the Owner proposes "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล". It fits: "โน้ตกลิ่น" is the approved name of the page, and "ระบุ" is used in LT-05, LT-06 and LT-12. After "โน้ตคือ" the word would be said twice, so the phrase now begins the sentence. **Please choose:** (a) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม", as in the table, keeps the English idea of an impression; (b) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล ไม่ใช่รายการส่วนผสม" is shorter but loses it. Recommendation: (a).
 3. **LT-10 to LT-14:** the Notes page will have text but no list, because the accepted read contract has no list of notes.
 
-For example: "D-LIVE-1 yes. A all OK. B all OK except LT-19: … C all OK." An approval covers wording only. It starts no live version.
+For example: "LT-13 a. A all OK. B all OK except LT-19: … C all OK." An approval covers wording only. It starts no live version.
 
 ## 2. Home, Notes and About in the first live version
 
@@ -71,7 +71,7 @@ The layout, colours and fonts of V1.2 stay. LT-23, the credit for the data, appe
 | LT-10 | B | Text under the title | A list of notes is not available yet. Notes appear on a fragrance's page once they have been reviewed. | ยังไม่มีรายการโน้ตในส่วนนี้ โน้ตจะแสดงในหน้าน้ำหอมแต่ละรายการเมื่อผ่านการตรวจทานแล้ว | |
 | LT-11 | C | New section, heading | How to read notes here | วิธีอ่านโน้ตในสมุดบันทึกนี้ | |
 | LT-12 | C | New section, 1st paragraph | A source may sort notes into top, heart and base, or give one general list. We keep them as the source gives them and do not fill gaps. | แหล่งข้อมูลอาจแบ่งโน้ตเป็นท็อปโน้ต ฮาร์ตโน้ต และเบสโน้ต หรือให้มาเป็นรายการเดียว เราแสดงตามที่แหล่งข้อมูลระบุ และไม่เติมส่วนที่ขาด | |
-| LT-13 | C | New section, 2nd paragraph | A note is an impression that a source names. It is not a list of ingredients. | โน้ตคือกลิ่นที่แหล่งข้อมูลกล่าวถึง ไม่ใช่รายการส่วนผสม | |
+| LT-13 | C | New section, 2nd paragraph | A note is an impression that a source names. It is not a list of ingredients. | โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม | |
 | LT-14 | C | New section, 3rd paragraph | "Not recorded" means that the source gives no information. "Not available" means that we cannot show it. A list may be incomplete. | “ไม่ได้บันทึกข้อมูล” หมายถึงแหล่งข้อมูลไม่ได้ให้ข้อมูลไว้ “ไม่สามารถแสดงข้อมูลได้” หมายถึงเราไม่สามารถแสดงข้อมูลนั้น รายการโน้ตอาจไม่ครบถ้วน | |
 
 ## 5. About

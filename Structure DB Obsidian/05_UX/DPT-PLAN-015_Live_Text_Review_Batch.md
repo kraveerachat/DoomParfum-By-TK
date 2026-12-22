@@ -51,7 +51,7 @@ An earlier note said "48 of the 367 text strings". That count was wrong; this ta
 | LT-10 | Text under the title<br>`notes.lead` | Nine invented labels. They name impressions for this mock and do not refer to any ingredient or material.<br>ชื่อโน้ตสมมติ 9 ชื่อ ใช้สื่อถึงความรู้สึกในฉบับจำลองนี้ ไม่ได้หมายถึงส่วนผสมหรือวัตถุดิบจริง | A list of notes is not available yet. Notes appear on a fragrance's page once they have been reviewed.<br>**DRAFT:** ยังไม่มีรายการโน้ตในส่วนนี้ โน้ตจะแสดงในหน้าน้ำหอมแต่ละรายการเมื่อผ่านการตรวจทานแล้ว | READ-1 has no list of notes | A later READ-1 change would add the list | |
 | LT-11 | New section, heading<br>`notes.readTitle` | (new) | How to read notes here<br>**DRAFT:** วิธีอ่านโน้ตในสมุดบันทึกนี้ | New section in place of the index | – | |
 | LT-12 | New section, 1st paragraph<br>`notes.readLayers` | (new) | A source may sort notes into top, heart and base, or give one general list. We keep them as the source gives them and do not fill gaps.<br>**DRAFT:** แหล่งข้อมูลอาจแบ่งโน้ตเป็นท็อปโน้ต ฮาร์ตโน้ต และเบสโน้ต หรือให้มาเป็นรายการเดียว เราแสดงตามที่แหล่งข้อมูลระบุ และไม่เติมส่วนที่ขาด | Explains general notes | – | |
-| LT-13 | New section, 2nd paragraph<br>`notes.readMeaning` | (new) | A note is an impression that a source names. It is not a list of ingredients.<br>**DRAFT:** โน้ตคือกลิ่นที่แหล่งข้อมูลกล่าวถึง ไม่ใช่รายการส่วนผสม | Project rule: notes are not a formula | – | |
+| LT-13 | New section, 2nd paragraph<br>`notes.readMeaning` | (new) | A note is an impression that a source names. It is not a list of ingredients.<br>**DRAFT:** โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม | Project rule: notes are not a formula | – | |
 | LT-14 | New section, 3rd paragraph<br>`notes.readMissing` | (new) | "Not recorded" means that the source gives no information. "Not available" means that we cannot show it. A list may be incomplete.<br>**DRAFT:** “ไม่ได้บันทึกข้อมูล” หมายถึงแหล่งข้อมูลไม่ได้ให้ข้อมูลไว้ “ไม่สามารถแสดงข้อมูลได้” หมายถึงเราไม่สามารถแสดงข้อมูลนั้น รายการโน้ตอาจไม่ครบถ้วน | Explains the approved words | DATA-04 | |
 
 ## 4. About
@@ -137,7 +137,7 @@ The remaining texts, such as "Next page" or "Search", do not depend on the kind 
 ## 9. Three points for the Owner
 
 1. **"Reviewed" is a promise.** The drafts for the notice, Home and About say that only reviewed information is shown. They may go live only when the service enforces it.
-2. **Thai word for "note" as an impression.** LT-13 uses "กลิ่นที่แหล่งข้อมูลกล่าวถึง". The Owner may prefer another expression.
+2. **Thai word for "note" as an impression.** The Owner proposes "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล" (2026-12-23). The choice between two full sentences is in [[DPT-PLAN-015_Live_Text_Owner_Table]], section 1.
 3. **The Notes page will be short.** An index needs a later change of READ-1. The alternative is to hide the page from the menu until then; the drafts keep it, because the Owner decided earlier to keep Notes.
 
 Sign-in texts are not included. They belong to U07-2.

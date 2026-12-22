@@ -230,3 +230,21 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b7456f8e25
 - **Security and privacy:** only totals and a few house names from the private files are named; the list by house stays private.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; 0 of 44 texts approved; DATA-01, DATA-04 and SEQ-01 PENDING; U02 policy r2 as published; all gates and unit states.
 - **Next action:** publication decision for three exact heads; reviewers for #48, #51, the U02 policy and U01 r14; the texts; one look at the maker's page by a person.
+
+### Session S12: publication, D-LIVE-1 and LT-13
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `36d4a83d99e80bb3605d1baf9b702d500299be94`. This entry is the full record.
+
+- **Publication event:** one Owner authorization for three exact heads, used and ended. One atomic, non-forced push. Read back from GitHub at 2026-12-22T20:44:13Z: all OPEN, Draft, no conflict with `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`, no auto-merge, not merged. Descriptions equal the prepared texts. This supersedes "LOCAL_ONLY" for S11, for S10 of IMP-WEB-03 and for S4 of LR-08.
+
+| PR | From | To |
+|---|---|---|
+| #48 | `b43d8bef8e765200599fa72bda2483d755f42cef` | `1a33491974f0821e9656aa677b57fcd287aeaa59`, code still `1f54af8` |
+| #50 | `b7456f8e25a209c12f64964e323bf0bf34d51282` | `36d4a83d99e80bb3605d1baf9b702d500299be94` |
+| #51 | `fe4c757e532a84f38525ad948de2bff6856ddbbf` | `f6ca6455481c4bcf6dbe4a70ebcf82825333c66a`, r3 unchanged |
+
+- **Owner directions:** D-LIVE-1 approved in principle; wording for LT-13. Recorded in [[Decision_Log]] and [[DPT-PLAN-015_Live_Text_Owner_Table]]. Neither approves the other texts or starts a unit.
+- **LT-13, checked against the English text, LT-05 to LT-14 and the domain notes:** the phrase fits the approved terms. Only its place in the sentence changed, to avoid "โน้ตคือโน้ตกลิ่น". Draft wording only.
+- **Checks on the records:** documentation validator 52 and 51 diagnostics, none new; `git diff --check` clean; privacy scan 0 hits. Not a clean validator result.
+- **Unchanged:** #8, #43, #44; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; all gates and unit states. This session is LOCAL_ONLY.
+- **Next action:** independent reviews of #48, #51 and the U02 policy; the Owner's reading of the texts.

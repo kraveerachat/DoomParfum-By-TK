@@ -749,3 +749,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Owner decision:** PR #53 merged on 2026-12-22T20:25:25Z as `12f829a4e07907031d65060aceaef2b9aa1fa5a4`. It accepts the validator repair with OBS-01 and F1 to F3 open. It closes no other gate.
 - **Owner directions** (instruction of 2026-12-23): the full real catalogue stays the goal and the five records are a sample; brands are reviewed step by step, without invented classifications and without automatic acceptance; Home, Notes and About are prepared as pages without data; U08 to U13 are planned, not built.
 - **Not decided:** D-LIVE-1, the 44 texts, L1, the U02 policy, the order of houses, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: publication of three checkpoints, D-LIVE-1 in principle, LT-13
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended.
+- **D-LIVE-1: approved in principle.** Home, Notes and About start with honest fixed content and no perfume data. No catalogue fact may be invented for them.
+- **LT-13:** "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล" is the proposed Thai wording, subject to a check of the full English text and related terms. The check is done; the full sentence waits for the Owner.
+- **Not decided:** the other texts, any unit, any claim, any gate, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.

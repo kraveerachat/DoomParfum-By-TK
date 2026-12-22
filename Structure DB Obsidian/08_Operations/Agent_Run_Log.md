@@ -1510,3 +1510,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-015 / S11, IMP-OPS-01 / S4 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `b7456f8` | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) MERGED `12f829a` | Merge of `main`; four new documents; status, logs, task notes | Line comparison of the merge; counts over 1,479 records and 160 houses; validator 52 / 51, none new | Prepared for review; 0 accepted claims; LOCAL_ONLY | this commit |
+
+## 2026-12-23 — DPT-PLAN-015 S12 (publication, two Owner directions)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-015 / S12 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `36d4a83` | N/A | Text table and batch (LT-13), foundation status, logs, task note | Remote heads, states and descriptions read back; validator 52 / 51, none new | Published; directions recorded; LOCAL_ONLY | this commit |
