@@ -12,6 +12,12 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
+
+- **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.
+- **IMP-OPS-01:** implemented and tested by the author at `9055644`, Draft PR #53. A non-author source review gives ACCEPT WITH FINDINGS; the reviewer did not run the full tests. The Owner accepts this evidence as sufficient (OPS1 = A) and the receipt is written. Publication and the Owner's merge are open.
+- **All other workstreams and gates are unchanged.** Details: [[IMP-OPS-01_Validator_Attachments]].
+
 ## 2026-12-22 — Current truth after the merge of PR #46
 
 Supersedes the PR statements of the entries below; the table of areas in the entry "after session S7" stays valid. Read on GitHub at 2026-12-22T16:43:35Z.
