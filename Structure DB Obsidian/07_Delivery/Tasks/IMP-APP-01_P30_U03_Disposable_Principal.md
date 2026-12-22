@@ -1089,3 +1089,35 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 **Blockers (unchanged):** U03 BLOCKED; B-2 awaits successor review; B-3 bound to s13a; formal T39, T46 and C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3).
 
 **Next action:** Owner merge of #45 at `8a4aa0f`. This records commit is LOCAL_ONLY.
+
+## Session S15 (2026-12-22): `main` integration and M6-PX in U03-T11
+
+**State:** CLOSED. COMPLETE as a session; U03 BLOCKED. Agent: Claude Code (author). Starting SHA `c48ae02`. Intake class A (authorized continuation).
+
+- **Plan and scope:** the Owner's consolidated instruction of 2026-12-22, IMP-APP-01 part, and the merge of PR #45. Merge `main`; integrate the effective M6-PX rule in the tests.
+- **Do not touch:** migrations, service code, images, dependencies, receipts, T46, W-R7.
+- **Expected evidence:** clean run, 26 controls, 73 fixtures, T11 without a skip, full regression.
+- **Work, evidence, tests not run:** [[2026-12-22_IMP-APP-01_S15_Report]].
+- **Checkpoints:** merge `2364ee5e770033ece648d7dd25abd36417d6098f`; tests `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0`; records on top. LOCAL_ONLY.
+- **Decisions:** none.
+- **Security and privacy:** test code only. The repository names no private location.
+
+**Gate state**
+
+| Gate | State |
+|---|---|
+| Raw M6 at 005 / 006 in T11 | `PASS (M6-PX)`, author-verified; independent verification pending. Supersedes CONTRACT-OPEN for T11 only |
+| B-2 | Awaits the successor review (S14 fix, unchanged) |
+| B-3 | Accepted for s13a only; not extended to s14b |
+| Formal T39, T46, C-PUBLIC-H | BLOCKED |
+| C-PROV | Open |
+| W-R7, T45, amended T47 | BLOCKED (PB-1 to PB-3) |
+| U03 acceptance | BLOCKED |
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-22_IMP-APP-01_S15_Report]] | S15 | `3cf11e778e4858752ad9993ae355c111c0a0ee7d152aa9f2e341bd6e047a12dd` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-APP-01_S15_Successor_Review_Handoff]] | S15 | `d1cc050b863d24015820da406a90062081a492cea5605eeb4cf34624c2c67548` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-APP-01_S15_Summary]] | S15 | `822f7388ded70a905722b6431ebd1ee3ddbeb6870227f7e3fa67739493a73aa3` | PUBLIC_SAFE |
+
+**Next action:** the Owner commissions one independent review with [[2026-12-22_IMP-APP-01_S15_Successor_Review_Handoff]]. Publication needs a new authorization.

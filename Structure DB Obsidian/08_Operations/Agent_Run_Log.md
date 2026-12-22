@@ -1536,3 +1536,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | IMP-APP-01 / status reconciliation | Claude Code | NOT APPLICABLE | Draft PR #43 (head `84513e7`) | task note, Change_Log, Agent_Run_Log (append) | service tree identity; s14b offline checkpoint: scanner 82 OK, S9 closure 24 OK, closure ok both images; GitHub state read unauthenticated | checkpoint matches S14; author verification only; LOCAL_ONLY | records commit follows |
+
+## 2026-12-22 — IMP-APP-01 S15 (`main` integration and M6-PX in T11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-APP-01 / S15 | Claude Code | #39, #41, #45 MERGED | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (head `84513e7`) | `service/tests/` (6 files); report, handoff, summary (new); task note; Backlog, Change_Log, Agent_Run_Log | fresh cluster: M6-PX 8/8, 26/26 controls, T11 11/11; full regression 614 run, 3 skipped, 0 failures | author verification only; U03 BLOCKED; LOCAL_ONLY | tests `2b78464`; records commit follows |

@@ -1243,3 +1243,7 @@ New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]]
 ## 2026-12-22 — IMP-APP-01: status reconciliation and functional checkpoint (records only)
 
 - Author-run offline checkpoint on the s14b images matched S14; no code change since `821ff41`. PR #45 not yet merged. LOCAL_ONLY.
+
+## 2026-12-22 — IMP-APP-01 S15: M6-PX integrated into U03-T11
+
+Local only, tests only. After the merge of PR #45 the raw M6 check at prefixes 005 and 006 is asserted under the M6-PX rule instead of skipped (`2b78464`). Service, migrations and images unchanged. U03 stays BLOCKED. [[2026-12-22_IMP-APP-01_S15_Report]]
