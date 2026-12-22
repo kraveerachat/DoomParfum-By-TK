@@ -1501,3 +1501,16 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 1. Owner commissions the focused successor review of r15 at `27e144b`.
 2. PB-1..3 only under separate Owner authorization.
 3. No later commit is pushed without a new authorization.
+
+### 2026-12-22 — DPT-PLAN-011 W-R7: integration of `main` after PR #45 and PR #49 (records only)
+
+**Status:** Draft PR #44, published head `87be1cc50563e1687d37551d15bd3bddd65f659a`. Not independently reviewed at r15; not merged.
+
+- `main` `de3e1906668012c405116e5b28c156cfe760b57b` merged into the branch at `969a1eaac918dc922d22c3adf366355e5630b4c6` (parents `997b3b9`, `de3e190`). No rebase.
+- Conflicts only in this note, Agent_Run_Log and Change_Log, where both sides had added entries. All entries of both sides kept; 0 lines lost, 0 existing lines changed.
+- The W-R7 amendment r15, migrations 001 to 008 and all receipts have the same blobs as before.
+- M6-PX is effective since the merge of PR #45. It does not change W-R7.
+
+**Blockers (unchanged):** W-R7 BLOCKED; PB-1, PB-2 and PB-3 unsatisfied; C-PROV not authorized; T45 and the amended T47 depend on this amendment; the focused successor review of r15 is pending.
+
+**Next action:** the Owner commissions the focused successor review of r15 at `27e144b`. LOCAL_ONLY; publication needs a new authorization.
