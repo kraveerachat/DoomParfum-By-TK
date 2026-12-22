@@ -541,6 +541,14 @@ Supersedes the "A1-core S3 reconciliation" row of the preceding section for PR s
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | head `ebab200`, 10 files, MERGEABLE / CLEAN, 0 checks; S4 records local on top | Owner review (and independent review if required); publication of the S4 records; Owner merge |
 
+## 2026-12-21 — PR Workstream Index update: M6-PX closeout (S14)
+
+Supersedes the DPT-PLAN-011 / M6-PX row of the 2026-12-16 section for state only. Local records are not yet published.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT (class C) | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) Draft | `plan/p30-u03-m6-prefix-exception` | `main` `fdd6c41` | r9 `c8203ed` independently ACCEPTED (S13 review); receipt `planning_review_ready`, FINAL_REVIEW_SHA `c8203ed`; live head `7a39324`; closeout records LOCAL_ONLY | PUB-S14 publication; Owner Ready for Review and merge; then T11/T46 integration on #43 |
+
 ## 2026-12-22 — PR Workstream Index update: DPT-PLAN-014 Mock Catalogue V1.2 planning (S1)
 
 New rows only; earlier rows are not changed. PR #45 verified OPEN (Ready for Review, `8a4aa0f`), not merged, on 2026-12-22.

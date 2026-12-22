@@ -977,6 +977,88 @@ Docs only, local. Verified Draft [#42](https://github.com/kraveerachat/DoomParfu
 
 Docs only, local. Imported the Post-PR42 consolidated independent review for the PR #42 scope (ACCEPT-WITH-CHANGES). Erratum 2 to the S3 Report: the 46→57 validator rise is 11 pre-existing Project_Status targets (the task note's 5 were already counted). The S3 Report is not edited; the 408-line erratum is preserved. New: [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Report]]; [[2026-12-19_DPT-PLAN-011_A1_Core_S6_Summary]]. `LOCAL_ONLY` / `NOT_PUSHED`.
 
+## 2026-12-15 — DPT-PLAN-011 amendment M6-PX (raw M6 prefix 005/006 exception, proposed)
+Docs only. New branch `plan/p30-u03-m6-prefix-exception` from `main` `31fe9ab` (IMP-APP-01 S7, Owner instruction). New: [[Post_PR30_U03_Amendment_M6_Prefix_Exception]]. Appended: task note. No migration, privilege or database change. No push, PR or merge.
+
+## 2026-12-16 — DPT-PLAN-011 M6-PX r2 and r3
+
+Docs only, local, PROPOSED. Merged `main` `6c60de3` (`b6408ef`); r2 `5f31489` (custody, source check, acceptance criteria, negative controls); r3 `16fae18` (stricter conditions 1–3, exact trigger fixture, NC-M6PX-9..20) after a non-author model review of r2 (OpenAI Codex, author-assembled bundle; REJECT; not independent). Disposable measurement `m6px-r3`: reachable M6, M7, M5 empty at 005 and 006. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-16_DPT-PLAN-011_M6PX_r3_Report]], [[2026-12-16_DPT-PLAN-011_M6PX_r3_Summary]].
+
+## 2026-12-19 — DPT-PLAN-011 M6-PX r4 (S9)
+
+Docs only, local, PROPOSED. r4 `7a724b2` and `b8e8f2b` address the Post-PR42 consolidated independent review of r3:
+- condition 3 uses the M5 user-relation boundary;
+- full `pg_depend` oracle;
+- PROVISIONAL effectivity;
+- NC-M6PX-9..20b diagnostics.
+
+Disposable measurement `m6px-r4`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-19_DPT-PLAN-011_M6PX_r4_Report]], [[2026-12-19_DPT-PLAN-011_M6PX_r4_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX r5 and r6 (S10)
+
+Docs only, local, PROPOSED. r5 `8f41dd2` and r6 `25fe844` address two author-commissioned non-author model review rounds (REJECT; not independent):
+- r5: exact M2 edges, a fail-closed runner, the bounded grammar and the system-access fixture;
+- r6: complete F1, pinned `%s` sites, exact diagnostic sets, and system access compared with the fixture.
+
+Author-run evidence: `m6px-r6`, `m6px-r6-grammar` and `m6px-r6-nc`. Raw M6 CONTRACT-OPEN; T46 BLOCKED; 001–008 unchanged. New: [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r5_r6_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S10 publication (records only)
+
+Draft PR #45 created 2026-12-19T20:26:57Z (UTC) from `plan/p30-u03-m6-prefix-exception` at `bca980ad59a644ecfe9e2a58c495910d87289df8` (new branch; 11 commits, 11 files, +1,242 / −0). OD-M6PX-3 (publication) is satisfied for this exact SHA only. Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Raw M6 CONTRACT-OPEN; independent review pending; T46 and C-PUBLIC-H BLOCKED.
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX r7 (S11)
+
+Docs and measurement only, local, PROPOSED. r7 `029fad1` addresses S10-M6-01..03:
+- body-statement grammar;
+- column-only system privileges;
+- control diagnostics.
+
+Author-run evidence: grammar 39/39, measurement PASS (M6-PX), controls 23/23. `origin/main` merged as `cc95076`. Raw M6 CONTRACT-OPEN. New: [[2026-12-20_DPT-PLAN-011_M6PX_r7_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r7_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S11 publication (records only)
+
+Draft PR #45 updated by fast-forward push `bca980a..007478ec3017bfc4fb96b1e419ab865afa0fdfa1` (r7 `029fad1`; 4 new commits; PR now 15 commits, 13 files, +1,536 / −0); title and body updated to r7 (update 2026-12-20T10:04:09Z UTC). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. Raw M6 CONTRACT-OPEN; successor independent review of r7 pending; OD-M6PX-2 merge decision after review; T46 and C-PUBLIC-H BLOCKED.
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX r8 (S12)
+
+Docs and measurement only, local, PROPOSED. r8 `3eb3f46` addresses S11-M6-01 and S11-M6-02:
+- `U&` decoding and F1 builtins in the grammar;
+- the literal 009 predicate and the NC-M6PX-8b, 8c and 11b controls.
+
+Author-run evidence: grammar 58/58, measurement PASS (M6-PX), controls 26 of 26. Raw M6 CONTRACT-OPEN. New: [[2026-12-20_DPT-PLAN-011_M6PX_r8_Report]], [[2026-12-20_DPT-PLAN-011_M6PX_r8_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX: PUB-S12 publication (records only)
+
+Draft PR #45 updated by fast-forward push `007478e..69a610ee7cc81244a8582e7bc5a5326254dd1b98` (r8 `3eb3f46`; 3 new commits; PR now 18 commits, 15 files, +1,778 / −0); title and body updated to r8 (update 2026-12-20T14:31:02Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. Raw M6 CONTRACT-OPEN; the exception is not effective; independent successor review of r8 pending; T46 and C-PUBLIC-H BLOCKED.
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX r9 (S13)
+
+Docs and measurement only, local, PROPOSED. r9 `c8203ed` addresses S12-M6-01:
+- depth-aware comment scanning before `UESCAPE`;
+- `%I` identifier adjacency in call position, which now fails closed;
+- NC-M6PX-17f.
+
+Author-run evidence: grammar 73/73, measurement PASS (M6-PX), controls 26 of 26. Raw M6 CONTRACT-OPEN. New: [[2026-12-21_DPT-PLAN-011_M6PX_r9_Report]], [[2026-12-21_DPT-PLAN-011_M6PX_r9_Summary]].
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX: PUB-S13 publication (records only)
+
+Draft PR #45 updated by fast-forward push `69a610e..7a39324475c6717a132c7fbd9eed23486ee55b32` (r9 `c8203ed`; 3 new commits); title and body updated to r9. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. Raw M6 CONTRACT-OPEN.
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX S14 closeout (records only)
+
+The S13 independent review ACCEPTED r9 at `c8203ed`, and it is reconciled. Added:
+- [[2026-12-21_DPT-PLAN-011_M6PX_S13_Independent_Review_SANITIZED]];
+- the receipt [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]] (`planning_review_ready`);
+- [[2026-12-21_DPT-PLAN-011_M6PX_PR45_Final_Description]];
+- [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]] and [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Summary]].
+
+The normative text is unchanged and the exception is not effective. LOCAL_ONLY.
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX: PUB-S14 publication (records only)
+
+- PR #45 updated by a fast-forward push, `7a39324..8a4aa0f74b13deb651512c4170a3d3cdfa34c860`; the final description was published and the PR marked Ready for Review after the readiness checks.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. Nothing was merged; the Owner merge target is `8a4aa0f`.
+
 ## 2026-12-22 — DPT-PLAN-014 S1: Mock Catalogue V1.2 planning package
 
 Docs only, local. New: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], the task note [[DPT-PLAN-014_Mock_Catalogue_V1_2]], the S1 report and the summary. The plan builds a synthetic-data catalogue on the accepted POST30-READ-1 shapes behind one server-only read port, with declared capabilities, a fixture-to-backend migration and a separate data-readiness lane. It changes no code and no earlier record. `IMPLEMENTATION_NOT_STARTED=YES`.
