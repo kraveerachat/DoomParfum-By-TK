@@ -540,3 +540,30 @@ Supersedes the "A1-core S3 reconciliation" row of the preceding section for PR s
 | Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 / A1-core S3 reconciliation | DOCS (post-merge records) | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft | `docs/dpt-plan-011-a1-core-post-merge` | `main` `6c60de3` | head `ebab200`, 10 files, MERGEABLE / CLEAN, 0 checks; S4 records local on top | Owner review (and independent review if required); publication of the S4 records; Owner merge |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-014 Mock Catalogue V1.2 planning (S1)
+
+New rows only; earlier rows are not changed. PR #45 verified OPEN (Ready for Review, `8a4aa0f`), not merged, on 2026-12-22.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | NOT CREATED | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` | Agent side ready, local only | Owner: publication, review, D-V12-1..6, merge |
+| IMP-WEB-03 (proposed ID) | IMPLEMENT | NOT CREATED | not created | merged DPT-PLAN-014 | NOT STARTED | Intake after that merge |
+
+[[DPT-PLAN-014_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-014 published as Draft #47 (S2)
+
+Supersedes the DPT-PLAN-014 row of the preceding section for PR state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c41` | head `3056e0d`, 7 files, MERGEABLE at creation; local r2 correction (D-V12-1 method allow-list) unpublished | Owner: planning review; decide on publishing r2; merge |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-014 planning review ready (S3)
+
+Supersedes the DPT-PLAN-014 row of the preceding section for state only.
+
+| Task | Type | PR | Branch | Base / Plan dependency | State | Next action |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | `plan/dpt-plan-014-mock-catalogue-v1-2` | `main` `fdd6c41` | remote head `3056e0d`; local r2 `32d79a6`, r3 `7e6fa9b`, closeout with receipt (`planning_review_ready`) | Owner: authorize one fast-forward push and description update; final review; Ready; merge |
