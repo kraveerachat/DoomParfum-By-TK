@@ -1382,6 +1382,96 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-19 | DPT-PLAN-011 / A1-core S6 | Claude Code | [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) Draft (post-merge records) | NOT APPLICABLE | S6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | review identity (size, SHA-256); S3/S5 blob hashes; PR #42 state read-only; validator 57 → 57; privacy scan; `git diff --check` | review imported; Erratum 2 recorded; gates unchanged | local commit on top of `8fbaee1` (`LOCAL_ONLY`) |
 
+## 2026-12-15 — DPT-PLAN-011 / M6-PX (raised by IMP-APP-01 S7)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-15 | DPT-PLAN-011 / M6-PX (IMP-APP-01 S7) | Claude Code | NOT CREATED | NOT APPLICABLE | amendment M6-PX (new), task note, Change_Log, Agent_Run_Log | disposable T11 run t11b (IMP-APP-01 `17b5e33`): S005/S006 identities, default ACL, no reachable path, 007 revocation | PROPOSED; review pending | LOCAL_ONLY |
+
+## 2026-12-16 — DPT-PLAN-011 / M6-PX r2 and r3
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / M6-PX r2 and r3 | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r2, r3); r3 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | static source scans; Codex read-only review of an author-assembled bundle (REJECT; not independent); disposable PostgreSQL 16.16 measurement `m6px-r3` (author-run); validator; privacy scan; `git diff --check` | PROPOSED; gates unchanged | `b6408ef`, `5f31489`, `16fae18`; records commit follows |
+
+## 2026-12-19 — DPT-PLAN-011 / M6-PX r4 (S9)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | DPT-PLAN-011 / M6-PX r4 (S9) | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r4); r4 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | disposable PostgreSQL 16.16 measurement `m6px-r4` (author-run); validator; privacy scan; `git diff --check` | PROPOSED r4; gates unchanged | `7a724b2`, `b8e8f2b`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / M6-PX r5 and r6 (S10)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / M6-PX r5 and r6 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-m6-prefix-exception`) | NOT APPLICABLE | amendment (r5, r6); fixture note (new, r5); r5/r6 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 runs `m6px-r5`, `m6px-r6`, `m6px-r6-grammar`, `m6px-r6-nc` (author-run); validator; privacy scan; `git diff --check` | PROPOSED r6; gates unchanged | `8f41dd2`, `25fe844`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 M6-PX / PUB-S10 publication | Claude Code | Draft PR #45 (head `bca980ad`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / M6-PX r7 (S11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / M6-PX r7 (S11) | Claude Code | Draft PR #45 (published head `bca980ad`; r7 not pushed) | NOT APPLICABLE | amendment and fixture note (r7); r7 report and summary (new); task note, Change_Log, Agent_Run_Log (append); merge of `origin/main` | grammar 39/39; measurement PASS (M6-PX); negative controls 23/23; RED against r6; validator (35, baseline); `git diff --check`; privacy scan | PROPOSED r7; raw M6 CONTRACT-OPEN | `cc95076`, `029fad1`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX / PUB-S11 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 M6-PX / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #45 (head `007478e`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / M6-PX r8 (S12)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / M6-PX r8 (S12) | Claude Code | Draft PR #45 (published head `007478ec`; r8 not pushed) | NOT APPLICABLE | amendment (r8); r8 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | grammar 58/58; measurement PASS (M6-PX); negative controls 26 of 26; RED against r7; validator (35, baseline); `git diff --check`; privacy scan | PROPOSED r8; raw M6 CONTRACT-OPEN | `3eb3f46`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 M6-PX / PUB-S12 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 M6-PX / PUB-S12 publication | Claude Code | Draft PR #45 (head `69a610e`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 / M6-PX r9 (S13)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 / M6-PX r9 (S13) | Claude Code | Draft PR #45 (published head `69a610e`; r9 not pushed) | NOT APPLICABLE | amendment (r9); r9 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | grammar 73/73; RED on r8 10/15; measurement PASS (M6-PX); negative controls 26 of 26; validator (35, baseline); `git diff --check`; privacy scan | PROPOSED r9; raw M6 CONTRACT-OPEN | `c8203ed`; records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 M6-PX / PUB-S13 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 M6-PX / PUB-S13 publication | Claude Code | Draft PR #45 (head `7a39324`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope, secret/privacy scan, validators, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 / M6-PX S14 closeout
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 / M6-PX S14 (closeout) | Claude Code | Draft PR #45 (live head `7a39324`) | NOT APPLICABLE | sanitized review record, receipt, PR description, S14 report and summary (new); task note, Backlog, Decision_Log, Project_Status, Change_Log, Agent_Run_Log (append) | review and manifest hashes (196/196); r9 blobs equal to FINAL_REVIEW_SHA; validator 57 (35 baseline + 22 pre-existing links newly in scope; 0 from added lines); privacy scan; `git diff --check` | PLANNING_REVIEW_READY (local) | this records commit, LOCAL_ONLY |
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX / PUB-S14 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 M6-PX / PUB-S14 publication | Claude Code | PR #45, Ready for Review (head `8a4aa0f`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, fast-forward, newly exposed scope, secret/privacy scan, migrations/receipts, `git diff --check`, validator diagnostics traced to `main` (44 / 35 / 57, not clean); post-push heads, PR state, file lists and body equality verified | published; Ready for Review; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-22 — DPT-PLAN-014 S1 (Mock Catalogue V1.2 planning)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-014 / S1 | Claude Code | NOT CREATED | NOT APPLICABLE | plan, task note, S1 report and summary (new); Backlog, Change_Log, Agent_Run_Log (append) | stock validator: inherited diagnostics only; `git diff --check` clean; privacy scan clean; runtime NOT RUN | READY FOR REVIEW (local) | reported in the session handoff |
+
+## 2026-12-22 — DPT-PLAN-014 S2 (publication; local r2 correction)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-014 / S2 | Claude Code | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | NOT APPLICABLE | plan (r2 correction), task note (update); Backlog, Change_Log, Agent_Run_Log (append) | preflight: account, remote, main `fdd6c41`, ancestry, 0 duplicate PRs, 0 remote task-ID hits; #47 head and body verified; validator, diff check, privacy scan rerun on r2 | Published S1; r2 LOCAL | reported in the session handoff |
+
+## 2026-12-22 — DPT-PLAN-014 S3 (correction preflight, r3, closeout)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-014 / S3 | Claude Code | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) Draft | NOT APPLICABLE | plan (r3); S2 and S3 reports and summaries, receipt (new); task note (update); Backlog, Change_Log, Agent_Run_Log (append) | preflight of `32d79a6` (identity, ancestry, paths, diff check, privacy, validator) passed; consistency gate FAIL, so no push; post-r3 matrix passed; validator 0 new | planning_review_ready (local) | r3 `7e6fa9b`; closeout reported in the handoff |
+
+## 2026-12-22 — DPT-PLAN-015 S1 (real-data readiness planning)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-015 / S1 | Claude Code | NOT CREATED | N/A (planning) | Plan, register, brief, task note, report, summary (new); Backlog, Change_Log, Agent_Run_Log (append) | Documentation checks in the S1 report | Ready for Owner review (local) | The commit that contains this entry |
+
+## 2026-12-22 — DPT-PLAN-015 S3 (planning closeout)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-015 / S3 | Claude Code | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | N/A (planning) | Outline, S3 report and summary (new); plan, brief, task note (update); Backlog, Change_Log, Agent_Run_Log (append) | Documentation checks in the S3 report | Ready for Owner review (local) | The commit that contains this entry |
+
 ## 2026-12-16 — IMP-APP-01 / S8 (post-A1-core integration, conformance, successor images)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
