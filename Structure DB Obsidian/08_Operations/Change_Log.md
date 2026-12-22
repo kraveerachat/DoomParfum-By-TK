@@ -1102,3 +1102,7 @@ Documentation only, local. Proposes how a missing live record is answered while 
 ## 2026-12-22 — DPT-PLAN-011 LR-08 S2: amendment revision r2
 
 Records Draft #51 at `3cd6881`. Revision r2, local: withdraws the JavaScript-dependent 404 and recommends a redirect to one fixed, complete 404. Not in force. [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S3: `main` integrated, amendment revision r3
+
+Records Draft #51 at `dc5088e` and the merge of #46. Revision r3 spells out the tradeoff of the redirect. The proposed clauses are unchanged and not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]

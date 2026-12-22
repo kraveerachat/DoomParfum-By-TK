@@ -5,19 +5,20 @@ type: planning_amendment
 status: proposed
 owner: human-owner
 updated: 2026-12-22
-revision: r2
+revision: r3
 tags: [doomparfum, planning-amendment, application, frontend, not-found, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r2)
+# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r3)
 
 > **PROPOSED. Documentation only.** Not in force until it is reviewed and the Human Owner merges it. It is a separate document because the accepted contract is bound to its hash and is not edited: [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]], SHA-256 `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62`. Until the merge, r8 applies as written and live record pages stay blocked.
 
 | Revision | Commit | Change |
 |---|---|---|
 | r1 | `3cd6881479d6d75c375966534ca759871d459fd5`, published in Draft PR #51 | Recommended option A: the text of a missing record appears only with JavaScript |
-| **r2** | this revision | **Withdraws that recommendation.** Adds two tested options that need no JavaScript, R and S, and recommends R |
+| r2 | `dc5088e408429e31f4b1eaedc74f538e10e82836`, published in #51 | Withdraws that recommendation. Adds two tested options that need no JavaScript, R and S, and recommends R |
+| **r3** | this revision | Records the Owner's preferred direction and spells out the tradeoff of R (section 3). **Sections 5 and 6 are unchanged** |
 
 ## 1. The question in short
 
@@ -25,7 +26,7 @@ A missing perfume record must give an honest "not found" page: real 404 status, 
 
 **Recommendation: option R.** The address of a missing record sends the browser on to one fixed address, `/not-available` or `/th/not-available`. That address answers with a complete 404. It works without JavaScript, in both languages, with one standard function.
 
-**The price:** the first answer is a redirect (307), not the 404 itself, and the address bar shows the fixed address. So r8 is not met to the letter and the Owner must agree. **If the 404 has to come from the record's own address, option S does it,** with more work and more risk.
+**The price:** the first answer is a redirect (307), not the 404 itself, and the address bar shows the fixed address. So r8 is not met to the letter and the Owner must agree. On 2026-12-22 the Owner named R as the **preferred direction, not as an approval**. **If the 404 has to come from the record's own address, option S does it,** with more work and more risk.
 
 ## 2. Why the usual way fails
 
@@ -59,6 +60,24 @@ All results are measured on Next.js 16.4.6, in English and Thai, also with a ser
 | Security review | Normal | Needed: own code in the path of every private record page | Normal | Normal |
 
 Not usable: the experimental function (does not solve it), asking the service from the proxy (rejected in r8), a list of records in the proxy (forbidden by LR-02), a cached page (private pages are never cached), status 200 (excluded by the Owner).
+
+### The tradeoff of R
+
+One request for a missing record has two answers:
+
+| Step | Address | Answer | Content |
+|---|---|---|---|
+| 1 | `/perfume/<record>` | **307, temporary redirect,** `no-store` | Nothing for the visitor to read |
+| 2 | `/not-available`, or `/th/not-available` | **404** | The complete page in the right language, also without JavaScript |
+
+| Given up | Kept |
+|---|---|
+| The record address itself does not answer 404 | The final answer is a real 404, never a 200 |
+| The address bar shows the fixed address; reloading does not try the record again | The visitor always gets a readable explanation and a way back |
+| A program that does not follow redirects sees 307 only | "Temporary" and `no-store` say that the answer must not be remembered; a record that becomes available later works at its own address |
+| r8 is not met to the letter in LR-03 and LR-06 | Every cause still gives the same two answers, so the cause is not revealed |
+
+**R does not change any protected control:** permissions, the read service, the rules about what may be revealed, and UP-G1 stay as they are.
 
 ### Why R before S
 
@@ -128,5 +147,7 @@ At every Next.js or React upgrade, request a missing record from a page that use
 | ID | Question | Recommendation |
 |---|---|---|
 | **L1** | How is a missing live record answered? | **Option R** (section 5). **Option S** if the record address itself must answer 404 |
+
+The Owner's preferred direction is R (2026-12-22). It becomes a decision only with the approval of this amendment.
 
 An independent planning review of section 5 comes before the merge, because it changes accepted text. No review has taken place.

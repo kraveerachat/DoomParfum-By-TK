@@ -1283,3 +1283,21 @@ The hash of the amendment in the table of S1 is that of r1.
 | [[2026-12-22_LR08_Localized_404_Evidence_2]] | LR08-S2 | `c63dc43667fc9b8ba342545a92fc0925864290002c48910404daca9a10e731bb` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]] | LR08-S2 | `cb2617cabf518d19a8890e19ed3a66d4f849b25b9271fd3e1dae18ac6fc671f5` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-011_LR08_S2_Summary]] | LR08-S2 | `31ec238a09b4a07a2e9eb0fccc7e6f8ccb97344b3a461369dcaf40b24a3854d9` | PUBLIC_SAFE |
+
+## Session 2026-12-22 (LR-08 S3): `main` integrated, revision r3
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `dc5088e408429e31f4b1eaedc74f538e10e82836`. This entry is the full record; there is no separate report.
+
+- **Publication event:** r2 was published in Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) at `dc5088e` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S2. S3 is LOCAL_ONLY.
+- **Merge event:** PR [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) MERGED by the Human Owner on 2026-12-22T15:57:11Z, merge commit `101df04687d638f8abab24cc23f67588a4722703`. Merged into this branch at `946aca569185775aaa6fe600b38486db8c8923c8`; this note and two logs needed a manual merge, and all entries of both sides are kept.
+- **Authority and scope:** the Owner's instruction of 2026-12-22 (post-PR #46 integration), planning findings. Documents only.
+- **Work:** the amendment states the tradeoff of option R as a table and records the Owner's preferred direction. The proposed clauses and the acceptance criteria are unchanged.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git.
+- **Checks on the records:** `git diff --check` clean; documentation validator 38 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Decisions:** direction R preferred; L1 is still open. LR-08 stays BLOCKED until an independent planning review and the Owner's merge.
+- **Security and privacy:** no protected control changes.
+- **Next action:** independent planning review of r3, then L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r3 | LR08-S3 | `265cce1f28c2cce312335e483c8cbaf59925984dbbcdaa6425f256c534aa3f0c` | PUBLIC_SAFE |
