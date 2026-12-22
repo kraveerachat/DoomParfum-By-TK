@@ -12,6 +12,27 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-22 — Current truth after PRs #45, #47 and #49
+
+Supersedes the Git, PR and next-action statements of the entries below, which stay as history. Verified on GitHub on 2026-12-22.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`.** Merged by the Human Owner on 2026-12-22: PR #47 (`fd8404e`, plan for the mock catalogue V1.2), PR #45 (`c8a5181`, M6-PX) and PR #49 (`de3e190`, real-data readiness).
+- **Effective as planning:** M6-PX r9 for U03-T11 and T46 at prefixes 005 and 006; the readiness plan DPT-PLAN-015. Neither accepts an implementation, a claim or a decision row.
+- **Open Draft PRs:** #48 (IMP-WEB-03), #46 (merge records), #44 (W-R7), #43 (IMP-APP-01) and #8 (deferred). #43, #44, #46 and #48 hold newer local commits that are not published.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 built and author-tested; independent functional review pending |
+| U01 human review of claims | BLOCKED. Contract r14 awaits its independent review. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| U03 application login | BLOCKED. M6-PX integrated in the tests on #43, author-verified. B-2 awaits its successor review; formal T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, LR-08-B and UP-G1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** the Owner decisions in [[DPT-PLAN-015_Owner_Decision_Packet_S4]]. Order of work: [[DPT-PLAN-015_Milestone_Roadmap]].
+
+[[2026-12-22_DPT-PLAN-015_S4_Report]]
+
 ## 2026-12-21 — DPT-PLAN-011 M6-PX S14: r9 independently accepted; PLANNING_REVIEW_READY (local)
 
 Supersedes the M6-PX statements of the entries below for current state only.

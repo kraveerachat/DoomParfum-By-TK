@@ -591,3 +591,15 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | DPT-PLAN-015 | PLAN | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) Draft | `plan/dpt-plan-015-real-data-readiness` | #47 / `fd8404e` | remote head `04195db`; plan revision 2 and closeout LOCAL_ONLY | Owner: publication decision, planning review |
 
 [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: after PRs #45 and #49
+
+Supersedes the preceding sections for state only.
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) MERGED (`c8a5181`) | `plan/p30-u03-m6-prefix-exception` | — | Effective as planning | Test integration on #43 |
+| DPT-PLAN-015 | PLAN | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) MERGED (`de3e190`) | `plan/dpt-plan-015-real-data-readiness` | — | Accepted as planning | Follow-up below |
+| DPT-PLAN-015 / S4 follow-up | PLAN | NOT CREATED | `docs/dpt-plan-015-live-catalogue-preparation` | #49 / `de3e190` | Ready for Owner review; LOCAL_ONLY | Owner decisions A1 to A6; publication decision |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]

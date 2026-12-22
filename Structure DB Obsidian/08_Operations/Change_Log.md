@@ -1078,3 +1078,7 @@ Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers t
 ## 2026-12-22 — DPT-PLAN-015 S3: planning closeout
 
 Documentation only, local. Plan revision 2 updates the PR states and next steps, records the Owner's proposed directions as non-answers, and adds [[DPT-PLAN-015_Field_Review_Batch_Outline]] for the 46 claims. No claim accepted, no right granted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S3_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
+
+Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]

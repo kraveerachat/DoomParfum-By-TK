@@ -2,7 +2,7 @@
 id: DPT-PLAN-015
 project: DoomParfum By TK
 type: task
-status: planning-ready-for-owner-review
+status: planning-merged-follow-up-local
 owner: human-owner
 updated: 2026-12-22
 tags: [doomparfum, planning, real-data]
@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S3 planning closeout complete 2026-12-22 (plan revision 2). Ready for Owner review.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 follow-up documents ready for Owner review, local only.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -50,6 +50,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S1 | Write the package | CLOSED | Ready for Owner review | the commit that contains this note | [[2026-12-22_DPT-PLAN-015_S1_Report]] |
 | S2 | Publish S1 as Draft #49 | CLOSED | Published | `42a176e` (local record) | Publication event below |
 | S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | `c6c12eb24983c65bb48598703e8621297ae7ab8d` | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
+| S4 | Record the merge; prepare the live catalogue | CLOSED | Ready for Owner review; LOCAL_ONLY | `c5e12c10a0b08f2b832ba7c9f3893fda2f2b162a`; records on top | [[2026-12-22_DPT-PLAN-015_S4_Report]] |
 
 ## Reports
 
@@ -59,6 +60,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S1_Summary]] | S1 | `d869a4ef98fde25240a4deef52328610cc9bb112ad3adae8d809d50561ee62f7` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S3_Report]] | S3 | `2f930535224f2faaea7d8291819305aa6caaa83fca1e2825560da3ec30a4f6bd` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S3_Summary]] | S3 | `23716be620b5a98c393364ccbcf32ac00accb73c09fb2e9753fab6c4652969d4` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S4_Report]] | S4 | `e609a9139cef63b47729b09277bee37cf7dbe04a5cde2e9cdb9a3d7387202848` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S4_Next_Session_Handoff]] | S4 | `6d62c312ca1a03adffa084a4d891144295957c032bdb311135e63c0e29fa20dc` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S4_Summary]] | S4 | `5ac7d2827b0fc1b2154b3a135b08a1492119a3130ccf4aead48869c342dc19c2` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -77,3 +81,22 @@ Supersedes the `NOT_PUSHED` and `PR NOT CREATED` entries above for state only.
 - Preflight: scope, `git diff --check`, scan of all newly exposed commits (0 secrets, 0 private paths), 33 inherited validator diagnostics, and migrations, receipts and test evidence identical to `main`.
 - This entry is LOCAL_ONLY. It is a successor of the published head and must not be pushed without a new authorization.
 - Next: Owner planning review. DATA-01, DATA-04 and SEQ-01 stay pending.
+
+## Merge event (2026-12-22)
+
+Supersedes the state, branch and next-action statements above.
+
+- PR [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) was merged by the Human Owner on 2026-12-22T11:00:28Z: merge `de3e1906668012c405116e5b28c156cfe760b57b`, head `ecad0702f99058655655e952c81d745262f441aa`. The receipt is unchanged; there is no second one.
+- Accepted as planning only. Every claim, right and decision row is unchanged.
+
+### Session S4: live-catalogue preparation
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Branch `docs/dpt-plan-015-live-catalogue-preparation`, starting SHA `de3e1906668012c405116e5b28c156cfe760b57b`. PR NOT CREATED.
+
+- **Plan and scope:** the Owner's consolidated instruction of 2026-12-22, parts 2 and 6 to 8. Documentation only.
+- **Expected evidence:** counts and names compared with the merged register, map and migrations.
+- **Work, findings, checks, tools:** [[2026-12-22_DPT-PLAN-015_S4_Report]].
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits.
+- **Decisions:** none. Open ones: [[DPT-PLAN-015_Owner_Decision_Packet_S4]].
+- **Security and privacy:** no source value, private location or personal data is repeated.
+- **Next action:** Owner decisions A1 to A6. Continuation: [[2026-12-22_DPT-PLAN-015_S4_Next_Session_Handoff]].

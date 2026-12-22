@@ -666,3 +666,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - the receipt status `planning_review_ready` is supported by the evidence ([[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]]);
   - the normative document is not edited, so the merged bytes are the reviewed bytes.
 - [[DPT-PLAN-011_Post_PR30_Data_App_Media_Readiness]]
+
+## 2026-12-22 — DPT-PLAN-015: Human Owner merge of PR #49 (post-merge record)
+
+- **Owner decision:** PR #49 merged on 2026-12-22T11:00:28Z as `de3e1906668012c405116e5b28c156cfe760b57b`. This accepts the readiness plan as planning.
+- **Not decided:** DATA-01, DATA-04 and SEQ-01 (PENDING, inside U01 BatchA); whether the Owner is an "independent" reviewer; every item in [[DPT-PLAN-015_Owner_Decision_Packet_S4]].
+- PR #45 was merged on the same day (`c8a5181`). Its record belongs to DPT-PLAN-011.
