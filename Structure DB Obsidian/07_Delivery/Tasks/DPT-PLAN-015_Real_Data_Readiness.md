@@ -49,7 +49,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 |---|---|---|---|---|---|
 | S1 | Write the package | CLOSED | Ready for Owner review | the commit that contains this note | [[2026-12-22_DPT-PLAN-015_S1_Report]] |
 | S2 | Publish S1 as Draft #49 | CLOSED | Published | `42a176e` (local record) | Publication event below |
-| S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | the commit that adds the S3 report | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
+| S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | `c6c12eb24983c65bb48598703e8621297ae7ab8d` | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
 
 ## Reports
 
@@ -59,6 +59,10 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S1_Summary]] | S1 | `d869a4ef98fde25240a4deef52328610cc9bb112ad3adae8d809d50561ee62f7` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S3_Report]] | S3 | `2f930535224f2faaea7d8291819305aa6caaa83fca1e2825560da3ec30a4f6bd` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S3_Summary]] | S3 | `23716be620b5a98c393364ccbcf32ac00accb73c09fb2e9753fab6c4652969d4` | PUBLIC_SAFE |
+
+## Receipt
+
+[[2026-12-22_164417_DPT-PLAN-015_Real_Data_Readiness_Planning]], `planning_review_ready`, final review SHA `c6c12eb24983c65bb48598703e8621297ae7ab8d`. It is the only receipt of this task.
 
 ## Handoff
 
