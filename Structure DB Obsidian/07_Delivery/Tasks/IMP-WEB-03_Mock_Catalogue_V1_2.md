@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 requirements: [R01, R03, R04, R13, R14, R21]
 planning_pr: 47
 tags: [doomparfum, implementation, frontend, catalogue, mock-only]
@@ -15,13 +15,13 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S9 complete 2026-12-22. Candidate `1f54af8` unchanged; #48 published at `2facfd2`, Draft. ACCEPTANCE PENDING: independent functional review, not commissioned.
+- **State:** S10 complete 2026-12-23. Candidate `1f54af8` unchanged; #48 published at `b43d8be`, Draft. **ACCEPTANCE PENDING: independent functional review, not commissioned.** The reviewer starts with [[2026-12-23_IMP-WEB-03_External_Functional_Review_Package]].
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
 - Branch `feat/imp-web-03-mock-catalogue-v1-2`, worktree `.local/worktrees/imp-web-03-mock-catalogue-v1-2`.
 - Starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1` (PR #47 merge, equal to remote `main`). Starting `web/` tree `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c` (the accepted V1.1).
 - Approved plan: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]] (PR #47 MERGED 2026-12-22; planning checkpoint `56e17cb8cced2d1170215a835946201c5e8e3a14`, specification `7e6fa9b425f187a3469dc0d3739ce238f7d086f2`; both verified as ancestors of `main`).
-- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `2facfd24070cb8a3bc81431170f5011367e22e29`. Later commits are LOCAL_ONLY.
+- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `b43d8bef8e765200599fa72bda2483d755f42cef`. Later commits are LOCAL_ONLY.
 - Production mutation allowed: NO.
 
 ## Goal / Why
@@ -83,6 +83,7 @@ CP0 to CP5 done. CP6 done except independent review. The unit and complete brows
 | S7 | Publication event; review handoff with screenshots | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S7_Report]] |
 | S8 | Publication event; review checklist | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S8_Report]] |
 | S9 | `main` integrated; review handoff updated | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | Session S9 below |
+| S10 | `main` with the repaired validator integrated; first complete check; external review package | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | Session S10 below |
 
 ### Session S1: build, verify and demonstrate V1.2
 
@@ -124,11 +125,13 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 | [[2026-12-22_IMP-WEB-03_S8_Summary]] | S8 | `e2da2c47cb5636f6fd8b5228d41f3fd1a4ed0ffac8140b6b7063cbe9ef2459ba` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]], updated | S9 | `ec51e56574d49880dec025261b3da204844e63befc37996a208d9c3e76c8d9d0` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Functional_Review_Checklist]], updated | S9 | `612219febd98321f372ae97d9b80d817b501d1c8da582bf458e7f6189cf3cea4` | PUBLIC_SAFE |
+| [[2026-12-23_IMP-WEB-03_External_Functional_Review_Package]] | S10 | `f25a1667cce131c17675f3e8b1d161405ab28fb85574e2bd73a54e11cb8d7da7` | PUBLIC_SAFE |
+| [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]], updated | S10 | `a03be6b00d6a1245362d7380f317532780af638ddb5b83a659f5c07416d031c5` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |
 
 ## Latest Git Checkpoint / SHA
 
-Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `2facfd24070cb8a3bc81431170f5011367e22e29`. The merge of `main` and the S9 records are LOCAL_ONLY.
+Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `b43d8bef8e765200599fa72bda2483d755f42cef`. The merge of `main` `12f829a` and the S10 records are LOCAL_ONLY.
 
 ## Publication event (2026-12-22, S2)
 
@@ -215,3 +218,26 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `2facfd2407
 - **Findings on GitHub:** #48 has no review and no comment on 2026-12-22. The findings handled here came with the Owner's instruction.
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** the Owner names an independent functional reviewer, who starts with [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]].
+
+### Session S10: complete validator run, external review package
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b43d8bef8e765200599fa72bda2483d755f42cef`. This entry is the full record; there is no separate report.
+
+- **Publication event:** #48 moved from `2facfd2` to `b43d8be` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for S9.
+- **Plan and scope:** the Owner's instruction of 2026-12-23 (post-PR #53 catalogue sprint), parts 3 and 4. Records only.
+- **Work:** `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4` (PR #53 MERGED) merged at `9293215d686b6a7e103a3bf69677ef6a0c6899b3`. Backlog and two logs had additions on both sides; all lines of both sides are kept.
+- **First complete validator run on this branch:** nothing left out, 44 of 44 screenshots searched.
+
+| Mode | Messages | Inherited from `main` | Expected | New |
+|---|---:|---:|---:|---:|
+| `IMP-P1-01` (default) | 33 | 33 | 0 | **0** |
+| `IMP-P1-02` | 32 | 31 | 1, `Stale test source evidence: database/validate_docs.py` | **0** |
+
+- This replaces the earlier runs "with the 44 images left out". **It is not a clean result,** and the limits F1 to F3 of the tool stay ([[IMP-OPS-01_Validator_Attachments]]).
+- **Code and texts:** `web/` tree still `2eb8ece744bb2575c8c3457dee821047e7844338`, so the approved English and Thai texts are unchanged.
+- **Demo:** the container had stopped with Docker Desktop. Started again without a rebuild; image `sha256:ba6c6701a90d52b75db49beb4b95f0278b1a34b37cae6eef2e99332f0849c1b3`, healthy. 13 addresses in both languages gave the expected status and language.
+- **Review package:** one file for a reviewer without access to this computer.
+- **Checks on the records:** `git diff --check` clean; validator numbers as in the table after the records were added; 0 secret candidates; privacy scan of the added lines 0 hits.
+- **Not run:** unit and browser suites (code unchanged), screen reader, independent review. **Tools:** Git, Python, Docker, curl.
+- **Security and privacy:** no change. Specialized security verification stays deferred.
+- **Next action:** the Owner names the functional reviewer.

@@ -4,12 +4,14 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, frontend, catalogue, mock-only]
 source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # IMP-WEB-03: functional review handoff (PUBLIC_SAFE)
+
+**A reviewer without access to this computer uses [[2026-12-23_IMP-WEB-03_External_Functional_Review_Package]] instead. One file, same code.**
 
 For the independent reviewer of Mock Catalogue V1.2. The reviewer must not be an author of this change. The Human Owner commissions the review; it has not been commissioned yet.
 
@@ -29,10 +31,10 @@ For the independent reviewer of Mock Catalogue V1.2. The reviewer must not be an
 | Item | Value |
 |---|---|
 | Pull request | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), Draft |
-| Published head when this handoff was updated, 2026-12-22 | `2facfd24070cb8a3bc81431170f5011367e22e29` |
-| After that | `main` `101df04687d638f8abab24cc23f67588a4722703` merged at `f10916f01fec86a3374e8ceb678d32fa1b5c8614`, and records. Documents only |
+| Published head when this handoff was updated, 2026-12-23 | `b43d8bef8e765200599fa72bda2483d755f42cef` |
+| After that | `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4` merged at `9293215d686b6a7e103a3bf69677ef6a0c6899b3` (validator tool and documents), and records. `web/` unchanged |
 
-A later head is fine as long as its `web/` tree is the one above: `git rev-parse <head>:web`. **If the tree differs, stop and ask.** Older heads named in earlier documents (`e0e5c51`, `c68b5b9`, `96d0200`) are history; use this table.
+A later head is fine as long as its `web/` tree is the one above: `git rev-parse <head>:web`. **If the tree differs, stop and ask.** Older heads named in earlier documents (`e0e5c51`, `c68b5b9`, `96d0200`, `2facfd2`) are history; use this table.
 
 ## What is already established, and by whom
 

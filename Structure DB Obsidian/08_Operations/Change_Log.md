@@ -1150,3 +1150,7 @@ Draft #48 published at `96d0200`. Adds one functional-review checklist for the u
 ## 2026-12-22 — IMP-WEB-03 S9: `main` integrated, review handoff updated
 
 Records Draft #48 at `2facfd2`. The functional-review handoff names the current checkpoint and asks about the spoken order of the list cards. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S10: `main` integrated, external review package
+
+Takes in `main` `12f829a` with the repaired validator. First complete documentation check of this branch: 44 of 44 screenshots, no new message. Adds one review package for a reviewer without local access. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
