@@ -1188,3 +1188,25 @@ State: CLOSED. Agent: Claude Code (author). Class C, standalone. Branch `plan/p3
 | [[2026-12-22_LR08_Localized_404_Evidence]] | LR08-S1 | `05726340b1463fc53e4cc5de57ad21814bf753d440eb35abe407f968e9c03d07` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-011_LR08_S1_Report]] | LR08-S1 | `43f2ad8623eacb39ef627a0513ec490165e83d803cb0acf640948bb8817af45c` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-011_LR08_S1_Summary]] | LR08-S1 | `1dbf0ef91e05ad7ed7224e4e978dce7d729830a7b50adb4e18ac6977bcd913be` | PUBLIC_SAFE |
+
+## Session 2026-12-22 (LR-08 S2): revision r2, a 404 without JavaScript
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `3cd6881479d6d75c375966534ca759871d459fd5`.
+
+- **Publication event:** Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) created at `3cd6881` by one Owner authorization, now ended. This supersedes "PR NOT CREATED" in LR-08 S1. The S2 commit is LOCAL_ONLY.
+- **Authority and scope:** the Owner's instruction of 2026-12-22 (V1.2 review readiness sprint), part 8. Documents only; contract r8, the mock and the live application are not touched.
+- **Work, tests not run, tools:** [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]].
+- **Checks on the records:** documentation validator 38 diagnostics, all on text that `main` already has, none new; not a clean result. `git diff --check` clean; privacy scan 0 hits.
+- **Decisions:** none. L1 is open; the recommendation changed from A to R.
+- **Result:** proposal r2 ready for review. LR-08 stays BLOCKED until a merge.
+- **Security and privacy:** the final page no longer contains the requested reference. Option S would need its own security review.
+- **Next action:** Owner answers L1; independent planning review; new authorization to publish r2.
+
+The hash of the amendment in the table of S1 is that of r1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r2 | LR08-S2 | `9293f361aef4804c1648bf3cb3ccdb10bd1adafa402da1aec99f666b0e8d611d` | PUBLIC_SAFE |
+| [[2026-12-22_LR08_Localized_404_Evidence_2]] | LR08-S2 | `c63dc43667fc9b8ba342545a92fc0925864290002c48910404daca9a10e731bb` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]] | LR08-S2 | `cb2617cabf518d19a8890e19ed3a66d4f849b25b9271fd3e1dae18ac6fc671f5` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S2_Summary]] | LR08-S2 | `31ec238a09b4a07a2e9eb0fccc7e6f8ccb97344b3a461369dcaf40b24a3854d9` | PUBLIC_SAFE |

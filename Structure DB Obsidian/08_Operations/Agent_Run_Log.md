@@ -1425,3 +1425,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-011 / LR-08 S1 | Claude Code (author) | NOT CREATED | N/A (planning) | Amendment, evidence, report, summary (new); task note, Backlog, Change_Log, Agent_Run_Log (append) | Test app measurements in the evidence note | Proposed; Owner decision L1 open; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S2 (revision r2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / LR-08 S2 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `3cd6881` | N/A (planning) | Amendment r2 (update); evidence 2, report, summary (new); task note, Backlog, Change_Log, Agent_Run_Log (append) | Options R and S measured in the test app | Proposed; L1 open; LOCAL_ONLY | The commit that contains this entry |

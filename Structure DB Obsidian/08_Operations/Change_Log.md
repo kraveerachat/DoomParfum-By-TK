@@ -1082,3 +1082,7 @@ Documentation only, local. Plan revision 2 updates the PR states and next steps,
 ## 2026-12-22 — DPT-PLAN-011 LR-08 S1: localized 404 amendment proposed
 
 Documentation only, local. Proposes how a missing live record is answered while the open Next.js fault exists. Contract r8 is not edited. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S2: amendment revision r2
+
+Records Draft #51 at `3cd6881`. Revision r2, local: withdraws the JavaScript-dependent 404 and recommends a redirect to one fixed, complete 404. Not in force. [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]]

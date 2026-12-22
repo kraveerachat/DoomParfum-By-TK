@@ -597,3 +597,9 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision L1; independent planning review |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft | `plan/p30-sus1-lr08-localized-404` | `de3e190` | r1 published at `3cd6881`; r2 LOCAL_ONLY | Owner decision L1 (R or S); independent planning review |

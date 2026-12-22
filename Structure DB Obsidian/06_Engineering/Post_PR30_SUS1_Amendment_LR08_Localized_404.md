@@ -5,28 +5,31 @@ type: planning_amendment
 status: proposed
 owner: human-owner
 updated: 2026-12-22
-revision: r1
+revision: r2
 tags: [doomparfum, planning-amendment, application, frontend, not-found, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r1)
+# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r2)
 
 > **PROPOSED. Documentation only.** Not in force until it is reviewed and the Human Owner merges it. It is a separate document because the accepted contract is bound to its hash and is not edited: [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]], SHA-256 `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62`. Until the merge, r8 applies as written and live record pages stay blocked.
 
+| Revision | Commit | Change |
+|---|---|---|
+| r1 | `3cd6881479d6d75c375966534ca759871d459fd5`, published in Draft PR #51 | Recommended option A: the text of a missing record appears only with JavaScript |
+| **r2** | this revision | **Withdraws that recommendation.** Adds two tested options that need no JavaScript, R and S, and recommends R |
+
 ## 1. The question in short
 
-The contract asks that a missing perfume record gets an HTTP 404 whose **first response** already contains the text in the right language. The current Next.js version cannot do that with its stable functions.
+A missing perfume record must give an honest "not found" page: real 404 status, right language, readable without JavaScript, and the same answer whatever the cause. The usual Next.js function for this, `notFound()`, sends an empty 404 for a record. That is an open fault (section 2).
 
-**Recommendation: option A.** Accept, for missing **records** only, that the server sends a real 404 and the localized text appears once the page's scripts run, normally in about 0.3 seconds. Missing **pages** keep a complete 404 in the first response. The exception ends when Next.js fixes the fault.
+**Recommendation: option R.** The address of a missing record sends the browser on to one fixed address, `/not-available` or `/th/not-available`. That address answers with a complete 404. It works without JavaScript, in both languages, with one standard function.
 
-The price: a visitor without JavaScript sees an empty page for a missing record. Status and privacy rules are not relaxed.
+**The price:** the first answer is a redirect (307), not the 404 itself, and the address bar shows the fixed address. So r8 is not met to the letter and the Owner must agree. **If the 404 has to come from the record's own address, option S does it,** with more work and more risk.
 
-## 2. Why r8 cannot be met today
+## 2. Why the usual way fails
 
-When a page calls `notFound()`, Next.js 16.4.6 sends an internal error document: status 404, no language, no text. The browser then builds the localized page. The number of root layouts makes no difference (IMP-WEB-04 S1, local, not published).
-
-This is a known, open fault in Next.js:
+When a page calls `notFound()`, Next.js 16.4.6 sends an internal error document: status 404, no language, no text. The browser builds the localized page afterwards. The number of root layouts makes no difference (IMP-WEB-04 S1, local, not published).
 
 | Source, read 2026-12-22 | State |
 |---|---|
@@ -40,80 +43,79 @@ An upgrade does not solve it now, and no fix date is known.
 
 ## 3. Options
 
-| Option | Status | Text in the first response | Cost and risk | Assessment |
-|---|---|---|---|---|
-| **A.** Stable `notFound()`, one root layout | 404 | Pages yes, records no | Smallest change. Empty without JavaScript. Depends on scripts loading | **Recommended, as an interim rule** |
-| **P.** Record page in the older Pages Router | 404 | Yes, for both | Two routers in one app, the record page rewritten now and again later, its own React copy, different framework data | **Fallback** if text without JavaScript is required |
-| **M.** A front server replaces the empty document | 404 | Yes | New component in the private response path; belongs to the open question UP-G1 | Not now |
-| LR-08-A, experimental function | 404 | Pages yes, records no | Experimental, and does not solve the problem | Rejected |
-| LR-08-C, proxy asks the service first | 404 | Yes | Two reads for each request, data access in the proxy | Stays rejected |
-| Prebuilt 404 page, cached | 404 | Possible | Needs caching or a known list of records; private pages allow neither | Not usable |
-| Status 200 with an "unavailable" text | **200** | Yes | Wrong answer to browsers and tools | Excluded by the Owner |
-| Wait for a fix | – | – | No date; blocks all live record pages | Not recommended |
+All results are measured on Next.js 16.4.6, in English and Thai, also with a service that answers 1.5 s late.
 
-A list of valid records in the proxy, as the mock has, is not an option for live data (LR-02).
+| | **R. Redirect to a fixed 404** | **S. Custom server** | **P. Pages Router for this page** | **A. `notFound()` as it is** |
+|---|---|---|---|---|
+| Final status | 404 | 404 | 404 | 404 |
+| First answer of the record address | **307**, then 404 | 404 | 404 | 404 |
+| Text and language without JavaScript | **Complete** | **Complete** | **Complete** | **None** |
+| Address in the bar | Fixed address | Record address | Record address | Record address |
+| Repeats the requested reference | Only in the redirect's hidden data; not in the 404 page | **Nowhere** | In hidden page data | In hidden page data |
+| Same page as an unknown address | Yes | Yes | No | No |
+| Own code | One line for each record page | About 25 lines that hold back and replace an answer | Record page written twice | None |
+| Build | Unchanged | **The `standalone` build of our Docker image cannot be used with a custom server** (Next.js documentation) | Two routers, own React copy | Unchanged |
+| Meets r8 to the letter | No: first answer is a redirect | **Yes** (own address of an unknown page excepted) | No: differs from an unknown page | No |
+| Security review | Normal | Needed: own code in the path of every private record page | Normal | Normal |
+
+Not usable: the experimental function (does not solve it), asking the service from the proxy (rejected in r8), a list of records in the proxy (forbidden by LR-02), a cached page (private pages are never cached), status 200 (excluded by the Owner).
+
+### Why R before S
+
+- **Reliable:** R uses a documented function as intended. S catches an answer of the framework and swaps it; a framework update can break that silently.
+- **Private:** in R the final page is the same page for every missing record and every unknown address.
+- **Small and easy to remove** once the fault is fixed.
+- **What R gives up:** the visitor cannot reload the original address from the page; they go back or search again. A program that does not follow redirects sees 307. Neither hides that the record is unavailable.
+
+Choose S if the exact record address must answer 404 itself.
 
 ## 4. Evidence
 
-Author measurements on a small test app with Next.js 16.4.6, synthetic data only: [[2026-12-22_LR08_Localized_404_Evidence]].
+[[2026-12-22_LR08_Localized_404_Evidence_2]] for R and S; [[2026-12-22_LR08_Localized_404_Evidence]] for A and P. Author measurements with invented data.
 
-| Case, English and Thai | Status | First response |
-|---|---|---|
-| A, missing page | 404 | Complete, right language |
-| A, missing record | 404 | Empty document |
-| A, missing record, service answers 1.5 s late | 404 | Empty document |
-| P, missing record, also late | 404 | Complete, right language |
+Not measured: the real read service, a slow phone, a screen reader, Firefox, Safari, option S inside our Docker image.
 
-- **Browser, option A:** the text appeared in all 96 normal loads in Chrome and Edge, longest 408 ms; the English medians were 258 and 301 ms. With the stylesheet delayed by 400 ms, all 80 loads showed the text, longest 1,095 ms; option P was about as slow (longest 1,017 ms). None of these 176 loads stayed blank.
-- **Same answer for different missing records:** same status, same headers apart from the nonce, same body apart from the nonce and the requested address.
-- The requested address appears in the page data of **both** A and P. "No echo" as r8 words it is met by neither.
+## 5. Proposed replacement text (option R)
 
-Not measured: the real read service, a slow phone, a screen reader, Firefox, Safari. The blank-page fault from the React report was not seen, but this does not prove that it cannot happen.
-
-## 5. Proposed replacement text
-
-Only these rows change. Everything else in r8 stays, including LR-01, LR-02, LR-04, LR-05, LR-07, §10A for headers, and UP-G1.
+Only these rows change. Everything else in r8 stays, including LR-01, LR-02, LR-04, LR-05, LR-07, the header rules of §10A, and UP-G1.
 
 | Clause | Text in force after the merge |
 |---|---|
-| **LR-03** | Validity is decided by the read service at render time. Any `unavailable` outcome yields HTTP **404** in the first response line, with `no-store` and all privacy headers. **For an unknown route,** the first response also contains the localized text and the document language of the path. **For a record,** the localized text and the document language may appear after the page's scripts run, while the framework fault named in §2 of this amendment exists. The answer is equivalent for every cause under LR-06. The response shows no reference in visible text and names no cause. The address that the requester sent may appear in links and framework data of the same response, and nowhere else |
-| **LR-06** | (a) All `unavailable` causes of a **record** (malformed, nonexistent, hidden, denied, revoked, expired) are equivalent under §10A, in the first response and after scripts have run. (b) A missing record and an unknown route have the same status, the same privacy headers and, after scripts have run, the same language, title, visible text and landmarks. Their first response bodies may differ, because the shape of the address already tells the requester which of the two was asked for |
-| **LR-08** | The method for the live 404 is one root layout, a localized not-found page and the stable `notFound()`, called after the service read and before any output. No `experimental.*` routing option, no data access in the proxy, no list of records, no status 200. This settles the 404 method only. Live record pages keep every other gate, including UP-G1 |
-| **§10A, body and length** | Before comparison, every occurrence of the address that the requester sent is replaced by one placeholder, in addition to the nonce. Length is compared after this step. No other value is replaced |
-| **§9, `unavailable`** | "Equivalent to an unknown route" is read as LR-06 (b). "No reference echo" is read as LR-03 |
-| **§10B, SP-01** | Unknown routes: as in r8. Unknown records: status 404 and the no-store headers in the first response; language, text and return link with JavaScript on |
-| **§10B, SP-03** | Pairwise comparison under LR-06 (a) and (b) |
-| **APP03-T10** | The six record causes are compared under LR-06 (a), each with the unknown route under LR-06 (b), in English and Thai |
-| **APP03-T18** | Unchanged; a live build with an experimental routing option fails |
+| **LR-03** | Validity is decided by the read service at render time. Every `unavailable` outcome of a record ends in HTTP **404** with complete localized text, the document language of the path and `no-store`, without client-side scripts. The record address answers with a temporary redirect (307, `no-store`) to one fixed address for each language; that address answers 404 in its first response line. Status, headers and target of the redirect are the same for every cause. The 404 page contains no reference and no cause. The requested address may appear in the undisplayed body of the redirect and nowhere else |
+| **LR-06** | (a) The redirects for all causes (malformed, nonexistent, hidden, denied, revoked, expired) are equivalent under §10A. (b) They lead to one and the same 404 page. (c) That page and the 404 of an unknown route are equivalent under §10A |
+| **LR-08** | The method is the stable `redirect()`, called after the service read and before any output, together with one root layout and a localized not-found page. The fixed addresses are not pages of their own and carry no parameter. No `experimental.*` routing option, no data access in the proxy, no list of records, no status 200, no permanent redirect. This settles the 404 method only. Live record pages keep every other gate, including UP-G1 |
+| **§10A, body and length** | Before comparison, the address of the request itself is replaced by one placeholder, in addition to the nonce. Length is compared after this step. No other value is replaced |
+| **§9, `unavailable`** | Read as LR-03 and LR-06 |
+| **§10B, SP-01 and SP-03** | "Unknown record" means the final answer after the redirect; the redirect itself is checked under LR-06 (a) |
+| **APP03-T10** | The six record causes under LR-06 (a) and (b), and the unknown route under (c), in English and Thai |
+| **APP03-T18** | Unchanged |
 
-### Why the difference in LR-06 (b) reveals nothing
+### If the Owner chooses S instead
 
-The first response differs between `/perfume/<anything>` and `/unknown-page`. The requester already knows which address they typed. What must stay hidden is whether a record exists, and why it is not shown. All those causes stay in one group with one answer.
+LR-03 and LR-06 stay exactly as in r8. Two rows change: LR-08 names a Next.js custom server that replaces the framework's empty 404 before anything is sent, and §10A gets the placeholder rule above for unknown routes. Before that, three things need their own plan and review: a build without `standalone`, the security review of the server code, and its relation to UP-G1.
 
-## 6. Acceptance criteria for the implementation
+## 6. Acceptance criteria for the implementation (option R)
 
 For the later live task (U07). **SPECIFIED, NOT RUN.**
 
 | ID | Criterion |
 |---|---|
-| AC-404-1 | Each of the six record causes returns 404 in the first response line, in both languages, from the real read service or its contract test double |
-| AC-404-2 | A service answer delayed by 1.5 s still gives 404, never a started 200 |
+| AC-404-1 | Each of the six record causes, in both languages, from the real read service or its contract test double, gives 307 with the fixed target, then 404 |
+| AC-404-2 | A service answer delayed by 1.5 s gives the same; never a started 200 and never a redirect made by script or `meta` tag |
 | AC-404-3 | No `loading.js` and no Suspense boundary above the record read; an automatic check enforces it |
-| AC-404-4 | The six causes pass LR-06 (a). A deliberately added difference makes the test fail |
-| AC-404-5 | A missing record and an unknown route pass LR-06 (b) in Chrome and Edge |
-| AC-404-6 | An unknown route is complete with JavaScript off, in both languages |
-| AC-404-7 | With JavaScript on, the record 404 shows the right `lang`, one main heading and a return link that works from the keyboard and keeps the language. No accessibility finding from axe, no sideways scrolling at 375 and 1440 px |
-| AC-404-8 | Blank-page test: at least 100 fresh loads for each browser, half with a delayed stylesheet. Text visible within 3 s in every load. One failure stops the release and goes to the Owner |
-| AC-404-9 | No `ETag`, `Last-Modified`, `Server-Timing` or cause-specific header or cookie |
+| AC-404-4 | LR-06 (a), (b) and (c) pass. A deliberately added difference makes each test fail |
+| AC-404-5 | **With JavaScript off:** right `lang`, one main heading, the explanation and a working return link, for a missing record and an unknown route, in Chrome and Edge |
+| AC-404-6 | The return link works from the keyboard and keeps the language. No axe finding; no sideways scrolling at 375 and 1440 px. Read once with a screen reader |
+| AC-404-7 | From a link inside the app, the same page appears; the browser's Back button returns to the list |
+| AC-404-8 | The fixed addresses answer 404 when opened directly and take no parameter |
+| AC-404-9 | No `ETag`, `Last-Modified`, `Server-Timing` or cause-specific header or cookie on the redirect or the page |
 | AC-404-10 | One service read for each request, also when the page builds its title |
 | AC-404-11 | Every script carries the nonce of its response; no policy error in the console |
 | AC-404-12 | The proxy contains no record list and makes no service call |
 
-## 7. When the exception ends
+## 7. When the workaround ends
 
-1. At **every** Next.js or React upgrade, repeat AC-404-1, -2, -6 and -8 and request a missing record with JavaScript off.
-2. If the first response then contains the localized text, the exception for records ends. LR-03 applies to records as it does to routes, and AC-404-6 covers both.
-3. If the blank page occurs in practice, or the Owner needs text without JavaScript, option P is the documented fallback. It needs its own decision.
+At every Next.js or React upgrade, request a missing record from a page that uses `notFound()`, with JavaScript off. If it then shows the localized text with status 404 at its own address, a new amendment can replace the redirect. LR-03 of r8 applies again from its merge.
 
 ## 8. What stays as it is
 
@@ -125,6 +127,6 @@ For the later live task (U07). **SPECIFIED, NOT RUN.**
 
 | ID | Question | Recommendation |
 |---|---|---|
-| **L1** | Which behaviour applies to a missing live record? | **Option A**, with §5 to §7. Choose P only if an empty page without JavaScript is not acceptable |
+| **L1** | How is a missing live record answered? | **Option R** (section 5). **Option S** if the record address itself must answer 404 |
 
-An independent planning review of §5 comes before the merge, because it changes accepted text. The merge of this document's PR is the answer to L1. No review has taken place.
+An independent planning review of section 5 comes before the merge, because it changes accepted text. No review has taken place.
