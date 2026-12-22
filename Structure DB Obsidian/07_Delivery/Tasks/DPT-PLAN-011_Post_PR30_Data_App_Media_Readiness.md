@@ -1170,6 +1170,79 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 
 **Not done:** no M6-PX implementation, no specialized security verification, no change to #43, #44 or #46. LOCAL_ONLY.
 
+### 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) at `0239cfb`; Draft PR #44 (W-R7) at `bca729af`; Draft PR #45 (M6-PX) at `bca980ad`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
+
+**Next action:**
+1. Independent closure of the S6 clarification (Erratum 2), if the Owner requires it.
+2. Owner merge decision on PR #42.
+3. No later commit is pushed without a new authorization.
+
+### 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): MERGED, post-merge reconciliation (S11, records only)
+
+**Status:** PR #42 **MERGED** by the Human Owner on 2026-12-19T20:56:58Z. Merge commit `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`; head `e4d2d90f6bac25a22188691a3b31bde21fb478bc`; base `main` `6c60de3`. Docs only.
+
+**Review:** the S10 consolidated independent technical review rated the reviewed records head `e4d2d90` **ACCEPT**, eligible for a normal Human Owner merge decision. The review is held privately; 55,524 bytes, SHA-256 `28dc24b6…7c2e`. Its sanitized record is on the IMP-APP-01 branch (S11). No normative acceptance is implied.
+
+**Reconciliation:**
+- The local records commit `56ed8220113eb1edbb60c01504f610bc78f1ecda` records the PUB-S10 publication event. It was not part of the merge and is preserved unchanged.
+- It is carried on the successor branch `docs/dpt-plan-011-pr42-post-merge-records`, which merges `origin/main` `fdd6c41` without content change. This entry is added on top.
+- No new receipt. The A1-core receipts are untouched.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`. Publication needs a fresh bounded authorization (PUB-S11 packet).
+
+**Blockers (unchanged):** the merge accepts no implementation and changes no gate. W-R7 BLOCKED (r12 local, Draft PR #44). U03 acceptance BLOCKED.
+
+**Next action:** Owner decision on publishing this records successor, under PUB-S11.
+
+### 2026-12-20 — DPT-PLAN-011 PR #42 post-merge records: PUB-S11 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364900f311b4a32ddfebff3efbfa1` and Draft docs PR #46 created 2026-12-20T10:04:12Z (UTC) against `main` (3 commits, 4 files, +58 / −0; no equivalent PR existed).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `7a5cf77`; Draft PR #44 (W-R7) to `be05a98`; Draft PR #45 (M6-PX) to `007478e`; new Draft docs PR #46 (PR #42 post-merge records) at `cf186b4`.
+
+Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` (PR #42 merge verified, 2026-12-19T20:56:58Z), ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit, secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused and no duplicate docs PR. Post-push: every remote head equals the authorized SHA; PRs #43–#46 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (158 / 14 / 13 / 4). CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** Docs only; changes no gate. U03 acceptance BLOCKED.
+
+**Next action:**
+1. Owner merge decision on Draft PR #46.
+2. No later commit is pushed without a new authorization.
+
+### 2026-12-22 — DPT-PLAN-011 M6-PX (PR #45): MERGED, post-merge reconciliation (records only)
+
+**Merge, verified on GitHub on 2026-12-22**
+
+| Item | Value |
+|---|---|
+| PR | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45), merged by the Human Owner (`kraveerachat`) |
+| Merged at | 2026-12-22T11:00:11Z |
+| Merge commit | `c8a51815142aecb9f893a6092bc63a3251355487` |
+| Merged head | `4b797036c827d886dd6939f7f4417558e2bcc2e5`, equal to the published head; 25 files |
+| Receipt | [[2026-12-21_221500_DPT-PLAN-011_M6PX_Planning]], `planning_review_ready`, FINAL_REVIEW_SHA `c8203ede210292036285ac433e29e1ecb2dfc6db`; unchanged. No second receipt |
+| Reviewed text on `main` | Amendment blob `9cad72ed…` and fixture blob `0de4fb23…`, as reviewed |
+
+**Effective from this merge (planning acceptance):** the exception M6-PX r9. For U03-T11 and T46 at migration prefixes 005 and 006 only, the raw `EXECUTE` of the exact routine sets S005 and S006 through the default `PUBLIC` grant is accepted, if all five conditions hold in the same run. The amendment file still prints PROPOSED; this entry and the merge are the record of its effect.
+
+**Now authorized:** the test-only integration of M6-PX into U03-T11 on IMP-APP-01 (PR #43).
+
+**Not accepted by this merge:** any implementation. The integration needs its own evidence and independent review. U03 acceptance, B-2, B-3 beyond its bound image, formal T39, T46, C-PUBLIC-H, C-PROV, W-R7 and U01 / G-IND are unchanged.
+
+**This branch:** `main` `de3e1906668012c405116e5b28c156cfe760b57b` merged at `7066787f4ca54b1a77a6ba8663e1fbcd07c58d1d` (parents `c20b5e7`, `de3e190`); all entries of both sides kept. PR #49 (DPT-PLAN-015) is recorded in its own task.
+
+**Next action:** Owner merge decision on Draft PR #46. LOCAL_ONLY; publication needs a new authorization.
+
 ## Session 2026-12-22 (LR-08 S1): localized 404 amendment
 
 State: CLOSED. Agent: Claude Code (author). Class C, standalone. Branch `plan/p30-sus1-lr08-localized-404`, starting SHA `de3e1906668012c405116e5b28c156cfe760b57b`. PR NOT CREATED, LOCAL_ONLY.
