@@ -226,7 +226,7 @@ export const fixtures: FixtureSet = {
       excerpt: "Two layers can look equally bare, and neither says that there are no notes.",
       body: [
         "Paper study A has no information about its heart, and its base list holds no notes. The first was not recorded at all. The second is a list in which no notes have been recorded, and it may be incomplete.",
-        "Catalogues often show both as one blank space, and a reader then takes the blank to mean that there are no notes. This notebook words them differently, and neither wording says that a fragrance contains no notes.",
+        "If a catalogue shows both as the same blank space, a reader may wrongly take it to mean that there are no notes. This notebook therefore words them clearly apart, and does not conclude from incomplete information that a fragrance has no notes.",
         "The same care applies to a family, a description or a picture. When something is missing, the page says what is missing and leaves it there.",
       ],
       ...mark,

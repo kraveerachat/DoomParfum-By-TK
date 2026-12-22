@@ -10,7 +10,7 @@ import { validateOverlay } from "../src/fixtures/validate-overlay.ts";
 import { buildCatalogue } from "../src/fixtures/view-model.ts";
 import { CATALOGUE_THAI_REVIEW, catalogueEn, catalogueTh } from "../src/i18n/catalogue-messages.ts";
 import { hasThai, localeOf, localize, logicalPath, textLang } from "../src/i18n/locale.ts";
-import { en, th, THAI_DRAFTS } from "../src/i18n/messages.ts";
+import { en, th } from "../src/i18n/messages.ts";
 
 test("locale paths: English keeps V1 paths, Thai lives under /th only", () => {
   assert.equal(localeOf("/"), "en");
@@ -137,9 +137,10 @@ test("V06: Thai queries stay within the 120 code point limit and match literally
 
 const sha256 = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).digest("hex");
 
-// The Owner reviewed these 52 strings on 2026-12-22: 33 as drafted, 19 with a replacement. Editing one
+// The Owner reviewed these 52 strings on 2026-12-22: 33 as drafted, 19 with a replacement (generalNote
+// changed once more the same day, to use the V1.1 word for "layer"). Editing one
 // changes the digest: return the mark to "draft", get the Owner's review, then update both.
-const REVIEWED_CATALOGUE_SHA256 = "3331f6ed2dcbcf856a37fe0548b44a18ffcd3873c29d497dc81b23d49e81b41c";
+const REVIEWED_CATALOGUE_SHA256 = "485504014dc6c0ef1a9d43484e8ee044bcea34069565230c3d2057b0d4f5ad87";
 test("V12-A16: the V1.2 text is complete in both languages, Thai is Thai, and it is exactly the reviewed wording", () => {
   assert.deepEqual(Object.keys(catalogueTh), Object.keys(catalogueEn));
   for (const [key, text] of Object.entries(catalogueTh)) {
@@ -154,15 +155,17 @@ test("V12-A16: the V1.2 text is complete in both languages, Thai is Thai, and it
 
 // The Owner approved the V1.1 Thai text on 2026-11-28 (IMP-WEB-02 S6, 192 entries, digest 5638f83b...).
 // IMP-WEB-03 removed 32 of its strings that no page uses (C6) and reworded the entries named here (C5) on
-// the meaning the Owner approved on 2026-12-22. Those stay drafts until the Owner has read the Thai
-// wording. The digest pins all other entries, which are unchanged. Editing one needs the Owner's review.
+// 2026-12-22, when the Owner approved their exact Thai wording. One digest pins the unchanged entries and
+// one the reworded entries. Editing one needs the Owner's review.
 const APPROVED_THAI_SHA256 = "843d04938409e75aafa91d6c077bd6654bc9902b0842e07dd13642830b7df534";
-const DRAFTS = ["home.folioBase", "about.demo4", "mock-perfume-001.description", "mock-article-002.title", "mock-article-002.excerpt", "mock-article-002.body"];
-test("V02/4.3: the Thai text is exactly the Owner-approved wording, and only the C5 texts are drafts", () => {
+const C5_THAI_SHA256 = "0d8ad0fb1c6c2629632457e80ce4aa106df82e244c88c5d10c01ecebe6039a41";
+const C5 = ["home.folioBase", "about.demo4", "mock-perfume-001.description", "mock-article-002.title", "mock-article-002.excerpt", "mock-article-002.body"];
+test("V02/4.3: the Thai text is exactly the Owner-approved wording, and nothing is a draft", () => {
   const approved: [string, string][] = [];
-  const drafts: string[] = [...THAI_DRAFTS];
+  const c5: [string, string][] = [];
+  const keep = (path: string, v: string) => void (C5.includes(path) ? c5 : approved).push([path, v]);
   const walk = (v: unknown, path: string): void => {
-    if (typeof v === "string") return void (drafts.includes(path) || approved.push([path, v]));
+    if (typeof v === "string") return keep(path, v);
     for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, path ? `${path}.${k}` : k);
   };
   walk(th, "");
@@ -170,15 +173,15 @@ test("V02/4.3: the Thai text is exactly the Owner-approved wording, and only the
   for (const group of [thaiOverlay.families, thaiOverlay.notes, thaiOverlay.perfumes, thaiOverlay.articles]) {
     for (const [id, entry] of Object.entries(group as Loose)) {
       for (const [name, field] of Object.entries(entry as Record<string, Loose>)) {
-        if (field.review === "draft") drafts.push(`${id}.${name}`);
-        else {
-          assert.match(field.reviewRecord, /^Owner approval 2026-11-28, IMP-WEB-02 S6/);
-          approved.push([`${id}.${name}`, JSON.stringify(field.th)]);
-        }
+        const path = `${id}.${name}`;
+        assert.equal(field.review, "reviewed", path);
+        assert.match(field.reviewRecord, C5.includes(path) ? /^Owner approval 2026-12-22, IMP-WEB-03 S4/ : /^Owner approval 2026-11-28, IMP-WEB-02 S6/);
+        keep(path, JSON.stringify(field.th));
       }
     }
   }
-  assert.deepEqual(drafts, DRAFTS);
+  assert.deepEqual(c5.map(([path]) => path), C5);
+  assert.equal(sha256(c5), C5_THAI_SHA256);
   assert.equal(sha256(approved), APPROVED_THAI_SHA256);
 });
 

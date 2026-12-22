@@ -3,7 +3,8 @@
  * check. Plain strings only, so the active dictionary can be handed to client components. The Owner
  * reviewed and approved the V1.1 Thai strings word for word on 2026-11-28 (IMP-WEB-02 S6 translation
  * review); a changed string needs the Owner's review again. IMP-WEB-03 removed the strings no page uses
- * any more (C6) and changed the two in THAI_DRAFTS (C5). Fictional proper names are never translated.
+ * any more (C6) and reworded home.folioBase and about.demo4 (C5), which the Owner approved word for word
+ * on 2026-12-22. Fictional proper names are never translated.
  */
 import { catalogueEn, catalogueTh, type CatalogueMessages } from "./catalogue-messages.ts";
 import type { Locale } from "./locale.ts";
@@ -171,9 +172,6 @@ export const en = {
   },
 };
 
-/** Reworded for C5 on the meaning the Owner approved on 2026-12-22; the exact Thai wording awaits review. */
-export const THAI_DRAFTS = ["home.folioBase", "about.demo4"] as const;
-
 export type Messages = typeof en;
 
 type Shape<T> = { readonly [K in keyof T]: T[K] extends string ? string : Shape<T[K]> };
@@ -245,7 +243,7 @@ export const th: Shape<Messages> = {
     folioIntro: "ภาพเหล่านี้ใช้ประกอบคำอธิบายเท่านั้น ทุกภาพมีจำนวนเส้นเท่ากัน เพราะแต่ละระดับระบุเพียงชื่อโน้ต ไม่ใช่ปริมาณ",
     folioTop: "โน้ตที่บันทึกไว้เป็นลำดับแรก ในฉบับจำลองนี้หมายถึงลำดับการอ่านเท่านั้น เหมือนบรรทัดแรกของหน้ากระดาษ",
     folioHeart: "โน้ตที่บันทึกไว้ในระดับกลาง บางแบบศึกษาระบุไว้สองชื่อ ขณะที่บางแบบศึกษาไม่ได้ระบุข้อมูลในระดับนี้",
-    folioBase: "โน้ตที่บันทึกไว้เป็นลำดับสุดท้าย ในฉบับจำลองนี้ หากรายการเบสโน้ตว่าง หมายความว่ายังไม่มีการบันทึกโน้ต ไม่ได้หมายความว่าไม่มีเบสโน้ต",
+    folioBase: "โน้ตในระดับสุดท้ายของพีระมิดกลิ่น ในฉบับจำลองนี้ หากรายการเบสโน้ตว่าง แสดงว่ายังไม่มีการบันทึกโน้ตในรายการนั้น ไม่ได้หมายความว่าไม่มีเบสโน้ต",
     folioDrawing: "ภาพประกอบ: {layer}",
     journal: "จากสมุดบันทึกกลิ่น",
     journalIntro: "บทความตัวอย่างที่เขียนขึ้นสำหรับฉบับจำลองนี้",
@@ -326,7 +324,7 @@ export const th: Shape<Messages> = {
     demonstrates: "สิ่งที่ฉบับจำลองนี้แสดง",
     demo2: "การอ่านรายชื่อโน้ตตามโครงสร้างท็อปโน้ต ฮาร์ตโน้ต และเบสโน้ต โดยแยกโน้ตทั่วไปและแอคคอร์ดออกจากกัน",
     demo3: "การเลือกดูแบบศึกษาทุกรายการที่ระบุโน้ตนั้น",
-    demo4: "การแยกข้อมูลที่ไม่ได้บันทึก ออกจากรายการที่ยังไม่มีการบันทึกโน้ต",
+    demo4: "การแยกกรณีที่ไม่ได้บันทึกข้อมูลออกจากกรณีที่มีรายการแต่ยังไม่มีโน้ตบันทึกไว้",
     scope: "สิ่งที่ยังต้องพัฒนาในอนาคต",
     scopeText1:
       "ฉบับจำลองนี้ไม่ได้เชื่อมต่อกับแคตตาล็อกจริง บัญชีผู้ใช้ หรือร้านค้า ระบบจับคู่กลิ่น แคตตาล็อกส่วนตัว สิทธิ์ในการใช้แหล่งข้อมูลภายนอก ความปลอดภัยของบัญชี ตะกร้า และคอลเลกชัน ล้วนเป็นงานแยกส่วนที่ต้องได้รับการอนุมัติแยกกัน ฉบับจำลองนี้ไม่ถือเป็นการอนุมัติงานใดในส่วนเหล่านั้น",
