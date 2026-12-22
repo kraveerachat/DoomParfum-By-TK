@@ -33,7 +33,14 @@ A documentation-only planning package is ready for Owner review. No decision was
 
 ## Checks
 
-@@CHECKS@@
+| Check | Result |
+|---|---|
+| Claim IDs in the register | 001 to 046, each present |
+| Unit prerequisites | 22, equal to the merged map |
+| Template wordings in the brief | 3 of 3 identical to the frozen packet; packet hash matches |
+| Vault links in the new files | 0 broken |
+| `python database/validate_docs.py` | Exit 1 with 33 diagnostics, all inherited: 31 older unresolved links in the three appended logs and 2 stale test-source entries. None names a DPT-PLAN-015 file |
+| `git diff --check`; privacy and secret scan | Clean; 0 hits |
 
 NOT RUN: independent review. No fresh check of licence pages or sources, because external access was not authorized.
 
@@ -41,4 +48,4 @@ NOT RUN: independent review. No fresh check of licence pages or sources, because
 
 - USED: Bash, `git`, `gh` (read only), `database/validate_docs.py`.
 - REQUESTED_BUT_NOT_USED: NONE. INSTALLED_OR_CHANGED: NONE. UI tools: not applicable.
-- OBSIDIAN_UPDATED: YES. GIT_WRITE: one local commit.
+- OBSIDIAN_UPDATED: YES. GIT_WRITE: local commits only.

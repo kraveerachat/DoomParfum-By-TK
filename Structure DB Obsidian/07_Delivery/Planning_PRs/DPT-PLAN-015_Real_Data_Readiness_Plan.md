@@ -54,7 +54,7 @@ The register now stands at 12 rows accepted as design and 3 unanswered (DATA-01,
 | #43 IMP-APP-01 U03 | Draft | `84513e7e` | 183 | Backlog, Agent_Run_Log, Change_Log | #45, W-R7, deferred reviews |
 | #44 W-R7 correction | Draft | `87be1cc5` | 20 | Agent_Run_Log, Change_Log | Its own acceptance (W-R7 is BLOCKED) |
 | #45 M6 prefix exception | Ready for review | `8a4aa0f7` | 25 | Backlog, Agent_Run_Log, Change_Log | Independent of #43 and #44 |
-| #46 | Draft | `cf186b4c` | 4 | Agent_Run_Log, Change_Log | Record only |
+| #46 post-merge records for #42 | Draft | `cf186b4c` | 4 | Agent_Run_Log, Change_Log | Record only |
 
 Suggested order: #45, #44, #43; #46 at any point. Each conflict is resolved by keeping both sets of entries, using a merge of `main` into the branch and no history rewrite. That changes the PR head, so evidence bound to the old head must be restated. Each update needs the Owner's publication approval. #8 stays open and deferred.
 

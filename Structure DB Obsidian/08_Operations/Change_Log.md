@@ -988,3 +988,7 @@ Published `3056e0d` as Draft [#47](https://github.com/kraveerachat/DoomParfum-By
 ## 2026-12-22 — DPT-PLAN-014 S3: r3 reconciliation and planning closeout
 
 Docs only, local. The authorized push of `32d79a6` was not performed: the Owner's search-transport consistency gate failed (R-V12-13 and V12-A14 still stated unqualified method refusal; §21 had no rollback for the change). r3 `7e6fa9b` reconciles them and records the Owner's direction in §14. Closeout: S2 and S3 reports and summaries, and the task's one receipt [[2026-12-22_030912_DPT-PLAN-014_Mock_Catalogue_V1_2_Planning]]. Earlier records are not edited.
+
+## 2026-12-22 — DPT-PLAN-015 S1: real-data readiness planning
+
+Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers the source and rights state of the five candidate records, and prepares DATA-01, DATA-04 and SEQ-01, which stay unanswered. No claim accepted, no right granted. [[DPT-PLAN-015_Real_Data_Readiness]]

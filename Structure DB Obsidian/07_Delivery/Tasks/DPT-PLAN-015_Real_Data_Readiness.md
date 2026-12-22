@@ -53,7 +53,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap. All writte
 
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
-| [[2026-12-22_DPT-PLAN-015_S1_Report]] | S1 | `023ad3b37cd08c98c94c42e2ed89ddfd826e20afc620a77c7d79ca98b7b7b42f` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S1_Report]] | S1 | `4d0cdc4ec8e59b2b7bead5099bee12ab4915a2b2a95ace885dcdf5140d930bfb` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S1_Summary]] | S1 | `d869a4ef98fde25240a4deef52328610cc9bb112ad3adae8d809d50561ee62f7` | PUBLIC_SAFE |
 
 ## Handoff
