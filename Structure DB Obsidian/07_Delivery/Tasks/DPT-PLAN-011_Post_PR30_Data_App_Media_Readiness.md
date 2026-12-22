@@ -1150,3 +1150,22 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 1. Human Owner review and merge of #45 at `8a4aa0f` (the Owner only).
 2. After a verified merge: the post-merge record, then the T11/T46 integration on #43.
 3. No later commit is pushed without a new authorization.
+
+### M6-PX: local reconciliation with `main` after PR #47 (2026-12-22)
+
+**Authority:** the Owner's instruction of 2026-12-22, Workstream C. Local work only; no push and no merge.
+
+**Why:** `main` moved from `fdd6c41` to `fd8404e` (PR #47). PR #45 then conflicted in three append-only logs: Backlog, Agent_Run_Log and Change_Log. No other file conflicted.
+
+**What was done:** a merge of `main` `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1` into this branch at `42aedd8`, as merge commit `c2ce52d8219f8c85d16e9de833ffbe304bd411cc`. In each log both sides are pure additions to the same base text. Both are kept whole: this branch's entries first, then those of `main`. No history was rewritten.
+
+**Preserved, verified:**
+- the reviewed documents have the same blobs at `c8203ed`, `8a4aa0f` and `c2ce52d`: `9cad72ed986a327661032d6d662c40143a86fda8` (normative) and `0de4fb2301426cbfd4d9ad0ecc4c996bb8fc2d95` (fixture);
+- the planning receipt has the same blob at `8a4aa0f` and `c2ce52d`: `a0e43fea7c9040994938e0f8788964deef9f12c7`;
+- FINAL_REVIEW_SHA `c8203ede210292036285ac433e29e1ecb2dfc6db`, the published head `8a4aa0f` and the earlier publication records are ancestors of `c2ce52d`.
+
+**Checks:** against `main`, 25 files, insertions only, all in the documentation vault; `git diff --check` clean; a merge into `main` has no conflict. `validate_docs.py` exits 1 with 57 diagnostics, the number the receipt records for this branch, all inherited.
+
+**What changes for the merge:** the receipt names base `fdd6c41`, and the earlier Owner merge target was `8a4aa0f`. Both stay true for their date. If this checkpoint is published, the new target is the published head, and the PR description must name it. The accepted review still covers the same bytes, so no new review of the r9 content is needed. The Owner decides on the merge.
+
+**Not done:** no M6-PX implementation, no specialized security verification, no change to #43, #44 or #46. LOCAL_ONLY.
