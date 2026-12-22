@@ -1079,6 +1079,22 @@ Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers t
 
 Documentation only, local. Plan revision 2 updates the PR states and next steps, records the Owner's proposed directions as non-answers, and adds [[DPT-PLAN-015_Field_Review_Batch_Outline]] for the 46 claims. No claim accepted, no right granted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S3_Report]]
 
+## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication (records only)
+
+Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
+
+## 2026-12-20 — DPT-PLAN-011 PR #42 post-merge reconciliation (S11)
+
+Records only, local. PR #42 MERGED on 2026-12-19T20:56:58Z at `fdd6c41` (head `e4d2d90`; S10 review: ACCEPT for the records). The unpublished `56ed822` (the PUB-S10 event) is preserved on the successor branch `docs/dpt-plan-011-pr42-post-merge-records`, with `origin/main` merged. No gate changed.
+
+## 2026-12-20 — DPT-PLAN-011: PUB-S11 publication of the PR #42 post-merge records (records only)
+
+New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364900f311b4a32ddfebff3efbfa1` and Draft docs PR #46 created 2026-12-20T10:04:12Z (UTC) against `main` (3 commits, 4 files, +58 / −0; no equivalent PR existed). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. Docs only; changes no gate. U03 acceptance BLOCKED.
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX: PR #45 merged; post-merge record (local)
+
+- PR #45 merged 2026-12-22T11:00:11Z as `c8a5181`. M6-PX r9 is effective as a planning amendment. The test integration on IMP-APP-01 is authorized; no implementation gate is accepted. `main` `de3e190` merged into this branch.
+
 ## 2026-12-22 — DPT-OPS-005: validator and binary files (proposal)
 
 Documentation only, local. Explains why `validate_docs.py` stops at images and fonts and proposes a small, tested change. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
