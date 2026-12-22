@@ -680,3 +680,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
   - #48 on hold; its history is not rewritten;
   - a bounded 404 prototype on synthetic data, if the workflow permits it. Done as IMP-WEB-04; LR-08-B is BLOCKED.
 - **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S5]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of #48 and #50, retrieval R1
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - P1: publish #48 with its history as it is, and #50, by normal pushes at exact heads. Used; ended;
+  - R1: one bounded retrieval of six named files, kept private, without import. Done.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S6]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.

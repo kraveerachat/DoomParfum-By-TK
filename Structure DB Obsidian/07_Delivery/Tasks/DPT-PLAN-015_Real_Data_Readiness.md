@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 follow-up published as Draft #50 (`d389172`). S5 documents ready for Owner decisions, local only.
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 and S5 published as Draft #50 (`bf6a394`). S6 ready for Owner decisions, local only.
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -52,6 +52,7 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | S3 | Planning closeout | CLOSED | Plan revision 2, outline, Owner directions | `c6c12eb24983c65bb48598703e8621297ae7ab8d` | [[2026-12-22_DPT-PLAN-015_S3_Report]] |
 | S4 | Record the merge; prepare the live catalogue | CLOSED | Ready for Owner review; LOCAL_ONLY | `c5e12c10a0b08f2b832ba7c9f3893fda2f2b162a`; records on top | [[2026-12-22_DPT-PLAN-015_S4_Report]] |
 | S5 | Publication; evidence recovery; review readiness; live matrix | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `ba032e0cee4bb46225694fcfe41820889f8a0961`; records on top | [[2026-12-22_DPT-PLAN-015_S5_Report]] |
+| S6 | Publication event; retrieval R1; review packages; unit proposals | CLOSED | Ready for Owner decisions; LOCAL_ONLY | `1e0879ad0c5b0315f0e91ae82d80d7290b676a9a`; records on top | [[2026-12-22_DPT-PLAN-015_S6_Report]] |
 
 ## Reports
 
@@ -68,6 +69,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S5_Report]] | S5 | `ffda6d200819dd467b65669def87a132f08b74d8e7670b1d8e729992c1eed314` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S5_Next_Session_Handoff]] | S5 | `4aa40032a26267e543b3d37100a34d667b5ed9067dbbaddad21751c60131fa74` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S5_Summary]] | S5 | `56476f0639f8b891126d86586665d72f64cfeef2967031e0f8e46d7966afe9fe` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S6_Report]] | S6 | `881dc979677f31b4c9688bd1a79c12007bdb1813b073eeac578897a3754ba031` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S6_Next_Session_Handoff]] | S6 | `925f5d02f1018b033a0c9679f125ac65f5612d96e663b332653362356c83ed5a` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-015_S6_Summary]] | S6 | `636dea899e966bcb4178ffdece42a9d82c35ac5d65352db4a16e1bf9cd520234` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -116,3 +120,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `d3891724ac
 - **Decisions:** none taken here. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S5]].
 - **Security and privacy:** no source value beyond record keys and house name, no private location, no personal data.
 - **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S5_Next_Session_Handoff]].
+
+### Session S6: live data foundation
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-22. Starting SHA `bf6a394ce782cf0826dac2bbf073e900b79cd5c1`.
+
+- **Publication event:** #50 moved from `d389172` to `bf6a394` and #48 from `e0e5c51` to `c68b5b9`, by one Owner authorization, now ended. Both stay Drafts. This supersedes "LOCAL_ONLY" for S5.
+- **Plan and scope:** the Owner's instruction of 2026-12-22 (live data foundation and V1.2 finalization), parts 1 to 12. Documentation here; the 404 amendment and the V1.2 handoff are on their own branches.
+- **Work, findings, corrections, tools:** [[2026-12-22_DPT-PLAN-015_S6_Report]].
+- **Checks on the records:** `git diff --check` clean; documentation validator 52 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Decisions by the Owner:** P1 (publish #48 as it is) and R1 (one retrieval of six files). Both done. Open: [[DPT-PLAN-015_Owner_Decision_Packet_S6]].
+- **Security and privacy:** the retrieved files are held privately. No source value beyond record keys and house name, no private location, no personal data.
+- **Next action:** Owner decisions. Continuation: [[2026-12-22_DPT-PLAN-015_S6_Next_Session_Handoff]].

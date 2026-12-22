@@ -1430,3 +1430,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | DPT-PLAN-015 / S5 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `d389172` | #43, #44 updated; #48 on hold; IMP-WEB-04 local | six new planning documents and this task's records | Remote heads verified; validator 52 inherited, 0 new; scans 0 | Ready for Owner decisions; LOCAL_ONLY | content `ba032e0cee4bb46225694fcfe41820889f8a0961` |
+
+## 2026-12-22 — DPT-PLAN-015 S6 (live data foundation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-015 / S6 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `bf6a394` | #48 Draft at `c68b5b9` | five new planning documents, decision packet and this task's records | Remote heads read back; six file hashes equal to the pinned ones; validator 0 new | Ready for Owner decisions; LOCAL_ONLY | content `1e0879ad0c5b0315f0e91ae82d80d7290b676a9a` |

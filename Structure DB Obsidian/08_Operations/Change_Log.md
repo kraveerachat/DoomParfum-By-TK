@@ -1086,3 +1086,7 @@ Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the 
 ## 2026-12-22 — DPT-PLAN-015 S5: publication, evidence and readiness
 
 Records the bounded publication of #43, #44, #46 and #50 and the hold on #48. Adds the retrieval evidence report, the 46-claim register, the U01 and U02 review handoff, the mock-to-live matrix, the data and media inventory and a new decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S5_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S6: live data foundation
+
+Records the bounded publication of #48 and #50 and the one approved retrieval of six source files. Adds the U01 planning review package, the packet for the first real record, task proposals for U04 to U07, dependencies for U08 to U12 and a new decision packet. Corrects what an accepted U01 claim means. No claim accepted, no right granted. [[2026-12-22_DPT-PLAN-015_S6_Report]]
