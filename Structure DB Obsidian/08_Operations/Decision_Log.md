@@ -825,3 +825,12 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication:** one non-forced update of #50 and #54 and one new Draft PR (#55) for DPT-PLAN-016, at exact commits. Used and ended. Successor commits are not covered.
 - **Instruction:** hand over four texts for review; prepare the start of the building of U07-A without building.
 - **Not decided:** the reviewers, the merge of #50, #54 and #55, policy r3, A1, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: directions for plan r3 and sprint rules r5
+
+- **Preview notice:** "Local preview — no real fragrance data" and "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง", on the pages without mock data only.
+- **LT-17** is left out of that preview until paging exists. The 44 approved text pairs are unchanged.
+- **Ports:** the V1.2 demo keeps 3000; the preview gets 3100. The branch for building follows the workflow.
+- **Sprint rules:** the two wording corrections of r4 are agreed in principle. The rules are not in force before review and merge.
+- **For planning only.** Building, publication and merge are not allowed by this.
+- **Not decided:** publication of the new commits, the second checks, the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.

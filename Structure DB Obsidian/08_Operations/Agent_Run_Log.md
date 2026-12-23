@@ -1664,3 +1664,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-015 / S20 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `03ebac3`; [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft | N/A | Handoff set, status, report, summary, logs | Publication read back; validator 57/56, none from new text | Reviews PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-PLAN-015 S21: one matrix for U01 to U13
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-015 / S21 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `03ebac3` | N/A | Status page, handoff set, status, backlog, decision log, report, summary, logs | Hashes of policy r3, A1 and package checked; validator 57/56, none from new text | Reviews PENDING; LOCAL_ONLY | This commit |

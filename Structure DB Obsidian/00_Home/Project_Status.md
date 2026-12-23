@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Two reviews answered: plan r3 and sprint rules r5
+
+Supersedes "Waiting for reviewers" and "Next" in the entry below. The published heads there are still right.
+
+- **Reviewed by ChatGPT, documents only:** the plan for the pages without mock data (r2) and the rules for sprints (r4), both READY WITH CHANGES. All seven findings are answered in plan r3 and rules r5. **A short second check is open;** nothing is accepted yet.
+- **LOCAL_ONLY:** plan r3, rules r5 and the new records of #50, #54 and #55. `main` is still `902cf08`, both rule files are unchanged, no website code changed.
+- **Dependencies of U01 to U13 in one table:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 4.
+- **Still without a reviewer:** policy r3 and amendment A1; U01 r14, hand-over not allowed; U03. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication, second checks, receipts, the Owner's merges of #55 and #54, then building the local preview U07-A.
+
 ## 2026-12-23 — Four texts published and waiting for reviewers
 
 Supersedes "LOCAL_ONLY" and "Next" in the entry below.

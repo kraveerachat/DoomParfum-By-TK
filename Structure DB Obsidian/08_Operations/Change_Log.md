@@ -1262,3 +1262,7 @@ Records the merge of #51, P16-1 to P16-4 and W-1 to W-3, and brings the overview
 ## 2026-12-23 — DPT-PLAN-015 S20: publication, four reviews
 
 Records the publication of #50, #54 and #55 and lists four open reviews. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S20_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S21: one matrix for U01 to U13
+
+Replaces the unit table in the status page by one dependency matrix; records two answered reviews. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S21_Report]]

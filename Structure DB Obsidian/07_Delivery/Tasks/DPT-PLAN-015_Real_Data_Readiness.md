@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S19 published as Draft #50 (`03ebac3`); S20 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S19 published as Draft #50 (`03ebac3`); S20 and S21 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -92,6 +92,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-23_DPT-PLAN-015_S19_Summary]] | S19 | `95594fed8f1330fbaf18ce0ea7fcd27e9ae1fbe4c9a38950453b0b96dca1a5ad` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S20_Report]] | S20 | `b35a9c3e4877df9e2d4b5015eb601e79a14e77930dbff045624b1ca833d09cab` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S20_Summary]] | S20 | `4a7c163d5cfa6dad7546e1b25d4837b12ebc651f5955604d289c2434855e2aae` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S21_Report]] | S21 | `1ce9da409159cebee908a5f399504b594486e7902fb49b4af1266d6b083867f2` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S21_Summary]] | S21 | `20135c62dc4db94b096e5d0c7e0bd299318a83eb25eb3b2e14bdde924d27180c` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -394,3 +396,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `0
 - **Not run:** independent reviews; unit, browser and database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S20 is LOCAL_ONLY.
 - **Next action:** the Owner names reviewers.
+
+### Session S21: one dependency matrix, two reviews answered
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `0b9c9f86a6ceec3ed59cd5fe4b86fc0a181a83ce`. Full record: [[2026-12-23_DPT-PLAN-015_S21_Report]]; summary: [[2026-12-23_DPT-PLAN-015_S21_Summary]].
+
+- **Work:** `04d6de8b6b7238eb3315c2ffc1ead6c9bf844745`: matrix for U01 to U13 in the status page; handoff set. Policy r3, A1, their package and message are not edited.
+- **Decisions (Human Owner):** directions for DPT-PLAN-016 r3 and the sprint rules r5; entry in [[Decision_Log]]. None about data.
+- **Checks:** documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews of policy r3, A1, U01, U03; unit, browser and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S21 is LOCAL_ONLY.
+- **Next action:** publication if the Owner allows it; a fresh reviewer for policy r3 and A1.
