@@ -52,6 +52,7 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `0fe6cf160fc475c1d4acf4d56d6542
 - **Checks:** 44 of 44 texts equal the Owner table; documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
 - **Not run:** all acceptance criteria; independent review.
 - **Next action:** Draft PR if the Owner allows it; planning review; receipt.
+- **Correction to the S2 report, section 4:** the SHA-256 given there for the V1.2 receipt (`e77c5f63…`) belongs to the Windows working copy with other line ends. The file in Git has `ff3c8a21b8b52e0f63a4c149151c49e44528a9fcb7049be9c87345e3707f0d80`, the same on `main`, at the merge of #48 and here. The receipt is unchanged; the report is not edited.
 
 ## Reports
 
