@@ -15,7 +15,7 @@ For the Human Owner. State on 2026-12-23, `main` `12f829a4e07907031d65060aceaef2
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. An external review of 2026-12-23 read V1.2, the 404 amendment and the identity policy; its findings are answered in local revisions. The next steps are answers by the Owner (section 8) and the reviews that are still missing.
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. An external review of 2026-12-23 read V1.2, the 404 amendment and the identity policy; its findings are answered and published. The Owner answered most open questions on 2026-12-23. The next steps are the reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -32,7 +32,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | Topic | What is ready | What is missing | Who acts |
 |---|---|---|---|
 | **U01**, reviewing claims | Contract r14 and a complete private package for the planning reviewer, claim register and batch outline | Planning review, security review, Q-F, G-IND, BatchA | Reviewers, then the Owner |
-| **U02**, identity and edition | Policy r3, which answers four findings, and a new review handoff | A check of r3; the Owner's choice ED1 for products without a stated edition; a second named person | Reviewer and Owner |
+| **U02**, identity and edition | Policy r3, which answers four findings, and a new review handoff | A check of r3 by a fresh reviewer; the separate review of amendment A1 to DATA-02 ([[DPT-PLAN-015_DATA-02_Amendment_No_Stated_Edition]]); a second named person | Reviewer and Owner |
 | **Retrieval data** | Real retrieval time, file hash and dataset revision for all five pilot records | Nothing for the pilot. The same two files also hold all 1,479 perfumes and 160 houses | – |
 | **Enough evidence?** | For identity: U02 policy, sections 2 and 7 | For claims in general: how many sources are enough, and what to do when good sources disagree (question G3 of the U01 planning review) | U01 reviewer |
 | **Right to store** | The question is prepared field by field | NOT GRANTED for any field | Owner, before U04 |
@@ -94,7 +94,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 |---|---|---|
 | B1 | U01 contract r14: planning review, then security review with Q-F and G-IND | Two reviewers, Owner |
 | B2 | BatchA with DATA-01, DATA-04 and SEQ-01; a named claim reviewer; seven accepted claims | Owner, claim reviewer |
-| B3 | U02 policy reviewed and accepted; ED1 answered, and DATA-02 amended if option B is chosen; `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
+| B3 | U02 policy reviewed and accepted; amendment A1 to DATA-02 reviewed, accepted and merged (ED1 = B); `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
 | B4 | One look by a person at the maker's page of the perfume, with address and time | Owner or a named person |
 | B5 | U03: successor review for B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV and W-R7 | Security reviewer, Owner |
 | B6 | Permission to store the needed fields; U04 built and reviewed | Owner, agent, reviewer |
@@ -106,7 +106,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | B7 | U05 and U06 built and reviewed | Agent, reviewers |
 | B8 | V1.2 (#48) reviewed and merged, as the base of the live pages | Functional reviewer, Owner |
 | B9 | L1 and amendment r4 (#51) checked and merged | Planning reviewer, Owner |
-| B10 | The 44 texts; permission to show; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
+| B10 | Permission to show; the 44 texts are approved since 2026-12-23; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
 
 **Can wait:** images, matching, collection, deployment outside this computer, a Thai display font, showing the concentration and the notes of the first perfume, the other 39 claims, the validator follow-ups F1 to F3, more mock pages.
 
@@ -115,31 +115,41 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 The first record is `afnan-9-am` with its house: **name, brand and source credit.** Seven claims: 001 to 004, 006, 027 and 028. Claim 006, the concentration, is needed to decide the identity, even if the page does not show it. **This corrects "six claims" in earlier pages.** Notes, year and image are shown as missing.
 
 ```text
-now, side by side     U01 planning review · check of U02 r3, ED1 · U03 successor review
-                      V1.2 second reading · check of 404 r4 · texts · one look at the maker's page
+now, side by side     U01 planning review · check of U02 r3 and of A1 · U03 successor review
+                      V1.2 second reading · check of 404 r4 · one look at the maker's page
 then                  U01 security review ► Q-F ► BatchA ► seven claims ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
 ```
 
 1. **Ask for the open reviews at the same time.** They do not wait for each other. Each reviewer needs a fresh session, and must not have written the document.
 2. **Look at the maker's page once.** A person has to do it; automation may not.
-3. **Approve the texts now.** They need no data.
+3. **The texts are approved.** They wait for U07.
 4. **Review seven claims first,** and keep all 46 in the batch.
 
 The long steps are the U01 security review and the U03 review. No date is given, because both wait for people. How the catalogue grows afterwards: [[DPT-PLAN-015_Catalogue_Expansion_Plan]].
 
-## 8. Open Owner decisions
+## 8. Owner decisions
+
+**Answered on 2026-12-23**
+
+| No. | Answer | What it does not do |
+|---|---|---|
+| **ACC48** | Option B: a second reading of six files and three tests first | V1.2 is not accepted; no receipt yet |
+| **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
+| **L1** | Review of revision 4 commissioned. Option R stays the preferred direction | No final approval of the contract text |
+| **ED1** | Option B: prepare an amendment to DATA-02 with its own review | DATA-02 stays in force. No identity is accepted |
+| **U02-R** | Only a fresh reviewer who is not an author | No reviewer is named yet |
+| **P2** | Stays open until an eligible person is named | Every identity stays OPEN |
+| **TXT-1** | All 44 texts approved as recommended, LT-13 with sentence (a) | Wording only. No live version, no change in V1.2 |
+| **U2** | Prepare the planning review of U01 r14 for ChatGPT | **No hand-over of private files** without a separate permission |
+
+**Still open**
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **ACC48** | V1.2: is the external review enough, or a short second reading first? | A short second reading of six files and three tests, then the merge | `2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading.md` on the branch of #48 |
-| **WEB-01** | Order of the spoken link name on a list card (LOW) | Defer to U07 | The same document |
-| **L1** | Localized 404. Option R stays the direction; r4 answers the three findings | Commission the short check of r4, then decide | `2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review.md` on the branch of #51 |
-| **ED1** | Products whose house states no edition: keep DATA-02, amend it, or defer? | Option B, an amendment with its own review. Until then DATA-02 applies | [[DPT-PLAN-015_U02_Task_Proposal]], section 8 |
-| **U02-R** | Who checks policy r3? And is a reader without a fresh session enough? | A fresh session | [[DPT-PLAN-015_U02_Planning_Review_Handoff]] |
-| **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy, section 7 |
-| **TXT-1** | The 44 texts, with LT-13 | One answer for all, as recommended | [[DPT-PLAN-015_Live_Text_Owner_Table]] |
-| **U2** | Who does the planning review of U01 r14, and may the private files go to an outside service? | A model of another family; the Owner hands the files over | [[DPT-PLAN-015_U01_Planning_Review_Handoff]] |
+| **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_Review_Handoff_Set]] |
+| **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
+| **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, later. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 

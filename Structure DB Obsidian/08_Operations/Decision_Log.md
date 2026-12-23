@@ -762,3 +762,16 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Owner instruction:** record the review unchanged, answer its findings on the existing branches, prepare the open decisions. Local work only.
 - **Kept by the instruction:** DATA-02 stays until an amendment is approved; option R stays the direction for the 404 page; the approved V1.2 frontend and texts stay.
 - **Not decided:** ACC48, WEB-01, L1, ED1, the second person for identities, LT-13 (a) and the other texts, the hand-over of U01 r14, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: publication and eight decisions
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended. Successor commits are not covered.
+- **ACC48: option B.** A focused second reading of six files and three test files before V1.2 is accepted.
+- **WEB-01: deferred to U07.** The finding stays open.
+- **L1: review of revision 4 commissioned.** Option R stays the preferred direction, not a final approval of the contract text.
+- **ED1: option B.** A separately reviewed amendment to DATA-02 is prepared for products whose maker states no edition. No identity is approved automatically.
+- **U02-R:** an eligible, fresh reviewer who is not an author is required.
+- **P2:** the second reviewer stays unassigned until an eligible person is named.
+- **TXT-1: all 44 live texts approved as recommended,** LT-13 with sentence (a). English and Thai keep the same meaning. The approved V1.2 texts stay.
+- **U2:** the planning review of U01 r14 by ChatGPT is prepared. Private files are not transferred without a separate, explicit authorization.
+- **Not authorized:** live implementation, real data, promotion of claims, closing of a security gate, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.

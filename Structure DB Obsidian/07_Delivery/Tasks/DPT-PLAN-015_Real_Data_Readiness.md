@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S11 published as Draft #50 (`36d4a83`); S12 and S13 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S13 published as Draft #50 (`8d42f30`); S14 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -273,3 +273,28 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `09b771abe8
 - **Not run:** any independent check of r3, database, unit or browser tests (no code changed). **Tools:** Git, GitHub CLI (reading), Python.
 - **Unchanged:** DATA-02; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; 0 of 44 texts approved; V1.2 texts; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states; #8, #43, #44. LOCAL_ONLY.
 - **Next action:** the Owner's answers in [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+
+### Session S14: publication, Owner decisions, amendment A1 to DATA-02
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `8d42f307c2494be27559f5c48e88625d91b0dd3f`. This entry is the full record.
+
+- **Publication event:** one Owner authorization for three exact heads, used and ended. One atomic, non-forced push. Read back from GitHub at 2026-12-23T06:56:08Z: all OPEN, Draft, no conflict with `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`, no auto-merge, not merged. Descriptions equal the prepared texts; 32 of 32 links open. This supersedes "LOCAL_ONLY" for S12 and S13, for S11 of IMP-WEB-03 and for S5 of LR-08.
+
+| PR | From | To |
+|---|---|---|
+| #48 | `1a33491974f0821e9656aa677b57fcd287aeaa59` | `a5a950f5f5af704d8dff345e27c5436b0609142b`, code still `1f54af8` |
+| #50 | `36d4a83d99e80bb3605d1baf9b702d500299be94` | `8d42f307c2494be27559f5c48e88625d91b0dd3f` |
+| #51 | `f6ca6455481c4bcf6dbe4a70ebcf82825333c66a` | `2e169cfb53c06735375e856c99e614d17a115564`, amendment r4 |
+
+- **The published descriptions were prepared before the Owner's answers.** They still call ACC48, WEB-01, ED1 and TXT-1 open. This note and [[Decision_Log]] are newer.
+- **External report:** byte-identical on all three published heads, SHA-256 `7beaeb35e4c9b1b475d91e419b1a5625e11b8f66e9a09155869d5e2bba7bdc0f`. `git diff --check` reports its line 77, a trailing space of the original. It stays.
+- **Owner decisions:** ACC48 B; WEB-01 to U07; L1 review commissioned; ED1 B; U02-R fresh non-author; P2 pending; TXT-1 approved; U2 prepared without hand-over. Effects and limits: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+- **Amendment A1 to DATA-02:** PROPOSED at `3fbc530dfdfc956d50a5442278798d1c3a36053b`, SHA-256 `871f8f4af677dd222f056b6d2c16b72e50cba1344f6442eac38f5f37f553da1e`. DATA-02 is not edited and stays in force.
+- **Texts:** all 44 rows carry the approved wording; English and Thai were read side by side again. In [[DPT-PLAN-015_Live_Text_Review_Batch]] five rows follow. `web/` is unchanged.
+- **WEB-01:** taken over as U07-6 with five conditions, in [[DPT-PLAN-015_U04_U07_Task_Proposals]].
+- **Reviews:** one page for all five, with links, versions and messages: [[DPT-PLAN-015_Review_Handoff_Set]]. No reviewer was contacted and no private file was sent.
+- **Policy r3** is not edited, because it is under review. Its section 8 shows the state before the Owner's choice.
+- **Checks on the records:** documentation validator 52 (`IMP-P1-01`) and 51 (`IMP-P1-02`), none new; 0 secret candidates; `git diff --check` clean; privacy scan 0 hits. Not a clean validator result.
+- **Not run:** any independent review; unit, browser and database tests (no code changed). **Tools:** Git, GitHub CLI, curl, Python.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no identity accepted; DATA-01, DATA-04 and SEQ-01 PENDING; deferred security reviews; all gates and unit states; #8, #43, #44. S14 is LOCAL_ONLY.
+- **Next action:** the Owner sends reviews 1 and 2, names a fresh reviewer for 3 and 4, and decides about publishing S14.

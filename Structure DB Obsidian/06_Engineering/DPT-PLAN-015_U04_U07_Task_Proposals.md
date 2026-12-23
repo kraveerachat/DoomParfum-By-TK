@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task_proposals
 status: proposed
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, database, frontend]
 source_of_truth: "../../README.md"
 ---
@@ -83,7 +83,18 @@ One read-only service with two operations, exactly as READ-1 describes them.
 | **U07-2** sign-in and session | Sign in, sign out, ended session, final check before sending (UP-G1) | Separate; security review required |
 | **U07-3** texts | Live wording in English and Thai, approved by the Owner | `i18n/` |
 | **U07-4** Home, Notes, About | Section 6 | `views/`, `components/` |
+| **U07-6** spoken name of a list card (WEB-01) | Deferred here by the Owner on 2026-12-23. See below | `catalogue-entry`, `image-placeholder` |
 | **U07-5** 404 and errors | After the 404 amendment; status 503 when the catalogue is unavailable | `app/`, `proxy.ts` |
+
+### WEB-01, taken over from V1.2
+
+**Finding, LOW, open:** on a list card a screen reader probably hears "Image not available" before the perfume name, because the picture text is part of the link. V1.2 stays as it is. U07 is done only when:
+
+1. the perfume name comes first in the spoken name of the link, in English and Thai;
+2. the visible picture text stays;
+3. the code comment that says "the title names the link" is true;
+4. a test checks the spoken name and the keyboard order;
+5. somebody has listened to one list page with a screen reader.
 
 ### What can be reused
 

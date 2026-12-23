@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Answers published, Owner decisions recorded
+
+Supersedes "LOCAL_ONLY", "0 texts" and "Next" in the entry below.
+
+- **Drafts on GitHub, authorization ended:** #48 `a5a950f`, #50 `8d42f30`, #51 `2e169cf`. `main` is still `12f829a`; nothing is merged.
+- **Owner decisions:** ACC48 B, WEB-01 to U07, review of 404 r4 commissioned, ED1 B, fresh reviewer for U02, all 44 live texts approved. No second person is named, and no private file may be handed over yet.
+- **New, LOCAL_ONLY:** amendment A1 to DATA-02, PROPOSED (`3fbc530`). DATA-02 stays in force.
+- **Nothing accepted:** 0 claims, 0 identities. V1.2 waits for the second reading.
+- **Next:** the five reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
 ## 2026-12-23 — External review of #48, #50 and #51 answered
 
 Supersedes "none is reviewed" and "Next" in the entry below; the rest of it stays valid.

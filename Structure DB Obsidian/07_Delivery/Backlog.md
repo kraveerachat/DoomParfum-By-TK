@@ -734,3 +734,13 @@ The order is a recommendation, and #48 may come first if its review is ready. Af
 | – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `1a33491` | `a5a950f`, code still `1f54af8` | ACC48, WEB-01, then the receipt |
 
 All three are Drafts. #43, #44 and #8 are unchanged. The order is a recommendation.
+
+## 2026-12-23 — PR Workstream Index update: after the Owner decisions
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `a5a950f`, code `1f54af8` | Records of the decisions | Second reading (ACC48 B), receipt |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404, r4 | `2e169cf` | Records of the decisions | Check of r4, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `8d42f30`, policy r3 | S14 with amendment A1 | Fresh review of r3 |
+
+All three are Drafts. A1 to DATA-02 has its own review and does not come into force with a merge of #50. WEB-01 is taken over by U07. #43, #44 and #8 are unchanged. The order is a recommendation.
