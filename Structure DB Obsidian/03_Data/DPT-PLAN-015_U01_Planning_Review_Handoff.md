@@ -58,6 +58,18 @@ Both were computed again on 2026-12-23, twice, and match; the frozen originals h
 
 **Changed since the package was written:** `perfumes.csv` now has a recorded retrieval time. For question G5 this means that all five records have one.
 
+### Manifest, public-safe
+
+| | Contract r14 | Gate Package r14 |
+|---|---|---|
+| What it is | The proposed rules for reviewing the 46 claims | The order of the gates around the contract |
+| To read for this review | Sections 1, 3.1, 3.2, 9, 13, 14.1. Lines 169, 295, 315, 2917, 3114, 3154 of 3,480 | The whole file |
+| Not part of this review | Keys, signatures, computers, custody | The same |
+| State | PROPOSED, not approved | PROPOSED, not approved |
+| Transfer to anybody | **NOT AUTHORIZED** | **NOT AUTHORIZED** |
+
+The contents are not repeated here. A longer manifest lies beside the files. **State of the claims:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT. BatchA is not executed, and G-IND is NOT SATISFIED.
+
 ## 5. Who decides what
 
 | Topic | The reviewer | The Human Owner |

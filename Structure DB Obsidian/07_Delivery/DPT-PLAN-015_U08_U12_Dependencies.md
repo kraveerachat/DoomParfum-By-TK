@@ -4,14 +4,14 @@ project: DoomParfum By TK
 type: planning_support
 status: proposed
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, media, matching]
 source_of_truth: "../../README.md"
 ---
 
-# Later features U08 to U12: what they depend on
+# Later features U08 to U13: what they depend on
 
-Planning level. It adds to [[DPT-PLAN-015_Data_and_Media_Inventory]] and [[DPT-PLAN-015_Milestone_Roadmap]]. **Nothing was acquired, imported or authorized.** None of this is needed for the first live catalogue.
+Planning level. It adds to [[DPT-PLAN-015_Data_and_Media_Inventory]] and [[DPT-PLAN-015_Milestone_Roadmap]]. **Nothing was acquired, imported or authorized.** None of this is needed for the first live catalogue on this computer. The file keeps its old name so that links stay valid; U13 was added on 2026-12-23.
 
 ## 1. Overview
 
@@ -22,14 +22,16 @@ Planning level. It adds to [[DPT-PLAN-015_Data_and_Media_Inventory]] and [[DPT-P
 | **U10** | Data ready for matching | U02, U04 | `perfume_notes`, `note_aliases`, `perfume_accords`, `perfume_families` | Note vocabulary; which records may be matched | A vocabulary proposal |
 | **U11** | One real matching method | U05, U10 | `matching_results`, `comparison_evidence` | The method and its formula | None yet |
 | **U12** | Cart list, purchases, own bottles | U06, U07 | `user_lists`, `saved_buying_sources`, `purchase_records`, `inventory_items` | One contract for each part | Start with the cart list |
+| **U13** | Private deployment | U06, U07 | None of its own | Place, secrets, backup; permission to operate | Compare places on paper |
 
 ```text
 first live catalogue (U07) ──► U12 cart list ► purchases ► bottles ► dashboard
+                            ├─► U13 private deployment
                             └─► U09 ◄── U08 ◄── U04
 U04 ──► U10 ──► U11
 ```
 
-U12 does not wait for images or matching.
+Four separate branches: **images** (U08, U09), **notes and matching** (U10, U11), **collection** (U12) and **deployment** (U13). Beyond the shared units U02 to U07, none of them waits for another one. The arrows follow [[Post_PR30_Dependency_and_Gate_Map]], which decides if the two differ. **All four also need U03**, directly or through U04 and U05.
 
 ## 2. Images
 
@@ -78,6 +80,19 @@ The database also lists JPEG, WebP and AVIF; the accepted intake is PNG original
 
 All of it is private data: it needs the sign-in from U03 and U07, separation between users, protection against double saving, and rules for keeping and deleting.
 
-## 6. What to do now
+## 6. Private deployment
 
-Nothing for U09 to U12. For U08, permission research for one file can start when the Owner asks. The effort is better spent on the way to U07.
+| Dependency | Needed | State |
+|---|---|---|
+| Finished slice | U06 and U07 accepted | NOT STARTED |
+| Place | One private host; only the Owner can reach it | NOT SELECTED |
+| Secrets | Where they lie, who can read them, how they are changed | NOT DECIDED |
+| Backup | Copy **and** a restore that was really tried, with permissions and origin of the data still right | NOT STARTED |
+| Order of work | SEQ-01 | PENDING |
+| Operations contract | Its own plan and its own approval | NOT WRITTEN |
+
+U13 does not wait for images, matching or the collection. **It gives no permission for Production,** and PR #8 stays blocked. The preview on this computer is not a deployment.
+
+## 7. What to do now
+
+Nothing for U09 to U13. For U08, permission research for one file can start when the Owner asks. The effort is better spent on the way to U07.

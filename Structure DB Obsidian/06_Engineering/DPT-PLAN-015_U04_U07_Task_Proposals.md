@@ -123,9 +123,9 @@ One read-only service with two operations, exactly as READ-1 describes them.
 |---|---|---|
 | Nothing approved yet | "No fragrance is ready to be shown yet" and its explanation. Approved texts LT-41 and LT-42 | 200 |
 | Search finds nothing | "No records fit this search" (exists) | 200 |
-| Service cannot be reached | "Unavailable" (exists), never the empty text | 503 (today 200) |
+| Service cannot be reached | "The catalogue is temporarily unavailable" (exists), never the empty text | 503 (today 200) |
 | Value not in the source | "Not recorded" (exists) | |
-| Value not accepted or not permitted | "Unavailable" (exists), without a reason | |
+| Value not accepted or not permitted | "Not available" (exists), without a reason | |
 | Note list | Always "may be incomplete" (exists) | |
 
 ## 6. Home, Notes and About
@@ -159,3 +159,70 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 3. With one accepted fact, the page shows it with source, licence and credit, in both languages.
 4. When its right is withdrawn, it disappears on the next request.
 5. Independent functional and security reviews of each unit.
+
+## 8. Where each topic is planned
+
+| Topic | Unit | Section | Finished when |
+|---|---|---|---|
+| **Reviewed facts with their origin** | U04 | 2 | Each stored value leads back to one file, row, time, reviewer and decision |
+| **Permission to store and to show** | U04, U05 | 9 | Without the right permission a field is not written, or not read |
+| **Read-only catalogue** | U05, U06 | 3, 4 | No function writes; both sides pass the same test cases |
+| **Real data instead of mock data** | U07-1, U07-4 | 5, 6 | The finished live build contains no mock record, name or text |
+| **Approved texts in English and Thai** | U07-3 | 5, 10 | Every text shown is an approved one |
+| **Unknown, unavailable and empty** | U05, U06, U07 | 5, 10 | Each case has its own state, text and test |
+
+## 9. Two permissions for each field: to store and to show
+
+**Storing and showing are separate decisions of the Owner.** Neither follows from the other, from the licence text or from an accepted claim. Today both are NOT GRANTED for every field.
+
+| Field of the first record | Claims | To store | To show | First version |
+|---|---|---|---|---|
+| Perfume name | 002 | Needed | Needed | Shown. Without it there is no record |
+| Brand name | 028; 004 must agree | Needed | Needed | Shown |
+| Source keys | 001, 003, 027 | Needed, to link the source | Not asked | Never shown |
+| Credit and licence line (LT-23) | From the source record | Needed | **Required** with every record | Shown |
+| Concentration | 006 | Optional | Optional | "Not available" until its meaning is accepted |
+| Notes | 009 to 012 | Later | Later | "Not available". Needs the contract for notes |
+| Year | 005 (UNKNOWN) | Nothing to store | Whether the page may say "Not recorded" (DATA-04) | "Not recorded" or "Not available" |
+| Link to the source page | 013 | Optional | Optional | Left out |
+
+**How it is recorded.** The table `rights_assessments` already has one answer for each of seven uses: research, automation, cache, storage, display, redistribution, AI. For the first record the proposal is: `storage` and `display` as the Owner decides, everything else stays not allowed.
+
+1. An "allowed" needs evidence, the name of the person who checked, and the real time of the check. The database refuses an "allowed" without evidence.
+2. One row covers one stated `scope`. The scope names the fields; "the whole dataset" is not a scope.
+3. **Keeping the source's own value next to ours is also storage.** The permission must cover both, or U04 writes neither.
+4. An expired or withdrawn permission hides the field at the next request. The stored row stays, marked, until the Owner decides about deletion. *Open question for U04-1.*
+5. Permission for text never covers images, and permission for one house never covers another one.
+
+## 10. From state to approved text
+
+| State | When | Text | Status |
+|---|---|---|---|
+| Value available | Accepted, permitted, current | The value, with its source | 200 |
+| **Unknown** | The source has no value, and saying so is permitted | "Not recorded" (approved with V1.2; explained in LT-14) | 200 |
+| **Unavailable** | Not accepted, not permitted, or in conflict | "Not available" (approved with V1.2; LT-14). The page never says why | 200 |
+| Incomplete list | Always for notes | "This list may be incomplete" (approved with V1.2) | 200 |
+| **Empty catalogue** | The service answers, and nothing is released yet | LT-41, LT-42, link LT-38 | 200 |
+| Nothing found | The service answers; the search has no match | Existing heading, LT-40 | 200 |
+| Record cannot be shown | Any reason, always the same answer | LT-33, LT-34 | 307, then 404, **if** the 404 amendment is in force |
+| Service failed | No valid answer | "The catalogue is temporarily unavailable" (approved with V1.2) | 503 |
+| Page failed | An error while the page is built | LT-32 | Settled in U07-5 |
+
+**Two texts that must not be mixed up:** "Not available" belongs to one value of a record. "The catalogue is temporarily unavailable" belongs to the whole list. Earlier planning pages wrote "Unavailable" for both; the code of V1.2 is right.
+
+**Three mistakes that a test must catch:** an empty list shown when the service has failed; "Not recorded" shown for a value that is only not permitted; a reason given for a hidden record.
+
+**No text exists yet** for sign-in (U07-2) and for "no edition stated". Both need an answer of the Owner before they are built.
+
+## 11. Order of the ordinary work
+
+These are normal data and website tasks. They still start only after the conditions in section 1.
+
+| Order | Task | Can be written now | Can be built now |
+|---|---|---|---|
+| 1 | U04-1, contract for storing | Yes, once the U02 policy is accepted | No |
+| 2 | U04-2, one write path, tested with invented rows | – | No |
+| 3 | U05-1 and U05-2, read rules and two functions | Beside U04-2 | No |
+| 4 | U06, service and shared test cases | Test cases beside U05 | No |
+| 5 | U07-1, -3, -4, -6, -7: the live website without private data | After the merge of #48 and #51 | No |
+| 6 | U07-2, U07-5: sign-in, 404 and errors | After L1; needs the security review | No |

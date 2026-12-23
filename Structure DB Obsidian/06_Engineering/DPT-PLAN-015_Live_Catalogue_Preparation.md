@@ -71,7 +71,7 @@ The existing view `dpt_public.perfumes` does not check selection, conflicts or r
 | Selected, equal, rights current; single value | `usable` | The value with its source |
 | Selected, equal, rights current; note list | `incomplete`, always | The notes, marked as possibly incomplete |
 | `not_recorded` or `not_supplied`, and saying so is permitted | `unknown` | "Not recorded" |
-| Not selected, held, in conflict, rights missing or expired, `withheld` | `unavailable` | "Unavailable", without the reason |
+| Not selected, held, in conflict, rights missing or expired, `withheld` | `unavailable` | "Not available", without the reason |
 | `explicit_none`, `not_applicable` | **Not defined by READ-1** | U05 must decide. Proposed: `unavailable` |
 | Name not `usable` | The record is left out of the list before paging | nothing |
 
@@ -93,7 +93,7 @@ An empty catalogue, which is a complete and successful answer:
 |---|---|---|
 | Query completed, nothing permitted | The answer above | "Empty catalogue" text, HTTP 200 |
 | Query completed, search matches nothing | The same shape | "No records fit this search" |
-| Upstream state cannot be verified | `temporarily_unavailable` | "Unavailable". Never the empty text |
+| Upstream state cannot be verified | `temporarily_unavailable` | "The catalogue is temporarily unavailable". Never the empty text |
 | No or ended session | `authentication_required` | Sign-in view (not built) |
 | Unknown, hidden or malformed reference | One identical `unavailable` | HTTP 404 in the page's language |
 

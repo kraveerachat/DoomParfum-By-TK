@@ -15,41 +15,48 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 
 | No. | Review | Exact version | Reviewer | State |
 |---|---|---|---|---|
-| 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. Nothing to send |
-| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | Revision 4 answered: READY WITH CHANGES. **Final check of revision 5 open** |
-| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | OPEN, no reviewer named |
-| **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate answer | OPEN, no reviewer named |
-| **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | OPEN. The Owner has not allowed the hand-over |
+| 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. Published; the Owner may merge #48 |
+| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | Revision 4 answered: READY WITH CHANGES. **PENDING:** final check of revision 5. Published, ready to send |
+| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
+| **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
+| **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. For 3 and 4, **a person, or a model that is neither Claude nor ChatGPT, is the cleanest choice**, because Claude wrote both texts, and ChatGPT read r2 and suggested the idea behind A1. If the Owner prefers a new ChatGPT session, the answer must state this, and the Owner decides whether it counts.
 
-Every answer goes to the Owner unchanged. None of these reviews is a security review, satisfies G-IND, accepts a claim or allows a merge. **Links marked with ° open only after the next publication.**
+Every answer goes to the Owner unchanged. None of these reviews is a security review, satisfies G-IND, accepts a claim or allows a merge. All links open; checked on 2026-12-23.
 
 ## 1. V1.2: answered
 
-The reader supported V12-A01, A03, A04, A07, A08 and A10, and found that the language switch without JavaScript, together with filters and order, was not fully shown. The author checked it: 40 of 40 in Chrome and in Edge. The [record and evidence](https://github.com/kraveerachat/DoomParfum-By-TK/blob/8b001e6a82c605bc3b3ea055330c6469482bb099/Structure%20DB%20Obsidian/08_Operations/Reports/IMP-WEB-03/2026-12-23_IMP-WEB-03_Second_Reading_and_Focused_Check.md)° and the one receipt are on the branch of #48. Next: publication, then the Owner's merge.
+The reader supported V12-A01, A03, A04, A07, A08 and A10, and found that the language switch without JavaScript, together with filters and order, was not fully shown. The author checked it: 40 of 40 in Chrome and in Edge. The [record and evidence](https://github.com/kraveerachat/DoomParfum-By-TK/blob/8b001e6a82c605bc3b3ea055330c6469482bb099/Structure%20DB%20Obsidian/08_Operations/Reports/IMP-WEB-03/2026-12-23_IMP-WEB-03_Second_Reading_and_Focused_Check.md) and the one receipt are published on #48, which is Ready for Review. Next: the Owner's merge.
 
 ## 2. Localized 404, revision 5
 
 | Read | Link |
 |---|---|
-| What changed, questions and answer form | [Final check](https://github.com/kraveerachat/DoomParfum-By-TK/blob/f5d89665c6303a120d55c37d219eecd30cb947d4/Structure%20DB%20Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review.md)° |
-| Amendment r5, section 5.1 | [`3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb/Structure%20DB%20Obsidian/06_Engineering/Post_PR30_SUS1_Amendment_LR08_Localized_404.md)°, SHA-256 `13b8a9373584f2fbbcc3314d45da5082fa53e4b4b7aa46bf0d449d444789192e` |
+| What changed, questions and answer form | [Final check](https://github.com/kraveerachat/DoomParfum-By-TK/blob/f5d89665c6303a120d55c37d219eecd30cb947d4/Structure%20DB%20Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review.md) |
+| Amendment r5, section 5.1 | [`3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb/Structure%20DB%20Obsidian/06_Engineering/Post_PR30_SUS1_Amendment_LR08_Localized_404.md), SHA-256 `13b8a9373584f2fbbcc3314d45da5082fa53e4b4b7aa46bf0d449d444789192e` |
 | Accepted contract r8, not edited | [On `main`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/12f829a4e07907031d65060aceaef2b9aa1fa5a4/Structure%20DB%20Obsidian/06_Engineering/Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8.md), SHA-256 `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62` |
 
 ```text
 Please make the final planning check of revision 5: how a missing record of
 DoomParfum By TK is answered with a localized 404. Only section 5.1 has new wording.
 Start with the final check page (link in section 2 of the handoff set), answer its
-questions 1 to 3 and use its form. Option R is the Owner's preferred direction, not a
-final approval. Do not judge H-1 and H-2; they belong to a specialized security review.
+questions 1 to 3 and use its form. Please also answer question 4: r8 section 9 forbids any
+echo of the reference. Section 5.1 states this for the 404 page; for the redirect it
+follows only from LR-06 (a) with section 10A. Is that enough, or should LR-03 say it openly?
+Option R is the Owner's preferred direction, not a final approval. Do not judge H-1 and
+H-2; they belong to a specialized security review.
 ```
+
+## 3 and 4 together: one package
+
+**Send this one:** [[DPT-PLAN-015_U02_A1_Combined_Review_Package]]. It covers policy r3 and amendment A1 with **two separate verdicts**, and holds the message for the reviewer. Until it is published, the same package lies ready as local files with public text only. The next two sections stay as background.
 
 ## 3. Identity policy, revision 3
 
 | Read | Link |
 |---|---|
-| **Start here:** the policy in one minute, how the numbers belong together, questions R1 to R7, answer form | [Review request](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_U02_Planning_Review_Handoff.md)° |
+| **Start here:** the policy in one minute, how the numbers belong together, questions R1 to R7, answer form | [Review request](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_U02_Planning_Review_Handoff.md) |
 | Policy r3 | [`6543af45a37f6fa6c6dc7e26bc2b6dddc065717c`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/6543af45a37f6fa6c6dc7e26bc2b6dddc065717c/Structure%20DB%20Obsidian/06_Engineering/DPT-PLAN-015_U02_Task_Proposal.md), SHA-256 `3e9833d9d381bb044e4bb9907f7efbd8856eaec59a2b9ae3958748c4924397cb` |
 
 ```text
@@ -64,7 +71,7 @@ Accept no perfume and no claim.
 
 | Read | Link |
 |---|---|
-| **Start here:** three findings that must not be mixed up, effect on the catalogue, why a merge of #50 does not activate it | [Review request](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_DATA-02_A1_Review_Handoff.md)° |
+| **Start here:** three findings that must not be mixed up, effect on the catalogue, why a merge of #50 does not activate it | [Review request](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_DATA-02_A1_Review_Handoff.md) |
 | Amendment A1, r1, with D1 to D6, N1 to N8 and the form | [`3fbc530dfdfc956d50a5442278798d1c3a36053b`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/3fbc530dfdfc956d50a5442278798d1c3a36053b/Structure%20DB%20Obsidian/06_Engineering/DPT-PLAN-015_DATA-02_Amendment_No_Stated_Edition.md), SHA-256 `871f8f4af677dd222f056b6d2c16b72e50cba1344f6442eac38f5f37f553da1e` |
 | DATA-02 as accepted, section 15.2 | [Decision register on `main`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/12f829a4e07907031d65060aceaef2b9aa1fa5a4/Structure%20DB%20Obsidian/06_Engineering/Post_PR30_Owner_Decision_Register.md) |
 
@@ -77,19 +84,17 @@ paper, and use the form in section 10 of the amendment. It is not in force.
 Accept no perfume, claim or right.
 ```
 
-**Without waiting for a publication:** both requests, the policy, A1 and the accepted rule also lie together in one local folder, ready to be handed over. They contain public project text only.
-
 ## 5. U01 r14: ready, nothing is handed over
 
-**Private, held by the Owner:** contract r14, SHA-256 `9a97aa61587d9ba419ad6a6c08bfbadb2607de3ab7621b911ac0714ea36262e3`, and Gate Package r14, SHA-256 `1f633dffa86693e229395782ab8b075543dc14552f0aa39cf0ecc62a9f3a6c92`. Both hashes were computed again on 2026-12-23 and match. The entry point is the start page in the private folder; it holds the message for the reviewer. **Nothing is sent or uploaded before the Owner separately and explicitly allows it.**
+**Private, held by the Owner:** contract r14, SHA-256 `9a97aa61587d9ba419ad6a6c08bfbadb2607de3ab7621b911ac0714ea36262e3`, and Gate Package r14, SHA-256 `1f633dffa86693e229395782ab8b075543dc14552f0aa39cf0ecc62a9f3a6c92`. Both hashes were computed again on 2026-12-23 and match. The private folder has a start page with the message for the reviewer, and a manifest of exactly these two files. **Nothing is sent or uploaded before the Owner separately and explicitly allows it.**
 
 | Public input | Link |
 |---|---|
-| Start page for the reviewer, answer form | [Handoff](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_U01_Planning_Review_Handoff.md)° |
+| Start page for the reviewer, answer form | [Handoff](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_U01_Planning_Review_Handoff.md) |
 | Questions G1 to G11 | [Package](https://github.com/kraveerachat/DoomParfum-By-TK/blob/b5dc206527fe46502e0586083a1a3f1d584b927c/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_U01_Planning_Review_Package.md) |
-| The 46 claims | [Field review packet](https://github.com/kraveerachat/DoomParfum-By-TK/blob/12f829a4e07907031d65060aceaef2b9aa1fa5a4/Structure%20DB%20Obsidian/03_Data/Post_PR30_Canonical_Field_Review_Packet.md), [register](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_Claim_Review_Register.md)° |
+| The 46 claims | [Field review packet](https://github.com/kraveerachat/DoomParfum-By-TK/blob/12f829a4e07907031d65060aceaef2b9aa1fa5a4/Structure%20DB%20Obsidian/03_Data/Post_PR30_Canonical_Field_Review_Packet.md), [register](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_Claim_Review_Register.md) |
 | Retrieval of all five records | [Result](https://github.com/kraveerachat/DoomParfum-By-TK/blob/b5dc206527fe46502e0586083a1a3f1d584b927c/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_Retrieval_R_CSV_Result.md) |
-| Evidence for the first perfume, in four kinds | [First record](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_First_Record_Owner_Review.md)° |
+| Evidence for the first perfume, in four kinds | [First record](https://github.com/kraveerachat/DoomParfum-By-TK/blob/44198f37b4290cc1bd7b8eaa942ac7e0d144ece2/Structure%20DB%20Obsidian/03_Data/DPT-PLAN-015_First_Record_Owner_Review.md) |
 
 A review with the public part alone would not count, because G1 to G11 ask about the private contract. ChatGPT may do this review if it states two things: it reviewed r12 and r13, and it has given planning advice since.
 
@@ -99,7 +104,7 @@ A review with the public part alone would not count, because G1 to G11 ask about
 
 | Review | If the result is good | Still open then |
 |---|---|---|
-| 1 | Done. The Owner publishes and merges #48 | Security check before live or shared use; WEB-01 in U07 |
+| 1 | Done. The Owner merges #48 | Security check before live or shared use; WEB-01 in U07 |
 | 2 | The Owner answers L1; receipt; merge of #51 | H-1, H-2, UP-G1; the live 404 stays blocked |
 | 3 | The Owner decides about the policy | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |

@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: planning_support
 status: proposed
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, provenance]
 source_of_truth: "../../README.md"
 ---
@@ -12,6 +12,8 @@ source_of_truth: "../../README.md"
 # DPT-PLAN-015: which of the 46 claims a first page needs
 
 This extends [[DPT-PLAN-015_Five_Record_Source_and_Rights_Register]] and [[DPT-PLAN-015_Field_Review_Batch_Outline]]. It accepts nothing, changes no disposition and repeats no source value. Totals checked again on 2026-12-22: 46 claims, 43 DEFER, 3 UNKNOWN, 0 ACCEPT, 0 REJECT.
+
+> **Newer state, 2026-12-23.** The retrieval time of all five records is recorded since 2026-12-22 ([[DPT-PLAN-015_Retrieval_R_CSV_Result]]). In sections 3 and 4, "when the data was originally retrieved" and "a real retrieval time" now concern only the older copy; section 5 is answered by option B. The smallest record needs **seven** claims, including 006 for the identity. The numbers 46, 28 and 18 are unchanged.
 
 ## 1. Result
 
@@ -37,15 +39,15 @@ This extends [[DPT-PLAN-015_Five_Record_Source_and_Rights_Register]] and [[DPT-P
 
 ## 2. Smallest possible first record
 
-A record appears in the list when its **name** is accepted and permitted. Everything else may honestly read "unavailable" or "not recorded".
+A record appears in the list when its **name** is accepted and permitted. Everything else may honestly read "Not available" or "Not recorded".
 
 | For one perfume | Claims (first / second) | Without it |
 |---|---|---|
 | Identity and name | 001, 002 / 014, 015 | No record |
-| Brand | 003, 004 / 016, 017, with 027, 028 | "Unavailable" brand |
-| Concentration | 006 / 019 | "Unavailable" |
+| Brand | 003, 004 / 016, 017, with 027, 028 | Brand "Not available" |
+| Concentration | 006 / 019 | "Not available" |
 | Year | 005 / 018 | "Not recorded", if saying so is permitted |
-| Notes | 009 to 012 / 022 to 025 | "Unavailable" notes |
+| Notes | 009 to 012 / 022 to 025 | Notes "Not available" |
 
 ## 3. Known and unknown, kept apart
 

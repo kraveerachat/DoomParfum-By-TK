@@ -13,6 +13,8 @@ source_of_truth: "../../README.md"
 
 For an independent reviewer: a person or an AI model that did not write the amendment. **Please use a fresh session.** No code, account or private file is needed. Written by the author (Claude Code); it is not a review.
 
+**One package for both reviews:** since 2026-12-23 the reviewer gets [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], with a separate verdict for A1. This page stays as background.
+
 ## 1. The question
 
 DoomParfum By TK is a private notebook about perfume. A dataset with 1,479 perfumes is at hand; none is accepted as a real product yet. The accepted rule **DATA-02** asks for the exact edition of a perfume. The dataset has no field for it, and many houses may state none. **May a perfume be accepted when the house shows it clearly but names no edition?** A1 says: yes, under strict conditions, and without claiming an edition.

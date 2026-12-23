@@ -15,6 +15,8 @@ For an independent reviewer: a person or an AI model that did not write the poli
 
 **Why a second request:** ChatGPT read r2 on 2026-12-23 and answered CHANGES NEEDED. That reading was advisory, because it was not a fresh session ([[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]). r3 answers its four findings. **Only the Owner can decide that a reader who is not fresh is enough for this step.**
 
+**One package for both reviews:** since 2026-12-23 the reviewer gets [[DPT-PLAN-015_U02_A1_Combined_Review_Package]]. It covers this page and the one for amendment A1. This page stays as background.
+
 ## 1. The project in four sentences
 
 DoomParfum By TK is a private notebook about perfume. Its website runs on invented data today. A dataset with 1,479 perfumes and 160 houses is at hand, but no record of it is accepted as true. The policy decides how a dataset record becomes one real, clearly identified product.

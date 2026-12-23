@@ -85,6 +85,6 @@ Names of perfumes and brands may also be trademarks. Showing them to say which p
 
 ## 6. What the page would show
 
-Name, brand and source credit. "Not recorded" for the year, if saying so is permitted. "Unavailable" for concentration and notes until they are accepted. A placeholder instead of an image. Never a zero, an empty list or a guess.
+Name, brand and source credit. "Not recorded" for the year, if saying so is permitted. "Not available" for concentration and notes until they are accepted. A placeholder instead of an image. Never a zero, an empty list or a guess.
 
 Totals: 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

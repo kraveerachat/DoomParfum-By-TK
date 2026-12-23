@@ -84,4 +84,4 @@ Column "Retrieval": the retrieval time of the exact file is recorded for all 46 
 
 The two perfumes list more notes than mint and bergamot. Each other note label needs its own reviewed note before it can appear, and this batch has no claim for them.
 
-A smaller first result is possible: **seven** claims, 001 to 004, 006, 027 and 028. The page then shows name and brand, and every other field as "unavailable". Claim 006, the concentration, is needed to decide the identity, even if the page does not show it. Earlier versions said six.
+A smaller first result is possible: **seven** claims, 001 to 004, 006, 027 and 028. The page then shows name and brand, and every other field as "Not available" or "Not recorded". Claim 006, the concentration, is needed to decide the identity, even if the page does not show it. Earlier versions said six.

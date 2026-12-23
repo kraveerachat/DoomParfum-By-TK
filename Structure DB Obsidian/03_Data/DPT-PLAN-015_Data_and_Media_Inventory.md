@@ -37,8 +37,8 @@ Where each kind of information would be stored, what exists now, and what is mis
 | Situation | Stored as | Shown as | Never |
 |---|---|---|---|
 | The source has no value (005, 018, 030) | No accepted value; status `not_recorded` or `not_supplied` | "Not recorded", if saying so is permitted | 0, an empty list, a guess |
-| A value exists but is not accepted | Not selected | "Unavailable" | The unaccepted value |
-| Rights missing, ended or revoked | Rights record | "Unavailable", without the reason | A cached old value |
+| A value exists but is not accepted | Not selected | "Not available" | The unaccepted value |
+| Rights missing, ended or revoked | Rights record | "Not available", without the reason | A cached old value |
 | The list may be incomplete | Notes selected, completeness UNKNOWN | The notes, marked as possibly incomplete | "All notes" |
 | No permitted image | No asset, or `rights_pending` | The placeholder | A picture from a shop or search result |
 
