@@ -1222,3 +1222,7 @@ Records the Owner's three answers, makes the text fit both rule files, and adds 
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
 
 Records the publication and adds the reviewer message. Proposal and rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
+
+Proposal r5 answers W4-B01 to W4-B03; the review is stored unchanged. Both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]]

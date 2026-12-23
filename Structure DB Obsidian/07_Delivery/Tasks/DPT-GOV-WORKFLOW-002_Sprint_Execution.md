@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `bbf65cf`; S5 LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; review, the change of both files, receipt and the Owner's merge are open |
+| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `bbf65cf`; S5 and S6 LOCAL_ONLY |
+| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; r4 reviewed (READY WITH CHANGES), r5 answers it; second check, the change of both files, receipt and the Owner's merge are open |
 
 ## Goal
 
@@ -85,6 +85,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `bbf65cfe49ae6527fa7af3311c2a07
 - **Not run:** independent review.
 - **Next action:** the Owner names a reviewer.
 
+### Session S6: review of r4 answered, r5
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `12c16538b7e40bb53626f8b82e8bb125e08df5f4`.
+
+- **Review:** ChatGPT, READY WITH CHANGES; [[2026-12-23_PR54_PR55_Bounded_External_Review]], original unchanged.
+- **Work:** [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]] r5 at `a9cbf5f32058b80ac1f288c6049c6ad53d614f28`, SHA-256 `585b6660efff40abb79d249234c1b980459f166efbde72d0bb8b95e73831edb4`; [[DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package]]. Work commits end at `0ce5e9607cf33d61de6085ea61b1b22638705c44`. Report: [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]].
+- **Decisions (Human Owner):** the two corrections of r4 agreed in principle. The rules stay a proposal.
+- **Checks:** the change applies cleanly to copies of both files; documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** second check of r5.
+- **Next action:** publication if the Owner allows it; second check.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -100,3 +111,8 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `bbf65cfe49ae6527fa7af3311c2a07
 | [[DPT-GOV-WORKFLOW-002_Reviewer_Instruction]] | S5 | `55937194c64f77cd75ea213d68207aa9e44b3e5cd227feb975db2a5a52a71bd6` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]] | S5 | `74b732e1aa4621602c2b2641f75932365f4d755e574ea7bdbe23b01a6f1f82ca` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Summary]] | S5 | `a9f5d673c7658fe7d51204d23add7c6b9e0015467118d40fe1d6f53d8897baa3` | PUBLIC_SAFE |
+| [[2026-12-23_PR54_PR55_Bounded_External_Review]] | S6 | `f491f3a0af4649ed23f092095b946c6cdeab1e3964879d85e0f32921d989a6c1` | PUBLIC_SAFE |
+| `2026-12-23_PR54_PR55_Bounded_External_Review_Original.txt`, unchanged | S6 | `dbc5012fe47ab29a26cc1f7c83ca30ffdb16bfbf8e605ca8fc9c706fcc352d57` | PUBLIC_SAFE |
+| [[DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package]] | S6 | `a1993566addbf06af80a68de21674ca0d7eabc37c0848ddd9464199f3a0c0ac4` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]] | S6 | `c01e0ab9797452fd55e3bb49fedfdfc5219f4b0f9ccf6d914e56eab2f5b3c30b` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Summary]] | S6 | `178020e14e8ad17c34947851e979ab1dc88deceba338f525ffb382627f2887a7` | PUBLIC_SAFE |
