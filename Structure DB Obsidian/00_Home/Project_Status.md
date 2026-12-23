@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Four texts published and waiting for reviewers
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** Drafts #50 `03ebac3`, #54 `bbf65cf` and the new #55 `f006af8` (DPT-PLAN-016). `main` is still `902cf08`.
+- **Waiting for reviewers, nobody appointed:** the plan for the pages without mock data, the rules for sprints, policy r3 and amendment A1. [[DPT-PLAN-015_Review_Handoff_Set]]
+- **Building of U07-A** is prepared on the branch of #55 and not permitted before review, receipt and merge.
+- **Next:** the Owner names reviewers.
+
 ## 2026-12-23 — #51 merged; plan for the pages without mock data final; rules for sprints agreed
 
 Supersedes the state of `main` and #51, and "Next", in the entry below.

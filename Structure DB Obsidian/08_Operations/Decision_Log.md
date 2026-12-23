@@ -819,3 +819,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **P16 is for the planning closeout only.** Nothing may be built before the plan is reviewed, approved and merged.
 - **W-1, W-2, W-3: yes.** The text stays a proposal until review and the Owner's merge.
 - **Not decided:** publication of the new commits, reviewers for DPT-PLAN-016 and #54, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: fifth publication, reviews to be handed over
+
+- **Publication:** one non-forced update of #50 and #54 and one new Draft PR (#55) for DPT-PLAN-016, at exact commits. Used and ended. Successor commits are not covered.
+- **Instruction:** hand over four texts for review; prepare the start of the building of U07-A without building.
+- **Not decided:** the reviewers, the merge of #50, #54 and #55, policy r3, A1, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.

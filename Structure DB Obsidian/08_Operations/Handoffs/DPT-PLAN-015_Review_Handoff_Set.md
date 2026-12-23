@@ -20,6 +20,8 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
+| **6** | Plan for the pages without mock data, r2 | `7ed0f7a` | A non-author | **PENDING,** no reviewer appointed. [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
+| **7** | Rules for sprints, r4 | `b99a976` | A non-author | **PENDING,** no reviewer appointed. [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. For 3 and 4, **a person, or a model that is neither Claude nor ChatGPT, is the cleanest choice**, because Claude wrote both texts, and ChatGPT read r2 and suggested the idea behind A1. If the Owner prefers a new ChatGPT session, the answer must state this, and the Owner decides whether it counts.
 
@@ -102,6 +104,10 @@ A review with the public part alone would not count, because G1 to G11 ask about
 
 **To allow it, the Owner would write, for example:** "I allow the hand-over of contract r14 and Gate Package r14, with the two hashes above, to ChatGPT for the planning review only."
 
+## Two more reviews: DPT-PLAN-016 and the rules for sprints
+
+Both belong to their own PRs. The questions are in the descriptions of [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) and [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54); a complete message for each lies on its branch as `Reviewer_Instruction` (local until the next publication).
+
 ## 6. After the answers
 
 | Review | If the result is good | Still open then |
@@ -111,3 +117,5 @@ A review with the public part alone would not count, because G1 to G11 ask about
 | 3 | The Owner decides about the policy | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
+| 6 | Receipt, then the Owner merges the plan; then building may start as a task of its own | The Owner's look at the pages; every condition for real data |
+| 7 | The text goes into both rule files, receipt, the Owner's merge | – |

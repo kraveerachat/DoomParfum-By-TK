@@ -66,7 +66,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 | **U04** storing facts | NOT STARTED; six contract questions with proposed answers | U01, U02, U03 | Contract text, after the U02 policy | Not for its tests; yes for the first real write |
 | **U05** reading facts | NOT STARTED | U03, U04 | Contract text | No |
 | **U06** read service | NOT STARTED | U05 | Little; the design exists | No |
-| **U07** live pages | BLOCKED; mock base V1.2 merged, 44 texts approved, L1 = R merged as a plan | U06, H-1, H-2, UP-G1 | Plan U07-A final (`DPT-PLAN-016`, local); building after its review and merge | No; it can start empty |
+| **U07** live pages | BLOCKED; mock base V1.2 merged, 44 texts approved, L1 = R merged as a plan | U06, H-1, H-2, UP-G1 | Plan U07-A final (`DPT-PLAN-016`, Draft #55); building after its review and merge | No; it can start empty |
 | **U08** taking in one image | NOT STARTED | U02, U03, U04 | Rights research for one file | **Yes:** an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | U06, U07, U08 | Storage options; screen-reader text in two languages | **Yes,** and one permitted image |
 | **U10** data ready for matching | NOT STARTED | U02, U04 | Proposal for one note vocabulary | **Yes:** accepted notes |
@@ -137,7 +137,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54 | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55 | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -154,8 +154,8 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **R-16** | Who reviews the plan for the pages without mock data, and then: merge it? | A reader who has not written it | `DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md`, own local branch |
-| **R-54** | Who reviews the rules for sprints, and then: merge them? | A reader who has not written them | `DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal.md`, section 10, on #54 |
+| **R-16** | Who reviews the plan for the pages without mock data, and then: merge it? | A reader who has not written it | [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
+| **R-54** | Who reviews the rules for sprints, and then: merge them? | A reader who has not written them | [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54), section 10 of the proposal |
 | **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |

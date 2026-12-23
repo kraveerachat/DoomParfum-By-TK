@@ -865,3 +865,13 @@ IMP-WEB-05 is only a proposed ID for building U07-A; the task does not exist yet
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `cd1492c` | S18, S19 | Fresh review of r3 |
 
 The order is a recommendation; none of the three needs another one first. The last to be merged takes in `main` again. IMP-WEB-05 is still only a proposed ID. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #55 open
+
+| Order | PR | Published head | Before the merge |
+|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016, pages without mock data (U07-A), Draft | `f006af8`, plan r2 | Planning review; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `bbf65cf`, r4 | Review; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `03ebac3` | Fresh review of r3 |
+
+Newer local commits on the three branches hold records and messages only. IMP-WEB-05 is still only a proposed ID. #43, #44 and #8 are unchanged.
