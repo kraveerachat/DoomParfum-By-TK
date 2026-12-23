@@ -1619,3 +1619,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-GOV-WORKFLOW-002 / S7 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `454264b` | N/A | Task note, report, summary, logs | Publication read back; validator 30/29, none from new text | Second check PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S8: rule text applied, closeout
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S8 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `454264b` | N/A | Both rule files (`622f194`), review record, receipt, task note, report, summary, logs | Both hashes as expected; validator 30/29, none from new text | PLANNING REVIEW READY; NOT IN FORCE; LOCAL_ONLY | This commit |

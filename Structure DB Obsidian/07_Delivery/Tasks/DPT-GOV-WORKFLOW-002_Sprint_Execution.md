@@ -2,7 +2,7 @@
 id: DPT-GOV-WORKFLOW-002
 project: DoomParfum By TK
 type: task
-status: acceptance-pending
+status: planning-review-ready
 owner: human-owner
 updated: 2026-12-23
 tags: [doomparfum, governance, workflow, public-safe]
@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `454264b`; S7 LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; r4 reviewed (READY WITH CHANGES), r5 answers it and is published; second check, the change of both files, receipt and the Owner's merge are open |
+| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `454264b`; S7 and S8 LOCAL_ONLY |
+| State | **PLANNING REVIEW READY, NOT IN FORCE:** r5 reviewed (READY); text in both rule files on this branch at `622f194`; receipt written. Open: publication of this checkpoint and the Owner's merge |
 
 ## Goal
 
@@ -107,6 +107,20 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `454264b40cb7b67d3e8b10e3394e46
 - **Not run:** second check of r5.
 - **Next action:** the Owner sends the message for the second check.
 
+### Session S8: rule text applied, governance closeout
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `89e4285ca16e3efdae51c1f9733dcd8ac06011ad`.
+
+- **Work:** review stored unchanged ([[2026-12-23_PR54_PR55_Successor_Planning_Review]]); text of r5 in both rule files at `622f1949384a9400bd6bda0b3cfdf3c9cac755aa`; receipt [[2026-12-23_202422_DPT-GOV-WORKFLOW-002_Sprint_Rules_Planning]]. Report: [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]].
+- **Decisions (Human Owner):** local application of the exact text of r5. The reviewer closed W4-B01 to W4-B03.
+- **Checks:** both hashes as expected, in two ways; documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** an independent check of the applied files.
+- **Next action:** the Owner allows the publication and merges #54. Not in force before.
+
+## Receipt
+
+[[2026-12-23_202422_DPT-GOV-WORKFLOW-002_Sprint_Rules_Planning]], SHA-256 `254d82123b290cc1fd6c5420146a1360af0165e5edc4004f454037cd442d7f94`. The only one; it is never edited.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -129,3 +143,7 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `454264b40cb7b67d3e8b10e3394e46
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Summary]] | S6 | `178020e14e8ad17c34947851e979ab1dc88deceba338f525ffb382627f2887a7` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]] | S7 | `0a27f60a59add507fd9036f1d932521747c8e59b00060f13d308ca15ea1cdee6` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Summary]] | S7 | `127d45c47617f72a6f2edb0c949583598ce04269684472a91c5fcce757c97e6c` | PUBLIC_SAFE |
+| [[2026-12-23_PR54_PR55_Successor_Planning_Review]] | S8 | `875b3126aabd53a6319bbab82d40b2c19b98d659919a9b4473faefb140a3013c` | PUBLIC_SAFE |
+| `2026-12-23_PR54_PR55_Successor_Planning_Review_Original.txt`, unchanged | S8 | `b2b8e42e538a3e4318a6db258d349356c4fae707a88f1da7bd5af0db1d530409` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]] | S8 | `b561448826636820b07a2402adc2a90398c19f7398465afb597de1931c4bf09f` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Summary]] | S8 | `6218a5d2279aff2065476ac31768c9a26627c04a2239728002802ab5aeaf063c` | PUBLIC_SAFE |
