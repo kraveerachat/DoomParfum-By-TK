@@ -20,7 +20,7 @@ Concrete proposals for the four units between the first accepted claim and the f
 | **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store is given, and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
 | **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
 | **U06** | Service that answers READ-1 | U05 is accepted | Shared test cases first, beside U05 |
-| **U07** | Live pages | U06 is accepted; #48 and #51 are merged and L1 answered; H-1, H-2 and UP-G1 are settled; permission to show is given | Planning PR "U07", **after the merge of #48 and #51.** The parts without data are U07-1, U07-3, U07-4, U07-6 and U07-7 |
+| **U07** | Live pages | For real data: U06 is accepted; #51 is merged; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | #48 is merged (2026-12-23). Planning PR "U07-A" for the parts without real data, **after the merge of #51;** draft in section 14 |
 
 **Nothing may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
 
@@ -94,7 +94,7 @@ One read-only service with two operations, exactly as READ-1 describes them.
 | **U07-4** Home, Notes, About | Section 6 | `views/`, `components/` |
 | **U07-7** missing tests from V1.2 | Language switch with filters and order, without JavaScript; message for a wrong filter in Thai. V1.2 was checked once for both, outside its test suite | `e2e/` |
 | **U07-6** spoken name of a list card (WEB-01) | Deferred here by the Owner on 2026-12-23. See below | `catalogue-entry`, `image-placeholder` |
-| **U07-5** 404 and errors | After L1 and the merge of the 404 amendment (#51), with its twelve criteria AC-404-1 to 12; status 503 when the catalogue is unavailable | `app/`, `proxy.ts` |
+| **U07-5** 404 and errors | L1 = option R is chosen for planning (2026-12-23). After the merge of the 404 amendment (#51) and the review of H-1 and H-2, with its twelve criteria AC-404-1 to 12; status 503 when the catalogue is unavailable | `app/`, `proxy.ts` |
 
 ### WEB-01, taken over from V1.2
 
@@ -214,15 +214,67 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 
 **No text exists yet** for sign-in (U07-2) and for "no edition stated". Both need an answer of the Owner before they are built.
 
-## 11. Order of the ordinary work
+## 11. What can be planned now, and what is blocked
 
-These are normal data and website tasks. They still start only after the conditions in section 1.
+State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. It gives no permission to build.**
 
-| Order | Task | Can be written now | Can be built now |
+| Task | Plan now | Build | Blocked by |
 |---|---|---|---|
-| 1 | U04-1, contract for storing | Yes, once the U02 policy is accepted | No |
-| 2 | U04-2, one write path, tested with invented rows | – | No |
-| 3 | U05-1 and U05-2, read rules and two functions | Beside U04-2 | No |
-| 4 | U06, service and shared test cases | Test cases beside U05 | No |
-| 5 | U07-1, -3, -4, -6, -7: the live website without private data | After the merge of #48 and #51 | No |
-| 6 | U07-2, U07-5: sign-in, 404 and errors | After L1; needs the security review | No |
+| **U04-1** contract for storing | Prepared in sections 2 and 9; the planning PR follows the U02 policy | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
+| **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
+| **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
+| **U06** application service | **Yes:** the shared test cases of section 12 need no database | No | U05 |
+| **U07-A** live pages, tested with invented answers | **Yes, after the merge of #51.** Draft in section 14 | After its own merged plan. The merged map lets a presentation part on invented data run beside the other units | #51; the Owner's exact approval |
+| **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
+
+**U03 stays a condition for every private read or write.** Nothing in U07-A shows, stores or fetches a real value.
+
+## 12. The three connections between the units
+
+| From, to | What crosses it | Who checks | Already there |
+|---|---|---|---|
+| **Database to U05** | Only selected values with current permission | Database role and rules of U05 | Tables; no rule for this role |
+| **U05 to U06** | `list_page`, `get_profile` (section 3). A field is a value, `unknown` or `unavailable` | U06, once more directly before sending | Design only |
+| **U06 to the website** | One text answer in the form `post30.read.response.v1`, or a safe error | The website's own validator | **Yes, in V1.2:** `ReadAdapter` with `catalogue` and `profile`, `createReader`, limits and validator |
+
+**From mock to live, one place.** V1.2 chooses its data source in `server/reader.ts`. In mode `live` it uses a closed reader today, which answers "temporarily unavailable". U07-B replaces only this one. The pages do not change with the data source.
+
+**Shared test cases for U06 and the website.** One set of recorded, invented answers that both sides must judge alike:
+
+| No. | Answer | Both sides |
+|---|---|---|
+| 1 | Empty list | Accept |
+| 2 | One record with name and brand; all else `unavailable` | Accept |
+| 3 | One record with an `unknown` year and an `incomplete` note list | Accept |
+| 4 | 20 records and a next page | Accept |
+| 5 | 21 records; more than 64 KiB; unknown extra field; wrong version | Refuse |
+| 6 | A value without its origin record, or with one that lacks publisher, review date or permission date | Refuse |
+| 7 | A record marked as invented, in live mode | Refuse |
+| 8 | Hidden and missing record | The same answer, byte for byte, except the request number |
+
+**One gap to know:** the website's validator accepts an origin record with an empty licence, credit or link, because READ-1 allows it. It cannot know whether that is permitted. So **U06 must check, before sending, that a required credit is present**; this is a test of U06, not of the website.
+
+## 13. Images until U08 and U09
+
+- Every record shows the placeholder of V1.2: the first letter on paper and "Image not available". The read contract allows nothing else today (`image: placeholder`).
+- **No picture from the dataset, a shop or the maker is loaded, linked or copied,** also not as a link in a source line.
+- The placeholder says nothing about the bottle. The visible text stays; its order in the spoken link is WEB-01 (U07-6).
+- When U09 exists, the picture replaces the placeholder for that record only. If its permission ends, the placeholder returns.
+
+## 14. Draft: first web plan after the merge of #51 (U07-A)
+
+**Not opened, no ID assigned.** The text for a planning PR of its own.
+
+| Item | Proposal |
+|---|---|
+| **Goal** | The five pages work in a build without mock data, in English and Thai, and say honestly that nothing is released yet |
+| **Data** | None real. Tests use the invented answers of section 12 through a test source that is not part of the finished build |
+| **Included** | U07-1 the source switch and a check that the live build has no mock content; U07-3 the 44 approved texts; U07-4 Home, Notes and About without mock data (section 6); U07-6 WEB-01; U07-7 the two missing tests |
+| **Not included** | Sign-in, sessions, a connection to any service, the 404 for records (U07-5), images, publication outside this computer |
+| **Files** | `server/reader.ts`, `server/catalogue.ts`, `views/home`, `about`, `notes`, `components/perfume-entry`, `notes-index`, `query-input`, `catalogue-entry`, `image-placeholder`, `i18n/`, `proxy.ts`, tests |
+| **Mock V1.2** | Stays buildable and unchanged for visitors; its tests keep passing. WEB-01 may change the spoken order in both builds: *the Owner confirms this in the plan* |
+| **Finished when** | 1. A search in the finished live build finds no mock name, record or text. 2. Every page answers in both languages with approved texts only. 3. Empty, unknown, unavailable, incomplete and failed each have a test. 4. A failed source never shows the empty text. 5. The five conditions of WEB-01 are met. 6. Phone and desktop, keyboard, and an accessibility check in Chrome and Edge |
+| **Review** | Functional review by somebody who did not write it; no security approval follows from it |
+| **Open for the Owner** | Texts for sign-in later (U07-2); the wording if a page has to say that no edition is stated |
+
+**Why this is useful early:** it removes the mock content and settles all honest states before the first real record. It does not make that record arrive sooner; U01 to U03 decide that.

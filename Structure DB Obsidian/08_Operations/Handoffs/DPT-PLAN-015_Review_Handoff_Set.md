@@ -15,8 +15,8 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 
 | No. | Review | Exact version | Reviewer | State |
 |---|---|---|---|---|
-| 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. Published; the Owner may merge #48 |
-| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | Revision 4 answered: READY WITH CHANGES. **PENDING:** final check of revision 5. Published, ready to send |
+| 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
+| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning. Nothing to send |
 | **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
@@ -27,9 +27,11 @@ Every answer goes to the Owner unchanged. None of these reviews is a security re
 
 ## 1. V1.2: answered
 
-The reader supported V12-A01, A03, A04, A07, A08 and A10, and found that the language switch without JavaScript, together with filters and order, was not fully shown. The author checked it: 40 of 40 in Chrome and in Edge. The [record and evidence](https://github.com/kraveerachat/DoomParfum-By-TK/blob/8b001e6a82c605bc3b3ea055330c6469482bb099/Structure%20DB%20Obsidian/08_Operations/Reports/IMP-WEB-03/2026-12-23_IMP-WEB-03_Second_Reading_and_Focused_Check.md) and the one receipt are published on #48, which is Ready for Review. Next: the Owner's merge.
+The reader supported V12-A01, A03, A04, A07, A08 and A10, and found that the language switch without JavaScript, together with filters and order, was not fully shown. The author checked it: 40 of 40 in Chrome and in Edge. The [record and evidence](https://github.com/kraveerachat/DoomParfum-By-TK/blob/8b001e6a82c605bc3b3ea055330c6469482bb099/Structure%20DB%20Obsidian/08_Operations/Reports/IMP-WEB-03/2026-12-23_IMP-WEB-03_Second_Reading_and_Focused_Check.md) and the one receipt are on `main` since the merge of #48 on 2026-12-23.
 
-## 2. Localized 404, revision 5
+## 2. Localized 404, revision 5: answered
+
+ChatGPT, continued session, documents only: no planning conflict left. The Owner decided that no extra sentence about the redirect is added, because it would be an assurance nobody has checked; the existing rules and H-2 stay. Record and receipt are on the branch of #51. The rest of this section is kept as the request that was sent.
 
 | Read | Link |
 |---|---|
@@ -104,8 +106,8 @@ A review with the public part alone would not count, because G1 to G11 ask about
 
 | Review | If the result is good | Still open then |
 |---|---|---|
-| 1 | Done. The Owner merges #48 | Security check before live or shared use; WEB-01 in U07 |
-| 2 | The Owner answers L1; receipt; merge of #51 | H-1, H-2, UP-G1; the live 404 stays blocked |
+| 1 | Done and merged | Security check before live or shared use; WEB-01 in U07 |
+| 2 | Done: L1 = R for planning, receipt written. The Owner merges #51 after its publication | H-1, H-2, UP-G1; the live 404 stays blocked |
 | 3 | The Owner decides about the policy | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
