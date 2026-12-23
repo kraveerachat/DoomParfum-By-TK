@@ -1158,3 +1158,7 @@ Records the bounded publication of #48, #50 and #51 and eight Owner decisions. A
 ## 2026-12-23 — DPT-PLAN-015 S15: complete review requests, evidence for the first perfume
 
 Adds a review request for amendment A1, makes the one for policy r3 self-contained, sorts the evidence for the first perfume into four kinds, and turns the U04 to U07 proposals into start conditions and next steps. Outdated retrieval states and "six claims" are corrected. DATA-02, policy r3, A1 and all claim states are unchanged. [[DPT-PLAN-015_Review_Handoff_Set]]
+
+## 2026-12-23 — DPT-PLAN-015 S16: combined review package, permissions for each field, U13
+
+Puts the reviews of policy r3 and amendment A1 into one package with two verdicts. Adds permissions for each field, one text for each state and U13 to the plans. Corrects outdated retrieval states and mixed-up state texts. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S16_Report]]

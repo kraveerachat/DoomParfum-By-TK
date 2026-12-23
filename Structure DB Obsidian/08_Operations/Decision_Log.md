@@ -782,3 +782,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Handed over by the Owner:** the second reading of V1.2 (ACCEPT WITH FINDINGS) and the check of 404 revision 4 (READY WITH CHANGES), both by ChatGPT in a continued session.
 - **Instruction:** if the conditions for the mock are met, write the acceptance records and the receipt; correct the 404 amendment as little as possible; complete the review packages for U02, A1 and U01.
 - **Not decided:** L1, A1, the U02 policy, a reviewer for both, the second person (P2), the hand-over of the private U01 files, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: third publication, #48 Ready for Review, instruction for the closeout
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads, with their descriptions, and #48 set to Ready for Review. Used and ended. Successor commits are not covered.
+- **Instruction:** prepare the merge of V1.2; one package for policy r3 and A1 with separate verdicts; a manifest for the private U01 files, without a hand-over; plans for U04 to U13; a proposal, not a change, for the workflow.
+- **Not decided:** the merge of #48, L1, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.

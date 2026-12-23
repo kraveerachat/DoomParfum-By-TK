@@ -80,6 +80,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-22_DPT-PLAN-015_S7_Next_Session_Handoff]] | S7 | `a52a98cbd4ddffd01b9247ab90811655ca96878fefc6cb8a45c388ac59880464` | PUBLIC_SAFE |
 | [[2026-12-22_DPT-PLAN-015_S7_Summary]] | S7 | `c1c975d62fa533504916e5eb56d695d14a8e96c2e95b16dff42b63e51134ef10` | PUBLIC_SAFE |
 | [[DPT-PLAN-015_U02_Task_Proposal]] r2 | S10 | `f1546c5ed0b1778462d1dfe0dafe60a354ee56d3c8fb6f92c32abc37bd3f9011` | PUBLIC_SAFE |
+| [[DPT-PLAN-015_U02_A1_Combined_Review_Package]] | S16 | `cea69101da4da6fc30463a2f0c6f38352eff33f499d454b5539d14da24c2b948` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S16_Report]] | S16 | `0138a6f94da58f18675576f1b4dc33766c3dd2ad27efaec029e87733ef00b06c` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S16_Summary]] | S16 | `d30c08a9bff9587cde111ee08a2a861839553f4ebd92ee057e4f82ec1cb0540e` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -322,3 +325,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b5dc206527
 - **Not run:** any independent review; database, unit and browser tests on this branch (no code changed). No request to the maker's site. **Tools:** Git, GitHub CLI, Python.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no identity accepted; DATA-02 in force; DATA-01, DATA-04 and SEQ-01 PENDING; U03, W-R7, H-1, H-2, UP-G1 and all specialized reviews; #8, #43, #44. S15 is LOCAL_ONLY.
 - **Next action:** publication; then the Owner merges #48, sends reviews 2 to 4 and decides about the private files for review 5.
+
+### Session S16: publication 3, V1.2 ready to merge, combined package for U02 and A1
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `d0012e2abd3577015d04f94af246832edff96f17`. Full record: [[2026-12-23_DPT-PLAN-015_S16_Report]]; summary: [[2026-12-23_DPT-PLAN-015_S16_Summary]].
+
+- **Publication event:** #48 `8b001e6` (Ready for Review), #50 `d0012e2` and #51 `f5d8966` (Drafts), read back at 2026-12-23T07:45:35Z. The authorization has ended. This supersedes "LOCAL_ONLY" for S15.
+- **Work:** combined review package at `fae599cf4e6ae18694f823d63554934722d1ecd5`; U01 manifest; U04 to U07, sections 8 to 11; U13; status page. Policy r3 and A1 are not edited.
+- **Decisions:** none by the agent beyond routine wording. Policy r3 and A1 stay PENDING without a reviewer.
+- **Checks on the records:** documentation validator 52 (`IMP-P1-01`) and 51 (`IMP-P1-02`) messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; unit, browser and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S16 is LOCAL_ONLY.
+- **Next action:** the Owner merges #48; the 404 check; a fresh reviewer for the package.

@@ -754,3 +754,14 @@ All three are Drafts. A1 to DATA-02 has its own review and does not come into fo
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `b5dc206`, policy r3, A1 r1 | Review requests, updated evidence and proposals | Fresh review of r3 |
 
 All three are Drafts. New follow-up for U07: two missing tests of V1.2 (U07-7). New question for U02: a rule for the two materials of the pilot. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #48 Ready for Review
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `8b001e6`, code `1f54af8`, **Ready for Review** | Nothing | The Owner |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f5d8966`, r5 | S8, consistency check | Final check of r5, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `d0012e2`, policy r3, A1 r1 | S16, combined package | Fresh review of r3 |
+| – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | `b1ed25e`, proposal | The Owner's answers W-1 to W-3 |
+
+After the merge of #48, `main` is taken into #50 and #51; three log files will conflict, and both sides are kept. #43, #44 and #8 are unchanged. New question for U04-1: what happens to a stored value whose permission has ended.

@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — V1.2 ready for the Owner's merge; one package for policy r3 and A1
+
+Supersedes the published heads, "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** #48 `8b001e6`, **Ready for Review**; #50 `d0012e2` and #51 `f5d8966`, Drafts. `main` is still `12f829a`; nothing is merged.
+- **Merge checklist for #48:** [[2026-12-23_DPT-PLAN-015_S16_Report]], section 3. The merge accepts the mock only.
+- **Waiting for reviewers:** 404 revision 5; policy r3 and amendment A1 ([[DPT-PLAN-015_U02_A1_Combined_Review_Package]]), nobody appointed; U01 r14, hand-over not allowed.
+- **New, LOCAL_ONLY:** the package, more exact plans for U04 to U13, and a proposal for sprints (`DPT-GOV-WORKFLOW-002`, own branch).
+- **Nothing accepted for the live catalogue:** 0 claims, 0 identities, no right to store or show. DATA-02 is in force unchanged.
+- **Next:** merge of #48, then the open reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
 ## 2026-12-23 — V1.2 has its receipt; 404 revision 5; reviews for U02 and A1 ready
 
 Supersedes the published heads, "V1.2 waits for the second reading" and "Next" in the entry below.

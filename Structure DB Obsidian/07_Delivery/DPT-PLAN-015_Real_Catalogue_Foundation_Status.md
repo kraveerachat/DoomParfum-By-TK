@@ -15,7 +15,7 @@ For the Human Owner. State on 2026-12-23, `main` `12f829a4e07907031d65060aceaef2
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The mock catalogue V1.2 has met its conditions on the agent side** and has its receipt; it waits for publication and the Owner's merge. The 404 amendment was read again and is now revision 5. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The mock catalogue V1.2 is published with its receipt and Ready for Review (#48, `8b001e6`).** Only the Owner's merge is missing. Revision 5 of the 404 amendment is published for its final check. Policy r3 and amendment A1 now share one review package. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -32,22 +32,22 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | Topic | What is ready | What is missing | Who acts |
 |---|---|---|---|
 | **U01**, reviewing claims | Contract r14 and a complete private package for the planning reviewer, hashes checked again on 2026-12-23; claim register and batch outline | Planning review, security review, Q-F, G-IND, BatchA | Reviewers, then the Owner |
-| **U02**, identity and edition | Policy r3 with a complete review request ([[DPT-PLAN-015_U02_Planning_Review_Handoff]]); amendment A1 with its own ([[DPT-PLAN-015_DATA-02_A1_Review_Handoff]]) | A fresh reviewer for both; a second named person; a rule for the two materials of the pilot, before any note is shown | Reviewer and Owner |
+| **U02**, identity and edition | Policy r3 and amendment A1 in one review package with two separate verdicts: [[DPT-PLAN-015_U02_A1_Combined_Review_Package]] | A fresh reviewer for both; a second named person; a rule for the two materials of the pilot, before any note is shown | Reviewer and Owner |
 | **Retrieval data** | Real retrieval time, file hash and dataset revision for all five pilot records | Nothing for the pilot. The same two files also hold all 1,479 perfumes and 160 houses | – |
 | **First perfume** | The evidence in four separate kinds: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2 | One look at the maker's page; seven accepted claims; a second person | Owner, then reviewers |
 | **Enough evidence?** | For identity: U02 policy, sections 2 and 7 | For claims in general: how many sources are enough, and what to do when good sources disagree (question G3 of the U01 planning review) | U01 reviewer |
-| **Right to store** | The question is prepared field by field | NOT GRANTED for any field | Owner, before U04 |
+| **Right to store** | The question is prepared field by field: [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 9 | NOT GRANTED for any field | Owner, before U04 |
 | **Right to show** | The same | NOT GRANTED for any field | Owner, before U07 |
-| **Credit** | Wording recorded: "Scento — Scento Perfume Database", link, licence link, note of changes | Its place on the page (LT-23). The publisher states CC BY 4.0; its right to every field is NOT VERIFIED | Owner, with the texts |
+| **Credit** | Wording recorded: "Scento — Scento Perfume Database", link, licence link, note of changes | Its place on the page. The wording LT-23 is approved. The publisher states CC BY 4.0; its right to every field is NOT VERIFIED | Owner, with the texts |
 
 ## 3. Preparation of the live website
 
 | Unit | Prepared | First thing to settle | Waits for |
 |---|---|---|---|
-| **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, and how a mistake is undone | U01, U02, U03 |
+| **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, how a mistake is undone, and what happens to a stored value whose permission ends | U01, U02, U03 |
 | **U05**, reading | Two read functions and their rules | Which rows the application may read | U03, U04 |
 | **U06**, service | Two operations, limits, shared test cases | Nothing new; READ-1 is the design | U05 |
-| **U07**, pages | What V1.2 can reuse, five tasks, draft texts | L1, UP-G1. The texts are approved | U06 |
+| **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state | L1, UP-G1 | U06 |
 
 Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 
@@ -66,7 +66,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 | **U04** storing facts | NOT STARTED; six contract questions with proposed answers | U01, U02, U03 | Contract text, after the U02 policy | Not for its tests; yes for the first real write |
 | **U05** reading facts | NOT STARTED | U03, U04 | Contract text | No |
 | **U06** read service | NOT STARTED | U05 | Little; the design exists | No |
-| **U07** live pages | BLOCKED; mock base V1.2 has its receipt, 44 texts approved | U06; L1, H-1, H-2, UP-G1 | Plan for the parts without data, after the merge of #48 and #51 | No; it can start empty |
+| **U07** live pages | BLOCKED; mock base V1.2 waits only for the Owner's merge, 44 texts approved | U06; L1, H-1, H-2, UP-G1 | Plan for the parts without data, after the merge of #48 and #51 | No; it can start empty |
 | **U08** taking in one image | NOT STARTED | U02, U03, U04 | Rights research for one file | **Yes:** an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | U06, U07, U08 | Storage options; screen-reader text in two languages | **Yes,** and one permitted image |
 | **U10** data ready for matching | NOT STARTED | U02, U04 | Proposal for one note vocabulary | **Yes:** accepted notes |
@@ -85,7 +85,7 @@ U04 to U06 may be tested with invented test rows. That does not replace an accep
 | **Collection**, U12 | Cart-list contract, beside U06 | Everything that saves private data, until sign-in is accepted | A bookmark list with shop links, no checkout |
 | **Deployment**, U13 | Choice of place, beside U05 | The move itself, until U07 is accepted | One private place with a tested restore |
 
-U13 does not wait for images or matching. U12 does not either. More detail for U08 to U12: [[DPT-PLAN-015_U08_U12_Dependencies]]. **None of this shortens the way to the first perfume.**
+U13 does not wait for images or matching. U12 does not either. More detail for U08 to U13: [[DPT-PLAN-015_U08_U12_Dependencies]]. **None of this shortens the way to the first perfume.**
 
 ## 6. What must happen, and what can wait
 
@@ -105,7 +105,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | No. | Blocker | Closed by |
 |---|---|---|
 | B7 | U05 and U06 built and reviewed | Agent, reviewers |
-| B8 | V1.2 (#48) merged, as the base of the live pages. Its review is done | Owner |
+| B8 | V1.2 (#48) merged, as the base of the live pages. Its review and its receipt are done and published | Owner |
 | B9 | Amendment r5 (#51) checked, L1 answered, merged; then H-1 and H-2 | Planning reviewer, Owner, specialized reviewer |
 | B10 | Permission to show; the 44 texts are approved since 2026-12-23; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
 
@@ -118,6 +118,7 @@ The first record is `afnan-9-am` with its house: **name, brand and source credit
 ```text
 now, side by side     U01 planning review · check of U02 r3 and of A1 · U03 successor review
                       merge of V1.2 · final check of 404 r5 · one look at the maker's page
+after V1.2 and 404    plan for the live pages without data (U07); no code yet
 then                  U01 security review ► Q-F ► BatchA ► seven claims ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
 ```
@@ -135,6 +136,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** READY WITH CHANGES, now revision 5 | No final approval of the contract text |
@@ -148,13 +150,13 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **PUB** | Publish the new commits of #48, #50 and #51? | Yes. Without it no reviewer can open revision 5 or the new requests | Final report of 2026-12-23 |
-| **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_Review_Handoff_Set]] |
+| **M48** | Merge #48? | Yes, with a merge commit | Checklist in [[2026-12-23_DPT-PLAN-015_S16_Report]], section 3 |
+| **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, later. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 
-**After the publication:** the merge of #48. **After the check of revision 5:** L1.
+**After the check of revision 5:** L1. **When the reviewer of policy r3 and A1 is found:** publish the combined package, or hand over the prepared files.
 
 **Later:** U1 (security review of r14), U3 (who answers the claims) and W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.
