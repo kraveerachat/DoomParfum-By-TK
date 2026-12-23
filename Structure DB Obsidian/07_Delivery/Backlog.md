@@ -860,7 +860,7 @@ IMP-WEB-05 is only a proposed ID for building U07-A; the task does not exist yet
 | Order | PR | Published head | Local, not published | Before the merge |
 |---|---|---|---|---|
 | – | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | **MERGED** 2026-12-23, `902cf08` | – | – |
-| 1 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `e613afc`, plan r2 | Draft PR; planning review; receipt |
+| 1 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `f006af8`, plan r2 | Draft PR; planning review; receipt |
 | 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `bbf65cf`, r4 | Review; the change of both rule files; receipt |
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `cd1492c` | S18, S19 | Fresh review of r3 |
 
