@@ -1166,3 +1166,39 @@ The Owner chose a focused second reading before acceptance and deferred WEB-01 t
 ## 2026-12-23 — IMP-WEB-03 S13: second reading, focused check, receipt
 
 The second reading gave ACCEPT WITH FINDINGS. Its finding on the language switch without JavaScript is answered by a focused check. The one receipt covers the mock only; no approval for live or shared use. The website is unchanged. [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S1: localized 404 amendment proposed
+
+Documentation only, local. Proposes how a missing live record is answered while the open Next.js fault exists. Contract r8 is not edited. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S2: amendment revision r2
+
+Records Draft #51 at `3cd6881`. Revision r2, local: withdraws the JavaScript-dependent 404 and recommends a redirect to one fixed, complete 404. Not in force. [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S3: `main` integrated, amendment revision r3
+
+Records Draft #51 at `dc5088e` and the merge of #46. Revision r3 spells out the tradeoff of the redirect. The proposed clauses are unchanged and not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S4: review handoff for r3
+
+Takes in `main` `12f829a`. Adds a handoff for the planning reviewer with three points about revision 3. The amendment is unchanged and not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S5: external review and revision 4
+
+Stores the bounded external review of #48, #50 and #51 unchanged. Revision 4 names every affected clause of contract r8, keeps the live 404 blocked until the amended checks pass, and holds back one comparison exception for specialized review. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S6: review of revision 4 commissioned
+
+Records the publication of #51 and the Owner's decision to commission the check of revision 4. Option R stays the preferred direction, not an approval. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S7: amendment revision 5
+
+Answers the review of revision 4 with two wording corrections in section 5.1. No rule, criterion or gate changes; contract r8 is not edited; the amendment is not in force. [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S8: revision 5 published and compared with r8
+
+Records the publication of revision 5 in #51 and the author's comparison with contract r8. No contradiction found; one question for the reviewer. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S9: planning closeout of revision 5
+
+Takes in `main` `540d049`. Records the review of revision 5, the Owner's choice of option R for planning only, and the one receipt of #51. The amendment and contract r8 are unchanged; nothing is in force before the merge. [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
