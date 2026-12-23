@@ -1214,3 +1214,7 @@ Plan r2 records P16-1 to P16-4, a stop rule for the 404 page, all search states 
 ## 2026-12-23 — DPT-PLAN-016 S3: Draft PR #55, review and start prepared
 
 Records the publication; adds the reviewer message and the entry point for building. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S3_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S4: review answered, plan r3
+
+Plan r3 answers P16-A01 to P16-A04; the review is stored unchanged. No website code changed. [[2026-12-23_DPT-PLAN-016_S4_Report]]
