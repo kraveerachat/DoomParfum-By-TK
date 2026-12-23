@@ -775,3 +775,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **TXT-1: all 44 live texts approved as recommended,** LT-13 with sentence (a). English and Thai keep the same meaning. The approved V1.2 texts stay.
 - **U2:** the planning review of U01 r14 by ChatGPT is prepared. Private files are not transferred without a separate, explicit authorization.
 - **Not authorized:** live implementation, real data, promotion of claims, closing of a security gate, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: second publication, results of two reviews handed over
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended. Successor commits are not covered.
+- **Handed over by the Owner:** the second reading of V1.2 (ACCEPT WITH FINDINGS) and the check of 404 revision 4 (READY WITH CHANGES), both by ChatGPT in a continued session.
+- **Instruction:** if the conditions for the mock are met, write the acceptance records and the receipt; correct the 404 amendment as little as possible; complete the review packages for U02, A1 and U01.
+- **Not decided:** L1, A1, the U02 policy, a reviewer for both, the second person (P2), the hand-over of the private U01 files, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.

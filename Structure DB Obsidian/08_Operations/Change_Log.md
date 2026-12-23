@@ -1154,3 +1154,7 @@ Stores the external review unchanged. Policy r3 answers U02-01 to U02-04 and giv
 ## 2026-12-23 — DPT-PLAN-015 S14: publication, Owner decisions, proposed amendment to DATA-02
 
 Records the bounded publication of #48, #50 and #51 and eight Owner decisions. Adds the proposed amendment A1 to DATA-02 (not in force), the approved wording of all 44 live texts, WEB-01 as a condition of U07, and one handoff page for five reviews. Documentation only. [[DPT-PLAN-015_Review_Handoff_Set]]
+
+## 2026-12-23 — DPT-PLAN-015 S15: complete review requests, evidence for the first perfume
+
+Adds a review request for amendment A1, makes the one for policy r3 self-contained, sorts the evidence for the first perfume into four kinds, and turns the U04 to U07 proposals into start conditions and next steps. Outdated retrieval states and "six claims" are corrected. DATA-02, policy r3, A1 and all claim states are unchanged. [[DPT-PLAN-015_Review_Handoff_Set]]

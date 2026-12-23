@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S13 published as Draft #50 (`8d42f30`); S14 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S14 published as Draft #50 (`b5dc206`); S15 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -298,3 +298,27 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `8d42f307c2
 - **Not run:** any independent review; unit, browser and database tests (no code changed). **Tools:** Git, GitHub CLI, curl, Python.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no identity accepted; DATA-01, DATA-04 and SEQ-01 PENDING; deferred security reviews; all gates and unit states; #8, #43, #44. S14 is LOCAL_ONLY.
 - **Next action:** the Owner sends reviews 1 and 2, names a fresh reviewer for 3 and 4, and decides about publishing S14.
+
+### Session S15: publication 2, review requests for U02 and A1, evidence and next proposals
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b5dc206527fe46502e0586083a1a3f1d584b927c`. This entry is the full record.
+
+- **Publication event:** one Owner authorization for three exact heads, used and ended. One atomic, non-forced push. Read back from GitHub at 2026-12-23T07:22:16Z: all OPEN, Draft, no conflict with `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`, no auto-merge, not merged. Descriptions equal the prepared texts; 61 of 61 links open. This supersedes "LOCAL_ONLY" for S14, for S12 of IMP-WEB-03 and for S6 of LR-08.
+
+| PR | From | To |
+|---|---|---|
+| #48 | `a5a950f5f5af704d8dff345e27c5436b0609142b` | `3f1c704ed179a6ad5ecb385d618cf8afdd6991da`, code still `1f54af8` |
+| #50 | `8d42f307c2494be27559f5c48e88625d91b0dd3f` | `b5dc206527fe46502e0586083a1a3f1d584b927c` |
+| #51 | `2e169cfb53c06735375e856c99e614d17a115564` | `b72c2d03ba66088ec73710ee67d8c4b95c58223b` |
+
+- **Plan and scope:** the Owner's instruction of 2026-12-23 (multi-workstream continuation), workstreams C, D and E. Documents only.
+- **U02 (C):** [[DPT-PLAN-015_U02_Planning_Review_Handoff]] is now enough together with policy r3. Pilot, claims, sorting groups and the whole catalogue are compared in one table and agree. **Two points found by the author:** the policy has no rule for the two materials of the pilot, and an old product can keep a similar one OPEN for ever. Policy r3 is not edited, because it is under review; both are put to the reviewer as question R7.
+- **A1 (D):** new review request [[DPT-PLAN-015_DATA-02_A1_Review_Handoff]]. Checked: a merge of #50 alone does not activate A1, because #50 does not change the decision register, the register has no entry for A1, and A1 asks for three steps that have not happened. A1 is not edited.
+- **U01 (E):** contract r14 and Gate Package r14 have the recorded hashes, in the review folder and in the frozen original; all other files of the folder match their list. Entry point: the start page in the private folder. Afterwards the copies of the public notes in it were renewed. Nothing was sent.
+- **First perfume (E):** [[DPT-PLAN-015_First_Record_Owner_Review]], section 2, keeps retrieval, facts, identity and rights apart. Corrected: "CSV open" in two documents, and "six claims", which is seven.
+- **U04 to U07 (E):** [[DPT-PLAN-015_U04_U07_Task_Proposals]] names for each unit when code may start and what the next step is. U04-1 has six questions with proposals. U07-7 takes over two missing tests of V1.2. Nothing was implemented.
+- **The other branches, local:** #48 `8b001e6a82c605bc3b3ea055330c6469482bb099` (S13: second reading, focused check, receipt) and #51 `f5d89665c6303a120d55c37d219eecd30cb947d4` (S7: amendment r5 at `3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`).
+- **Checks:** 1,479 / 160, 812 / 472 / 195, 176 batches, 6,236 / 7,464 / 20,187 and the wave table counted again from the two retained files, whose hashes equal the packet: all equal. Validator 52 (`IMP-P1-01`) and 51 (`IMP-P1-02`) messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** any independent review; database, unit and browser tests on this branch (no code changed). No request to the maker's site. **Tools:** Git, GitHub CLI, Python.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no identity accepted; DATA-02 in force; DATA-01, DATA-04 and SEQ-01 PENDING; U03, W-R7, H-1, H-2, UP-G1 and all specialized reviews; #8, #43, #44. S15 is LOCAL_ONLY.
+- **Next action:** publication; then the Owner merges #48, sends reviews 2 to 4 and decides about the private files for review 5.

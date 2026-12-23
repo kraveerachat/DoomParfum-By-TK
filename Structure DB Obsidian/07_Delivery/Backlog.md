@@ -744,3 +744,13 @@ All three are Drafts. #43, #44 and #8 are unchanged. The order is a recommendati
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `8d42f30`, policy r3 | S14 with amendment A1 | Fresh review of r3 |
 
 All three are Drafts. A1 to DATA-02 has its own review and does not come into force with a merge of #50. WEB-01 is taken over by U07. #43, #44 and #8 are unchanged. The order is a recommendation.
+
+## 2026-12-23 — PR Workstream Index update: after the second reading and the check of 404 r4
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `3f1c704`, code `1f54af8` | Second reading, focused check, receipt | Publication, then the Owner |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `b72c2d0`, r4 | Revision 5 | Final check of r5, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `b5dc206`, policy r3, A1 r1 | Review requests, updated evidence and proposals | Fresh review of r3 |
+
+All three are Drafts. New follow-up for U07: two missing tests of V1.2 (U07-7). New question for U02: a rule for the two materials of the pilot. #43, #44 and #8 are unchanged.

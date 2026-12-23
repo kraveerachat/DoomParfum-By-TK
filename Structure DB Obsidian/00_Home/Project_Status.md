@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — V1.2 has its receipt; 404 revision 5; reviews for U02 and A1 ready
+
+Supersedes the published heads, "V1.2 waits for the second reading" and "Next" in the entry below.
+
+- **Drafts on GitHub, authorization ended:** #48 `3f1c704`, #50 `b5dc206`, #51 `b72c2d0`. `main` is still `12f829a`; nothing is merged.
+- **New, LOCAL_ONLY:** #48 with the second reading (ACCEPT WITH FINDINGS), a focused check of its finding and the one receipt, for the mock only; #51 with amendment r5; #50 with complete review requests for policy r3 and amendment A1.
+- **Nothing accepted for the live catalogue:** 0 claims, 0 identities, no right to store or show. DATA-02 is in force unchanged.
+- **Next:** publication, merge of #48, and the open reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
 ## 2026-12-23 — Answers published, Owner decisions recorded
 
 Supersedes "LOCAL_ONLY", "0 texts" and "Next" in the entry below.
