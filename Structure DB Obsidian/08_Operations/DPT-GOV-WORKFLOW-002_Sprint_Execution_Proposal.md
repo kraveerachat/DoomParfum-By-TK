@@ -5,14 +5,16 @@ type: governance_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-23
-revision: r1
+revision: r2
 tags: [doomparfum, governance, workflow, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# Proposal: one sprint, several tasks, one report (PROPOSED, r1)
+# Proposal: one sprint, several tasks, one report (PROPOSED, r2)
 
-For the Human Owner. **Nothing here is in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are not changed. If the Owner agrees, a later commit on this branch adds the text of section 5 to the workflow, and the Owner merges it.
+For the Human Owner. **Nothing here is in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are not changed. If the Owner agrees, a later commit on this branch adds the texts of section 5 to both files, and the Owner merges it.
+
+r2 adds the check against the existing rules (section 8), one sentence for `AGENTS.md`, and the limit of the publication form. The five kinds and the way a sprint runs are unchanged.
 
 ## 1. Why
 
@@ -22,7 +24,7 @@ Since 2026-12-22 the Owner gives one instruction for several tasks and gets one 
 |---|---|
 | **Who may decide what** | Small wording choices, Owner answers and reviewer results appear in the same lists. The reader has to sort them |
 | **What a publication covers** | Each one was limited to exact commits, but the form was agreed again every time |
-| **Session records** | §4.7 asks for a separate report and summary for each session. In 18 short sessions (DPT-PLAN-015 S8 to S15, IMP-WEB-03 S9 to S13, LR-08 S3 to S7) only the entry in the task note was written. **That departs from the rule** and is stated here openly. Nothing is added afterwards under an old date |
+| **Session records** | §4.7 asks for a separate report and summary for each session. In 18 short sessions (DPT-PLAN-015 S8 to S15, IMP-WEB-03 S9 to S13, LR-08 S3 to S7) only the entry in the task note was written. **That departs from the rule** and is stated here openly. Nothing is added afterwards under an old date, and a new rule would not make it right for the past |
 
 ## 2. Five kinds of decision and evidence
 
@@ -61,9 +63,11 @@ ENDS:        after the check of the result, or if a start value differs
 
 Before the push, the agent checks both values, that nothing is lost, and that no private data or changed receipt is included. Afterwards it reads the result back and records the time.
 
-## 5. Exact text for the workflow
+**What the form does not do.** It does not replace §5.6. In the normal way, the agent publishes with its own limited GitHub identity. That identity does not exist yet (`AGENT_CREDENTIAL_REQUIRED`), so each publication with the Owner's login is a one-time exception that the Owner allows in writing. The form gives this exception exact limits.
 
-To be added to `DEVELOPMENT_WORKFLOW.md` as a new §4.8, only after the Owner agrees:
+## 5. Exact text
+
+**In `DEVELOPMENT_WORKFLOW.md`.** To be added to `DEVELOPMENT_WORKFLOW.md` as a new §4.8, only after the Owner agrees:
 
 > ### 4.8 Consolidated sprints
 >
@@ -71,11 +75,17 @@ To be added to `DEVELOPMENT_WORKFLOW.md` as a new §4.8, only after the Owner ag
 >
 > Every decision or record in a sprint is marked as one of: *routine agent decision*, *Human Owner decision*, *independent reviewer decision*, *publication authorization*, *immutable evidence*. If two fit, the later one in this list applies. An agent makes only routine decisions. Silence, a recommendation or an earlier answer is not an Owner decision.
 >
-> A publication authorization names each PR with its exact start and end commit. It ends after the result has been read back, or if a start commit differs. It never covers later commits, a merge or auto-merge.
+> A publication authorization names each PR with its exact start and end commit. It ends after the result has been read back, or if a start commit differs. It never covers later commits, a merge or auto-merge. It limits a permission and does not replace the credential rules of §5.6.
 >
 > A blocked task records its blocker and does not stop the other tasks.
 >
 > *Records:* for a sprint, one execution report and one summary in the topic folder of its main task satisfy §4.7 for all tasks of the sprint. Each task note keeps its own session entry with starting commit, checks and limits, and names the sprint report. A sensitive task still needs its own records.
+
+**In `AGENTS.md`,** §8.1, at the end of "Session records", in the same commit and only with W-2:
+
+> For a consolidated sprint, one execution report and one session summary cover all tasks of the sprint (`DEVELOPMENT_WORKFLOW.md` §4.8); every task note still gets its own session entry.
+
+Without this sentence the two files would contradict each other, and `AGENTS.md` ranks higher (§1.3).
 
 **One more correction, if wanted:** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table could follow that answer.
 
@@ -87,8 +97,25 @@ Two gates with the Owner's merge; one receipt for each task; independent review;
 
 | No. | Question | Recommendation |
 |---|---|---|
-| **W-1** | Add the text of section 5 as §4.8? | Yes. It writes down what is already done and keeps every limit |
-| **W-2** | One report for each sprint, or a report for every session as §4.7 says today? | One for each sprint. **Until the Owner answers, §4.7 applies as written** |
+| **W-1** | Add §4.8 from section 5? Without W-2, its last paragraph is left out | Yes. It writes down what is already done and keeps every limit |
+| **W-2** | One report for each sprint, or a report for every session as §4.7 says today? | One for each sprint, with the sentence in `AGENTS.md`. **Until the Owner answers, §4.7 and `AGENTS.md` §8.1 apply as written** |
 | **W-3** | Update the role table in §2? | Yes, as its own line in the same change |
 
-Going back: remove §4.8. No code, data or gate depends on it.
+Going back: remove §4.8 and the sentence in `AGENTS.md`. No code, data or gate depends on them.
+
+## 8. Check against the existing rules
+
+Done by the author on 2026-12-23 against `main` `540d0499e17b41a450bb8adbd681530f603c2f3a`. It is not an independent review.
+
+| Rule today | Effect of the proposal | Result |
+|---|---|---|
+| `AGENTS.md` §2, §2.1; workflow §3.6: one task, one branch, one PR; each request is classified | Applies to each workstream of a sprint | Agrees |
+| `AGENTS.md` §3; workflow §11.3: tool decision and final report | Once for the sprint, naming all tasks | Agrees |
+| Workflow §1.3: order of the sources | `AGENTS.md` first | Agrees, if both files change together |
+| **`AGENTS.md` §8.1; workflow §4.7: report and summary for each session** | One set for each sprint | **Conflict.** Solved only by W-2 with both texts |
+| Workflow §4.4, §4.5: entry in each task note | Stays | Agrees |
+| Workflow §4.6: one receipt for each task | Stays | Agrees |
+| Workflow §4.7, rule 4; §5.7: sensitive material | Own records, private files stay private | Agrees |
+| Workflow §5.6: publishing and credentials | The form limits the one-time exception | Agrees since r2 |
+| Workflow §6.2: independent review | Stays; the author never decides a review | Agrees |
+| Workflow §2: role table | Still names Codex first | Open, W-3 |
