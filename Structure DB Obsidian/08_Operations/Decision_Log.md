@@ -794,3 +794,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Merge:** #48 at `540d0499e17b41a450bb8adbd681530f603c2f3a`, 2026-12-23T08:07:05Z. It accepts V1.2 as a mock on one computer only.
 - **L1:** option R, **for planning only,** after ChatGPT's result READY FOR OWNER DECISION L1 on revision 5. The full entry and the receipt are on the branch of #51. H-1, H-2, UP-G1, U03 and all conditions for building stay pending.
 - **Not decided:** publication of the new commits, the merge of #51, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: fourth publication, instruction for U07-A planning
+
+- **Publication:** one non-forced update of #50 and #51, one new Draft PR for DPT-GOV-WORKFLOW-002, and #51 set to Ready for Review, at exact commits. Used and ended. Successor commits are not covered.
+- **Instruction:** plan U07-A; build nothing before its planning conditions and the Owner's approval are met.
+- **Not decided:** the merge of #51, P16-1 to P16-4, W-1 to W-3, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.

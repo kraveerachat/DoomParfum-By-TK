@@ -825,3 +825,14 @@ After the merge of #48, `main` is taken into #50 and #51; three log files will c
 | – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | Proposal | The Owner's answers W-1 to W-3 |
 
 Proposed, no ID yet: a planning PR for U07-A (live pages without real data), after the merge of #51. After the merge of #51, #50 needs `main` again; the logs will conflict, and both sides are kept. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #51 Ready for Review, #54 and DPT-PLAN-016
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `9783178`, L1 = R, receipt, **Ready for Review** | Nothing | The Owner |
+| 2 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `0fe6cf1`, plan r1 | #51; answers P16-1 to P16-4; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `cd1492c` | S18 | Fresh review of r3 |
+| – | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `49bf928`, r3 | The Owner's answers W-1 to W-3 |
+
+IMP-WEB-05 is only a proposed ID for building U07-A; the task does not exist yet. #43, #44 and #8 are unchanged.

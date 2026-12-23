@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — #51 Ready for Review; plan for the pages without mock data
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** #51 `9783178`, **Ready for Review**; #50 `cd1492c` and the new #54 `503f0b0` (workflow proposal), Drafts. `main` is still `540d049`.
+- **Merge checklist for #51:** [[2026-12-23_DPT-PLAN-015_S18_Report]], section 3. The merge accepts a plan only; the live 404 stays blocked.
+- **New, LOCAL_ONLY:** the plan DPT-PLAN-016 for pages without invented and without real data (U07-A), on its own branch. Nothing is built.
+- **Still waiting for reviewers:** policy r3 and amendment A1, [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** the merge of #51, then the Owner's review of DPT-PLAN-016.
+
 ## 2026-12-23 — Mock catalogue V1.2 merged; L1 answered for planning
 
 Supersedes the state of #48, "404 revision 5" under "Waiting for reviewers" and "Next" in the entry below.

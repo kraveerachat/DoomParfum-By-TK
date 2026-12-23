@@ -1214,3 +1214,7 @@ Puts the reviews of policy r3 and amendment A1 into one package with two verdict
 ## 2026-12-23 — DPT-PLAN-015 S17: merge of V1.2 recorded, plan for U04 to U07
 
 Records the merge of #48. Adds to the unit plans what can be planned now, the connections between the units, shared test cases, images until U09 and a draft for U07-A. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S17_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S18: publication, checklist for #51, reviewer message
+
+Records the publication of #50, #51 and #54. Adds the merge checklist and one message for the reviewer of policy r3 and A1. Points U07-A to its own plan. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S18_Report]]
