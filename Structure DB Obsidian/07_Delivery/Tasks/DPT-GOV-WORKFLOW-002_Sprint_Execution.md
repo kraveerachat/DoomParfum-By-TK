@@ -18,7 +18,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `503f0b0`; S3 and S4 LOCAL_ONLY |
+| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `bbf65cf`; S5 LOCAL_ONLY |
 | State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; review, the change of both files, receipt and the Owner's merge are open |
 
 ## Goal
@@ -74,6 +74,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `49bf928d6f13fd82fb39b47a8e8142
 - **Not run:** independent review.
 - **Next action:** publication of r4 if the Owner allows it; review.
 
+### Session S5: revision 4 published, reviewer message
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `bbf65cfe49ae6527fa7af3311c2a073f9ab77d1e`.
+
+- **Publication event:** Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `bbf65cfe49ae6527fa7af3311c2a073f9ab77d1e`, read back by 2026-12-23T10:24:40Z. The authorization has ended.
+- **Work:** [[DPT-GOV-WORKFLOW-002_Reviewer_Instruction]]. Proposal and both rule files are not edited. Report: [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]].
+- **Decisions:** none beyond the publication.
+- **Checks:** documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent review.
+- **Next action:** the Owner names a reviewer.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -86,3 +97,6 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `49bf928d6f13fd82fb39b47a8e8142
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Summary]] | S3 | `d0d04f2d201bb032ffb9d4899ff8bd061098ef4c863e9227cb76131eeba54840` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]] | S4 | `4455b582410bdb360eab6e2aa5e3ed11947af3dc364c62ca3ef8348b35c450dd` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Summary]] | S4 | `8733e6f440ff9767ad5be1c5271511cabac2e2f62df53f305fb07b89909ab5cc` | PUBLIC_SAFE |
+| [[DPT-GOV-WORKFLOW-002_Reviewer_Instruction]] | S5 | `55937194c64f77cd75ea213d68207aa9e44b3e5cd227feb975db2a5a52a71bd6` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]] | S5 | `74b732e1aa4621602c2b2641f75932365f4d755e574ea7bdbe23b01a6f1f82ca` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Summary]] | S5 | `a9f5d673c7658fe7d51204d23add7c6b9e0015467118d40fe1d6f53d8897baa3` | PUBLIC_SAFE |

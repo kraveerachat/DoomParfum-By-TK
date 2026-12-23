@@ -1218,3 +1218,7 @@ Records Draft #54 and explains the practical effects of W-1 to W-3. No rule is c
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S4: answers W-1 to W-3, proposal r4
 
 Records the Owner's three answers, makes the text fit both rule files, and adds the package for review and closeout. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
+
+Records the publication and adds the reviewer message. Proposal and rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]]
