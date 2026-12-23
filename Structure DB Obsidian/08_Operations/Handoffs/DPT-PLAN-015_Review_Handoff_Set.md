@@ -16,7 +16,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | No. | Review | Exact version | Reviewer | State |
 |---|---|---|---|---|
 | 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
-| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning. Nothing to send |
+| **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
 | **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
@@ -31,7 +31,7 @@ The reader supported V12-A01, A03, A04, A07, A08 and A10, and found that the lan
 
 ## 2. Localized 404, revision 5: answered
 
-ChatGPT, continued session, documents only: no planning conflict left. The Owner decided that no extra sentence about the redirect is added, because it would be an assurance nobody has checked; the existing rules and H-2 stay. Record and receipt are published with #51. The rest of this section is kept as the request that was sent.
+ChatGPT, continued session, documents only: no planning conflict left. The Owner decided that no extra sentence about the redirect is added, because it would be an assurance nobody has checked; the existing rules and H-2 stay. Record and receipt are on `main` since the merge of #51 (`902cf08`). The rest of this section is kept as the request that was sent.
 
 | Read | Link |
 |---|---|
@@ -107,7 +107,7 @@ A review with the public part alone would not count, because G1 to G11 ask about
 | Review | If the result is good | Still open then |
 |---|---|---|
 | 1 | Done and merged | Security check before live or shared use; WEB-01 in U07 |
-| 2 | Done: L1 = R for planning, receipt written. #51 is published and Ready for Review; the Owner merges it | H-1, H-2, UP-G1; the live 404 stays blocked |
+| 2 | Done and merged: L1 = R, as an accepted plan only | H-1, H-2, UP-G1; the live 404 stays blocked |
 | 3 | The Owner decides about the policy | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
