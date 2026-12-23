@@ -1146,3 +1146,7 @@ Records the publication of #51 and the Owner's decision to commission the check 
 ## 2026-12-23 — DPT-PLAN-011 LR-08 S7: amendment revision 5
 
 Answers the review of revision 4 with two wording corrections in section 5.1. No rule, criterion or gate changes; contract r8 is not edited; the amendment is not in force. [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S8: revision 5 published and compared with r8
+
+Records the publication of revision 5 in #51 and the author's comparison with contract r8. No contradiction found; one question for the reviewer. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]]

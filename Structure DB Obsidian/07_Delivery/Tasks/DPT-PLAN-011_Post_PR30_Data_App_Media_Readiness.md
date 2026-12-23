@@ -1370,3 +1370,18 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 - **Decisions:** none. L1 is open.
 - **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. **Not run:** website, browser or spike checks. LOCAL_ONLY.
 - **Next action:** publication, then the final check of revision 5, then L1.
+
+## Session 2026-12-23 (LR-08 S8): revision 5 published, checked against r8
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `f5d89665c6303a120d55c37d219eecd30cb947d4`.
+
+- **Publication event:** #51 moved from `b72c2d0` to `f5d8966` by one Owner authorization, now ended. Read back at 2026-12-23T07:45:35Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S7.
+- **Work:** every mention of a 404 and of an SP number in r8 compared with section 5.1. No contradiction found; revision 5 is unchanged. One question about the redirect is passed on to the reviewer. Full record: [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]].
+- **Decisions:** none. L1 is open; option R is the proposed direction. H-1, H-2, UP-G1 and U03 are unchanged. The live 404 stays BLOCKED.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. **Not run:** website, browser or spike checks. LOCAL_ONLY.
+- **Next action:** the Owner sends the request in section 4 of the report; after the answer, L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]] | LR08-S8 | `0ef2b33692df972c07c8d48e30f9cbec564024a58fcb4fe0570434aaea72ba35` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_S8_Summary]] | LR08-S8 | `9ef39ab2df67618517f984b212e11c939152d40e27d1148527d48dde5a41bb38` | PUBLIC_SAFE |
