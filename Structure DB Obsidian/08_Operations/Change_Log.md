@@ -1254,3 +1254,7 @@ Records the merge of #48. Adds to the unit plans what can be planned now, the co
 ## 2026-12-23 — DPT-PLAN-015 S18: publication, checklist for #51, reviewer message
 
 Records the publication of #50, #51 and #54. Adds the merge checklist and one message for the reviewer of policy r3 and A1. Points U07-A to its own plan. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S18_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S19: merge of #51, Owner directions
+
+Records the merge of #51, P16-1 to P16-4 and W-1 to W-3, and brings the overview pages up to date. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S19_Report]]

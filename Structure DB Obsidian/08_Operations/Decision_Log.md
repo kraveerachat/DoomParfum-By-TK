@@ -808,3 +808,14 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication:** one non-forced update of #50 and #51, one new Draft PR for DPT-GOV-WORKFLOW-002, and #51 set to Ready for Review, at exact commits. Used and ended. Successor commits are not covered.
 - **Instruction:** plan U07-A; build nothing before its planning conditions and the Owner's approval are met.
 - **Not decided:** the merge of #51, P16-1 to P16-4, W-1 to W-3, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of #51, P16-1 to P16-4, W-1 to W-3
+
+- **Merge:** #51 at `902cf087515a456667e3bec762ba866221c581f5`, 2026-12-23T09:01:29Z. **L1 = option R is an accepted planning direction only.** H-1, H-2, UP-G1 and U03 stay pending.
+- **P16-1: yes.** A separate local no-data preview. The restrictions of the live build are unchanged.
+- **P16-2: yes, with conditions.** The experimental 404 function may be proposed for the local, non-production preview only, never for live or production use. If compatibility or a safeguard cannot be kept, the blocker stays and an ordinary supported alternative is proposed.
+- **P16-3: yes.** The search field stays, with honest feedback for the empty catalogue.
+- **P16-4: yes.** WEB-01 is part of the changes to the shared card, with the V1.2 tests afterwards.
+- **P16 is for the planning closeout only.** Nothing may be built before the plan is reviewed, approved and merged.
+- **W-1, W-2, W-3: yes.** The text stays a proposal until review and the Owner's merge.
+- **Not decided:** publication of the new commits, reviewers for DPT-PLAN-016 and #54, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.

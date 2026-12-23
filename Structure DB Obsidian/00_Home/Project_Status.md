@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — #51 merged; plan for the pages without mock data final; rules for sprints agreed
+
+Supersedes the state of `main` and #51, and "Next", in the entry below.
+
+- **`main` is `902cf08`:** the Owner merged #51. A missing live record will be answered by a redirect to a fixed 404 page. This is a plan only; H-1, H-2, UP-G1 and U03 stay open, and the live 404 stays blocked.
+- **Owner directions, planning only:** P16-1, P16-3 and P16-4 yes; P16-2 yes under conditions and never for live. DPT-PLAN-016 revision 2 is the final specification. Nothing is built.
+- **Rules for sprints (#54):** W-1 to W-3 yes. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged until review and merge.
+- **LOCAL_ONLY:** the new states of #50, #54 and DPT-PLAN-016.
+- **Still waiting for reviewers:** policy r3 and amendment A1, [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication, then the planning reviews of DPT-PLAN-016 and #54.
+
 ## 2026-12-23 — #51 Ready for Review; plan for the pages without mock data
 
 Supersedes "LOCAL_ONLY" and "Next" in the entry below.

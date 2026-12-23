@@ -854,3 +854,14 @@ Proposed, no ID yet: a planning PR for U07-A (live pages without real data), aft
 | – | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `49bf928`, r3 | The Owner's answers W-1 to W-3 |
 
 IMP-WEB-05 is only a proposed ID for building U07-A; the task does not exist yet. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #51 merged
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| – | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | **MERGED** 2026-12-23, `902cf08` | – | – |
+| 1 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `e613afc`, plan r2 | Draft PR; planning review; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `bbf65cf`, r4 | Review; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `cd1492c` | S18, S19 | Fresh review of r3 |
+
+The order is a recommendation; none of the three needs another one first. The last to be merged takes in `main` again. IMP-WEB-05 is still only a proposed ID. #43, #44 and #8 are unchanged.
