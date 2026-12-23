@@ -1347,3 +1347,14 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r4 | LR08-S5 | `d9e995e7c4f1dfcc9a6d8c2ce4829f0d4aabd672766ae6f0b8cc7c9d85cd2315` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]] | LR08-S5 | `b73eed28c188bbb1dc589a2e9fecd1bc71d1b9a2e289e3b842fac6d5ad776848` | PUBLIC_SAFE |
 | `2026-12-23_PR48_PR50_PR51_Bounded_External_Review_Original.txt` | received | `7beaeb35e4c9b1b475d91e419b1a5625e11b8f66e9a09155869d5e2bba7bdc0f` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S6): review of revision 4 commissioned
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `2e169cfb53c06735375e856c99e614d17a115564`. This entry is the full record.
+
+- **Publication event:** #51 moved from `f6ca645` to `2e169cf` by one Owner authorization, now ended. Read back at 2026-12-23T06:56:08Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S5.
+- **Owner decision on L1:** the bounded planning review of revision 4 is commissioned. **Option R stays the preferred direction. It is not a final approval of the contract text,** and L1 itself stays open until the review is answered.
+- **Exact version under review:** `071e1cb4d8e8de7d09f3e19a65e57d8fe1dc97c2`, SHA-256 `d9e995e7c4f1dfcc9a6d8c2ce4829f0d4aabd672766ae6f0b8cc7c9d85cd2315`. The text is not changed in this session. Questions and form: [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]. Message with links: `DPT-PLAN-015_Review_Handoff_Set.md` on the branch of #50.
+- **Unchanged:** contract r8; H-1 and H-2 for specialized review, not commissioned; UP-G1, U03 and all gates. The live 404 stays BLOCKED.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. LOCAL_ONLY.
+- **Next action:** the Owner sends the message; after the answer, L1.

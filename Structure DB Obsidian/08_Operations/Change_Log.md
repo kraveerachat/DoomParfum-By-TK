@@ -1138,3 +1138,7 @@ Takes in `main` `12f829a`. Adds a handoff for the planning reviewer with three p
 ## 2026-12-23 — DPT-PLAN-011 LR-08 S5: external review and revision 4
 
 Stores the bounded external review of #48, #50 and #51 unchanged. Revision 4 names every affected clause of contract r8, keeps the live 404 blocked until the amended checks pass, and holds back one comparison exception for specialized review. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S6: review of revision 4 commissioned
+
+Records the publication of #51 and the Owner's decision to commission the check of revision 4. Option R stays the preferred direction, not an approval. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]
