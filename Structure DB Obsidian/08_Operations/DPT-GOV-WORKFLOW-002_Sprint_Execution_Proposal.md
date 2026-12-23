@@ -5,16 +5,16 @@ type: governance_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-23
-revision: r2
+revision: r3
 tags: [doomparfum, governance, workflow, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# Proposal: one sprint, several tasks, one report (PROPOSED, r2)
+# Proposal: one sprint, several tasks, one report (PROPOSED, r3)
 
 For the Human Owner. **Nothing here is in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are not changed. If the Owner agrees, a later commit on this branch adds the texts of section 5 to both files, and the Owner merges it.
 
-r2 adds the check against the existing rules (section 8), one sentence for `AGENTS.md`, and the limit of the publication form. The five kinds and the way a sprint runs are unchanged.
+r2 adds the check against the existing rules (section 8), one sentence for `AGENTS.md`, and the limit of the publication form. The five kinds and the way a sprint runs are unchanged. r3 adds the exact text for W-3 and what each answer changes in practice (section 9); no rule text of r2 is changed.
 
 ## 1. Why
 
@@ -87,7 +87,12 @@ Before the push, the agent checks both values, that nothing is lost, and that no
 
 Without this sentence the two files would contradict each other, and `AGENTS.md` ranks higher (§1.3).
 
-**One more correction, if wanted:** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table could follow that answer.
+**One more correction, if wanted:** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table could follow that answer. Exact text for W-3, replacing the two rows:
+
+> | **Claude Code** | Primary Development Agent (Owner, 2026-12-22): แผน, code, tests, debugging, เอกสาร, commit/push/PR ตามสิทธิ์ | ไม่ Merge, ไม่ Force Push, ไม่แก้ Production โดยปริยาย, ไม่ออกนอก approved plan, ไม่ตรวจรับงานของตัวเอง |
+> | **Codex** | Alternative Implementation/Review Agent เมื่อ Owner มอบหมาย | ข้อห้ามเดียวกัน และห้ามแก้ worktree/ไฟล์เดียวกันพร้อมกับ Claude Code โดยไม่แบ่ง scope |
+
+The sentence "Routing by complexity" below the table then becomes: "Claude Code is the default. Codex or another agent is used when the Owner names it. The choice never waives an approval gate, the Owner-only merge, or reviewer independence."
 
 ## 6. What stays
 
@@ -119,3 +124,17 @@ Done by the author on 2026-12-23 against `main` `540d0499e17b41a450bb8adbd681530
 | Workflow §5.6: publishing and credentials | The form limits the one-time exception | Agrees since r2 |
 | Workflow §6.2: independent review | Stays; the author never decides a review | Agrees |
 | Workflow §2: role table | Still names Codex first | Open, W-3 |
+
+## 9. What each answer changes in practice
+
+| Question | If yes | If no | Not affected by either answer |
+|---|---|---|---|
+| **W-1**, rules for sprints | Each line of a report says who decided it. A publication always names start and end commit, and ends after the check | Sprints go on as now, by the words of each instruction. The form has to be agreed each time | The Owner merges; one PR for each task |
+| **W-2**, one report for each sprint | One report and one summary for all tasks. Each task note keeps its own entry with commit, checks and limits | Every task of a sprint gets its own report and summary | Receipts, private records, the final message to the Owner |
+| **W-3**, roles | The table names the agent that really does the work. Codex works only when the Owner names it | The table keeps saying the opposite of the Owner's instruction of 2026-12-22 | An author never reviews its own work |
+
+**Example.** The sprint of 2026-12-23 with the publication of this proposal worked on three tasks: the plan for the live catalogue, the plan for the pages without mock data, and this proposal. Under today's rule that means three reports and three summaries, six files. With W-2 it would be two files; the three entries in the task notes stay.
+
+**What W-2 costs:** the hash of one report then stands in several task notes, and a reader of one task has to skip the parts about the others. Each part therefore begins with the ID of its task.
+
+**The answers can be given separately,** for example "W-1 yes, W-2 no, W-3 yes". After them the agreed text is added in its own commit, one receipt is written, and the Owner merges. **Until that merge, the present rules apply to every sprint, also to those already done.**
