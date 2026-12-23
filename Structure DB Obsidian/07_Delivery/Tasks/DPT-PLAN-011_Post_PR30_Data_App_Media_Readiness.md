@@ -1385,3 +1385,21 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 |---|---|---|---|
 | [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]] | LR08-S8 | `0ef2b33692df972c07c8d48e30f9cbec564024a58fcb4fe0570434aaea72ba35` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-011_LR08_S8_Summary]] | LR08-S8 | `9ef39ab2df67618517f984b212e11c939152d40e27d1148527d48dde5a41bb38` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S9): review of revision 5, L1 = R for planning, receipt
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `4753e82714e215d6e10e5122141723d3c0375bbd`.
+
+- **`main` integrated:** `540d0499e17b41a450bb8adbd681530f603c2f3a` (merge of #48) at `b867b0e01d31c6f97f4e0204a9d67a144e753941`; three logs keep both sides.
+- **Review received:** ChatGPT on revision 5 (`3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`): **READY FOR OWNER DECISION L1.** Continued session, documents only, nothing run, no security or G-IND approval.
+- **Owner decision:** **L1 = option R, planning only.**
+- **Work:** receipt [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]], `planning_review_ready`, the only receipt of PR #51. Revision 5 and contract r8 are not edited. Full record: [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]].
+- **Checks on the records:** validator 46 (`IMP-P1-01`) and 45 (`IMP-P1-02`) messages, all from older text, not a clean result; privacy scan 0 hits. **Not run:** spike criteria, website or browser tests.
+- **Unchanged:** H-1, H-2, UP-G1, U03 and all gates. The prototype is not integrated. The live 404 stays BLOCKED. LOCAL_ONLY.
+- **Next action:** publication, Ready for Review, the Owner's merge of #51.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]] | LR08-S9 | `1348400c9f57cff8897228cd31d7f36db8987a7090114e374cb5bb522d7d7dbc` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
+| [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |

@@ -1198,3 +1198,7 @@ Answers the review of revision 4 with two wording corrections in section 5.1. No
 ## 2026-12-23 — DPT-PLAN-011 LR-08 S8: revision 5 published and compared with r8
 
 Records the publication of revision 5 in #51 and the author's comparison with contract r8. No contradiction found; one question for the reviewer. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S9: planning closeout of revision 5
+
+Takes in `main` `540d049`. Records the review of revision 5, the Owner's choice of option R for planning only, and the one receipt of #51. The amendment and contract r8 are unchanged; nothing is in force before the merge. [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
