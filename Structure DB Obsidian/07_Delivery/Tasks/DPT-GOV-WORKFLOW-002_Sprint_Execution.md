@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `bbf65cf`; S5 and S6 LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; r4 reviewed (READY WITH CHANGES), r5 answers it; second check, the change of both files, receipt and the Owner's merge are open |
+| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `454264b`; S7 LOCAL_ONLY |
+| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; r4 reviewed (READY WITH CHANGES), r5 answers it and is published; second check, the change of both files, receipt and the Owner's merge are open |
 
 ## Goal
 
@@ -96,6 +96,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `12c16538b7e40bb53626f8b82e8bb1
 - **Not run:** second check of r5.
 - **Next action:** publication if the Owner allows it; second check.
 
+### Session S7: rules r5 published, closeout sequence
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `454264b40cb7b67d3e8b10e3394e46c21a529d9d`.
+
+- **Publication event:** Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `454264b40cb7b67d3e8b10e3394e46c21a529d9d`, read back at 2026-12-23T13:00:15Z. The authorization has ended.
+- **Work:** the closeout sequence in eight steps, in the report: [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]]. Proposal and both rule files are not edited.
+- **Decisions:** none beyond the publication.
+- **Checks:** documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** second check of r5.
+- **Next action:** the Owner sends the message for the second check.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -116,3 +127,5 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `12c16538b7e40bb53626f8b82e8bb1
 | [[DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package]] | S6 | `a1993566addbf06af80a68de21674ca0d7eabc37c0848ddd9464199f3a0c0ac4` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]] | S6 | `c01e0ab9797452fd55e3bb49fedfdfc5219f4b0f9ccf6d914e56eab2f5b3c30b` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Summary]] | S6 | `178020e14e8ad17c34947851e979ab1dc88deceba338f525ffb382627f2887a7` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]] | S7 | `0a27f60a59add507fd9036f1d932521747c8e59b00060f13d308ca15ea1cdee6` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Summary]] | S7 | `127d45c47617f72a6f2edb0c949583598ce04269684472a91c5fcce757c97e6c` | PUBLIC_SAFE |

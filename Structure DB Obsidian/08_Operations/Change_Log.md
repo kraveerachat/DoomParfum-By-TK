@@ -1226,3 +1226,7 @@ Records the publication and adds the reviewer message. Proposal and rule files a
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
 
 Proposal r5 answers W4-B01 to W4-B03; the review is stored unchanged. Both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S7: rules r5 published
+
+Records the publication and the closeout sequence. Proposal and both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]]
