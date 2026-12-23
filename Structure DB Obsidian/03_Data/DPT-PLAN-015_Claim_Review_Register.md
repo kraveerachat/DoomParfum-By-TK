@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_register
 status: draft-not-authorized
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, provenance]
 source_of_truth: "../../README.md"
 ---
@@ -24,36 +24,36 @@ One table for the reviewer and the Owner. **It records no answer.** The question
 
 "Later" is an order of work only. Those claims stay in the batch, are not rejected and keep their state. UNKNOWN stays UNKNOWN: it never becomes zero, an empty list or "none".
 
-Column "Retrieval" is evidence point E1 from [[DPT-PLAN-015_Retrieval_Evidence_Recovery]]; it waits for the Owner's choice R1, R2 or R3. "Still needed" uses the codes E1 to E8 of the outline; E8 (permission for the exact use) applies to every claim that will be shown.
+Column "Retrieval": the retrieval time of the exact file is recorded for all 46 claims since 2026-12-22 ([[DPT-PLAN-015_Retrieval_R_CSV_Result]]). **It says when the copy was fetched, not that the value is true.** "Still needed" uses the codes E1 to E8 of the outline; E1 is complete since then, also in the rows that still name it. E8 (permission for the exact use) applies to every claim that will be shown.
 
 | Claim | Record | Field | State | Stage | Used as | Sitting | Retrieval | Still needed | Answer |
 |---|---|---|---|---|---|---|---|---|---|
-| 001 | afnan-9-am | `id` | DEFER | **First page** | Identity | 2 | JSONL recorded; CSV open | E1, E2 | NONE |
-| 002 | afnan-9-am | `name` | DEFER | **First page** | Name | 2 | JSONL recorded; CSV open | E2 | NONE |
-| 003 | afnan-9-am | `house_id` | DEFER | **First page** | Brand | 2 | JSONL recorded; CSV open | E3 | NONE |
-| 004 | afnan-9-am | `house` | DEFER | **First page** | Brand | 2 | JSONL recorded; CSV open | E3 | NONE |
-| 005 | afnan-9-am | `year` | UNKNOWN | **First page** | Year | 2 | JSONL recorded; CSV open | E2, E4 | NONE |
-| 006 | afnan-9-am | `concentration` | DEFER | **First page** | Concentration | 2 | JSONL recorded; CSV open | E2, E5 | NONE |
-| 007 | afnan-9-am | `family` | DEFER | Later | Not shown | 2 | JSONL recorded; CSV open | E5 | NONE |
-| 008 | afnan-9-am | `secondary_family` | DEFER | Later | Not shown | 2 | JSONL recorded; CSV open | E5 | NONE |
-| 009 | afnan-9-am | `top_notes` | DEFER | **First page** | Note layer | 2 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 010 | afnan-9-am | `heart_notes` | DEFER | **First page** | Note layer | 2 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 011 | afnan-9-am | `base_notes` | DEFER | **First page** | Note layer | 2 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 012 | afnan-9-am | `notes` | DEFER | **First page** | General notes | 2 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 013 | afnan-9-am | `url` | DEFER | **First page** | Source line | 2 | JSONL recorded; CSV open | E1 | NONE |
-| 014 | afnan-9-am-dive | `id` | DEFER | **First page** | Identity | 3 | JSONL recorded; CSV open | E1, E2 | NONE |
-| 015 | afnan-9-am-dive | `name` | DEFER | **First page** | Name | 3 | JSONL recorded; CSV open | E2 | NONE |
-| 016 | afnan-9-am-dive | `house_id` | DEFER | **First page** | Brand | 3 | JSONL recorded; CSV open | E3 | NONE |
-| 017 | afnan-9-am-dive | `house` | DEFER | **First page** | Brand | 3 | JSONL recorded; CSV open | E3 | NONE |
-| 018 | afnan-9-am-dive | `year` | UNKNOWN | **First page** | Year | 3 | JSONL recorded; CSV open | E2, E4 | NONE |
-| 019 | afnan-9-am-dive | `concentration` | DEFER | **First page** | Concentration | 3 | JSONL recorded; CSV open | E2, E5 | NONE |
-| 020 | afnan-9-am-dive | `family` | DEFER | Later | Not shown | 3 | JSONL recorded; CSV open | E5 | NONE |
-| 021 | afnan-9-am-dive | `secondary_family` | DEFER | Later | Not shown | 3 | JSONL recorded; CSV open | E5 | NONE |
-| 022 | afnan-9-am-dive | `top_notes` | DEFER | **First page** | Note layer | 3 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 023 | afnan-9-am-dive | `heart_notes` | DEFER | **First page** | Note layer | 3 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 024 | afnan-9-am-dive | `base_notes` | DEFER | **First page** | Note layer | 3 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 025 | afnan-9-am-dive | `notes` | DEFER | **First page** | General notes | 3 | JSONL recorded; CSV open | E2, E6 | NONE |
-| 026 | afnan-9-am-dive | `url` | DEFER | **First page** | Source line | 3 | JSONL recorded; CSV open | E1 | NONE |
+| 001 | afnan-9-am | `id` | DEFER | **First page** | Identity | 2 | Recorded | E1, E2 | NONE |
+| 002 | afnan-9-am | `name` | DEFER | **First page** | Name | 2 | Recorded | E2 | NONE |
+| 003 | afnan-9-am | `house_id` | DEFER | **First page** | Brand | 2 | Recorded | E3 | NONE |
+| 004 | afnan-9-am | `house` | DEFER | **First page** | Brand | 2 | Recorded | E3 | NONE |
+| 005 | afnan-9-am | `year` | UNKNOWN | **First page** | Year | 2 | Recorded | E2, E4 | NONE |
+| 006 | afnan-9-am | `concentration` | DEFER | **First page** | Concentration | 2 | Recorded | E2, E5 | NONE |
+| 007 | afnan-9-am | `family` | DEFER | Later | Not shown | 2 | Recorded | E5 | NONE |
+| 008 | afnan-9-am | `secondary_family` | DEFER | Later | Not shown | 2 | Recorded | E5 | NONE |
+| 009 | afnan-9-am | `top_notes` | DEFER | **First page** | Note layer | 2 | Recorded | E2, E6 | NONE |
+| 010 | afnan-9-am | `heart_notes` | DEFER | **First page** | Note layer | 2 | Recorded | E2, E6 | NONE |
+| 011 | afnan-9-am | `base_notes` | DEFER | **First page** | Note layer | 2 | Recorded | E2, E6 | NONE |
+| 012 | afnan-9-am | `notes` | DEFER | **First page** | General notes | 2 | Recorded | E2, E6 | NONE |
+| 013 | afnan-9-am | `url` | DEFER | **First page** | Source line | 2 | Recorded | E1 | NONE |
+| 014 | afnan-9-am-dive | `id` | DEFER | **First page** | Identity | 3 | Recorded | E1, E2 | NONE |
+| 015 | afnan-9-am-dive | `name` | DEFER | **First page** | Name | 3 | Recorded | E2 | NONE |
+| 016 | afnan-9-am-dive | `house_id` | DEFER | **First page** | Brand | 3 | Recorded | E3 | NONE |
+| 017 | afnan-9-am-dive | `house` | DEFER | **First page** | Brand | 3 | Recorded | E3 | NONE |
+| 018 | afnan-9-am-dive | `year` | UNKNOWN | **First page** | Year | 3 | Recorded | E2, E4 | NONE |
+| 019 | afnan-9-am-dive | `concentration` | DEFER | **First page** | Concentration | 3 | Recorded | E2, E5 | NONE |
+| 020 | afnan-9-am-dive | `family` | DEFER | Later | Not shown | 3 | Recorded | E5 | NONE |
+| 021 | afnan-9-am-dive | `secondary_family` | DEFER | Later | Not shown | 3 | Recorded | E5 | NONE |
+| 022 | afnan-9-am-dive | `top_notes` | DEFER | **First page** | Note layer | 3 | Recorded | E2, E6 | NONE |
+| 023 | afnan-9-am-dive | `heart_notes` | DEFER | **First page** | Note layer | 3 | Recorded | E2, E6 | NONE |
+| 024 | afnan-9-am-dive | `base_notes` | DEFER | **First page** | Note layer | 3 | Recorded | E2, E6 | NONE |
+| 025 | afnan-9-am-dive | `notes` | DEFER | **First page** | General notes | 3 | Recorded | E2, E6 | NONE |
+| 026 | afnan-9-am-dive | `url` | DEFER | **First page** | Source line | 3 | Recorded | E1 | NONE |
 | 027 | house afnan | `id` | DEFER | **First page** | Brand | 1 | Recorded | E1, E3 | NONE |
 | 028 | house afnan | `name` | DEFER | **First page** | Brand | 1 | Recorded | E3 | NONE |
 | 029 | house afnan | `country` | DEFER | Later | Not shown | 1 | Recorded | E3, E5 | NONE |
@@ -84,4 +84,4 @@ Column "Retrieval" is evidence point E1 from [[DPT-PLAN-015_Retrieval_Evidence_R
 
 The two perfumes list more notes than mint and bergamot. Each other note label needs its own reviewed note before it can appear, and this batch has no claim for them.
 
-A smaller first result is possible: with only 001, 002, 003, 004, 027 and 028 accepted, one perfume can appear with its name and brand, and every other field as "unavailable".
+A smaller first result is possible: **seven** claims, 001 to 004, 006, 027 and 028. The page then shows name and brand, and every other field as "unavailable". Claim 006, the concentration, is needed to decide the identity, even if the page does not show it. Earlier versions said six.

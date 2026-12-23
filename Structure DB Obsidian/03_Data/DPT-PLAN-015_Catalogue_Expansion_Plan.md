@@ -86,7 +86,7 @@ A, B and C are the sorting groups of the policy: A clear, B similar names, C no 
 | For | Needed |
 |---|---|
 | **House** | Its own statement of its name (class H), and one independent entry that names the site (class L) |
-| **Each perfume** | Name and concentration from the house (class H); every similar product told apart; edition `STATED`. `NOT STATED` is enough only if the Owner approves option B of ED1 |
+| **Each perfume** | Name and concentration from the house (class H); every similar product told apart; edition `STATED`. `NOT STATED` is enough only once amendment A1 to DATA-02 is in force ([[DPT-PLAN-015_DATA-02_A1_Review_Handoff]], section 4) |
 | **Batch** | Address, time and person for every look; a second named person; terms of the site noted; `HISTORY NOT CHECKED` where earlier products were not looked at |
 | **Not enough** | A search result, a shop, a review site, or our dataset alone |
 
@@ -100,7 +100,7 @@ If a house gives no access, its records stay OPEN and the next house begins. Not
 | **Least for an identity:** the same, plus the concentration of the 1,228 perfumes that have one | **7,464** |
 | All fields: 13 for each perfume, 6 for each house | 20,187 |
 
-These are the author's planning figures from the counted files. Nobody else has checked them against the files.
+These are the author's planning figures. The author counted them again from the two retained files on 2026-12-23, with the same result for every number on this page. Nobody else has checked them.
 
 **Correction:** earlier pages counted only name and brand. An identity also compares the concentration, so that claim must be accepted too.
 
@@ -114,6 +114,8 @@ These are the author's planning figures from the counted files. Nobody else has 
 |---|---|
 | Minutes for each house and each perfume | The first honest time plan |
 | Share of ACCEPT, OPEN and REJECT, for A, B and C | Order of the later waves |
+| Records with `STATED`, `NOT STATED`, `NOT CHECKED` and `CONFLICT` | What A1 really changes |
+| Records that stay OPEN because a similar product is no longer sold | Whether the rule for old products is too strict |
 | Records that the second person decides differently | Whether the rules are clear |
 | Houses without access | Whether to write to houses first |
 
@@ -121,4 +123,4 @@ Progress is always given as ACCEPT, OPEN, REJECT and not started, and the four a
 
 ## 7. What it waits for
 
-U01 accepted and BatchA authorized; U02 policy accepted; the Owner's answer to ED1; the pilot finished; a named person for the first and the second look. Collecting evidence for a whole house is new retrieval and needs its own approval by the Owner.
+U01 accepted and BatchA authorized; U02 policy accepted; amendment A1 in force, for every record without a stated edition; the pilot finished; a named person for the first and the second look. Collecting evidence for a whole house is new retrieval and needs its own approval by the Owner.

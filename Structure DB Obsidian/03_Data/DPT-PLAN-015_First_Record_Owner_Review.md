@@ -4,14 +4,14 @@ project: DoomParfum By TK
 type: review_packet
 status: draft-not-authorized
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, data-review]
 source_of_truth: "../../README.md"
 ---
 
 # First real perfume: Owner review, field by field
 
-For the Human Owner. Record `afnan-9-am` with its house `afnan`: 19 claims. **Nothing here is answered or accepted, and nothing needs an answer today except section 5.** It adds the field view to [[DPT-PLAN-015_First_Record_Evidence_Packet]]. Source values are not repeated.
+For the Human Owner. Record `afnan-9-am` with its house `afnan`: 19 claims. **Nothing here is answered or accepted, and nothing here needs an answer today.** The open Owner decisions are in [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8. It adds the field view to [[DPT-PLAN-015_First_Record_Evidence_Packet]]. Source values are not repeated.
 
 ## 1. Seven separate questions
 
@@ -29,7 +29,22 @@ One "yes" never answers another question.
 
 Questions 4 to 7 have the same state for every field below, so the tables do not repeat them.
 
-## 2. The perfume `afnan-9-am`
+## 2. The evidence today, in four separate kinds
+
+State on 2026-12-23. **None of the four proves another one.**
+
+| Kind | What we have | What it does not prove | Missing |
+|---|---|---|---|
+| **Retrieval** | Both files fetched once, with real time, hash and dataset revision; row 644 and row 3 found; equal to our older copy ([[DPT-PLAN-015_Retrieval_R_CSV_Result]]) | That a value is true, which product it means, or that we may use it | Nothing |
+| **Facts** (copied correctly?) | The review sheet for the claims ([[DPT-PLAN-015_First_Record_Evidence_Packet]], section 2) | Even an accepted claim only says: the value is copied correctly | U01: every answer. 0 of 7 accepted |
+| **Identity and edition** | **House:** its own site and an independent trade-fair entry. **Perfume:** only text of a search engine; the maker's page refused our request. **Similar products:** "Dive" (dataset) and "Pour Femme" (seen only in search results) ([[DPT-PLAN-015_I1_Manufacturer_Reference_Result]]) | The search text does not count as proof of name or concentration | One look at the maker's page and at its product list; a second named person; the edition is `NOT CHECKED` |
+| **Rights** | The publisher states CC BY 4.0; the credit is worded | That the publisher may license every field; that the maker agrees to anything | Permission to store and, separately, to show, field by field: NOT GRANTED |
+
+**Which claims:** seven for the identity decision, namely 001 to 004, 006, 027 and 028. Six of them end up in the stored record or link it; 006 is compared, and stored only if permitted. All 46 claims stay in the batch.
+
+**What one look at the maker's page would change:** the perfume could then have proof of the kind that the policy asks for. The record would still be OPEN, because the claims, the second person and the rule for the edition are missing.
+
+## 3. The perfume `afnan-9-am`
 
 | Claim | Field | Used for | Transcription (U01) | Identity (U02) | Edition (U02) | Database field (U04) | What the Owner will be asked |
 |---|---|---|---|---|---|---|---|
@@ -47,7 +62,7 @@ Questions 4 to 7 have the same state for every field below, so the tables do not
 | 012 | `notes` | General notes | DEFER: not reviewed | As 009 | As 009 | `notes.general` | As 009. Never used to fill a layer |
 | 013 | `url` | Source line | DEFER: not reviewed | – | – | No target field for a perfume; belongs to the source record | May the link be shown? |
 
-## 3. The house `afnan`
+## 4. The house `afnan`
 
 | Claim | Field | Used for | Transcription (U01) | Identity (U02) | Edition (U02) | Database field (U04) | What the Owner will be asked |
 |---|---|---|---|---|---|---|---|
@@ -58,9 +73,9 @@ Questions 4 to 7 have the same state for every field below, so the tables do not
 | 031 | `type` | Not on the first page | DEFER: not reviewed | – | – | `type`; no accepted scheme | Later |
 | 032 | `url` | Not on the first page | DEFER: not reviewed | Is it the house's own address? | – | `website_url`, only if it is | Later |
 
-**First page:** 13 of these 19 claims, namely 001 to 006, 009 to 013, 027 and 028. The other six (007, 008, 029 to 032) come later. **Smallest record:** 001 to 004, 027 and 028. The database requires a name and a brand, so these six cannot be reduced. Everything else may be missing.
+**First page:** 13 of these 19 claims, namely 001 to 006, 009 to 013, 027 and 028. The other six (007, 008, 029 to 032) come later. **Smallest record:** 001 to 004, 027 and 028 for what is stored, and 006 to decide the identity: **seven claims.** The database requires a name and a brand. Everything else may be missing.
 
-## 4. What still stops each field
+## 5. What still stops each field
 
 | Fields | After U01, it still needs |
 |---|---|
@@ -72,18 +87,18 @@ Questions 4 to 7 have the same state for every field below, so the tables do not
 
 **So the first real page will show:** name, brand and source credit. Concentration only if it is settled. Notes, year and image as missing.
 
-**One question is not settled: the edition.** The accepted design DATA-02 asks for reviewed proof of the *exact* edition. The source has no edition field. Our earlier packet proposed that a page may simply say that the edition is not known. That is possible only if the U02 contract allows it. It is question 1 in [[DPT-PLAN-015_U02_Task_Proposal]].
+**The edition is not settled.** DATA-02 asks for reviewed proof of the *exact* edition, and the source has no edition field. On 2026-12-23 the Owner chose to **prepare** an amendment ([[DPT-PLAN-015_DATA-02_Amendment_No_Stated_Edition]]). It is not in force. Until then a perfume without a stated edition stays OPEN.
 
-## 5. What the Owner can decide now
+## 6. Two earlier questions
 
 | No. | Decision | Why it helps | Not included |
 |---|---|---|---|
 | **I1** | How may proof of identity be collected? **(a)** The Owner photographs the box and bottle, if they own this perfume. **(b)** One look at the house's own product page, recorded with address and time. | It can be prepared before BatchA, so the first record does not wait for it later | Accepting the identity; using the photo as a page image |
-| **U3** | Who will answer the claims? If the Owner does, each record says `OWNER_SELF`, meaning that no independent person checked it | Names the person before BatchA | Starting the review |
+| **U3**, open, needed for BatchA | Who will answer the claims? If the Owner does, each record says `OWNER_SELF`, meaning that no independent person checked it | Names the person before BatchA | Starting the review |
 
 **I1 was answered on 2026-12-22:** official manufacturer references; photos are not required. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]]. The earlier recommendation is kept for the record: (a) if a bottle is at hand, otherwise (b). A photo of the box usually shows name, house and concentration together, and it needs no outside permission.
 
-## 6. What the Owner decides later
+## 7. What the Owner decides later
 
 | When | Decision |
 |---|---|

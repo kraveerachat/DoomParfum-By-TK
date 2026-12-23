@@ -13,27 +13,36 @@ source_of_truth: "../../README.md"
 
 Concrete proposals for the four units between the first accepted claim and the first live page. **No unit is authorized, no task ID is assigned, no code was written.** Each unit needs its own merged plan. It builds on [[DPT-PLAN-015_Live_Catalogue_Preparation]] (field mapping, states, response shapes) and changes no contract. Code facts are from V1.2 at `1f54af8`.
 
-## 1. Order and size
+## 1. Order, start conditions and next step
 
-| Unit | Delivers | Waits for | Tasks | Can be prepared now? |
-|---|---|---|---|---|
-| **U04** | Reviewed facts in the database | U01, U02, U03, R-CSV | U04-1, U04-2 | Contract text only |
-| **U05** | Read-only access to accepted facts | U03, U04 | U05-1, U05-2 | Contract text only |
-| **U06** | Service that answers READ-1 | U05 | U06-1 | No |
-| **U07** | Live pages | U06, 404 decision, UP-G1, D-LIVE-1 | U07-1 to U07-5 | Texts for U07-3 |
+| Unit | Delivers | Code may start when | Next step, and when |
+|---|---|---|---|
+| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store is given, and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
+| **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
+| **U06** | Service that answers READ-1 | U05 is accepted | Shared test cases first, beside U05 |
+| **U07** | Live pages | U06 is accepted; #48 and #51 are merged and L1 answered; H-1, H-2 and UP-G1 are settled; permission to show is given | Planning PR "U07", **after the merge of #48 and #51.** The parts without data are U07-1, U07-3, U07-4, U07-6 and U07-7 |
 
-The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
+**Nothing may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
 
 ## 2. U04: store reviewed facts
 
-**U04-1, contract.** Settles the open points: who holds the writer role, what a reviewer's decision looks like when it reaches the database, and how a mistake is undone.
+**U04-1, contract.** Six questions with the author's proposals, for the planning PR:
+
+| Question | Proposal |
+|---|---|
+| Who may write? | One database role of its own, used only by a command that a person starts. Never the website or the read service. To be compared with the accepted U03 design |
+| What goes in? | One file for each record with three parts: accepted claims (U01), the identity decision (U02), the permission to store. If one part is missing, nothing is written |
+| How is the edition stored? | Only a wording of the house goes into `edition_label`. `NOT STATED` stays in the decision record; the field is empty |
+| Which time is written? | The retrieval time of the exact file, from the two retrieval results. Check and review times come from the people who did them |
+| What if an identity is reopened? | First it stops being shown, then the new decision is added. Nothing is deleted |
+| What if the same file comes twice? | Refused, with no change |
 
 **U04-2, one write path.** Input: one reviewed decision. Output: all rows, or none.
 
 | Step in one transaction | Table | Rule |
 |---|---|---|
 | 1. Source and rights | `sources`, `rights_assessments` | Each of the seven uses stated on its own. `checked_at` is the time of the real check |
-| 2. Captured record | `source_records` | `retrieved_at` from [[DPT-PLAN-015_Retrieval_R1_Result]], never "now". File hash and revision |
+| 2. Captured record | `source_records` | `retrieved_at` from [[DPT-PLAN-015_Retrieval_R1_Result]] (house, materials) and [[DPT-PLAN-015_Retrieval_R_CSV_Result]] (perfumes), never "now". File hash and revision |
 | 3. Identity | `entities`, `brands`, `perfumes`, `entity_source_links` | Only from an accepted U02 decision. New UUID, never the source key |
 | 4. Observation | `source_observations` | The exact source value and its status. An empty source field is not written until DATA-04 is answered |
 | 5. Selection | `canonical_selections` | Human reviewer's decision, real time, reason |
@@ -46,7 +55,7 @@ The merged map lets U05 start only after U04 is accepted. An empty catalogue can
 
 ## 3. U05: read-only repository
 
-**U05-1, contract:** which rows the application role may read, and what happens to `explicit_none`. **U05-2:** a new migration for read rules only, plus one Python module.
+**U05-1, contract:** which rows the application role may read, and what happens to `explicit_none` (proposed: shown as "unavailable", because READ-1 does not define it) and to a reopened record (proposed: not readable at once). **U05-2:** a new migration for read rules only, plus one Python module.
 
 ```python
 class CatalogueRepository(Protocol):
@@ -81,10 +90,11 @@ One read-only service with two operations, exactly as READ-1 describes them.
 |---|---|---|
 | **U07-1** data source | A server-only live adapter behind the existing `ReadAdapter`; the mock is absent from a live build | `server/reader.ts`, new `live/adapter.ts`, build check |
 | **U07-2** sign-in and session | Sign in, sign out, ended session, final check before sending (UP-G1) | Separate; security review required |
-| **U07-3** texts | Live wording in English and Thai, approved by the Owner | `i18n/` |
+| **U07-3** texts | The 44 approved texts in English and Thai ([[DPT-PLAN-015_Live_Text_Owner_Table]]). None says that an edition is not stated; if a page needs that, it is a new text for the Owner | `i18n/` |
 | **U07-4** Home, Notes, About | Section 6 | `views/`, `components/` |
+| **U07-7** missing tests from V1.2 | Language switch with filters and order, without JavaScript; message for a wrong filter in Thai. V1.2 was checked once for both, outside its test suite | `e2e/` |
 | **U07-6** spoken name of a list card (WEB-01) | Deferred here by the Owner on 2026-12-23. See below | `catalogue-entry`, `image-placeholder` |
-| **U07-5** 404 and errors | After the 404 amendment; status 503 when the catalogue is unavailable | `app/`, `proxy.ts` |
+| **U07-5** 404 and errors | After L1 and the merge of the 404 amendment (#51), with its twelve criteria AC-404-1 to 12; status 503 when the catalogue is unavailable | `app/`, `proxy.ts` |
 
 ### WEB-01, taken over from V1.2
 
@@ -111,7 +121,7 @@ One read-only service with two operations, exactly as READ-1 describes them.
 
 | Situation | Page | Status |
 |---|---|---|
-| Nothing approved yet | "No perfume has been approved for display yet." Proposed text | 200 |
+| Nothing approved yet | "No perfume has been approved for display yet." Approved text | 200 |
 | Search finds nothing | "No records fit this search" (exists) | 200 |
 | Service cannot be reached | "Unavailable" (exists), never the empty text | 503 (today 200) |
 | Value not in the source | "Not recorded" (exists) | |
@@ -138,9 +148,9 @@ These three pages take their content straight from `server/catalogue.ts`, which 
 | `components/notes-index.tsx` | Keep for a later notes list; leave out of the live build |
 | `proxy.ts` | Reference list from `mock/refs.ts` |
 
-**New finding, texts:** 48 of the 367 text strings in `i18n/` call the content a mock, a study or fictional in English, and 48 do so in Thai. They cover titles, menus, buttons, search, errors and the 404. A live build needs its own approved wording for them. This can be prepared and approved early, because it needs no data.
+**New finding, texts:** 48 of the 367 text strings in `i18n/` call the content a mock, a study or fictional in English, and 48 do so in Thai. They cover titles, menus, buttons, search, errors and the 404. A live build needs its own wording for them. The Owner approved it on 2026-12-23 (TXT-1).
 
-This is option A of decision D-LIVE-1.
+This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 
 ## 7. Acceptance for the whole chain
 

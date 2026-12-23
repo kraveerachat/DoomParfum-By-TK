@@ -15,6 +15,8 @@ For the reviewer whom the Owner names. Start here; everything else is linked. **
 
 ## 1. State
 
+**Entry point:** the Owner opens `00_START_HERE.md` in the private folder. It holds the message for the reviewer. The reviewer then starts with this page. Nothing has been sent.
+
 | Item | State |
 |---|---|
 | Package | Ready. The private part lies in one folder: both files, this page, the questions, a start page and a list of hashes |
@@ -30,7 +32,7 @@ Say whether the **data rules** of the contract are clear, complete and usable. A
 |---|---|
 | 1 | Check that you may do it (section 3) |
 | 2 | Get the two private files from the Owner. Compute their SHA-256 yourself and compare (section 4) |
-| 3 | Read contract sections 1, 3.1, 3.2, 9, 13 and 14.1, then the public documents in section 4 |
+| 3 | Read contract sections 1, 3.1, 3.2, 9, 13 and 14.1, then the public documents in section 4. The evidence for the first perfume, in four kinds: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2 |
 | 4 | Answer G1 to G11 in [[DPT-PLAN-015_U01_Planning_Review_Package]], section 4 |
 | 5 | Return the form in section 7 to the Owner |
 
@@ -50,7 +52,7 @@ If a hash differs, stop and tell the Owner.
 | Contract r14 (private) | 418450 | `9a97aa61587d9ba419ad6a6c08bfbadb2607de3ab7621b911ac0714ea36262e3` |
 | Gate Package r14 (private) | 27825 | `1f633dffa86693e229395782ab8b075543dc14552f0aa39cf0ecc62a9f3a6c92` |
 
-Both were computed again on 2026-12-23 and match. The files are held privately; the Owner hands them over. **Uploading them to a chat service sends private files to an outside company.** That is the Owner's decision (U2); no agent does it. They never go to GitHub.
+Both were computed again on 2026-12-23, twice, and match; the frozen originals have the same hashes. The files are held privately; the Owner hands them over. **Uploading them to a chat service sends private files to an outside company.** That is the Owner's decision (U2); no agent does it. They never go to GitHub.
 
 **Public:** [[Post_PR30_Canonical_Field_Review_Packet]] (the 46 claims), [[DPT-PLAN-015_Claim_Review_Register]] (one table), [[DPT-PLAN-015_Retrieval_R_CSV_Result]] (retrieval, all five records), [[DPT-PLAN-015_First_Record_Owner_Review]] (one record as an example).
 

@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_packet
 status: draft-not-authorized
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, data-review, provenance]
 source_of_truth: "../../README.md"
 ---
@@ -12,6 +12,8 @@ source_of_truth: "../../README.md"
 # First real perfume: evidence and field-review packet
 
 What must be true before the first real perfume can appear with its name and brand. **Nothing here is answered or accepted.** The review waits for BatchA; identity work waits for U02.
+
+> **Current state of the evidence, 2026-12-23: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2.** Section 3 below shows the state before the house was looked up.
 
 First record: perfume `afnan-9-am` with house `afnan`. The second perfume, `afnan-9-am-dive`, needs the same with claims 014 to 017.
 
@@ -26,7 +28,7 @@ S5 said that six accepted claims are enough for a first record. **That was too s
 | 1 | Do the six values repeat the source correctly? | U01 | BLOCKED (BatchA) |
 | 2 | Which real house, product and edition is it? | U02 | NOT STARTED |
 | 3 | May we store and show the name and the brand? | Rights record, U04 | NOT GRANTED |
-| 4 | Is the retrieval time known? | U04 | House: yes. Perfume: R-CSV open |
+| 4 | Is the retrieval time known? | U04 | Yes, for house and perfume, since 2026-12-22 |
 | 5 | Store it, with source, reviewer and reason | U04 | NOT STARTED |
 | 6 | Read and show it | U03, U05, U06, U07 | U03 and U07 BLOCKED, U05 and U06 NOT STARTED |
 
@@ -74,8 +76,8 @@ Names of perfumes and brands may also be trademarks. Showing them to say which p
 | Record | Claims | Source position | Retrieval | Identity | Edition | Store / show | State |
 |---|---|---|---|---|---|---|---|
 | House `afnan` | 027 to 032 | `houses.csv`, 3 | Established (R1) | UNVERIFIED | — | NOT GRANTED | 5 DEFER, 1 UNKNOWN |
-| `afnan-9-am` | 001 to 013 | `perfumes.csv`, 644 | R-CSV open | UNVERIFIED | UNVERIFIED | NOT GRANTED | 12 DEFER, 1 UNKNOWN |
-| `afnan-9-am-dive` | 014 to 026 | `perfumes.csv`, 645 | R-CSV open | UNVERIFIED | UNVERIFIED | NOT GRANTED | 12 DEFER, 1 UNKNOWN |
+| `afnan-9-am` | 001 to 013 | `perfumes.csv`, 644 | Established (R-CSV) | UNVERIFIED | UNVERIFIED | NOT GRANTED | 12 DEFER, 1 UNKNOWN |
+| `afnan-9-am-dive` | 014 to 026 | `perfumes.csv`, 645 | Established (R-CSV) | UNVERIFIED | UNVERIFIED | NOT GRANTED | 12 DEFER, 1 UNKNOWN |
 | `mint` | 033 to 039 | `materials.csv`, 257 | Established (R1) | UNVERIFIED | — | NOT GRANTED | 7 DEFER |
 | `bergamot` | 040 to 046 | `materials.csv`, 46 | Established (R1) | UNVERIFIED | — | NOT GRANTED | 7 DEFER |
 

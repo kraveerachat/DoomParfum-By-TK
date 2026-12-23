@@ -62,7 +62,7 @@ U03 successor review ► W-R7 ► U03 accepted ───────────
 L1: decision about the 404 ───────────────────────────────────────────────────────────────────► U07
 ```
 
-1. **Start with one perfume and its house:** six claims (001 to 004, 027, 028) are enough for a first record with name and brand. All 46 claims still belong to the batch.
+1. **Start with one perfume and its house:** seven claims (001 to 004, 006, 027, 028) are enough for a first record with name and brand; 006 is needed to decide the identity. All 46 claims still belong to the batch.
 2. **Accept an empty catalogue as the first live result.** The accepted order still puts U04 before U05.
 3. **Leave out for now:** Notes list, filters, images, featured records. None is needed for the first slice.
 4. **Do not add mock records.** The 48 synthetic records already cover every state.
