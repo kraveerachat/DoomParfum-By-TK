@@ -224,7 +224,7 @@ State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. I
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
 | **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
 | **U06** application service | **Yes:** the shared test cases of section 12 need no database | No | U05 |
-| **U07-A** live pages, tested with invented answers | **Yes, after the merge of #51.** Draft in section 14 | After its own merged plan. The merged map lets a presentation part on invented data run beside the other units | #51; the Owner's exact approval |
+| **U07-A** live pages, tested with invented answers | **Written:** `DPT-PLAN-016`. Its merge comes after #51 | After its own merged plan. The merged map lets a presentation part on invented data run beside the other units | #51; the Owner's exact approval |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
 
 **U03 stays a condition for every private read or write.** Nothing in U07-A shows, stores or fetches a real value.
@@ -263,7 +263,7 @@ State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. I
 
 ## 14. Draft: first web plan after the merge of #51 (U07-A)
 
-**Not opened, no ID assigned.** The text for a planning PR of its own.
+**Replaced on 2026-12-23 by the complete plan `DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md`** (own branch, not published yet). If the two differ, that plan counts. It corrects this draft in three points: the live build stays closed and a third build is added; the experimental 404 function needs an answer of the Owner; the mock texts must be left out of the build itself. The draft below is kept as history.
 
 | Item | Proposal |
 |---|---|
