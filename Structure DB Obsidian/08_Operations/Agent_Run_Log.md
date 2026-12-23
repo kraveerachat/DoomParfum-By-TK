@@ -1531,6 +1531,53 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | IMP-WEB-03 / S13 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `3f1c704` | Evidence, review record, receipt, task note, logs | Focused check 40/40 in Chrome and Edge; clean build 215/215; validator 33 / 32, none new | Mock conditions met; Owner merge open; LOCAL_ONLY | `f044691` and this commit |
 
+## 2026-12-22 — DPT-PLAN-011 LR-08 S1 (localized 404 amendment)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / LR-08 S1 | Claude Code (author) | NOT CREATED | N/A (planning) | Amendment, evidence, report, summary (new); task note, Backlog, Change_Log, Agent_Run_Log (append) | Test app measurements in the evidence note | Proposed; Owner decision L1 open; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S2 (revision r2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / LR-08 S2 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `3cd6881` | N/A (planning) | Amendment r2 (update); evidence 2, report, summary (new); task note, Backlog, Change_Log, Agent_Run_Log (append) | Options R and S measured in the test app | Proposed; L1 open; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S3 (revision r3)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 / LR-08 S3 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `dc5088e` | N/A (planning) | Merge of `101df04`; amendment r3, task note, Change_Log, Agent_Run_Log | Documentation checks only | Proposed; L1 open, R preferred; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S4 (review handoff for r3)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S4 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `fe4c757` | N/A | Merge of `12f829a`; handoff (new); task note; two logs | r3 compared with r8 and the evidence; nothing measured | Ready to commission the review; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S5 (external review, revision 4)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S5 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f6ca645` | N/A | Amendment r4; delta package; stored review; task note; two logs | r8 searched for all clauses on the 404; nothing measured | LR08-01 to -03 addressed in proposed text; check OPEN; LOCAL_ONLY | r4 `071e1cb`; records in the commit that contains this entry |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S6 (review of r4 commissioned)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S6 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `2e169cf` | N/A | Task note, logs | r4 hash unchanged; validator 38 / 37, none new | Review open; LOCAL_ONLY | this commit |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S7 (revision 5)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S7 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `b72c2d0` | N/A | Amendment, final review handoff, task note, logs | r8 hash unchanged; validator 38 / 37, none new | Final check of r5 open; LOCAL_ONLY | `3c0a796` and this commit |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S8 (publication event, consistency check)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S8 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | N/A | Report, summary, task note, logs | r8 and r5 hashes unchanged; validator 38 / 37, none new | Final check of r5 open; LOCAL_ONLY | this commit |
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S9 (planning closeout)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-011 / LR-08 S9 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | N/A | Receipt, report, summary, task note, decision log, backlog, logs | r5 and r8 hashes equal; validator 46 (`IMP-P1-01`) and 45 (`IMP-P1-02`), none from new text | `planning_review_ready`; L1 = R for planning; LOCAL_ONLY | `b867b0e` and this commit |
+
 ## 2026-12-22 — DPT-PLAN-015 S4 (merge record and live-catalogue preparation)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|

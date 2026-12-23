@@ -689,6 +689,24 @@ Supersedes the IMP-WEB-03 row above for state only.
 |---|---|---|---|---|---|---|
 | IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `12f829a` | Mock conditions met, receipt written; code `1f54af8`, published head `3f1c704`; S13 LOCAL_ONLY | Publication, then Owner review and merge |
 
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision L1; independent planning review |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft | `plan/p30-sus1-lr08-localized-404` | `de3e190` | r1 published at `3cd6881`; r2 LOCAL_ONLY | Owner decision L1 (R or S); independent planning review |
+
+## 2026-12-23 — PR Workstream Index update: DPT-PLAN-011 LR-08 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | `plan/p30-sus1-lr08-localized-404` | `540d049` | r5 reviewed, L1 = R for planning, receipt written; LOCAL_ONLY | Publication, Ready for Review, Owner merge |
+
 ## 2026-12-22 — PR Workstream Index update: after PRs #45 and #49
 
 Supersedes the preceding sections for state only.
