@@ -4,13 +4,13 @@ project: DoomParfum By TK
 type: planning_amendment
 status: proposed
 owner: human-owner
-updated: 2026-12-22
-revision: r3
+updated: 2026-12-23
+revision: r4
 tags: [doomparfum, planning-amendment, application, frontend, not-found, public-safe]
 source_of_truth: "../../README.md"
 ---
 
-# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r3)
+# Amendment to SUS-1 r8: localized 404 for missing records (PROPOSED, r4)
 
 > **PROPOSED. Documentation only.** Not in force until it is reviewed and the Human Owner merges it. It is a separate document because the accepted contract is bound to its hash and is not edited: [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]], SHA-256 `e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62`. Until the merge, r8 applies as written and live record pages stay blocked.
 
@@ -18,7 +18,8 @@ source_of_truth: "../../README.md"
 |---|---|---|
 | r1 | `3cd6881479d6d75c375966534ca759871d459fd5`, published in Draft PR #51 | Recommended option A: the text of a missing record appears only with JavaScript |
 | r2 | `dc5088e408429e31f4b1eaedc74f538e10e82836`, published in #51 | Withdraws that recommendation. Adds two tested options that need no JavaScript, R and S, and recommends R |
-| **r3** | this revision | Records the Owner's preferred direction and spells out the tradeoff of R (section 3). **Sections 5 and 6 are unchanged** |
+| r3 | `fe4c757e532a84f38525ad948de2bff6856ddbbf`, published in #51, SHA-256 `265cce1f28c2cce312335e483c8cbaf59925984dbbcdaa6425f256c534aa3f0c` | Records the Owner's preferred direction and spells out the tradeoff of R (section 3) |
+| **r4** | this revision | Answers findings LR08-01 to LR08-03 of the bounded external review ([[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]). Section 5 now names **every** place in r8 that changes, and keeps the 404 blocked until the checks have passed. Section 5.2 holds back one exception for specialized review. Direction R is unchanged |
 
 ## 1. The question in short
 
@@ -44,7 +45,7 @@ An upgrade does not solve it now, and no fix date is known.
 
 ## 3. Options
 
-All results are measured on Next.js 16.4.6, in English and Thai, also with a service that answers 1.5 s late.
+Author measurements on Next.js 16.4.6. **Server answers** were measured in English and Thai, also with a service that answers 1.5 s late. **In the browser with JavaScript off,** R and S were opened in Thai only. A cell marked "by design" was not measured.
 
 | | **R. Redirect to a fixed 404** | **S. Custom server** | **P. Pages Router for this page** | **A. `notFound()` as it is** |
 |---|---|---|---|---|
@@ -53,7 +54,7 @@ All results are measured on Next.js 16.4.6, in English and Thai, also with a ser
 | Text and language without JavaScript | **Complete** | **Complete** | **Complete** | **None** |
 | Address in the bar | Fixed address | Record address | Record address | Record address |
 | Repeats the requested reference | Only in the redirect's hidden data; not in the 404 page | **Nowhere** | In hidden page data | In hidden page data |
-| Same page as an unknown address | Yes | Yes | No | No |
+| Same page as an unknown address | **By design, not measured directly** | Yes, after replacing the requested address | No | No |
 | Own code | One line for each record page | About 25 lines that hold back and replace an answer | Record page written twice | None |
 | Build | Unchanged | **The `standalone` build of our Docker image cannot be used with a custom server** (Next.js documentation) | Two routers, own React copy | Unchanged |
 | Meets r8 to the letter | No: first answer is a redirect | **Yes** (own address of an unknown page excepted) | No: differs from an unknown page | No |
@@ -75,14 +76,14 @@ One request for a missing record has two answers:
 | The record address itself does not answer 404 | The final answer is a real 404, never a 200 |
 | The address bar shows the fixed address; reloading does not try the record again | The visitor always gets a readable explanation and a way back |
 | A program that does not follow redirects sees 307 only | "Temporary" and `no-store` say that the answer must not be remembered; a record that becomes available later works at its own address |
-| r8 is not met to the letter in LR-03 and LR-06 | Every cause still gives the same two answers, so the cause is not revealed |
+| r8 is not met to the letter in LR-03 and LR-06 | Every cause is designed to give the same two answers. Only "does not exist" was simulated; AC-404-1 will test the others |
 
 **R does not change any protected control:** permissions, the read service, the rules about what may be revealed, and UP-G1 stay as they are.
 
 ### Why R before S
 
 - **Reliable:** R uses a documented function as intended. S catches an answer of the framework and swaps it; a framework update can break that silently.
-- **Private:** in R the final page is the same page for every missing record and every unknown address.
+- **Private:** in R the final page is, by design, the same page for every missing record and every unknown address.
 - **Small and easy to remove** once the fault is fixed.
 - **What R gives up:** the visitor cannot reload the original address from the page; they go back or search again. A program that does not follow redirects sees 307. Neither hides that the record is unavailable.
 
@@ -92,40 +93,64 @@ Choose S if the exact record address must answer 404 itself.
 
 [[2026-12-22_LR08_Localized_404_Evidence_2]] for R and S; [[2026-12-22_LR08_Localized_404_Evidence]] for A and P. Author measurements with invented data.
 
-Not measured: the real read service, a slow phone, a screen reader, Firefox, Safari, option S inside our Docker image.
+Not measured: the real read service; the causes hidden, denied, revoked and expired; R's final page against the page of an unknown address; an English page in the browser with JavaScript off; the status of the background request for links inside the app; a slow phone; a screen reader; Firefox; Safari; option S inside our Docker image.
+
+These are author measurements. The external reviewer read them and did not repeat them.
 
 ## 5. Proposed replacement text (option R)
 
-Only these rows change. Everything else in r8 stays, including LR-01, LR-02, LR-04, LR-05, LR-07, the header rules of §10A, and UP-G1.
+Only the places in 5.1 change. Everything else in r8 stays word for word, including LR-01, LR-02, LR-04, LR-05, LR-07, the header rules of §10A, the timing rule, and UP-G1.
 
-| Clause | Text in force after the merge |
+### 5.1 Text in force after the merge
+
+| Place in r8 | Text after the merge |
 |---|---|
-| **LR-03** | Validity is decided by the read service at render time. Every `unavailable` outcome of a record ends in HTTP **404** with complete localized text, the document language of the path and `no-store`, without client-side scripts. The record address answers with a temporary redirect (307, `no-store`) to one fixed address for each language; that address answers 404 in its first response line. Status, headers and target of the redirect are the same for every cause. The 404 page contains no reference and no cause. The requested address may appear in the undisplayed body of the redirect and nowhere else |
+| **§9, row `unavailable`** | UI response: redirect to the fixed localized address, which shows the localized not-found page. Status: **307, then 404**. View: as LR-03 and LR-06. No cause is given |
+| **LR-03** | Validity is decided by the read service at render time. Every `unavailable` outcome of a record ends in HTTP **404** with complete localized text, the document language of the path and `no-store`, without client-side scripts. The record address answers with a temporary redirect (307, `no-store`) to one fixed address for each language; that address answers 404 in its first response line. Status, headers and target of the redirect are the same for every cause. The 404 page contains no reference and no cause |
 | **LR-06** | (a) The redirects for all causes (malformed, nonexistent, hidden, denied, revoked, expired) are equivalent under §10A. (b) They lead to one and the same 404 page. (c) That page and the 404 of an unknown route are equivalent under §10A |
-| **LR-08** | The method is the stable `redirect()`, called after the service read and before any output, together with one root layout and a localized not-found page. The fixed addresses are not pages of their own and carry no parameter. No `experimental.*` routing option, no data access in the proxy, no list of records, no status 200, no permanent redirect. This settles the 404 method only. Live record pages keep every other gate, including UP-G1 |
-| **§10A, body and length** | Before comparison, the address of the request itself is replaced by one placeholder, in addition to the nonce. Length is compared after this step. No other value is replaced |
-| **§9, `unavailable`** | Read as LR-03 and LR-06 |
-| **§10B, SP-01 and SP-03** | "Unknown record" means the final answer after the redirect; the redirect itself is checked under LR-06 (a) |
-| **APP03-T10** | The six record causes under LR-06 (a) and (b), and the unknown route under (c), in English and Thai |
-| **APP03-T18** | Unchanged |
+| **LR-08** | The method is the stable `redirect()`, called after the service read and before any output, together with one root layout and a localized not-found page. The fixed addresses are not pages of their own and carry no parameter. No `experimental.*` routing option, no data access in the proxy, no list of records, no status 200, no permanent redirect. **The live 404 remains BLOCKED** until SP-01 to SP-04, as amended here, have passed and the result is accepted. There is still no silent fallback to LR-08-A or LR-08-C |
+| **§10, option table, LR-08-B** | The one root layout and the localized `not-found.tsx` stay. The record page no longer uses `notFound()`, because the test showed that this gives no text (IMP-WEB-04, BLOCKED) |
+| **§10B, "Unknown records"** | The detail page calls the stable `redirect()` after the service returns `unavailable` and before any output (LR-04). The target is the fixed address of the language |
+| **§10B, "Unknown routes"** | Unchanged. The fixed addresses match no page, so they reach the localized not-found page in the same way as every unknown route |
+| **SP-01** | On the pinned Next.js version, with JavaScript disabled: an unknown English route and an unknown Thai route each return status 404 in the first response line, as in r8. An unknown record in each language returns **307 with the fixed target and `no-store` in its first response**, and the fixed address then returns 404 **in its first response line**. Every 404 has `<html lang>` `en` or `th`, server-rendered visible content and the no-store headers |
+| **SP-03** | The four **final 404 responses** of SP-01 are pairwise equivalent per language under §10A. The redirects are compared with each other under LR-06 (a), not with a 404 |
+| **SP-08** | No Suspense boundary or `loading.js` above any detail read. A delayed service response still yields 307 and then 404; never a streamed 200, and never a redirect made by a `meta` tag or a script |
+| **SP-02, SP-04 to SP-07** | **Unchanged.** SP-04 also covers the redirect targets: they have no `/en` prefix |
+| **§10B, blocker rule** | If SP-01 to SP-04, as amended, cannot all pass with stable APIs, the live task reports this to the Owner with evidence. The live 404, and therefore live detail pages, stay blocked until the Owner decides; LR-08-A is not used without a new explicit Owner decision |
+| **§15, APP03-T10** | The six record causes under LR-06 (a) and (b), and the unknown route under (c), in English and Thai. Expected: 307 with the fixed target, then 404, for records; 404 for the unknown route. Nonce, streaming and timing rules as in r8 |
+| **§15, APP03-T18 and T34** | Unchanged |
+| **§16, item 4** | After the merge, the part about LR-08-B is answered by L1 for the method only. The part about UP-G1 is unchanged |
+
+**What the merge does and does not do.** It chooses the method. It does not say that SP-01 to SP-08 or APP03-T10 have passed: all of them stay SPECIFIED, NOT RUN. Live record pages keep every other gate, including UP-G1 and U03.
+
+### 5.2 Held back for specialized review
+
+The framework writes the requested address into data that the browser does not show. Two missing records therefore give redirects whose bodies differ in exactly this value. The page of an unknown address carries its own address in the same way. Under §10A of r8 both are differences. r3 proposed an exception. The external reviewer did not judge it and reserved it for specialized review, so **r4 takes it out of the text that a merge puts in force.**
+
+| Held item | Proposed text, NOT in force with this merge |
+|---|---|
+| **H-1, §10A, body and length** | Before comparison, the address of the request itself is replaced by one placeholder, in addition to the nonce. Length is compared after this step. No other value is replaced |
+| **H-2, LR-03, last sentence** | The requested address may appear in the undisplayed body of the redirect and nowhere else |
+
+**Consequence:** until an eligible reviewer has judged H-1 and H-2 and the Owner has approved them, §10A applies as written. With the measured answers, LR-06 (a) and (c) and SP-03 could then not pass, **so the live 404 stays blocked.** If the live task finds a way to send no address at all, H-1 and H-2 are not needed.
 
 ### If the Owner chooses S instead
 
-LR-03 and LR-06 stay exactly as in r8. Two rows change: LR-08 names a Next.js custom server that replaces the framework's empty 404 before anything is sent, and §10A gets the placeholder rule above for unknown routes. Before that, three things need their own plan and review: a build without `standalone`, the security review of the server code, and its relation to UP-G1.
+LR-03 and LR-06 stay exactly as in r8. LR-08 names a Next.js custom server that replaces the framework's empty 404 before anything is sent, §10B is adapted to it, and §10A needs the held rule H-1 for unknown routes. Before that, three things need their own plan and review: a build without `standalone`, the security review of the server code, and its relation to UP-G1.
 
 ## 6. Acceptance criteria for the implementation (option R)
 
-For the later live task (U07). **SPECIFIED, NOT RUN.**
+For the later live task (U07). **All twelve are SPECIFIED, NOT RUN.** r4 makes AC-404-4, -5 and -7 more exact; the others are unchanged.
 
 | ID | Criterion |
 |---|---|
 | AC-404-1 | Each of the six record causes, in both languages, from the real read service or its contract test double, gives 307 with the fixed target, then 404 |
 | AC-404-2 | A service answer delayed by 1.5 s gives the same; never a started 200 and never a redirect made by script or `meta` tag |
 | AC-404-3 | No `loading.js` and no Suspense boundary above the record read; an automatic check enforces it |
-| AC-404-4 | LR-06 (a), (b) and (c) pass. A deliberately added difference makes each test fail |
-| AC-404-5 | **With JavaScript off:** right `lang`, one main heading, the explanation and a working return link, for a missing record and an unknown route, in Chrome and Edge |
+| AC-404-4 | LR-06 (a), (b) and (c) pass, under §10A as in force at that time (section 5.2). This includes the comparison of R's final page with the page of an unknown address, which was not measured so far. A deliberately added difference makes each test fail |
+| AC-404-5 | **With JavaScript off:** right `lang`, one main heading, the explanation and a working return link, for a missing record and an unknown route, **each in English and in Thai**, in Chrome and Edge |
 | AC-404-6 | The return link works from the keyboard and keeps the language. No axe finding; no sideways scrolling at 375 and 1440 px. Read once with a screen reader |
-| AC-404-7 | From a link inside the app, the same page appears; the browser's Back button returns to the list |
+| AC-404-7 | **Two ways to arrive, tested separately, in both languages.** (a) *Address opened directly:* 307, then 404; Back returns to the page before it and does not loop. (b) *Link inside the app:* the same page and language appear; type and status of the background request are recorded and do not depend on the cause; Back returns to the list, with its filters |
 | AC-404-8 | The fixed addresses answer 404 when opened directly and take no parameter |
 | AC-404-9 | No `ETag`, `Last-Modified`, `Server-Timing` or cause-specific header or cookie on the redirect or the page |
 | AC-404-10 | One service read for each request, also when the page builds its title |
@@ -150,4 +175,10 @@ At every Next.js or React upgrade, request a missing record from a page that use
 
 The Owner's preferred direction is R (2026-12-22). It becomes a decision only with the approval of this amendment.
 
-An independent planning review of section 5 comes before the merge, because it changes accepted text. No review has taken place.
+An independent planning review of section 5 comes before the merge, because it changes accepted text.
+
+| Review | State |
+|---|---|
+| Bounded external review of r3 by ChatGPT, 2026-12-23 | **READY WITH CHANGES.** Not a fresh, isolated session; the reviewer had given planning advice. No measurement was repeated |
+| Check of the changes in r4 | OPEN. [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]] |
+| H-1 and H-2 | OPEN, specialized review, not commissioned |
