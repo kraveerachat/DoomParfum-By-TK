@@ -5,16 +5,20 @@ type: governance_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-23
-revision: r3
+revision: r4
 tags: [doomparfum, governance, workflow, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# Proposal: one sprint, several tasks, one report (PROPOSED, r3)
+# Proposal: one sprint, several tasks, one report (PROPOSED, r4)
 
-For the Human Owner. **Nothing here is in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are not changed. If the Owner agrees, a later commit on this branch adds the texts of section 5 to both files, and the Owner merges it.
+**The Owner answered W-1, W-2 and W-3 with yes on 2026-12-23. The rules are still not in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. The agreed text goes into both files in one commit of its own, and it applies only after the review and the Owner's merge. Until then every sprint follows the present rules.
 
-r2 adds the check against the existing rules (section 8), one sentence for `AGENTS.md`, and the limit of the publication form. The five kinds and the way a sprint runs are unchanged. r3 adds the exact text for W-3 and what each answer changes in practice (section 9); no rule text of r2 is changed.
+| Revision | Change |
+|---|---|
+| r2 | Check against the existing rules, one sentence for `AGENTS.md`, limit of the publication form |
+| r3 | Exact text for W-3; what each answer changes in practice |
+| **r4** | The three answers. A test of the text in both files found two places that did not fit; both are corrected in section 5. Section 10 is the package for review and closeout |
 
 ## 1. Why
 
@@ -67,7 +71,7 @@ Before the push, the agent checks both values, that nothing is lost, and that no
 
 ## 5. Exact text
 
-**In `DEVELOPMENT_WORKFLOW.md`.** To be added to `DEVELOPMENT_WORKFLOW.md` as a new §4.8, only after the Owner agrees:
+**In `DEVELOPMENT_WORKFLOW.md`.** A new §4.8 after §4.7:
 
 > ### 4.8 Consolidated sprints
 >
@@ -79,51 +83,65 @@ Before the push, the agent checks both values, that nothing is lost, and that no
 >
 > A blocked task records its blocker and does not stop the other tasks.
 >
-> *Records:* for a sprint, one execution report and one summary in the topic folder of its main task satisfy §4.7 for all tasks of the sprint. Each task note keeps its own session entry with starting commit, checks and limits, and names the sprint report. A sensitive task still needs its own records.
+> *Records:* for a sprint, one execution report and one summary in the topic folder of its main task satisfy §4.5 and §4.7 for all tasks of the sprint. Each task note keeps its own session entry with starting commit, checks and limits, and names the sprint report. A sensitive task still needs its own records.
 
-**In `AGENTS.md`,** §8.1, at the end of "Session records", in the same commit and only with W-2:
+**In `AGENTS.md`,** §8.1, at the end of "Session records", in the same commit (W-2):
 
 > For a consolidated sprint, one execution report and one session summary cover all tasks of the sprint (`DEVELOPMENT_WORKFLOW.md` §4.8); every task note still gets its own session entry.
 
 Without this sentence the two files would contradict each other, and `AGENTS.md` ranks higher (§1.3).
 
-**One more correction, if wanted:** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table could follow that answer. Exact text for W-3, replacing the two rows:
+**Roles (W-3).** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table follows that answer. This text replaces the two rows:
 
 > | **Claude Code** | Primary Development Agent (Owner, 2026-12-22): แผน, code, tests, debugging, เอกสาร, commit/push/PR ตามสิทธิ์ | ไม่ Merge, ไม่ Force Push, ไม่แก้ Production โดยปริยาย, ไม่ออกนอก approved plan, ไม่ตรวจรับงานของตัวเอง |
 > | **Codex** | Alternative Implementation/Review Agent เมื่อ Owner มอบหมาย | ข้อห้ามเดียวกัน และห้ามแก้ worktree/ไฟล์เดียวกันพร้อมกับ Claude Code โดยไม่แบ่ง scope |
 
-The sentence "Routing by complexity" below the table then becomes: "Claude Code is the default. Codex or another agent is used when the Owner names it. The choice never waives an approval gate, the Owner-only merge, or reviewer independence."
+The sentence "Routing by complexity" below the table becomes "**Routing (DPT-GOV-WORKFLOW-002, W-3):** Claude Code is the default. Codex or another agent is used when the Owner names it. The choice never waives an approval gate, the Owner-only merge, or reviewer independence."
+
+**In `AGENTS.md`,** §9, two rows of the recommendation map (W-3, new in r4):
+
+> | Code implementation/tests | Claude Code using existing repo | Codex when the Owner names it (`DEVELOPMENT_WORKFLOW.md` §2). Above tools are optional helpers, not replacements for tests |
+> | High-complexity architecture / security / history reconciliation | Claude Code | Codex when the Owner names it; neither waives approval gates, the Owner-only merge or reviewer independence |
+
+Today these rows name Codex beside Claude Code and for "follow-up implementation". Left as they are, `AGENTS.md` would overrule the new role table.
 
 ## 6. What stays
 
 Two gates with the Owner's merge; one receipt for each task; independent review; the rules for private data (§5.7) and credentials (§5.6); all open security and data gates.
 
-## 7. Questions for the Owner
+## 7. The Owner's answers
 
-| No. | Question | Recommendation |
+Human Owner, 2026-12-23. They agree to the content. They are not the review and not the merge.
+
+| No. | Question | Answer |
 |---|---|---|
-| **W-1** | Add §4.8 from section 5? Without W-2, its last paragraph is left out | Yes. It writes down what is already done and keeps every limit |
-| **W-2** | One report for each sprint, or a report for every session as §4.7 says today? | One for each sprint, with the sentence in `AGENTS.md`. **Until the Owner answers, §4.7 and `AGENTS.md` §8.1 apply as written** |
-| **W-3** | Update the role table in §2? | Yes, as its own line in the same change |
+| **W-1** | Add §4.8 from section 5? | **Yes** |
+| **W-2** | One report and one summary for each sprint? | **Yes**, with the sentence in `AGENTS.md` |
+| **W-3** | Update the roles? | **Yes** |
 
-Going back: remove §4.8 and the sentence in `AGENTS.md`. No code, data or gate depends on them.
+**For the Owner to see before the merge:** the two corrections of r4 follow from these answers, but the Owner has not seen their words yet: "§4.5 and" in the last paragraph of §4.8, and the two rows in `AGENTS.md` §9.
+
+Going back: remove §4.8 and the sentence in `AGENTS.md` §8.1, and restore the role rows. No code, data or gate depends on them.
 
 ## 8. Check against the existing rules
 
-Done by the author on 2026-12-23 against `main` `540d0499e17b41a450bb8adbd681530f603c2f3a`. It is not an independent review.
+Done by the author on 2026-12-23, repeated for r4 against `main` `902cf087515a456667e3bec762ba866221c581f5`. It is not an independent review.
 
 | Rule today | Effect of the proposal | Result |
 |---|---|---|
 | `AGENTS.md` §2, §2.1; workflow §3.6: one task, one branch, one PR; each request is classified | Applies to each workstream of a sprint | Agrees |
 | `AGENTS.md` §3; workflow §11.3: tool decision and final report | Once for the sprint, naming all tasks | Agrees |
 | Workflow §1.3: order of the sources | `AGENTS.md` first | Agrees, if both files change together |
-| **`AGENTS.md` §8.1; workflow §4.7: report and summary for each session** | One set for each sprint | **Conflict.** Solved only by W-2 with both texts |
+| **`AGENTS.md` §8.1; workflow §4.7: report and summary for each session** | One set for each sprint | Conflict, solved by W-2 with both texts |
+| **Workflow §4.5: report and summary "Always"** | One set for each sprint | Conflict found in r4, solved by "§4.5 and §4.7" |
 | Workflow §4.4, §4.5: entry in each task note | Stays | Agrees |
 | Workflow §4.6: one receipt for each task | Stays | Agrees |
 | Workflow §4.7, rule 4; §5.7: sensitive material | Own records, private files stay private | Agrees |
 | Workflow §5.6: publishing and credentials | The form limits the one-time exception | Agrees since r2 |
 | Workflow §6.2: independent review | Stays; the author never decides a review | Agrees |
-| Workflow §2: role table | Still names Codex first | Open, W-3 |
+| Workflow §2: role table | Names Claude Code first | Solved by W-3 |
+| **`AGENTS.md` §9: two rows about Codex and Claude Code** | Follow the role table | Conflict found in r4, solved by the new rows |
+| Workflow §7 and later: examples and prompts that name both agents | None; they only show who may be meant | Agrees, unchanged |
 
 ## 9. What each answer changes in practice
 
@@ -137,4 +155,41 @@ Done by the author on 2026-12-23 against `main` `540d0499e17b41a450bb8adbd681530
 
 **What W-2 costs:** the hash of one report then stands in several task notes, and a reader of one task has to skip the parts about the others. Each part therefore begins with the ID of its task.
 
-**The answers can be given separately,** for example "W-1 yes, W-2 no, W-3 yes". After them the agreed text is added in its own commit, one receipt is written, and the Owner merges. **Until that merge, the present rules apply to every sprint, also to those already done.**
+**Until the merge, the present rules apply to every sprint, also to those already done.** The missing separate reports of the 18 sessions in section 1 stay missing and stay named.
+
+## 10. Package for review and closeout
+
+### What is reviewed
+
+Only the text of section 5 in its two files. The author built it on a copy, without touching the files, and the change applied cleanly to `main` `902cf08`. SHA-256 with LF line ends:
+
+| File | Today | With the text of section 5 |
+|---|---|---|
+| `AGENTS.md` | `44c9c28c2504a314f3f593904c412f3c2e5a7fd63580cb10ddf0a6f8e85fef84` | `dfe59239f607b3b75485b25e690a30e0fd79b4ed7be2148e5f381801ab1a6b80` |
+| `DEVELOPMENT_WORKFLOW.md` | `34e8ff872c00b2b92f9829ce1cf4221ace4fb951a873ecd8d8a460c5070b1547` | `5262455f61d4e0e91ba04d1509d87cd586d4b1b40ede92cd1988bc69ce28991b` |
+
+Three lines change in `AGENTS.md`. In `DEVELOPMENT_WORKFLOW.md` three lines change and §4.8 is added. If `main` changes one of the files first, the hashes are made again.
+
+### Questions for the reviewer
+
+The reviewer has not written this text. Allowed results: `READY`, `READY WITH CHANGES`, `NOT READY`.
+
+1. Do both files say the same about reports, sprints and roles?
+2. Does any sentence let an agent decide what belongs to the Owner or to a reviewer?
+3. Can the publication form be read as a permission to merge or to publish later commits?
+4. Does §4.8 weaken a rule about private files, credentials, receipts, or one PR for each task?
+5. Is it clear that a sensitive task still needs its own records?
+6. Are the 18 sessions without separate reports named honestly?
+
+### Steps to the end
+
+| Step | Who | State |
+|---|---|---|
+| 1. Answers W-1 to W-3 | Owner | Done |
+| 2. Publish r4 in Draft PR #54 | Owner allows, agent carries out | Open |
+| 3. Review of r4 | A reviewer who has not written it | Open |
+| 4. Add the text to both files in one commit; compare the hashes | Agent, when the Owner says so | Not done |
+| 5. The one receipt; Ready for Review | Agent, after 3 and 4 | Not done |
+| 6. Merge | Owner | Open |
+
+The text is in force only after step 6.
