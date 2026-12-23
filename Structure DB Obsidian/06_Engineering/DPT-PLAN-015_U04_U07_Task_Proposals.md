@@ -121,7 +121,7 @@ One read-only service with two operations, exactly as READ-1 describes them.
 
 | Situation | Page | Status |
 |---|---|---|
-| Nothing approved yet | "No perfume has been approved for display yet." Approved text | 200 |
+| Nothing approved yet | "No fragrance is ready to be shown yet" and its explanation. Approved texts LT-41 and LT-42 | 200 |
 | Search finds nothing | "No records fit this search" (exists) | 200 |
 | Service cannot be reached | "Unavailable" (exists), never the empty text | 503 (today 200) |
 | Value not in the source | "Not recorded" (exists) | |
