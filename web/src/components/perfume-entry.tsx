@@ -9,14 +9,14 @@ import { StudyVisual } from "./study-visual";
 
 type Props = { readonly entry: Entry; readonly eager?: boolean; readonly as?: "h2" | "h3" };
 
-/** One catalogue record: visual and title share a single link named by the title. */
+/** One featured V1.1 study on Home: visual and title share a single link named by the title. */
 export function PerfumeEntry({ entry, eager = false, as: Heading = "h3" }: Props) {
   const locale = useLocale();
   const t = useT();
   return (
     <article className="min-w-0" data-entry={entry.slug}>
       <Link
-        href={localize(locale, `/perfume/${entry.slug}`)}
+        href={localize(locale, `/perfume/${entry.ref}`)}
         prefetch={false}
         data-focus-key={`entry-${entry.slug}`}
         className="group block"

@@ -640,6 +640,55 @@ After the merge: `main` into #48, #50 and #51, rehearsed without a new message. 
 
 F1 to F3 and OBS-01 stay open. After the merge, #48, #50 and #51 take in `main`. [[IMP-OPS-01_Validator_Attachments]]
 
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 allocated and built (S1)
+
+Supersedes the DPT-PLAN-014 and IMP-WEB-03 rows of the preceding sections for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) | `plan/dpt-plan-014-mock-catalogue-v1-2` | `fdd6c41` | MERGED `fd8404e` | None |
+| IMP-WEB-03 | IMPLEMENT | NOT CREATED | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING at `fe046df`; LOCAL_ONLY | Owner review batch; independent review |
+
+[[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S3
+
+Supersedes the IMP-WEB-03 row above for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING; local candidate `9864eb6`, published head `e0e5c51` | Independent review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S4
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING; local candidate `1f54af8`, published head `e0e5c51` | Independent review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S5
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #49 / `de3e190` merged into the branch | ACCEPTANCE PENDING; candidate `1f54af8` unchanged; published head `e0e5c51` | Independent functional review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S7
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `c68b5b9`, code `1f54af8` | Owner names the functional reviewer |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S8
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `96d0200`, code `1f54af8`; S8 LOCAL_ONLY | Owner names the functional reviewer |
+
+## 2026-12-23 — PR Workstream Index update: IMP-WEB-03 S13
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `12f829a` | Mock conditions met, receipt written; code `1f54af8`, published head `3f1c704`; S13 LOCAL_ONLY | Publication, then Owner review and merge |
+
 ## 2026-12-22 — PR Workstream Index update: after PRs #45 and #49
 
 Supersedes the preceding sections for state only.

@@ -72,7 +72,7 @@ test("UX4 a malformed address shows the unavailable view", async ({ request, pag
   problems.splice(0, problems.length, ...problems.filter((p) => !/status of 404/.test(p)));
 });
 
-for (const [path, target] of [["/explore/", "/explore"], ["/about/?x=1", "/about?x=1"], ["/perfume/paper-study-b/", "/perfume/paper-study-b"]] as const) {
+for (const [path, target] of [["/explore/", "/explore"], ["/about/?x=1", "/about?x=1"], ["/perfume/00000001-0000-4000-8000-000000000002/", "/perfume/00000001-0000-4000-8000-000000000002"]] as const) {
   test(`UX5 ${path} redirects locally with noindex and no-store`, async ({ request }) => {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(308);
@@ -86,8 +86,8 @@ for (const [path, target] of [["/explore/", "/explore"], ["/about/?x=1", "/about
 
 test("UX6 an unavailable filter is not counted as zero studies", async ({ page }) => {
   await ready(page, "/explore?family=x");
-  await expect(page.locator("main [data-count]")).toHaveText("Filter unavailable");
-  await expect(page.locator("main")).not.toContainText("0 mock studies");
+  await expect(page.locator("main")).toContainText("This filter is unavailable");
+  await expect(page.locator("[data-result-status]")).toHaveCount(0);
 });
 
 for (const [width, height] of [[1440, 900], [375, 812]] as const) {
@@ -151,21 +151,22 @@ test("UX9 Featured is a level grid on desktop and leaves no orphan on two column
   }
 });
 
-test("UX10 note descriptions share one column on Detail", async ({ page }) => {
+test("UX10 the note lists of all layers share one column on Detail", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await ready(page, "/perfume/stone-study-j");
+  await ready(page, "/perfume/00000001-0000-4000-8000-000000000010");
   const lefts = await page
-    .locator("[data-layer='base'] li > span")
+    .locator("[data-layer] ul")
     .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().left)));
-  expect(lefts.length).toBe(3);
-  expect(new Set(lefts).size).toBe(1);
+  expect(lefts.length).toBe(4);
+  // The general notes stand outside the three layers, on the page column.
+  expect(new Set(lefts.slice(0, 3)).size).toBe(1);
 });
 
 test("UX11 the Detail name starts level with its visual on desktop", async ({ page }) => {
   for (const [width, height] of [[1440, 900], [1024, 768]] as const) {
     await page.setViewportSize({ width, height });
-    await ready(page, "/perfume/paper-study-b");
-    const visual = await box(page, "main figure img");
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000002");
+    const visual = await box(page, "[data-image-placeholder]");
     const marker = await box(page, "[data-mock-marker]");
     expect(Math.abs(marker.top - visual.top)).toBeLessThanOrEqual(8);
     expect((await box(page, "main h1")).bottom).toBeLessThan(height);

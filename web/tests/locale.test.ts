@@ -3,21 +3,20 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { filterEntries, filterNotes } from "../src/catalogue/search.ts";
+import { filterNotes } from "../src/catalogue/search.ts";
 import { fixtures } from "../src/fixtures/data.ts";
 import { thaiOverlay } from "../src/fixtures/th.ts";
 import { validateOverlay } from "../src/fixtures/validate-overlay.ts";
 import { buildCatalogue } from "../src/fixtures/view-model.ts";
+import { CATALOGUE_THAI_REVIEW, catalogueEn, catalogueTh } from "../src/i18n/catalogue-messages.ts";
 import { hasThai, localeOf, localize, logicalPath, textLang } from "../src/i18n/locale.ts";
 import { en, th } from "../src/i18n/messages.ts";
-
-const NONE = { family: null, note: null } as const;
 
 test("locale paths: English keeps V1 paths, Thai lives under /th only", () => {
   assert.equal(localeOf("/"), "en");
   assert.equal(localeOf("/explore"), "en");
   assert.equal(localeOf("/th"), "th");
-  assert.equal(localeOf("/th/perfume/paper-study-a"), "th");
+  assert.equal(localeOf("/th/perfume/x"), "th");
   assert.equal(localeOf("/TH"), "en");
   assert.equal(localeOf("/thx"), "en");
   assert.equal(logicalPath("/th"), "/");
@@ -89,37 +88,30 @@ rejects("non-Thai text", (o) => (o.notes["mock-note-001"].descriptor.th = "Cool 
 rejects("a changed paragraph count", (o) => o.articles["mock-article-001"].body.th.pop(), /paragraphs/);
 rejects("a relationship field", (o) => (o.perfumes["mock-perfume-002"].top = ["mock-note-001"]), /"top" is not allowed/);
 
-test("V06: English results do not change with the Thai overlay", () => {
+// Since V1.2 the catalogue searches names and brands only (C12-05), so V06 now concerns the Notes index.
+const ids = (xs: readonly { id: string }[]) => xs.map((x) => x.id).sort();
+
+test("V06: English note results do not change with the Thai overlay", () => {
   const v1 = buildCatalogue(fixtures);
   const v11 = buildCatalogue(fixtures, "en", thaiOverlay);
-  for (const q of ["", "paper", "fictional", "ink", "study", "a", "late", "unknown", "empty"]) {
-    assert.deepEqual(filterEntries(v11.entries, q, NONE).map((e) => e.id), filterEntries(v1.entries, q, NONE).map((e) => e.id), q);
+  for (const q of ["", "paper", "ink", "study", "a", "late", "unknown", "empty"]) {
     assert.deepEqual(filterNotes(v11.notes, q, null).map((n) => n.id), filterNotes(v1.notes, q, null).map((n) => n.id), q);
   }
 });
 
-test("V06: on English pages a Thai query adds exactly the records whose reviewed Thai text matches (4.5)", () => {
+test("V06: on English pages a Thai query adds exactly the notes whose reviewed Thai text matches (4.5)", () => {
   const v1 = buildCatalogue(fixtures);
   const v11 = buildCatalogue(fixtures, "en", thaiOverlay);
-  const ids = (xs: readonly { id: string }[]) => xs.map((x) => x.id).sort();
-  // Every shipped overlay text is Owner-reviewed (S6), so each one takes part for a Thai query.
-  assert.ok(v11.entries.every((e) => e.extra.every((t) => /[฀-๿]/.test(t))));
-  for (const q of ["ไม่", "แบบ", "หมึก", "ฮาร์ตโน้ต", "ก้อนหิน"]) {
-    const base = ids(filterEntries(v1.entries, q, NONE));
-    const expected = v11.entries.filter((e) => base.includes(e.id) || e.extra.some((t) => t.includes(q))).map((e) => e.id);
-    assert.deepEqual(ids(filterEntries(v11.entries, q, NONE)), expected, q);
-    const baseNotes = ids(filterNotes(v1.notes, q, null));
-    const expectedNotes = v11.notes.filter((n) => baseNotes.includes(n.id) || n.extra.some((t) => t.includes(q))).map((n) => n.id);
-    assert.deepEqual(ids(filterNotes(v11.notes, q, null)), expectedNotes, q);
+  for (const q of ["ไม่", "หมึก", "ขอบ", "หินชนวน"]) {
+    const base = ids(filterNotes(v1.notes, q, null));
+    const expected = v11.notes.filter((n) => base.includes(n.id) || n.extra.some((t) => t.includes(q))).map((n) => n.id);
+    assert.deepEqual(ids(filterNotes(v11.notes, q, null)), expected.sort(), q);
   }
   // A text returned to draft stops taking part again.
   const draftAgain = structuredClone(thaiOverlay) as Loose;
-  draftAgain.perfumes["mock-perfume-003"].description = { th: draftAgain.perfumes["mock-perfume-003"].description.th, review: "draft" };
-  const v11Draft = buildCatalogue(fixtures, "en", draftAgain);
-  assert.ok(!ids(filterEntries(v11Draft.entries, "หมึกยามดึก", NONE)).includes("mock-perfume-003"));
-  // The reviewed path is live: Paper study C is found from an English page by its Thai description.
-  assert.ok(ids(filterEntries(v11.entries, "หมึกยามดึก", NONE)).includes("mock-perfume-003"));
-  assert.ok(!ids(filterEntries(v1.entries, "หมึกยามดึก", NONE)).includes("mock-perfume-003"));
+  draftAgain.notes["mock-note-007"].descriptor = { th: draftAgain.notes["mock-note-007"].descriptor.th, review: "draft" };
+  assert.ok(!ids(filterNotes(buildCatalogue(fixtures, "en", draftAgain).notes, "หมึกยามดึก", null)).includes("mock-note-007"));
+  assert.ok(ids(filterNotes(v11.notes, "หมึกยามดึก", null)).includes("mock-note-007"));
 });
 
 test("V06: production builds the English view with the overlay (reviewed text can become searchable)", () => {
@@ -127,58 +119,73 @@ test("V06: production builds the English view with the overlay (reviewed text ca
   assert.match(source, /export const catalogue = buildCatalogue\(fixtureSet, "en", overlay\)/);
 });
 
-test("V06: a reviewed Thai text joins English search only for a Thai query", () => {
-  const overlay = structuredClone(thaiOverlay) as Loose;
-  overlay.perfumes["mock-perfume-003"].description = { th: "หน้ากระดาษสมมติที่เขียนด้วยหมึกยามดึก", review: "reviewed", reviewRecord: "test" };
-  const view = buildCatalogue(fixtures, "en", overlay);
-  assert.deepEqual(filterEntries(view.entries, "หมึก", NONE).map((e) => e.slug), ["paper-study-c"]);
-  assert.ok(!filterEntries(view.entries, "late ink", NONE).some((e) => e.extra.length && e.slug !== "paper-study-c"));
-});
-
-test("V06: Thai pages search the shown Thai text and the English source", () => {
+test("V06: Thai pages search the shown Thai text and the English source of a note", () => {
   const view = buildCatalogue(fixtures, "th", thaiOverlay);
-  assert.deepEqual(filterEntries(view.entries, "หมึกยามดึก", NONE).map((e) => e.slug), ["paper-study-c"]);
-  assert.deepEqual(filterEntries(view.entries, "late ink", NONE).map((e) => e.slug), ["paper-study-c"]);
-  assert.deepEqual(filterEntries(view.entries, "Paper study A", NONE).map((e) => e.slug), ["paper-study-a"]);
   assert.deepEqual(filterNotes(view.notes, "หินชนวน", null).map((n) => n.label), ["Quellis"]);
+  assert.deepEqual(filterNotes(view.notes, "wet slate", null).map((n) => n.label), ["Quellis"]);
   // Names, IDs, relationships and order are those of the English catalogue.
   const enView = buildCatalogue(fixtures);
-  assert.deepEqual(filterEntries(view.entries, "", NONE).map((e) => e.id), filterEntries(enView.entries, "", NONE).map((e) => e.id));
+  assert.deepEqual(view.entries.map((e) => e.id), enView.entries.map((e) => e.id));
   assert.deepEqual(view.notes.map((n) => [n.id, n.label, n.membership?.length ?? null]), enView.notes.map((n) => [n.id, n.label, n.membership?.length ?? null]));
 });
 
-test("V06: Thai and combining-mark queries stay within the 120 code point limit and match literally", () => {
+test("V06: Thai queries stay within the 120 code point limit and match literally", () => {
   const view = buildCatalogue(fixtures, "th", thaiOverlay);
-  assert.deepEqual(filterEntries(view.entries, "ก".repeat(500), NONE), []);
-  assert.deepEqual(filterEntries(view.entries, "(.*)", NONE), []);
-  assert.ok(filterEntries(view.entries, "ที่สิบสอง", NONE).some((e) => e.slug === "paper-study-l"));
+  assert.deepEqual(filterNotes(view.notes, "ก".repeat(500), null), []);
+  assert.deepEqual(filterNotes(view.notes, "(.*)", null), []);
 });
 
-// The Owner approved exactly these Thai strings on 2026-11-28 (IMP-WEB-02 S6, 192 entries: 160 interface,
-// 32 fixture prose), and the prose carries the "reviewed" mark that lets it join English search (4.5).
-// Editing any Thai string changes this digest: get the Owner's review of the new wording, then update the
-// digest (and, for prose, return the text to draft until it is approved).
-const APPROVED_THAI_SHA256 = "5638f83b3069aa750d020f3c1ea9c46f505893cd8d16105c6a5786bd7757f61c";
-test("V02/4.3: the Thai text is exactly the Owner-approved wording, and the prose carries the Owner record", () => {
-  const strings: string[] = [];
-  const walk = (v: unknown): void => {
-    if (typeof v === "string") return void strings.push(v);
-    if (Array.isArray(v)) return void v.forEach(walk);
-    if (v && typeof v === "object") for (const k of Object.keys(v)) walk((v as Record<string, unknown>)[k]);
+const sha256 = (v: unknown) => createHash("sha256").update(JSON.stringify(v)).digest("hex");
+
+// The Owner reviewed these 52 strings on 2026-12-22: 33 as drafted, 19 with a replacement (generalNote
+// changed once more the same day, to use the V1.1 word for "layer"). Editing one
+// changes the digest: return the mark to "draft", get the Owner's review, then update both.
+const REVIEWED_CATALOGUE_SHA256 = "485504014dc6c0ef1a9d43484e8ee044bcea34069565230c3d2057b0d4f5ad87";
+test("V12-A16: the V1.2 text is complete in both languages, Thai is Thai, and it is exactly the reviewed wording", () => {
+  assert.deepEqual(Object.keys(catalogueTh), Object.keys(catalogueEn));
+  for (const [key, text] of Object.entries(catalogueTh)) {
+    assert.ok(hasThai(text), key);
+    const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
+    assert.deepEqual(slots(text), slots(catalogueEn[key as keyof typeof catalogueEn]), key);
+  }
+  assert.equal(CATALOGUE_THAI_REVIEW, "reviewed");
+  assert.equal(Object.keys(catalogueTh).length, 52);
+  assert.equal(sha256(Object.entries(catalogueTh)), REVIEWED_CATALOGUE_SHA256);
+});
+
+// The Owner approved the V1.1 Thai text on 2026-11-28 (IMP-WEB-02 S6, 192 entries, digest 5638f83b...).
+// IMP-WEB-03 removed 32 of its strings that no page uses (C6) and reworded the entries named here (C5) on
+// 2026-12-22, when the Owner approved their exact Thai wording. One digest pins the unchanged entries and
+// one the reworded entries. Editing one needs the Owner's review.
+const APPROVED_THAI_SHA256 = "843d04938409e75aafa91d6c077bd6654bc9902b0842e07dd13642830b7df534";
+const C5_THAI_SHA256 = "0d8ad0fb1c6c2629632457e80ce4aa106df82e244c88c5d10c01ecebe6039a41";
+const C5 = ["home.folioBase", "about.demo4", "mock-perfume-001.description", "mock-article-002.title", "mock-article-002.excerpt", "mock-article-002.body"];
+test("V02/4.3: the Thai text is exactly the Owner-approved wording, and nothing is a draft", () => {
+  const approved: [string, string][] = [];
+  const c5: [string, string][] = [];
+  const keep = (path: string, v: string) => void (C5.includes(path) ? c5 : approved).push([path, v]);
+  const walk = (v: unknown, path: string): void => {
+    if (typeof v === "string") return keep(path, v);
+    for (const [k, x] of Object.entries(v as Record<string, unknown>)) walk(x, path ? `${path}.${k}` : k);
   };
-  walk(th);
-  const prose: string[] = [];
-  const marks: string[] = [];
+  walk(th, "");
+  assert.equal(approved.length, 126);
   for (const group of [thaiOverlay.families, thaiOverlay.notes, thaiOverlay.perfumes, thaiOverlay.articles]) {
-    for (const id of Object.keys(group)) {
-      for (const field of Object.values((group as Loose)[id] as Record<string, Loose>)) {
-        prose.push(...([] as string[]).concat(field.th));
-        marks.push(field.review === "reviewed" ? field.reviewRecord : "draft");
+    for (const [id, entry] of Object.entries(group as Loose)) {
+      for (const [name, field] of Object.entries(entry as Record<string, Loose>)) {
+        const path = `${id}.${name}`;
+        assert.equal(field.review, "reviewed", path);
+        assert.match(field.reviewRecord, C5.includes(path) ? /^Owner approval 2026-12-22, IMP-WEB-03 S4/ : /^Owner approval 2026-11-28, IMP-WEB-02 S6/);
+        keep(path, JSON.stringify(field.th));
       }
     }
   }
-  assert.equal(strings.length, 160);
-  assert.equal(prose.length, 32);
-  assert.equal(createHash("sha256").update(JSON.stringify([strings, prose])).digest("hex"), APPROVED_THAI_SHA256);
-  assert.ok(marks.every((m) => m.startsWith("Owner approval 2026-11-28, IMP-WEB-02 S6")), "every approved prose text carries the Owner record");
+  assert.deepEqual(c5.map(([path]) => path), C5);
+  assert.equal(sha256(c5), C5_THAI_SHA256);
+  assert.equal(sha256(approved), APPROVED_THAI_SHA256);
+});
+
+test("C5: no text says that an empty note list means that there are no notes", () => {
+  const all = JSON.stringify([en, th, fixtures, thaiOverlay]);
+  for (const old of [/authored as empty/i, /The second is an answer/, /is an answer/, /not unknown/i, /คือคำตอบ/, /เบสโน้ตไม่มีรายการ/, /ว่างเปล่า/]) assert.doesNotMatch(all, old);
 });
