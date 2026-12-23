@@ -1166,3 +1166,7 @@ The Owner chose a focused second reading before acceptance and deferred WEB-01 t
 ## 2026-12-23 — IMP-WEB-03 S13: second reading, focused check, receipt
 
 The second reading gave ACCEPT WITH FINDINGS. Its finding on the language switch without JavaScript is answered by a focused check. The one receipt covers the mock only; no approval for live or shared use. The website is unchanged. [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — DPT-PLAN-016 S1: plan for pages without mock data
+
+Proposes a third website build with approved texts and honest empty states, without invented or real records. No code is changed. [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]]
