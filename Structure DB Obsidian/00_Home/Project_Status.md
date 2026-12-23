@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Plan r3 and sprint rules r5 reviewed: READY; waiting for the Owner
+
+Supersedes "Open" and "Next" in the entry below.
+
+- **Review:** both READY; all seven findings closed. One note for the later look at the pages (P16-DN01).
+- **Local, not published:** closeout of #55 `d1b4c15` and #54 `5d7fd52`, each with its receipt. The sprint rules are in both rule files on the branch of #54 and **not in force.**
+- **Prepared, not permitted:** IMP-WEB-05. V1.2 tests on the unchanged code passed again (215 unit, 330 Chrome, 330 Edge; author).
+- **Next:** the Owner allows the publication, then merges #55 and #54.
+
 ## 2026-12-23 — Plan r3 and sprint rules r5 published; second check open
 
 Supersedes "LOCAL_ONLY" and "Next" in the entry below.

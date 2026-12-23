@@ -20,8 +20,8 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
-| **6** | Plan for the pages without mock data | r2 `7ed0f7a`; now r3 `07b1fa4` | A non-author; the reader of r2 may continue | r2 **ANSWERED** 2026-12-23 by ChatGPT: READY WITH CHANGES. **Second check of r3 PENDING.** [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
-| **7** | Rules for sprints | r4 `b99a976`; now r5 `a9cbf5f` | A non-author; the reader of r4 may continue | r4 **ANSWERED** 2026-12-23 by ChatGPT: READY WITH CHANGES. **Second check of r5 PENDING.** [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
+| **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. Nothing to send. [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
+| **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. Nothing to send. [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. For 3 and 4, **a person, or a model that is neither Claude nor ChatGPT, is the cleanest choice**, because Claude wrote both texts, and ChatGPT read r2 and suggested the idea behind A1. If the Owner prefers a new ChatGPT session, the answer must state this, and the Owner decides whether it counts.
 
@@ -108,7 +108,7 @@ A review with the public part alone would not count, because G1 to G11 ask about
 
 Both belong to their own PRs. The first review is answered; the original stands unchanged on both branches as `2026-12-23_PR54_PR55_Bounded_External_Review_Original.txt`, SHA-256 `dbc5012fe47ab29a26cc1f7c83ca30ffdb16bfbf8e605ca8fc9c706fcc352d57`. **It did not look at policy r3, A1 or U01.** For the second check, each branch has one page with only the changed parts, the answers and the message: `DPT-PLAN-016_r3_Successor_Review_Package` ([#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55)) and `DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package` ([#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54)), both published on 2026-12-23.
 
-**Send this one message for both.** ChatGPT may continue its earlier review; it wrote neither text. The answer states this continuity and the limits. **All seven findings stay open until the reader confirms them.**
+**Answered on 2026-12-23: both READY, all seven findings closed.** The report stands unchanged on both branches as `2026-12-23_PR54_PR55_Successor_Planning_Review_Original.txt`, SHA-256 `b2b8e42e538a3e4318a6db258d349356c4fae707a88f1da7bd5af0db1d530409`. This was the message; it is not sent again.
 
 ```text
 You are asked for one targeted delta review of two planning texts of DoomParfum By TK.
@@ -189,5 +189,5 @@ PLEASE STATE
 | 3 | The Owner decides about the policy | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
-| 6 | After the second check: receipt, then the Owner merges the plan; then building may start as a task of its own | The Owner's look at the pages; every condition for real data |
-| 7 | After the second check: the text goes into both rule files when the Owner says so, receipt, the Owner's merge | – |
+| 6 | Done: READY, receipt written. The Owner merges the plan; then building may start as a task of its own | The Owner's look at the pages; every condition for real data |
+| 7 | Done: READY, text in both rule files on the branch, receipt written. The Owner merges | – |

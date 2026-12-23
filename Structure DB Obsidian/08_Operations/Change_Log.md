@@ -1270,3 +1270,7 @@ Replaces the unit table in the status page by one dependency matrix; records two
 ## 2026-12-23 — DPT-PLAN-015 S22: publication, delta review
 
 Records the publication of #50, #54 and #55; one message for the delta review. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S22_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S23: #55 and #54 ready
+
+Records the second review and both closeouts. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S23_Report]]

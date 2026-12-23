@@ -840,3 +840,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication:** one non-forced update of #50, #54 and #55 at exact commits. Used and ended. Successor commits are not covered.
 - **Review:** ChatGPT may continue its earlier non-author planning review of #55 and #54, for the changed parts only, with its continuity and limits stated.
 - **Not decided:** the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: sprint rules r5 applied locally
+
+- **Decision:** the exact reviewed text of revision 5 (`a9cbf5f32058b80ac1f288c6049c6ad53d614f28`) goes into `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` in one local commit. Done: `622f1949384a9400bd6bda0b3cfdf3c9cac755aa`, on the branch of #54.
+- **In force only after the Owner's merge of #54.** No publication or merge is decided.
+- **Reviewer's results, not Owner decisions:** plan r3 READY; sprint rules r5 READY; seven findings closed.
+- **Not decided:** the merges of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
