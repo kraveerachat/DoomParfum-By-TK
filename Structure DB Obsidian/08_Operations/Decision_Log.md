@@ -689,3 +689,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Stays disclosed:** OBS-01. No non-author has run the full tests.
 - **Not included:** complete validator coverage, security approval, G-IND, F1 to F3, publication, the merge of #53, any other PR or gate.
 - [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — Human Owner: L1 = option R, planning only
+
+- **Owner decision:** a missing live record is answered as in option R of the amendment, revision 5 (`3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`), section 5.1. The choice is for planning only.
+- **Basis:** ChatGPT's bounded check of revision 5, READY FOR OWNER DECISION L1; continued session, documents only.
+- **Not included:** H-1, H-2, UP-G1, U03, any passed check, use of the prototype, a live page, publication, the merge of #51. Section 5.1 is in force only after that merge.
+- **Direction:** no unverified assurance about what the redirect discloses is added to the text.
+- [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]

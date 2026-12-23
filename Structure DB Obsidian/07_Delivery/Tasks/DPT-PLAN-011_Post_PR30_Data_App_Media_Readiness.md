@@ -1242,3 +1242,164 @@ Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, th
 **This branch:** `main` `de3e1906668012c405116e5b28c156cfe760b57b` merged at `7066787f4ca54b1a77a6ba8663e1fbcd07c58d1d` (parents `c20b5e7`, `de3e190`); all entries of both sides kept. PR #49 (DPT-PLAN-015) is recorded in its own task.
 
 **Next action:** Owner merge decision on Draft PR #46. LOCAL_ONLY; publication needs a new authorization.
+
+## Session 2026-12-22 (LR-08 S1): localized 404 amendment
+
+State: CLOSED. Agent: Claude Code (author). Class C, standalone. Branch `plan/p30-sus1-lr08-localized-404`, starting SHA `de3e1906668012c405116e5b28c156cfe760b57b`. PR NOT CREATED, LOCAL_ONLY.
+
+- **Authority:** the Owner's instruction of 2026-12-22, part 7: prepare the amendment and the acceptance criteria for Owner review.
+- **Scope:** documents only. Do not touch: contract r8, the live application, the mock, UP-G1, U03 and the security controls.
+- **Work, checks, tests not run, tools:** [[2026-12-22_DPT-PLAN-011_LR08_S1_Report]].
+- **Decisions:** none. Owner decision L1 is open.
+- **Result:** proposal ready for review. LR-08 stays BLOCKED until a merge.
+- **Security and privacy:** the group of record causes keeps one answer. Two wordings become exact: which address may appear in a 404, and what is compared.
+- **Next action:** Owner answers L1 and, if wanted, authorizes a Draft Planning PR; then an independent planning review.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] | LR08-S1 | `cf5ea90575309f9591d4797d3b0f4c2767eec17da7319b4bcbaafb8fba563f64` | PUBLIC_SAFE |
+| [[2026-12-22_LR08_Localized_404_Evidence]] | LR08-S1 | `05726340b1463fc53e4cc5de57ad21814bf753d440eb35abe407f968e9c03d07` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S1_Report]] | LR08-S1 | `43f2ad8623eacb39ef627a0513ec490165e83d803cb0acf640948bb8817af45c` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S1_Summary]] | LR08-S1 | `1dbf0ef91e05ad7ed7224e4e978dce7d729830a7b50adb4e18ac6977bcd913be` | PUBLIC_SAFE |
+
+## Session 2026-12-22 (LR-08 S2): revision r2, a 404 without JavaScript
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `3cd6881479d6d75c375966534ca759871d459fd5`.
+
+- **Publication event:** Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) created at `3cd6881` by one Owner authorization, now ended. This supersedes "PR NOT CREATED" in LR-08 S1. The S2 commit is LOCAL_ONLY.
+- **Authority and scope:** the Owner's instruction of 2026-12-22 (V1.2 review readiness sprint), part 8. Documents only; contract r8, the mock and the live application are not touched.
+- **Work, tests not run, tools:** [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]].
+- **Checks on the records:** documentation validator 38 diagnostics, all on text that `main` already has, none new; not a clean result. `git diff --check` clean; privacy scan 0 hits.
+- **Decisions:** none. L1 is open; the recommendation changed from A to R.
+- **Result:** proposal r2 ready for review. LR-08 stays BLOCKED until a merge.
+- **Security and privacy:** the final page no longer contains the requested reference. Option S would need its own security review.
+- **Next action:** Owner answers L1; independent planning review; new authorization to publish r2.
+
+The hash of the amendment in the table of S1 is that of r1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r2 | LR08-S2 | `9293f361aef4804c1648bf3cb3ccdb10bd1adafa402da1aec99f666b0e8d611d` | PUBLIC_SAFE |
+| [[2026-12-22_LR08_Localized_404_Evidence_2]] | LR08-S2 | `c63dc43667fc9b8ba342545a92fc0925864290002c48910404daca9a10e731bb` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]] | LR08-S2 | `cb2617cabf518d19a8890e19ed3a66d4f849b25b9271fd3e1dae18ac6fc671f5` | PUBLIC_SAFE |
+| [[2026-12-22_DPT-PLAN-011_LR08_S2_Summary]] | LR08-S2 | `31ec238a09b4a07a2e9eb0fccc7e6f8ccb97344b3a461369dcaf40b24a3854d9` | PUBLIC_SAFE |
+
+## Session 2026-12-22 (LR-08 S3): `main` integrated, revision r3
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `dc5088e408429e31f4b1eaedc74f538e10e82836`. This entry is the full record; there is no separate report.
+
+- **Publication event:** r2 was published in Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) at `dc5088e` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S2. S3 is LOCAL_ONLY.
+- **Merge event:** PR [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) MERGED by the Human Owner on 2026-12-22T15:57:11Z, merge commit `101df04687d638f8abab24cc23f67588a4722703`. Merged into this branch at `946aca569185775aaa6fe600b38486db8c8923c8`; this note and two logs needed a manual merge, and all entries of both sides are kept.
+- **Authority and scope:** the Owner's instruction of 2026-12-22 (post-PR #46 integration), planning findings. Documents only.
+- **Work:** the amendment states the tradeoff of option R as a table and records the Owner's preferred direction. The proposed clauses and the acceptance criteria are unchanged.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git.
+- **Checks on the records:** `git diff --check` clean; documentation validator 38 diagnostics, all on text that `main` already has, none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean validator result.
+- **Decisions:** direction R preferred; L1 is still open. LR-08 stays BLOCKED until an independent planning review and the Owner's merge.
+- **Security and privacy:** no protected control changes.
+- **Next action:** independent planning review of r3, then L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r3 | LR08-S3 | `265cce1f28c2cce312335e483c8cbaf59925984dbbcdaa6425f256c534aa3f0c` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S4): `main` integrated, review handoff for r3
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `fe4c757e532a84f38525ad948de2bff6856ddbbf`. This entry is the full record; there is no separate report.
+
+- **Publication event:** r3 was published in Draft [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) at `fe4c757` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S3. S4 is LOCAL_ONLY.
+- **Merge event:** `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4` (PR #53 MERGED) merged at `937c87aa883c7a4888719e5535020fc3207a0d84`. Backlog and two logs had additions on both sides; all lines are kept.
+- **Authority and scope:** the Owner's instruction of 2026-12-23 (post-PR #53 catalogue sprint), part 7. Documents only.
+- **Work:** r3 compared with contract r8 and both evidence files. **r3 is unchanged.** Tradeoff and twelve criteria are clear. Three points for the reviewer: O-1, a remaining contradiction with r8 §10B, to be settled before a merge; O-2 and O-3, small additions to the criteria. Two statements about R follow from the design and are not measured directly.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git, curl.
+- **Checks on the records:** `git diff --check` clean; validator 38 messages, all on text that `main` already has, and 37 in the second mode, one of them expected; none new; 0 secret candidates; privacy scan of the added lines 0 hits. Not a clean result.
+- **Decisions:** none. Direction R preferred; L1 open; LR-08 stays BLOCKED until an independent planning review and the Owner's merge.
+- **Security and privacy:** no protected control changes.
+- **Next action:** the Owner names the planning reviewer.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_r3_Planning_Review_Handoff]] | LR08-S4 | `de87324c801523bbe4e07a4d48d4e8db85fe20faed92db75600e5ed41d05ef6c` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S5): bounded external review, revision 4
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `f6ca6455481c4bcf6dbe4a70ebcf82825333c66a`. This entry is the full record; there is no separate report.
+
+- **Publication event:** #51 moved from `fe4c757` to `f6ca645` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S4. S5 is LOCAL_ONLY.
+- **Authority and scope:** the Owner's instruction of 2026-12-23 (review remediation and acceptance closeout), part C. Documents only.
+- **Review received:** ChatGPT, 2026-12-23, through the Owner. Result for r3: **READY WITH CHANGES**, ordinary planning. Recorded in [[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]], with the unchanged original beside it. By its own statement it is not a fresh, isolated session, not a security review and not G-IND; no measurement was repeated.
+- **Work:** revision 4 at `071e1cb4d8e8de7d09f3e19a65e57d8fe1dc97c2`.
+
+| Finding | Disposition | State |
+|---|---|---|
+| LR08-01 | Every affected clause of r8 has its new text in section 5.1, including §9, §10B, SP-01, SP-03, SP-08, the blocker rule, APP03-T10 and §16 | Addressed in proposed text; check by the reviewer OPEN |
+| LR08-02 | AC-404-5 and AC-404-7 | The same |
+| LR08-03 | Comparison and evidence sections corrected; AC-404-4 tests the open point | The same |
+| Reserved questions 3 and 4 | Moved to section 5.2 as H-1 and H-2, not in force with a merge | OPEN, specialized review, not commissioned |
+
+- **Consequence:** with the measured answers, LR-06 (a), LR-06 (c) and SP-03 cannot pass under §10A while H-1 is open. The live 404 stays BLOCKED also after a merge.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git.
+- **Checks on the records:** validator 38 messages, all on text that `main` already has, and 37 in the second mode, one of them expected; none new; 0 secret candidates; privacy scan 0 hits. Not a clean result. `git diff --check` reports one line with a trailing space inside the stored review; it is part of the original bytes and stays.
+- **Decisions:** none. Option R stays the proposed direction; L1 is open. r8 is not edited.
+- **Next action:** check of the changes in r4, then L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r4 | LR08-S5 | `d9e995e7c4f1dfcc9a6d8c2ce4829f0d4aabd672766ae6f0b8cc7c9d85cd2315` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]] | LR08-S5 | `b73eed28c188bbb1dc589a2e9fecd1bc71d1b9a2e289e3b842fac6d5ad776848` | PUBLIC_SAFE |
+| `2026-12-23_PR48_PR50_PR51_Bounded_External_Review_Original.txt` | received | `7beaeb35e4c9b1b475d91e419b1a5625e11b8f66e9a09155869d5e2bba7bdc0f` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S6): review of revision 4 commissioned
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `2e169cfb53c06735375e856c99e614d17a115564`. This entry is the full record.
+
+- **Publication event:** #51 moved from `f6ca645` to `2e169cf` by one Owner authorization, now ended. Read back at 2026-12-23T06:56:08Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S5.
+- **Owner decision on L1:** the bounded planning review of revision 4 is commissioned. **Option R stays the preferred direction. It is not a final approval of the contract text,** and L1 itself stays open until the review is answered.
+- **Exact version under review:** `071e1cb4d8e8de7d09f3e19a65e57d8fe1dc97c2`, SHA-256 `d9e995e7c4f1dfcc9a6d8c2ce4829f0d4aabd672766ae6f0b8cc7c9d85cd2315`. The text is not changed in this session. Questions and form: [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]. Message with links: `DPT-PLAN-015_Review_Handoff_Set.md` on the branch of #50.
+- **Unchanged:** contract r8; H-1 and H-2 for specialized review, not commissioned; UP-G1, U03 and all gates. The live 404 stays BLOCKED.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. LOCAL_ONLY.
+- **Next action:** the Owner sends the message; after the answer, L1.
+
+## Session 2026-12-23 (LR-08 S7): review of revision 4 answered, revision 5
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `b72c2d03ba66088ec73710ee67d8c4b95c58223b`. This entry is the full record.
+
+- **Publication event:** #51 moved from `2e169cf` to `b72c2d0` by one Owner authorization, now ended. Read back at 2026-12-23T07:22:16Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S6.
+- **Review received:** ChatGPT on revision 4, through the Owner: **READY WITH CHANGES.** Bounded, continued session, nothing run. LR08-02 and LR08-03 addressed; LR08-01 largely addressed, with two wording corrections.
+- **Work:** revision 5 at `3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`, SHA-256 `13b8a9373584f2fbbcc3314d45da5082fa53e4b4b7aa46bf0d449d444789192e`. (1) The explanatory paragraph of r8 §10B now has its own replacement text. (2) SP-01 to SP-08 are named as spike criteria of §10B at every place, because r8 §4 uses the same numbers for session rules. A search of the amendment finds no unnamed use. Final check: [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]].
+- **Unchanged:** contract r8 (`e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62`, compared), direction R, all rules and criteria, H-1, H-2, UP-G1 and U03. The live 404 stays BLOCKED. No website code.
+- **Decisions:** none. L1 is open.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. **Not run:** website, browser or spike checks. LOCAL_ONLY.
+- **Next action:** publication, then the final check of revision 5, then L1.
+
+## Session 2026-12-23 (LR-08 S8): revision 5 published, checked against r8
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `f5d89665c6303a120d55c37d219eecd30cb947d4`.
+
+- **Publication event:** #51 moved from `b72c2d0` to `f5d8966` by one Owner authorization, now ended. Read back at 2026-12-23T07:45:35Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S7.
+- **Work:** every mention of a 404 and of an SP number in r8 compared with section 5.1. No contradiction found; revision 5 is unchanged. One question about the redirect is passed on to the reviewer. Full record: [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]].
+- **Decisions:** none. L1 is open; option R is the proposed direction. H-1, H-2, UP-G1 and U03 are unchanged. The live 404 stays BLOCKED.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. **Not run:** website, browser or spike checks. LOCAL_ONLY.
+- **Next action:** the Owner sends the request in section 4 of the report; after the answer, L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]] | LR08-S8 | `0ef2b33692df972c07c8d48e30f9cbec564024a58fcb4fe0570434aaea72ba35` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_S8_Summary]] | LR08-S8 | `9ef39ab2df67618517f984b212e11c939152d40e27d1148527d48dde5a41bb38` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S9): review of revision 5, L1 = R for planning, receipt
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `4753e82714e215d6e10e5122141723d3c0375bbd`.
+
+- **`main` integrated:** `540d0499e17b41a450bb8adbd681530f603c2f3a` (merge of #48) at `b867b0e01d31c6f97f4e0204a9d67a144e753941`; three logs keep both sides.
+- **Review received:** ChatGPT on revision 5 (`3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`): **READY FOR OWNER DECISION L1.** Continued session, documents only, nothing run, no security or G-IND approval.
+- **Owner decision:** **L1 = option R, planning only.**
+- **Work:** receipt [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]], `planning_review_ready`, the only receipt of PR #51. Revision 5 and contract r8 are not edited. Full record: [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]].
+- **Checks on the records:** validator 46 (`IMP-P1-01`) and 45 (`IMP-P1-02`) messages, all from older text, not a clean result; privacy scan 0 hits. **Not run:** spike criteria, website or browser tests.
+- **Unchanged:** H-1, H-2, UP-G1, U03 and all gates. The prototype is not integrated. The live 404 stays BLOCKED. LOCAL_ONLY.
+- **Next action:** publication, Ready for Review, the Owner's merge of #51.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]] | LR08-S9 | `1348400c9f57cff8897228cd31d7f36db8987a7090114e374cb5bb522d7d7dbc` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
+| [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |
