@@ -5,18 +5,18 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-23
-revision: r1
+revision: r2
 tags: [doomparfum, planning, frontend, live-pages, localization, accessibility, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# Pages without mock data (U07-A): planning proposal
+# Pages without mock data (U07-A): final planning specification
 
-**Planning only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-016_Pages_Without_Mock_Data]]. Nothing here is in force before the Owner merges it.
+**Planning only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-016_Pages_Without_Mock_Data]]. Nothing here is in force before the Owner merges it. r2 records the Owner's four planning directions, closes the gaps found in a check of all 14 criteria, and adds the proposal for the implementation task. r1 stands at `84301f51f912a57bdef689361d40be25a6f80be2`.
 
 ## 1. Goal
 
-The website gets a second build that contains **no invented perfume and no real one**. Home, Catalogue, Notes and About work in English and Thai and say honestly that nothing is released yet. This settles the texts, the empty states and the removal of the mock before the first real record exists.
+The website gets a second build that contains **no invented perfume and no real one**: the **no-data preview**. Home, Catalogue, Notes and About work in English and Thai and say honestly that nothing is released yet. This settles the texts, the empty states and the removal of the mock before the first real record exists.
 
 **It is not the live website.** It runs on one computer, asks no service, has no sign-in and stores nothing. It does not bring the first real record closer; U01 to U03 decide that.
 
@@ -26,72 +26,116 @@ The website gets a second build that contains **no invented perfume and no real 
 |---|---|---|
 | [[Post_PR30_Dependency_and_Gate_Map]], P30-U07 | A presentation part on own invented content may run beside the other units "after its separate exact UI approval"; real data still needs U06 | Merged |
 | [[Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8]], §12, BJ-07, LR-07, APP03-T09, T18, T33 | Home: fixed text only. Catalogue: honest empty state. Notes: approved text, no list. About: fixed text. No mock module in such a build | Accepted design |
-| [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], §5.5, §5.6, §17 | One setting chooses the build; list of what leaves with the mock | Merged; V1.2 is on `main` at `540d049` |
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]], r5 | How a missing **live** record will be answered. For planning only; the live 404 stays blocked (H-1, H-2, UP-G1) | Merged with #51, `902cf08` |
+| [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]], §5.5, §5.6, §17 | One setting chooses the build; list of what leaves with the mock | Merged; V1.2 is on `main` since `540d049` |
 | [[DPT-PLAN-012_Luxury_Frontend_Editorial]], [[DPT-PLAN-013_Frontend_V1_1_Amendment]] | Colours, fonts, lines, header, routes | Merged; **unchanged here** |
 | 44 texts, LT-01 to LT-44 | Approved word for word by the Owner on 2026-12-23 (TXT-1); copied in section 12 | Approved wording |
 | D-LIVE-1 | Home, Notes and About start without perfume data | Owner, in principle, 2026-12-23 |
 | WEB-01 and two missing tests of V1.2 | Moved to U07 by the Owner on 2026-12-23 | Open |
 
-## 3. Four points the first outline did not see
+## 3. The Owner's planning directions
 
-An outline of this task stands in `DPT-PLAN-015_U04_U07_Task_Proposals.md` (PR #50, section 14). Reading the code against the accepted contract changed it:
+Given on 2026-12-23 **for the planning closeout only.** They do not allow anybody to build. The merge of this plan does that, through a task of its own.
 
-1. **"Live" must stay closed.** Today every build that is not the mock shows only "The catalogue is temporarily unavailable". That is an accepted safety rule. This plan keeps it and adds a third build next to it.
-2. **The 404 page.** The localized 404 of V1.2 uses an experimental function of Next.js. The Owner allowed it for the local mock only, and the contract forbids it in a live build (T18). Today the setting is on in every build, also in the closed `live` one; U07-B has to settle that. The replacement is not demonstrated yet. So this build needs an explicit answer (P16-2).
-3. **Mock texts travel to the browser.** The browser receives the complete list of texts, used or not. Hiding a page is not enough: the texts of the mock must be absent from the build.
-4. **WEB-01 changes the mock too.** The list card exists once. Its new spoken order also applies to V1.2.
+| ID | Question | Direction |
+|---|---|---|
+| **P16-1** | An own build, with `live` closed? | **Yes.** A separate local no-data preview. The restrictions of the `live` build stay as they are |
+| **P16-2** | The experimental 404 function also here? | **Yes, with conditions:** section 3.1 |
+| **P16-3** | Keep the search field over an empty catalogue? | **Yes,** with honest feedback: section 5.1 |
+| **P16-4** | Fix WEB-01 in the shared card? | **Yes,** with the complete V1.2 tests afterwards: section 6 |
+
+### 3.1 The 404 page: conditions and stop rule
+
+The localized 404 of V1.2 uses `experimental.globalNotFound`. The Owner allowed it for the local mock. For the no-data preview it is **proposed** under these conditions, which all have to hold:
+
+1. Only the no-data preview, only on this computer (`127.0.0.1`), never published.
+2. Only Next.js 16.4.6, the version it was tested with. Another version needs a new check.
+3. **Not extended to live or production.** The ban for a real live build (r8, T18) stays. Today the setting is also switched on in the closed `live` build. This plan neither uses nor changes that; U07-B has to settle it.
+4. Protection headers, no-store, noindex and the refusal of other methods stay as in V1.2.
+5. Each 404 has the status 404, the right language in the first byte, and complete text without JavaScript.
+
+**Stop rule.** If one condition fails, the 404 part is `BLOCKED`. The task reports it with evidence, does not weaken a condition, and is not accepted (U7A-04) until the Owner has decided.
+
+**Alternative to propose in that case, without an experimental function:** one ordinary route handler, a stable function of Next.js, answers every unknown address with a small complete page: status 404, English or Thai, texts LT-33 and LT-34, no script. *Price:* a plainer page with its own copy of the frame. The other candidate is the single root layout of r8 §10B, which would also change the structure of V1.2. **Neither has been tested for this purpose.**
 
 ## 4. The three builds
 
-| Setting `DPT_UI_MODE` | Shows | Changed here |
-|---|---|---|
-| `mock` | V1.2 as merged | Only the spoken order of a list card (WEB-01) |
-| **`nodata`, new** | The pages of this plan | New |
-| `live` | "The catalogue is temporarily unavailable" on every page | **No.** Opened later by U07-B |
+| | `mock` | **`nodata`, new** | `live` |
+|---|---|---|---|
+| Name in this plan | Mock V1.2 | No-data preview | Closed live build |
+| Shows | 48 invented records and invented notes | The pages of this plan, no record at all | Only "The catalogue is temporarily unavailable" |
+| How a visitor recognizes it | Mock notice on top, "Mock" at every record | LT-28 on top; the catalogue says LT-41 | That one message on every page |
+| Texts in the build | V1.2 | Approved texts of this plan, no mock text | As today |
+| Source | Invented data | Empty source | None |
+| Changed here | Only the spoken order of a list card (WEB-01) | New | **Nothing.** Opened later by U07-B |
 
-- The setting is fixed when the website is built. An unknown value stops the build, as today. The default stays `mock`.
+- `DPT_UI_MODE` is fixed when the website is built. An unknown value stops the build, as today. The default stays `mock`, so nobody gets the preview by accident.
+- The preview gets an image name of its own. Only one of the two runs on `localhost:3000` at a time.
 - **One source for each build, never a fallback.** `nodata` answers each question with a valid, empty READ-1 page that passes the existing validator under the rules for real data. A mock value would be refused there. `live` never uses this empty source: **a failed service must not look like an empty catalogue.**
-- `nodata` contains no service address, no credential and no code for a service.
+- `nodata` contains no service address, no credential, no code for a service and **no real catalogue data.** The dataset, its 46 selected perfumes and the private files of U01 are not used, copied or named in it.
 
 ## 5. Pages
 
-The layout, colours, fonts, header and footer of V1.2 stay. New sections use patterns that V1.2 already has; no new colour, font or component style.
+The layout, colours, fonts, header and footer of V1.2 stay. New sections use patterns that V1.2 already has; no new colour, font or component style. Every page exists in English and, under `/th`, in Thai.
 
 | Page | Top to bottom | Left out |
 |---|---|---|
-| **Home** | Title (as today), LT-01, button LT-02, drawing with LT-03 and LT-04; three layers with LT-05 to LT-07; new section LT-08, LT-09 | Featured, families, articles |
-| **Catalogue** | LT-35, LT-39, search field; heading LT-41, text LT-42, link LT-38 | Filters and order (READ-1 offers none), list, paging |
-| **Notes** | Title, LT-10; section LT-11 with LT-12 to LT-14 | List of notes, search, letters, links |
-| **About** | Title and purpose (as today), LT-15; LT-16 with LT-17, LT-18; "What remains future" with LT-19, LT-20; LT-21, LT-22 | Articles, "following a note", LT-23 |
+| **Home** `/` | Title (as today), LT-01, button LT-02, drawing with LT-03 and LT-04; three layers with LT-05 to LT-07; new section LT-08, LT-09 | Featured, families, articles |
+| **Catalogue** `/explore` | LT-35, LT-39, search field; heading LT-41, text LT-42, link LT-38 | Filters and order (READ-1 offers none), list, paging |
+| **Notes** `/notes` | Title, LT-10; section LT-11 with LT-12 to LT-14 | List of notes, search, letters, links |
+| **About** `/about` | Title and purpose (as today), LT-15; LT-16 with LT-17, LT-18; "What remains future" with LT-19, LT-20; LT-21, LT-22 | Articles, "following a note", LT-23 |
 | **Every page** | LT-28 at the top; LT-24 to LT-27 and LT-29 to LT-31 in header, footer and windows | The word "Mock" and its marker |
 | **Perfume address** | Always the 404 page, because no record exists: LT-33, LT-34 | The record page |
 | **Page failed** | LT-32 | |
 
-### States
+### 5.1 Catalogue: every search state
+
+| Visitor does | Page shows |
+|---|---|
+| Opens the catalogue | LT-41, LT-42, link LT-38 |
+| Searches for anything, on the page or in the search window | **The same.** The search text stays in the field. No "nothing found", because that would suggest that there is something to find |
+| Sends a search that is refused, for example over 128 characters | "This search was not accepted" with its V1.2 explanation |
+| Opens an old address of a search | "This page is no longer available" with its V1.2 explanation |
+| Opens an address with a filter or order of the mock | LT-41, LT-42. The filter does not exist here and leaves the address |
+
+The rule "a search without a result says LT-41" belongs **only to this build.** The mock keeps "No records fit this search", and so will the later live website, where it is true.
+
+### 5.2 Other states
 
 | State | Where in this build | Words |
 |---|---|---|
-| **Empty** | Catalogue, also after any search | LT-41, LT-42 |
 | **Not available yet** | Notes: no list of notes | LT-10 |
 | **Unknown and unavailable values** | Explained on Notes. The values themselves appear with the first record | LT-14: "Not recorded" and "Not available" have different meanings |
-| **Source failed** | Not reachable here; shown by the `live` build | "The catalogue is temporarily unavailable" (approved with V1.2) |
+| **Source failed** | Cannot happen here; shown by the `live` build | "The catalogue is temporarily unavailable" (approved with V1.2) |
 
-### Images
+### 5.3 Images
 
-No record, so no record image. The placeholder of V1.2 (first letter, "Image not available") stays in the shared list card for later records. **No picture of a product, a shop or the dataset is added or linked;** that belongs to U08 and U09. The drawings on Home are the project's own. The drawings that belong to invented perfumes and families are not part of this build.
+No record, so no record image. The placeholder of V1.2 (first letter, "Image not available") stays in the shared list card for later records and is not visible in this build. **No picture of a product, a shop or the dataset is added or linked;** that belongs to U08 and U09. Of the 18 project drawings, four are used: the large drawing and the three layers of Home. The other 14 belong to invented perfumes and families and are **left out of the finished build,** not only unlinked.
 
-### Language
+### 5.4 Language
 
 - Every visible text is an approved one: LT-01 to LT-44, or a V1.2 text without a mock word. **No new text is needed.** A check of all 180 texts found 21 more with a mock word; each belongs only to a part that is left out.
 - The words for the same thing are the same on every page: โน้ต, ท็อปโน้ต, ฮาร์ตโน้ต, เบสโน้ต, แคตตาล็อก, แบรนด์.
+- The language links lead to the same page in the other language and keep a jump target. They work without JavaScript.
 - LT-28 is longer than the line it replaces. It is checked at 320 and 375 px.
 - **"Reviewed" is a promise.** Seven texts say that information is reviewed (LT-01, -09, -10, -15, -18, -28, -42). They are true while nothing is shown. Before real data, U06 and the permissions must enforce them.
+
+### 5.5 Screen sizes, keyboard and screen reader
+
+| Topic | Requirement |
+|---|---|
+| **Screen sizes** | 320, 375, 768, 1024, 1280 and 1440 px, both languages. No sideways scrolling, also at 400 % zoom and with wider text spacing. Thai marks are not cut off |
+| **Keyboard** | Skip link first, then header, page, footer. Everything can be reached and used, with a visible focus. The menu, search and profile windows keep the focus inside, close with Escape and give the focus back |
+| **Targets** | At least 44 px |
+| **Screen reader** | Right language for the page and for foreign words; one main heading and no skipped level; the large drawing is described by LT-03; ornaments are silent; the search field has a name and a help text; LT-41 is a heading, so the result of a search can be found |
+| **Without JavaScript** | Every page, the search, the language links and the 404 can be read and used |
+| **Settings of the visitor** | Reduced motion and forced colours are respected |
 
 ## 6. WEB-01: the spoken name of a list card
 
 **Today** the picture text comes first in the link, so a screen reader probably says "Image not available" before the perfume name. **Proposed:** in the page source the title comes first and the placeholder second; on the screen the picture stays above the title.
 
-Done when all five conditions of V1.2 are met:
+The no-data preview has no card, so WEB-01 is built and tested **in the mock.** Done when all five conditions of V1.2 are met:
 
 1. The perfume name comes first in the spoken name, in English and Thai.
 2. The visible picture text stays, and the card looks the same.
@@ -99,100 +143,149 @@ Done when all five conditions of V1.2 are met:
 4. A test checks the spoken name and the keyboard order.
 5. **A person has listened to one list page with a screen reader.** An automatic test does not replace this.
 
+Afterwards the complete V1.2 tests run again. **The accepted evidence and the receipt of V1.2 are not changed;** the new results belong to the new task.
+
 ## 7. Scope
 
 | In scope | Out of scope |
 |---|---|
-| The `nodata` build, its empty source, separate text lists for each build | Any connection to a service or database; real data; import |
+| The `nodata` build, its empty source, separate text lists for each build | Any connection to a service or database; **real catalogue data**; import |
 | Home, Catalogue, Notes, About and the 404 in both languages | Sign-in, session, sign-out (U07-2); record pages with real values |
-| A check that no mock content is in the finished build | Opening the `live` build; status 503 and the redirect for missing records (U07-5, #51) |
+| A check that no mock content is in the finished build | Opening the `live` build; status 503 and the redirect for missing records (U07-5, LR-08) |
 | WEB-01 | New design, images, matching, collection, cart |
 | The two missing tests of V1.2 | Publication outside this computer |
 
-### Changes to accepted behaviour, accepted only by merging this plan
+### Changes to accepted behaviour, in force only after the merge of this plan
 
 | ID | Change | Why |
 |---|---|---|
-| C16-01 | `DPT_UI_MODE` accepts `nodata` | Keeps `live` closed |
-| C16-02 | The rule "any mode but mock shows no page content" becomes "`live` shows no page content" | The new build has pages |
-| C16-03 | The experimental 404 function is also used by the local `nodata` build | P16-2 |
-| C16-04 | Spoken order of a list card, also in the mock | WEB-01 |
+| C16-01 | `DPT_UI_MODE` accepts `nodata` | P16-1 |
+| C16-02 | The rule "any mode but mock shows no page content" becomes "`live` shows no page content" | The preview has pages |
+| C16-03 | The experimental 404 function is also used by the local `nodata` build, under section 3.1 | P16-2 |
+| C16-04 | Spoken order of a list card, also in the mock | P16-4 |
 
 ## 8. Keeping mock and real apart
 
-1. **By build:** each build includes only its own source, texts, record addresses and drawings. An unused import is not proof.
-2. **Checked on the finished build,** server and browser parts, by a search for every invented record, house, note, article sentence, reference and mock text. The search list is made from the mock files, so new mock content is covered automatically.
-3. **The check must be able to fail:** the same search on a mock build has to find them.
-4. **The other direction:** a mock build contains no text or source of `nodata`, and neither build contains a service address or credential.
+1. **By build:** each build includes only its own source, texts, record addresses and drawings. An unused import is not proof. The browser receives the complete text list today, so hiding a text is not enough.
+2. **Checked on the finished `nodata` build,** server and browser parts, by a search for every invented record, house, note, article sentence, reference, drawing and mock text. The search list is made from the mock files, so new mock content is covered automatically. A text that is the same in both lists is not mock text and is left out of the search.
+3. **The check must be able to fail:** the same search on a `mock` build has to find them.
+4. **The other direction:** a `mock` build contains neither the empty source nor a text that only the preview has. Neither build contains a service address or credential.
 5. Existing checks for secrets, computer paths, outside addresses and storage run on both builds.
+
+**Not judged here:** the closed `live` build still carries mock code and mock texts inside, as today. Nobody sees them. U07-B removes them under BJ-07.
 
 *Suggested way, not binding:* one small module for each build, chosen by an alias in `next.config.ts`. The installed Next.js 16.4.6 has this option. Whether it removes everything is shown by check 2 and not assumed.
 
 ## 9. Acceptance criteria
 
-All are SPECIFIED, NOT RUN.
+All are SPECIFIED, NOT RUN. "Build" says where a criterion is tested.
 
-| ID | Criterion |
+| ID | Criterion | Build |
+|---|---|---|
+| U7A-01 | The eight pages (four, in two languages) answer 200, in the right language from the first byte, with one main heading and the approved title | nodata |
+| U7A-02 | Every visible or spoken text equals an approved text, compared character by character with section 12 or the V1.2 list | nodata |
+| U7A-03 | The catalogue behaves as in section 5.1 in all five cases. No count, record or filter appears | nodata |
+| U7A-04 | Every perfume address, also those of the mock, and every unknown address gives the localized 404 under the conditions of section 3.1. No redirect, no search for a record | nodata |
+| U7A-05 | The finished build passes the check of section 8, and the same check fails on a mock build | nodata, mock |
+| U7A-06 | Only "The catalogue is temporarily unavailable" is shown, in both languages, and never LT-41. An unknown value of the setting stops the build | live |
+| U7A-07 | A source that fails, answers wrongly or sends a mock value leads to "temporarily unavailable", never to the empty text | Unit test with a false source, because the empty source cannot fail |
+| U7A-08 | V1.2 is unchanged except C16-04: all its existing tests pass; a changed test is named with its reason | mock |
+| U7A-09 | WEB-01: conditions 1 to 4 pass; condition 5 is recorded with program, version, page, language and the person's role | mock |
+| U7A-10 | The two missing tests, without JavaScript: the language switch keeps filters and order; a wrong filter is explained in Thai | mock |
+| U7A-11 | Screen sizes, keyboard and screen-reader requirements of section 5.5 | nodata; card pages in mock |
+| U7A-12 | Every link works; the language switch keeps the page; Back, reload and jump links work; no outside request; nothing stored in the browser | nodata |
+| U7A-13 | Protection headers, no-store, noindex and the refusal of other methods are the same as in V1.2 | nodata, mock |
+| U7A-14 | The Owner has looked at the four pages in both languages on phone and desktop and approved them | nodata |
+
+### Check of the 14 criteria against each other
+
+By the author, 2026-12-23. Not an independent review.
+
+| Found in r1 | Solved in r2 |
 |---|---|
-| U7A-01 | `nodata`: the eight pages answer 200, in the right language from the first byte, with one main heading and the approved title |
-| U7A-02 | Every visible or spoken text equals an approved text, compared character by character with section 12 or the V1.2 list |
-| U7A-03 | The catalogue shows LT-41 and LT-42; any search does the same. No count, record or filter appears |
-| U7A-04 | Every perfume address, also those of the mock, gives the localized 404. No redirect, no search for a record |
-| U7A-05 | The finished `nodata` build passes the check of section 8, and the same check fails on a mock build |
-| U7A-06 | The `live` build still shows only "The catalogue is temporarily unavailable", in both languages, and never LT-41 |
-| U7A-07 | A source that fails, answers wrongly or sends a mock value leads to "temporarily unavailable", never to the empty text |
-| U7A-08 | V1.2 is unchanged except C16-04: all its existing tests pass; a changed test is named with its reason |
-| U7A-09 | WEB-01: conditions 1 to 4 pass; condition 5 is recorded with program, version, page, language and person |
-| U7A-10 | New tests, without JavaScript: the language switch keeps filters and order; a wrong filter is explained in Thai |
-| U7A-11 | Accessibility, section 10 |
-| U7A-12 | Every link works; the language switch keeps the page; Back, reload and jump links work; no outside request; nothing stored in the browser |
-| U7A-13 | Protection headers, no-store, noindex and the refusal of other methods are the same as in V1.2, on both builds |
-| U7A-14 | The Owner has looked at the four pages in both languages on phone and desktop and approved them |
+| Several criteria did not say which build they mean. U7A-10 needs filters, which the preview does not have | Column "Build" |
+| U7A-06 needs a finished `live` build, but the tests named only two builds | Three builds in section 10 |
+| U7A-07 asks for a failure that cannot happen in the preview | Unit test with a false source |
+| U7A-03 said "any search does the same", but V1.2 refuses some searches and lets addresses expire | Section 5.1 |
+| "Nothing found" could have changed for the later live website too | Section 5.1: only this build |
+| U7A-04 covered perfume addresses only | Every unknown address |
+| U7A-05: a text used by both builds would be reported as a mock text | Section 8, check 2 |
+| U7A-09: the preview has no card to listen to | Section 6: in the mock |
+| Unused drawings would still be in the finished build | Section 5.3 |
 
-## 10. Tests
+No criterion contradicts another one, an approved text or a rule of r8 that applies to this local build.
+
+## 10. Functional tests
 
 | Kind | What | Where |
 |---|---|---|
-| Unit | Empty source through the validator; three states apart; refused mock value; separate text lists; addresses | Node, inside the Docker build |
-| Build | Section 8 on both finished builds, with the negative control | Output folder of the Docker image |
-| Browser | U7A-01 to -04, -06, -10, -12, -13 | Chrome and Edge, against the Docker build |
-| Regression | The complete V1.2 suite on the mock build | Chrome and Edge |
-| Look | Phone 375, tablet 768, desktop 1280 and 1440 px, English and Thai | Screenshots for the Owner |
+| Unit | Empty source through the validator; empty, refused and failed kept apart; refused mock value; separate text lists; texts equal section 12; perfume addresses; WEB-01 order in the source | Node, inside the Docker build |
+| Build | `mock`, `nodata` and `live` can be built; a wrong value stops; section 8 with the negative control | Output folder of the Docker images |
+| Browser, preview | U7A-01 to -04, -11 to -13 | Chrome and Edge, against the Docker build |
+| Browser, live | U7A-06: the four pages in both languages, and the 404 as today | Chrome |
+| **Regression, mock** | **The complete V1.2 suite.** Starting point from its receipt: 215 unit tests and 330 browser tests in each browser, all passed. Plus U7A-09 and U7A-10 | Chrome and Edge |
+| Look | Phone 375, tablet 768, desktop 1280 and 1440 px, English and Thai; one list page of the mock before and after WEB-01 | Screenshots for the Owner |
 
-**Accessibility (target WCAG 2.1 AA, no claim of conformity):** no axe finding on all pages and windows; one main heading and a correct order; everything reachable by keyboard with visible focus; targets of 44 px; no sideways scrolling at 320 px and at 400 % zoom; text spacing; reduced motion; forced colours; Thai marks not cut off; every page readable without JavaScript.
+**Accessibility (target WCAG 2.1 AA, no claim of conformity):** no axe finding on all pages and windows, and section 5.5 by hand with the keyboard.
 
 **Named as NOT RUN unless somebody does it:** Firefox, Safari, a real phone, a second screen reader.
 
-## 11. Decisions, dependencies and review
+## 11. Proposal for the implementation task
 
-**Merging this plan accepts the recommendations below** and C16-01 to C16-04, unless the Owner writes otherwise.
+**Proposed ID IMP-WEB-05. Not created.** It starts only after this plan is reviewed, approved and merged, with a task note, branch and Draft PR of its own.
 
-| ID | Question | Recommended | Otherwise |
-|---|---|---|---|
-| **P16-1** | An own build `nodata`, with `live` closed? | **Yes** | Open `live` now. It would then need the new 404 first |
-| **P16-2** | Use the experimental 404 function also for this local build, on Next.js 16.4.6 only? | **Yes.** It never goes online. The ban for a real live build (T18) stays | Wait for the tested replacement of #51; this task then waits too |
-| **P16-3** | Keep the search field although the catalogue is empty? | **Yes.** Same page as later; every search says that nothing is released | Hide it until the first record |
-| **P16-4** | Fix WEB-01 in the mock as well? | **Yes,** it is the same card | Two different cards |
+| Item | Proposal |
+|---|---|
+| Goal | Sections 3 to 9, nothing more |
+| Branch | `impl/imp-web-05-pages-without-mock-data`, from the `main` that contains this plan |
+| Agent | Claude Code, unless the Owner names another one |
+| **Not needed** | U01, U02, U03, UP-G1, H-1, H-2: no real data, no session, no redirect. They stay open and stay required for U07-B |
+| Review | A functional review by somebody who did not write it. **No security approval follows from this task** |
 
-| Needed before | What | State |
+### Steps
+
+1. Run the V1.2 tests on the unchanged code, as the starting point. 2. Three builds, empty source, `live` unchanged. 3. Separate text lists with the approved texts. 4. The four pages and the 404, with the conditions of section 3.1 checked first. 5. Check of the finished build with its negative control. 6. WEB-01 and the two missing tests. 7. All tests of section 10, screenshots, demo for the Owner. 8. Functional review, corrections, records, one receipt.
+
+### Files, all under `web/`
+
+| Files | Why |
+|---|---|
+| `next.config.ts`, `src/server/mode.ts` | Third value of the setting |
+| `src/server/reader.ts`, `src/server/catalogue.ts`, new files for the empty source | One source for each build |
+| `src/i18n/messages.ts`, `catalogue-messages.ts`, `client.tsx`, new text list | Separate texts |
+| `src/views/home.tsx`, `notes.tsx`, `about.tsx`, `explore.tsx`, or new views beside them | The pages and section 5.1 |
+| `src/components/root-shell.tsx`, `mock-label.tsx` | C16-02; LT-28 instead of the mock notice |
+| `src/proxy.ts` | **Only** where it takes the known perfume addresses from: none in this build |
+| `src/components/catalogue-entry.tsx`, if needed `image-placeholder.tsx`, `src/app/globals.css` | WEB-01, same look |
+| `Dockerfile`, `compose.yaml` or a second Compose file, `README.md` | Build and start the preview; leave out 14 drawings |
+| `scripts/scan-output.ts` | Section 8 |
+| `tests/`, `e2e/` | New tests. **Expected to change:** in `tests/boundaries.test.ts` the test "5.5: in any mode but mock…" (C16-02) and perhaps "5.6: the mock is reached only…" (new modules). Any other changed test needs its own reason |
+| **Not changed** | `src/read/contract.ts`, `src/read/validate.ts`, `src/server/catalogue-state.ts`, `search-form.ts`, `page-handles.ts`, `src/fixtures/`, `src/mock/` data, `src/app/global-not-found.tsx` unless section 3.1 stops, dependencies, `database/`, V1.2 records and receipt |
+
+### When to stop or go back
+
+| What happens | What to do |
+|---|---|
+| A condition of section 3.1 fails | Stop the 404 part, report, wait for the Owner |
+| The work needs a change to headers, methods, form checks or sessions | Stop and ask |
+| Mock content is found in the finished preview and cannot be removed | Do not accept; the preview is not shown as finished |
+| A V1.2 test fails for another reason than C16-02 or C16-04 | Take that change back. Do not adapt the test |
+| `live` shows anything but its one message | Take the change back at once |
+| The card looks different after WEB-01 | Take WEB-01 back; it stays open |
+| A fault is found after the merge | Build with `mock` again, or the Owner merges a revert of the one implementation PR. Then the V1.2 tests run again |
+
+Going back touches no data, account or setting outside `web/`.
+
+**Risks:** mock text left in a shared file (section 8); the empty page taken for a finished live website (LT-28, LT-42 and section 4 say otherwise); a changed test hiding a fault (U7A-08).
+
+### What is needed before what
+
+| Before | Needed | State |
 |---|---|---|
-| The merge of this plan | V1.2 merged | Done, `540d049` |
-| The merge of this plan | #51 merged. *Not a technical need of this build; the order agreed so far, so that the later 404 is settled first* | Open, Owner |
-| Building | This plan merged; a task of its own (proposed ID IMP-WEB-05) | Open |
-| Acceptance | A functional review by somebody who did not write it; U7A-14; condition 5 of WEB-01 | Open |
-| **Not needed** | U01, U02, U03, UP-G1, H-1, H-2: no real data, no session, no redirect | They stay open and stay required for U07-B |
-
-**Security:** no approval follows from this task. If the work needs a change to the protection headers, methods, form checks or sessions, it stops and asks.
-
-### Steps of the later task
-
-1. Three builds, empty source, `live` unchanged. 2. Separate text lists with the approved texts. 3. The four pages. 4. Check of the finished build with its negative control. 5. WEB-01 and the two missing tests. 6. Tests in both browsers, screenshots, demo for the Owner. 7. Functional review, corrections, records.
-
-**Files expected to change:** `next.config.ts`, `Dockerfile`, `scripts/scan-output.ts`; in `src`: `server/mode.ts`, `server/reader.ts`, `server/catalogue-state.ts`, `proxy.ts` (only where it takes its record addresses from), `components/root-shell.tsx`, `mock-label.tsx`, `catalogue-entry.tsx`, `image-placeholder.tsx`, `query-input.tsx`, `views/`, `i18n/`; `tests/`, `e2e/`. **Not:** `read/contract.ts`, `read/validate.ts`, database, service.
-
-**Going back:** build with `mock`, or revert the one implementation PR. No data, setting or account is touched.
-
-**Risks:** mock text left in a shared file (check 2 of section 8); the empty page taken for a finished live website (LT-28, LT-42 and this plan say otherwise); a changed V1.2 test hiding a fault (U7A-08).
+| Merge of this plan | V1.2 merged; #51 merged; directions P16-1 to P16-4 | Done |
+| Merge of this plan | Draft PR, planning review, the one receipt, the Owner's merge | Open |
+| Building | This plan merged; the task of its own | Open |
+| Acceptance of the build | Functional review; U7A-14; condition 5 of WEB-01 | Open |
 
 ## 12. The approved texts
 
