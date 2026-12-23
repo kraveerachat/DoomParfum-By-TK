@@ -15,6 +15,8 @@ For the Human Owner and the reviewer of the U02 policy. It proposes in which ord
 
 Counted on 2026-12-23 from the two retained dataset files, whose hashes equal those in our claim packet. The full list by house stays private.
 
+**Changed after the external review of 2026-12-23** (U02-03, U02-04): the pilot is counted as two perfumes, a batch and a work bundle are different things, and the order is now the same as in policy r3.
+
 ## 1. Recommendation
 
 **Review house by house, in small batches, and measure the first trial before planning any date.** One house page or one written answer can serve all products of that house. A batch by note, year or letter would lose this advantage.
@@ -44,24 +46,27 @@ The dataset has a label for each house. **It is a claim of the source, not our c
 
 ## 3. Order of the work
 
-A, B and C are the sorting groups of the policy: A clear, B similar names, C no concentration. A batch has at most 25 perfumes and only one house; very small houses are taken together.
+A, B and C are the sorting groups of the policy: A clear, B similar names, C no concentration. They only set an order; they are not validated and decide nothing.
 
-| Wave | Houses | Perfumes | A / B / C | Batches | Share after this wave |
-|---|---:|---:|---|---:|---:|
-| **0. Pilot house** `afnan` | 1 | 53 | 16 / 12 / 25 | 3 | 4 % |
-| **1. Trial** `mancera` | 1 | 14 | 12 / 1 / 1 | 1 | 5 % |
-| **2. Houses with 11 to 25, mostly clear** | 11 | 177 | 161 / 16 / 0 | 11 | 16 % |
-| **3. Large houses, 26 and more** | 7 | 372 | 179 / 119 / 74 | 20 | 42 % |
-| **4. Other houses with 11 to 25** | 28 | 470 | 186 / 238 / 46 | 28 | 73 % |
-| **5. Houses with 4 to 10** | 48 | 278 | 177 / 60 / 41 | 48 | 92 % |
-| **6. Houses with 1 to 3** | 64 | 115 | 81 / 26 / 8 | 8 | 100 % |
-| **Total** | **160** | **1,479** | **812 / 472 / 195** | **119** | |
+- **A batch** has one house and at most 25 perfumes. Evidence and decisions always belong to one house.
+- **A work bundle** is what one person takes on in one sitting. It may hold several very small houses, but each keeps its own evidence, its own neighbour list and its own decisions.
 
-The share counts perfumes *looked at*, not accepted ones. Records of groups B and C will often stay OPEN.
+| Wave | Houses | Perfumes | A / B / C | Batches | Work bundles | Share after this wave |
+|---|---:|---:|---|---:|---:|---:|
+| **0. Pilot:** two perfumes of `afnan` | 1 | 2 | 0 / 2 / 0 | 1 | 1 | 0.1 % |
+| **1. Trial:** `mancera` | 1 | 14 | 12 / 1 / 1 | 1 | 1 | 1.1 % |
+| **2. Houses with 11 to 25, mostly clear** | 11 | 177 | 161 / 16 / 0 | 11 | 11 | 13.0 % |
+| **3. Large houses, 26 and more**, with the other 51 of `afnan` | 7 + `afnan` | 423 | 195 / 129 / 99 | 23 | 23 | 41.6 % |
+| **4. Other houses with 11 to 25** | 28 | 470 | 186 / 238 / 46 | 28 | 28 | 73.4 % |
+| **5. Houses with 4 to 10** | 48 | 278 | 177 / 60 / 41 | 48 | 48 | 92.2 % |
+| **6. Houses with 1 to 3** | 64 | 115 | 81 / 26 / 8 | 64 | 8 | 100 % |
+| **Total** | **160** | **1,479** | **812 / 472 / 195** | **176** | **120** | |
+
+`afnan` is one house and is counted once. The share counts perfumes *looked at*, not accepted ones. Records of groups B and C will often stay OPEN. Under DATA-02 as it stands, so will every record without a stated edition (ED1, policy section 8).
 
 - **Start small.** The pilot is two perfumes of `afnan`. The rest of that house follows only after the trial.
 - **Why `mancera` for the trial:** 14 perfumes, and all three sorting groups occur. It says nothing about the quality of the house. Alternative: `clive-christian`, 10 perfumes, 6 / 3 / 1.
-- **Change against policy r2:** section 6 puts the largest houses directly after the trial. Here the mostly clear medium houses come first, so that the method becomes stable before the difficult names. The reviewer should confirm one of the two.
+- **Medium houses before large ones:** the method should be stable before the difficult names. The external reviewer agreed, and policy r3 has the same order.
 - **Stop rule:** no new wave starts before the numbers of the one before it are known.
 
 ## 4. One batch, step by step
@@ -73,7 +78,7 @@ The share counts perfumes *looked at*, not accepted ones. Records of groups B an
 | 3 | House | List all products of the house, in the dataset and in its present range | Neighbour list |
 | 4 | Batch | Compare name, brand and concentration with the house's evidence | Form filled for each perfume |
 | 5 | **Each perfume** | Decision: ACCEPT, OPEN or REJECT | One decision, never one for the batch |
-| 6 | Batch | A second person checks | Batch closed, or returned |
+| 6 | **Each perfume** | A second named person checks the same proof | The batch closes when every record is checked |
 | 7 | Batch | Permission to store and show, field by field | Only then U04 |
 
 ### Least evidence for a batch
@@ -81,8 +86,8 @@ The share counts perfumes *looked at*, not accepted ones. Records of groups B an
 | For | Needed |
 |---|---|
 | **House** | Its own statement of its name (class H), and one independent entry that names the site (class L) |
-| **Each perfume** | Name and concentration from the house (class H); every similar product told apart; edition `STATED` or `NOT STATED` |
-| **Batch** | Address, time and person for every look; a second person; terms of the site noted |
+| **Each perfume** | Name and concentration from the house (class H); every similar product told apart; edition `STATED`. `NOT STATED` is enough only if the Owner approves option B of ED1 |
+| **Batch** | Address, time and person for every look; a second named person; terms of the site noted; `HISTORY NOT CHECKED` where earlier products were not looked at |
 | **Not enough** | A search result, a shop, a review site, or our dataset alone |
 
 If a house gives no access, its records stay OPEN and the next house begins. Nothing is guessed to fill a gap. The 44 records on hold stay on hold; a batch checks first whether it contains one.
@@ -91,12 +96,17 @@ If a house gives no access, its records stay OPEN and the next house begins. Not
 
 | Goal for all records | Claims to review |
 |---|---:|
-| Name and brand only: 4 for each perfume, 2 for each house | 6,236 |
+| Name and brand: 4 for each perfume, 2 for each house | 6,236 |
+| **Least for an identity:** the same, plus the concentration of the 1,228 perfumes that have one | **7,464** |
 | All fields: 13 for each perfume, 6 for each house | 20,187 |
 
-**Recommendation:** name and brand first, with concentration checked at the same look. Notes come later, because every note label needs its own review.
+These are the author's planning figures from the counted files. Nobody else has checked them against the files.
 
-**One question decides the effort, and it is open:** must a person confirm for every single claim that the value was *copied* correctly from the file? The comparison of our file with the publisher's file is exact, so a proof for the whole file may be possible. That would change the U01 contract. It is a question for its reviewer, not a decision here. The decision about the real product stays one by one in any case.
+**Correction:** earlier pages counted only name and brand. An identity also compares the concentration, so that claim must be accepted too.
+
+**Recommendation:** the identity claims first. Notes come later, because every note label needs its own review.
+
+**Copied correctly, claim by claim?** That our file equals the publisher's file proves the copy of the file. It does not prove that a claim was taken from the right row and field, or that it is true. A proof for the whole file could replace the single checks **only through an approved revision of the U01 contract.** Until then every claim is checked.
 
 ## 6. What to measure in the trial
 
@@ -111,4 +121,4 @@ Progress is always given as ACCEPT, OPEN, REJECT and not started, and the four a
 
 ## 7. What it waits for
 
-U01 accepted and BatchA authorized; U02 policy accepted; the pilot finished; a named person for the first and the second look. Collecting evidence for a whole house is new retrieval and needs its own approval by the Owner.
+U01 accepted and BatchA authorized; U02 policy accepted; the Owner's answer to ED1; the pilot finished; a named person for the first and the second look. Collecting evidence for a whole house is new retrieval and needs its own approval by the Owner.

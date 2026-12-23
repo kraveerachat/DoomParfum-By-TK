@@ -1146,3 +1146,7 @@ Records the bounded publication of #48, #50 and #51 and the one approved retriev
 ## 2026-12-23 — DPT-PLAN-015 S12: publication recorded; D-LIVE-1 and LT-13
 
 Records the bounded publication of #48, #50 and #51, the approval in principle of D-LIVE-1 and the Owner's Thai phrase for LT-13. Documentation only. [[DPT-PLAN-015_Live_Text_Owner_Table]]
+
+## 2026-12-23 — DPT-PLAN-015 S13: external review answered; U02 policy r3
+
+Stores the external review unchanged. Policy r3 answers U02-01 to U02-04 and gives the Owner a choice for products without a stated edition; DATA-02 is not changed. Corrects the pilot count and the number of claims for the first record. One decision for the 44 live texts. Documentation only. [[DPT-PLAN-015_U02_Task_Proposal]]

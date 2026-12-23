@@ -756,3 +756,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **D-LIVE-1: approved in principle.** Home, Notes and About start with honest fixed content and no perfume data. No catalogue fact may be invented for them.
 - **LT-13:** "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล" is the proposed Thai wording, subject to a check of the full English text and related terms. The check is done; the full sentence waits for the Owner.
 - **Not decided:** the other texts, any unit, any claim, any gate, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: external review handed over, remediation commissioned
+
+- **Owner instruction:** record the review unchanged, answer its findings on the existing branches, prepare the open decisions. Local work only.
+- **Kept by the instruction:** DATA-02 stays until an amendment is approved; option R stays the direction for the 404 page; the approved V1.2 frontend and texts stay.
+- **Not decided:** ACC48, WEB-01, L1, ED1, the second person for identities, LT-13 (a) and the other texts, the hand-over of U01 r14, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.

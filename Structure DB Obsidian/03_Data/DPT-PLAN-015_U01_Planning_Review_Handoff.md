@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, planning, real-data, data-review]
 source_of_truth: "../../README.md"
 ---
@@ -17,8 +17,8 @@ For the reviewer whom the Owner names. Start here; everything else is linked. **
 
 | Item | State |
 |---|---|
-| Package | Ready |
-| Reviewer | **NOT COMMISSIONED. This is the only blocker of this review** |
+| Package | Ready. The private part lies in one folder: both files, this page, the questions, a start page and a list of hashes |
+| Reviewer | **NOT COMMISSIONED.** An external review of 2026-12-23 could not cover U01, because the reviewer had no files. The Owner's hand-over is the only blocker |
 | Security review of r14 | Separate, not started, not prepared here |
 | G-IND, Q-F, BatchA | NOT SATISFIED, PENDING, NOT AUTHORIZED |
 
@@ -40,6 +40,7 @@ If a hash differs, stop and tell the Owner.
 
 - A person, or a model from another family than the authors.
 - You wrote no part of revisions r1 to r14. Every author session so far was a Claude model, so no Claude session qualifies.
+- **ChatGPT may do it, with two disclosures.** It wrote no part of r1 to r14, but it reviewed r12 and r13 on 2026-11-21, and its findings led to r13 and r14. It has also advised on planning since. The form asks for both. If a reviewer writes wording that the author takes over, that reviewer has contributed to r15 and is no longer independent for that wording.
 - For this planning review no special computer is required. The security review has stricter rules.
 
 ## 4. Exact files
@@ -49,7 +50,7 @@ If a hash differs, stop and tell the Owner.
 | Contract r14 (private) | 418450 | `9a97aa61587d9ba419ad6a6c08bfbadb2607de3ab7621b911ac0714ea36262e3` |
 | Gate Package r14 (private) | 27825 | `1f633dffa86693e229395782ab8b075543dc14552f0aa39cf0ecc62a9f3a6c92` |
 
-Both were computed again on 2026-12-22 and match. The files are held privately; the Owner hands them over. They must not be uploaded to GitHub or to another service without the Owner's decision.
+Both were computed again on 2026-12-23 and match. The files are held privately; the Owner hands them over. **Uploading them to a chat service sends private files to an outside company.** That is the Owner's decision (U2); no agent does it. They never go to GitHub.
 
 **Public:** [[Post_PR30_Canonical_Field_Review_Packet]] (the 46 claims), [[DPT-PLAN-015_Claim_Review_Register]] (one table), [[DPT-PLAN-015_Retrieval_R_CSV_Result]] (retrieval, all five records), [[DPT-PLAN-015_First_Record_Owner_Review]] (one record as an example).
 
@@ -83,6 +84,7 @@ REVIEW: U01 contract r14, planning and data governance
 REVIEWER: <name, or model and version>
 DATE AND TIME: <with time zone>
 AUTHORSHIP: I wrote no part of r1 to r14. <yes / no>
+EARLIER INVOLVEMENT: <reviews of earlier revisions, planning advice, or none>
 SHA-256 CONTRACT, computed by me: <64 characters>
 SHA-256 GATE PACKAGE, computed by me: <64 characters>
 G1  <agree | finding: severity, place, proposed wording>

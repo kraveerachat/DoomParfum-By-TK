@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S10 published as Draft #50 (`b7456f8`); S11 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S11 published as Draft #50 (`36d4a83`); S12 and S13 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -248,3 +248,28 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `36d4a83d99
 - **Checks on the records:** documentation validator 52 and 51 diagnostics, none new; `git diff --check` clean; privacy scan 0 hits. Not a clean validator result.
 - **Unchanged:** #8, #43, #44; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; all gates and unit states. This session is LOCAL_ONLY.
 - **Next action:** independent reviews of #48, #51 and the U02 policy; the Owner's reading of the texts.
+
+### Session S13: external review answered, U02 policy r3, one text decision
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `09b771abe87d0411fca96f2d5ede273c15270cfb`. This entry is the full record.
+
+- **Plan and scope:** the Owner's instruction of 2026-12-23 (consolidated review remediation and acceptance closeout). Documentation only. The review is stored unchanged with its limits: [[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]].
+
+| Finding | Disposition by the author | Where |
+|---|---|---|
+| U02-01, blocks | **Accepted.** `NOT STATED` is OPEN under DATA-02. Three Owner options (ED1); none is assumed | Policy r3, sections 3 and 8 |
+| U02-02, blocks a record | **Accepted.** Claims, proof and second person named exactly; four decisions kept apart | Policy r3, sections 1, 2 and 7 |
+| U02-03, should change | **Accepted.** One batch, one house; bundles only plan time; one order in both documents | Policy r3, section 6; expansion plan, section 3 |
+| U02-04, should change | **Accepted.** Neighbour search, history and limits defined; word list and 50 % number never decide | Policy r3, sections 3 to 6 |
+| U01 r14, no input | Private folder prepared for the Owner's hand-over; nothing published | [[DPT-PLAN-015_U01_Planning_Review_Handoff]] |
+| Live texts | One decision, TXT-1, with every recommendation | [[DPT-PLAN-015_Live_Text_Owner_Table]] |
+
+- **Policy r3** stands at local commit `6543af45a37f6fa6c6dc7e26bc2b6dddc065717c`. No finding is closed until a reviewer or the Owner says so.
+- **Author's own corrections:** an identity needs **seven** accepted claims for the first record, not six, because the concentration is compared; and the pilot is two perfumes, not all 53 of `afnan`.
+- **The other branches, local:** #48 `a5a950f5f5af704d8dff345e27c5436b0609142b` (S11: decisions ACC48 and WEB-01; website files unchanged) and #51 `2e169cfb53c06735375e856c99e614d17a115564` (S5: amendment r4 at `071e1cb4d8e8de7d09f3e19a65e57d8fe1dc97c2`).
+- **LT-13:** the instruction asks to record option (a) if the Owner confirmed it there. It holds no such choice, so (a) stays a recommendation.
+- **U01 r14:** both hashes computed again, equal to the record. No private file or path is in the repository.
+- **Checks on the records:** documentation validator 52 (`IMP-P1-01`) and 51 (`IMP-P1-02`), none new; 0 secret candidates; privacy scan 0 hits. `git diff --check` reports one line, a trailing space inside the unchanged original report. Not a clean validator result.
+- **Not run:** any independent check of r3, database, unit or browser tests (no code changed). **Tools:** Git, GitHub CLI (reading), Python.
+- **Unchanged:** DATA-02; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; 0 of 44 texts approved; V1.2 texts; DATA-01, DATA-04 and SEQ-01 PENDING; all gates and unit states; #8, #43, #44. LOCAL_ONLY.
+- **Next action:** the Owner's answers in [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.

@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — External review of #48, #50 and #51 answered
+
+Supersedes "none is reviewed" and "Next" in the entry below; the rest of it stays valid.
+
+- **Review:** ChatGPT, bounded and without running anything. #48 ACCEPT WITH FINDINGS; #51 READY WITH CHANGES; U02 policy CHANGES NEEDED; U01 r14 not reviewed. It closes no gate. [[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]
+- **Answered, LOCAL_ONLY:** #48 `a5a950f` (website unchanged), #51 `2e169cf` (amendment r4), #50 with policy r3 (`6543af4`) and one decision for the 44 texts. GitHub still shows `1a33491`, `f6ca645` and `36d4a83`.
+- **Nothing accepted:** 0 claims, 0 identities, 0 texts. DATA-02 is unchanged.
+- **Next:** the Owner's answers, [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+
 ## 2026-12-23 — Current truth after the merge of PR #53
 
 Supersedes the PR statements of the entries below.

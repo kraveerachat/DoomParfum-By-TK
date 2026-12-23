@@ -724,3 +724,13 @@ The order is a recommendation. After each merge the others need `main` again, be
 | – | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44), [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) U03 | `cb34a1f`, `1f2642e` | Drafts | Deferred security review; not in this queue |
 
 The order is a recommendation, and #48 may come first if its review is ready. After each merge the others need `main` again. All units: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+
+## 2026-12-23 — PR Workstream Index update: after the external review
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f6ca645`, r3 | `2e169cf`, r4 | Check of r4; L1 |
+| 2 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, U02 policy | `36d4a83`, r2 | S13, policy r3 `6543af4` | Check of r3; ED1 can be answered later |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `1a33491` | `a5a950f`, code still `1f54af8` | ACC48, WEB-01, then the receipt |
+
+All three are Drafts. #43, #44 and #8 are unchanged. The order is a recommendation.

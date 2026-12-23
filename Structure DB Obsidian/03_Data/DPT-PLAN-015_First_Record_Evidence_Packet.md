@@ -17,6 +17,8 @@ First record: perfume `afnan-9-am` with house `afnan`. The second perfume, `afna
 
 ## 1. Six claims are necessary, but not enough
 
+> **Correction, 2026-12-23:** for the identity decision (step 2) a seventh claim is needed, **006, the concentration**, because it is compared with the house's statement. See [[DPT-PLAN-015_U02_Task_Proposal]] r3, section 7. The six below stay enough for what the first page shows.
+
 S5 said that six accepted claims are enough for a first record. **That was too short.** Under contract r14 an accepted claim only confirms that the value was copied correctly ([[DPT-PLAN-015_U01_Planning_Review_Package]], section 1). The full chain is:
 
 | Step | Question | Unit | State |

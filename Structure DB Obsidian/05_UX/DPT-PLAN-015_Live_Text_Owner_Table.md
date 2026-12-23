@@ -24,19 +24,37 @@ For the Human Owner. All 44 draft texts, LT-01 to LT-44, on one page. The wordin
 
 **Group A:** LT-07, LT-21, LT-22, LT-25, LT-30, LT-32, LT-34, LT-35, LT-40, LT-44.
 
-| Decision | Question | Recommendation |
+| Decision | Question | State |
 |---|---|---|
 | **D-LIVE-1** | Do Home, Notes and About show honest fixed text in the first live version, as in section 2? | **APPROVED IN PRINCIPLE** by the Owner on 2026-12-23. Not the texts, not the building |
-| **TXT-A** | Approve group A | **Yes** |
-| **TXT-B, TXT-C** | Approve or correct each text | Mark only the ones you want to change |
+| **TXT-1** | One answer for all 44 texts | **OPEN.** See below |
+
+### The one decision: TXT-1
+
+ChatGPT read all 44 pairs on 2026-12-23 and gave recommendations ([[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]). **A recommendation is not an approval.** The author agrees with all of them. The English for LT-09, LT-19, LT-28 and LT-43 is the author's, to match the new Thai.
+
+| Part | Texts | Recommendation |
+|---|---:|---|
+| **LT-13**, sentence (a) with the Owner's own phrase | 1 | Approve (a) |
+| **Five texts with a better wording**, next table | 5 | Approve the new wording |
+| **All others**, with the ten of group A | 38 | Approve as they stand in sections 3 to 7 |
+| **Total** | **44** | |
+
+| No. | Now in the draft | Recommended | Why |
+|---|---|---|---|
+| **LT-09** | Each piece of information comes from a named source and is checked by a person. It appears only when we may show it. The catalogue may still be empty. / ข้อมูลแต่ละส่วนมาจากแหล่งที่ระบุชื่อไว้ ผ่านการตรวจทานโดยคน และแสดงเมื่อได้รับอนุญาตให้แสดงเท่านั้น แคตตาล็อกอาจยังไม่มีรายการ | Each piece of information comes from a named source and is checked by a reviewer. It appears only when we may show it. The catalogue may still be empty. / **ข้อมูลแต่ละส่วนมาจากแหล่งที่ระบุไว้ ผ่านการตรวจทานโดยผู้ตรวจทาน และแสดงเฉพาะเมื่อได้รับอนุญาต แคตตาล็อกอาจยังไม่มีรายการ** | "โดยคน" sounds odd in Thai |
+| **LT-16** | What this notebook offers / สิ่งที่สมุดบันทึกนี้มีให้ | English unchanged / **สิ่งที่มีในสมุดบันทึกนี้** | Shorter and more natural |
+| **LT-19** | These parts are not available yet: images, scent matching, the list of notes, shops, the cart list and the collection. Each is separate work with its own approval. / ส่วนต่อไปนี้ยังไม่เปิดใช้งาน: ภาพประกอบ การจับคู่กลิ่น รายการโน้ต ร้านค้า ตะกร้า และคอลเลกชัน แต่ละส่วนเป็นงานแยกที่ต้องได้รับการอนุมัติแยกกัน | These parts are not available yet: images, scent matching, the list of notes, places to buy, the personal cart list and the collection. Each needs approval before it is built. / **ส่วนต่อไปนี้ยังไม่เปิดใช้งาน: ภาพประกอบ การจับคู่กลิ่น รายการโน้ต แหล่งซื้อ ตะกร้าส่วนตัว และคอลเลกชัน แต่ละส่วนต้องได้รับการอนุมัติก่อนพัฒนา** | This is not a shop. The cart is a private list |
+| **LT-28** | Only reviewed information is shown. Missing information is marked. / แสดงเฉพาะข้อมูลที่ผ่านการตรวจทาน และระบุไว้ชัดเจนเมื่อไม่มีข้อมูล | Only reviewed information is shown. It says clearly when information is not known or cannot be shown. / **แสดงเฉพาะข้อมูลที่ผ่านการตรวจทาน และระบุอย่างชัดเจนเมื่อข้อมูลยังไม่ทราบหรือไม่สามารถแสดงได้** | "Not known" and "cannot be shown" are different. Longer line: check it on a 375 px screen in U07 |
+| **LT-43** | Note names only. No amounts are recorded. / แสดงเฉพาะชื่อโน้ต ไม่มีการบันทึกปริมาณ | Note names only. Amounts of ingredients are not given. / **แสดงเฉพาะชื่อโน้ต ไม่ได้ระบุปริมาณของส่วนผสม** | Clear that notes are not a formula |
+
+**How to answer:** "TXT-1: all as recommended", or the same with exceptions, for example "TXT-1: all as recommended, except LT-28: keep the draft". Until then the tables below keep the draft wording. An approval covers wording only: it starts no live version and changes nothing in V1.2.
 
 **Three points to look at first**
 
-1. **"Reviewed" is a promise.** LT-01, LT-09, LT-10, LT-15, LT-18, LT-28 and LT-42 say that information is reviewed or approved. They can go live only when the service enforces that.
-2. **LT-13:** the Owner proposes "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล". It fits: "โน้ตกลิ่น" is the approved name of the page, and "ระบุ" is used in LT-05, LT-06 and LT-12. After "โน้ตคือ" the word would be said twice, so the phrase now begins the sentence. **Please choose:** (a) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม", as in the table, keeps the English idea of an impression; (b) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล ไม่ใช่รายการส่วนผสม" is shorter but loses it. Recommendation: (a).
+1. **"Reviewed" is a promise.** LT-01, LT-09, LT-10, LT-15, LT-18, LT-28 and LT-42 say that information is reviewed or approved. They can go live only when the service and the permissions really enforce that. LT-23 appears only with an accepted credit and a shown record.
+2. **LT-13:** the Owner proposes "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล". It fits: "โน้ตกลิ่น" is the approved name of the page, and "ระบุ" is used in LT-05, LT-06 and LT-12. After "โน้ตคือ" the word would be said twice, so the phrase now begins the sentence. **Please choose:** (a) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม", as in the table, keeps the English idea of an impression; (b) "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล ไม่ใช่รายการส่วนผสม" is shorter but loses it. Recommendation of the author and of the external reviewer: (a). **The Owner has not chosen yet.**
 3. **LT-10 to LT-14:** the Notes page will have text but no list, because the accepted read contract has no list of notes.
-
-For example: "LT-13 a. A all OK. B all OK except LT-19: … C all OK." An approval covers wording only. It starts no live version.
 
 ## 2. Home, Notes and About in the first live version
 
