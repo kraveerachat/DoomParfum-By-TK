@@ -17,18 +17,18 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 |---|---|
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
-| Branch, base | `plan/dpt-plan-016-live-pages-without-data`, from `main` `540d0499e17b41a450bb8adbd681530f603c2f3a` |
+| Branch, base | `plan/dpt-plan-016-live-pages-without-data`, from `main` `540d0499e17b41a450bb8adbd681530f603c2f3a`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `ead74dc5bdaaf0903d66b0dc166194fe4ae3fe57` |
 | PR | NOT CREATED. LOCAL_ONLY |
-| State | ACCEPTANCE PENDING |
+| State | ACCEPTANCE PENDING: final specification r2 written; Draft PR, planning review, receipt and the Owner's merge are open |
 | Production mutation allowed | NO |
 
 ## Goal
 
 One plan from which the pages without mock data can be built. **In scope:** scope, limits, acceptance criteria, tests, accessibility, separation of mock and real, approvals. **Out of scope:** code, real data, sign-in, the live build, new design.
 
-**Dependencies:** V1.2 merged (done). #51 merged first (agreed order). Approved texts from PR #50, copied into the plan.
+**Dependencies:** V1.2 merged (done). #51 merged first (done, `902cf08`). Approved texts from PR #50, copied into the plan.
 
-**Accepted when:** the Owner has answered P16-1 to P16-4, the one receipt is written, and the Owner merges. Building is a task of its own (proposed ID IMP-WEB-05).
+**Accepted when:** the Owner has answered P16-1 to P16-4 (done 2026-12-23, for planning only), the planning review is answered, the one receipt is written, and the Owner merges. Building is a task of its own (proposed ID IMP-WEB-05).
 
 ## Session register
 
@@ -42,13 +42,26 @@ State: CLOSED. 2026-12-23. Starting SHA `540d0499e17b41a450bb8adbd681530f603c2f3
 - **Not run:** all acceptance criteria of the plan; independent review.
 - **Next action:** publication if the Owner allows it; merge of #51; the Owner's review.
 
+### Session S2: Owner directions, final specification r2
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `0fe6cf160fc475c1d4acf4d56d65420c6de940e1`.
+
+- **Work:** `main` taken in at `ead74dc5bdaaf0903d66b0dc166194fe4ae3fe57`; [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]] r2 at `7ed0f7a61d7b21ac7fb3b24b38bb56a10ecee1a5`, SHA-256 `47272e7adc0ff4d31e62af0804b870f6ad5b2e6c45949089b61dc74128c3d762`. Report: [[2026-12-23_DPT-PLAN-016_S2_Report]].
+- **Decisions (Human Owner, planning only):** P16-1 yes; P16-2 yes under conditions, never live or production; P16-3 yes; P16-4 yes.
+- **Found and corrected:** nine gaps in the 14 criteria, listed in section 9 of the plan.
+- **Checks:** 44 of 44 texts equal the Owner table; documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** all acceptance criteria; independent review.
+- **Next action:** Draft PR if the Owner allows it; planning review; receipt.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
 | [[2026-12-23_DPT-PLAN-016_S1_Report]] | S1 | `1f34a63e116a488bbac7225a679ae079e48b4f69119898ba99993784682f4420` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-016_S1_Summary]] | S1 | `f4ea5f9666179f168fb76a5f348d84d80734859243fe9abd74910b1237bdd3d9` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S2_Report]] | S2 | `7a56a6ef2aa86207e0f732c0d3616900156e1240ea459a104544bcd675f55f80` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S2_Summary]] | S2 | `0c56cc3a7d807bf4563b6a5b014c990f637e38be5db5239f22033a65a3b857e5` | PUBLIC_SAFE |
 
 ## Receipt
 
-NOT YET APPLICABLE.
+NOT YET APPLICABLE. It is written once, after the Draft PR and the planning review.

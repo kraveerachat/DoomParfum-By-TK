@@ -1583,3 +1583,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-016 / S1 | Claude Code (author) | Not created | N/A | Plan, task note, report, summary, logs | Validator 30/29, none from new text; texts compared by script | P16-1 to P16-4 open; LOCAL_ONLY | `84301f5` and this commit |
+
+## 2026-12-23 — DPT-PLAN-016 S2 (final specification)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S2 | Claude Code (author) | Not created | N/A | Plan r2, task note, report, summary, logs | 44/44 texts equal; validator 30/29, none from new text | P16-1 to P16-4 answered for planning; review open; LOCAL_ONLY | `7ed0f7a` and this commit |

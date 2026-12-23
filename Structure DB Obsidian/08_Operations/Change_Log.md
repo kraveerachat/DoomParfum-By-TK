@@ -1206,3 +1206,7 @@ Takes in `main` `540d049`. Records the review of revision 5, the Owner's choice 
 ## 2026-12-23 — DPT-PLAN-016 S1: plan for pages without mock data
 
 Proposes a third website build with approved texts and honest empty states, without invented or real records. No code is changed. [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]]
+
+## 2026-12-23 — DPT-PLAN-016 S2: Owner directions and final specification
+
+Plan r2 records P16-1 to P16-4, a stop rule for the 404 page, all search states and the proposal for the building task, and closes nine gaps in the criteria. No code is changed. [[2026-12-23_DPT-PLAN-016_S2_Report]]
