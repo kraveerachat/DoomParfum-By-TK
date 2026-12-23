@@ -1520,3 +1520,8 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | IMP-WEB-03 / S11 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `1a33491` | Records only | External review compared with DPT-PLAN-014; nothing run | ACC48 and WEB-01 open; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-23 — IMP-WEB-03 S12 (Owner decisions)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-WEB-03 / S12 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `a5a950f` | Decision note, task note, logs | `web/` tree unchanged; validator 33 / 32, none new | Second reading open; no receipt; LOCAL_ONLY | this commit |

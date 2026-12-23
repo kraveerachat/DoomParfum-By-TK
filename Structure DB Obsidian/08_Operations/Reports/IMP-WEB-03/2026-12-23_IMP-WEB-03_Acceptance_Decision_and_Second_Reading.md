@@ -2,7 +2,7 @@
 id: IMP-WEB-03-ACCEPTANCE-DECISION
 project: DoomParfum By TK
 type: owner_decision_request
-status: waiting-for-owner
+status: answered-by-owner
 owner: human-owner
 updated: 2026-12-23
 tags: [doomparfum, frontend, review, public-safe]
@@ -10,6 +10,8 @@ source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Mock Catalogue V1.2: what is still needed to accept it
+
+> **Answered by the Owner on 2026-12-23: ACC48 = B, WEB-01 = deferred to U07.** The second reading in section 4 is the next step. Until its answer is here, V1.2 stays unaccepted and no receipt is written.
 
 For the Human Owner. Section 4 is a message for the reviewer. Code `1f54af83276ca871594c402473c6a69fa2ff3080`, unchanged. **V1.2 is not accepted, and no receipt is written.**
 

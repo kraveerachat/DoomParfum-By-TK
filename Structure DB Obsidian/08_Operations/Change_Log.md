@@ -1158,3 +1158,7 @@ Takes in `main` `12f829a` with the repaired validator. First complete documentat
 ## 2026-12-23 — IMP-WEB-03 S11: external review recorded
 
 Stores the bounded external review (ACCEPT WITH FINDINGS, reading only) and prepares two Owner decisions: ACC48 for the acceptance and WEB-01 for the spoken order of the list cards. The website is unchanged and not accepted. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S12: ACC48 and WEB-01 answered
+
+The Owner chose a focused second reading before acceptance and deferred WEB-01 to U07. Records only; the website is unchanged. [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]]

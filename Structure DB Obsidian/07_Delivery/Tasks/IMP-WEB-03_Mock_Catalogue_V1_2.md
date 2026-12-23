@@ -259,3 +259,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `1a33491974
 - **Not run:** unit and browser suites (code unchanged), screen reader. **Tools:** Git, Python.
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** the Owner answers ACC48 and WEB-01. No receipt before that.
+
+### Session S12: Owner decisions ACC48 and WEB-01
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `a5a950f5f5af704d8dff345e27c5436b0609142b`. This entry is the full record.
+
+- **Publication event:** #48 moved from `1a33491` to `a5a950f` by one Owner authorization, now ended. Read back at 2026-12-23T06:56:08Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for S11. The published description was prepared before the decisions below.
+- **ACC48: option B.** A focused second reading of six files and three test files comes first. Message, links and hashes: [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]], section 4, and the page `DPT-PLAN-015_Review_Handoff_Set.md` on the branch of #50.
+- **WEB-01: deferred to U07.** The finding stays OPEN (LOW). Its five conditions stand in `DPT-PLAN-015_U04_U07_Task_Proposals.md` on the branch of #50.
+- **Unchanged:** `web/` tree `2eb8ece744bb2575c8c3457dee821047e7844338`, all approved English and Thai texts of V1.2. The live texts approved on the same day (TXT-1) do not touch V1.2.
+- **Checks on the records:** validator 33 and 32 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. No test was repeated, because no code changed.
+- **Not done:** the second reading, the specialized security check (needed before live or shared use), the receipt. LOCAL_ONLY.
+- **Next action:** the Owner sends the message to a non-author reader.
