@@ -1174,3 +1174,7 @@ Proposes how one Owner instruction for several tasks is carried out and recorded
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S2: proposal r2
 
 Adds the check against the existing rules and the matching sentence for `AGENTS.md`. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S2_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S3: proposal r3
+
+Records Draft #54 and explains the practical effects of W-1 to W-3. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Report]]
