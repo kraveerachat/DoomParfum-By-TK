@@ -44,7 +44,12 @@ If one line is not met: **stop.** Merging the plan permits this local preview on
 | Test of a changed mock | 3101 | `doomparfum-web-05-mock` |
 | Test of the closed live build | 3102 | `doomparfum-web-05-live` |
 
-The search form accepts any port of this computer, so these ports need no change in the code.
+The search form accepts any port of this computer, and all browser tests follow `E2E_ORIGIN`, so these ports need no change in the code. Inside the container the website keeps port 3000; the health check needs it. Checked on 2026-12-23: 3100, 3101 and 3102 are free.
+
+**Two limits found in the code**
+
+- **Hot reload works on port 3000 only,** because the protection header names that address. The preview is therefore always a finished build. The header is not changed for this.
+- **The `Dockerfile` cannot be told yet which build to make.** Step 1 adds that. All unit tests also run inside each build, so the tests must know which build they are in.
 
 ## 3. First commands
 
@@ -96,3 +101,20 @@ The table "When to stop or go back" in section 11 of the plan. In short:
 
 - **Stop** if a 404 condition fails; if headers, methods, form checks or sessions would have to change; if mock content cannot be removed; if PN-1 is missing or appears elsewhere; if a V1.2 test fails for another reason than C16-02 or C16-04; if `live` shows anything new; if the demo on port 3000 was replaced.
 - **Back** before the merge: remove the container and image of the preview; the branch is left unmerged. After the merge: build with `mock` again, or the Owner merges a revert of the one PR; then the V1.2 tests run again. No data, account or setting outside `web/` is touched.
+
+## 8. From the second check to the first change
+
+| No. | Step | Who |
+|---|---|---|
+| 1 | The answer to the second check is stored unchanged. Open findings are settled in the plan; a changed part goes back to the reader | Agent |
+| 2 | The one receipt for DPT-PLAN-016, with the exact plan commit | Agent, only after a READY without open findings |
+| 3 | Publication of exact commits, and #55 set to Ready for Review | Owner allows, agent carries out |
+| 4 | Merge of #55 | Owner |
+| 5 | Section 1 of this page, line by line; the merge commit and the plan commit are noted | Agent |
+| 6 | New worktree and branch from that `main`; task note IMP-WEB-05 with state IN PROGRESS | Agent |
+| 7 | V1.2 tests on the unchanged code, port 3101 (section 3). **Different numbers: stop** | Agent |
+| 8 | Steps 1 and 2 of section 4, then the first checkpoint: is the 404 possible, and is mock content really absent? | Agent |
+| 9 | Steps 3 to 7, one checkpoint each for texts, pages, WEB-01 and complete tests | Agent, and a person for S-1 to S-8 |
+| 10 | Look and written answer of the Owner; functional review; receipt; Ready for Review; merge | Owner, reviewer, agent |
+
+The Draft PR of IMP-WEB-05 needs the Owner's permission for a first publication, because the agent has no GitHub identity of its own yet. Until then the work stays local.

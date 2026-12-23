@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-016-live-pages-without-data`, from `main` `540d0499e17b41a450bb8adbd681530f603c2f3a`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `ead74dc5bdaaf0903d66b0dc166194fe4ae3fe57` |
-| PR | Draft [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) at `f006af8`; S3 and S4 LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: r2 reviewed (READY WITH CHANGES), r3 answers it; second check, receipt and the Owner's merge are open |
+| PR | Draft [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) at `e52eb53`; S5 LOCAL_ONLY |
+| State | ACCEPTANCE PENDING: r2 reviewed (READY WITH CHANGES), r3 answers it and is published; second check, receipt and the Owner's merge are open |
 | Production mutation allowed | NO |
 
 ## Goal
@@ -76,6 +76,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `dfc24a713b8c445768e72207f8bdec
 - **Not run:** all acceptance criteria; second check of r3.
 - **Next action:** publication if the Owner allows it; second check; receipt.
 
+### Session S5: plan r3 published, sequence to the start
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `e52eb53ef16321935a43ba43ce034357c0a756e6`.
+
+- **Publication event:** Draft [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) at `e52eb53ef16321935a43ba43ce034357c0a756e6`, read back at 2026-12-23T13:00:15Z. The authorization has ended.
+- **Work:** [[DPT-PLAN-016_Implementation_Entry_Point]], section 8 and two limits. The plan is not edited. Report: [[2026-12-23_DPT-PLAN-016_S5_Report]].
+- **Decisions:** none beyond the publication.
+- **Checks:** documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** all acceptance criteria; second check of r3.
+- **Next action:** the Owner sends the message for the second check.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -94,6 +105,9 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `dfc24a713b8c445768e72207f8bdec
 | [[DPT-PLAN-016_Implementation_Entry_Point]], version of S4 | S4 | `7e2b08a567b4c7a35c64a866441757f9531cb6eaa9f4d37e725621e805ed90e5` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-016_S4_Report]] | S4 | `fedefff233d4000854e8db23acf07533c909f79245191fd47c409293d32b5073` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-016_S4_Summary]] | S4 | `ee2854e8c5fb167bfb58b44d4deb44173216edc5fb9640e6c2c114b8f99676d4` | PUBLIC_SAFE |
+| [[DPT-PLAN-016_Implementation_Entry_Point]], version of S5 | S5 | `b6811b308d59164e47e1bd8c14590f3942d49db40a8d15b95f74b97e2ff14af0` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S5_Report]] | S5 | `a0e4213cc7f64bc4230d3a40cbd320bd6d79f5c8cc4bc8de0ce7e73077c2f7c7` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S5_Summary]] | S5 | `f3e15e88bd7d666ef74b9ae048df30bc788b18a075fecf9f0940e7eb354345fd` | PUBLIC_SAFE |
 
 ## Receipt
 

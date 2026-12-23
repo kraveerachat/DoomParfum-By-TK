@@ -1218,3 +1218,7 @@ Records the publication; adds the reviewer message and the entry point for build
 ## 2026-12-23 — DPT-PLAN-016 S4: review answered, plan r3
 
 Plan r3 answers P16-A01 to P16-A04; the review is stored unchanged. No website code changed. [[2026-12-23_DPT-PLAN-016_S4_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S5: plan r3 published
+
+Records the publication and adds the sequence from the second check to the first change. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S5_Report]]
