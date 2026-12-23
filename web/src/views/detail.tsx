@@ -1,112 +1,142 @@
-import { ArrowLeft, ArrowRight, Minus, Plus } from "lucide-react";
+import { ArrowLeft, Minus, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { exploreHref } from "@/catalogue/search";
+import type { ReactNode } from "react";
+import { catalogueHref } from "@/catalogue/href";
+import { ScalarValue } from "@/components/catalogue-entry";
+import { ImagePlaceholder } from "@/components/image-placeholder";
 import { MockMarker, SyntheticNotice } from "@/components/mock-label";
-import { ScriptText } from "@/components/script-text";
-import { StudyVisual } from "@/components/study-visual";
-import type { Field } from "@/fixtures/types";
 import { localize, textLang, type Locale } from "@/i18n/locale";
 import { format, MESSAGES, type Dictionary } from "@/i18n/messages";
-import { catalogueFor, fixtureSet } from "@/server/catalogue";
+import type {
+  BrandField, ConcentrationField, FieldPath, NameField, NoteField, NotePath, Profile, Provenance, YearField,
+} from "@/read/contract";
+import { ExtrasBlock, reader } from "@/server/reader";
+import { CatalogueUnavailable } from "./catalogue-unavailable";
 
-const find = (slug: string) => fixtureSet.perfumes.find((p) => p.slug === slug);
+export type DetailProps = { readonly params: Promise<{ readonly ref: string }> };
+type FieldAt = { name: NameField; brand: BrandField; concentration: ConcentrationField; release_year: YearField } & { [P in NotePath]: NoteField<P> };
 
-export function detailMetadata(locale: Locale, slug: string): Metadata {
-  const perfume = find(slug);
-  // The unavailable view supplies its own title.
-  if (!perfume) return {};
-  return { title: format(MESSAGES[locale].titles.detail, { name: perfume.name }) };
-}
+/** The validator guarantees all eight paths, each with its own shape. */
+const fieldAt = <P extends FieldPath>(profile: Profile, path: P) => profile.fields.find((f) => f.path === path) as FieldAt[P];
 
-/** Unknown, authored-empty and listed are three different sentences, and unknown is also set apart in type. */
-function NoteList({ field, empty, locale, t }: { field: Field<readonly string[]>; empty: string; locale: Locale; t: Dictionary }) {
-  const catalogue = catalogueFor(locale);
-  if (field.state === "unknown") {
-    return (
-      <p className="text-text-secondary flex min-h-11 items-center italic" data-field="unknown">
-        {t.detail.notSupplied}
-      </p>
-    );
-  }
-  if (field.value.length === 0) {
-    return (
-      <p className="flex min-h-11 items-center" data-field="empty">
-        {empty}
-      </p>
-    );
-  }
-  return (
-    <ul data-field="known">
-      {field.value.map((id) => {
-        const note = catalogue.notes.find((n) => n.id === id);
-        if (!note) return null;
-        return (
-          <li
-            key={id}
-            className="flex flex-wrap items-center gap-x-5 w1024:grid w1024:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] w1024:justify-items-start"
-          >
-            <Link
-              href={exploreHref({ family: null, note: id }, localize(locale, "/explore"))}
-              prefetch={false}
-              data-focus-key={`note-${id}`}
-              className="link-action type-entry"
-            >
-              <span lang={locale === "th" ? "en" : undefined}>{note.label}</span>
-              <span className="sr-only">{t.detail.browseNote}</span>
-            </Link>
-            <span lang={textLang(note.descriptor, locale)} className="text-text-secondary">
-              {note.descriptor}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
+const heading = (profile: Profile, t: Dictionary) => {
+  const name = fieldAt(profile, "name");
+  if (name.state === "usable") return name.value;
+  return name.state === "unknown" ? t.catalogue.notRecorded : t.catalogue.notAvailable;
+};
+
+export async function detailMetadata(locale: Locale, { params }: DetailProps): Promise<Metadata> {
+  const t = MESSAGES[locale];
+  const result = await reader.profile((await params).ref);
+  // The unavailable views supply their own title.
+  return result.outcome === "ok" ? { title: format(t.titles.detail, { name: heading(result.data, t) }) } : {};
 }
 
 const LAYERS = [
-  ["top", "I"],
-  ["heart", "II"],
-  ["base", "III"],
+  ["notes.top", "top", "I"],
+  ["notes.heart", "heart", "II"],
+  ["notes.base", "base", "III"],
 ] as const;
 
 /**
- * One record-sheet value (T3). It reads the same field and the same note view as the layer section, so
- * the summary cannot disagree with the detail: known names, "not supplied" (unknown, in italics) or
- * "no entries" (authored empty). Names are text here; the links stay in the layer section below.
+ * One note list. Unknown, not available, reported and reported-but-empty are four different sentences.
+ * A reported list is always marked as possibly incomplete, because the contract has no closed list.
  */
-function SheetValue({ field, names, locale, t }: { field: Field<readonly string[]>; names: (id: string) => string | undefined; locale: Locale; t: Dictionary }) {
-  if (field.state === "unknown") {
+function NoteLayer({ field, locale, t, linked }: { field: NoteField; locale: Locale; t: Dictionary; linked: boolean }) {
+  const c = t.catalogue;
+  if (field.state !== "incomplete" || field.value.length === 0) {
+    const text = field.state === "unknown" ? c.notRecorded : field.state === "unavailable" ? c.notAvailable : c.incompleteEmpty;
     return (
-      <dd className="text-text-secondary italic" data-field="unknown">
-        {t.detail.notSupplied}
-      </dd>
+      <p className={`flex min-h-11 items-center ${field.state === "incomplete" ? "" : "text-text-secondary italic"}`} data-field={field.state}>
+        {text}
+      </p>
     );
   }
-  if (field.value.length === 0) return <dd data-field="empty">{t.detail.emptyEntries}</dd>;
   return (
-    <dd data-field="known" lang={locale === "th" ? "en" : undefined}>
-      {field.value.map(names).filter(Boolean).join(", ")}
-    </dd>
+    <div data-field="incomplete">
+      <ul className="flex flex-wrap gap-x-8">
+        {field.value.map((note) => {
+          const name = <span lang={textLang(note.name, locale)}>{note.name}</span>;
+          return (
+            <li key={note.id}>
+              {linked ? (
+                <Link
+                  href={catalogueHref(localize(locale, "/explore"), { note: note.id })}
+                  prefetch={false}
+                  data-focus-key={`note-${note.id}`}
+                  className="link-action type-entry"
+                >
+                  {name}
+                  <span className="sr-only">{t.detail.browseNote}</span>
+                </Link>
+              ) : (
+                <span className="type-entry flex min-h-11 items-center">{name}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-meta text-text-secondary mt-1">{c.incomplete}</p>
+    </div>
   );
 }
 
-export function DetailView({ locale, slug }: { locale: Locale; slug: string }) {
-  const perfume = find(slug);
-  if (!perfume) notFound();
+function Row({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="record-row border-divider border-b py-3">
+      <dt className="text-meta text-text-secondary">{label}</dt>
+      <dd>{children}</dd>
+    </div>
+  );
+}
+
+/** Each kind of provenance in its own words. A synthetic record never borrows the words of a reviewed one. */
+function ProvenanceRows({ provenance, t }: { provenance: Provenance | null; t: Dictionary }) {
+  const c = t.catalogue;
+  if (!provenance) return null;
+  const rows: readonly (readonly [string, string | null, boolean])[] =
+    provenance.kind === "synthetic_fixture"
+      ? [
+          [c.kind, c.kindSynthetic, false],
+          [c.source, c.sourceSynthetic, false],
+          [t.detail.recordVersion, provenance.fixture_version, true],
+          [t.detail.recordFor, provenance.authored_for, true],
+        ]
+      : [
+          [c.kind, c.kindReviewed, false],
+          [c.source, provenance.publisher, true],
+          [c.licence, provenance.license_label, true],
+          [c.attribution, provenance.attribution, true],
+          [c.reviewedOn, provenance.reviewed_at.slice(0, 10), true],
+          [c.rightsCheckedOn, provenance.rights_checked_at.slice(0, 10), true],
+        ];
+  return rows.map(([label, value, recorded]) =>
+    value === null ? null : (
+      <div key={label} className="contents">
+        <dt>{label}</dt>
+        <dd lang={recorded ? "en" : undefined}>{value}</dd>
+      </div>
+    ),
+  );
+}
+
+export async function DetailView({ locale, params }: DetailProps & { locale: Locale }) {
+  const { ref } = await params;
+  const result = await reader.profile(ref);
+  if (result.outcome === "temporarily_unavailable") return <CatalogueUnavailable locale={locale} />;
+  if (result.outcome !== "ok") notFound();
+
   const t = MESSAGES[locale];
-  const catalogue = catalogueFor(locale);
-  const entry = catalogue.entries.find((e) => e.id === perfume.id);
-  const family = entry?.family;
-  const description = entry?.description ?? null;
-  const visual = perfume.visual.state === "known" ? perfume.visual.value : null;
-  const accords = perfume.accords;
+  const c = t.catalogue;
+  const profile = result.data;
+  const { filters, extras } = reader.capabilities();
+  const linked = filters.note !== undefined;
+  const title = heading(profile, t);
+  const name = fieldAt(profile, "name");
+  const nameLang = name.state === "usable" ? textLang(title, locale) : undefined;
   const explore = localize(locale, "/explore");
-  const latin = locale === "th" ? "en" : undefined;
-  const noteName = (id: string) => catalogue.notes.find((n) => n.id === id)?.label;
-  const accordName = (id: string) => fixtureSet.accords.find((a) => a.id === id)?.label;
 
   return (
     <>
@@ -122,77 +152,36 @@ export function DetailView({ locale, slug }: { locale: Locale; slug: string }) {
             <li aria-hidden="true" className="text-text-secondary">
               /
             </li>
-            <li aria-current="page" className="text-text-secondary min-w-0">
-              <ScriptText>{perfume.name}</ScriptText>
+            <li aria-current="page" lang={nameLang} className="text-text-secondary line-clamp-1 min-w-0">
+              {title}
             </li>
           </ol>
         </nav>
 
         <div className="mt-4 grid grid-cols-1 gap-y-8 w1024:mt-6 w1024:grid-cols-12 w1024:grid-rows-[auto_1fr] w1024:gap-x-6">
           <div className="w1024:col-span-5 w1024:col-start-8 w1024:ps-6">
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <MockMarker /> <span lang={latin} className="text-text-secondary">{perfume.houseLabel}</span>
-            </p>
-            <h1 lang={textLang(perfume.name, locale)} className="type-page mt-4">
-              {perfume.name}
+            <MockMarker />
+            <h1 lang={nameLang} className={`${title.length > 80 ? "type-section" : "type-page"} mt-4`}>
+              {title}
             </h1>
           </div>
 
           <div className="min-w-0 w1024:col-span-7 w1024:col-start-1 w1024:row-span-2 w1024:row-start-1">
-            <StudyVisual
-              study={visual}
-              name={perfume.name}
-              alt={t.detail.visualAlt}
-              eager
-              className="aspect-[4/3] w1024:aspect-[4/5]"
-              caption={t.visual.caption}
-            />
+            <ImagePlaceholder name={title} locale={locale} className="aspect-[4/3] w1024:aspect-square" />
           </div>
 
           <div className="w1024:col-span-5 w1024:col-start-8 w1024:ps-6">
             <dl className="record-sheet rule-section" data-record-sheet>
-              <div className="record-row border-divider border-b py-3">
-                <dt className="text-meta text-text-secondary">{t.detail.family}</dt>
-                <dd>
-                  {family ? (
-                    <Link
-                      href={exploreHref({ family: family.id, note: null }, explore)}
-                      prefetch={false}
-                      data-focus-key="family"
-                      className="link-action group gap-2"
-                    >
-                      <span lang={latin}>{family.label}</span>
-                      <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} className="arrow-nudge" />
-                    </Link>
-                  ) : (
-                    <span className="italic" data-field="unknown">
-                      {t.detail.unknown}
-                    </span>
-                  )}
-                </dd>
-              </div>
-              {(
-                [
-                  [t.layers.top, perfume.top, noteName],
-                  [t.layers.heart, perfume.heart, noteName],
-                  [t.layers.base, perfume.base, noteName],
-                  [t.layers.generalNotes, perfume.generalNotes, noteName],
-                  [t.detail.accords, perfume.accords, accordName],
-                ] as const
-              ).map(([label, field, names]) => (
-                <div key={label} className="record-row border-divider border-b py-3">
-                  <dt className="text-meta text-text-secondary">{label}</dt>
-                  <SheetValue field={field} names={names} locale={locale} t={t} />
-                </div>
-              ))}
+              <Row label={c.brand}>
+                <ScalarValue field={fieldAt(profile, "brand")} locale={locale} t={t} />
+              </Row>
+              <Row label={c.concentration}>
+                <ScalarValue field={fieldAt(profile, "concentration")} locale={locale} t={t} />
+              </Row>
+              <Row label={c.releaseYear}>
+                <ScalarValue field={fieldAt(profile, "release_year")} locale={locale} t={t} />
+              </Row>
             </dl>
-            <p lang={description ? textLang(description, locale) : undefined} className="mt-6 max-w-[48ch]">
-              {description ?? (
-                <span className="text-text-secondary italic" data-field="unknown">
-                  {t.detail.descriptionUnknown}
-                </span>
-              )}
-            </p>
             <Link href={localize(locale, "/notes")} prefetch={false} data-focus-key="all-notes" className="link-action type-control mt-4">
               {t.detail.allNotes}
             </Link>
@@ -207,7 +196,7 @@ export function DetailView({ locale, slug }: { locale: Locale; slug: string }) {
             <p className="text-meta text-text-secondary">{t.detail.layersNote}</p>
           </div>
           <div className="rule-section mt-6">
-            {LAYERS.map(([key, numeral]) => (
+            {LAYERS.map(([path, key, numeral]) => (
               <div
                 key={key}
                 data-layer={key}
@@ -219,62 +208,34 @@ export function DetailView({ locale, slug }: { locale: Locale; slug: string }) {
                   </span>
                   {t.layers[key]}
                 </h3>
-                <NoteList field={perfume[key]} empty={t.detail.emptyLayer} locale={locale} t={t} />
+                <NoteLayer field={fieldAt(profile, path)} locale={locale} t={t} linked={linked} />
               </div>
             ))}
           </div>
         </section>
 
-        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-12 w768:mt-16 w768:grid-cols-2 w1024:mt-20">
-          <div data-layer="generalNotes">
-            <h2 className="type-entry">{t.layers.generalNotes}</h2>
-            <p className="text-meta text-text-secondary mt-1">{t.detail.generalNotesNote}</p>
-            <div className="rule-section mt-4 pt-2">
-              <NoteList field={perfume.generalNotes} empty={t.detail.emptyList} locale={locale} t={t} />
-            </div>
+        <section data-layer="general" aria-labelledby="general-heading" className="mt-12 w768:mt-16">
+          <h2 id="general-heading" className="type-entry">
+            {t.layers.generalNotes}
+          </h2>
+          <p className="text-meta text-text-secondary mt-1">{c.generalNote}</p>
+          <div className="mt-2">
+            <NoteLayer field={fieldAt(profile, "notes.general")} locale={locale} t={t} linked={linked} />
           </div>
-          <div data-layer="accords">
-            <h2 className="type-entry">{t.detail.accords}</h2>
-            <p className="text-meta text-text-secondary mt-1">{t.detail.accordsNote}</p>
-            <div className="rule-section mt-4 pt-2">
-              {accords.state === "unknown" ? (
-                <p className="text-text-secondary flex min-h-11 items-center italic" data-field="unknown">
-                  {t.detail.notSupplied}
-                </p>
-              ) : accords.value.length === 0 ? (
-                <p className="flex min-h-11 items-center" data-field="empty">
-                  {t.detail.emptyList}
-                </p>
-              ) : (
-                <ul data-field="known" lang={latin}>
-                  {accords.value.map((id) => (
-                    <li key={id} className="flex min-h-11 items-center">
-                      {fixtureSet.accords.find((a) => a.id === id)?.label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-        </div>
+        </section>
+
+        {extras && <ExtrasBlock profileId={profile.profile_id} locale={locale} />}
 
         <details className="disclosure group border-divider mt-12 border-y w768:mt-16">
           <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 font-medium">
-            {t.detail.record}
+            {c.about}
             <Plus aria-hidden="true" size={20} strokeWidth={1.5} className="group-open:hidden" />
             <Minus aria-hidden="true" size={20} strokeWidth={1.5} className="hidden group-open:block" />
           </summary>
           <dl className="bg-gold-50 text-meta mb-6 grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-x-6 gap-y-2 p-4 w768:grid-cols-[minmax(0,1fr)_minmax(0,5fr)] [&_dd]:min-w-0 [&_dd]:break-words [&_dt]:text-text-secondary">
+            <ProvenanceRows provenance={profile.fields.find((f) => f.provenance)?.provenance ?? null} t={t} />
             <dt>{t.detail.recordId}</dt>
-            <dd lang="en">{perfume.id}</dd>
-            <dt>{t.detail.recordKind}</dt>
-            <dd>{t.detail.recordKindValue}</dd>
-            <dt>{t.detail.recordVersion}</dt>
-            <dd>{perfume.provenance.fixtureVersion}</dd>
-            <dt>{t.detail.recordFor}</dt>
-            <dd lang="en">{perfume.provenance.authoredFor}</dd>
-            <dt>{t.detail.recordRights}</dt>
-            <dd>{t.detail.recordRightsValue}</dd>
+            <dd lang="en">{profile.profile_id}</dd>
           </dl>
         </details>
 

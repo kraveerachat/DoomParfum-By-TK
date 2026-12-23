@@ -1,3 +1,4 @@
+import { noteRefOf, recordRefOf } from "../mock/refs.ts";
 import type { ArticleFixture, Field, FixtureSet, OverlayText, ThaiOverlay } from "./types.ts";
 
 export type ViewLocale = "en" | "th";
@@ -5,29 +6,29 @@ export type ViewLocale = "en" | "th";
 export type LabelRef = { readonly id: string; readonly label: string };
 export type Entry = {
   readonly id: string;
+  /** The record's reference in the catalogue (DPT-PLAN-014 C12-01). */
+  readonly ref: string;
   readonly slug: string;
   readonly name: string;
   readonly house: string;
   readonly description: string | null;
   readonly family: LabelRef | null;
-  /** Explicit memberships only: top, heart, base and generalNotes lists that are known. */
-  readonly noteIds: readonly string[];
   readonly visual: string | null;
-  /** Further searchable text (DPT-PLAN-013 4.5): the other language's representation. */
-  readonly extra: readonly string[];
-  /** On English pages, Thai text joins the search only for a query that contains Thai. */
-  readonly extraNeedsThai: boolean;
 };
 export type Place = "top" | "heart" | "base" | "generalNotes";
-export type Membership = { readonly slug: string; readonly name: string; readonly places: readonly Place[] };
+export type Membership = { readonly ref: string; readonly slug: string; readonly name: string; readonly places: readonly Place[] };
 export type NoteView = {
   readonly id: string;
+  /** The value of the catalogue's note filter for this note. */
+  readonly ref: string;
   readonly label: string;
   readonly descriptor: string;
   readonly family: LabelRef | null;
   /** null means the relationship was not supplied; it is never shown as zero. */
   readonly membership: readonly Membership[] | null;
+  /** Further searchable text (DPT-PLAN-013 4.5): the other language's representation. */
   readonly extra: readonly string[];
+  /** On English pages, Thai text joins the search only for a query that contains Thai. */
   readonly extraNeedsThai: boolean;
 };
 export type ArticleView = Pick<ArticleFixture, "id" | "anchor"> & {
@@ -64,26 +65,25 @@ export function buildCatalogue(set: FixtureSet, locale: ViewLocale = "en", overl
     const text = p.description.state === "known" ? pick(p.description.value, overlay?.perfumes[p.id]?.description, locale) : null;
     return {
       id: p.id,
+      ref: recordRefOf(p.id),
       slug: p.slug,
       name: p.name,
       house: p.houseLabel,
       description: text?.shown ?? null,
       family: lookup(p.family),
-      noteIds: [...new Set(PLACES.flatMap((key) => values(p[key])))],
       visual: p.visual.state === "known" ? p.visual.value : null,
-      extra: text?.extra ?? [],
-      extraNeedsThai: locale === "en",
     };
   });
 
   const notes = set.notes.map((note): NoteView => {
     const membership = set.perfumes.flatMap((p): Membership[] => {
       const places = PLACES.filter((key) => values(p[key]).includes(note.id));
-      return places.length ? [{ slug: p.slug, name: p.name, places }] : [];
+      return places.length ? [{ ref: recordRefOf(p.id), slug: p.slug, name: p.name, places }] : [];
     });
     const text = pick(note.descriptor, overlay?.notes[note.id]?.descriptor, locale);
     return {
       id: note.id,
+      ref: noteRefOf(note.id),
       label: note.label,
       descriptor: text.shown,
       family: lookup(note.family),

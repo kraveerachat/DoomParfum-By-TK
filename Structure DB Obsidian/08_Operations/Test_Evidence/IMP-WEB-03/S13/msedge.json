@@ -1,0 +1,378 @@
+{
+ "task": "IMP-WEB-03 S13",
+ "at": "2026-12-23T07:24:29.645Z",
+ "channel": "msedge",
+ "version": "159.0.4402.72",
+ "passed": 40,
+ "total": 40,
+ "results": [
+  {
+   "name": "A04 handle used with other filters or language address, en",
+   "js": false,
+   "width": 1280,
+   "ok": true
+  },
+  {
+   "name": "A04 handle used with other filters or language address, en",
+   "js": true,
+   "width": 1280,
+   "ok": true
+  },
+  {
+   "name": "A04 handle used with other filters or language address, th",
+   "js": false,
+   "width": 1280,
+   "ok": true
+  },
+  {
+   "name": "A04 handle used with other filters or language address, th",
+   "js": true,
+   "width": 1280,
+   "ok": true
+  },
+  {
+   "name": "A08 invalid filter explained, en",
+   "js": false,
+   "width": 375,
+   "ok": true
+  },
+  {
+   "name": "A08 invalid filter explained, en",
+   "js": true,
+   "width": 375,
+   "ok": true
+  },
+  {
+   "name": "A08 invalid filter explained, th",
+   "js": false,
+   "width": 375,
+   "ok": true
+  },
+  {
+   "name": "A08 invalid filter explained, th",
+   "js": true,
+   "width": 375,
+   "ok": true
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, footer",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, footer",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, footer",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, footer",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, header",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, header",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, header",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, en to th, header",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/th/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, footer",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, footer",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, footer",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, footer",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, header",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, header",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, header",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 page 2 with filter and sort, th to en, header",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "/explore?family=mock-family-ember&sort=name_desc",
+    "entries": 10
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, footer",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, footer",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, footer",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, footer",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, header",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, header",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, header",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, en to th and back, header",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, footer",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, footer",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, footer",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, footer",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, header",
+   "js": false,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, header",
+   "js": false,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, header",
+   "js": true,
+   "width": 1280,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  },
+  {
+   "name": "A11 search text, two filters and sort, th to en and back, header",
+   "js": true,
+   "width": 375,
+   "ok": true,
+   "detail": {
+    "url": "note=00000003-0000-4000-8000-000000000008&family=mock-family-deep&sort=name_desc",
+    "entries": 2
+   }
+  }
+ ]
+}

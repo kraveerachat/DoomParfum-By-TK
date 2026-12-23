@@ -2,8 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import type { Entry } from "@/fixtures/view-model";
-import type { FilterIds } from "./language-links";
+import type { AddressKeys } from "./language-links";
 import { navigation } from "./navigation-memory";
 import { MenuDialog } from "./menu-dialog";
 import { ProfileDialog } from "./profile-dialog";
@@ -40,7 +39,7 @@ function fadeOutCopy() {
 }
 const dropCopies = () => document.querySelectorAll("[data-panel-copy]").forEach((el) => el.remove());
 
-export function OverlayProvider({ entries, filterIds, children }: { entries: readonly Entry[]; filterIds: FilterIds; children: ReactNode }) {
+export function OverlayProvider({ addressKeys, children }: { addressKeys: AddressKeys; children: ReactNode }) {
   const [active, setActive] = useState<OverlayName | null>(null);
   const trigger = useRef<HTMLElement | null>(null);
   const restoreFocus = useRef(true);
@@ -106,8 +105,8 @@ export function OverlayProvider({ entries, filterIds, children }: { entries: rea
         {children}
       </div>
       <div className="scrim" aria-hidden="true" />
-      <MenuDialog {...dialog("menu")} filterIds={filterIds} />
-      <SearchDialog {...dialog("search")} entries={entries} />
+      <MenuDialog {...dialog("menu")} addressKeys={addressKeys} />
+      <SearchDialog {...dialog("search")} />
       <ProfileDialog {...dialog("profile")} />
     </Context>
   );
