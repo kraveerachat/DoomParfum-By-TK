@@ -17,9 +17,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 |---|---|
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
-| Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `540d0499e17b41a450bb8adbd681530f603c2f3a` taken in |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `503f0b0`; S3 LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: waits for the Owner's answers W-1 to W-3 |
+| Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
+| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `503f0b0`; S3 and S4 LOCAL_ONLY |
+| State | ACCEPTANCE PENDING: W-1 to W-3 answered with yes; review, the change of both files, receipt and the Owner's merge are open |
 
 ## Goal
 
@@ -27,7 +27,7 @@ Write down how one Owner instruction for several tasks is carried out, so that n
 
 **In scope:** one proposal with exact text. **Out of scope:** any change of `AGENTS.md` or `DEVELOPMENT_WORKFLOW.md` before the Owner agrees; gates; credentials; code.
 
-**Accepted when:** the Owner has answered W-1 to W-3; the agreed text is added in its own commit; the one receipt is written; the Owner merges.
+**Accepted when:** the Owner has answered W-1 to W-3 (done 2026-12-23); the text is reviewed; the agreed text is added in its own commit; the one receipt is written; the Owner merges.
 
 ## Session register
 
@@ -63,6 +63,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `503f0b05891be8ca0805988f4a21e3
 - **Not run:** independent review.
 - **Next action:** the Owner answers W-1 to W-3.
 
+### Session S4: the Owner's answers, r4, closeout package
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `49bf928d6f13fd82fb39b47a8e8142dc718fd653`.
+
+- **Work:** `main` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81`; [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]] r4 at `b99a976650297226165ad409162465ceb49ea17e`, SHA-256 `7e50c5f700767673c20e68f8180fc8bfb4f1d9bbeea717e4296e6baa4784c2f1`. Report: [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]].
+- **Decisions (Human Owner):** W-1 yes, W-2 yes, W-3 yes. The rules stay a proposal until review and merge.
+- **Found and corrected:** workflow §4.5 and two rows in `AGENTS.md` §9 did not fit the agreed text.
+- **Checks:** the change applies cleanly to both files, tested on copies; documentation validator 30/29 messages, all about older text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent review.
+- **Next action:** publication of r4 if the Owner allows it; review.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -73,3 +84,5 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `503f0b05891be8ca0805988f4a21e3
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S2_Summary]] | S2 | `3a7f002da71cd51aa17a30f671c344852282665891fe4b2d56236114e821c016` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Report]] | S3 | `eb03a19997aeb544e45cf196c6573e37f197053b745150a8f92c460a4b735032` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Summary]] | S3 | `d0d04f2d201bb032ffb9d4899ff8bd061098ef4c863e9227cb76131eeba54840` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]] | S4 | `4455b582410bdb360eab6e2aa5e3ed11947af3dc364c62ca3ef8348b35c450dd` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Summary]] | S4 | `8733e6f440ff9767ad5be1c5271511cabac2e2f62df53f305fb07b89909ab5cc` | PUBLIC_SAFE |
