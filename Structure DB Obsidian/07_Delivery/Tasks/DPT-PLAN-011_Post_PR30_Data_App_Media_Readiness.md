@@ -1319,3 +1319,31 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | File | Session | SHA-256 | Class |
 |---|---|---|---|
 | [[2026-12-23_DPT-PLAN-011_LR08_r3_Planning_Review_Handoff]] | LR08-S4 | `de87324c801523bbe4e07a4d48d4e8db85fe20faed92db75600e5ed41d05ef6c` | PUBLIC_SAFE |
+
+## Session 2026-12-23 (LR-08 S5): bounded external review, revision 4
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `f6ca6455481c4bcf6dbe4a70ebcf82825333c66a`. This entry is the full record; there is no separate report.
+
+- **Publication event:** #51 moved from `fe4c757` to `f6ca645` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for LR-08 S4. S5 is LOCAL_ONLY.
+- **Authority and scope:** the Owner's instruction of 2026-12-23 (review remediation and acceptance closeout), part C. Documents only.
+- **Review received:** ChatGPT, 2026-12-23, through the Owner. Result for r3: **READY WITH CHANGES**, ordinary planning. Recorded in [[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]], with the unchanged original beside it. By its own statement it is not a fresh, isolated session, not a security review and not G-IND; no measurement was repeated.
+- **Work:** revision 4 at `071e1cb4d8e8de7d09f3e19a65e57d8fe1dc97c2`.
+
+| Finding | Disposition | State |
+|---|---|---|
+| LR08-01 | Every affected clause of r8 has its new text in section 5.1, including §9, §10B, SP-01, SP-03, SP-08, the blocker rule, APP03-T10 and §16 | Addressed in proposed text; check by the reviewer OPEN |
+| LR08-02 | AC-404-5 and AC-404-7 | The same |
+| LR08-03 | Comparison and evidence sections corrected; AC-404-4 tests the open point | The same |
+| Reserved questions 3 and 4 | Moved to section 5.2 as H-1 and H-2, not in force with a merge | OPEN, specialized review, not commissioned |
+
+- **Consequence:** with the measured answers, LR-06 (a), LR-06 (c) and SP-03 cannot pass under §10A while H-1 is open. The live 404 stays BLOCKED also after a merge.
+- **Tests:** none; nothing new was measured. **Tools:** Python, Git.
+- **Checks on the records:** validator 38 messages, all on text that `main` already has, and 37 in the second mode, one of them expected; none new; 0 secret candidates; privacy scan 0 hits. Not a clean result. `git diff --check` reports one line with a trailing space inside the stored review; it is part of the original bytes and stays.
+- **Decisions:** none. Option R stays the proposed direction; L1 is open. r8 is not edited.
+- **Next action:** check of the changes in r4, then L1.
+
+| File | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r4 | LR08-S5 | `d9e995e7c4f1dfcc9a6d8c2ce4829f0d4aabd672766ae6f0b8cc7c9d85cd2315` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]] | LR08-S5 | `b73eed28c188bbb1dc589a2e9fecd1bc71d1b9a2e289e3b842fac6d5ad776848` | PUBLIC_SAFE |
+| `2026-12-23_PR48_PR50_PR51_Bounded_External_Review_Original.txt` | received | `7beaeb35e4c9b1b475d91e419b1a5625e11b8f66e9a09155869d5e2bba7bdc0f` | PUBLIC_SAFE |
