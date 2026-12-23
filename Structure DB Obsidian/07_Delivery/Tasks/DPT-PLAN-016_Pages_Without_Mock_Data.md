@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-016-live-pages-without-data`, from `main` `540d0499e17b41a450bb8adbd681530f603c2f3a`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `ead74dc5bdaaf0903d66b0dc166194fe4ae3fe57` |
-| PR | NOT CREATED. LOCAL_ONLY |
-| State | ACCEPTANCE PENDING: final specification r2 written; Draft PR, planning review, receipt and the Owner's merge are open |
+| PR | Draft [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) at `f006af8`; S3 LOCAL_ONLY |
+| State | ACCEPTANCE PENDING: final specification r2 published; planning review, receipt and the Owner's merge are open |
 | Production mutation allowed | NO |
 
 ## Goal
@@ -54,6 +54,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `0fe6cf160fc475c1d4acf4d56d6542
 - **Next action:** Draft PR if the Owner allows it; planning review; receipt.
 - **Correction to the S2 report, section 4:** the SHA-256 given there for the V1.2 receipt (`e77c5f63…`) belongs to the Windows working copy with other line ends. The file in Git has `ff3c8a21b8b52e0f63a4c149151c49e44528a9fcb7049be9c87345e3707f0d80`, the same on `main`, at the merge of #48 and here. The receipt is unchanged; the report is not edited.
 
+### Session S3: Draft PR #55, reviewer message, entry point
+
+State: CLOSED. 2026-12-23. Class A. Starting SHA `f006af8ddce57adebd4a8612805888641c4f78ea`.
+
+- **Publication event:** Draft [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) at `f006af8ddce57adebd4a8612805888641c4f78ea`, read back by 2026-12-23T10:24:40Z. The authorization has ended.
+- **Work:** [[DPT-PLAN-016_Reviewer_Instruction]], [[DPT-PLAN-016_Implementation_Entry_Point]]. The plan is not edited. Report: [[2026-12-23_DPT-PLAN-016_S3_Report]].
+- **Decisions:** none beyond the publication.
+- **Checks:** documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** all acceptance criteria; independent review.
+- **Next action:** the Owner names a reviewer.
+
 ## Reports
 
 | File | Session | SHA-256 | Class |
@@ -62,6 +73,10 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `0fe6cf160fc475c1d4acf4d56d6542
 | [[2026-12-23_DPT-PLAN-016_S1_Summary]] | S1 | `f4ea5f9666179f168fb76a5f348d84d80734859243fe9abd74910b1237bdd3d9` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-016_S2_Report]] | S2 | `7a56a6ef2aa86207e0f732c0d3616900156e1240ea459a104544bcd675f55f80` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-016_S2_Summary]] | S2 | `0c56cc3a7d807bf4563b6a5b014c990f637e38be5db5239f22033a65a3b857e5` | PUBLIC_SAFE |
+| [[DPT-PLAN-016_Reviewer_Instruction]] | S3 | `e8b0c9032853f90a94dd356d0bfab853d9c9e5fa27b5b86a36aa2162d352d7bc` | PUBLIC_SAFE |
+| [[DPT-PLAN-016_Implementation_Entry_Point]] | S3 | `c8195c4c0febe4b564fc3d72c10eed8e5d42fceae5b405030bfa4b792ae30148` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S3_Report]] | S3 | `64f06b0da444b3802dd64350f070b6a7fdc18e459688298c49ebad1cc35f1dae` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-016_S3_Summary]] | S3 | `f1807a93049a57ac863bdc662df71a952f08aad12142fa843f144840a9ee4065` | PUBLIC_SAFE |
 
 ## Receipt
 
