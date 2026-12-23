@@ -885,3 +885,13 @@ Newer local commits on the three branches hold records and messages only. IMP-WE
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `03ebac3` | S20, S21 | Fresh review of r3 |
 
 **Next building task:** IMP-WEB-05 (proposed ID), only after the merge of #55. It does not wait for #54 or #50. After each merge the other branches take in `main` again. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: r3 and r5 published
+
+| Order | PR | Published head | Before the merge |
+|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016, Draft | `e52eb53`, r3 | Second check; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `454264b`, r5 | Second check; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `c9b8045` | Fresh review of policy r3 |
+
+Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #44 and #8 are unchanged.

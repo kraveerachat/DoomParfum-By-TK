@@ -1266,3 +1266,7 @@ Records the publication of #50, #54 and #55 and lists four open reviews. Policy 
 ## 2026-12-23 — DPT-PLAN-015 S21: one matrix for U01 to U13
 
 Replaces the unit table in the status page by one dependency matrix; records two answered reviews. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S21_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S22: publication, delta review
+
+Records the publication of #50, #54 and #55; one message for the delta review. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S22_Report]]

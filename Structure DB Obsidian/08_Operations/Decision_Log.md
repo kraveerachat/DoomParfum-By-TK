@@ -834,3 +834,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Sprint rules:** the two wording corrections of r4 are agreed in principle. The rules are not in force before review and merge.
 - **For planning only.** Building, publication and merge are not allowed by this.
 - **Not decided:** publication of the new commits, the second checks, the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: sixth publication, delta review
+
+- **Publication:** one non-forced update of #50, #54 and #55 at exact commits. Used and ended. Successor commits are not covered.
+- **Review:** ChatGPT may continue its earlier non-author planning review of #55 and #54, for the changed parts only, with its continuity and limits stated.
+- **Not decided:** the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.

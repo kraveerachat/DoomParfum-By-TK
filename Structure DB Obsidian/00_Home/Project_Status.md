@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Plan r3 and sprint rules r5 published; second check open
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** Drafts #55 `e52eb53`, #54 `454264b`, #50 `c9b8045`. `main` is still `902cf08`.
+- **Open:** one short second check of plan r3 and rules r5; the message is in [[DPT-PLAN-015_Review_Handoff_Set]]. No finding is closed.
+- **Prepared, not permitted:** building U07-A, and the change of both rule files.
+- **Next:** the reader's answer, receipts, the Owner's merges.
+
 ## 2026-12-23 — Two reviews answered: plan r3 and sprint rules r5
 
 Supersedes "Waiting for reviewers" and "Next" in the entry below. The published heads there are still right.

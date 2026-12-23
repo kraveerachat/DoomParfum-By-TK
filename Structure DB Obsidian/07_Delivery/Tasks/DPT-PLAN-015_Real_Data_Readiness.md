@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S19 published as Draft #50 (`03ebac3`); S20 and S21 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -94,6 +94,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-23_DPT-PLAN-015_S20_Summary]] | S20 | `4a7c163d5cfa6dad7546e1b25d4837b12ebc651f5955604d289c2434855e2aae` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S21_Report]] | S21 | `1ce9da409159cebee908a5f399504b594486e7902fb49b4af1266d6b083867f2` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S21_Summary]] | S21 | `20135c62dc4db94b096e5d0c7e0bd299318a83eb25eb3b2e14bdde924d27180c` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S22_Report]] | S22 | `e0be3a3e783ca680c7d197254e675194a193d77f695f5ae87c6d71b78f7eb23f` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S22_Summary]] | S22 | `03a88b746fb91fa2a4230bb4990f9bc005b313b36cb60f2e20832ea820a98a0e` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -407,3 +409,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `0
 - **Not run:** independent reviews of policy r3, A1, U01, U03; unit, browser and database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S21 is LOCAL_ONLY.
 - **Next action:** publication if the Owner allows it; a fresh reviewer for policy r3 and A1.
+
+### Session S22: publication 6, one message for the delta review
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `c9b8045ecf803aa018b4a6f03c26bb9604d88167`. Full record: [[2026-12-23_DPT-PLAN-015_S22_Report]]; summary: [[2026-12-23_DPT-PLAN-015_S22_Summary]].
+
+- **Publication event:** #50 `c9b8045`, #54 `454264b`, #55 `e52eb53`, all Drafts, read back at 2026-12-23T13:00:15Z. The authorization has ended.
+- **Work:** handoff set and status page. Policy r3, A1, their package and message are not edited.
+- **Decisions:** none beyond the publication.
+- **Checks:** documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; unit, browser and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S22 is LOCAL_ONLY.
+- **Next action:** the Owner sends the message for the delta review.

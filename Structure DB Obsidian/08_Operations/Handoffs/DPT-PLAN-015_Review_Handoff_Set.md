@@ -106,7 +106,79 @@ A review with the public part alone would not count, because G1 to G11 ask about
 
 ## Two more reviews: DPT-PLAN-016 and the rules for sprints
 
-Both belong to their own PRs. The first review is answered; the original stands unchanged on both branches as `2026-12-23_PR54_PR55_Bounded_External_Review_Original.txt`, SHA-256 `dbc5012fe47ab29a26cc1f7c83ca30ffdb16bfbf8e605ca8fc9c706fcc352d57`. **It did not look at policy r3, A1 or U01.** For the second check, each branch has one page with only the changed parts, the answers and the message: `DPT-PLAN-016_r3_Successor_Review_Package` ([#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55)) and `DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package` ([#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54)), local until the next publication.
+Both belong to their own PRs. The first review is answered; the original stands unchanged on both branches as `2026-12-23_PR54_PR55_Bounded_External_Review_Original.txt`, SHA-256 `dbc5012fe47ab29a26cc1f7c83ca30ffdb16bfbf8e605ca8fc9c706fcc352d57`. **It did not look at policy r3, A1 or U01.** For the second check, each branch has one page with only the changed parts, the answers and the message: `DPT-PLAN-016_r3_Successor_Review_Package` ([#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55)) and `DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package` ([#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54)), both published on 2026-12-23.
+
+**Send this one message for both.** ChatGPT may continue its earlier review; it wrote neither text. The answer states this continuity and the limits. **All seven findings stay open until the reader confirms them.**
+
+```text
+You are asked for one targeted delta review of two planning texts of DoomParfum By TK.
+Please check only what changed since your report of 2026-12-23
+(SHA-256 dbc5012fe47ab29a26cc1f7c83ca30ffdb16bfbf8e605ca8fc9c706fcc352d57).
+Not a complete review. Please give two separate results, A and B.
+
+A. PR #55, DPT-PLAN-016 revision 3 (you read revision 2)
+   Changed parts and answers, start here:
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/bfdcbfba69e2a28e0b64058f5d1a1a328f031105/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-PLAN-016_r3_Successor_Review_Package.md
+   Full plan, commit 07b1fa48d6a67d6291bf73bb4b33ee9715829a7d:
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/07b1fa48d6a67d6291bf73bb4b33ee9715829a7d/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md
+   SHA-256 5c797dd24d5fc30c409e96f929e4951a601e46af736230708a886e550273cc75
+
+B. PR #54, DPT-GOV-WORKFLOW-002 revision 5 (you read revision 4)
+   Changed parts and answers, start here:
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/0ce5e9607cf33d61de6085ea61b1b22638705c44/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-GOV-WORKFLOW-002_r5_Successor_Review_Package.md
+   Full proposal, commit a9cbf5f32058b80ac1f288c6049c6ad53d614f28:
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/a9cbf5f32058b80ac1f288c6049c6ad53d614f28/Structure%20DB%20Obsidian/08_Operations/DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal.md
+   SHA-256 585b6660efff40abb79d249234c1b980459f166efbde72d0bb8b95e73831edb4
+   Rules in force today, unchanged:
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/902cf087515a456667e3bec762ba866221c581f5/AGENTS.md
+   https://github.com/kraveerachat/DoomParfum-By-TK/blob/902cf087515a456667e3bec762ba866221c581f5/DEVELOPMENT_WORKFLOW.md
+
+THE SEVEN FINDINGS: the author's answers, none closed yet
+   P16-A01  A notice of its own on every preview page and in no other build
+            (section 5.6; U7A-02, U7A-06)
+   P16-A02  LT-17 left out until paging exists; approved words unchanged
+            (sections 5 and 12)
+   P16-A03  Seven cases without JavaScript, eight lines for a person with a screen
+            reader, meaning of "phone", "first HTTP response"
+            (sections 3.1, 10.1 to 10.3; U7A-01, U7A-11, U7A-14)
+   P16-A04  46 claims; feat/ branch; ports 3000 and 3100; build check in both
+            directions; which texts are compared (sections 4, 8, 11;
+            U7A-02, U7A-05, U7A-13)
+   W4-B01   One record task holds the one report, a full part for each task, exact
+            pointers from the other branches (section 5, 4.8 "Records"; AGENTS.md 8.1)
+   W4-B02   First publication of a new branch as a separate permission
+            (section 4; section 5, 4.8 "Publication")
+   W4-B03   Earlier Owner decisions keep their exact scope; three separate roles
+            (section 2; section 5, 4.8 "Who decides")
+
+ALSO CHANGED, found by the author in A
+   N1  An old search address no longer shows a text about result pages (section 5.1)
+   N2  Two mock sentences written directly in the page for a completely failed
+       website are now covered (sections 5.2 and 8)
+   N3  Language links keep a jump target only with JavaScript (section 5.4)
+   Left as it is: the text for a refused search mentions "the options you chose",
+   although the preview has no options. Please say if you object.
+
+QUESTIONS
+   For each of the seven findings: CLOSED or NOT CLOSED, with the reason.
+   For N1 to N3: agree or not.
+   A: does a changed part touch the closed live build, a protection rule or one of the
+      44 approved texts?
+   B: do both rule files say the same, and does a rule about private files,
+      credentials, receipts or one PR for each task become weaker?
+   New findings only about changed parts: number, blocks / should change / note,
+   section, wording.
+
+RESULT for A and for B: READY | READY WITH CHANGES | NOT READY
+
+PLEASE STATE
+   Your model and version; that this continues an earlier project conversation, if so;
+   earlier planning advice; that you wrote neither text; what you read and at which
+   commit; what you could not check. No code, browser, screen reader, build or test is
+   part of this review. It is not a security review and not G-IND. It approves no
+   building, publication or merge. Identity policy r3, amendment A1 and U01 are not
+   part of it.
+```
 
 ## 6. After the answers
 

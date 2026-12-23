@@ -66,7 +66,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 | **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, then code | Right to store, field by field | U01, U02, U03 |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
 | **U06** read service | NOT STARTED; the design exists | Little | Plan, then code | Merge only | U05 |
-| **U07-A** pages without data, local preview | Plan r3 answers the review; building NOT PERMITTED | **Building as IMP-WEB-05, once #55 is merged** | Second check of the changed parts; later a functional review and a person with a screen reader | Publication and merge of #55; later the look at the pages | Only #55 |
+| **U07-A** pages without data, local preview | Plan r3 answers the review; building NOT PERMITTED | **Building as IMP-WEB-05, once #55 is merged** | Second check of the changed parts; later a functional review and a person with a screen reader | Merge of #55; later the look at the pages | Only #55 |
 | **U07-B** live pages | BLOCKED; V1.2 merged, 44 texts approved, L1 = R as a plan | Nothing before U06 | Specialized review of H-1 and H-2; then code | Right to show; UP-G1 | U03, U06, H-1, H-2, UP-G1 |
 | **U08** taking in one image | NOT STARTED | Rights research for one file | Plan, then code | Permission for each image | U02, U03, U04; an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | Storage options; screen-reader text in two languages | Plan, then code | Right to show the image | U06, U07, U08 |
@@ -149,7 +149,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55 | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5 | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -167,7 +167,6 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **PUB-6** | Publish the new local commits of #50, #54 and #55? | Yes; without this nobody can check them | Publication packet of 2026-12-23, r9 |
 | **R-16** | Who checks the changed parts of plan r3, and then: merge #55? | The reader of r2 (ChatGPT) may continue | [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
 | **R-54** | Who checks the changed parts of the rules r5; then: put them into both files, and merge #54? | The reader of r4 (ChatGPT) may continue | [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54), section 10 of the proposal |
 | **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
