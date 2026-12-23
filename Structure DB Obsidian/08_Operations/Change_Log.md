@@ -1154,3 +1154,7 @@ Records Draft #48 at `2facfd2`. The functional-review handoff names the current 
 ## 2026-12-23 — IMP-WEB-03 S10: `main` integrated, external review package
 
 Takes in `main` `12f829a` with the repaired validator. First complete documentation check of this branch: 44 of 44 screenshots, no new message. Adds one review package for a reviewer without local access. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S11: external review recorded
+
+Stores the bounded external review (ACCEPT WITH FINDINGS, reading only) and prepares two Owner decisions: ACC48 for the acceptance and WEB-01 for the spoken order of the list cards. The website is unchanged and not accepted. [[IMP-WEB-03_Mock_Catalogue_V1_2]]

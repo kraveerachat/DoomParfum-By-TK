@@ -15,13 +15,13 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** S10 complete 2026-12-23. Candidate `1f54af8` unchanged; #48 published at `b43d8be`, Draft. **ACCEPTANCE PENDING: independent functional review, not commissioned.** The reviewer starts with [[2026-12-23_IMP-WEB-03_External_Functional_Review_Package]].
+- **State:** S11 complete 2026-12-23. Candidate `1f54af8` unchanged; #48 published at `1a33491`, Draft. Bounded external review: ACCEPT WITH FINDINGS, reading only. **ACCEPTANCE PENDING on the Owner decisions ACC48 and WEB-01:** [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]].
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
 - Branch `feat/imp-web-03-mock-catalogue-v1-2`, worktree `.local/worktrees/imp-web-03-mock-catalogue-v1-2`.
 - Starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1` (PR #47 merge, equal to remote `main`). Starting `web/` tree `be5cea2608eb9e23fba8318d3fc2ea94498dfa6c` (the accepted V1.1).
 - Approved plan: [[DPT-PLAN-014_Mock_Catalogue_V1_2_Plan]] (PR #47 MERGED 2026-12-22; planning checkpoint `56e17cb8cced2d1170215a835946201c5e8e3a14`, specification `7e6fa9b425f187a3469dc0d3739ce238f7d086f2`; both verified as ancestors of `main`).
-- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `b43d8bef8e765200599fa72bda2483d755f42cef`. Later commits are LOCAL_ONLY.
+- Implementation PR: Draft [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), head `1a33491974f0821e9656aa677b57fcd287aeaa59`. Later commits are LOCAL_ONLY.
 - Production mutation allowed: NO.
 
 ## Goal / Why
@@ -84,6 +84,7 @@ CP0 to CP5 done. CP6 done except independent review. The unit and complete brows
 | S8 | Publication event; review checklist | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | [[2026-12-22_IMP-WEB-03_S8_Report]] |
 | S9 | `main` integrated; review handoff updated | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | Session S9 below |
 | S10 | `main` with the repaired validator integrated; first complete check; external review package | CLOSED | COMPLETE (independent review open) | code still `1f54af8`; records on top | Session S10 below |
+| S11 | External review recorded; acceptance decision prepared | CLOSED | COMPLETE (ACC48 and WEB-01 open) | code still `1f54af8`; records on top | Session S11 below |
 
 ### Session S1: build, verify and demonstrate V1.2
 
@@ -127,11 +128,13 @@ State: CLOSED. Agent: Claude Code (author). Started and ended 2026-12-22. Intake
 | [[2026-12-22_IMP-WEB-03_Functional_Review_Checklist]], updated | S9 | `612219febd98321f372ae97d9b80d817b501d1c8da582bf458e7f6189cf3cea4` | PUBLIC_SAFE |
 | [[2026-12-23_IMP-WEB-03_External_Functional_Review_Package]] | S10 | `f25a1667cce131c17675f3e8b1d161405ab28fb85574e2bd73a54e11cb8d7da7` | PUBLIC_SAFE |
 | [[2026-12-22_IMP-WEB-03_Functional_Review_Handoff]], updated | S10 | `a03be6b00d6a1245362d7380f317532780af638ddb5b83a659f5c07416d031c5` | PUBLIC_SAFE |
+| [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]] | S11 | `69454e1d1c6e36e3200f7b334daf19b7852200b8fa5472578dc67583641675f4` | PUBLIC_SAFE |
+| `2026-12-23_PR48_PR50_PR51_Bounded_External_Review_Original.txt` | received | `7beaeb35e4c9b1b475d91e419b1a5625e11b8f66e9a09155869d5e2bba7bdc0f` | PUBLIC_SAFE |
 | [[IMP-WEB-03_Local_Demo_Guide]] | S1 | living guide, no fixed hash | PUBLIC_SAFE |
 
 ## Latest Git Checkpoint / SHA
 
-Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `b43d8bef8e765200599fa72bda2483d755f42cef`. The merge of `main` `12f829a` and the S10 records are LOCAL_ONLY.
+Code `1f54af83276ca871594c402473c6a69fa2ff3080`. Published in #48 at head `1a33491974f0821e9656aa677b57fcd287aeaa59`. The S11 records are LOCAL_ONLY.
 
 ## Publication event (2026-12-22, S2)
 
@@ -241,3 +244,18 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `b43d8bef8e
 - **Not run:** unit and browser suites (code unchanged), screen reader, independent review. **Tools:** Git, Python, Docker, curl.
 - **Security and privacy:** no change. Specialized security verification stays deferred.
 - **Next action:** the Owner names the functional reviewer.
+
+### Session S11: external review recorded, acceptance decision prepared
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `1a33491974f0821e9656aa677b57fcd287aeaa59`. This entry is the full record; there is no separate report.
+
+- **Publication event:** #48 moved from `b43d8be` to `1a33491` by one Owner authorization, now ended. This supersedes "LOCAL_ONLY" for S10.
+- **Plan and scope:** the Owner's instruction of 2026-12-23 (review remediation and acceptance closeout), part B. Records only; `web/` is unchanged.
+- **Review received:** ChatGPT, 2026-12-23, through the Owner: **ACCEPT WITH FINDINGS**, level 1, reading of 18 source files and 4 screenshots at `1f54af8`. No test, browser or build was run by the reviewer; 11 criteria NOT CONFIRMED, 6 NOT CHECKED. Not a security review and not a fresh, isolated session ([[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]).
+- **Compared with DPT-PLAN-014:** the plan asks for an independent review of the exact code and sets no depth. The workflow also asks that the review looks at the meaning of the tests; this has not happened. Five files for paging, search form and page memory are not in the reviewer's list.
+- **WEB-01, LOW:** confirmed by the author in `catalogue-entry.tsx` and `image-placeholder.tsx`. Recommendation: defer to U07. Open Owner decision.
+- **ACC48:** open Owner decision. Recommendation: one short second reading first; the message is ready.
+- **Checks on the records:** validator 33 messages, all on text that `main` already has, and 32 in the second mode, one of them expected; none new; 0 secret candidates; privacy scan 0 hits. Not a clean result. `git diff --check` reports one line with a trailing space inside the stored review; it is part of the original bytes and stays.
+- **Not run:** unit and browser suites (code unchanged), screen reader. **Tools:** Git, Python.
+- **Security and privacy:** no change. Specialized security verification stays deferred.
+- **Next action:** the Owner answers ACC48 and WEB-01. No receipt before that.
