@@ -1162,3 +1162,7 @@ Stores the bounded external review (ACCEPT WITH FINDINGS, reading only) and prep
 ## 2026-12-23 — IMP-WEB-03 S12: ACC48 and WEB-01 answered
 
 The Owner chose a focused second reading before acceptance and deferred WEB-01 to U07. Records only; the website is unchanged. [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]]
+
+## 2026-12-23 — IMP-WEB-03 S13: second reading, focused check, receipt
+
+The second reading gave ACCEPT WITH FINDINGS. Its finding on the language switch without JavaScript is answered by a focused check. The one receipt covers the mock only; no approval for live or shared use. The website is unchanged. [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]
