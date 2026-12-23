@@ -1471,6 +1471,66 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | IMP-OPS-01 / S3 | Claude Code (author) | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft at `71d73db` | Receipt (new); task note, Project_Status, Backlog, Decision_Log, Change_Log, Agent_Run_Log | Validator on the records; merge of #48, #50 and #51 rehearsed again; code tests not repeated | `agent_verified_human_review_pending`; LOCAL_ONLY | The commit that contains this entry |
 
+## 2026-12-22 — IMP-WEB-03 S1 (Mock Catalogue V1.2)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S1 | Claude Code | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) MERGED | NOT CREATED | `web/`; task note, report, summary, Owner batch, demo guide (new); Backlog, Change_Log, Agent_Run_Log (append) | 214 unit; Chrome 329/329; Edge 328/329 (one timeout, 15/15 on repeat); image scan clean | ACCEPTANCE PENDING (local) | code `fe046df` |
+
+## 2026-12-22 — IMP-WEB-03 S3 (Owner corrections)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S3 | Claude Code | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft (head `e0e5c51`) | `web/` texts and tests; Owner decisions, report, summary (new); task note, demo guide; logs (append) | 215 unit; Edge 330/330; Chrome 330/330; image scan clean | ACCEPTANCE PENDING (local) | code `9864eb6` |
+
+## 2026-12-22 — IMP-WEB-03 S4 (final Owner wording)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S4 | Claude Code | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft (head `e0e5c51`) | `web/` texts and tests; localization approval, report, summary (new); task note; logs (append) | 215 unit; Edge 330/330; Chrome 330/330 | ACCEPTANCE PENDING (local) | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S5 (integration and review preparation)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S5 | Claude Code | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft (head `e0e5c51`) | review handoff, report, summary (new); task note; Backlog, Change_Log, Agent_Run_Log (append) | `web/` tree identical; demo walk EN/TH; Edge 115/115; S4 suites reused | ACCEPTANCE PENDING (local) | integration `da7df33`; records commit on top |
+
+## 2026-12-22 — IMP-WEB-03 S6 (review package, publication hold)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S6 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft, on hold at `e0e5c51` | records only | 330/330 Chrome, 330/330 Edge, 215 unit, on the unchanged candidate | Package ready; independent review open; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S7 (publication event, review handoff)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S7 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `c68b5b9` | records and screenshots only | 44 of 44 pages: status, language, axe, no sideways scrolling | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S8 (publication event, review checklist)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S8 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `96d0200` | records only | 215 unit; checklist expectations tried in Chrome | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-22 — IMP-WEB-03 S9 (`main` integrated, review handoff updated)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | IMP-WEB-03 / S9 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `2facfd2` | Merge of `101df04`; records only | Accessibility data of the list read in Chrome, EN and TH | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-23 — IMP-WEB-03 S10 (`main` integrated, external review package)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-WEB-03 / S10 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `b43d8be` | Merge of `12f829a`; records only | Validator complete: 33 / 32 messages, none new, 44 of 44 screenshots; demo probe 13 of 13 | Ready to commission the review; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-23 — IMP-WEB-03 S11 (external review recorded, acceptance decision prepared)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-WEB-03 / S11 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `1a33491` | Records only | External review compared with DPT-PLAN-014; nothing run | ACC48 and WEB-01 open; LOCAL_ONLY | code `1f54af8` |
+
+## 2026-12-23 — IMP-WEB-03 S12 (Owner decisions)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-WEB-03 / S12 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `a5a950f` | Decision note, task note, logs | `web/` tree unchanged; validator 33 / 32, none new | Second reading open; no receipt; LOCAL_ONLY | this commit |
+
+## 2026-12-23 — IMP-WEB-03 S13 (second reading and receipt)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | IMP-WEB-03 / S13 | Claude Code (author) | #47 MERGED | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft at `3f1c704` | Evidence, review record, receipt, task note, logs | Focused check 40/40 in Chrome and Edge; clean build 215/215; validator 33 / 32, none new | Mock conditions met; Owner merge open; LOCAL_ONLY | `f044691` and this commit |
+
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1 (proposal)
 
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |

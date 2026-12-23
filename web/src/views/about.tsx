@@ -4,6 +4,7 @@ import { SyntheticNotice } from "@/components/mock-label";
 import type { Locale } from "@/i18n/locale";
 import { MESSAGES } from "@/i18n/messages";
 import { articlesFor } from "@/server/catalogue";
+import { UI_MODE } from "@/server/mode";
 
 export const aboutMetadata = (locale: Locale): Metadata => ({ title: MESSAGES[locale].titles.about });
 
@@ -13,6 +14,8 @@ const brief = `${rule} w1024:mt-16`;
 const major = `${rule} w768:mt-16 w1024:mt-24`;
 
 export function AboutView({ locale }: { locale: Locale }) {
+  // The shell already shows the unavailable view; nothing of the mock may reach the response either.
+  if (UI_MODE !== "mock") return null;
   const t = MESSAGES[locale].about;
   const articles = articlesFor(locale);
   const anchors = [
@@ -50,7 +53,7 @@ export function AboutView({ locale }: { locale: Locale }) {
                 {t.demonstrates}
               </h2>
               <ul className="mt-5 max-w-[62ch] [&>li]:border-divider [&>li]:border-b [&>li]:py-3 [&>li:last-child]:border-b-0 [&>li:last-child]:pb-0">
-                <li>{t.demo1}</li>
+                <li>{MESSAGES[locale].catalogue.aboutDemo}</li>
                 <li>{t.demo2}</li>
                 <li>{t.demo3}</li>
                 <li>{t.demo4}</li>

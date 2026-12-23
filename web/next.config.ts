@@ -4,7 +4,12 @@ import type { NextConfig } from "next";
 // file opts in to bounded polling; preview builds never set this variable.
 const poll = Number(process.env.WEB_DEV_POLL_MS ?? 0);
 
+// One server-only mode, fixed at build time (DPT-PLAN-014 5.5). `live` is not implemented and fails closed.
+const mode = process.env.DPT_UI_MODE ?? "mock";
+if (mode !== "mock" && mode !== "live") throw new Error("DPT_UI_MODE must be mock or live");
+
 const config: NextConfig = {
+  env: { DPT_UI_MODE: mode },
   output: "standalone",
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },

@@ -1,4 +1,4 @@
-import { expect, ORIGIN, ready, ROUTES, test } from "./helpers";
+import { entryNames, noteRef, record, search, send, expect, ORIGIN, ready, ROUTES, test } from "./helpers";
 
 test.describe("A01 routes and navigation", () => {
   for (const { path, title } of ROUTES) {
@@ -13,7 +13,7 @@ test.describe("A01 routes and navigation", () => {
     });
   }
 
-  for (const path of ["/perfume/nope", "/perfume/Paper-Study-A", "/perfume/paper-study-a/x", "/login", "/journal"]) {
+  for (const path of ["/perfume/nope", "/perfume/Paper-Study-A", "/perfume/00000001-0000-4000-8000-000000000001/x", "/login", "/journal"]) {
     test(`${path} is a real 404 with the unavailable view`, async ({ request, page, problems }) => {
       const response = await request.get(path);
       expect(response.status()).toBe(404);
@@ -34,9 +34,9 @@ test.describe("A01 routes and navigation", () => {
       await expect(page.getByText("This filter is unavailable")).toBeVisible();
       await expect(page.locator("[data-entry]")).toHaveCount(0);
     }
-    await page.getByRole("button", { name: "Reset filters" }).click();
+    await page.getByRole("link", { name: "Reset filters" }).click();
     await expect(page).toHaveURL(/\/explore$/);
-    await expect(page.locator("[data-entry]")).toHaveCount(12);
+    await expect(page.locator("[data-entry]")).toHaveCount(10);
   });
 
   test("unsupported query keys are removed", async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe("A01 routes and navigation", () => {
 
   test("every internal link resolves and no dead fragment exists", async ({ page, request }) => {
     const seen = new Set<string>();
-    for (const path of [...ROUTES.map((r) => r.path), "/perfume/linen-study-e"]) {
+    for (const path of [...ROUTES.map((r) => r.path), "/perfume/00000001-0000-4000-8000-000000000005"]) {
       await page.goto(path);
       for (const href of await page.locator("a[href]").evaluateAll((els) => els.map((e) => (e as HTMLAnchorElement).href))) {
         seen.add(href);
@@ -72,10 +72,11 @@ test.describe("A01 routes and navigation", () => {
     await ready(page, "/");
     await page.getByRole("link", { name: "Explore mock catalogue" }).click();
     await expect(page).toHaveURL(/\/explore$/);
+    await search(page, "linen study e");
     await page.getByRole("link", { name: "Linen study E" }).click();
-    await expect(page).toHaveURL(/\/perfume\/linen-study-e$/);
+    await expect(page).toHaveURL(/\/perfume\/00000001-0000-4000-8000-000000000005$/);
     await page.locator("[data-layer='heart'] a").first().click();
-    await expect(page).toHaveURL(/\/explore\?note=mock-note-006$/);
+    await expect(page).toHaveURL(/\/explore\?note=00000003-0000-4000-8000-000000000006$/);
     await expect(page.locator("[data-entry]")).toHaveCount(6);
   });
 });
@@ -84,7 +85,7 @@ test.describe("A02 fixture truth", () => {
   test("every entry and every detail is visibly mock", async ({ page }) => {
     await ready(page, "/explore");
     const entries = page.locator("[data-entry]");
-    await expect(entries).toHaveCount(12);
+    await expect(entries).toHaveCount(10);
     for (const entry of await entries.all()) await expect(entry.getByText("Mock", { exact: true })).toBeVisible();
     const slugs = await entries.evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.entry));
     for (const slug of slugs) {
@@ -94,147 +95,129 @@ test.describe("A02 fixture truth", () => {
     }
   });
 
-  test("Paper study A shows known, unknown, empty and unavailable as four different things", async ({ page }) => {
-    await page.goto("/perfume/paper-study-a");
-    await expect(page.locator("[data-layer='top'] [data-field='known']")).toContainText("Ivrel");
-    await expect(page.locator("[data-layer='heart'] [data-field='unknown']")).toHaveText("Not supplied in this mock");
-    await expect(page.locator("[data-layer='base'] [data-field='empty']")).toHaveText("No entries in this mock layer");
-    await expect(page.locator("[data-layer='generalNotes'] [data-field='unknown']")).toBeVisible();
-    await expect(page.locator("[data-visual-fallback]")).toContainText("Visual unavailable in this mock");
+  test("Paper study A shows reported, reported-but-empty and unrecorded lists as different things", async ({ page }) => {
+    // C12-04: the read contract has no closed note list, so V1.1's "empty" is now "incomplete, none recorded".
+    await page.goto(record(1));
+    await expect(page.locator("[data-layer='top'] [data-field='incomplete']")).toContainText("Ivrel");
+    await expect(page.locator("[data-layer='top']")).toContainText("This list may be incomplete");
+    await expect(page.locator("[data-layer='heart'] [data-field='unknown']")).toHaveText("Not recorded");
+    await expect(page.locator("[data-layer='base'] [data-field='incomplete']")).toHaveText("No notes recorded; this list may be incomplete");
+    await expect(page.locator("[data-layer='general'] [data-field='unknown']")).toBeVisible();
+    await expect(page.locator("[data-image-placeholder]")).toContainText("Image not available");
   });
 
-  test("an unknown family and description are stated", async ({ page }) => {
-    await page.goto("/perfume/glass-study-i");
-    await expect(page.locator("dd [data-field='unknown']")).toHaveText("Unknown");
-    await page.goto("/perfume/linen-study-f");
-    await expect(page.getByText("Description not supplied in this mock")).toBeVisible();
+  test("an unrecorded family and an unavailable name are stated", async ({ page }) => {
+    await page.goto(record(9));
+    await expect(page.locator("[data-extras] dd [data-field='unknown']").first()).toHaveText("Not recorded");
+    await page.goto(record(49));
+    await expect(page.locator("h1")).toHaveText("Not available");
+    await expect(page).toHaveTitle(/^Not available/);
   });
 
-  test("a broken visual falls back without losing its title", async ({ page, problems }) => {
-    await page.route("**/studies/glass-h.svg", (r) => r.abort());
-    await ready(page, "/perfume/glass-study-h");
-    await expect(page.locator("[data-visual-fallback]")).toBeVisible();
-    await expect(page.locator("h1")).toHaveText("Glass study H");
-    expect(problems.filter((p) => !/Failed to load resource/.test(p))).toEqual([]);
-    problems.length = 0;
+  test("a record shows no picture at all, only the placeholder (READ-1 image state)", async ({ page }) => {
+    for (const path of ["/explore", record(8)]) {
+      await ready(page, path);
+      await expect(page.locator("main img")).toHaveCount(0);
+      await expect(page.locator("[data-image-placeholder]").first()).toBeVisible();
+    }
   });
 });
 
+// Since V1.2 the search is sent as a form and answered by the server (D-V12-1(a), C12-02, C12-05).
 test.describe("A03 search and filters", () => {
-  test("Explore search and filters give exact ids and counts and keep focus", async ({ page }) => {
+  test("search, filters and order give exact records, and the search never enters an address", async ({ page }) => {
+    const urls: string[] = [];
+    page.on("request", (r) => urls.push(decodeURIComponent(r.url())));
     await ready(page, "/explore");
-    const input = page.getByLabel("Search mock catalogue", { exact: true }).locator("visible=true").last();
-    const box = page.locator("main input");
-    await expect(input).toBeVisible();
-    const slugs = () => page.locator("[data-entry]").evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.entry));
-    const requests: string[] = [];
-    page.on("request", (r) => requests.push(r.url()));
+    const main = page.locator("main");
+    await search(page, "  STONE study ");
+    expect(await entryNames(page)).toEqual(["Stone study J", "Stone study K"]);
+    await expect(main.getByRole("textbox")).toHaveValue("STONE study");
+    await expect(page.locator("[data-result-status]")).toHaveText("Showing items 1–2");
+    await expect(page).toHaveURL(/\/explore\?page=[\w-]{22}$/);
 
-    await box.fill("  STONE ");
-    expect(await slugs()).toEqual(["stone-study-j", "stone-study-k"]);
-    await expect(page.locator("main [data-count]")).toHaveText("2 mock studies");
-    await expect(box).toBeFocused();
-    // Paper study L is authored in Thai; B and C match through their Owner-reviewed Thai descriptions
-    // (DPT-PLAN-013 4.5: reviewed overlay text joins English search for a Thai query).
-    await box.fill("กระดาษ");
-    expect(await slugs()).toEqual(["paper-study-b", "paper-study-c", "paper-study-l"]);
-    await box.fill("<img src=x onerror=alert(1)>");
-    await expect(page.locator("[data-state='no-results']")).toBeVisible();
-    await page.getByRole("button", { name: "Clear filters" }).click();
-    await expect(box).toBeFocused();
-    expect(await slugs()).toHaveLength(12);
+    await main.getByLabel("Family", { exact: true }).selectOption("mock-family-deep");
+    await main.getByLabel("Note", { exact: true }).selectOption({ label: "Luthmere" });
+    await main.getByLabel("Sort", { exact: true }).selectOption("name_desc");
+    await expect(page, "choosing a value sends nothing").toHaveURL(/\/explore\?page=[\w-]{22}$/);
+    await send(page, () => main.getByRole("button", { name: "Apply" }).click());
+    expect(await entryNames(page)).toEqual(["Stone study K", "Stone study J"]);
+    await expect(page).toHaveURL(new RegExp(`/explore\\?note=${noteRef(8)}&family=mock-family-deep&sort=name_desc&page=[\\w-]{22}$`));
 
-    const note = page.locator("main").getByLabel("Note", { exact: true });
-    await page.locator("main").getByLabel("Family", { exact: true }).selectOption("mock-family-deep");
-    await note.selectOption("mock-note-008");
-    expect(await slugs()).toEqual(["stone-study-j", "stone-study-k"]);
-    await expect(page).toHaveURL("/explore?family=mock-family-deep&note=mock-note-008");
-    await page.getByRole("button", { name: /remove note filter/ }).click();
-    await expect(note).toBeFocused();
-    expect(await slugs()).toEqual(["paper-study-c", "stone-study-j", "stone-study-k"]);
-    await page.locator("main").getByLabel("Sort", { exact: true }).selectOption("name-desc");
-    expect(await slugs()).toEqual(["stone-study-k", "stone-study-j", "paper-study-c"]);
-    await page.getByRole("button", { name: "Clear all" }).click();
+    await page.getByRole("link", { name: "Luthmere (remove this filter)" }).click();
+    await expect(page.getByRole("link", { name: "Luthmere (remove this filter)" })).toHaveCount(0);
+    await expect(main.getByRole("textbox")).toHaveValue("STONE study");
+    await expect(main.getByLabel("Sort", { exact: true })).toHaveValue("name_desc");
+    await page.getByRole("link", { name: "Clear all" }).click();
     await expect(page).toHaveURL(/\/explore$/);
-
-    expect(requests.filter((u) => !/\/(studies|_next\/static|icon\.svg)/.test(u))).toEqual([]);
-    expect(page.url()).not.toContain("STONE");
+    await expect(page.locator("[data-entry]")).toHaveCount(10);
+    await expect(main.getByRole("textbox")).toHaveValue("");
+    expect(urls.filter((u) => /stone/i.test(u))).toEqual([]);
   });
 
-  test("the query stops at 120 code points", async ({ page }) => {
+  test("markup is literal text, no match is explained and can be cleared", async ({ page }) => {
     await ready(page, "/explore");
-    const box = page.locator("main input");
-    await box.fill("🜁".repeat(130));
-    expect(Array.from(await box.inputValue())).toHaveLength(120);
+    await search(page, "<img src=x onerror=alert(1)>");
+    await expect(page.locator("[data-state='no-results']")).toBeVisible();
+    await expect(page.locator("main form").getByRole("textbox")).toHaveValue("<img src=x onerror=alert(1)>");
+    await page.getByRole("link", { name: "Clear search and filters" }).click();
+    await expect(page.locator("[data-entry]")).toHaveCount(10);
   });
 
-  test("the count is announced once after typing settles", async ({ page }) => {
+  test("the form stops at 128 characters", async ({ page }) => {
     await ready(page, "/explore");
-    await page.evaluate(() => {
-      const node = document.querySelector("main [data-count-status]")!;
-      const log: string[] = [];
-      Object.assign(window, { announced: log });
-      new MutationObserver(() => log.push(node.textContent ?? "")).observe(node, { childList: true, characterData: true, subtree: true });
-    });
-    await page.locator("main input").pressSequentially("stone", { delay: 40 });
-    await page.waitForTimeout(900);
-    expect(await page.evaluate(() => (window as unknown as { announced: string[] }).announced)).toEqual(["2 mock studies"]);
+    const box = page.locator("main form").getByRole("textbox");
+    await box.focus();
+    await page.keyboard.insertText("a".repeat(140));
+    expect(await box.inputValue()).toHaveLength(128);
   });
 
-  test("Search dialog uses the same semantics", async ({ page }) => {
+  test("the Search dialog sends one search and shows nothing before that", async ({ page }) => {
     await ready(page, "/about");
     await page.getByRole("button", { name: "Search mock catalogue" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByRole("textbox")).toBeFocused();
-    await expect(dialog.getByRole("listitem")).toHaveCount(12);
-    await dialog.getByRole("textbox").fill("zzz");
-    await expect(dialog.getByText("No mock fragrances found")).toBeVisible();
-    await expect(dialog.getByRole("textbox")).toHaveValue("zzz");
-    await dialog.getByRole("button", { name: "Clear search" }).click();
-    await expect(dialog.getByRole("textbox")).toBeFocused();
     await dialog.getByRole("textbox").fill("glass study h");
-    await dialog.getByRole("link", { name: /Glass study H/ }).click();
-    await expect(page).toHaveURL(/glass-study-h$/);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(page.locator("h1")).toBeFocused();
+    await expect(dialog.getByRole("listitem")).toHaveCount(0);
+    await send(page, () => dialog.getByRole("textbox").press("Enter"));
+    await expect(page).toHaveURL(/\/explore\?page=[\w-]{22}$/);
+    expect(await entryNames(page)).toEqual(["Glass study H"]);
   });
 
-  test("Back restores query, filters, scroll and the opened entry; reload resets the query", async ({ page }) => {
-    await ready(page, "/explore?family=mock-family-soft");
-    await page.locator("main input").fill("study");
+  test("Back restores the search, its page, the scroll position and the opened entry; so does reload", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 700 });
+    await ready(page, "/explore?family=mock-family-soft");
+    await search(page, "study");
     const link = page.getByRole("link", { name: "Linen study F" });
     await link.scrollIntoViewIfNeeded();
     const before = await page.evaluate(() => scrollY);
     await link.click();
     await expect(page.locator("h1")).toHaveText("Linen study F");
     await page.goBack();
-    await expect(page.locator("main input")).toHaveValue("study");
-    await expect(page).toHaveURL(/family=mock-family-soft$/);
+    const box = page.locator("main form").getByRole("textbox");
+    await expect(box).toHaveValue("study");
     await expect(link).toBeFocused();
     expect(Math.abs((await page.evaluate(() => scrollY)) - before)).toBeLessThan(3);
     await page.reload();
-    await expect(page.locator("main input")).toHaveValue("");
-    await expect(page).toHaveURL(/family=mock-family-soft$/);
+    await expect(box).toHaveValue("study");
   });
 
-  test("a fresh visit to Explore does not inherit an old query", async ({ page }) => {
+  test("a fresh visit to Explore does not inherit an old search", async ({ page }) => {
     await ready(page, "/explore");
-    await page.locator("main input").fill("zzz");
+    await search(page, "zzz");
     await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Notes" }).click();
     await page.locator("[data-note='mock-note-001'] a", { hasText: "Browse" }).click();
     await expect(page.locator("[data-entry]")).toHaveCount(5);
-    await expect(page.locator("main input")).toHaveValue("");
+    await expect(page.locator("main form").getByRole("textbox")).toHaveValue("");
   });
 });
 
 test.describe("A04 layers and notes", () => {
   test("layers, general notes and accords stay separate", async ({ page }) => {
-    await page.goto("/perfume/stone-study-j");
+    await page.goto("/perfume/00000001-0000-4000-8000-000000000010");
     await expect(page.locator("[data-layer='base'] a")).toHaveCount(3);
-    await expect(page.locator("[data-layer='generalNotes'] a")).toHaveCount(1);
-    await expect(page.locator("[data-layer='accords'] a")).toHaveCount(0);
-    await expect(page.locator("[data-layer='accords'] li")).toHaveText(["Settled weight", "Open weave"]);
+    await expect(page.locator("[data-layer='general'] a")).toHaveCount(1);
+    await expect(page.locator("[data-extras] dd").nth(1)).toHaveText("Settled weight, Open weave");
     expect(await page.locator("main").innerText()).not.toMatch(/%|\bscore|similar|confidence|\bprice|฿|\$/i);
   });
 

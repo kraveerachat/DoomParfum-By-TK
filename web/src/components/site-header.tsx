@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLocale, useT } from "@/i18n/client";
 import { localize } from "@/i18n/locale";
-import { LanguageLinks, LanguageSwitch, type FilterIds } from "./language-links";
+import { LanguageLinks, LanguageSwitch, type AddressKeys } from "./language-links";
 import { isCurrent, NAV_LINKS } from "./nav-links";
 import { useOverlay } from "./overlay";
 
@@ -41,7 +41,7 @@ function Wordmark() {
   );
 }
 
-export function SiteHeader({ filterIds }: { filterIds: FilterIds }) {
+export function SiteHeader({ addressKeys }: { addressKeys: AddressKeys }) {
   const pathname = usePathname();
   const locale = useLocale();
   const t = useT();
@@ -116,9 +116,9 @@ export function SiteHeader({ filterIds }: { filterIds: FilterIds }) {
                 <UserRound {...icon} />
               </button>
               <span aria-hidden="true" className="lang-divider lang-full" />
-              <LanguageLinks filterIds={filterIds} className="lang-full -me-[12px] items-center" />
+              <LanguageLinks addressKeys={addressKeys} className="lang-full -me-[12px] items-center" />
               <span className="lang-compact -me-[12px]">
-                <LanguageSwitch filterIds={filterIds} />
+                <LanguageSwitch addressKeys={addressKeys} />
               </span>
             </div>
           </div>

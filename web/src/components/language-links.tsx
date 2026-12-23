@@ -5,7 +5,8 @@ import { useSyncExternalStore } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { localize, logicalPath, type Locale } from "@/i18n/locale";
 
-export type FilterIds = { readonly families: readonly string[]; readonly notes: readonly string[] };
+/** The catalogue address keys the reader declares. */
+export type AddressKeys = readonly string[];
 
 const FRAGMENT = /^#[A-Za-z0-9][A-Za-z0-9_-]{0,79}$/;
 const subscribe = (change: () => void) => {
@@ -15,10 +16,11 @@ const subscribe = (change: () => void) => {
 const readHash = () => (FRAGMENT.test(window.location.hash) ? window.location.hash : "");
 
 /**
- * The same logical page in another language: same slug, recognized filters only, and a valid
- * fragment (DPT-PLAN-013 4.4). The fragment is added once scripting runs; the rest is server-rendered.
+ * The same logical page in another language: same record, declared filters and order, and a valid
+ * fragment (DPT-PLAN-013 4.4). The page handle, and with it the search text, stays behind (DPT-PLAN-014
+ * section 10); the target page checks every value again. The fragment is added once scripting runs; the rest is server-rendered.
  */
-export function useSwitchHref(filterIds: FilterIds) {
+export function useSwitchHref(addressKeys: AddressKeys) {
   const pathname = usePathname();
   const search = useSearchParams();
   const hash = useSyncExternalStore(subscribe, readHash, () => "");
@@ -27,12 +29,10 @@ export function useSwitchHref(filterIds: FilterIds) {
     let query = "";
     if (logical === "/explore") {
       const kept = new URLSearchParams();
-      const keep = (key: "family" | "note", pool: readonly string[]) => {
+      for (const key of addressKeys) {
         const all = search.getAll(key);
-        if (all.length === 1 && pool.includes(all[0]!)) kept.set(key, all[0]!);
-      };
-      keep("family", filterIds.families);
-      keep("note", filterIds.notes);
+        if (all.length === 1 && all[0]!.length <= 64) kept.set(key, all[0]!);
+      }
       query = kept.size ? `?${kept.toString()}` : "";
     }
     return localize(target, logical) + query + hash;
@@ -42,10 +42,10 @@ export function useSwitchHref(filterIds: FilterIds) {
 const ORDER: readonly Locale[] = ["th", "en"];
 
 /** Both languages: the current one marked, the other a link. A document navigation, never a toggle. */
-export function LanguageLinks({ filterIds, className = "", size = "short" }: { filterIds: FilterIds; className?: string; size?: "short" | "full" }) {
+export function LanguageLinks({ addressKeys, className = "", size = "short" }: { addressKeys: AddressKeys; className?: string; size?: "short" | "full" }) {
   const locale = useLocale();
   const t = useT();
-  const href = useSwitchHref(filterIds);
+  const href = useSwitchHref(addressKeys);
   const label = (l: Locale) => ({
     short: l === "th" ? t.language.thShort : t.language.enShort,
     name: l === "th" ? t.language.thName : t.language.enName,
@@ -90,10 +90,10 @@ export function LanguageLinks({ filterIds, className = "", size = "short" }: { f
 }
 
 /** One 44px link to the other language, for narrow headers. */
-export function LanguageSwitch({ filterIds }: { filterIds: FilterIds }) {
+export function LanguageSwitch({ addressKeys }: { addressKeys: AddressKeys }) {
   const locale = useLocale();
   const t = useT();
-  const href = useSwitchHref(filterIds);
+  const href = useSwitchHref(addressKeys);
   const other: Locale = locale === "th" ? "en" : "th";
   return (
     <a

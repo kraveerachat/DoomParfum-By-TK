@@ -1119,6 +1119,54 @@ Records Draft #53 and the non-author source review (ACCEPT WITH FINDINGS, tests 
 
 Records Owner decision OPS1 = A and adds the final receipt [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. The code is unchanged. OBS-01 and F1 to F3 stay disclosed.
 
+## 2026-12-22 — IMP-WEB-03 S1: Mock Catalogue V1.2 built locally
+
+Local only. The merged DPT-PLAN-014 is implemented at `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`: a read contract with a strict validator, 48 listed synthetic records, a server-side catalogue in English and Thai, and record pages by reference. Demo: `http://localhost:3000`. Pending: Owner review batch, independent review. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — IMP-WEB-03 S3: Owner corrections applied
+
+Local only. 19 Thai texts replaced, the refused-search text widened, older wording about empty note lists corrected, 32 unused strings removed. Candidate `9864eb69ae6e75017c502434f32dad4f2139b1a5`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Decisions]]
+
+## 2026-12-22 — IMP-WEB-03 S4: final Owner wording
+
+Local only. T1, T2, T7 and interface text 39 take the Owner's final Thai; T3 to T6 are approved unchanged. No Thai text is a draft any more (V12-A16 met). Candidate `1f54af83276ca871594c402473c6a69fa2ff3080`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]]
+
+## 2026-12-22 — IMP-WEB-03 S5: `main` integrated, review prepared
+
+Local only. `main` `de3e190` (PRs #45 and #49) is merged into the branch without a change in `web/`. The demo was checked again and the independent functional review is prepared. [[2026-12-22_IMP-WEB-03_S5_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S6: functional review package
+
+Records only. Adds the review package for the unchanged candidate `1f54af8` and records the Owner's hold on publishing #48. [[2026-12-22_IMP-WEB-03_S6_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S7: publication event and review handoff
+
+Draft #48 published at `c68b5b9` (Owner decision P1). Adds the reviewer entry page and 44 English and Thai screenshots of the unchanged candidate `1f54af8`, local only. [[2026-12-22_IMP-WEB-03_S7_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S8: publication event and review checklist
+
+Draft #48 published at `96d0200`. Adds one functional-review checklist for the unchanged candidate `1f54af8`, local only. [[2026-12-22_IMP-WEB-03_S8_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S9: `main` integrated, review handoff updated
+
+Records Draft #48 at `2facfd2`. The functional-review handoff names the current checkpoint and asks about the spoken order of the list cards. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S10: `main` integrated, external review package
+
+Takes in `main` `12f829a` with the repaired validator. First complete documentation check of this branch: 44 of 44 screenshots, no new message. Adds one review package for a reviewer without local access. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S11: external review recorded
+
+Stores the bounded external review (ACCEPT WITH FINDINGS, reading only) and prepares two Owner decisions: ACC48 for the acceptance and WEB-01 for the spoken order of the list cards. The website is unchanged and not accepted. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S12: ACC48 and WEB-01 answered
+
+The Owner chose a focused second reading before acceptance and deferred WEB-01 to U07. Records only; the website is unchanged. [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]]
+
+## 2026-12-23 — IMP-WEB-03 S13: second reading, focused check, receipt
+
+The second reading gave ACCEPT WITH FINDINGS. Its finding on the language switch without JavaScript is answered by a focused check. The one receipt covers the mock only; no approval for live or shared use. The website is unchanged. [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]
+
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1: proposal for consolidated sprints
 
 Proposes how one Owner instruction for several tasks is carried out and recorded. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]]
