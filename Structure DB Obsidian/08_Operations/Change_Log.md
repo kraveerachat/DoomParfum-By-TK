@@ -1210,3 +1210,7 @@ Adds a review request for amendment A1, makes the one for policy r3 self-contain
 ## 2026-12-23 — DPT-PLAN-015 S16: combined review package, permissions for each field, U13
 
 Puts the reviews of policy r3 and amendment A1 into one package with two verdicts. Adds permissions for each field, one text for each state and U13 to the plans. Corrects outdated retrieval states and mixed-up state texts. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S16_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S17: merge of V1.2 recorded, plan for U04 to U07
+
+Records the merge of #48. Adds to the unit plans what can be planned now, the connections between the units, shared test cases, images until U09 and a draft for U07-A. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S17_Report]]

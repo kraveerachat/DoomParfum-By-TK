@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S14 published as Draft #50 (`b5dc206`); S15 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S15 published as Draft #50 (`d0012e2`); S16 and S17 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -83,6 +83,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]] | S16 | `cea69101da4da6fc30463a2f0c6f38352eff33f499d454b5539d14da24c2b948` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S16_Report]] | S16 | `0138a6f94da58f18675576f1b4dc33766c3dd2ad27efaec029e87733ef00b06c` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S16_Summary]] | S16 | `d30c08a9bff9587cde111ee08a2a861839553f4ebd92ee057e4f82ec1cb0540e` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S17_Report]] | S17 | `458e8d5002127e0ac47edf7cfc49fdea34440e708575a138c5bf0815a0df7f39` | PUBLIC_SAFE |
+| [[2026-12-23_DPT-PLAN-015_S17_Summary]] | S17 | `fffb3c4e6f71045a77cc9f8d2ffa131c1d56f34828dc62cce34d5a60516bca50` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -337,3 +339,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `d
 - **Not run:** independent reviews; unit, browser and database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S16 is LOCAL_ONLY.
 - **Next action:** the Owner merges #48; the 404 check; a fresh reviewer for the package.
+
+### Session S17: V1.2 merged, plan for the live catalogue
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `892374fa0a2743c9edac03ffb7a5d53bb699e2d9`. Full record: [[2026-12-23_DPT-PLAN-015_S17_Report]]; summary: [[2026-12-23_DPT-PLAN-015_S17_Summary]].
+
+- **Merge event:** #48 by the Human Owner at `540d0499e17b41a450bb8adbd681530f603c2f3a`, 2026-12-23T08:07:05Z. `main` taken into this branch at `d75d0e89c725fa2a04ed44e6a3f902d265f00791`.
+- **Work:** `ef3b133028abcbc59ba42a58fb3b3ec83df29796`: plan for U04 to U07, sections 11 to 14; status page; handoff set; merge record of IMP-WEB-03. The combined package, policy r3 and A1 are not edited.
+- **Owner decision recorded:** L1 = R, planning only; closeout on #51.
+- **Checks:** documentation validator 52/51 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; unit, browser and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S17 is LOCAL_ONLY.
+- **Next action:** publication, merge of #51, then the planning PR for U07-A; a fresh reviewer for the package.

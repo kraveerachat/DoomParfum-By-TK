@@ -788,3 +788,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication:** one non-forced update of #48, #50 and #51 to exact heads, with their descriptions, and #48 set to Ready for Review. Used and ended. Successor commits are not covered.
 - **Instruction:** prepare the merge of V1.2; one package for policy r3 and A1 with separate verdicts; a manifest for the private U01 files, without a hand-over; plans for U04 to U13; a proposal, not a change, for the workflow.
 - **Not decided:** the merge of #48, L1, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of #48, L1 = R for planning
+
+- **Merge:** #48 at `540d0499e17b41a450bb8adbd681530f603c2f3a`, 2026-12-23T08:07:05Z. It accepts V1.2 as a mock on one computer only.
+- **L1:** option R, **for planning only,** after ChatGPT's result READY FOR OWNER DECISION L1 on revision 5. The full entry and the receipt are on the branch of #51. H-1, H-2, UP-G1, U03 and all conditions for building stay pending.
+- **Not decided:** publication of the new commits, the merge of #51, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.

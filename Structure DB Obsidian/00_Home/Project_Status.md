@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Mock catalogue V1.2 merged; L1 answered for planning
+
+Supersedes the state of #48, "404 revision 5" under "Waiting for reviewers" and "Next" in the entry below.
+
+- **`main` is `540d049`:** the Owner merged #48. V1.2 is accepted as a mock on one computer, not for live or shared use.
+- **404 for missing records:** revision 5 is reviewed; the Owner chose L1 = R for planning. The receipt is on the branch of #51, LOCAL_ONLY. H-1, H-2 and UP-G1 stay open, the live 404 stays blocked.
+- **Live catalogue:** the plan for U04 to U07 separates what can be planned now from what is blocked: [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 11.
+- **Still waiting for reviewers:** policy r3 and amendment A1, nobody appointed; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication of #50 and #51, then the merge of #51.
+
 ## 2026-12-23 — V1.2 ready for the Owner's merge; one package for policy r3 and A1
 
 Supersedes the published heads, "LOCAL_ONLY" and "Next" in the entry below.

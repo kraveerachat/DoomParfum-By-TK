@@ -814,3 +814,14 @@ All three are Drafts. New follow-up for U07: two missing tests of V1.2 (U07-7). 
 | – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | `b1ed25e`, proposal | The Owner's answers W-1 to W-3 |
 
 After the merge of #48, `main` is taken into #50 and #51; three log files will conflict, and both sides are kept. #43, #44 and #8 are unchanged. New question for U04-1: what happens to a stored value whose permission has ended.
+
+## 2026-12-23 — PR Workstream Index update: #48 merged
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| Done | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | MERGED at `540d049` | – | – |
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f5d8966`, r5 | `9783178`, L1 = R, receipt | Publication, then the Owner |
+| 2 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `d0012e2`, policy r3, A1 r1 | S16 and S17 | Fresh review of r3 |
+| – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | Proposal | The Owner's answers W-1 to W-3 |
+
+Proposed, no ID yet: a planning PR for U07-A (live pages without real data), after the merge of #51. After the merge of #51, #50 needs `main` again; the logs will conflict, and both sides are kept. #43, #44 and #8 are unchanged.
