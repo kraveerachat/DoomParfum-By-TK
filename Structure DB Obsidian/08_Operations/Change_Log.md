@@ -1142,3 +1142,7 @@ Stores the bounded external review of #48, #50 and #51 unchanged. Revision 4 nam
 ## 2026-12-23 — DPT-PLAN-011 LR-08 S6: review of revision 4 commissioned
 
 Records the publication of #51 and the Owner's decision to commission the check of revision 4. Option R stays the preferred direction, not an approval. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S7: amendment revision 5
+
+Answers the review of revision 4 with two wording corrections in section 5.1. No rule, criterion or gate changes; contract r8 is not edited; the amendment is not in force. [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]]

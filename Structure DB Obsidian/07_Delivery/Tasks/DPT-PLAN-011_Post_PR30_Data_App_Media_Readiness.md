@@ -1358,3 +1358,15 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 - **Unchanged:** contract r8; H-1 and H-2 for specialized review, not commissioned; UP-G1, U03 and all gates. The live 404 stays BLOCKED.
 - **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. LOCAL_ONLY.
 - **Next action:** the Owner sends the message; after the answer, L1.
+
+## Session 2026-12-23 (LR-08 S7): review of revision 4 answered, revision 5
+
+State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Starting SHA `b72c2d03ba66088ec73710ee67d8c4b95c58223b`. This entry is the full record.
+
+- **Publication event:** #51 moved from `2e169cf` to `b72c2d0` by one Owner authorization, now ended. Read back at 2026-12-23T07:22:16Z: Draft, not merged, no conflict. This supersedes "LOCAL_ONLY" for LR-08 S6.
+- **Review received:** ChatGPT on revision 4, through the Owner: **READY WITH CHANGES.** Bounded, continued session, nothing run. LR08-02 and LR08-03 addressed; LR08-01 largely addressed, with two wording corrections.
+- **Work:** revision 5 at `3c0a796ad1f1ed576292908c6ba6f5bdfb0600eb`, SHA-256 `13b8a9373584f2fbbcc3314d45da5082fa53e4b4b7aa46bf0d449d444789192e`. (1) The explanatory paragraph of r8 §10B now has its own replacement text. (2) SP-01 to SP-08 are named as spike criteria of §10B at every place, because r8 §4 uses the same numbers for session rules. A search of the amendment finds no unnamed use. Final check: [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]].
+- **Unchanged:** contract r8 (`e6f613a14671f09796034326117e2ea9bb6f81cbd99abaff7740123a7fee8b62`, compared), direction R, all rules and criteria, H-1, H-2, UP-G1 and U03. The live 404 stays BLOCKED. No website code.
+- **Decisions:** none. L1 is open.
+- **Checks on the records:** validator 38 and 37 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits. **Not run:** website, browser or spike checks. LOCAL_ONLY.
+- **Next action:** publication, then the final check of revision 5, then L1.
