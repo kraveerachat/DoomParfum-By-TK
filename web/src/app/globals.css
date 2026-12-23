@@ -522,6 +522,31 @@
   @variant w640 { min-height: 2.75rem; }
 }
 
+/* Catalogue filters: behind their button on a phone, always shown from 640px and without scripting. */
+.filter-panel {
+  display: none;
+  @variant w640 { display: grid; }
+}
+.filter-panel[data-open] {
+  display: grid;
+}
+@media (scripting: none) {
+  .filter-panel { display: grid; }
+  .filter-toggle { display: none; }
+}
+
+/* Catalogue entry: label and value of the short facts, side by side only where both fit. */
+.entry-card {
+  container-type: inline-size;
+}
+.entry-facts {
+  display: grid;
+  gap: 0.125rem 0.75rem;
+}
+@container (min-width: 13rem) {
+  .entry-facts { grid-template-columns: auto minmax(0, 1fr); }
+}
+
 /* Active filter chips: a visible full border, a tint, a 44px target. */
 .filter-chip {
   border-color: var(--color-ink);
@@ -606,6 +631,10 @@ html[data-ready] .about-contents:not([data-open]) .contents-list {
   line-height: 0.8;
   color: var(--color-control-border);
   user-select: none;
+}
+/* The record placeholder is wider than tall on a phone, so its letter stays clear of the caption. */
+.placeholder-letter {
+  font-size: 46cqi;
 }
 
 @utility measure {

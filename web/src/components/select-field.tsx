@@ -3,19 +3,22 @@
 import { ChevronDown } from "lucide-react";
 import { useId, type Ref } from "react";
 
-type Option = { readonly value: string; readonly label: string; readonly lang?: string | undefined };
+export type SelectOption = { readonly value: string; readonly label: string; readonly lang?: string | undefined };
 type Props = {
   readonly label: string;
-  readonly value: string;
-  readonly options: readonly Option[];
-  readonly onChange: (value: string) => void;
+  readonly options: readonly SelectOption[];
+  /** Controlled by the page, or left to the form it is sent with. */
+  readonly value?: string;
+  readonly onChange?: (value: string) => void;
+  readonly name?: string;
+  readonly defaultValue?: string;
   readonly ref?: Ref<HTMLSelectElement>;
   readonly id?: string;
   /** Label beside the control on wider screens (T4 compact toolbar). */
   readonly inline?: boolean;
 };
 
-export function SelectField({ label, value, options, onChange, ref, id, inline = false }: Props) {
+export function SelectField({ label, options, value, onChange, name, defaultValue, ref, id, inline = false }: Props) {
   const auto = useId();
   const controlId = id ?? auto;
   return (
@@ -27,8 +30,8 @@ export function SelectField({ label, value, options, onChange, ref, id, inline =
         <select
           ref={ref}
           id={controlId}
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
+          name={name}
+          {...(onChange ? { value, onChange: (event) => onChange(event.target.value) } : { defaultValue })}
           className="field-control appearance-none pe-11 text-ellipsis"
         >
           {options.map((option) => (

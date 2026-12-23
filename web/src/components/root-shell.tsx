@@ -4,7 +4,9 @@ import type { ReactNode } from "react";
 import { LocaleProvider } from "@/i18n/client";
 import type { Locale } from "@/i18n/locale";
 import { MESSAGES } from "@/i18n/messages";
-import { catalogueFor } from "@/server/catalogue";
+import { UI_MODE } from "@/server/mode";
+import { reader } from "@/server/reader";
+import { CatalogueUnavailable } from "@/views/catalogue-unavailable";
 import { HeaderOffset } from "./header-offset";
 import { OverlayProvider } from "./overlay";
 import { RouteMemory } from "./route-memory";
@@ -30,20 +32,21 @@ export const shellViewport: Viewport = { themeColor: "#f7f5f0", width: "device-w
 export async function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   // Nonce CSP and no-store delivery require request-time rendering.
   await connection();
-  const catalogue = catalogueFor(locale);
-  const filterIds = { families: catalogue.families.map((f) => f.id), notes: catalogue.notes.map((n) => n.id) };
+  const { filters, sorts } = reader.capabilities();
+  const addressKeys = [...Object.keys(filters), ...(sorts.length > 1 ? ["sort"] : [])];
 
   return (
     <html lang={locale}>
       <body>
         <LocaleProvider locale={locale}>
-          <OverlayProvider entries={catalogue.entries} filterIds={filterIds}>
+          <OverlayProvider addressKeys={addressKeys}>
             <SkipLink />
-            <SiteHeader filterIds={filterIds} />
+            <SiteHeader addressKeys={addressKeys} />
             <main id="main-content" tabIndex={-1} data-route-target className="page-container grow">
-              {children}
+              {/* Only the mock is implemented, so any other mode shows no page content at all. */}
+              {UI_MODE === "mock" ? children : <CatalogueUnavailable locale={locale} />}
             </main>
-            <SiteFooter filterIds={filterIds} />
+            <SiteFooter addressKeys={addressKeys} />
           </OverlayProvider>
           <RouteMemory />
           <HeaderOffset />
