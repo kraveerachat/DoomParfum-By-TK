@@ -148,7 +148,7 @@ These three pages take their content straight from `server/catalogue.ts`, which 
 | `components/notes-index.tsx` | Keep for a later notes list; leave out of the live build |
 | `proxy.ts` | Reference list from `mock/refs.ts` |
 
-**New finding, texts:** 48 of the 367 text strings in `i18n/` call the content a mock, a study or fictional in English, and 48 do so in Thai. They cover titles, menus, buttons, search, errors and the 404. A live build needs its own wording for them. The Owner approved it on 2026-12-23 (TXT-1).
+**Texts:** 53 of the 180 website texts call the content a mock, a study or invented. (An earlier count, 48 of 367 strings, was too low.) They cover titles, menus, buttons, search, errors and the 404. A live build needs its own wording for them. The Owner approved it on 2026-12-23 (TXT-1).
 
 This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 
