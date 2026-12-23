@@ -1,0 +1,94 @@
+---
+id: DPT-GOV-WORKFLOW-002-PROPOSAL
+project: DoomParfum By TK
+type: governance_proposal
+status: proposed
+owner: human-owner
+updated: 2026-12-23
+revision: r1
+tags: [doomparfum, governance, workflow, public-safe]
+source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
+---
+
+# Proposal: one sprint, several tasks, one report (PROPOSED, r1)
+
+For the Human Owner. **Nothing here is in force.** `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are not changed. If the Owner agrees, a later commit on this branch adds the text of section 5 to the workflow, and the Owner merges it.
+
+## 1. Why
+
+Since 2026-12-22 the Owner gives one instruction for several tasks and gets one report. This works, but the workflow describes only single tasks and sessions. Three things are unclear today:
+
+| Gap | What happened |
+|---|---|
+| **Who may decide what** | Small wording choices, Owner answers and reviewer results appear in the same lists. The reader has to sort them |
+| **What a publication covers** | Each one was limited to exact commits, but the form was agreed again every time |
+| **Session records** | §4.7 asks for a separate report and summary for each session. In 18 short sessions (DPT-PLAN-015 S8 to S15, IMP-WEB-03 S9 to S13, LR-08 S3 to S7) only the entry in the task note was written. **That departs from the rule** and is stated here openly. Nothing is added afterwards under an old date |
+
+## 2. Five kinds of decision and evidence
+
+Every line in a sprint report belongs to exactly one kind.
+
+| Kind | Who | Examples | Never |
+|---|---|---|---|
+| **1. Routine** | The agent, without asking | File names, order of work, wording of notes, tests in the approved scope, a local commit, a corrected number with a note | Scope, meaning of accepted text, rights, gates |
+| **2. Owner decision** | Only the Human Owner, in writing | Merge, acceptance, a choice between options, naming a person, using private files, a changed plan | Assumed from silence, from a recommendation or from an earlier answer |
+| **3. Reviewer decision** | A reviewer who may do it and did not write the text | A result with findings on one exact version | Made by the author, or read as an Owner approval |
+| **4. Publication** | The Owner allows it, the agent carries it out | One push of named commits | Extended to later commits, or read as permission to merge |
+| **5. Fixed evidence** | Nobody changes it | Receipts, committed reports, external reports, accepted text bound to a hash | Edited. A correction is a new record that names the old one |
+
+If a point fits two kinds, the stricter one applies: 5, then 4, 3, 2, 1.
+
+## 3. How a sprint runs
+
+1. **Start.** The Owner names the workstreams, the limits and what is excluded. The agent reads the real state of Git and GitHub first.
+2. **Sort.** Each workstream goes to its own task, branch and PR by the rules of §3.6. **A sprint never puts unrelated tasks into one PR.**
+3. **Work.** Routine decisions are made and noted. A blocked workstream records its blocker; the others go on.
+4. **Check.** Each branch gets its own checks. What was not run is named.
+5. **Record.** One commit or a few for each branch; one sprint report.
+6. **End.** One message to the Owner: results, open decisions of kinds 2 to 4, and one publication list. Nothing is published with it.
+
+**A sprint ends no gate.** Finishing all its work accepts nothing.
+
+## 4. Form of a publication authorization
+
+```text
+PUBLICATION: <number of the list>
+FOR EACH PR: <number> from <40 characters, on GitHub now> to <40 characters, local>
+ALLOWED:     one push without force; the prepared description; <state change, or none>
+NOT ALLOWED: merge, auto-merge, force, any other commit, branch or PR
+ENDS:        after the check of the result, or if a start value differs
+```
+
+Before the push, the agent checks both values, that nothing is lost, and that no private data or changed receipt is included. Afterwards it reads the result back and records the time.
+
+## 5. Exact text for the workflow
+
+To be added to `DEVELOPMENT_WORKFLOW.md` as a new §4.8, only after the Owner agrees:
+
+> ### 4.8 Consolidated sprints
+>
+> The Owner may give one instruction for several tasks (a sprint). Each task keeps its own ID, branch, PR, checks and receipt (§3.6, §4.6). A sprint never combines unrelated tasks in one PR and closes no gate.
+>
+> Every decision or record in a sprint is marked as one of: *routine agent decision*, *Human Owner decision*, *independent reviewer decision*, *publication authorization*, *immutable evidence*. If two fit, the later one in this list applies. An agent makes only routine decisions. Silence, a recommendation or an earlier answer is not an Owner decision.
+>
+> A publication authorization names each PR with its exact start and end commit. It ends after the result has been read back, or if a start commit differs. It never covers later commits, a merge or auto-merge.
+>
+> A blocked task records its blocker and does not stop the other tasks.
+>
+> *Records:* for a sprint, one execution report and one summary in the topic folder of its main task satisfy §4.7 for all tasks of the sprint. Each task note keeps its own session entry with starting commit, checks and limits, and names the sprint report. A sensitive task still needs its own records.
+
+**One more correction, if wanted:** §2 names Codex as the main coding agent and Claude Code as the alternative. The Owner named Claude Code as the main agent on 2026-12-22. The table could follow that answer.
+
+## 6. What stays
+
+Two gates with the Owner's merge; one receipt for each task; independent review; the rules for private data (§5.7) and credentials (§5.6); all open security and data gates.
+
+## 7. Questions for the Owner
+
+| No. | Question | Recommendation |
+|---|---|---|
+| **W-1** | Add the text of section 5 as §4.8? | Yes. It writes down what is already done and keeps every limit |
+| **W-2** | One report for each sprint, or a report for every session as §4.7 says today? | One for each sprint. **Until the Owner answers, §4.7 applies as written** |
+| **W-3** | Update the role table in §2? | Yes, as its own line in the same change |
+
+Going back: remove §4.8. No code, data or gate depends on it.

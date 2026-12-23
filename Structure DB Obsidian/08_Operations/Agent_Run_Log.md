@@ -1470,3 +1470,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | IMP-OPS-01 / S3 | Claude Code (author) | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft at `71d73db` | Receipt (new); task note, Project_Status, Backlog, Decision_Log, Change_Log, Agent_Run_Log | Validator on the records; merge of #48, #50 and #51 rehearsed again; code tests not repeated | `agent_verified_human_review_pending`; LOCAL_ONLY | The commit that contains this entry |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1 (proposal)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S1 | Claude Code (author) | Not created | N/A | Proposal, task note, report, summary, logs | Validator: none new against `main` | W-1 to W-3 open; LOCAL_ONLY | this commit |

@@ -1118,3 +1118,7 @@ Records Draft #53 and the non-author source review (ACCEPT WITH FINDINGS, tests 
 ## 2026-12-23 — IMP-OPS-01 S3: closeout
 
 Records Owner decision OPS1 = A and adds the final receipt [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. The code is unchanged. OBS-01 and F1 to F3 stay disclosed.
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1: proposal for consolidated sprints
+
+Proposes how one Owner instruction for several tasks is carried out and recorded. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]]
