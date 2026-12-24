@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning-review-ready
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [doomparfum, governance, workflow, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -17,9 +17,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 |---|---|
 | Type | Planning, documentation only. Class B, §3.6: a new, separately reviewable governance task |
 | Agent | Claude Code (author) |
-| Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81` |
-| PR | Draft [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `454264b`; S7 and S8 LOCAL_ONLY |
-| State | **PLANNING REVIEW READY, NOT IN FORCE:** r5 reviewed (READY); text in both rule files on this branch at `622f194`; receipt written. Open: publication of this checkpoint and the Owner's merge |
+| Branch, base | `plan/dpt-gov-workflow-002-sprint-execution`, from `main` `12f829a4e07907031d65060aceaef2b9aa1fa5a4`; `main` `902cf087515a456667e3bec762ba866221c581f5` taken in at `4d3863c0056a1ee4cef4186f500ceb3f47c16f81`, `main` `c90600ff07617132afad9e1c05c135057b57896c` (#55) at `63a9c857f612ff5298f7b8f0423968632b5a2e3d` |
+| PR | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54), Ready for Review, at `5d7fd52`; S9 LOCAL_ONLY |
+| State | **PLANNING REVIEW READY, NOT IN FORCE:** r5 reviewed (READY); text in both rule files on this branch at `622f194`; receipt written; `main` after #55 taken in, both rule files unchanged. Open: publication of the S9 checkpoint and the Owner's merge |
 
 ## Goal
 
@@ -117,6 +117,17 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `89e4285ca16e3efdae51c1f9733dcd
 - **Not run:** an independent check of the applied files.
 - **Next action:** the Owner allows the publication and merges #54. Not in force before.
 
+### Session S9: `main` taken in after the merge of #55
+
+State: CLOSED. 2026-12-24. Class A. Starting SHA `5d7fd520d044f8835b30a18b5ce91fa45297c4f6`.
+
+- **Publication event of S7 and S8:** [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) at `5d7fd520d044f8835b30a18b5ce91fa45297c4f6`, Ready for Review, 2026-12-24 by 12:50:14Z. The authorization has ended.
+- **Work:** `main` `c90600ff07617132afad9e1c05c135057b57896c` taken in at `63a9c857f612ff5298f7b8f0423968632b5a2e3d`; both shared logs keep all entries of both sides. Report: [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]].
+- **Decisions:** none.
+- **Checks:** both rule files, proposal r5 and both receipts have the recorded hashes; documentation validator 30/29 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** an independent check of the merge.
+- **Next action:** the Owner allows the publication and merges #54. Not in force before.
+
 ## Receipt
 
 [[2026-12-23_202422_DPT-GOV-WORKFLOW-002_Sprint_Rules_Planning]], SHA-256 `254d82123b290cc1fd6c5420146a1360af0165e5edc4004f454037cd442d7f94`. The only one; it is never edited.
@@ -147,3 +158,5 @@ State: CLOSED. 2026-12-23. Class A. Starting SHA `89e4285ca16e3efdae51c1f9733dcd
 | `2026-12-23_PR54_PR55_Successor_Planning_Review_Original.txt`, unchanged | S8 | `b2b8e42e538a3e4318a6db258d349356c4fae707a88f1da7bd5af0db1d530409` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]] | S8 | `b561448826636820b07a2402adc2a90398c19f7398465afb597de1931c4bf09f` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Summary]] | S8 | `6218a5d2279aff2065476ac31768c9a26627c04a2239728002802ab5aeaf063c` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]] | S9 | `ac64338d8ef9fbf8615d446d6071ebcb3fbe0036ba167f81d4496ee0c22af933` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Summary]] | S9 | `a03b1a6f06f9637e2f3682e484be962c634deaec0655403ebbf50ad2a6a4066c` | PUBLIC_SAFE |
