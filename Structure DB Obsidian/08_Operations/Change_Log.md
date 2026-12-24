@@ -1282,3 +1282,7 @@ Records what the Owner saw, puts design and language refinement in the backlog a
 ## 2026-12-24 — IMP-WEB-05 S5: U7A-14 complete
 
 Records the Owner's written confirmation of the four pages. No website code changed. [[2026-12-24_IMP-WEB-05_S5_Report]]
+
+## 2026-12-25 — IMP-WEB-05 S6: listening sheet completed
+
+Records the support work of the Claude Desktop session (Thai voice, machine check) and adds window names and simple keys to the listening sheet. No website code changed. [[2026-12-25_IMP-WEB-05_S6_Report]]

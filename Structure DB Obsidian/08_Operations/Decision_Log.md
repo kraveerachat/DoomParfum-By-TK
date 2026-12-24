@@ -729,3 +729,10 @@ These answer the three questions of the same day.
 - **Direction repeated:** design, layout and wording refinement waits for Version 2; no additional planning tasks.
 - **Not included:** U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge.
 - [[2026-12-24_IMP-WEB-05_S5_Report]]
+
+## 2026-12-25 — Human Owner: no further support work for the listening test (IMP-WEB-05)
+
+- **Direction:** no further voice installation, Windows repair, change of settings or repeated guidance through Narrator. Development goes on with work that does not depend on the listening test.
+- **Unchanged:** S-1 to S-8 are NOT RUN and stay a condition for U7A-09 and U7A-11. A machine check does not replace a person.
+- **Not included:** a receipt, publication, Ready for Review, a merge.
+- [[2026-12-25_IMP-WEB-05_S6_Report]]

@@ -4,18 +4,18 @@ project: DoomParfum By TK
 type: review_form
 status: open
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, frontend, live-pages, accessibility, public-safe]
 source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # IMP-WEB-05: what is left for the acceptance (PUBLIC_SAFE)
 
-| Part | Who | State on 2026-12-24 |
+| Part | Who | State on 2026-12-25 |
 |---|---|---|
 | Three decisions | The Owner | **DONE** |
 | A. Look at the four pages (U7A-14) | The Owner | **DONE:** all four pages, both languages, desktop and 375 px, approved for Draft V1 |
-| B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] |
+| B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN, NOT RUN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]]. Voices and pages are ready |
 | C. Short second look | The reviewer | OPEN, after A and B |
 
 An empty field means NOT RUN. Nobody fills in a field for somebody else.

@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 planning_pr: 55
 tags: [doomparfum, implementation, frontend, live-pages, localization, accessibility, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
@@ -14,8 +14,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** ACCEPTANCE PENDING, 2026-12-24, after session S5. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
-- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `fd7423578aa7b5c5f0f52ac1befb25940e84f667`. S3 to S5 are LOCAL_ONLY.
+- **State:** ACCEPTANCE PENDING, 2026-12-25, after session S6. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
+- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `fd7423578aa7b5c5f0f52ac1befb25940e84f667`. S3 to S6 are LOCAL_ONLY.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
 - Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `fd74235`; later commits are local.
@@ -37,7 +37,7 @@ Real data, a live or public build, sign-in, new design or texts, dependencies, `
 
 ## Acceptance Criteria
 
-U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by the source review. **U7A-13 is met with equal evidence,** accepted by the Owner on 2026-12-24 (F-01); the accepted demo itself was not stopped, and the reviewer still confirms it. U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; **U7A-14 is complete,** confirmed in writing by the Owner on 2026-12-24. Evidence: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]. What is left: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
+U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by the source review. **U7A-13 is met with equal evidence,** accepted by the Owner on 2026-12-24 (F-01); the accepted demo itself was not stopped, and the reviewer still confirms it. U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; **U7A-14 is complete,** confirmed in writing by the Owner on 2026-12-24. Evidence: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]. What is left: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]. Unchanged by S6: a machine check is not a listening result ([[2026-12-25_IMP-WEB-05_S6_Report]]).
 
 ## Session Register
 
@@ -47,7 +47,8 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | S2 | Answer the source review, take in `main`, prepare the acceptance | CLOSED | PARTIAL | `d84223e74b38b854513c115f2f0b60c409ab02c9` (merge) | [[2026-12-24_IMP-WEB-05_S2_Report]] |
 | S3 | Second publication, Owner decisions, sheets for the checks by people | CLOSED | PARTIAL | `fd7423578aa7b5c5f0f52ac1befb25940e84f667` (published) | [[2026-12-24_IMP-WEB-05_S3_Report]] |
 | S4 | The Owner's observations, Version 2 deferral, listening test prepared | CLOSED | PARTIAL | the commit with the S4 report | [[2026-12-24_IMP-WEB-05_S4_Report]] |
-| S5 | U7A-14 closed by the Owner's written confirmation | CLOSED | PARTIAL | the commit with the S5 report | [[2026-12-24_IMP-WEB-05_S5_Report]] |
+| S5 | U7A-14 closed by the Owner's written confirmation | CLOSED | PARTIAL | `509a8e19a14a36d5517e68ca3e89649ee7e06f39` | [[2026-12-24_IMP-WEB-05_S5_Report]] |
+| S6 | Support work for the listening test taken in; other frontend work checked | CLOSED | PARTIAL | the commit with the S6 report | [[2026-12-25_IMP-WEB-05_S6_Report]] |
 
 ### Session S1: the whole approved sequence
 
@@ -89,6 +90,13 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 - **Work:** the Owner's written confirmation recorded word for word: four pages, both languages, desktop and 375 px on port 3100, layout approved for Draft V1. 12 of 14 criteria are met.
 - **Changed:** records only; `web/` is the reviewed tree. **Not run:** S-1 to S-8 (no Thai voice installed, nobody has listened), a real phone, the test suites (same code).
 
+### Session S6: support work taken in, other frontend work checked
+
+- **Work:** the findings of the Claude Desktop session recorded once; the listening sheet completed with the names of the windows, simple keys, the installed Thai voice and the versions. The answer columns are empty.
+- **Findings:** no functional defect. The machine check of the accessibility tree is support, not a result.
+- **Other frontend work:** none may be built now; the next task is U07-B, BLOCKED. Reasons in the report.
+- **Changed:** records only; `web/` is the reviewed tree. **Not run:** S-1 to S-8, the test suites (same code).
+
 ## Handoff / Next Action
 
 1. A person with a screen reader fills in [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]].
@@ -120,3 +128,7 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | [[2026-12-24_IMP-WEB-05_S5_Report]] | Report, S5 | `98b275962e2616ab9284da01c1770f10eeb8289599c7d559f7d263fcb80637aa` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_S5_Summary]] | Summary, S5 | `8ea739be04c1a40d1f02f663a35fa3d1d2d0fcf731d03e704ab9b9f7fd6a1217` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist with U7A-14 closed, replaces the version of S4, S5 | `a2161de4f990f9bfaf305c517a3eada724a2f7335c8306bc5c54a4b8d4b26727` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-WEB-05_S6_Report]] | Report, S6 | `8fd8636c2e3baa4d1295fb51491212acb9c25b14f0bcae946ac59b61c84b48d2` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-WEB-05_S6_Summary]] | Summary, S6 | `1f9a343a4dbee9c5e0b1345f8df9e476e6fbf0389871ca36f15475b91a6936d9` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] | Open sheet with the voice, the keys and the window names, replaces the version of S4, S6 | `95a1c2a57ea002dc55ab745c404bd0c82fcac4a2a408133e9379bf2320317238` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist, state of 2026-12-25, replaces the version of S5, S6 | `bf28d6b2c3eed8429f5a0bff33546fb1c012e7492edc63c8ceff2dd3ca1d471e` | PUBLIC_SAFE |

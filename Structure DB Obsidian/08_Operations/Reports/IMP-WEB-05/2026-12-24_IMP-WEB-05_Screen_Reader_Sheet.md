@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_form
 status: open
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, frontend, live-pages, accessibility, public-safe]
 source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -23,6 +23,8 @@ For the person who listens. It takes place on the Owner's computer, because the 
 
 **Narrator:** start and stop Ctrl+Windows+Enter. Next heading H. List of headings Narrator+F6. Page title Narrator+T. Next voice Narrator+Alt+Plus. **What was just said, to copy the exact words: Narrator+Alt+X.** The Narrator key is Caps Lock or Insert. Use Edge.
 
+**If the keys with the Narrator key do not work:** page title F5, next part Down arrow, next heading H, next button, link or field Tab, open it Enter, stop speaking Ctrl. This is enough for S-1 to S-8.
+
 | Line | Do this | Expected | Heard, English page | Heard, Thai page | OK? |
 |---|---|---|---|---|---|
 | **S-1** | Open [Home](http://localhost:3100/) and [Thai Home](http://localhost:3100/th) | Page title in the right language. The notice "Local preview — no real fragrance data" comes before the main heading | | | |
@@ -35,6 +37,16 @@ For the person who listens. It takes place on the Owner's computer, because the 
 | **S-8** | The Owner starts the test copy first. Then the list on [port 3101](http://localhost:3101/explore), [Thai](http://localhost:3101/th/explore) | The perfume name comes **before** "Image not available" | | | |
 
 **S-7:** in Thai text, "DoomParfum By TK" and the names of fonts and licences have no language mark of their own; the same is true for the short "TH" and "EN". Please say whether you can understand them.
+
+**S-5, the right names of the windows.** Some differ from the button:
+
+| Button, English | Window | Button, Thai | Window |
+|---|---|---|---|
+| "Search the catalogue" | "Search" | "ค้นหาในแคตตาล็อก" | "ค้นหา" |
+| "Profile is not available yet" | "Profile" | "โปรไฟล์ยังไม่เปิดใช้งาน" | "โปรไฟล์" |
+| "Menu" | **"Navigation"** | "เมนู" | "เมนู" |
+
+**S-1 and S-2, Thai Home:** "ส่วนตัว" in the main heading holds an invisible character that keeps the word on one line. Please say whether the voice breaks the word there.
 
 **S-8, for the Owner:** `docker run -d --rm --name doomparfum-web-05-mock -p 127.0.0.1:3101:3000 doomparfum-web:imp-web-05-mock`, and at the end `docker stop doomparfum-web-05-mock`. This does not touch the demo on port 3000, which still has the old order.
 
@@ -51,11 +63,9 @@ For the person who listens. It takes place on the Owner's computer, because the 
 
 ## What the Thai column needs
 
-1. **A Thai voice.** Found on this computer on 2026-12-24: Narrator and three English voices, no Thai one; NVDA is not installed. Microsoft lists one Thai voice for Windows 11, **Pattara**, and no natural Thai voice for Narrator ([list and steps](https://support.microsoft.com/en-us/windows/appendix-a-supported-languages-and-voices-4486e345-7730-53da-fcfe-55cc64300f01)): Narrator's settings, "Add legacy voices", "Add voices", Thai, "Add".
-2. **The Owner's permission,** because this changes Windows. Nothing has been installed.
+1. **A Thai voice: present.** Microsoft Pattara (th-TH) is installed, with the Owner's permission; found on this computer on 2026-12-25. NVDA is not installed.
+2. **Program versions, read on 2026-12-25:** Narrator 10.0.26100.10075, Edge 159.0.4402.78.
 3. **The right voice for each page.** Not confirmed: whether Narrator changes the voice by itself. So choose Pattara by hand for the Thai pages and write it down.
 4. **A listener who understands Thai.**
 
-NVDA with Chrome is the other possibility. It is a new program and needs the Owner's permission too. Its guide describes automatic change of language; a Thai voice is still needed.
-
-**Without a Thai voice** only the English column can be done. Then the Thai part stays NOT RUN, and U7A-09 and U7A-11 stay open.
+**As long as a column is empty,** that part stays NOT RUN, and U7A-09 and U7A-11 stay open.
