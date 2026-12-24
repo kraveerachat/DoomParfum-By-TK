@@ -5,14 +5,14 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-25
-revision: r2
+revision: r3
 tags: [doomparfum, planning, read-contract, test-cases, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Shared READ-1 test cases for the website and the future read service
 
-**Planning only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]. Nothing here is in force before the Owner merges it. Revision 2 answers the planner findings F17-01 to F17-05; what changed is listed in [[DPT-PLAN-017_r2_Findings_Response]].
+**Planning only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]. Nothing here is in force before the Owner merges it. Revision 2 answers the planner findings F17-01 to F17-05, revision 3 the findings F17-R2-01 and F17-R2-02; what changed is listed in [[DPT-PLAN-017_r2_Findings_Response]].
 
 ## 1. Goal
 
@@ -170,7 +170,9 @@ The form of the answer is a rule of READ-1. **The public result is the website's
 | Y-10 | `notes.general` is `unavailable` with `closure` `not_applicable` | R, States |
 | Y-11 | 131,073 bytes | R, Budget: Response |
 
-**For U06,** "refused" means that the service never sends such an answer. READ-1 also says what it does instead: if no bounded, complete answer can be made, it returns `temporarily_unavailable`, "never a truncated success".
+**Who refuses:** the result in this section is the website's. In the cases marked R or F, READ-1 refuses the answer too. In X-15 to X-18 it does not: there READ-1 says nothing, and only the additional rule of section 4.5 refuses.
+
+**For U06,** an answer that READ-1 refuses is never sent; X-15 to X-18 are expectations (section 4.5). READ-1 also says what the service does instead: if no bounded, complete answer can be made, it returns `temporarily_unavailable`, "never a truncated success".
 
 ### 4.5 The four additional rules
 
@@ -220,7 +222,7 @@ Revision 1 called this case D-06, a difference. **It is none:** contract and web
 | Kind | Meaning | When |
 |---|---|---|
 | **Text** | The website's own text comparison is run over the 22 names and houses that the file marks as listed. It shows which records match. It shows nothing about paging, and nothing about leaving out no. 23 and 24, because the file already says so | IMP-READ-01 |
-| **Complete** | The case stands in the file, with request, expected records and basis, and refers only to records that exist. **Its behaviour is not tested** | IMP-READ-01 |
+| **Complete** | The case stands in the file, with request, expected records and basis, and every **expected** record exists in the invented catalogue. An id in a **request** may be absent or malformed on purpose, as in B-11; the file marks it so. **Its behaviour is not tested** | IMP-READ-01 |
 | **Service** | The behaviour itself, with invented rows in a test database | U06, own plan |
 
 | No. | Request | Expected | Basis | IMP-READ-01 | U06 |
@@ -238,13 +240,13 @@ Revision 1 called this case D-06, a difference. **It is none:** contract and web
 | B-11 | Detail of no. 24 (hidden), of an id that does not exist, and of a malformed id | **The same answer, byte for byte, except the request number** | R, "share identical unavailable" | Complete | Service |
 | B-12 | Browse; no. 23 has no usable name | Not in the list, not counted, and no gap in the page | R, Item: excluded before paging | Complete | Service |
 
-**P17-1, one question for the Owner. State: OPEN, no answer is recorded.** READ-1 says which fields are searched, but not how letters are compared. Proposed: exactly as in the mock today, that is part of a name or house, without regard to large and small letters, and with Unicode forms made equal (NFKC). `cafe` without the accent does not find `café`. The planner recommends this too; that is not the Owner's answer. **The Owner answers it in words before the merge; the merge alone is not the answer.** Another answer changes only B-04 to B-08.
+**P17-1, decided by the Owner on 2026-12-25: YES** ("P17-1: yes"; task note, session S4). READ-1 says which fields are searched, but not how letters are compared. Decided: exactly as in the mock today, that is part of a name or house, without regard to large and small letters, and with Unicode forms made equal (NFKC). `cafe` without the accent does not find `café`.
 
 ## 7. How the cases are stored
 
 **Place:** `web/tests/read-1-cases/`. It is the only place that the present tests reach without any change to a build file, because the container of the website sees only `web/`. U06 decides in its own plan whether it reads this folder or takes a copy with a hash check.
 
-- `cases.json`, the list. For each answer: number, title, operation, origin, **the complete request with every key,** file, size in bytes, SHA-256, `contract` (`accept` or `refuse`), `website` (the public result), basis (`R`, `F` or `Z`) and its place in the contract. S-01 also has the text of the service duty.
+- `cases.json`, the list. For each answer: number, title, operation, origin, **the complete request with every key,** file, size in bytes, SHA-256, basis (`R`, `F` or `Z`) with its place in the contract, and **three results that are never merged into one:** `contract`, what READ-1 says (`accept`, `refuse` or `not_stated`); `additional_rule`, what this test set expects beyond READ-1 (`refuse` or null); `website`, the public result of today. **X-15 to X-18, and only they, have `contract: not_stated` and `additional_rule: refuse`;** they are never called refusals of READ-1. S-01 also has the text of the service duty.
 - `catalogue.json`: the small catalogue and B-01 to B-12, each with request, expected records, basis and kind (`text` or `complete`).
 - `answers/`: one file for each answer, exactly the bytes that would be sent. No template and no program that builds them, so that both languages read the same thing.
 - `README.md`, half a page: what this is, and that everything is invented.
@@ -287,7 +289,7 @@ Revision 1 called this case D-06, a difference. **It is none:** contract and web
 |---|---|
 | T17-01 | Every listed file exists once, with the listed size and hash; no file is unlisted; every number is unique; 70 answers (C 10, P 8, E 11, X 24, Y 11, D 5, S 1) and 12 behaviour cases |
 | T17-02 | All 70 answers give the listed public result, with the listed request, through the unchanged reader |
-| T17-03 | D-01 to D-05 are tested with today's result and name `contract: refuse`. S-01 names `contract: accept` and the duty of the service, and is not counted as a difference |
+| T17-03 | D-01 to D-05 are tested with today's result and name `contract: refuse`. S-01 names `contract: accept` and the duty of the service, and is not counted as a difference. X-15 to X-18, and no other case, name `contract: not_stated` and `additional_rule: refuse` |
 | T17-04 | **Text:** for B-04 to B-09 the website's own text comparison finds exactly the listed records among the 22 |
 | T17-05 | **States:** C-01, C-10, E-03 and E-07 lead to four different page states. The fifth, a missing record, is checked as the public result `unavailable` of a detail request; that this gives the 404 page is shown by the existing browser tests, not here |
 | T17-06 | Counter-test: one changed byte, one wrong expected result and one unlisted file each make the test fail |
@@ -295,7 +297,7 @@ Revision 1 called this case D-06, a difference. **It is none:** contract and web
 | T17-08 | All existing tests, type check, lint and the build in the container pass. No existing test is changed |
 | T17-09 | The finished website contains nothing from the folder |
 | T17-10 | The comparison with `main` shows only the allowed files |
-| T17-11 | **Complete:** B-01, B-02, B-03, B-10, B-11 and B-12 have every key and refer only to existing records. The test output and the report say that their behaviour is **not tested** and belongs to U06 |
+| T17-11 | **Complete:** B-01, B-02, B-03, B-10, B-11 and B-12 have every key, and every **expected** record exists in the invented catalogue. The absent and the malformed id in the request of B-11 are valid input of a negative case, are marked as such and are no error. The test output and the report say that their behaviour is **not tested** and belongs to U06 |
 
 **Stop and report** if an answer gives another result than listed, if a criterion needs a change in `web/src/`, or if a real name seems necessary. A result is never adjusted to make a test pass.
 
