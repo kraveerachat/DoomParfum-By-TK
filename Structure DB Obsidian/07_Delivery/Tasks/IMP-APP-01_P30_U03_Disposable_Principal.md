@@ -1121,3 +1121,22 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 | [[2026-12-22_IMP-APP-01_S15_Summary]] | S15 | `822f7388ded70a905722b6431ebd1ee3ddbeb6870227f7e3fa67739493a73aa3` | PUBLIC_SAFE |
 
 **Next action:** the Owner commissions one independent review with [[2026-12-22_IMP-APP-01_S15_Successor_Review_Handoff]]. Publication needs a new authorization.
+
+## Session S16 (2026-12-25): `main` integration and one review request
+
+**State:** CLOSED. COMPLETE as a session; U03 BLOCKED. Agent: Claude Code (author). Starting SHA `1f2642e09300c6bbb2034e8d63e2afb9a90c5c65`. Class A, part of a sprint (§4.8).
+
+- **Work:** `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` taken in at `01f39bb7f997d84236abcc5cf8bd08ba72e845e1`; four shared files conflicted, both sides kept in full. Review request [[2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff]] at `03c5975735438ff3bf065ccc0af363c0938c5d73`, SHA-256 `240bf72fba8592e366c7ced34e9ff64077d56a4fb58d0a8e87ec227f8e34110b`. It joins the open questions of S14 and S15 for #43 and #44; both older handoffs are unchanged.
+- **Unchanged:** `service/` tree `8ec25691b60aa4c4c930f079065f9859e1edd872` (equal to `2b78464`), migrations 001 to 009, contract, amendments, receipts. The gate table of S15 stays valid.
+- **Checks:** validator tests 27 of 27; documentation validator 44/43 messages, known from before, not a clean result; privacy scan 0 hits.
+- **Not run:** service tests, because the tested code is byte for byte that of the full run of S15; T39, H1, any security assessment.
+- **Decisions:** none by a reviewer. The Owner ordered the sprint.
+- **For the Owner:** W-R7 and C-PROV wait for each other as written (part P of the request). The author's reading only.
+- **Next action:** the Owner sends the request to ChatGPT. Then own runs by a person (part C).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `38ecea41399922709c76ee9ec4c5fc40bed42529`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Report.md` | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Summary.md` | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` |

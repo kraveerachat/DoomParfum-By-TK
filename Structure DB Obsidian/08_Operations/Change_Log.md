@@ -1463,3 +1463,7 @@ New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]]
 ## 2026-12-22 — IMP-APP-01 S15: M6-PX integrated into U03-T11
 
 Local only, tests only. After the merge of PR #45 the raw M6 check at prefixes 005 and 006 is asserted under the M6-PX rule instead of skipped (`2b78464`). Service, migrations and images unchanged. U03 stays BLOCKED. [[2026-12-22_IMP-APP-01_S15_Report]]
+
+## 2026-12-25 — IMP-APP-01 S16: `main` taken in, review request for #43 and #44
+
+One request joins the open questions of S14 and S15 and separates reading from own runs. No code, contract or gate is changed. [[2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff]]

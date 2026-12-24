@@ -1842,3 +1842,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-22 | IMP-APP-01 / S15 | Claude Code | #39, #41, #45 MERGED | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (head `84513e7`) | `service/tests/` (6 files); report, handoff, summary (new); task note; Backlog, Change_Log, Agent_Run_Log | fresh cluster: M6-PX 8/8, 26/26 controls, T11 11/11; full regression 614 run, 3 skipped, 0 failures | author verification only; U03 BLOCKED; LOCAL_ONLY | tests `2b78464`; records commit follows |
+
+## 2026-12-25 — IMP-APP-01 S16: `main` integration and one review request
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-APP-01 / S16 | Claude Code (author) | #39 MERGED | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft at `1f2642e` | Shared logs (merge), review handoff, task note, logs | Validator tests 27/27; validator 44/43, inherited; `service/` tree unchanged | U03 BLOCKED; LOCAL_ONLY | `01f39bb`, `03c5975`, records in this commit |
