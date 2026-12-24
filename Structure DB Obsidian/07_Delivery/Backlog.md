@@ -733,3 +733,10 @@ IMP-READ-01 (building the test cases) is a proposed ID and starts only after tha
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r3 `62a1a63` READY (planning review), receipt written, LOCAL_ONLY | Publication; Owner merge; then IMP-READ-01 |
+
+## 2026-12-25 — PR Workstream Index update: IMP-READ-01
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED 2026-12-24 | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | Merged as `d6244a2` | None |
+| IMP-READ-01, shared READ-1 test cases | IMPLEMENTATION | NOT CREATED | `test/imp-read-01-shared-read-1-test-cases` | `d6244a2` | Built at `f987810`, author's evidence only, LOCAL_ONLY | Draft PR; non-author review; receipt; Owner merge |

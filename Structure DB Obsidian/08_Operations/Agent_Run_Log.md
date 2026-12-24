@@ -1703,3 +1703,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | DPT-PLAN-017 / S4 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | N/A | Receipt, report, summary, findings response, task note, backlog, decision log, logs | Review of r3 READY, documents only; T17-01 to T17-11 NOT RUN | planning_review_ready; LOCAL_ONLY | This commit |
+
+## 2026-12-25 — IMP-READ-01 S1
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-READ-01 / S1 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED | NOT CREATED | `web/tests/read-1-cases/`, `web/tests/read-1-cases.test.ts`, records | T17-01 to T17-11 pass (author); unit 225 of 225; Chrome 330 of 330; Edge 330 of 330; B-01, 02, 03, 10, 11, 12 behaviour NOT TESTED | Review PENDING; LOCAL_ONLY | `f987810`, records in this commit |

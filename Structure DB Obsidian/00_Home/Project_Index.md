@@ -322,3 +322,6 @@ New S4 records supersede historical publication/decision status without changing
 
 ## 2026-12-25 — DPT-PLAN-017 revision 2
 [[DPT-PLAN-017_r2_Findings_Response]]: answers to the planner findings and the steps to the start of IMP-READ-01.
+
+## 2026-12-25 — IMP-READ-01 S1
+[[IMP-READ-01_Shared_READ-1_Test_Cases]], [[2026-12-25_IMP-READ-01_S1_Report]], [[2026-12-25_IMP-READ-01_S1_Summary]], [[IMP-READ-01_Review_Handoff]]. Test files only.
