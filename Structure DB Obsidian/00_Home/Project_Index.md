@@ -316,3 +316,15 @@ New S4 records supersede historical publication/decision status without changing
 
 ## 2026-11-28 — IMP-WEB-02 S10
 [[2026-11-28_IMP-WEB-02_S10_Report]], [[2026-11-28_IMP-WEB-02_S10_Summary]], [[2026-11-28_180705_IMP-WEB-02_Frontend_V1_1]], [[IMP-WEB-02_Draft_PR_Package]]. [[IMP-WEB-02_Frontend_V1_1]]
+
+## 2026-12-24 — DPT-PLAN-017 Shared READ-1 test cases
+[[DPT-PLAN-017_Shared_READ-1_Test_Cases]], [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]]. Planning only.
+
+## 2026-12-25 — DPT-PLAN-017 revision 2
+[[DPT-PLAN-017_r2_Findings_Response]]: answers to the planner findings and the steps to the start of IMP-READ-01.
+
+## 2026-12-25 — IMP-READ-01 S1
+[[IMP-READ-01_Shared_READ-1_Test_Cases]], [[2026-12-25_IMP-READ-01_S1_Report]], [[2026-12-25_IMP-READ-01_S1_Summary]], [[IMP-READ-01_Review_Handoff]]. Test files only.
+
+## 2026-12-25 — IMP-READ-01 S2
+[[2026-12-25_IMP-READ-01_Non_Author_Review]], [[2026-12-25_IMP-READ-01_S2_Report]], [[2026-12-25_IMP-READ-01_S2_Summary]], [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]].

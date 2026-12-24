@@ -1263,6 +1263,38 @@ The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this 
 
 Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
 
+## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
+
+New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-24 — DPT-PLAN-017 S2: published, review requested
+
+Plan r1 is on GitHub as Draft #57. The request for an independent review is ready. Plan, READ-1 and code are unchanged. [[2026-12-24_DPT-PLAN-017_S2_Report]]
+
+## 2026-12-25 — DPT-PLAN-017 S3: plan revision 2
+
+The basis of every case is named, the duty of the service is separated from the form of the answer, and the open choices of U06 stay open. READ-1 and code are unchanged. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: search comparison decided
+
+The Owner answered P17-1 with yes: search compares text as the mock does today. Plan r2 is published in Draft #57 and unchanged; its check is pending. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: plan revision 3
+
+The planner closed the five findings on r1 and asked for two corrections of wording. The case list now keeps the contract, an additional rule and the website's result apart, and an id that is absent on purpose is valid input. No case, READ-1 rule or code is changed. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: planning closeout
+
+Plan r3 passed the planning review and the one receipt is written. Building waits for the Owner's merge. [[2026-12-25_013015_DPT-PLAN-017_Shared_READ-1_Test_Cases_Planning]]
+
+## 2026-12-25 — IMP-READ-01 S1: shared READ-1 test cases
+
+70 invented answers, a small invented catalogue and one test now show what the website makes of READ-1, and wait for the read service (U06). The website's code, READ-1 and the database are unchanged. [[IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — IMP-READ-01 S2: review and closeout
+
+A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]
+
 ## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
 
 Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]
