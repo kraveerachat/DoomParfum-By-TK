@@ -17,8 +17,8 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 |---|---|---|---|---|
 | 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
 | **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
-| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner.** ChatGPT only if the Owner decides that it counts (R-34) | **PENDING,** no reviewer appointed |
-| **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
+| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **ChatGPT in a new chat.** The Owner decided that it counts as fresh and not an author (R-34) | **PENDING,** message ready |
+| **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | **A person** (R-34); separate verdict | **PENDING,** nobody named |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
@@ -29,8 +29,8 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | No. | Condition | Can ChatGPT do it? |
 |---|---|---|
 | 8 | Did not write the plan; fresh session; states earlier advice | **Yes,** in a new chat |
-| 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **The Owner must decide whether it counts** |
-| 4 | The same | It suggested the idea behind A1, so it would judge its own idea. **The Owner must decide;** a person is cleaner |
+| 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24,** for version `6543af4` and with that disclosure |
+| 4 | The same | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
 | 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
 
 Claude Code wrote all of these texts and cannot be their reviewer, in either workstream.
@@ -62,9 +62,9 @@ Option R is the Owner's preferred direction, not a final approval. Do not judge 
 H-2; they belong to a specialized security review.
 ```
 
-## 3 and 4 together: one package
+## 3 and 4: one package, two reviewers
 
-**Send this message:** [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]. It leads to the [review package](https://github.com/kraveerachat/DoomParfum-By-TK/blob/cd1492c0dd7fbc30637f4acbc836e76d0190c30a/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-PLAN-015_U02_A1_Combined_Review_Package.md), published on 2026-12-23, which covers policy r3 and amendment A1 with **two separate verdicts**. The next two sections stay as background.
+**Send the two messages in** [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]: the first to ChatGPT for policy r3, the second to a person for A1. Both lead to the [review package](https://github.com/kraveerachat/DoomParfum-By-TK/blob/cd1492c0dd7fbc30637f4acbc836e76d0190c30a/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-PLAN-015_U02_A1_Combined_Review_Package.md), published on 2026-12-23, which covers policy r3 and amendment A1 with **two separate verdicts**. The next two sections stay as background.
 
 ## 3. Identity policy, revision 3
 

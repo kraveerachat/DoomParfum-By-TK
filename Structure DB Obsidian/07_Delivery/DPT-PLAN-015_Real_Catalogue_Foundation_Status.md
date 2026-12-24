@@ -61,7 +61,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 | Unit | State | Can be prepared or built | Independent review | Owner decision | Blocked by |
 |---|---|---|---|---|---|
 | **U01** human review of claims | BLOCKED | Nothing more; the package is ready | Planning review of r14; then security review with Q-F and G-IND | Hand-over of the two private files (U2-H); later the claim reviewer and BatchA with DATA-01, DATA-04, SEQ-01 | These reviews |
-| **U02** identity and edition | NOT STARTED; policy r3 and A1 proposed | Nothing more; the package is ready | **PENDING:** a fresh reader, two separate verdicts | Who reviews (R-34); then the policy, A1, second person (P2) | U01 for accepted claims |
+| **U02** identity and edition | NOT STARTED; policy r3 and A1 proposed | Nothing more; the package is ready | **PENDING:** policy r3 by ChatGPT in a new chat; A1 by a person | Who is the person for A1 (A1-P); then the policy, A1, second person (P2) | U01 for accepted claims |
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44) | Nothing before the review | Security successor review: B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV, W-R7 | Commission it (S1) | This review |
 | **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, with a security review of the write role; then code | Right to store, field by field; right to show for name and brand | U01, U02, U03 |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
@@ -160,7 +160,8 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **M55, M54** | Both merged by the Owner on 2026-12-24: #55 at 13:17 UTC, `c90600f`; #54 at 13:57 UTC, `b424475` | No live use, no gate, no real data |
 | **P16-r3** | For plan r3: the words of the preview notice, LT-17 left out of the preview, ports 3000 and 3100, branch by the workflow | Planning only. The 44 texts are unchanged |
 | **ED1** | Option B: prepare an amendment to DATA-02 with its own review | DATA-02 stays in force. No identity is accepted |
-| **U02-R** | Only a fresh reviewer who is not an author | No reviewer is named yet |
+| **U02-R** | Only a fresh reviewer who is not an author | Stays in force; R-34 says who meets it |
+| **R-34** | 2026-12-24: for policy r3 (`6543af4`) a new ChatGPT chat counts, with the disclosure. A1 waits for a person | Both verdicts are still PENDING. Nothing is accepted. DATA-02 stays in force |
 | **P2** | Stays open until an eligible person is named | Every identity stays OPEN |
 | **TXT-1** | All 44 texts approved as recommended, LT-13 with sentence (a) | Wording only. No live version, no change in V1.2 |
 | **ROLES** | 2026-12-24: Claude Code is the only development agent, in two workstreams. ChatGPT plans and reviews where it is eligible. Gemini, Codex and other AI agents only with explicit authorization | Rule text prepared as DPT-GOV-WORKFLOW-003, local only, in force after its merge. No reviewer condition is changed |
@@ -170,13 +171,13 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **R-34** | Who reads policy r3 and amendment A1? The condition is fresh and not an author. Does ChatGPT in a new chat count, separately for each text? | r3: yes, with the disclosure. A1: better a person, because ChatGPT suggested its idea. No other AI model is assumed | [[DPT-PLAN-015_Review_Handoff_Set]] |
+| **A1-P** | Which person reviews amendment A1? | Anyone who did not write it and has not worked on the project | [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]], message 2 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, now, because U04 cannot be built without it. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 | **P17** | Who reviews DPT-PLAN-017? Compare search text as in the mock today (P17-1)? | ChatGPT in a new chat is eligible; yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r1_Review_Handoff` on its branch |
 
-**When the reviewer of policy r3 and A1 is found:** send the prepared message; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
+**The two messages** for policy r3 and A1 can be sent now; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 
 **Later, before U04:** permission to store and to show the name and the brand of the first perfume, answered together. **Later:** U1 (security review of r14), U3 (who answers the claims) and W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.

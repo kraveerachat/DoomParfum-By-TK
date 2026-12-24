@@ -863,3 +863,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Publication authorization:** #50 from `c9b8045ecf803aa018b4a6f03c26bb9604d88167` to `c3ffab4ba01a32eea6745f6032e23e4398773f1f`, and the first publication of DPT-PLAN-017 at `5adddcca432c024a7071e047e697c31efaef0a80` as one Draft PR (#57). Used and ended after the read-back at 15:02:34Z.
 - **Not decided:** any merge, a reviewer for policy r3, A1 or DPT-PLAN-017, P17-1, P2, S1, the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: R-34, reviewers of policy r3 and amendment A1
+
+- **Human Owner decision:** for policy r3 at `6543af45a37f6fa6c6dc7e26bc2b6dddc065717c`, a new ChatGPT chat counts as the reviewer required by U02-R. Amendment A1 waits for a person.
+- **Condition:** the answer states that an earlier ChatGPT conversation reviewed revision 2 and that its findings led to revision 3.
+- **Not decided:** any verdict, the policy, A1, the person for A1 (A1-P), P2, P17-1, U2-H, S1, any publication or merge. DATA-02 stays in force. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
