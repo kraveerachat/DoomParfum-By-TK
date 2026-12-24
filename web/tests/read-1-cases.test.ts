@@ -159,7 +159,7 @@ test("T17-03: D-01 to D-05 are accepted by the website today although the contra
   assert.match(duty.service_duty ?? "", /licence notice or a credit.*unavailable/);
 });
 
-test("T17-04: Text. The website's own comparison finds exactly the listed records of B-04 to B-09", () => {
+test("T17-04: Text. The website's own comparison finds exactly the listed records of B-04 to B-09; whether a service searches notes is NOT TESTED HERE", () => {
   const cases = folder.behaviour.filter((c) => c.kind === "text");
   assert.deepEqual(ids(cases), numbers("B", 9).slice(3));
   const listed = folder.records.filter((r) => r.state === "listed");
@@ -178,6 +178,9 @@ test("T17-04: Text. The website's own comparison finds exactly the listed record
     LANTERN: [1, 2, 3, 13, 14, 15], "house north": [1, 4, 7, 10, 13, 16, 19, 22], "โคมไฟ": [8, 20], "%": [6, 18], _: [7, 19],
     "café": [10, 22], wide: [12], "Example note": [], zzz: [], ".*": [],
   });
+  // The records have no notes, so an empty result for "Example note" says nothing about a search in notes.
+  assert.ok(folder.records.every((r) => sameKeys(r, ["no", "id", "name", "brand", "state"])));
+  assert.match(cases.find((c) => c.no === "B-09")!.rule ?? "", /notes is not tested here.*U06/);
 });
 
 test("T17-05: States. Four answers lead to four page states; a missing record is the public result `unavailable`", async () => {
@@ -270,6 +273,13 @@ test("T17-11: Complete. B-01, B-02, B-03, B-10, B-11 and B-12 are whole; their B
     });
   }
   assert.deepEqual(folder.behaviour.find((c) => c.no === "B-11")!.steps.map((s) => s.request_id_is), ["hidden", "absent", "malformed"]);
+  // B-10: two scenarios with a token each. A shared token would already be too old for the second one.
+  const tokens = folder.behaviour.find((c) => c.no === "B-10")!;
+  assert.deepEqual(tokens.steps.map((s) => [(s.request as ListRequest).query_text, s.cursor_from_step, s.wait_seconds, s.expect.outcome]), [
+    ["", null, 0, "ok"], ["", 1, 61, "invalid_request"],
+    ["", null, 0, "ok"], ["lantern", 3, 0, "invalid_request"],
+  ]);
+  assert.match(tokens.rule ?? "", /own token/);
   const pages = (no: string) => folder.behaviour.find((c) => c.no === no)!.steps.map((s) => [s.expect.records.length, s.expect.has_more]);
   assert.deepEqual(pages("B-01"), [[10, true], [10, true], [2, false]]);
   assert.deepEqual(pages("B-02"), [[11, true], [11, false]]);

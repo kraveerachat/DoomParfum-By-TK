@@ -147,7 +147,7 @@
       "basis": "R",
       "place": "Request",
       "answer": "C-10",
-      "rule": null,
+      "rule": "The text comparison shows only that the three texts are in no listed name and no listed house. The records here have no notes. That a service does not search notes is not tested here and belongs to U06, with a released record that has a note of this name.",
       "steps": [
         {"request":{"schema":"post30.catalogue.request.v1","query_text":"Example note","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}},
         {"request":{"schema":"post30.catalogue.request.v1","query_text":"zzz","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}},
@@ -162,11 +162,12 @@
       "basis": "R",
       "place": "Budget: Page and cursor, for the refusal; DPT-PLAN-014, 5.3, for the code",
       "answer": "E-03",
-      "rule": null,
+      "rule": "Two separate scenarios, each with its own token: steps 1 and 2, then steps 3 and 4. In the second one the token is not too old; only the other search text is the reason for the refusal.",
       "steps": [
         {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
         {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":61,"request_id_is":null,"expect":{"outcome":"invalid_request","records":[],"has_more":null}},
-        {"request":{"schema":"post30.catalogue.request.v1","query_text":"lantern","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"invalid_request","records":[],"has_more":null}}
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"lantern","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":3,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"invalid_request","records":[],"has_more":null}}
       ]
     },
     {
