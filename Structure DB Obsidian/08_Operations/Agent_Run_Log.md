@@ -1703,3 +1703,21 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | DPT-PLAN-017 / S4 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | N/A | Receipt, report, summary, findings response, task note, backlog, decision log, logs | Review of r3 READY, documents only; T17-01 to T17-11 NOT RUN | planning_review_ready; LOCAL_ONLY | This commit |
+
+## 2026-12-25 — IMP-READ-01 S1
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-READ-01 / S1 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED | NOT CREATED | `web/tests/read-1-cases/`, `web/tests/read-1-cases.test.ts`, records | T17-01 to T17-11 pass (author); unit 225 of 225; Chrome 330 of 330; Edge 330 of 330; B-01, 02, 03, 10, 11, 12 behaviour NOT TESTED | Review PENDING; LOCAL_ONLY | `f987810`, records in this commit |
+
+## 2026-12-25 — IMP-READ-01 S1, publication
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-READ-01 / S1 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) Draft at `52695b5` | Task note, backlog, this log | Publication read-back passed; code unchanged | Review PENDING; this record LOCAL_ONLY | This commit |
+
+## 2026-12-25 — IMP-READ-01 S2
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-READ-01 / S2 | Claude Code (author); ChatGPT (review, read only) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) Draft at `52695b5` | Test, README.md, catalogue.json; review record, receipt, records | Unit 225 of 225; Chrome 329 of 330, then 330 of 330 in a second run (one timing failure of an existing test, explained in the S2 report); Edge 330 of 330; both builds pass | ACCEPT WITH FINDINGS, two LOW resolved; receipt written; LOCAL_ONLY | `3f8e602`, records in this commit |
