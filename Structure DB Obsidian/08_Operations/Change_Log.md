@@ -1227,6 +1227,42 @@ Records the publication and adds the sequence from the second check to the first
 
 Plan r3 reviewed: READY. Receipt written, start of IMP-WEB-05 prepared. The plan and the website are unchanged. [[2026-12-23_DPT-PLAN-016_S6_Report]]
 
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1: proposal for consolidated sprints
+
+Proposes how one Owner instruction for several tasks is carried out and recorded. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S2: proposal r2
+
+Adds the check against the existing rules and the matching sentence for `AGENTS.md`. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S2_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S3: proposal r3
+
+Records Draft #54 and explains the practical effects of W-1 to W-3. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S4: answers W-1 to W-3, proposal r4
+
+Records the Owner's three answers, makes the text fit both rule files, and adds the package for review and closeout. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
+
+Records the publication and adds the reviewer message. Proposal and rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
+
+Proposal r5 answers W4-B01 to W4-B03; the review is stored unchanged. Both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S7: rules r5 published
+
+Records the publication and the closeout sequence. Proposal and both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S8: rule text applied, closeout
+
+The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this branch; not in force before the Owner's merge. Receipt written. [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]]
+
+## 2026-12-24 — DPT-GOV-WORKFLOW-002 S9: `main` taken in after #55
+
+Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
+
 ## 2026-12-24 — IMP-WEB-05 S1: local preview without mock data
 
 Adds a third website build, `nodata`, for this computer only: Home, Catalogue, Notes, About and 404 in English and Thai, without invented and without real fragrances. In the mock the title of a list card now comes first for a screen reader. `live` stays closed. Not accepted yet. [[2026-12-24_IMP-WEB-05_S1_Report]]

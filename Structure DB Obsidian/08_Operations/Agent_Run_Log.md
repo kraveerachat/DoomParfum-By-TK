@@ -1614,6 +1614,60 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-016 / S6 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `e52eb53` | N/A | Review record, receipt, entry point, task note, report, summary, logs | V1.2 on unchanged code 215/330/330 passed; validator 30/29, none from new text | PLANNING REVIEW READY; LOCAL_ONLY | This commit |
 
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1 (proposal)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S1 | Claude Code (author) | Not created | N/A | Proposal, task note, report, summary, logs | Validator: none new against `main` | W-1 to W-3 open; LOCAL_ONLY | this commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S2 (proposal r2)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S2 | Claude Code (author) | Not created | N/A | Proposal r2, task note, report, summary, logs | Validator 30/29, none from new text | W-1 to W-3 open; LOCAL_ONLY | `f131a6c` and this commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S3 (Draft PR, r3)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S3 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `503f0b0` | N/A | Proposal r3, task note, report, summary, logs | Publication read back; validator 30/29, none from new text | W-1 to W-3 open; LOCAL_ONLY | `1b7e926` and this commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S4 (answers, r4)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S4 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `503f0b0` | N/A | Proposal r4, task note, report, summary, logs | Text tested on copies of both files; validator 30/29, none from new text | W-1 to W-3 yes; not in force; review open; LOCAL_ONLY | `b99a976` and this commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S5 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `bbf65cf` | N/A | Reviewer message, task note, report, summary, logs | Publication read back; validator 30/29, none from new text | Review PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S6 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `bbf65cf` | N/A | Proposal r5, review record, package, task note, report, summary, logs | Change tested on copies; validator 30/29, none from new text | Second check PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S7: rules r5 published
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S7 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `454264b` | N/A | Task note, report, summary, logs | Publication read back; validator 30/29, none from new text | Second check PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S8: rule text applied, closeout
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-GOV-WORKFLOW-002 / S8 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Draft at `454264b` | N/A | Both rule files (`622f194`), review record, receipt, task note, report, summary, logs | Both hashes as expected; validator 30/29, none from new text | PLANNING REVIEW READY; NOT IN FORCE; LOCAL_ONLY | This commit |
+
+## 2026-12-24 — DPT-GOV-WORKFLOW-002 S9: `main` taken in after #55
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | DPT-GOV-WORKFLOW-002 / S9 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Ready for Review at `5d7fd52` | N/A | Merge of `main` (both logs), task note, report, summary, logs | Both rule files, proposal and receipts unchanged; validator 30/29, none from new text | PLANNING REVIEW READY; NOT IN FORCE; LOCAL_ONLY | `63a9c85` and this commit |
+
 ## 2026-12-24 — IMP-WEB-05 S1: pages without mock data
 
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
