@@ -43,6 +43,7 @@ State: CLOSED. 2026-12-24. Class B. Starting SHA `b4244759a119996c317bcbb5122ff4
 - **Checks:** 66 of 66 invented answers gave the listed result with an unchanged copy of the website's reader, in a temporary folder; the search results were equal in Node and Python; documentation validator 10/9 messages, all old links in two overview pages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
 - **Not run:** T17-01 to T17-10; B-01, B-02 and B-10 to B-12; the website's own tests (no code changed); independent review.
 - **Limits:** the trial was made by the author, and its files were not kept.
+- **Correction to the shared report:** 10/9 is the state of the work commit: 8 old links in two overview pages and 2 older messages about test evidence of the database scripts (1 in the second mode). With the two logs of this session the branch has 38/37 messages. All 28 additional ones are old links that already stand on `main`; none comes from the new text. The report is not edited.
 - **Next action:** first publication as one Draft PR if the Owner allows it; planning review by a non-author; answer to P17-1; receipt.
 
 ## Reports index
