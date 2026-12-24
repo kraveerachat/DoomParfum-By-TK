@@ -1346,3 +1346,7 @@ Records both merges and brings the overview pages up to date. Policy r3, A1, DAT
 ## 2026-12-24 — DPT-PLAN-015 S26: #50 and #57 published
 
 Records the ninth publication. Policy r3, A1, DATA-02 and all claim states are unchanged. [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-24 — DPT-PLAN-015 S27: storing and reading compared with the database
+
+Adds ten gaps, DB-1 to DB-10, to the U04 to U07 proposals and corrects stale state lines. No contract, policy or claim state is changed. [[2026-12-24_DPT-PLAN-015_S27_Report]]
