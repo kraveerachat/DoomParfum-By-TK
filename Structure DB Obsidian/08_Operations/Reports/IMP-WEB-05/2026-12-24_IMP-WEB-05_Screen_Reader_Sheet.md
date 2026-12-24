@@ -21,7 +21,7 @@ For the person who listens. It takes place on the Owner's computer, because the 
 | Program and version, browser and version | |
 | English voice, Thai voice | |
 
-**Narrator:** start and stop Ctrl+Windows+Enter. Next heading H. List of headings Narrator+F6. Page title Narrator+T. Use Edge.
+**Narrator:** start and stop Ctrl+Windows+Enter. Next heading H. List of headings Narrator+F6. Page title Narrator+T. Next voice Narrator+Alt+Plus. **What was just said, to copy the exact words: Narrator+Alt+X.** The Narrator key is Caps Lock or Insert. Use Edge.
 
 | Line | Do this | Expected | Heard, English page | Heard, Thai page | OK? |
 |---|---|---|---|---|---|
@@ -37,6 +37,17 @@ For the person who listens. It takes place on the Owner's computer, because the 
 **S-7:** in Thai text, "DoomParfum By TK" and the names of fonts and licences have no language mark of their own; the same is true for the short "TH" and "EN". Please say whether you can understand them.
 
 **S-8, for the Owner:** `docker run -d --rm --name doomparfum-web-05-mock -p 127.0.0.1:3101:3000 doomparfum-web:imp-web-05-mock`, and at the end `docker stop doomparfum-web-05-mock`. This does not touch the demo on port 3000, which still has the old order.
+
+**Words on the Thai pages, for comparison only; they are not results:**
+
+| Line | Text on the page |
+|---|---|
+| S-1 | Title "หน้าแรก · DoomParfum By TK"; notice "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง" |
+| S-2 | Explore: "ยังไม่มีน้ำหอมที่พร้อมแสดง" |
+| S-4 | "ค้นหาจากชื่อหรือแบรนด์"; help "ค้นหาเฉพาะชื่อน้ำหอมและแบรนด์" |
+| S-5 | Windows "ค้นหา", "โปรไฟล์", "เมนู"; Close is "ปิด" |
+| S-6 | "ไม่พบหน้านี้"; link "กลับไปยังแคตตาล็อก" |
+| S-8 | "ไม่มีภาพให้แสดง" comes after the perfume name |
 
 ## What the Thai column needs
 

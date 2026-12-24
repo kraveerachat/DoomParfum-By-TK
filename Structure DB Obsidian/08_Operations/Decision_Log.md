@@ -714,3 +714,11 @@ These answer the three questions of the same day.
 - **F-01, U7A-13:** the stand-in container is accepted as equal evidence for the test on this computer, subject to the workflow and the plan. The accepted demo was not stopped on purpose, and must not be stopped.
 - **Not included:** U7A-09, U7A-11, the receipt, Ready for Review, a merge, installing a voice or a program, any live use.
 - [[2026-12-24_IMP-WEB-05_S3_Report]]
+
+## 2026-12-24 — Human Owner: direction for Draft V1 (IMP-WEB-05)
+
+- **Observed by the Owner** in desktop and mobile layouts: the website opens and works normally; no layout problem; the layout is acceptable for Draft V1.
+- **Direction:** no change of design, layout, localization or wording in this stage. Refinement is deferred to Version 2, after Draft V1 and the core data functionality; recorded in [[Backlog]] without a task or PR.
+- **Direction:** complete Draft V1 on the existing roadmap; no new design or language tasks and no unnecessary planning branches.
+- **Not included:** U7A-14 in full (pages, languages, port 3100 and 375 px are not named), U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge, and every gate for real data.
+- [[2026-12-24_IMP-WEB-05_S4_Report]]

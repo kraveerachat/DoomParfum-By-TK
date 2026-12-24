@@ -14,7 +14,7 @@ source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 | Part | Who | State on 2026-12-24 |
 |---|---|---|
 | Three decisions | The Owner | **DONE** |
-| A. Look at the four pages (U7A-14) | The Owner | **OPEN** |
+| A. Look at the four pages (U7A-14) | The Owner | **PARTLY DONE:** looked, desktop and mobile layout; pages and languages not yet named |
 | B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] |
 | C. Short second look | The reviewer | OPEN, after A and B |
 
@@ -49,6 +49,17 @@ On every page: the line "Local preview — no real fragrance data" under the hea
 
 Pictures do not replace this look.
 
+### What the Owner has said, 2026-12-24
+
+The Owner has inspected the website in desktop and mobile layouts:
+
+- The website opens and works normally.
+- No layout problem was identified.
+- The current layout is acceptable for Draft V1.
+- No change of design, layout, localization or wording is requested during this development stage. Refinement of design and language is deferred to Version 2 ([[Backlog]]).
+
+**Not said, so not filled in above:** which pages, which languages, whether it was the preview on port 3100, and whether the mobile layout was 375 px wide. U7A-14 asks for the four pages in both languages, on the desktop and in phone size. One sentence of the Owner closes this.
+
 ## Part C. The reviewer
 
 - [ ] The listening sheet says who listened, with what and in which language, and has a result for each line
@@ -65,6 +76,6 @@ Pictures do not replace this look.
 | U7A-13 | **Met with equal evidence, accepted by the Owner** | The reviewer confirms it in Part C |
 | U7A-09, WEB-01 | NOT RUN: condition 5 | S-8 in English and Thai |
 | U7A-11 | NOT RUN: S-1 to S-7 | The listening sheet, English and Thai |
-| U7A-14 | NOT RUN | Part A and the written answer |
+| U7A-14 | **PARTIAL:** layout acceptable for Draft V1, desktop and mobile | The Owner's confirmation of pages, languages, port 3100 and 375 px |
 
 Stays NOT RUN, not required here: a real phone, Firefox, Safari, a second screen reader.

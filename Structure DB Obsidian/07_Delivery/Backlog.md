@@ -706,3 +706,15 @@ Supersedes the IMP-WEB-03 row above for state only.
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | `plan/p30-sus1-lr08-localized-404` | `540d049` | r5 reviewed, L1 = R for planning, receipt written; LOCAL_ONLY | Publication, Ready for Review, Owner merge |
+
+## 2026-12-24 — Deferred to Version 2: design and language refinement
+
+Direction of the Human Owner on 2026-12-24 (IMP-WEB-05). **DEFERRED.** No task ID, branch, plan or PR exists for these items, and none is created now. They are considered after Draft V1 and the core data functionality are complete, and then go through the normal intake. The approved design and texts stay in force until then.
+
+| Item | Today |
+|---|---|
+| Refinement of design and layout | The current layout is acceptable for Draft V1; no fault is known |
+| Refinement of English and Thai wording | The approved texts stay, including the text of a refused search (P16-DN01) |
+| Thai display font (T1) and the other optional design tests T2 to T8 | Defaults stay; they already waited for the Owner's choice |
+
+Not part of this list: the open listening test of [[IMP-WEB-05_Pages_Without_Mock_Data]]. It is an acceptance condition, not a refinement.
