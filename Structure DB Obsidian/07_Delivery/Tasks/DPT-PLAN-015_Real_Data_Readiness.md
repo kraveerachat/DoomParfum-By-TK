@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 to S28 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 to S29 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -104,6 +104,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-24_DPT-PLAN-015_S25_Summary]], shared with DPT-PLAN-017 | S25 | `a12caef9805b1842d8ba9d53ae6d4d12e9958366cd4613ad231296742df0ae8c` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S27_Report]] | S27 | `a0045b5f062956e5ca56db85f0504353f46f071e16a1a915ab9c7d6bad59668e` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S27_Summary]] | S27 | `bb494f0ce17eacdd5323d098edead02a4552178bc944e10a4030fdb1d068792b` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S29_Report]] | S29 | `0849979a87fe51a0f452507040b8eeee7022c3b8de05032396e4d3ee0b0ef916` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S29_Summary]] | S29 | `79985f16c3b930cbad0505c511a002ecb574f5dfbc5cccbbf8fcda365b24aa8b` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **LOCAL_ONLY.**
 
@@ -511,3 +513,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `f
 - **Not run:** independent reviews; database and website test suites (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates and reviewer conditions. S28 is LOCAL_ONLY.
 - **Next action:** the Owner sends the message for DPT-PLAN-017 to ChatGPT and decides R-34.
+
+### Session S29: reviewers of policy r3 and A1
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `2924a742dd2e084e2df0a8f41d8265c66042fefe`. Full record: [[2026-12-24_DPT-PLAN-015_S29_Report]]; summary: [[2026-12-24_DPT-PLAN-015_S29_Summary]].
+
+- **Work:** decision recorded and the joint message split in two, at `0c63dffa8fd394e87861af60ed1a06ceb0018d45`. The package, policy r3 and A1 are not edited.
+- **Decisions:** R-34 (Human Owner): a new ChatGPT chat counts for policy r3; A1 waits for a person. None by a reviewer.
+- **Checks:** links and file hashes of both messages checked; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; database and website test suites (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; DATA-02 and all gates. S29 is LOCAL_ONLY.
+- **Next action:** the Owner sends message 1 to ChatGPT and names a person for A1.

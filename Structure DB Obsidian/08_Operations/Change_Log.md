@@ -1354,3 +1354,7 @@ Adds ten gaps, DB-1 to DB-10, to the U04 to U07 proposals and corrects stale sta
 ## 2026-12-24 — DPT-PLAN-015 S28: who may review
 
 The reviewer requests no longer assume another AI model. No reviewer condition is changed. [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-24 — DPT-PLAN-015 S29: reviewers of policy r3 and A1
+
+Records the Owner decision R-34 and gives each reviewer an own message. No policy, contract or claim state is changed. [[2026-12-24_DPT-PLAN-015_S29_Report]]
