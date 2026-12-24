@@ -1350,3 +1350,7 @@ Records the ninth publication. Policy r3, A1, DATA-02 and all claim states are u
 ## 2026-12-24 — DPT-PLAN-015 S27: storing and reading compared with the database
 
 Adds ten gaps, DB-1 to DB-10, to the U04 to U07 proposals and corrects stale state lines. No contract, policy or claim state is changed. [[2026-12-24_DPT-PLAN-015_S27_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S28: who may review
+
+The reviewer requests no longer assume another AI model. No reviewer condition is changed. [[DPT-PLAN-015_Real_Data_Readiness]]

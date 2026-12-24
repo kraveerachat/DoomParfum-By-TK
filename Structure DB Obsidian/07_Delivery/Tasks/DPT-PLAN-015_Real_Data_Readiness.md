@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 and S27 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 to S28 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -111,6 +111,13 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 |---|---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Report.md` | S26 | `95ca5e128d36f9556635d1e6479b283277359eb014bec4cc424d9ec256e37036` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Summary.md` | S26 | `58a2748bbace42bbad6d4e03ad9ae7c6c31e64a62bb659c33dbcbb1e9dc73b15` |
+
+**S28 is shared with DPT-GOV-WORKFLOW-003 and not part of this branch or PR** (§4.8). Record task DPT-GOV-WORKFLOW-003, branch `plan/dpt-gov-workflow-003-agent-roles`, no PR, commit `a34ff8db4f769e011204557d45b0c89da7a1181a`, **LOCAL_ONLY**.
+
+| Path from the repository root | Session | SHA-256 |
+|---|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-GOV-WORKFLOW-003/2026-12-24_DPT-GOV-WORKFLOW-003_S1_Report.md` | S28 | `9b3df3a450c82566573d9be719f6665caa71a312c22c5449efc312defc130e24` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-GOV-WORKFLOW-003/2026-12-24_DPT-GOV-WORKFLOW-003_S1_Summary.md` | S28 | `206a0de8703f7a76e3b4e0fe60327e0bf592287f6cac81675624a92b6f4fa163` |
 
 ## Receipt
 
@@ -493,3 +500,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `5
 - **Not run:** independent reviews; database and website test suites (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S27 is LOCAL_ONLY.
 - **Next action:** the Owner names a reviewer for policy r3 and A1.
+
+### Session S28: who may review
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `fde9b43db29ffa5898a40d835aeae002ede17af9`. Shared record: see the Reports index.
+
+- **Work:** three pages corrected at `fd869d3d3d9d2561fccf5556fad9877754510a97`: no other AI model is assumed as reviewer, and each open review says whether ChatGPT meets its condition. The published package, policy r3 and A1 are not edited.
+- **Decisions:** the roles of the agents (Human Owner, 2026-12-24). Whether ChatGPT counts for policy r3 and A1 stays open (R-34).
+- **Checks:** documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; database and website test suites (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates and reviewer conditions. S28 is LOCAL_ONLY.
+- **Next action:** the Owner sends the message for DPT-PLAN-017 to ChatGPT and decides R-34.

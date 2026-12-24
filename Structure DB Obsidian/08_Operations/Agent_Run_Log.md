@@ -1796,3 +1796,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-24 | DPT-PLAN-015 / S27 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `c3ffab4` | N/A | U04-U07 proposals, status page, project status, report, summary, task note, logs | 28 cases in a temporary database; validator 57/56, none from new text | Policy r3 and A1 PENDING; LOCAL_ONLY | `ef6c9ad`, records in this commit |
+
+## 2026-12-24 — DPT-PLAN-015 S28: who may review
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | DPT-PLAN-015 / S28 | Claude Code (author) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft at `c3ffab4` | N/A | Handoff set, reviewer message, status page, task note, logs | Validator 57/56, none from new text | Reviews PENDING; LOCAL_ONLY | `fd869d3`, records in this commit |
