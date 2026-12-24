@@ -1270,3 +1270,7 @@ Adds a third website build, `nodata`, for this computer only: Home, Catalogue, N
 ## 2026-12-24 — IMP-WEB-05 S2: source review answered, acceptance prepared
 
 Stores the review (ACCEPT WITH FINDINGS), takes in `main` after #54 and adds one checklist for all checks by people. U7A-13 is corrected from passed to partial. The website code is unchanged. [[2026-12-24_IMP-WEB-05_S2_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S3: Owner decisions and sheets for the checks by people
+
+Records the publication of #56 at `fd74235` and three Owner decisions; adds a one-page sheet for the listening test. No website code changed. [[2026-12-24_IMP-WEB-05_S3_Report]]

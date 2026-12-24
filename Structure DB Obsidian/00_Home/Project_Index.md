@@ -322,3 +322,6 @@ New S4 records supersede historical publication/decision status without changing
 
 ## 2026-12-24 — IMP-WEB-05 S2
 [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]], [[2026-12-24_IMP-WEB-05_Functional_Source_Review]], [[2026-12-24_IMP-WEB-05_S2_Report]], [[2026-12-24_IMP-WEB-05_S2_Summary]]. [[IMP-WEB-05_Pages_Without_Mock_Data]]
+
+## 2026-12-24 — IMP-WEB-05 S3
+[[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]], [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]], [[2026-12-24_IMP-WEB-05_S3_Report]], [[2026-12-24_IMP-WEB-05_S3_Summary]]. [[IMP-WEB-05_Pages_Without_Mock_Data]]

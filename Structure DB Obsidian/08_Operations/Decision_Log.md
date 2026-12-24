@@ -704,3 +704,13 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **OPEN 2, P16-DN01:** keep the approved text of a refused search in the preview, or approve other words? The author suggests to keep it.
 - **OPEN 3, F-01:** is a second container of the same image equal evidence for "demo stopped, preview unchanged" (U7A-13)? The author suggests yes.
 - These are suggestions of the author, not decisions. [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]
+
+## 2026-12-24 — Human Owner: three decisions for IMP-WEB-05
+
+These answer the three questions of the same day.
+
+- **Phone size:** 375 px in a browser is enough for this local preview; a test on a real phone is deferred. This is not the acceptance of U7A-14, which still needs the Owner's look and written confirmation.
+- **P16-DN01:** the approved text of a refused search stays. No change of words or code.
+- **F-01, U7A-13:** the stand-in container is accepted as equal evidence for the test on this computer, subject to the workflow and the plan. The accepted demo was not stopped on purpose, and must not be stopped.
+- **Not included:** U7A-09, U7A-11, the receipt, Ready for Review, a merge, installing a voice or a program, any live use.
+- [[2026-12-24_IMP-WEB-05_S3_Report]]
