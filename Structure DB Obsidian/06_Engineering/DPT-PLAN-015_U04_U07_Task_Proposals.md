@@ -4,25 +4,25 @@ project: DoomParfum By TK
 type: task_proposals
 status: proposed
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [doomparfum, planning, real-data, database, frontend]
 source_of_truth: "../../README.md"
 ---
 
 # Task proposals U04 to U07: from accepted facts to the live catalogue
 
-Concrete proposals for the four units between the first accepted claim and the first live page. **No unit is authorized, no task ID is assigned, no code was written.** Each unit needs its own merged plan. It builds on [[DPT-PLAN-015_Live_Catalogue_Preparation]] (field mapping, states, response shapes) and changes no contract. Code facts are from V1.2 at `1f54af8`.
+Concrete proposals for the four units between the first accepted claim and the first live page. **No unit is authorized, no task ID is assigned, no code was written.** Each unit needs its own merged plan. It builds on [[DPT-PLAN-015_Live_Catalogue_Preparation]] (field mapping, states, response shapes) and changes no contract. Code facts are from V1.2 at `1f54af8`. **Section 15 compares sections 2, 3, 4 and 9 with the database and corrects them (DB-1 to DB-10).**
 
 ## 1. Order, start conditions and next step
 
 | Unit | Delivers | Code may start when | Next step, and when |
 |---|---|---|---|
-| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store is given, and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
+| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
 | **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
-| **U06** | Service that answers READ-1 | U05 is accepted | Shared test cases first, beside U05 |
-| **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | #48 and #51 are merged (2026-12-23). Next is the planning PR for the parts without real data, **`DPT-PLAN-016`;** see section 14 |
+| **U06** | Service that answers READ-1 | U05 is accepted | Shared test cases first. They are planned as DPT-PLAN-017 (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57), not reviewed) |
+| **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is being built as IMP-WEB-05. The parts with real data wait |
 
-**Nothing may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
+**Nothing with real data may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
 
 ## 2. U04: store reviewed facts
 
@@ -30,11 +30,11 @@ Concrete proposals for the four units between the first accepted claim and the f
 
 | Question | Proposal |
 |---|---|
-| Who may write? | One database role of its own, used only by a command that a person starts. Never the website or the read service. To be compared with the accepted U03 design |
+| Who may write? | One database role of its own, used only by a command that a person starts. Never the website or the read service. **The U03 design leaves no place for this role yet: DB-2** |
 | What goes in? | One file for each record with three parts: accepted claims (U01), the identity decision (U02), the permission to store. If one part is missing, nothing is written |
 | How is the edition stored? | Only a wording of the house goes into `edition_label`. `NOT STATED` stays in the decision record; the field is empty |
 | Which time is written? | The retrieval time of the exact file, from the two retrieval results. Check and review times come from the people who did them |
-| What if an identity is reopened? | First it stops being shown, then the new decision is added. Nothing is deleted |
+| What if an identity is reopened? | First it stops being shown (how: DB-6), then the new decision is added. Nothing is deleted |
 | What if the same file comes twice? | Refused, with no change |
 
 **U04-2, one write path.** Input: one reviewed decision. Output: all rows, or none.
@@ -43,11 +43,11 @@ Concrete proposals for the four units between the first accepted claim and the f
 |---|---|---|
 | 1. Source and rights | `sources`, `rights_assessments` | Each of the seven uses stated on its own. `checked_at` is the time of the real check |
 | 2. Captured record | `source_records` | `retrieved_at` from [[DPT-PLAN-015_Retrieval_R1_Result]] (house, materials) and [[DPT-PLAN-015_Retrieval_R_CSV_Result]] (perfumes), never "now". File hash and revision |
-| 3. Identity | `entities`, `brands`, `perfumes`, `entity_source_links` | Only from an accepted U02 decision. New UUID, never the source key |
-| 4. Observation | `source_observations` | The exact source value and its status. An empty source field is not written until DATA-04 is answered |
-| 5. Selection | `canonical_selections` | Human reviewer's decision, real time, reason |
+| 3. Identity | `entities`, `brands`, `perfumes`, `entity_source_links` | Only from an accepted U02 decision. New UUID, never the source key. The short name (`slug`) that the tables require: DB-10 |
+| 4. Observation | `source_observations` | The exact source value and its status; for the link to the brand see DB-3. An empty source field is not written until DATA-04 is answered |
+| 5. Selection | `canonical_selections` | Human reviewer's decision, real time, reason. **Only possible with permission to show (DB-1)** |
 | 6. Stored value | `brands.name`, `perfumes.name`, … | Must equal the selected observation |
-| 7. Audit | `audit_events` | Written by the database |
+| 7. Audit | `audit_events` | Written by the database for selections and conflicts only; the rest by the command (DB-7) |
 
 **Must fail:** invented or future time; missing right; value different from the observation; one claim used for another field; two perfumes merged by name; half a note list; the same decision twice. **Undo:** a new selection. Old evidence is never changed.
 
@@ -68,7 +68,7 @@ class CatalogueRepository(Protocol):
 - Permission is checked before searching, counting and paging.
 - A field without an accepted and permitted value comes back as `unknown` or `unavailable`, with no value.
 
-**Must pass:** the role reads zero rows without U05; an expired right hides the value at once; a hidden and a missing record look the same; 0, 1, 20 and 21 records; a cursor from another session is refused.
+**Must pass:** the role reads zero rows without U05; an expired right hides the value at once, and only this value (DB-5); a record that is not approved is never returned (DB-6); a hidden and a missing record look the same; 0, 1, 20 and 21 records; a cursor from another session is refused.
 
 ## 4. U06: application service
 
@@ -82,7 +82,8 @@ One read-only service with two operations, exactly as READ-1 describes them.
 - Uses the U03 login and session; adds no second way in.
 - Checks rights and session again directly before sending.
 - Limits: 64 KiB for a page, 128 KiB for a record, 512 bytes for an error.
-- **Shared test cases:** recorded answers that both the Python service and the validator in `web/src/read` must accept or refuse in the same way.
+- "The same errors" means the eight codes of READ-1 with their fixed sentences.
+- **Shared test cases:** recorded answers that both the Python service and the validator in `web/src/read` must judge as listed in DPT-PLAN-017.
 
 ## 5. U07: live pages
 
@@ -173,7 +174,7 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 
 ## 9. Two permissions for each field: to store and to show
 
-**Storing and showing are separate decisions of the Owner.** Neither follows from the other, from the licence text or from an accepted claim. Today both are NOT GRANTED for every field.
+**Storing and showing are separate decisions of the Owner.** Neither follows from the other, from the licence text or from an accepted claim. Today both are NOT GRANTED for every field. **They are separate, but for name and brand both are needed before U04, because the database accepts no selection without permission to show (DB-1).**
 
 | Field of the first record | Claims | To store | To show | First version |
 |---|---|---|---|---|
@@ -181,7 +182,7 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 | Brand name | 028; 004 must agree | Needed | Needed | Shown |
 | Source keys | 001, 003, 027 | Needed, to link the source | Not asked | Never shown |
 | Credit and licence line (LT-23) | From the source record | Needed | **Required** with every record | Shown |
-| Concentration | 006 | Optional | Optional | "Not available" until its meaning is accepted |
+| Concentration | 006 | Optional | Optional | "Not available" until its meaning is accepted. It can be stored without being shown (DB-1) |
 | Notes | 009 to 012 | Later | Later | "Not available". Needs the contract for notes |
 | Year | 005 (UNKNOWN) | Nothing to store | Whether the page may say "Not recorded" (DATA-04) | "Not recorded" or "Not available" |
 | Link to the source page | 013 | Optional | Optional | Left out |
@@ -191,7 +192,7 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 1. An "allowed" needs evidence, the name of the person who checked, and the real time of the check. The database refuses an "allowed" without evidence.
 2. One row covers one stated `scope`. The scope names the fields; "the whole dataset" is not a scope.
 3. **Keeping the source's own value next to ours is also storage.** The permission must cover both, or U04 writes neither.
-4. An expired or withdrawn permission hides the field at the next request. The stored row stays, marked, until the Owner decides about deletion. *Open question for U04-1.*
+4. An expired or withdrawn permission hides the field at the next request. The stored row stays, marked, until the Owner decides about deletion. *Open question for U04-1.* A permission can be withdrawn but never extended or exchanged; see DB-4.
 5. Permission for text never covers images, and permission for one house never covers another one.
 
 ## 10. From state to approved text
@@ -216,15 +217,15 @@ This is option A of decision D-LIVE-1, approved by the Owner as a direction.
 
 ## 11. What can be planned now, and what is blocked
 
-State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. It gives no permission to build.**
+State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means documents. It gives no permission to build.**
 
 | Task | Plan now | Build | Blocked by |
 |---|---|---|---|
 | **U04-1** contract for storing | Prepared in sections 2 and 9; the planning PR follows the U02 policy | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
 | **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
-| **U06** application service | **Yes:** the shared test cases of section 12 need no database | No | U05 |
-| **U07-A** live pages, tested with invented answers | **Final specification written:** `DPT-PLAN-016`, revision 2. Its review and merge are open | After its own merged plan. The merged map lets a presentation part on invented data run beside the other units | #51 merged on 2026-12-23. Open: the Owner's merge of the plan |
+| **U06** application service | **Done:** the shared test cases are planned as DPT-PLAN-017 r1; review and merge are open | The test cases after that merge (IMP-READ-01); the service not | U05 for the service |
+| **U07-A** live pages, tested with invented answers | Done: `DPT-PLAN-016`, merged with #55 on 2026-12-24 | In progress as IMP-WEB-05, in its own workstream | Nothing |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
 
 **U03 stays a condition for every private read or write.** Nothing in U07-A shows, stores or fetches a real value.
@@ -239,7 +240,7 @@ State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. I
 
 **From mock to live, one place.** V1.2 chooses its data source in `server/reader.ts`. In mode `live` it uses a closed reader today, which answers "temporarily unavailable". U07-B replaces only this one. The pages do not change with the data source.
 
-**Shared test cases for U06 and the website.** One set of recorded, invented answers that both sides must judge alike:
+**Shared test cases for U06 and the website.** **Replaced by DPT-PLAN-017 r1** (66 answers, 12 behaviour cases; not reviewed). This first list is kept as history:
 
 | No. | Answer | Both sides |
 |---|---|---|
@@ -263,7 +264,7 @@ State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. I
 
 ## 14. Draft: first web plan after the merge of #51 (U07-A)
 
-**Replaced on 2026-12-23 by the complete plan `DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md`** (own branch, not published yet). If the two differ, that plan counts. It corrects this draft in three points: the live build stays closed and a third build is added; the experimental 404 function is allowed only for the local preview and under conditions (Owner, 2026-12-23); the mock texts must be left out of the build itself. The draft below is kept as history.
+**Replaced on 2026-12-23 by the complete plan `DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md`** (merged with #55 on 2026-12-24). If the two differ, that plan counts. It corrects this draft in three points: the live build stays closed and a third build is added; the experimental 404 function is allowed only for the local preview and under conditions (Owner, 2026-12-23); the mock texts must be left out of the build itself. The draft below is kept as history.
 
 | Item | Proposal |
 |---|---|
@@ -278,3 +279,44 @@ State after the merge of #48 (V1.2) on 2026-12-23. **Planning means documents. I
 | **Open for the Owner** | Texts for sign-in later (U07-2); the wording if a page has to say that no edition is stated |
 
 **Why this is useful early:** it removes the mock content and settles all honest states before the first real record. It does not make that record arrive sooner; U01 to U03 decide that.
+
+## 15. Compared with the database and READ-1
+
+**Author's check, 2026-12-24.** Read: migrations 001 to 008, the principal contract [[Post_PR30_U03_Application_Principal_Contract_r7]], READ-1. Tried: 28 cases with invented rows in a new, empty PostgreSQL 16 without network, which was removed afterwards. No existing database was opened. **This is no acceptance evidence, and the proposals below decide nothing;** they are input for U04-1 and U05-1. The cases are listed in [[2026-12-24_DPT-PLAN-015_S27_Report]].
+
+### What the proposals did not say
+
+| No. | Found | Proposal |
+|---|---|---|
+| **DB-1** | A value can be **selected** only with permission to store **and** to show. With permission to store alone, only the source observation can be written | The Owner decides both for perfume name, link to the brand and brand name **before U04**, not before U07. "Store, do not show" is an observation without a selection; the catalogue column stays empty |
+| **DB-2** | U03 gives the private area to the application's login, which may only read. A second login cannot write there. And only a curator may enter **another person** as reviewer | Three ways, below. To be settled in U04-1 |
+| **DB-3** | The link from perfume to brand is our own UUID. The source key in that place is refused | The value is our UUID. `claim_locator` points to the source field `house_id`, and `transform_version` names the rule. The source key stays in the house's source record |
+| **DB-4** | A permission can only be withdrawn. Its end date cannot be moved, a source record cannot get another permission, and the same file row cannot be entered again under the same key | Decide the key **before the first write**, because it can never be changed: source key plus permission number, for example `<key>#p1`. An end date only if the permission really has one. A renewal means new record, observations and selections |
+| **DB-5** | The existing function `entity_visible` hides the **whole** record as soon as one selected value loses its permission. READ-1 hides only the field | U05 does not use this function. Name lost: the record is left out. Brand or another field lost: this field is `unavailable` |
+| **DB-6** | In a private area the same function also shows drafts and archived records. A name cannot be withdrawn by selecting an empty value | A record stops being shown when its `review_status` is no longer `approved`. U05 returns only approved perfumes that are not archived, and a brand only under the same rule |
+| **DB-7** | The database writes an audit entry for selections and conflicts, but none when a record is approved or hidden | The U04 command writes that entry in the same transaction. Number and SHA-256 of the identity decision go into the reason of the selection, because no column exists for them |
+| **DB-8** | The database accepts a retrieval time in the future, and a permission to show without licence or credit | The U04 command refuses both. U06 checks the credit again before sending; without it the field is `unavailable`, as READ-1 says |
+| **DB-9** | READ-1 allows one origin record for each field, but a brand rests on two facts, and a note list on many | One origin record only if publisher, licence and credit are the same for all of them, with the **oldest** review and permission dates and the link of the shown name. Otherwise `unavailable`. *Not tried; for U05-1* |
+| **DB-10** | Brand and perfume need a unique short name (`slug`) that no claim contains | The record's own UUID. Never a source key, and no name that could look like an accepted fact |
+
+### DB-2: who writes
+
+| Way | Effect | Tried |
+|---|---|---|
+| **A. A write rule of its own for the U04 role, limited to this one area** (recommended) | A new migration with U04. U03 stays as it is | A complete record up to `approved` was written, with a person as reviewer |
+| B. A shared area: the writer owns it, the application's user is a reader | Changes the U03 contract, which plans a private area | Works: the application's user reads and cannot write |
+| C. Write as database administrator | No separation, all row rules are bypassed | Not recommended |
+
+Way A gives the role membership in `dpt_curator`, which today may also change public data. **U04-1 must limit that, and this part of its plan needs a security review.**
+
+### Tests that U04 to U06 must add
+
+| Unit | Must be shown |
+|---|---|
+| **U04** | A value with permission to store only ends without selection and without a catalogue value. The writer cannot write into another area; the reading login cannot write at all. A second permission for the same file row works. Approving and hiding leave an audit entry. A future time and a missing licence or credit are refused |
+| **U05** | Draft, archived and reopened records are never returned. Lost permission for name, brand and one other field: three different results. One origin record for a brand from two facts |
+| **U06** | A required credit that is missing makes the field `unavailable`. All cases of DPT-PLAN-017, once that plan is merged |
+
+### Effect on the order
+
+U01, U02, U03, U04, U05, U06, U07-B stays the order. **One thing moves forward:** permission to show name and brand is needed before U04. Nothing here lets a unit start earlier.

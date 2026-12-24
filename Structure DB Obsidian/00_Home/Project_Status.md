@@ -12,6 +12,10 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-24 — U04 to U06 compared with the database
+
+Ten gaps between the proposals for storing and reading and the real database are recorded (DB-1 to DB-10, [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 15). One changes the order of decisions: permission to show name and brand is needed before U04. No reviewer has answered for #50 or #57. Nothing is accepted; LOCAL_ONLY.
+
 ## 2026-12-24 — #50 and DPT-PLAN-017 published as Drafts
 
 Supersedes "LOCAL_ONLY" in the entry below. On GitHub: Draft #50 `c3ffab4` and the new Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) `5adddcc`. Both wait for reviewers; nothing is accepted. IMP-WEB-05 has its own Draft #56.

@@ -37,19 +37,19 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | **First perfume** | The evidence in four separate kinds: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2 | One look at the maker's page; seven accepted claims; a second person | Owner, then reviewers |
 | **Enough evidence?** | For identity: U02 policy, sections 2 and 7 | For claims in general: how many sources are enough, and what to do when good sources disagree (question G3 of the U01 planning review) | U01 reviewer |
 | **Right to store** | The question is prepared field by field: [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 9 | NOT GRANTED for any field | Owner, before U04 |
-| **Right to show** | The same | NOT GRANTED for any field | Owner, before U07 |
+| **Right to show** | The same | NOT GRANTED for any field | Owner. **For name and brand before U04,** because the database selects no value without it; everything else before U07 |
 | **Credit** | Wording recorded: "Scento — Scento Perfume Database", link, licence link, note of changes | Its place on the page. The wording LT-23 is approved. The publisher states CC BY 4.0; its right to every field is NOT VERIFIED | Owner, with the texts |
 
 ## 3. Preparation of the live website
 
 | Unit | Prepared | First thing to settle | Waits for |
 |---|---|---|---|
-| **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, how a mistake is undone, and what happens to a stored value whose permission ends | U01, U02, U03 |
-| **U05**, reading | Two read functions and their rules | Which rows the application may read | U03, U04 |
+| **U04**, storing | Steps of one write, tables, cases that must fail; compared with the database on 2026-12-24 | Who may write (DB-2), the key of a source record (DB-4), how a mistake is undone, and what happens to a stored value whose permission ends | U01, U02, U03 |
+| **U05**, reading | Two read functions and their rules | Which rows the application may read (DB-5, DB-6); one origin record for a brand (DB-9) | U03, U04 |
 | **U06**, service | Two operations, limits; plan for shared test cases (DPT-PLAN-017, Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)) | Nothing new; READ-1 is the design | U05 |
 | **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state, final specification of a first step without real data (U07-A) | UP-G1, H-1, H-2 for real data | U06 |
 
-Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
+Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its section 15.
 
 - **An honest empty catalogue is a valid first live page.** LT-41 and LT-42 are written for it. It must never be used when the service has failed; that case has its own text and status 503.
 - **From V1.2 we keep** the page design, the read contract with its validator, search, list, detail page and placeholders. **We leave out** invented records, families, articles and the mock markers.
@@ -63,7 +63,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 | **U01** human review of claims | BLOCKED | Nothing more; the package is ready | Planning review of r14; then security review with Q-F and G-IND | Hand-over of the two private files (U2-H); later the claim reviewer and BatchA with DATA-01, DATA-04, SEQ-01 | These reviews |
 | **U02** identity and edition | NOT STARTED; policy r3 and A1 proposed | Nothing more; the package is ready | **PENDING:** a fresh reader, two separate verdicts | Who reviews (R-34); then the policy, A1, second person (P2) | U01 for accepted claims |
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44) | Nothing before the review | Security successor review: B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV, W-R7 | Commission it (S1) | This review |
-| **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, then code | Right to store, field by field | U01, U02, U03 |
+| **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, with a security review of the write role; then code | Right to store, field by field; right to show for name and brand | U01, U02, U03 |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
 | **U06** read service | NOT STARTED; the design exists. **Shared test cases planned** as DPT-PLAN-017 r1, not merged | **The shared test cases (IMP-READ-01), after the merge of DPT-PLAN-017.** They need no database | Plan, then code | P17-1 and the merge of DPT-PLAN-017 | U05 for the service; nothing else for the test cases |
 | **U07-A** pages without data, local preview | Plan merged with #55; **IN PROGRESS as IMP-WEB-05** in its own workstream | Building, permitted since the merge of #55 | Later a functional review and a person with a screen reader | The look at the pages | Nothing |
@@ -111,7 +111,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | B3 | U02 policy reviewed and accepted; amendment A1 to DATA-02 reviewed, accepted and merged (ED1 = B); `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
 | B4 | One look by a person at the maker's page of the perfume, with address and time | Owner or a named person |
 | B5 | U03: successor review for B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV and W-R7 | Security reviewer, Owner |
-| B6 | Permission to store the needed fields; U04 built and reviewed | Owner, agent, reviewer |
+| B6 | Permission to store the needed fields, **and to show name and brand;** U04 built and reviewed | Owner, agent, reviewer |
 
 **Must also happen before it is visible**
 
@@ -120,7 +120,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | B7 | U05 and U06 built and reviewed | Agent, reviewers |
 | B8 | **DONE 2026-12-23:** V1.2 (#48) merged, as the base of the live pages | – |
 | B9 | Amendment r5 (#51): checked, L1 = R, **merged 2026-12-23**. **Open:** H-1 and H-2, and the tests of the live 404 | Specialized reviewer, Owner |
-| B10 | Permission to show; the 44 texts are approved since 2026-12-23; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
+| B10 | Permission to show any further field; the 44 texts are approved since 2026-12-23; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
 
 **Can wait:** images, matching, collection, deployment outside this computer, a Thai display font, showing the concentration and the notes of the first perfume, the other 39 claims, the validator follow-ups F1 to F3, more mock pages.
 
@@ -178,4 +178,4 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 **When the reviewer of policy r3 and A1 is found:** send the prepared message; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 
-**Later:** U1 (security review of r14), U3 (who answers the claims) and W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.
+**Later, before U04:** permission to store and to show the name and the brand of the first perfume, answered together. **Later:** U1 (security review of r14), U3 (who answers the claims) and W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.
