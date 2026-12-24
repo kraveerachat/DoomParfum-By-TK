@@ -1748,3 +1748,21 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 **Blockers (unchanged):** W-R7 BLOCKED; PB-1, PB-2 and PB-3 unsatisfied; C-PROV not authorized; T45 and the amended T47 depend on this amendment; the focused successor review of r15 is pending.
 
 **Next action:** the Owner commissions the focused successor review of r15 at `27e144b`. LOCAL_ONLY; publication needs a new authorization.
+
+### 2026-12-25 — DPT-PLAN-011 W-R7 S16: integration of `main` (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `cb34a1f219a16c34af3d20bad0fd36704e24ab73`. Class A, part of a sprint (§4.8).
+
+- **Work:** `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` taken in at `e06310eeca6777361f87bb3e34294eb6e286c714`. This note and both logs conflicted; both sides are kept in full.
+- **Unchanged:** W-R7 r15 (`27e144bd3d4e78581adccabdf6feafe623c38156`, blob `9e562e135aae0c3f73fefafb277531ccaa6da7ec`), migrations, receipts. No new revision.
+- **Review request:** part A1 of `2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff`, on the branch of #43, commit `03c5975735438ff3bf065ccc0af363c0938c5d73`, LOCAL_ONLY. It asks only about S12-W7-02 and S12-W7-03. Its part P asks about the order of W-R7 and C-PROV.
+- **Checks:** validator tests 27 of 27; documentation validator 35/34 messages, known from before, not a clean result; privacy scan 0 hits. **Not run:** any experiment.
+- **Blockers:** r15 not reviewed; PB-1, PB-2 and PB-3 unsatisfied; C-PROV not authorized; T45 and the amended T47 wait for this amendment.
+- **Next action:** the Owner sends the request.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `38ecea41399922709c76ee9ec4c5fc40bed42529`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Report.md` | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Summary.md` | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` |

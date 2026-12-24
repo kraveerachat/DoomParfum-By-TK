@@ -1383,3 +1383,7 @@ W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r15_Rep
 ## 2026-12-22 — DPT-PLAN-011 W-R7: `main` integrated (records only)
 
 - `main` `de3e190` (PRs #45 and #49) merged into the branch of Draft PR #44, locally. The r15 text is unchanged. No gate changed.
+
+## 2026-12-25 — DPT-PLAN-011 W-R7 S16: `main` taken in
+
+Records only. Revision 15 is unchanged and not reviewed.
