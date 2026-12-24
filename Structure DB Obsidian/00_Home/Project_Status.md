@@ -12,6 +12,10 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — DPT-PLAN-017 revised; no new answer for the real catalogue
+
+ChatGPT assessed DPT-PLAN-017 r1: READY WITH CHANGES. Revision 2 answers the five findings (local, not checked). #57 is not merged, so IMP-READ-01 is not started. Policy r3, A1, U01 and U03 have no reviewer answer. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
 ## 2026-12-24 — U04 to U06 compared with the database
 
 Ten gaps between the proposals for storing and reading and the real database are recorded (DB-1 to DB-10, [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 15). One changes the order of decisions: permission to show name and brand is needed before U04. No reviewer has answered for #50 or #57. Nothing is accepted; LOCAL_ONLY.

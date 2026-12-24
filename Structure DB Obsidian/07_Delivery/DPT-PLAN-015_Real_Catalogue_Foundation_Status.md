@@ -4,18 +4,18 @@ project: DoomParfum By TK
 type: planning_support
 status: proposed
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, planning, real-data, roadmap]
 source_of_truth: "../../README.md"
 ---
 
 # Real catalogue: current state and the way to the first perfume
 
-For the Human Owner. State on 2026-12-24, `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4`. This page replaces [[DPT-PLAN-015_Owner_Decision_Packet_S7]] and the state columns of [[DPT-PLAN-015_Milestone_Roadmap]]. The units and their prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. **Nothing here authorizes work, accepts a claim or grants a right.**
+For the Human Owner. State on 2026-12-25, `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4`. This page replaces [[DPT-PLAN-015_Owner_Decision_Packet_S7]] and the state columns of [[DPT-PLAN-015_Milestone_Roadmap]]. The units and their prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. **Nothing here authorizes work, accepts a claim or grants a right.**
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are being built as IMP-WEB-05; the rules are in force. Policy r3 and amendment A1 share one review package and still have no reviewer. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are built as IMP-WEB-05 (Draft #56, not accepted yet); the rules are in force. Policy r3 waits for ChatGPT in a new chat, amendment A1 for a person; neither has an answer. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -65,8 +65,8 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44) | Nothing before the review | Security successor review: B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV, W-R7 | Commission it (S1) | This review |
 | **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, with a security review of the write role; then code | Right to store, field by field; right to show for name and brand | U01, U02, U03 |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
-| **U06** read service | NOT STARTED; the design exists. **Shared test cases planned** as DPT-PLAN-017 r1, not merged | **The shared test cases (IMP-READ-01), after the merge of DPT-PLAN-017.** They need no database | Plan, then code | P17-1 and the merge of DPT-PLAN-017 | U05 for the service; nothing else for the test cases |
-| **U07-A** pages without data, local preview | Plan merged with #55; **IN PROGRESS as IMP-WEB-05** in its own workstream | Building, permitted since the merge of #55 | Later a functional review and a person with a screen reader | The look at the pages | Nothing |
+| **U06** read service | NOT STARTED; the design exists. **Shared test cases planned** as DPT-PLAN-017; r1 assessed by ChatGPT, READY WITH CHANGES; r2 answers it, local, not checked, not merged | **The shared test cases (IMP-READ-01), after the merge of DPT-PLAN-017.** They need no database | Plan, then code | P17-1 and the merge of DPT-PLAN-017 | U05 for the service; nothing else for the test cases |
+| **U07-A** pages without data, local preview | Plan merged with #55; **built as IMP-WEB-05,** Draft #56, acceptance pending, in its own workstream | Building, permitted since the merge of #55 | Later a functional review and a person with a screen reader | The look at the pages | Nothing |
 | **U07-B** live pages | BLOCKED; V1.2 merged, 44 texts approved, L1 = R as a plan | Nothing before U06 | Specialized review of H-1 and H-2; then code | Right to show; UP-G1 | U03, U06, H-1, H-2, UP-G1 |
 | **U08** taking in one image | NOT STARTED | Rights research for one file | Plan, then code | Permission for each image | U02, U03, U04; an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | Storage options; screen-reader text in two languages | Plan, then code | Right to show the image | U06, U07, U08 |
@@ -81,7 +81,7 @@ U04 to U06 may be tested with invented test rows. That does not replace an accep
 
 | Group | What belongs to it |
 |---|---|
-| **Goes on now, without real data** | IMP-WEB-05 (U07-A), in progress. Then the shared test cases of U06, after the merge of DPT-PLAN-017 |
+| **Goes on now, without real data** | IMP-WEB-05 (U07-A), acceptance. Then the shared test cases of U06, after the merge of DPT-PLAN-017 |
 | **Next, as soon as policy r3 is accepted** | The storage contract of U04 as a planning PR of its own. It is the next document on the way to the first perfume; building it still waits for U01, U02 and U03 |
 | **Needs an independent review** | Now: policy r3 and A1; U01 r14; U03. Later: the functional review of U07-A; H-1 and H-2; every later unit |
 | **Needs a decision of the Owner** | Section 8, "Still open" |
@@ -131,7 +131,7 @@ The first record is `afnan-9-am` with its house: **name, brand and source credit
 ```text
 now, side by side     U01 planning review · check of U02 r3 and of A1 · U03 successor review
                       one look at the maker's page
-beside it             building the pages without data (U07-A, IMP-WEB-05);
+beside it             accepting the pages without data (U07-A, IMP-WEB-05);
                       shared test cases for U06 (DPT-PLAN-017, then IMP-READ-01)
 then                  U01 security review ► Q-F ► BatchA ► seven claims ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
@@ -176,7 +176,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, now, because U04 cannot be built without it. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
-| **P17** | Who reviews DPT-PLAN-017? Compare search text as in the mock today (P17-1)? | ChatGPT in a new chat is eligible; yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r1_Review_Handoff` on its branch |
+| **P17-1** | Compare search text in the read service as in the mock today? The check of DPT-PLAN-017 r2 stays with ChatGPT in the existing conversation | Yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r2_Findings_Response` on its branch |
 
 **The two messages** for policy r3 and A1 can be sent now; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 

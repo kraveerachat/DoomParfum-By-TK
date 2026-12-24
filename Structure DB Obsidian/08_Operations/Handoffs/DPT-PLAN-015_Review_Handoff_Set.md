@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, review, handoff, public-safe]
 source_of_truth: "../../../README.md"
 ---
@@ -22,13 +22,13 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
-| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc` | A non-author in a fresh session: **ChatGPT is eligible** in a new chat | **PENDING,** not sent yet. The message is in `DPT-PLAN-017_r1_Review_Handoff` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
+| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc`; now r2 `104e85a` | ChatGPT, not the author, in the existing conversation | **r1 ANSWERED** 2026-12-25: READY WITH CHANGES, preliminary. **r2: check PENDING;** first it must be published. The message is in `DPT-PLAN-017_r2_Findings_Response` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 
 | No. | Condition | Can ChatGPT do it? |
 |---|---|---|
-| 8 | Did not write the plan; fresh session; states earlier advice | **Yes,** in a new chat |
+| 8 | Did not write the plan; states earlier advice. A fresh session was only the author's wish and is withdrawn (2026-12-25): no accepted rule asks for it, and the Owner keeps the coordination in the existing conversation | **Yes** |
 | 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24,** for version `6543af4` and with that disclosure |
 | 4 | The same | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
 | 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
