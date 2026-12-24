@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: pending-no-reviewer-appointed
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [doomparfum, planning, real-data, review, handoff, public-safe]
 source_of_truth: "../../README.md"
 ---
@@ -13,7 +13,7 @@ source_of_truth: "../../README.md"
 
 For the Human Owner, who sends it. It replaces the shorter message in section 13 of [[DPT-PLAN-015_U02_A1_Combined_Review_Package]]; the package itself is unchanged. **Both verdicts are PENDING, and no reviewer is appointed.** Written by the author of both texts; it is not a review.
 
-**Who can answer:** a person, or an AI model in a new session without earlier contact with the project. Cleanest is neither Claude nor ChatGPT (package, section 10).
+**Who can answer:** a person without earlier contact with the project. **Or ChatGPT in a new chat, but only if the Owner first decides that it counts (R-34),** because it read revision 2 of text 1 and suggested the idea behind text 2. Claude wrote both texts and cannot answer. No other AI model is used without the Owner's explicit authorization (Owner direction, 2026-12-24); in this point the direction replaces section 10 of the package. The condition "fresh and not an author" is not changed.
 
 ```text
 You are asked for an independent planning review of two short texts, with two
@@ -45,6 +45,11 @@ section 11. One text may pass while the other fails.
 
 Say which model and version you are, whether the session is new, what you knew
 about the project before, and what you could not check.
+
+IF YOU ARE CHATGPT: use a new chat outside any project, with memory and earlier chats
+switched off. An earlier ChatGPT conversation read revision 2 of text 1 and suggested
+the idea behind text 2. Repeat this in your answer, for each verdict. The Owner decides
+whether each verdict counts. Section 10 of the package names other models; ignore that.
 
 Accept no perfume, claim, edition or right. Your answer is advice to the Owner and
 puts nothing in force.

@@ -163,18 +163,19 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **U02-R** | Only a fresh reviewer who is not an author | No reviewer is named yet |
 | **P2** | Stays open until an eligible person is named | Every identity stays OPEN |
 | **TXT-1** | All 44 texts approved as recommended, LT-13 with sentence (a) | Wording only. No live version, no change in V1.2 |
+| **ROLES** | 2026-12-24: Claude Code is the only development agent, in two workstreams. ChatGPT plans and reviews where it is eligible. Gemini, Codex and other AI agents only with explicit authorization | Rule text prepared as DPT-GOV-WORKFLOW-003, local only, in force after its merge. No reviewer condition is changed |
 | **U2** | Prepare the planning review of U01 r14 for ChatGPT | **No hand-over of private files** without a separate permission |
 
 **Still open**
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
+| **R-34** | Who reads policy r3 and amendment A1? The condition is fresh and not an author. Does ChatGPT in a new chat count, separately for each text? | r3: yes, with the disclosure. A1: better a person, because ChatGPT suggested its idea. No other AI model is assumed | [[DPT-PLAN-015_Review_Handoff_Set]] |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, now, because U04 cannot be built without it. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
-| **P17** | Who reviews DPT-PLAN-017? Compare search text as in the mock today (P17-1)? | Any fresh non-author; yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r1_Review_Handoff` on its branch |
+| **P17** | Who reviews DPT-PLAN-017? Compare search text as in the mock today (P17-1)? | ChatGPT in a new chat is eligible; yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r1_Review_Handoff` on its branch |
 
 **When the reviewer of policy r3 and A1 is found:** send the prepared message; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 

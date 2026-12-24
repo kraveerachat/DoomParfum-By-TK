@@ -17,14 +17,23 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 |---|---|---|---|---|
 | 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
 | **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
-| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner** | **PENDING,** no reviewer appointed |
+| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **A fresh non-author. Required by the Owner.** ChatGPT only if the Owner decides that it counts (R-34) | **PENDING,** no reviewer appointed |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | The same as for 3; separate verdict | **PENDING,** no reviewer appointed |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
-| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc` | A non-author in a fresh session | **PENDING,** no reviewer appointed. The message is in `DPT-PLAN-017_r1_Review_Handoff` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
+| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc` | A non-author in a fresh session: **ChatGPT is eligible** in a new chat | **PENDING,** not sent yet. The message is in `DPT-PLAN-017_r1_Review_Handoff` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
 
-**Fresh** means: a new session without earlier conversation, memory or notes about this project. For 3 and 4, **a person, or a model that is neither Claude nor ChatGPT, is the cleanest choice**, because Claude wrote both texts, and ChatGPT read r2 and suggested the idea behind A1. If the Owner prefers a new ChatGPT session, the answer must state this, and the Owner decides whether it counts.
+**Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
+
+| No. | Condition | Can ChatGPT do it? |
+|---|---|---|
+| 8 | Did not write the plan; fresh session; states earlier advice | **Yes,** in a new chat |
+| 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **The Owner must decide whether it counts** |
+| 4 | The same | It suggested the idea behind A1, so it would judge its own idea. **The Owner must decide;** a person is cleaner |
+| 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
+
+Claude Code wrote all of these texts and cannot be their reviewer, in either workstream.
 
 Every answer goes to the Owner unchanged. None of these reviews is a security review, satisfies G-IND, accepts a claim or allows a merge. All links open; checked on 2026-12-23.
 
