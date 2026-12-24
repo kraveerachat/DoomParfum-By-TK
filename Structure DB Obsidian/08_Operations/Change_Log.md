@@ -1282,3 +1282,7 @@ The Owner answered P17-1 with yes: search compares text as the mock does today. 
 ## 2026-12-25 — DPT-PLAN-017 S4: plan revision 3
 
 The planner closed the five findings on r1 and asked for two corrections of wording. The case list now keeps the contract, an additional rule and the website's result apart, and an id that is absent on purpose is valid input. No case, READ-1 rule or code is changed. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: planning closeout
+
+Plan r3 passed the planning review and the one receipt is written. Building waits for the Owner's merge. [[2026-12-25_013015_DPT-PLAN-017_Shared_READ-1_Test_Cases_Planning]]

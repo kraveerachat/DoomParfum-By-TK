@@ -114,8 +114,8 @@ It approves no building, publication or merge, and it is not a security review.
 
 | Finding | Correction in r3 | Where | State |
 |---|---|---|---|
-| **F17-R2-01** An additional rule could be read as a refusal by READ-1 | Three results that are never merged: `contract` (`accept`, `refuse`, `not_stated`), `additional_rule` (`refuse` or null), `website`. X-15 to X-18, and only they, are `not_stated` with an additional rule | 4.4, 7, T17-03 | PROPOSED, waits for the confirmation |
-| **F17-R2-02** "Refers only to existing records" contradicts B-11 | Only **expected** records must exist. An absent or malformed id in a request is valid input of a negative case and is marked | 6, T17-11 | PROPOSED, waits for the confirmation |
+| **F17-R2-01** An additional rule could be read as a refusal by READ-1 | Three results that are never merged: `contract` (`accept`, `refuse`, `not_stated`), `additional_rule` (`refuse` or null), `website`. X-15 to X-18, and only they, are `not_stated` with an additional rule | 4.4, 7, T17-03 | **CLOSED** by the reviewer |
+| **F17-R2-02** "Refers only to existing records" contradicts B-11 | Only **expected** records must exist. An absent or malformed id in a request is valid input of a negative case and is marked | 6, T17-11 | **CLOSED** by the reviewer |
 
 One entry is no finding: section 6 now says that the Owner answered P17-1 with yes.
 
@@ -123,4 +123,6 @@ One entry is no finding: section 6 now says that the Owner answered P17-1 with y
 
 **Two notes of the reviewer without a change of the plan,** for IMP-READ-01: every complete request in `cases.json` includes its `schema` key, as READ-1 demands; and the numbers of records in B-01 and B-02 are derived from the invented catalogue, they are no quotation of READ-1.
 
-**Still necessary:** the reviewer confirms these two corrections; no new full review. Then the receipt, one publication, and the Owner's merge.
+**Confirmation on 2026-12-25, same reviewer, documents only: READY** for exactly this hash. 7 of 7 findings closed. The reviewer applied the difference to the published r2 and got the same hash; it did not read the local commit and ran no test.
+
+**Still necessary:** one publication and the Owner's merge. Receipt: [[2026-12-25_013015_DPT-PLAN-017_Shared_READ-1_Test_Cases_Planning]]. Then the steps of section 7.

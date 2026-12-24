@@ -697,3 +697,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Not included:** H-1, H-2, UP-G1, U03, any passed check, use of the prototype, a live page, publication, the merge of #51. Section 5.1 is in force only after that merge.
 - **Direction:** no unverified assurance about what the redirect discloses is added to the text.
 - [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
+
+## 2026-12-25 — Human Owner: P17-1 = yes, search comparison
+
+- **Owner decision:** search compares text as the mock does today: part of a perfume name or house, without regard to large and small letters, with Unicode forms made equal (NFKC). `cafe` does not find `café`.
+- **Basis:** question P17-1 in the plan DPT-PLAN-017; recommended by the planner and the author.
+- **Not included:** the two open choices of U06, publication, the merge of #57, the start of IMP-READ-01.
+- [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
