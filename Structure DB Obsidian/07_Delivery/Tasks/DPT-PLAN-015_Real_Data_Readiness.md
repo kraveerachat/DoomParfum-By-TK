@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning-merged-follow-up-local
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, planning, real-data]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 to S30 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S30 published as Draft #50 (`37f980d`); S31 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -106,15 +106,17 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-24_DPT-PLAN-015_S27_Summary]] | S27 | `bb494f0ce17eacdd5323d098edead02a4552178bc944e10a4030fdb1d068792b` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S29_Report]] | S29 | `0849979a87fe51a0f452507040b8eeee7022c3b8de05032396e4d3ee0b0ef916` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S29_Summary]] | S29 | `79985f16c3b930cbad0505c511a002ecb574f5dfbc5cccbbf8fcda365b24aa8b` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S31_Report]], shared with IMP-APP-01 and DPT-PLAN-011 (W-R7) | S31 | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S31_Summary]], shared with the same | S31 | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` | PUBLIC_SAFE |
 
-**S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **LOCAL_ONLY.**
+**S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
 | Path from the repository root | Session | SHA-256 |
 |---|---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Report.md` | S26 | `95ca5e128d36f9556635d1e6479b283277359eb014bec4cc424d9ec256e37036` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Summary.md` | S26 | `58a2748bbace42bbad6d4e03ad9ae7c6c31e64a62bb659c33dbcbb1e9dc73b15` |
 
-**S30 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf`. Availability: **LOCAL_ONLY.**
+**S30 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
 | Path from the repository root | Session | SHA-256 |
 |---|---|---|
@@ -542,3 +544,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Starting SHA `a
 - **Not run:** independent reviews; database and website test suites (no code changed). The schema comparison and the database trial of S27 were not repeated.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING and separate; A1 not in force; all gates. S30 is LOCAL_ONLY.
 - **Next action:** the Owner sends message 1 (policy r3) to ChatGPT and names a person for A1.
+
+### Session S31: sprint, core development recovery
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Starting SHA `37f980d4eee9727ba575d7b115b9c33fe643b869`. Record task of the sprint. Full record: [[2026-12-25_DPT-PLAN-015_S31_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S31_Summary]].
+
+- **Work:** `main` `88576b2` taken in at `4ffb4b828bbcc3e3b5f3b82e3f2b09b2f4d90aaa`, both sides of four logs kept; #58 recorded once; status of all units, handoff set and U04 to U07 proposals corrected at `43781e3383c75179c4ef7d25450ea9040d6ace8a`. Policy r3, A1 and their messages are not edited.
+- **Decisions:** the merge of #58 and the order of work (Human Owner). None by a reviewer.
+- **Checks:** validator tests 27 of 27; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean for the new text; privacy scan 0 hits.
+- **Not run:** independent reviews; database and website test suites (no code of this branch changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING and separate; all gates. S31 is LOCAL_ONLY.
+- **Next action:** the Owner sends message 1 (policy r3) and the U03 request.

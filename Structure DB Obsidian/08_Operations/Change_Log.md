@@ -1394,3 +1394,7 @@ Records the Owner decision R-34 and gives each reviewer an own message. No polic
 ## 2026-12-25 — DPT-PLAN-015 S30: states corrected
 
 The overview pages name the present state of DPT-PLAN-017 and IMP-WEB-05. No policy, contract or claim state is changed.
+
+## 2026-12-25 — DPT-PLAN-015 S31: `main` taken in, unit status corrected
+
+Records the merge of #58 and names what U03 and U06 still wait for. No policy, contract or claim state is changed. [[2026-12-25_DPT-PLAN-015_S31_Report]]
