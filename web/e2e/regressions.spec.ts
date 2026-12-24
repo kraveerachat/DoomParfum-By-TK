@@ -1,14 +1,14 @@
 /** Regressions for the independent review findings on f04d912 (CR = code review, DR = design review). */
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { expect, focused, ORIGIN, ready, test } from "./helpers";
+import { noteRef, record, search, send, expect, focused, ORIGIN, ready, test } from "./helpers";
 
 const primary = (page: Page, name: string) =>
   page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name });
 
 test("CR1 Back works after the skip link", async ({ page }) => {
   await ready(page, "/explore");
-  await page.locator("main input").fill("glass");
+  await search(page, "glass");
   await page.getByRole("link", { name: "Skip to content" }).focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#main-content")).toBeFocused();
@@ -97,7 +97,7 @@ test("CR6 an entry inside a disclosure regains focus without a false message", a
 
 test("CR7 two Explore visits keep separate state", async ({ page }) => {
   await ready(page, "/explore");
-  await page.locator("main input").fill("glass");
+  await search(page, "glass");
   await page.getByRole("link", { name: "Glass study G" }).click();
   await expect(page.locator("h1")).toHaveText("Glass study G");
   await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Explore" }).click();
@@ -106,7 +106,7 @@ test("CR7 two Explore visits keep separate state", async ({ page }) => {
   await expect(page.locator("h1")).toHaveText("Glass study G");
   await page.goBack();
   await expect(page.locator("main input")).toHaveValue("glass");
-  await expect.poll(() => focused(page)).toBe("entry-glass-study-g");
+  await expect.poll(() => focused(page)).toBe("entry-00000001-0000-4000-8000-000000000007");
   await page.goForward();
   await expect(page.locator("h1")).toHaveText("Glass study G");
   await page.goForward();
@@ -126,37 +126,40 @@ test("CR11 the pending state clears when a slow transition is abandoned", async 
   await expect(page.locator("main")).not.toHaveAttribute("aria-busy", "true");
 });
 
-test("CR12 Clear all resets sort, and a fresh same-path visit resets the query", async ({ page }) => {
-  await ready(page, "/explore?family=mock-family-soft");
-  await page.locator("main input").fill("linen");
-  const sort = page.locator("main").getByLabel("Sort", { exact: true });
-  await sort.selectOption("name-desc");
-  await page.getByRole("button", { name: "Clear all" }).click();
-  await expect(sort).toHaveValue("name-asc");
-  await sort.selectOption("name-desc");
-  await expect(page.getByRole("button", { name: "Clear all" })).toBeVisible();
-  await page.locator("main").getByLabel("Family", { exact: true }).selectOption("mock-family-deep");
-  await page.locator("main input").fill("stone");
+test("CR12 Clear all resets search, filters and order, and a fresh same-path visit does too", async ({ page }) => {
+  await ready(page, "/explore?family=mock-family-soft&sort=name_desc");
+  await search(page, "linen");
+  const main = page.locator("main");
+  const sort = main.getByLabel("Sort", { exact: true });
+  await expect(sort).toHaveValue("name_desc");
+  await page.getByRole("link", { name: "Clear all" }).click();
+  await expect(sort).toHaveValue("name_asc");
+  await sort.selectOption("name_desc");
+  await send(page, () => main.getByRole("button", { name: "Apply" }).click());
+  await expect(page).toHaveURL(/\/explore\?sort=name_desc$/);
+  await main.getByRole("textbox").fill("stone");
   await primary(page, "Explore").click();
   await expect(page).toHaveURL(/\/explore$/);
-  await expect(page.locator("main input")).toHaveValue("");
-  await expect(page.locator("[data-entry]")).toHaveCount(12);
+  await expect(main.getByRole("textbox")).toHaveValue("");
+  await expect(sort).toHaveValue("name_asc");
+  await expect(page.locator("[data-entry]")).toHaveCount(10);
 });
 
 test("CR10 a render failure offers a Retry that recovers", async ({ page, problems }) => {
-  await ready(page, "/explore");
+  // Since V1.2 the catalogue is rendered on the server; the Notes index still filters in the browser.
+  await ready(page, "/notes");
   await page.evaluate(() => {
     const original = Object.getOwnPropertyDescriptor(Intl.Collator.prototype, "compare")!;
     Object.assign(window, { restoreCollator: () => Object.defineProperty(Intl.Collator.prototype, "compare", original) });
     Object.defineProperty(Intl.Collator.prototype, "compare", { configurable: true, get: () => { throw new Error("probe"); } });
   });
-  await page.locator("main input").fill("stone");
+  await page.locator("main input").fill("a");
   await expect(page.getByRole("heading", { name: "This page could not be shown" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Return to Explore" })).toBeVisible();
   expect(await page.locator("main").innerText()).not.toContain("probe");
   await page.evaluate(() => (window as unknown as { restoreCollator: () => void }).restoreCollator());
   await page.getByRole("button", { name: "Retry" }).click();
-  await expect(page.locator("[data-entry]")).toHaveCount(12);
+  await expect(page.locator("[data-note]")).toHaveCount(9);
   problems.length = 0;
 });
 
@@ -196,20 +199,20 @@ test("Menu traps Tab in both directions", async ({ page }) => {
   }
 });
 
-test("DR4 an unsupplied note relationship is not reported as zero", async ({ page }) => {
-  await ready(page, "/explore?note=mock-note-009");
-  await expect(page.getByText("Relationship not supplied for Vesk in this mock")).toBeVisible();
-  await expect(page.locator("main")).not.toContainText("0 mock studies");
-  await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator("[data-entry]")).toHaveCount(12);
+test("DR4 an unsupplied note relationship is not offered as a filter and is not reported as zero", async ({ page }) => {
+  await ready(page, "/explore");
+  await expect(page.locator("main").getByLabel("Note", { exact: true }).locator("option", { hasText: "Vesk" })).toHaveCount(0);
+  await ready(page, `/explore?note=${noteRef(9)}`);
+  await expect(page.getByText("This filter is unavailable")).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/\b0\b/);
+  await page.getByRole("link", { name: "Reset filters" }).click();
+  await expect(page.locator("[data-entry]")).toHaveCount(10);
 });
 
 test("DR5 an unavailable visual is not captioned as a visual study", async ({ page }) => {
-  await page.goto("/perfume/paper-study-a");
-  await expect(page.locator("[data-visual-fallback]")).toBeVisible();
+  await page.goto(record(1));
+  await expect(page.locator("[data-image-placeholder]")).toBeVisible();
   await expect(page.getByText("Synthetic visual study")).toHaveCount(0);
-  await page.goto("/perfume/paper-study-b");
-  await expect(page.getByText("Synthetic visual study")).toBeVisible();
 });
 
 test("DR7 every folio layer says it belongs to the mock and labels its drawing", async ({ page }) => {
@@ -241,7 +244,7 @@ test("F-09 without the Navigation API, Back still restores query, position and f
   await page.addInitScript(() => Object.defineProperty(window, "navigation", { value: undefined, configurable: true }));
   await ready(page, "/explore");
   expect(await page.evaluate(() => "navigation" in window && window.navigation)).toBeFalsy();
-  await page.locator("main input").fill("study");
+  await search(page, "study");
   const link = page.locator("[data-entry] a").last();
   await link.scrollIntoViewIfNeeded();
   const y = await page.evaluate(() => scrollY);

@@ -104,7 +104,7 @@ test.describe("S3 Notes heading focus on every navigation path", () => {
   });
 
   test("a note link from a perfume entry by pointer lands without a ring", async ({ page }) => {
-    await ready(page, "/perfume/paper-study-a");
+    await ready(page, "/perfume/00000001-0000-4000-8000-000000000001");
     await page.locator("main a[href^='/notes']").first().click();
     await expect(page).toHaveURL(/\/notes/);
     await page.waitForTimeout(300);

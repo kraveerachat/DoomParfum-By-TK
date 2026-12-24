@@ -3,7 +3,8 @@
 import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRef } from "react";
-import { exploreHref, filterNotes } from "@/catalogue/search";
+import { catalogueHref } from "@/catalogue/href";
+import { filterNotes } from "@/catalogue/search";
 import type { CatalogueView, NoteView } from "@/fixtures/view-model";
 import { useLocale, useT } from "@/i18n/client";
 import { localize, textLang } from "@/i18n/locale";
@@ -37,7 +38,7 @@ function NoteRow({ note, t }: { note: NoteView; t: Dictionary }) {
         </p>
         {note.membership ? (
           <Link
-            href={exploreHref({ family: null, note: note.id }, localize(locale, "/explore"))}
+            href={catalogueHref(localize(locale, "/explore"), { note: note.ref })}
             prefetch={false}
             data-focus-key={`browse-${note.id}`}
             className="link-action type-control tabular-nums w1024:justify-self-end"
@@ -60,7 +61,7 @@ function NoteRow({ note, t }: { note: NoteView; t: Dictionary }) {
             {note.membership.map((m) => (
               <li key={m.slug} className="flex flex-wrap items-center gap-x-4">
                 <Link
-                  href={localize(locale, `/perfume/${m.slug}`)}
+                  href={localize(locale, `/perfume/${m.ref}`)}
                   prefetch={false}
                   data-focus-key={`listed-${note.id}-${m.slug}`}
                   className="link-action"

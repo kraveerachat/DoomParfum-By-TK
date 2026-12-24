@@ -77,7 +77,7 @@ test("membership is explicit and an unsupplied relationship is not zero", () => 
   const view = buildCatalogue(fixtures);
   assert.equal(view.notes.find((n) => n.id === "mock-note-009")?.membership, null);
   const f = view.entries.find((e) => e.slug === "linen-study-f");
-  assert.deepEqual(f?.noteIds, ["mock-note-006", "mock-note-008"], "general notes only; no inferred layers");
+  assert.equal(f?.ref, "00000001-0000-4000-8000-000000000006");
   const listed = view.notes.find((n) => n.id === "mock-note-006")?.membership?.find((m) => m.slug === "linen-study-f");
   // V1.1: places are keys; each page labels them in its language (DPT-PLAN-013 4.3).
   assert.deepEqual(listed?.places, ["generalNotes"]);

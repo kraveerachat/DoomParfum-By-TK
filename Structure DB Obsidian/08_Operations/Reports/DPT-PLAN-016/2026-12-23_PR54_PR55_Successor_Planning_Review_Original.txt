@@ -1,0 +1,74 @@
+# DoomParfum By TK — successor planning review of PR #55 and PR #54
+
+Date: 2026-12-23 (Asia/Bangkok)
+Scope: bounded delta review of the seven findings in the previous ChatGPT review, and the additional corrections disclosed by the author.
+
+Reviewer: ChatGPT, continuing the same project conversation and prior non-author planning review. I previously made recommendations regarding these plans; I did not author the revised documents. This is not a fresh-session attestation, runtime/functional verification, specialized security review, G-IND, or an Owner acceptance. Exact internal model build is not independently attested.
+
+## 1. Evidence
+
+Repository: kraveerachat/DoomParfum-By-TK. Read directly through the GitHub connector, not merely the author's summary.
+
+| Review | Exact specification commit | SHA-256 of fetched specification |
+|---|---|---|
+| #55 r3 | 07b1fa48d6a67d6291bf73bb4b33ee9715829a7d | 5c797dd24d5fc30c409e96f929e4951a601e46af736230708a886e550273cc75 |
+| #54 r5 | a9cbf5f32058b80ac1f288c6049c6ad53d614f28 | 585b6660efff40abb79d249234c1b980459f166efbde72d0bb8b95e73831edb4 |
+
+The exact same document blobs were fetched at the published PR heads: #55 e52eb53ef16321935a43ba43ce034357c0a756e6 (blob 034c36093e0a167f75e12506728a2165d5aa92a0), #54 454264b40cb7b67d3e8b10e3394e46c21a529d9d (blob 955995e95fcec4a4da10685883fd18edc8196129). Both are open, Draft, unmerged and reported mergeable by GitHub. #50 is open, Draft, unmerged at c9b8045ecf803aa018b4a6f03c26bb9604d88167, not reviewed here. The three PR metadata responses name base 902cf087515a456667e3bec762ba866221c581f5.
+
+Read both successor handoffs: #55 bfdcbfba69e2a28e0b64058f5d1a1a328f031105 (blob 1367935cbbf42d15f4606911741a724b286a7cbc), #54 0ce5e9607cf33d61de6085ea61b1b22638705c44 (blob fb9bf4f96d111367e3d82eda18befc45a715fb29). Also read the earlier specifications at 7ed0f7a61d7b21ac7fb3b24b38bb56a10ecee1a5 (r2), b99a976650297226165ad409162465ceb49ea17e (r4), the two baseline rule files at 902cf087515a456667e3bec762ba866221c581f5, and the approved Owner text table at cd1492c0dd7fbc30637f4acbc836e76d0190c30a.
+
+Computed SHA-256 from the fetched text. The r2, r3, r4, r5, baseline AGENTS.md and baseline DEVELOPMENT_WORKFLOW.md hashes all match the authors' stated hashes (6/6). The two proposed post-application file hashes are author-reported, not independently generated. Compared the previous and current published heads' changed-file lists: four commits ahead on each; 13 files for #55 and 12 files for #54, all under Structure DB Obsidian and Markdown/text documentation. This is not a full inspection of every operational document.
+
+## 2. PR #55 — DPT-PLAN-016 r3
+
+**RESULT: READY (planning only).** Four of four previous findings closed within the document-review scope. No new blocking finding.
+
+| ID | Disposition | Basis |
+|---|---|---|
+| P16-A01 | CLOSED | Sections 4, 5.6, U7A-02/06 explicitly identify the preview on all ordinary, search, 404 and failure pages. PN-1 has separate Owner-directed EN/TH wording; it is not a replacement for the 44 approved texts and is excluded from the other builds. Visibility and stop criteria are explicit. |
+| P16-A02 | CLOSED | Sections 5 and 12 exclude LT-17 until paging exists; its approved text is retained. LT-18 is conditional on review. Section 5.1 also removes the old-search result-page explanation. |
+| P16-A03 | CLOSED | Sections 10.1–10.3 specify seven no-JavaScript cases, eight human screen-reader observations, record fields and NOT RUN states; real phone and phone-sized viewport are distinguished. U7A-11 remains open where required observations were not performed, and U7A-14 requires written Owner acceptance of the viewport approach. Initial localized HTTP response terminology is now testable. |
+| P16-A04 | CLOSED | Sections 4, 8, 9 and 11 correct the 46-claim unit, branch naming, distinct preview/demo ports and build-separation requirements in both directions. The comparison is restricted to authored UI wording and U7A-13 explicitly preserves coexistence. |
+
+Additional corrections: the expired search address receives an honest empty state; the full-frame failure page is expressly accounted for in the approved localized preview wording; language-link jump-target behavior is explicitly differentiated from normal no-JavaScript language navigation. Those are coherent at planning level; not verified in the browser or application.
+
+Nonblocking observation P16-DN01: the retained V1.2 refused-search explanation refers to “options you chose” even though the preview has no filters. It may sound generic but does not assert that unavailable catalogue features exist. Retain approved wording for now; assess during Owner UI review. If an actual usability issue is found, request approval of revised copy rather than silently changing it. No further planning revision is required on this point.
+
+Programmatically compared EN/TH pairs keyed by LT-01 through LT-44 in r2, r3, and the approved Owner table. All tables contain 44 IDs. 44/44 pairs match across all three. The first four conditions in section 3.1 are textually unchanged; the fifth clarifies initial response wording. The revision retains the closed live scope and explicit stop conditions on paper. No implementation or specialized protection claim is made.
+
+C1–C6: C1 yes; C2 yes for the changed parts, with nonblocking note P16-DN01; C3 yes at planning level; C4 yes; C5 coherent on paper, runtime verification pending; C6 no change to approved pairs, no approved expansion of the live scope or protective controls. The new wording and build scope are specified, not tested.
+
+## 3. PR #54 — DPT-GOV-WORKFLOW-002 r5
+
+**RESULT: READY (proposed governance text only).** Three of three previous findings closed within the document-review scope. No new blocking finding.
+
+| ID | Disposition | Basis |
+|---|---|---|
+| W4-B01 | CLOSED | Proposed section 4.8 explicitly identifies the narrow exceptions to 4.5/4.7. A designated record task holds the canonical public-safe report and summary; the report retains each task's section 11.3 fields, and the other notes keep their separate session records, paths, hashes, commit references and honest availability. It addresses early merge and an abandoned record PR without removing per-task receipts or separate sensitive/reviewer records. Proposed AGENTS section 8.1 is consistent. |
+| W4-B02 | CLOSED | Sections 4 and 5 provide a separate, exact, time/scope-bounded authorization for a new branch and one first Draft PR, distinct from updating an existing PR. The permission is not a merge, an extension to future commits, or a replacement for credential rules. |
+| W4-B03 | CLOSED | Sections 2 and 5 preserve written Owner decisions for their original task, version and purpose until expiry/withdrawal, with clarification if uncertain. Routine author decisions, appointed reviewer verdicts and Human Owner decisions are distinct. |
+
+C1–C4: yes, the report custody and cross-branch traceability are explicit; yes, first publication has its own permission; yes, prior decisions and distinct roles are properly bounded; yes, the proposed wording of both rule files is aligned regarding the reviewed provisions. Compared r4 and r5 W-3 role passages: identical. Compared baseline section 4.7 and AGENTS section 8.1: the corresponding required records are preserved or explicitly excepted only within the public-safe consolidated-sprint scope. Reviewer reports, private records, receipts, credentials, one task/branch/PR and Owner acceptance requirements remain in force. No retroactive repair of missing historical session reports is asserted.
+
+Operational note (not a new finding): if the current validator reports a cross-branch reference unavailable before its record task is published, record the truthful availability and handle under authorized workflow/validation procedures; do not suppress a diagnostic or claim validation passed. Before actual application, verify exact reviewed wording on the actual base, compare resulting file hashes and report any discrepancy. The author-reported applied-copy hashes were not independently reproduced in this review.
+
+## 4. Closeout boundary
+
+Previous findings: seven closed in the successor **planning** review, zero new blocking findings; one nonblocking copy observation.
+- #55 READY for authorized documentation closeout and its plan receipt, followed by exact publication authorization and Human Owner review/merge. IMP-WEB-05 remains not permitted until the required plan merge.
+- #54 READY for the Owner to separately authorize application of the exact reviewed wording to both governance files, verify the resulting files, create the receipt and seek exact publication authorization. Nothing in this review changes rules or grants permission. Existing rules apply until Owner merge.
+- #50 and A1 remain PENDING their fresh eligible review. No private file was read or authorized for transfer, no claim disposition has been changed. As reported: 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All deferred gates remain unchanged.
+
+No GitHub approval was submitted, no branch or PR state changed, no file was changed in the project; no merge, build, application acceptance, deployment or other approval is implied. Preserve this external report unchanged and reconcile it in a separately authorized documentation session.
+
+## 5. TOOL EXECUTION REPORT
+
+TASK_TYPE=REVIEW (read-only bounded planning delta)
+USED: GitHub connector exact-content fetches, PR metadata, compare changed-file lists; programmatic 44-pair comparison and SHA-256 verification; local creation/hash of this external report.
+NOT_RUN: documentation validator, code inspection/execution, unit/browser/database tests, real-device or actual screen-reader checks, actual governance application/dry-run, specialized security review, U01/U02 evidence review. No Codex invocation.
+GIT_WRITE=NO
+GITHUB_WRITE=NO
+OBSIDIAN_UPDATED=NO (authorized synchronization pending)
+FINAL_RECEIPT=NOT_YET_APPLICABLE
+PRODUCTION_MUTATION_PERFORMED=NO

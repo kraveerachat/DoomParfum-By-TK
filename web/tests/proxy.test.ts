@@ -33,14 +33,54 @@ test("a redirect written by the proxy cannot leave this origin, whatever reaches
 test("only reads are answered", () => {
   for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
     for (const path of ["/", "/explore", "/explore/", "/perfume/%E0%A4%A", "/studies/hero.svg"]) {
+      if (method === "POST" && path === "/explore") continue;
       const response = call(path, method);
       assert.equal(response.status, 405, `${method} ${path}`);
-      assert.equal(response.headers.get("allow"), "GET, HEAD");
+      assert.equal(response.headers.get("allow"), path === "/explore" ? "GET, HEAD, POST" : "GET, HEAD");
       assert.equal(response.body, null);
       covered(response);
     }
   }
   for (const method of ["GET", "HEAD"]) assert.equal(call("/explore", method).status, 200);
+});
+
+test("V12-A17: POST reaches the form handler from the two catalogue addresses only", () => {
+  for (const [path, locale] of [["/explore", "en"], ["/explore?q=x", "en"], ["/th/explore", "th"]] as const) {
+    const response = proxy(new NextRequest(`${ORIGIN}${path}`, { method: "POST", headers: { "x-doomparfum-locale": "xx" } }));
+    const target = new URL(response.headers.get("x-middleware-rewrite")!);
+    assert.equal(target.pathname + target.search, "/catalogue-search", path);
+    assert.equal(response.headers.get("x-middleware-request-x-doomparfum-locale"), locale);
+    assert.equal(response.headers.get("cache-control"), "private, no-store, max-age=0");
+    covered(response);
+  }
+  for (const path of ["/", "/th", "/explore/", "/th/explore/", "/EXPLORE", "/%65xplore", "/explore/x", "/notes", "/about", "/th/notes", "/catalogue-search", "/th/catalogue-search", "/perfume/00000001-0000-4000-8000-000000000001", "/icon.svg", "/_unavailable"]) {
+    const response = call(path, "POST");
+    assert.equal(response.status, 405, path);
+    assert.equal(response.headers.get("allow"), "GET, HEAD", path);
+  }
+});
+
+test("V12-A17: only the proxy's own forward reaches the form route, and it keeps the page's language", () => {
+  // The framework repeats a rewrite over HTTP when it is bound to 127.0.0.1; the second request passes here again.
+  const first = proxy(new NextRequest(`${ORIGIN}/th/explore`, { method: "POST" }));
+  const token = first.headers.get("x-middleware-request-x-doomparfum-forward");
+  assert.ok(token);
+  const again = (headers: Record<string, string>) => proxy(new NextRequest(`${ORIGIN}/catalogue-search`, { method: "POST", headers }));
+  const second = again({ "x-doomparfum-forward": token, "x-doomparfum-locale": "th" });
+  assert.equal(second.headers.get("x-middleware-next"), "1");
+  assert.equal(second.headers.get("x-middleware-request-x-doomparfum-locale"), "th");
+  assert.equal(second.headers.get("x-middleware-request-x-doomparfum-forward"), null);
+  assert.equal(again({ "x-doomparfum-forward": "x" }).status, 405);
+  for (const headers of [...first.headers].filter(([name]) => !name.startsWith("x-middleware-"))) assert.ok(!headers[1].includes(token));
+});
+
+test("V12-A14: only form-action differs from the V1.1 policy", () => {
+  const csp = (call("/").headers.get("content-security-policy") ?? "").replace(/'nonce-[^']+'/g, "'nonce-N'");
+  assert.equal(
+    csp,
+    "default-src 'self'; script-src 'self' 'nonce-N'; style-src 'self' 'nonce-N'; img-src 'self'; font-src 'self'; media-src 'self'; " +
+      "connect-src 'self'; manifest-src 'self'; worker-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'",
+  );
 });
 
 test("every kind of answer carries the policy, and only owned files may be cached", () => {
@@ -82,11 +122,16 @@ test("S9: the 404 locale comes from the path only, never from a client header", 
   }
 });
 
-test("S9: malformed addresses and unknown slugs go to the global 404, known pages do not", () => {
+test("S9: malformed addresses and unknown references go to the global 404, known pages do not", () => {
   // Before S9 these reached notFound() in a page: the framework error document, no lang, empty without scripting.
   for (const [path, target] of [
     ["/perfume/nope", "/_unavailable"],
-    ["/perfume/Paper-Study-A", "/_unavailable"],
+    // V1.1 slugs are simply unknown (C12-01).
+    ["/perfume/paper-study-a", "/_unavailable"],
+    ["/perfume/00000001-0000-4000-8000-000000000050", "/_unavailable"],
+    ["/catalogue-search", "/_unavailable"],
+    ["/catalogue%2Dsearch", "/_unavailable"],
+    ["/th/catalogue-search", "/th/_unavailable"],
     ["/perfume/%E0%A4%A", "/_unavailable"],
     ["/%E0%B8", "/_unavailable"],
     ["/TH/%E0%B8", "/_unavailable"],
@@ -95,22 +140,21 @@ test("S9: malformed addresses and unknown slugs go to the global 404, known page
   ] as const) {
     assert.deepEqual([forwarded(path).status, forwarded(path).rewrite], [200, target], path);
   }
-  for (const path of ["/", "/explore", "/notes", "/about", "/perfume/paper-study-a", "/perfume/paper%2Dstudy-a", "/th", "/th/perfume/glass-study-i", "/nope", "/perfume/nope/x"]) {
+  for (const path of ["/", "/explore", "/notes", "/about", "/perfume/00000001-0000-4000-8000-000000000001", "/perfume/00000001%2D0000-4000-8000-000000000001", "/th", "/th/perfume/00000001-0000-4000-8000-000000000049", "/nope", "/perfume/nope/x"]) {
     assert.equal(forwarded(path).rewrite, null, path);
   }
   // A trailing slash is still redirected first, so an unknown slug with one is redirected, then answered.
   assert.equal(forwarded("/perfume/nope/").status, 308);
 });
 
-test("S9: every slug the detail view can show passes the proxy, in both languages", async () => {
-  // The detail view looks slugs up in the validated set; a slug the proxy refused would never render,
-  // and one it passed but the view lacked would reach notFound() and its error document.
-  const { fixtures } = await import("../src/fixtures/data.ts");
-  const { assertFixtures } = await import("../src/fixtures/validate.ts");
-  const slugs = assertFixtures(fixtures).perfumes.map((p) => p.slug);
-  assert.ok(slugs.length >= 12);
-  for (const slug of slugs) {
-    for (const prefix of ["", "/th"]) assert.equal(forwarded(`${prefix}/perfume/${slug}`).rewrite, null, `${prefix}/perfume/${slug}`);
+test("S9: the proxy passes exactly the references the reader knows, in both languages", async () => {
+  // A reference the proxy refused would never render, and one it passed but the reader lacked would
+  // reach notFound() and its error document.
+  const { dataset } = await import("../src/mock/dataset.ts");
+  const { PROFILE_REFS } = await import("../src/mock/refs.ts");
+  assert.deepEqual([...PROFILE_REFS].sort(), dataset.records.map((r) => r.profile_id).sort());
+  for (const ref of PROFILE_REFS) {
+    for (const prefix of ["", "/th"]) assert.equal(forwarded(`${prefix}/perfume/${ref}`).rewrite, null, `${prefix}/perfume/${ref}`);
   }
 });
 

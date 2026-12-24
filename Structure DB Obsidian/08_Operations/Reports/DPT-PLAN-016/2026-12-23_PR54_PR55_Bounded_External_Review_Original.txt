@@ -1,0 +1,86 @@
+# DoomParfum By TK — bounded planning review (PR #55 and PR #54)
+
+Date: 2026-12-23 (Asia/Bangkok)
+Review role: ChatGPT, non-author source-document reader, continuing the Owner's existing project conversation. I did not author either reviewed revision; I have prior knowledge of the project and have previously given planning guidance. This is not a fresh-session attestation, specialized security review, runtime verification, G-IND, Owner acceptance, or authorization to implement, publish, or merge.
+
+## Evidence and scope
+
+Read directly from the GitHub repository kraveerachat/DoomParfum-By-TK at the following immutable revisions:
+- PR #55, DPT-PLAN-016 revision 2: commit `7ed0f7a61d7b21ac7fb3b24b38bb56a10ecee1a5`, document `Structure DB Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-016_Pages_Without_Mock_Data_Plan.md`, Git blob `5ec611080aa8236afa3622d0fb9e52cbea86b1fa`.
+- PR #54, DPT-GOV-WORKFLOW-002 revision 4: commit `b99a976650297226165ad409162465ceb49ea17e`, document `Structure DB Obsidian/08_Operations/DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal.md`, Git blob `981257b8bee07557e553727ec37f6982878972ac`.
+- Baseline rule files at `902cf087515a456667e3bec762ba866221c581f5`: AGENTS.md (blob `884076085cdf9d097b1fe2e8eccb7c208e4c9560`) and DEVELOPMENT_WORKFLOW.md (blob `b25ea937142a5a0e974a2ed2a633a7469f5aa263`).
+- Owner localization table at `cd1492c0dd7fbc30637f4acbc836e76d0190c30a`: `Structure DB Obsidian/05_UX/DPT-PLAN-015_Live_Text_Owner_Table.md`. Compared its 44 English/Thai pairs programmatically against section 12 of the plan, ignoring Markdown table formatting. 44/44 pairs match.
+
+No source implementation, browser, Docker, screen reader, private contract, or specialized verification was run. No Git or GitHub write. The reviewed exact document revisions are not a certification of all PR files, current live PR state, or referenced contract content. Any claims about prior tests are author-reported. No evaluation of C/D (identity policy r3 and A1), U01 r14, or security gate states is made here.
+
+## A — DPT-PLAN-016 revision 2: READY WITH CHANGES
+
+The no-data preview is a worthwhile bounded milestone. The four Owner planning directions are reflected in the text. U07-A is not a live catalogue and not implementation-ready until the planning findings are resolved, appropriately reviewed and Owner-approved/merged.
+
+### Findings
+
+**P16-A01 — BLOCKS planning closeout: preview identification.** Sections 1, 4, 5, 5.4, 11; U7A-02 and U7A-14. LT-28 and LT-41 are honest empty-state/live copy but do not distinguish an offline local demonstration from a genuinely live empty catalogue. The plan's visitor-recognition claim and risk mitigation therefore do not hold on the wording alone.
+- Add a plainly visible, localized preview-only notice on all preview pages (including errors/404). Candidate copy for Owner approval: EN “Local preview — no real fragrance data”; TH “ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง”. Do not change the 44 approved pairs silently.
+- Make the approved preview label an explicit acceptance check and keep it separate from the mock and future live copy.
+
+**P16-A02 — BLOCKS planning closeout: current-feature wording.** Sections 5, 12 (LT-16/17), U7A-02/03. LT-17 says the notebook offers searching and paging through results, yet the preview deliberately has no records or paging. LT-16 frames this as currently offered functionality. Make the feature description truthful in the preview: either omit LT-17 there until paging is available or use explicitly future-facing/limited copy after Owner approval. Preserve the previously approved live text unchanged; do not purport to approve new words.
+
+**P16-A03 — SHOULD CHANGE: acceptance evidence.** Sections 5.5, 6, 9, 10. The no-JavaScript requirements and screen-reader requirements are stated but not sufficiently explicit in the execution matrix. Record localized ordinary page content, empty-search flow, language links and 404 in the no-JavaScript matrix. Distinguish core reading/navigation requirements from optional enhanced controls. Define the actual screen-reader observations in addition to axe and keyboard checks; the person-based WEB-01 condition cannot be replaced by automated data. Clarify whether Owner phone approval requires a real device; if not available, do not mark it passed absent an Owner decision. Replace literal “first byte” phrasing with complete localized initial HTTP HTML without JavaScript, where that is the intended requirement.
+
+**P16-A04 — SHOULD CHANGE: consistency and scope.** Section 4 calls the 46 selected claims “46 selected perfumes”; correct the unit without changing dispositions. Section 11 names an impl/ branch, while the existing workflow section 3.6 uses feat/ for this implementation. Section 4 expects switching on port 3000; the reported implementation handoff says distinct preview port 3100 to preserve the running V1.2 demo. Align the specification and handoff on one Owner-visible approach with separate local demo identities. Explicitly bind the existing build separation requirements in section 8 to U7A-05 in both directions. Clarify U7A-02 compares approved authored UI strings, not user-entered text or generated display values. None of these changes authorizes changes to protective controls.
+
+### Answers to A Q1–Q7
+
+| Q | Answer |
+|---|---|
+| Q1 | Yes on the four planning directions; the exact acceptance/storage wording needs the corrections above. |
+| Q2 | The five conditions and stop rule are explicit on paper; they grant no permission for live use. Alternative fallback remains untested. No security or runtime conclusion. |
+| Q3 | The closed-live boundary is specified, but the visitor cannot reliably identify the no-data preview using the proposed visible copy alone (P16-A01). |
+| Q4 | 44/44 approved pairs match; the preview needs its own approved identifier and a truthful treatment of LT-17. |
+| Q5 | Fourteen criteria are mapped to named builds and largely testable; refine cross-build and evidence requirements (P16-A03/04). |
+| Q6 | WEB-01 acceptance and full V1.2 regression are planned, not verified; person-based evidence remains required. |
+| Q7 | Scope, stop rules and rollback are substantially clear; correct branch and coexistence details as above. |
+
+## B — DPT-GOV-WORKFLOW-002 revision 4: READY WITH CHANGES
+
+Consolidated sprints are suitable for the Owner's desired workflow. W-1, W-2 and W-3 are represented, not reopened. The new rule remains a proposal until exact corrected text is reviewed, applied with approval and Owner-merged.
+
+### Findings
+
+**W4-B01 — BLOCKS governance closeout: cross-branch traceability.** Proposal sections 3, 5, 8, 9; existing workflow sections 4.7 rules 8–10 and 11.3; AGENTS section 8.1. A sprint report in the main task topic does not necessarily exist in the other independent task branches/PRs. Merely naming a report does not resolve the existing requirement to commit/index it with the task's checkpoint. The consolidated report also needs task-specific details for each workstream, not just an aggregate that drops required fields.
+- State the explicit limited exception to section 4.7 rule 8 for a shared public-safe sprint report and summary. Identify one canonical location on a designated task branch. Each task's own note and session index should retain task/session identity, its own checks and limitations, canonical relative report paths, immutable hashes, and exact report checkpoint when available. A local-only shared report must not be represented as remotely available in another PR.
+- Keep per-workstream fields needed by section 11.3 and the task-specific checks, receipts, records and review decisions. Preserve the rule 11 read-only reviewer/external evidence and every sensitive/private record requirement.
+- Aim for one report and one summary, not duplicated copies or unrelated tasks bundled into one PR.
+
+**W4-B02 — BLOCKS governance closeout: first publication.** Sections 4 and 5. The proposed publication form only allows named existing PRs and existing 40-character start commits. It cannot faithfully express a new branch and a first Draft PR, a common project operation. Add a separate explicit first-publication case with an absent remote branch, exact intended target, intended branch/base and specific Owner permission to open one Draft PR. Retain current permissions, credential rules, preflight, expiry and human-only merge. No new permission is granted by this finding.
+
+**W4-B03 — SHOULD CHANGE: decision classification.** Sections 2 and 5. “An earlier answer is not an Owner decision” can wrongly invalidate a recorded approval that remains within its original scope. Clarify that an earlier valid, scoped, unexpired decision remains valid for precisely that scope, without extending it. Clarify that the author/executing agent makes only routine decisions; a separately appointed and eligible non-author reviewer may issue the review verdict within its own role. Neither can make Owner decisions.
+
+### Answers to B Q1–Q8
+
+| Q | Answer |
+|---|---|
+| Q1 | Both proposed files agree at high level; the record-location exception must be made explicit (W4-B01). |
+| Q2 | No intended transfer of Owner/reviewer authority; refine the phrasing (W4-B03). |
+| Q3 | Existing-PR form explicitly excludes merge and later commits; handle first publication (W4-B02). |
+| Q4 | Intended protections and per-task requirements stay; make cross-branch report traceability explicit. |
+| Q5 | Sensitive tasks retain their own records; preserve all existing private-storage and sanitized-record obligations. |
+| Q6 | The disclosed 18 old gaps are not retroactively cured. Count is author-reported, not independently recounted. |
+| Q7 | Yes. Adding section 4.5 to the exception and updating both AGENTS role-map rows follow W-2/W-3 without changing their intended meaning. These are reviewer conclusions, not Owner approvals. |
+| Q8 | Yes. The new rule is prospective; gaps are honestly preserved. |
+
+## Disposition and next steps
+
+- Preserve reviewed versions and this report unchanged. Author responses and amended documents are new records, not edits to review evidence.
+- Resolve the blocking findings and respond to the remaining findings, then submit only the changed provisions for a bounded successor check. No full unrelated review is needed unless normative scope changes.
+- Keep #55 and #54 Draft pending review and Owner approval. Keep the r4 workflow proposal distinct from applying the rules. No implementation under the proposed workflow before applicable authorization. The current reporting rules still apply.
+- Review C/D separately with an eligible fresh non-author; no private U01 handover without explicit approval. All claims remain 43 DEFER, 3 UNKNOWN, 0 ACCEPT as reported. U03, live-use and specialized gates remain unchanged and unreviewed.
+
+## TOOL EXECUTION REPORT
+
+- TASK_TYPE: REVIEW (read-only source-document planning)
+- USED: GitHub connector to fetch exact published documents and baseline rules; programmatic Markdown table comparison; local document creation and SHA-256 for this external report.
+- NOT RUN: application/unit/browser/database tests, actual screen-reader tests, local builds, independent security review or full PR file review.
+- GIT_WRITE=NO; GITHUB_WRITE=NO; OBSIDIAN_UPDATED=NO (author reconciliation pending).
+- FINAL_RECEIPT=NOT_YET_APPLICABLE; no merge or implementation authority asserted.
+- PRODUCTION_MUTATION_PERFORMED=NO

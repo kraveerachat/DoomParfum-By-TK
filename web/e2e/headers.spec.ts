@@ -53,7 +53,7 @@ test.describe("responses produced through the proxy", () => {
   for (const [target, status] of [
     ["/", 200],
     ["/explore", 200],
-    ["/perfume/paper-study-a", 200],
+    ["/perfume/00000001-0000-4000-8000-000000000001", 200],
     ["/notes", 200],
     ["/about", 200],
     ["/perfume/nope", 404],
@@ -82,17 +82,24 @@ test.describe("responses produced through the proxy", () => {
   });
 
   for (const method of ["POST", "PUT", "PATCH", "DELETE", "OPTIONS"]) {
-    test(`${method} is refused without a body, and the pages read the same afterwards`, async () => {
-      // Scripts carry the nonce and per-render framework values, which differ between any two reads.
+    test(`${method} has no effect and answers without a body, and the pages read the same afterwards`, async () => {
+      // Scripts, nonces and page handles are per-render values, which differ between any two reads.
       const text = async (path: string) =>
-        (await raw("GET", path)).body.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/nonce="[^"]*"/g, "");
-      const paths = ["/", "/explore", "/perfume/paper-study-a", "/notes"];
+        (await raw("GET", path)).body.replace(/<script\b[\s\S]*?<\/script>/g, "").replace(/nonce="[^"]*"/g, "").replace(/page=[\w-]{22}/g, "");
+      const paths = ["/", "/explore", "/perfume/00000001-0000-4000-8000-000000000001", "/notes"];
       const before = await Promise.all(paths.map(text));
       expect(before.every((html) => html.includes("<h1"))).toBe(true);
       for (const target of [...paths, "/explore/", "/nope", "/explore?family=mock-family-soft", "/studies/hero.svg"]) {
         const response = await raw(method, target);
-        expect(response.status, target).toBe(405);
-        expect(response.headers.allow, target).toBe("GET, HEAD");
+        // C12-07: only the catalogue address takes a form. Without one it answers with its fixed refusal.
+        const form = /^\/explore(\?|$)/.test(target);
+        if (method === "POST" && form) {
+          expect(response.status, target).toBe(303);
+          expect(response.headers.location, target).toBe("/explore?page=invalid");
+        } else {
+          expect(response.status, target).toBe(405);
+          expect(response.headers.allow, target).toBe(form ? "GET, HEAD, POST" : "GET, HEAD");
+        }
         expect(response.body, target).toBe("");
         expect(policy(response.headers), target).toEqual({ ...FULL, noStore: !target.startsWith("/studies/") });
         expect(response.headers["set-cookie"], target).toBeUndefined();

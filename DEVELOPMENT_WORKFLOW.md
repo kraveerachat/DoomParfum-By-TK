@@ -139,12 +139,12 @@ DoomParfum By TK/
 |---|---|---|
 | **Human Owner** | กำหนดทิศทาง/Scope, ตรวจและ Merge Planning PR, ตรวจและ Merge Implementation PR, อนุมัติ Production/Data Source/Secrets | ไม่จำเป็นต้องเขียนโค้ดเอง แต่เป็น final approval gate |
 | **ChatGPT** | Planner, Architect, Requirements/Task Map, Risk & Acceptance Gate, Independent Review, Agent Prompt, Chat Continuity | ไม่อ้างว่ารัน tests/เปิด PR/อ่าน repo ล่าสุดแล้ว หากไม่มี evidence/เครื่องมือเข้าถึง |
-| **Codex** | Primary Implementation Agent, TDD, code, unit/integration test, debugging, source commit/push/PR ตามสิทธิ์ | ไม่ Merge, ไม่ Force Push, ไม่แก้ Production โดยปริยาย, ไม่ออกนอก approved plan |
-| **Claude Code** | Alternative Implementation/Debug Agent สำหรับอ่านหลายไฟล์, trace bug, targeted fix | ห้ามแก้ worktree/ไฟล์เดียวกันพร้อมกับ Codex โดยไม่แบ่ง scope |
+| **Claude Code** | Primary Development Agent (Owner, 2026-12-22): แผน, code, tests, debugging, เอกสาร, commit/push/PR ตามสิทธิ์ | ไม่ Merge, ไม่ Force Push, ไม่แก้ Production โดยปริยาย, ไม่ออกนอก approved plan, ไม่ตรวจรับงานของตัวเอง |
+| **Codex** | Alternative Implementation/Review Agent เมื่อ Owner มอบหมาย | ข้อห้ามเดียวกัน และห้ามแก้ worktree/ไฟล์เดียวกันพร้อมกับ Claude Code โดยไม่แบ่ง scope |
 | **Gemini / Documentation Agent** | Obsidian status, ERD/Docs/Session Register/PR description reconciliation, research summary ที่มี source | โหมด Docs-only ห้ามแก้ app code หรืออ้างผลทดสอบที่ไม่ได้ตรวจ |
 | **ETL / Research Agent** | ตรวจ schema แหล่งข้อมูล, import licensed datasets, validate provenance, deduplicate | ห้าม ingest เนื้อหาที่ไม่มีสิทธิ์, เก็บ session token, bypass anti-bot, ตีค่าข้อมูลที่หายเอง |
 
-**Routing by complexity (S5 of DPT-GOV-WORKFLOW-001):** prefer Claude Code for high-complexity architecture, security and cross-document history work, and Codex for bounded implementation, tests and fixes. The choice never waives an approval gate, the Owner-only merge, or reviewer independence.
+**Routing (DPT-GOV-WORKFLOW-002, W-3):** Claude Code is the default. Codex or another agent is used when the Owner names it. The choice never waives an approval gate, the Owner-only merge, or reviewer independence.
 
 > Agent แต่ละตัวทำหลายบทบาทได้เมื่อผู้ใช้มอบหมาย แต่ **บทบาทและ permissions ต้องระบุใน Task Map ทุกครั้ง**. งานเล็กใช้ Agent เดียวสำหรับ code+docs ได้; งานเสี่ยงสูงให้แยก Coding/Review/Docs.
 
@@ -464,6 +464,26 @@ Every meaningful writable session (§4.3) leaves three records in the canonical 
 10. Claim that a record is published only after checking the remote branch and the PR; until then report `LOCAL_ONLY` / `NOT_PUSHED`.
 11. A read-only reviewer (§6.2.1) writes nothing to the repository or the vault; it delivers its own report outside the repository with its SHA-256. An authorized documentation session reconciles it later without modifying it.
 12. The rule applies from its adoption onward. Earlier reports, including the `Downloads` private copies of S3–S7, stay as they are; they are not republished, rewritten or deleted.
+
+### 4.8 Consolidated sprints
+
+The Owner may give one instruction for several tasks (a sprint). Each task keeps its own ID, branch, PR, checks and receipt (§3.6, §4.6). A sprint never combines unrelated tasks in one PR and closes no gate.
+
+Every decision or record in a sprint is marked as one of: *routine agent decision*, *Human Owner decision*, *independent reviewer decision*, *publication authorization*, *immutable evidence*. If two fit, the later one in this list applies.
+
+*Who decides:* the agent that does the work makes only routine decisions. A reviewer who was appointed for it, meets the conditions of §6.2 and of the Owner, and did not write the text gives the review result for one exact version, and nothing else. Neither of them makes an Owner decision. Silence or a recommendation is not an Owner decision. An earlier written Owner decision stays valid for exactly the task, version and purpose it was given for, until it ends or the Owner withdraws it; nobody extends it. If it is unclear whether it covers a case, the agent asks.
+
+*Publication:* an authorization names every target exactly. For an existing PR: its number, the commit on GitHub now and the commit to publish. For a first publication: the exact name of a branch that is not on GitHub yet, the commit to publish, the base commit on `main`, and permission to open one Draft PR for that task. It ends after the result has been read back, at the time the Owner named, or at once if a named value differs. It never covers later commits, another branch or PR, a merge or auto-merge. It limits a permission and does not replace the credential rules of §5.6.
+
+A blocked task records its blocker and does not stop the other tasks.
+
+*Records:* one execution report and one summary, both public-safe, are enough for all tasks of a sprint. This is an exception to §4.5 and to §4.7, its table and rules 8 and 9, only as follows:
+
+1. **One place.** At the start the agent names one task of the sprint as the *record task*. Report and summary lie only in its topic folder and are committed only on its branch. They are not copied to other branches.
+2. **One part for each task.** The report has a common part (tools, publication, shared checks) and one part for each task, beginning with the task ID. Each part gives every field of §11.3 for that task, with its own start and end commit of the work, PR state, checks and results, what was NOT RUN, limits, blockers, review decisions and state of the receipt. A total for the whole sprint does not replace them.
+3. **Each task note** keeps its own session entry (§4.4) on its own branch, with its own checks and limits. Its Reports index names the shared report and summary: path from the repository root, SHA-256, branch of the record task, the commit that contains them, and where they can be read: `LOCAL_ONLY`, `ON BRANCH` with the PR number, or `ON MAIN`. The report is committed first, so that the other notes can name its commit. The record task names it in its next session or in its PR.
+4. **No false availability.** A shared report that lies on another branch is never described as part of this PR, and never as available on GitHub before the check of §4.7 rule 10. If this PR is merged first, its description says where the report is. If the PR of the record task is closed without a merge, the same files, with the same SHA-256, go to another task of the sprint, and the notes are corrected.
+5. **Not covered:** the one receipt for each task (§4.6), the report of a read-only reviewer (§4.7 rule 11), and anything sensitive. A sensitive task keeps its own private report, sanitized report and summary (§4.7 rules 4 to 6, §5.7).
 
 ---
 

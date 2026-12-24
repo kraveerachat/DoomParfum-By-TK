@@ -592,6 +592,167 @@ Supersedes the DPT-PLAN-014 row of the preceding section for state only.
 
 [[DPT-PLAN-015_Real_Data_Readiness]]
 
+## 2026-12-22 — PR Workstream Index update: DPT-OPS-005
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | NOT CREATED | `plan/dpt-ops-005-validator-binary-files` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision VAL1 |
+
+## 2026-12-23 — PR Workstream Index update: DPT-OPS-005 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) Draft | `plan/dpt-ops-005-validator-binary-files` | `de3e190`, `main` `101df04` merged in | `6cab9c3` published; closeout LOCAL_ONLY | Owner: publication, review, merge |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments`, not created | After the merge of #52 | NOT STARTED | Validator repair, 27 cases |
+
+Follow-up items for the validator, separate and without a task ID:
+
+- **F1:** changed files with non-English names are skipped without a message.
+- **F2:** a deleted documentation file stops the tool without a report.
+- **F3:** a failed whitespace check stops the tool without its own report.
+
+[[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 implemented
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-OPS-005 | PLAN | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) MERGED (`f22d671`) | `plan/dpt-ops-005-validator-binary-files` | – | Accepted | – |
+| IMP-OPS-01 | IMPL | NOT CREATED | `fix/imp-ops-01-validator-attachments` | `f22d671` | Code `9055644`, LOCAL_ONLY; ACCEPTANCE PENDING | Publication; independent code review |
+
+F1 to F3 stay open. F2 also stops the tool on every branch that does not contain the newest `main`.
+
+[[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 reviewed
+
+| Task | Type | PR | Published head | State | Next |
+|---|---|---|---|---|---|
+| IMP-OPS-01 | IMPL | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft | `71d73db`, code `9055644` | Non-author source review: ACCEPT WITH FINDINGS. ACCEPTANCE PENDING | Owner decision OPS1; receipt; merge |
+
+After the merge: `main` into #48, #50 and #51, rehearsed without a new message. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — PR Workstream Index update: IMP-OPS-01 ready for the Owner
+
+| Task | Type | PR | Published head | State | Next |
+|---|---|---|---|---|---|
+| IMP-OPS-01 | IMPL | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) Draft | `71d73db`, code `9055644` | OPS1 = A; receipt written; closeout LOCAL_ONLY | Publication; Owner's merge |
+
+F1 to F3 and OBS-01 stay open. After the merge, #48, #50 and #51 take in `main`. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 allocated and built (S1)
+
+Supersedes the DPT-PLAN-014 and IMP-WEB-03 rows of the preceding sections for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-014 | PLAN | [#47](https://github.com/kraveerachat/DoomParfum-By-TK/pull/47) | `plan/dpt-plan-014-mock-catalogue-v1-2` | `fdd6c41` | MERGED `fd8404e` | None |
+| IMP-WEB-03 | IMPLEMENT | NOT CREATED | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING at `fe046df`; LOCAL_ONLY | Owner review batch; independent review |
+
+[[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S3
+
+Supersedes the IMP-WEB-03 row above for state only.
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING; local candidate `9864eb6`, published head `e0e5c51` | Independent review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S4
+
+| Task | Type | PR | Branch | Depends on / base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #47 / `fd8404e` | ACCEPTANCE PENDING; local candidate `1f54af8`, published head `e0e5c51` | Independent review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S5
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | #49 / `de3e190` merged into the branch | ACCEPTANCE PENDING; candidate `1f54af8` unchanged; published head `e0e5c51` | Independent functional review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S7
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `c68b5b9`, code `1f54af8` | Owner names the functional reviewer |
+
+## 2026-12-22 — PR Workstream Index update: IMP-WEB-03 S8
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `de3e190` | ACCEPTANCE PENDING; published head `96d0200`, code `1f54af8`; S8 LOCAL_ONLY | Owner names the functional reviewer |
+
+## 2026-12-23 — PR Workstream Index update: IMP-WEB-03 S13
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-03 | IMPLEMENT | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `12f829a` | Mock conditions met, receipt written; code `1f54af8`, published head `3f1c704`; S13 LOCAL_ONLY | Publication, then Owner review and merge |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED, LOCAL_ONLY | Owner decision L1; independent planning review |
+
+## 2026-12-22 — PR Workstream Index update: DPT-PLAN-011 LR-08 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft | `plan/p30-sus1-lr08-localized-404` | `de3e190` | r1 published at `3cd6881`; r2 LOCAL_ONLY | Owner decision L1 (R or S); independent planning review |
+
+## 2026-12-23 — PR Workstream Index update: DPT-PLAN-011 LR-08 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | `plan/p30-sus1-lr08-localized-404` | `540d049` | r5 reviewed, L1 = R for planning, receipt written; LOCAL_ONLY | Publication, Ready for Review, Owner merge |
+
+## 2026-12-24 — PR Workstream Index update: DPT-PLAN-017 allocated
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | NOT CREATED | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r1, LOCAL_ONLY | Draft PR; planning review by a non-author; receipt; Owner merge |
+
+IMP-READ-01 (building the test cases) is a proposed ID and starts only after that merge. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `5adddcc` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r2 `104e85a`, LOCAL_ONLY; r1 assessed READY WITH CHANGES | Publication; check of r2; P17-1; receipt; Owner merge |
+| IMP-READ-01 (proposed ID) | IMPLEMENT | NOT CREATED | not created | merged DPT-PLAN-017 | NOT STARTED | Starts directly after that merge |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2 published, P17-1 answered
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r2 `104e85a` published; P17-1 YES (Owner) | Check of r2; receipt; Owner merge |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r3
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r3 `62a1a63` READY (planning review), receipt written, LOCAL_ONLY | Publication; Owner merge; then IMP-READ-01 |
+
+## 2026-12-25 — PR Workstream Index update: IMP-READ-01
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED 2026-12-24 | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | Merged as `d6244a2` | None |
+| IMP-READ-01, shared READ-1 test cases | IMPLEMENTATION | NOT CREATED | `test/imp-read-01-shared-read-1-test-cases` | `d6244a2` | Built at `f987810`, author's evidence only, LOCAL_ONLY | Draft PR; non-author review; receipt; Owner merge |
+
+## 2026-12-25 — PR Workstream Index update: IMP-READ-01 published
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-READ-01, shared READ-1 test cases | IMPLEMENTATION | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) Draft at `52695b5` | `test/imp-read-01-shared-read-1-test-cases` | `d6244a2` | Built, author's evidence only | Non-author review; receipt; Owner merge |
+
+## 2026-12-25 — PR Workstream Index update: IMP-READ-01 closeout
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-READ-01, shared READ-1 test cases | IMPLEMENTATION | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) Draft at `52695b5` | `test/imp-read-01-shared-read-1-test-cases` | `d6244a2` | Review ACCEPT WITH FINDINGS, both resolved at `3f8e602`; receipt written; closeout LOCAL_ONLY | Publication; Owner merge |
+
 ## 2026-12-20 — PR Workstream Index update (S11)
 
 Supersedes the earlier rows for these workstreams, for PR state and next action only.
