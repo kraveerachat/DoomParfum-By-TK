@@ -925,3 +925,10 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 |---|---|---|
 | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017, shared READ-1 test cases | Draft, `5adddcc` | Review by a non-author; P17-1; receipt; Owner merge |
 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4` | Fresh review of policy r3 and A1 |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2
+
+| PR | State | Next |
+|---|---|---|
+| [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017 | Draft, `5adddcc`; r2 LOCAL_ONLY | Publication; check of r2; P17-1; receipt; Owner merge; then IMP-READ-01 |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4`; S26 to S30 LOCAL_ONLY | Review of policy r3; a person for A1 |

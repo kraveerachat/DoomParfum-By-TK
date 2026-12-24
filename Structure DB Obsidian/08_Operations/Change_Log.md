@@ -1358,3 +1358,7 @@ The reviewer requests no longer assume another AI model. No reviewer condition i
 ## 2026-12-24 — DPT-PLAN-015 S29: reviewers of policy r3 and A1
 
 Records the Owner decision R-34 and gives each reviewer an own message. No policy, contract or claim state is changed. [[2026-12-24_DPT-PLAN-015_S29_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S30: states corrected
+
+The overview pages name the present state of DPT-PLAN-017 and IMP-WEB-05. No policy, contract or claim state is changed.
