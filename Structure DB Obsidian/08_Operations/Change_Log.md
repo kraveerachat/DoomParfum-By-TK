@@ -1226,3 +1226,7 @@ Records the publication and adds the sequence from the second check to the first
 ## 2026-12-23 — DPT-PLAN-016 S6: planning closeout
 
 Plan r3 reviewed: READY. Receipt written, start of IMP-WEB-05 prepared. The plan and the website are unchanged. [[2026-12-23_DPT-PLAN-016_S6_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S1: local preview without mock data
+
+Adds a third website build, `nodata`, for this computer only: Home, Catalogue, Notes, About and 404 in English and Thai, without invented and without real fragrances. In the mock the title of a list card now comes first for a screen reader. `live` stays closed. Not accepted yet. [[2026-12-24_IMP-WEB-05_S1_Report]]

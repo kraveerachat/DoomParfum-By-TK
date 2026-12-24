@@ -1613,3 +1613,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-016 / S6 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `e52eb53` | N/A | Review record, receipt, entry point, task note, report, summary, logs | V1.2 on unchanged code 215/330/330 passed; validator 30/29, none from new text | PLANNING REVIEW READY; LOCAL_ONLY | This commit |
+
+## 2026-12-24 — IMP-WEB-05 S1: pages without mock data
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S1 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | Not created | `web/`, task note, report, summary, review handoff, form for checks by people, logs, status, index | 223 unit tests; V1.2 336/336 and preview 92/92 in Chrome and Edge; live 14/14 | ACCEPTANCE PENDING: U7A-09, U7A-11, U7A-14 open; LOCAL_ONLY | `b51a976` (code) and this commit |

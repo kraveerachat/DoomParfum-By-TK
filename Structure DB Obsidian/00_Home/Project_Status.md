@@ -12,6 +12,12 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-24 — Website preview without mock data: built, acceptance pending (local)
+
+- **PR #55 (DPT-PLAN-016)** merged by the Human Owner on 2026-12-24T13:17:46Z, `c90600ff07617132afad9e1c05c135057b57896c`. **PR #54 (DPT-GOV-WORKFLOW-002)** merged on 2026-12-24T13:57:18Z, `b4244759a119996c317bcbb5122ff4a6118e6ff4`.
+- **IMP-WEB-05:** built and tested by the author, code at `b51a976`, LOCAL_ONLY, no PR. 11 of 14 criteria passed. Open: a person with a screen reader (U7A-09, U7A-11), the Owner's look (U7A-14), the functional review.
+- **Unchanged:** the accepted demo V1.2 on port 3000; `live` stays closed; no real fragrance data; all other gates. Details: [[IMP-WEB-05_Pages_Without_Mock_Data]].
+
 ## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
 
 - **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.

@@ -14,7 +14,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** IN PROGRESS, session S1, 2026-12-24.
+- **State:** ACCEPTANCE PENDING, 2026-12-24, after session S1. Code complete; checks by people, functional review and Owner acceptance open. No receipt yet.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
 - Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. LOCAL_ONLY.
@@ -33,3 +33,39 @@ A local preview of the website without invented and without real perfumes, in En
 ## Out of Scope / Do-not-touch
 
 Real data, a live or public build, sign-in, new design or texts, dependencies, `database/`, the V1.2 demo, evidence and receipt, PR #54 and its worktree.
+
+## Acceptance Criteria
+
+U7A-01 to U7A-14 of the plan. **11 passed.** Open: U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; U7A-14 needs the Owner. The table with evidence is in [[2026-12-24_IMP-WEB-05_S1_Report]].
+
+## Session Register
+
+| Session | Purpose | State | Result | Checkpoint SHA | Evidence |
+|---|---|---|---|---|---|
+| S1 | Build and test the whole approved sequence | CLOSED | PARTIAL | `b51a976b85f8cbb553318f5362ee8ef5b4064046` (code) | [[2026-12-24_IMP-WEB-05_S1_Report]] |
+
+### Session S1: the whole approved sequence
+
+- **Work:** steps 0 to 7 of section 11 of the plan, and the records of step 8. Commits `3c5325a`, `dda918b`, `7835aff`, `b51a976`.
+- **Changed:** `web/` as listed in the plan; these records. No dependency, header, method, form check, session or approved text.
+- **Decisions:** routine only. One V1.2 test, T4 in `web/e2e/locale.spec.ts`, was changed for C16-04; the reviewer checks the reason.
+- **Tests:** 223 unit tests in each build; V1.2 suite 336 of 336 and preview suite 92 of 92 in Chrome and in Edge; `live` 14 of 14; search in both directions passed.
+- **Not run:** S-1 to S-8, the Owner's look, functional review, stopping the accepted demo on purpose, Firefox, Safari, a real phone, a second screen reader.
+- **Security and privacy:** no real data, service, account or credential. The preview answers only on `127.0.0.1`. No security review was done.
+- **Known limits:** P16-DN01; the demo was down twice and was started again unchanged (report).
+
+## Handoff / Next Action
+
+1. The Owner looks at the pages and answers two questions, and a person listens with a screen reader: [[2026-12-24_IMP-WEB-05_Checks_by_People]].
+2. Somebody who did not write the code does the functional review: [[2026-12-24_IMP-WEB-05_Functional_Review_Handoff]].
+3. With the Owner's permission: push the branch and open one Draft PR. `main` has moved since the start (PR #54), so both logs need a merge of `main` before the end.
+4. Then corrections, the one receipt and the Owner's merge.
+
+## Reports
+
+| File | Kind | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-24_IMP-WEB-05_S1_Report]] | Report, S1 | `6c3930cc03d0498d98a728a387bc6447c4cbca5edb876924b550f2d46f8258e1` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_S1_Summary]] | Summary, S1 | `9b37f05036957b293fae7a26862928a072af2a80b59a13778c51b325ab00e79f` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Functional_Review_Handoff]] | For the reviewer, S1 | `3d1449a51b613875c57b06f9c578f24eaa1044170e3687e306166841f7fde613` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Checks_by_People]] | For the Owner and the person with a screen reader, S1 | `293869b5a1a8aeca04f0cbe684dcde2aeafa5808d3d6b295cefbc89da0e4ec65` | PUBLIC_SAFE |
