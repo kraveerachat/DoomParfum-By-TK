@@ -714,3 +714,10 @@ Supersedes the IMP-WEB-03 row above for state only.
 | DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | NOT CREATED | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r1, LOCAL_ONLY | Draft PR; planning review by a non-author; receipt; Owner merge |
 
 IMP-READ-01 (building the test cases) is a proposed ID and starts only after that merge. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `5adddcc` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r2 `104e85a`, LOCAL_ONLY; r1 assessed READY WITH CHANGES | Publication; check of r2; P17-1; receipt; Owner merge |
+| IMP-READ-01 (proposed ID) | IMPLEMENT | NOT CREATED | not created | merged DPT-PLAN-017 | NOT STARTED | Starts directly after that merge |

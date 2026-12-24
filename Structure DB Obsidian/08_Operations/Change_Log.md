@@ -1270,3 +1270,7 @@ New planning task: invented answers that test the website and the future read se
 ## 2026-12-24 — DPT-PLAN-017 S2: published, review requested
 
 Plan r1 is on GitHub as Draft #57. The request for an independent review is ready. Plan, READ-1 and code are unchanged. [[2026-12-24_DPT-PLAN-017_S2_Report]]
+
+## 2026-12-25 — DPT-PLAN-017 S3: plan revision 2
+
+The basis of every case is named, the duty of the service is separated from the form of the answer, and the open choices of U06 stay open. READ-1 and code are unchanged. [[DPT-PLAN-017_r2_Findings_Response]]

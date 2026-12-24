@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: acceptance-pending
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, planning, read-contract, test-cases, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-017-shared-read-1-test-cases`, from `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4` |
-| PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `5adddcca432c024a7071e047e697c31efaef0a80`; S2 LOCAL_ONLY |
-| State | **ACCEPTANCE PENDING:** plan r1 published; the review can be commissioned with [[DPT-PLAN-017_r1_Review_Handoff]]; no reviewer, no receipt |
+| PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `5adddcca432c024a7071e047e697c31efaef0a80`; S2 and S3 LOCAL_ONLY |
+| State | **ACCEPTANCE PENDING:** r1 assessed by ChatGPT, READY WITH CHANGES; r2 answers all five findings, not checked yet ([[DPT-PLAN-017_r2_Findings_Response]]); P17-1 open; no receipt |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-24: no branch, commit, note or PR used `DPT-PLAN-017` or `IMP-READ-01`.
@@ -30,7 +30,7 @@ One plan for recorded, invented answers that the website and the future read ser
 
 **Dependencies:** READ-1 accepted as a design (APP-05, APP-06). Nothing else.
 
-**Accepted when:** a non-author has reviewed the plan, the Owner has answered P17-1, the one receipt is written, and the Owner merges. Building is a task of its own (proposed ID IMP-READ-01).
+**Accepted when:** a non-author has checked the final revision of the plan (no fresh session is required, see the response to r2, section 5), the Owner has answered P17-1, the one receipt is written, and the Owner merges. Building is a task of its own (proposed ID IMP-READ-01).
 
 ## Session register
 
@@ -57,12 +57,27 @@ State: CLOSED. 2026-12-24. Class A. Starting SHA `5adddcca432c024a7071e047e697c3
 - **Not run:** T17-01 to T17-10; independent review.
 - **Next action:** the Owner names a reviewer.
 
+### Session S3: plan r2, answers to the planner findings
+
+State: CLOSED. 2026-12-25. Class A. Starting SHA `6670081a7f812fc7166760d3fc0adace6ca01721`. Record task of this sprint. Full record: [[2026-12-25_DPT-PLAN-017_S3_Report]]; summary: [[2026-12-25_DPT-PLAN-017_S3_Summary]].
+
+- **Received:** ChatGPT's assessment of r1, READY WITH CHANGES, preliminary, documents only, existing conversation; findings F17-01 to F17-05.
+- **Work:** plan r2 at `104e85a5962712401b33416458605bd8d4993040`, SHA-256 `530292a173b7d3ec38b75f297b86ecb2c9be398bad13151110b7f39cbc6f9058`; [[DPT-PLAN-017_r2_Findings_Response]]; the r1 request is marked as superseded.
+- **Decisions:** routine agent decisions only: four more cases, D-06 becomes S-01, the marks R, F and Z. P17-1: no recorded answer found. No finding is closed by the author.
+- **Checks:** author's trial, 70 of 70 answers as listed with an unchanged copy of the website's code; B-04 to B-09 equal in Node and Python; numbers in plan and trial identical. Documentation validator 38/37 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Correction to S1:** it named B-01, B-02 and B-10 to B-12 as not run. B-03 was not run either; it is no search.
+- **Not run:** B-01, B-02, B-03, B-10, B-11, B-12; T17-01 to T17-11; the website's own tests (no code changed); the check of r2.
+- **IMP-READ-01:** not started, because #57 is not merged.
+- **Next action:** publication of r2 if the Owner allows it; check by ChatGPT; answer to P17-1.
+
 ## Reports index
 
 | Report | Session | SHA-256 | Class |
 |---|---|---|---|
 | [[2026-12-24_DPT-PLAN-017_S2_Report]], shared with DPT-PLAN-015 S26 | S2 | `95ca5e128d36f9556635d1e6479b283277359eb014bec4cc424d9ec256e37036` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-017_S2_Summary]], shared with DPT-PLAN-015 S26 | S2 | `58a2748bbace42bbad6d4e03ad9ae7c6c31e64a62bb659c33dbcbb1e9dc73b15` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-017_S3_Report]], shared with DPT-PLAN-015 S30 | S3 | `7d2be8e5f7ff2c7e208d40da338f88e6e5cce29e6908f96b8c46029c5761135e` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-017_S3_Summary]], shared with DPT-PLAN-015 S30 | S3 | `2d24ba3530843be60cc9fb1e71187a3acd82486dd3252f7188176fb56066bb14` | PUBLIC_SAFE |
 
 The records of S1 are shared with DPT-PLAN-015 (§4.8). **They are not part of this branch or its PR.** Record task: DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `c3ffab4ba01a32eea6745f6032e23e4398773f1f`. Availability: **ON BRANCH**, #50, since 2026-12-24.
 
