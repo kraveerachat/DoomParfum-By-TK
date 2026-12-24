@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-017-shared-read-1-test-cases`, from `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4` |
-| PR | NOT CREATED; LOCAL_ONLY |
-| State | **ACCEPTANCE PENDING:** plan r1 written; no review by a non-author, no receipt |
+| PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `5adddcca432c024a7071e047e697c31efaef0a80`; S2 LOCAL_ONLY |
+| State | **ACCEPTANCE PENDING:** plan r1 published; the review can be commissioned with [[DPT-PLAN-017_r1_Review_Handoff]]; no reviewer, no receipt |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-24: no branch, commit, note or PR used `DPT-PLAN-017` or `IMP-READ-01`.
@@ -46,9 +46,25 @@ State: CLOSED. 2026-12-24. Class B. Starting SHA `b4244759a119996c317bcbb5122ff4
 - **Correction to the shared report:** 10/9 is the state of the work commit: 8 old links in two overview pages and 2 older messages about test evidence of the database scripts (1 in the second mode). With the two logs of this session the branch has 38/37 messages. All 28 additional ones are old links that already stand on `main`; none comes from the new text. The report is not edited.
 - **Next action:** first publication as one Draft PR if the Owner allows it; planning review by a non-author; answer to P17-1; receipt.
 
+### Session S2: publication, request for a review
+
+State: CLOSED. 2026-12-24. Class A. Starting SHA `5adddcca432c024a7071e047e697c31efaef0a80`. Record task of this sprint. Full record: [[2026-12-24_DPT-PLAN-017_S2_Report]]; summary: [[2026-12-24_DPT-PLAN-017_S2_Summary]].
+
+- **Publication event:** Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at the starting SHA, together with [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) at `c3ffab4`; read back at 15:02:34Z. The authorization has ended.
+- **Work:** [[DPT-PLAN-017_r1_Review_Handoff]] at `b6e9feee1eafad6bb197bdaf78f86e89de39a127`. The plan is not edited.
+- **Decisions:** the publication (Human Owner). None by a reviewer.
+- **Checks:** preflight and read-back passed; all links open; documentation validator 38/37 messages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** T17-01 to T17-10; independent review.
+- **Next action:** the Owner names a reviewer.
+
 ## Reports index
 
-The records of S1 are shared with DPT-PLAN-015 (§4.8). **They are not part of this branch or its PR.** Record task: DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `c3ffab4ba01a32eea6745f6032e23e4398773f1f`. Availability: **LOCAL_ONLY.**
+| Report | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-24_DPT-PLAN-017_S2_Report]], shared with DPT-PLAN-015 S26 | S2 | `95ca5e128d36f9556635d1e6479b283277359eb014bec4cc424d9ec256e37036` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-017_S2_Summary]], shared with DPT-PLAN-015 S26 | S2 | `58a2748bbace42bbad6d4e03ad9ae7c6c31e64a62bb659c33dbcbb1e9dc73b15` | PUBLIC_SAFE |
+
+The records of S1 are shared with DPT-PLAN-015 (§4.8). **They are not part of this branch or its PR.** Record task: DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `c3ffab4ba01a32eea6745f6032e23e4398773f1f`. Availability: **ON BRANCH**, #50, since 2026-12-24.
 
 | Path from the repository root | Session | SHA-256 |
 |---|---|---|

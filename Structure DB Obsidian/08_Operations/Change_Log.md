@@ -1266,3 +1266,7 @@ Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WO
 ## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
 
 New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-24 — DPT-PLAN-017 S2: published, review requested
+
+Plan r1 is on GitHub as Draft #57. The request for an independent review is ready. Plan, READ-1 and code are unchanged. [[2026-12-24_DPT-PLAN-017_S2_Report]]
