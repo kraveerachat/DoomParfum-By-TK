@@ -149,7 +149,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5 | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -167,8 +167,8 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **R-16** | Publish the closeout of plan r3 and merge #55? | Yes, first of the three; it opens IMP-WEB-05 | [Draft #55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
-| **R-54** | Publish the closeout of the sprint rules r5 and merge #54? | Yes, after #55 | [Draft #54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
+| **R-16** | Merge #55? It is Ready for Review | Yes, first of the three; it opens IMP-WEB-05 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
+| **R-54** | Merge #54? It is Ready for Review | Yes, after #55 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
 | **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |

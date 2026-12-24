@@ -847,3 +847,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **In force only after the Owner's merge of #54.** No publication or merge is decided.
 - **Reviewer's results, not Owner decisions:** plan r3 READY; sprint rules r5 READY; seven findings closed.
 - **Not decided:** the merges of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: seventh publication
+
+- **Publication:** one non-forced update of #55 and #54 at exact commits, both set to Ready for Review. Used and ended. Later commits and #50 are not covered.
+- **Not decided:** the merges.

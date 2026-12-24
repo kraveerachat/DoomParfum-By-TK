@@ -12,6 +12,10 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-24 — #55 and #54 published, Ready for Review
+
+Supersedes "Local, not published" and "Next" in the entry below. On GitHub: #55 `d1b4c15`, #54 `5d7fd52`; not merged. The sprint rules are not in force; IMP-WEB-05 is not started. **Next:** the Owner merges #55, then #54.
+
 ## 2026-12-23 — Plan r3 and sprint rules r5 reviewed: READY; waiting for the Owner
 
 Supersedes "Open" and "Next" in the entry below.

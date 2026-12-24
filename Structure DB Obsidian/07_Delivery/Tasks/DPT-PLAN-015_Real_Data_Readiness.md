@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 and S23 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 to S24 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -98,6 +98,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-23_DPT-PLAN-015_S22_Summary]] | S22 | `03a88b746fb91fa2a4230bb4990f9bc005b313b36cb60f2e20832ea820a98a0e` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S23_Report]] | S23 | `3b4ef422ae069bce45c5a4b92b08f54461930879198039a31dfc57c7a442bdeb` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-015_S23_Summary]] | S23 | `589d1fa77e96da5b5ce1ff17a404fb964e72d78d378c76ff98d19961e0500ea2` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S24_Report]] | S24 | `93987644562723272f452216816f6471787f85c43c6f0aebd9c1fff32c1949c4` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S24_Summary]] | S24 | `65b9307e011601bb90a49b910bb78f3f9fa354a2f5b105297831b5ded023bfb7` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -434,3 +436,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Class A. Starting SHA `3
 - **Not run:** independent reviews of this branch; database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates; #8, #43, #44. S23 is LOCAL_ONLY.
 - **Next action:** the Owner publishes and merges #55, then #54.
+
+### Session S24: closeouts of #55 and #54 published
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `978e1bac0d0612976309d570ad8913742238562f`. Full record: [[2026-12-24_DPT-PLAN-015_S24_Report]]; summary: [[2026-12-24_DPT-PLAN-015_S24_Summary]].
+
+- **Publication event:** #55 `d1b4c15`, #54 `5d7fd52`, both Ready for Review, read back at 2026-12-24T12:50:14Z. The authorization has ended.
+- **Decisions:** none beyond the publication.
+- **Checks:** preflight and read-back passed; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** website and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S24 is LOCAL_ONLY.
+- **Next action:** the Owner merges #55, then #54.
