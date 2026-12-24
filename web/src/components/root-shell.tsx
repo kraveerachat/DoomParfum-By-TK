@@ -43,8 +43,8 @@ export async function RootShell({ locale, children }: { locale: Locale; children
             <SkipLink />
             <SiteHeader addressKeys={addressKeys} />
             <main id="main-content" tabIndex={-1} data-route-target className="page-container grow">
-              {/* Only the mock is implemented, so any other mode shows no page content at all. */}
-              {UI_MODE === "mock" ? children : <CatalogueUnavailable locale={locale} />}
+              {/* The live build is not implemented, so it shows no page content at all (DPT-PLAN-016 C16-02). */}
+              {UI_MODE === "live" ? <CatalogueUnavailable locale={locale} /> : children}
             </main>
             <SiteFooter addressKeys={addressKeys} />
           </OverlayProvider>

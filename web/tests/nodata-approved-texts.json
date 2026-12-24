@@ -1,0 +1,315 @@
+{
+  "source": "DPT-PLAN-016 r3, sections 5.6 and 12, SHA-256 5c797dd24d5fc30c409e96f929e4951a601e46af736230708a886e550273cc75",
+  "PN-1": {
+    "en": "Local preview — no real fragrance data",
+    "th": "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง"
+  },
+  "LT-01": {
+    "place": "Text under the title",
+    "key": "home.lead",
+    "en": "A private notebook for reading about fragrance. It shows what has been reviewed and says when something is not known.",
+    "th": "สมุดบันทึกน้ำหอมส่วนตัวที่แสดงเฉพาะข้อมูลที่ผ่านการตรวจทาน และบอกตรงไปตรงมาเมื่อยังไม่ทราบข้อมูล",
+    "used": true
+  },
+  "LT-02": {
+    "place": "Main button",
+    "key": "home.cta",
+    "en": "Open the catalogue",
+    "th": "เปิดแคตตาล็อก",
+    "used": true
+  },
+  "LT-03": {
+    "place": "Description of the large drawing, for screen readers",
+    "key": "home.heroAlt",
+    "en": "Abstract drawing: a folded paper sheet and a dark slab crossed by contour lines.",
+    "th": "ภาพวาดนามธรรม: แผ่นกระดาษพับและแท่งสีเข้มที่มีเส้นชั้นความสูงพาดผ่าน",
+    "used": true
+  },
+  "LT-04": {
+    "place": "Line under the large drawing",
+    "key": "visual.caption",
+    "en": "Abstract drawing, not a product",
+    "th": "ภาพวาดนามธรรม ไม่ใช่ภาพผลิตภัณฑ์",
+    "used": true
+  },
+  "LT-05": {
+    "place": "Three layers: Top",
+    "key": "home.folioTop",
+    "en": "What a source lists first. It names notes, not amounts.",
+    "th": "โน้ตที่แหล่งข้อมูลระบุไว้เป็นลำดับแรก บอกชื่อโน้ต ไม่ได้บอกปริมาณ",
+    "used": true
+  },
+  "LT-06": {
+    "place": "Three layers: Heart",
+    "key": "home.folioHeart",
+    "en": "What a source lists in the middle. If nothing was recorded, the page says so.",
+    "th": "โน้ตที่แหล่งข้อมูลระบุไว้ในระดับกลาง หากไม่มีการบันทึกข้อมูล หน้าน้ำหอมจะระบุไว้ตามจริง",
+    "used": true
+  },
+  "LT-07": {
+    "place": "Three layers: Base",
+    "key": "home.folioBase",
+    "en": "What a source lists last. An empty list means that no notes have been recorded there yet, not that there are none.",
+    "th": "โน้ตในระดับสุดท้ายของพีระมิดกลิ่น หากรายการเบสโน้ตว่าง แสดงว่ายังไม่มีการบันทึกโน้ตในรายการนั้น ไม่ได้หมายความว่าไม่มีเบสโน้ต",
+    "used": true
+  },
+  "LT-08": {
+    "place": "New section, heading",
+    "key": "new",
+    "en": "How information gets here",
+    "th": "ข้อมูลในสมุดบันทึกนี้มาจากไหน",
+    "used": true
+  },
+  "LT-09": {
+    "place": "New section, text",
+    "key": "new",
+    "en": "Each piece of information comes from a named source and is checked by a reviewer. It appears only when we may show it. The catalogue may still be empty.",
+    "th": "ข้อมูลแต่ละส่วนมาจากแหล่งที่ระบุไว้ ผ่านการตรวจทานโดยผู้ตรวจทาน และแสดงเฉพาะเมื่อได้รับอนุญาต แคตตาล็อกอาจยังไม่มีรายการ",
+    "used": true
+  },
+  "LT-10": {
+    "place": "Text under the title",
+    "key": "notes.lead",
+    "en": "A list of notes is not available yet. Notes appear on a fragrance's page once they have been reviewed.",
+    "th": "ยังไม่มีรายการโน้ตในส่วนนี้ โน้ตจะแสดงในหน้าน้ำหอมแต่ละรายการเมื่อผ่านการตรวจทานแล้ว",
+    "used": true
+  },
+  "LT-11": {
+    "place": "New section, heading",
+    "key": "new",
+    "en": "How to read notes here",
+    "th": "วิธีอ่านโน้ตในสมุดบันทึกนี้",
+    "used": true
+  },
+  "LT-12": {
+    "place": "New section, 1st paragraph",
+    "key": "new",
+    "en": "A source may sort notes into top, heart and base, or give one general list. We keep them as the source gives them and do not fill gaps.",
+    "th": "แหล่งข้อมูลอาจแบ่งโน้ตเป็นท็อปโน้ต ฮาร์ตโน้ต และเบสโน้ต หรือให้มาเป็นรายการเดียว เราแสดงตามที่แหล่งข้อมูลระบุ และไม่เติมส่วนที่ขาด",
+    "used": true
+  },
+  "LT-13": {
+    "place": "New section, 2nd paragraph",
+    "key": "new",
+    "en": "A note is an impression that a source names. It is not a list of ingredients.",
+    "th": "โน้ตกลิ่นที่ระบุในแหล่งข้อมูลบอกถึงกลิ่นที่รับรู้ได้ ไม่ใช่รายการส่วนผสม",
+    "used": true
+  },
+  "LT-14": {
+    "place": "New section, 3rd paragraph",
+    "key": "new",
+    "en": "\"Not recorded\" means that the source gives no information. \"Not available\" means that we cannot show it. A list may be incomplete.",
+    "th": "“ไม่ได้บันทึกข้อมูล” หมายถึงแหล่งข้อมูลไม่ได้ให้ข้อมูลไว้ “ไม่สามารถแสดงข้อมูลได้” หมายถึงเราไม่สามารถแสดงข้อมูลนั้น รายการโน้ตอาจไม่ครบถ้วน",
+    "used": true
+  },
+  "LT-15": {
+    "place": "Text under the title",
+    "key": "about.lead",
+    "en": "DoomParfum By TK is a private place to read about fragrance. It is built in steps. Each step shows only what has been reviewed and approved.",
+    "th": "DoomParfum By TK เป็นพื้นที่ส่วนตัวสำหรับอ่านเรื่องน้ำหอม พัฒนาทีละส่วน โดยแต่ละส่วนแสดงเฉพาะข้อมูลที่ผ่านการตรวจทานและได้รับอนุมัติแล้ว",
+    "used": true
+  },
+  "LT-16": {
+    "place": "Heading of the feature list",
+    "key": "about.demonstrates",
+    "en": "What this notebook offers",
+    "th": "สิ่งที่มีในสมุดบันทึกนี้",
+    "used": true
+  },
+  "LT-17": {
+    "place": "Feature list, 1st item",
+    "key": "catalogue.aboutDemo",
+    "en": "Searching the catalogue by name or brand and paging through the results.",
+    "th": "การค้นหาในแคตตาล็อกจากชื่อหรือแบรนด์ และเปิดดูผลลัพธ์ทีละหน้า",
+    "used": false
+  },
+  "LT-18": {
+    "place": "Feature list, 2nd item",
+    "key": "about.demo2",
+    "en": "Reading the notes of a fragrance by layer, once they have been reviewed.",
+    "th": "การอ่านโน้ตของน้ำหอมตามระดับ เมื่อข้อมูลผ่านการตรวจทานแล้ว",
+    "used": true
+  },
+  "LT-19": {
+    "place": "Future section, 1st paragraph",
+    "key": "about.scopeText1",
+    "en": "These parts are not available yet: images, scent matching, the list of notes, places to buy, the personal cart list and the collection. Each needs approval before it is built.",
+    "th": "ส่วนต่อไปนี้ยังไม่เปิดใช้งาน: ภาพประกอบ การจับคู่กลิ่น รายการโน้ต แหล่งซื้อ ตะกร้าส่วนตัว และคอลเลกชัน แต่ละส่วนต้องได้รับการอนุมัติก่อนพัฒนา",
+    "used": true
+  },
+  "LT-20": {
+    "place": "Future section, 2nd paragraph",
+    "key": "about.scopeText2",
+    "en": "The notebook is private. It asks search engines not to index it, and that request is not a security control.",
+    "th": "สมุดบันทึกนี้ใช้งานเป็นการส่วนตัว มีการขอไม่ให้เครื่องมือค้นหาจัดทำดัชนี แต่คำขอนั้นไม่ใช่มาตรการด้านความปลอดภัย",
+    "used": true
+  },
+  "LT-21": {
+    "place": "Heading of the credits",
+    "key": "about.credits",
+    "en": "Credits",
+    "th": "เครดิต",
+    "used": true
+  },
+  "LT-22": {
+    "place": "Credits, text",
+    "key": "about.creditsText",
+    "en": "The drawings were made for this project. Type is set in Bodoni Moda, Fahkwang and Noto Sans Thai under the SIL Open Font License 1.1, and icons come from Lucide under the ISC license.",
+    "th": "ภาพวาดจัดทำขึ้นสำหรับโครงการนี้ ใช้แบบอักษร Bodoni Moda, Fahkwang และ Noto Sans Thai ภายใต้สัญญาอนุญาต SIL Open Font License 1.1 และไอคอนจาก Lucide ภายใต้สัญญาอนุญาต ISC",
+    "used": true
+  },
+  "LT-23": {
+    "place": "Credits, new line for the data",
+    "key": "new",
+    "en": "Fragrance information: {attribution}, {licence}. Changes are noted with each record.",
+    "th": "ข้อมูลน้ำหอม: {attribution}, {licence} โดยระบุการเปลี่ยนแปลงไว้ในแต่ละรายการ",
+    "used": false
+  },
+  "LT-24": {
+    "place": "Page description in the browser and search tools",
+    "key": "site.description",
+    "en": "A private fragrance notebook.",
+    "th": "สมุดบันทึกน้ำหอมส่วนตัว",
+    "used": true
+  },
+  "LT-25": {
+    "place": "Header, search button",
+    "key": "nav.search",
+    "en": "Search the catalogue",
+    "th": "ค้นหาในแคตตาล็อก",
+    "used": true
+  },
+  "LT-26": {
+    "place": "Header, profile button",
+    "key": "nav.profile",
+    "en": "Profile is not available yet",
+    "th": "โปรไฟล์ยังไม่เปิดใช้งาน",
+    "used": true
+  },
+  "LT-27": {
+    "place": "Profile window",
+    "key": "profile.text",
+    "en": "No profile settings are available yet.",
+    "th": "ยังไม่มีการตั้งค่าโปรไฟล์ให้ใช้งาน",
+    "used": true
+  },
+  "LT-28": {
+    "place": "Line at the top of the pages",
+    "key": "notice",
+    "en": "Only reviewed information is shown. It says clearly when information is not known or cannot be shown.",
+    "th": "แสดงเฉพาะข้อมูลที่ผ่านการตรวจทาน และระบุอย่างชัดเจนเมื่อข้อมูลยังไม่ทราบหรือไม่สามารถแสดงได้",
+    "used": true
+  },
+  "LT-29": {
+    "place": "Footer, link",
+    "key": "footer.scope",
+    "en": "Scope",
+    "th": "ขอบเขตของเว็บไซต์",
+    "used": true
+  },
+  "LT-30": {
+    "place": "Footer, link",
+    "key": "footer.credits",
+    "en": "Credits",
+    "th": "เครดิต",
+    "used": true
+  },
+  "LT-31": {
+    "place": "Footer, text",
+    "key": "footer.text",
+    "en": "A private fragrance notebook, not a shop. If something is not known, it says so.",
+    "th": "สมุดบันทึกน้ำหอมส่วนตัว ไม่ใช่ร้านค้า หากข้อมูลใดยังไม่ทราบ เราจะระบุไว้ตามจริง",
+    "used": true
+  },
+  "LT-32": {
+    "place": "Page that failed to load",
+    "key": "errors.renderText",
+    "en": "This page failed to load. Try again, or return to the catalogue.",
+    "th": "หน้านี้แสดงผลไม่สำเร็จ ลองอีกครั้ง หรือกลับไปยังแคตตาล็อก",
+    "used": true
+  },
+  "LT-33": {
+    "place": "404 page, text",
+    "key": "errors.unavailableText",
+    "en": "The page you asked for cannot be shown. The link may be incomplete.",
+    "th": "ไม่สามารถแสดงหน้าที่คุณต้องการได้ ลิงก์อาจไม่ครบถ้วน",
+    "used": true
+  },
+  "LT-34": {
+    "place": "404 page, button",
+    "key": "errors.unavailableAction",
+    "en": "Return to the catalogue",
+    "th": "กลับไปยังแคตตาล็อก",
+    "used": true
+  },
+  "LT-35": {
+    "place": "Catalogue, title",
+    "key": "titles.explore",
+    "en": "Explore fragrances",
+    "th": "สำรวจน้ำหอม",
+    "used": true
+  },
+  "LT-36": {
+    "place": "Perfume page, browser tab",
+    "key": "titles.detail",
+    "en": "{name} · Fragrance",
+    "th": "{name} · น้ำหอม",
+    "used": false
+  },
+  "LT-37": {
+    "place": "Catalogue, heading of the list, for screen readers only",
+    "key": "explore.listHeading",
+    "en": "Fragrances",
+    "th": "น้ำหอม",
+    "used": false
+  },
+  "LT-38": {
+    "place": "Empty catalogue, link",
+    "key": "explore.noDataLink",
+    "en": "About this notebook",
+    "th": "เกี่ยวกับสมุดบันทึกนี้",
+    "used": true
+  },
+  "LT-39": {
+    "place": "Catalogue, text under the title",
+    "key": "catalogue.lead",
+    "en": "Search for a name or a brand.",
+    "th": "ค้นหาจากชื่อน้ำหอมหรือแบรนด์",
+    "used": true
+  },
+  "LT-40": {
+    "place": "Catalogue, nothing found",
+    "key": "catalogue.noResultsText",
+    "en": "The search covers names and brands only.",
+    "th": "ระบบค้นหาเฉพาะชื่อและแบรนด์",
+    "used": false
+  },
+  "LT-41": {
+    "place": "Empty catalogue, heading",
+    "key": "catalogue.empty",
+    "en": "No fragrance is ready to be shown yet",
+    "th": "ยังไม่มีน้ำหอมที่พร้อมแสดง",
+    "used": true
+  },
+  "LT-42": {
+    "place": "Empty catalogue, text",
+    "key": "catalogue.emptyText",
+    "en": "A fragrance appears here after its information has been reviewed and approved for display.",
+    "th": "น้ำหอมจะแสดงที่นี่เมื่อข้อมูลผ่านการตรวจทานและได้รับอนุมัติให้แสดง",
+    "used": true
+  },
+  "LT-43": {
+    "place": "Perfume page, line at the three layers",
+    "key": "detail.layersNote",
+    "en": "Note names only. Amounts of ingredients are not given.",
+    "th": "แสดงเฉพาะชื่อโน้ต ไม่ได้ระบุปริมาณของส่วนผสม",
+    "used": false
+  },
+  "LT-44": {
+    "place": "Perfume page, link back",
+    "key": "detail.back",
+    "en": "Back to the catalogue",
+    "th": "กลับไปยังแคตตาล็อก",
+    "used": false
+  }
+}

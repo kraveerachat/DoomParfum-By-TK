@@ -1,0 +1,28 @@
+# The local no-data preview (DPT-PLAN-016): the website without invented and without real perfumes. Loopback only.
+# It has its own project, container, image and port, so the mock on port 3000 keeps running. Run from web/:
+#   docker compose -f compose.nodata.yaml up --build --force-recreate --detach
+#   docker compose -f compose.nodata.yaml down
+name: doomparfum-web-nodata
+
+services:
+  web:
+    build:
+      context: .
+      target: runner
+      args:
+        DPT_UI_MODE: nodata
+    image: doomparfum-web:nodata
+    container_name: doomparfum-web-nodata
+    ports:
+      - "127.0.0.1:3100:3000"
+    restart: "no"
+    user: node
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
