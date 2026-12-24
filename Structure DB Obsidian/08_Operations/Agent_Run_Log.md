@@ -1578,6 +1578,42 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-23 | DPT-PLAN-011 / LR-08 S9 | Claude Code (author) | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | N/A | Receipt, report, summary, task note, decision log, backlog, logs | r5 and r8 hashes equal; validator 46 (`IMP-P1-01`) and 45 (`IMP-P1-02`), none from new text | `planning_review_ready`; L1 = R for planning; LOCAL_ONLY | `b867b0e` and this commit |
 
+## 2026-12-23 — DPT-PLAN-016 S1 (plan)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S1 | Claude Code (author) | Not created | N/A | Plan, task note, report, summary, logs | Validator 30/29, none from new text; texts compared by script | P16-1 to P16-4 open; LOCAL_ONLY | `84301f5` and this commit |
+
+## 2026-12-23 — DPT-PLAN-016 S2 (final specification)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S2 | Claude Code (author) | Not created | N/A | Plan r2, task note, report, summary, logs | 44/44 texts equal; validator 30/29, none from new text | P16-1 to P16-4 answered for planning; review open; LOCAL_ONLY | `7ed0f7a` and this commit |
+
+## 2026-12-23 — DPT-PLAN-016 S3: Draft PR #55, review and start prepared
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S3 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `f006af8` | N/A | Reviewer message, entry point, task note, report, summary, logs | Publication read back; validator 30/29, none from new text | Review PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-PLAN-016 S4: review answered, plan r3
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S4 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `f006af8` | N/A | Plan r3, review record, package, entry point, task note, report, summary, logs | 44/44 texts unchanged; validator 30/29, none from new text | Second check PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-PLAN-016 S5: plan r3 published
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S5 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `e52eb53` | N/A | Entry point, task note, report, summary, logs | Publication read back; validator 30/29, none from new text | Second check PENDING; LOCAL_ONLY | This commit |
+
+## 2026-12-23 — DPT-PLAN-016 S6: planning closeout
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-23 | DPT-PLAN-016 / S6 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) Draft at `e52eb53` | N/A | Review record, receipt, entry point, task note, report, summary, logs | V1.2 on unchanged code 215/330/330 passed; validator 30/29, none from new text | PLANNING REVIEW READY; LOCAL_ONLY | This commit |
+
 ## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1 (proposal)
 
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
