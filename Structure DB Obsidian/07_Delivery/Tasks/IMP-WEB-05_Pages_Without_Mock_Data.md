@@ -14,7 +14,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** ACCEPTANCE PENDING, 2026-12-24, after session S1. Code complete; checks by people, functional review and Owner acceptance open. No receipt yet.
+- **State:** ACCEPTANCE PENDING, 2026-12-24, after session S2. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. Checks by people and three Owner decisions open. No receipt yet.
+- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `ed13eeb495f654b52ef626256d70a7fb55fc9040`. S2 is LOCAL_ONLY.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
 - Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. LOCAL_ONLY.
@@ -36,13 +37,14 @@ Real data, a live or public build, sign-in, new design or texts, dependencies, `
 
 ## Acceptance Criteria
 
-U7A-01 to U7A-14 of the plan. **11 passed.** Open: U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; U7A-14 needs the Owner. The table with evidence is in [[2026-12-24_IMP-WEB-05_S1_Report]].
+U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by the source review. **U7A-13 is PARTIAL** (F-01, Owner decision). U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; U7A-14 needs the Owner. Evidence: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]. What is left: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
 
 ## Session Register
 
 | Session | Purpose | State | Result | Checkpoint SHA | Evidence |
 |---|---|---|---|---|---|
 | S1 | Build and test the whole approved sequence | CLOSED | PARTIAL | `b51a976b85f8cbb553318f5362ee8ef5b4064046` (code) | [[2026-12-24_IMP-WEB-05_S1_Report]] |
+| S2 | Answer the source review, take in `main`, prepare the acceptance | CLOSED | PARTIAL | `d84223e74b38b854513c115f2f0b60c409ab02c9` (merge) | [[2026-12-24_IMP-WEB-05_S2_Report]] |
 
 ### Session S1: the whole approved sequence
 
@@ -57,12 +59,21 @@ U7A-01 to U7A-14 of the plan. **11 passed.** Open: U7A-09 (condition 5) and U7A-
 - **Records:** commit `0f7e60a1eedb7fa0da49f665b07cf13e45fd5bcc`. Documentation validator, run after the report was written: 46 messages (`IMP-P1-01`) and 45 (`IMP-P1-02`), **not a clean result.** None comes from a line of this branch: 30 and 29 are the known ones, and 16 are old links in the index and the status, which this branch also changes. `git diff --check` clean, privacy scan 0 hits.
 - **Trial merge with `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4`** in a throw-away copy: conflicts only at the end of `Agent_Run_Log.md` and `Change_Log.md`; both entries are kept. `web/` is identical afterwards.
 
+### Session S2: review answered, acceptance prepared
+
+- **Work:** review report stored unchanged; `main` `b424475` taken in, both logs keep all entries; one checklist for all checks by people; packet for the next publication.
+- **Findings:** F-01 and F-02 OPEN, F-03 recorded. Closed by the reviewer or the Owner only.
+- **Corrected:** S1 counted U7A-13 as passed. It is PARTIAL.
+- **Changed:** records only. `web/` is the reviewed tree `dc41e49dced67d5789fb29ef44789946cad311ad`; receipts are equal to `main`.
+- **Decisions:** routine only. Three Owner decisions are open: phone size, P16-DN01, evidence for U7A-13.
+- **Not run:** S-1 to S-8, the Owner's look, stopping the accepted demo, the test suites (same code as in S1), any security review.
+
 ## Handoff / Next Action
 
-1. The Owner looks at the pages and answers two questions, and a person listens with a screen reader: [[2026-12-24_IMP-WEB-05_Checks_by_People]].
-2. Somebody who did not write the code does the functional review: [[2026-12-24_IMP-WEB-05_Functional_Review_Handoff]].
-3. With the Owner's permission: push the branch and open one Draft PR. `main` has moved since the start (PR #54), so both logs need a merge of `main` before the end.
-4. Then corrections, the one receipt and the Owner's merge.
+1. The Owner does Part A and a person with a screen reader does Part B of [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
+2. The reviewer has a short second look (Part C).
+3. Then the results are recorded, the one receipt is written, and the Owner decides about Ready for Review and the merge.
+4. Each publication needs its own permission, with the name of the login.
 
 ## Reports
 
@@ -72,3 +83,8 @@ U7A-01 to U7A-14 of the plan. **11 passed.** Open: U7A-09 (condition 5) and U7A-
 | [[2026-12-24_IMP-WEB-05_S1_Summary]] | Summary, S1 | `9b37f05036957b293fae7a26862928a072af2a80b59a13778c51b325ab00e79f` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Functional_Review_Handoff]] | For the reviewer, S1 | `3d1449a51b613875c57b06f9c578f24eaa1044170e3687e306166841f7fde613` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Checks_by_People]] | For the Owner and the person with a screen reader, S1 | `293869b5a1a8aeca04f0cbe684dcde2aeafa5808d3d6b295cefbc89da0e4ec65` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_S2_Report]] | Report, S2 | `3f846d1c10da1267816af1f26044e47918b60a6034ae0ddd20cbad06bd63260f` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_S2_Summary]] | Summary, S2 | `c2a55f1e4156dad2d87c1ebd74c59b0ce0bd5ebce629af499a2e494f15dff726` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Functional_Source_Review]] | Record of the review, S2 | `53d714f18790ae7320534f2a1c3644625a88f0ea0ea0932baf1210714d9829ba` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist; the hash changes when it is filled in, S2 | `bb83563927fa123e6e19846a42ddda64de68a233700c67f469f036d0fcce6d99` | PUBLIC_SAFE |
+| `2026-12-24_IMP-WEB-05_Functional_Source_Review_Original.txt` | Review report, unchanged, S2 | `62bfc16902dd129c904c68b264d2887782ac8180bf328823d1b763e1ecf22553` | PUBLIC_SAFE |

@@ -1266,3 +1266,7 @@ Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WO
 ## 2026-12-24 — IMP-WEB-05 S1: local preview without mock data
 
 Adds a third website build, `nodata`, for this computer only: Home, Catalogue, Notes, About and 404 in English and Thai, without invented and without real fragrances. In the mock the title of a list card now comes first for a screen reader. `live` stays closed. Not accepted yet. [[2026-12-24_IMP-WEB-05_S1_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S2: source review answered, acceptance prepared
+
+Stores the review (ACCEPT WITH FINDINGS), takes in `main` after #54 and adds one checklist for all checks by people. U7A-13 is corrected from passed to partial. The website code is unchanged. [[2026-12-24_IMP-WEB-05_S2_Report]]

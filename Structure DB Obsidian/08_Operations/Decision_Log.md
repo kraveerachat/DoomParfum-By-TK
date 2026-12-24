@@ -697,3 +697,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Not included:** H-1, H-2, UP-G1, U03, any passed check, use of the prototype, a live page, publication, the merge of #51. Section 5.1 is in force only after that merge.
 - **Direction:** no unverified assurance about what the redirect discloses is added to the text.
 - [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
+
+## 2026-12-24 — IMP-WEB-05: three Owner decisions asked, none decided
+
+- **OPEN 1:** is phone size (375 px in a browser) enough for U7A-14?
+- **OPEN 2, P16-DN01:** keep the approved text of a refused search in the preview, or approve other words? The author suggests to keep it.
+- **OPEN 3, F-01:** is a second container of the same image equal evidence for "demo stopped, preview unchanged" (U7A-13)? The author suggests yes.
+- These are suggestions of the author, not decisions. [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]
