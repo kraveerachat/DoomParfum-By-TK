@@ -19,7 +19,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-017-shared-read-1-test-cases`, from `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4` |
 | PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf` (S1 to S3); S4 LOCAL_ONLY |
-| State | **ACCEPTANCE PENDING:** r1 assessed by ChatGPT, READY WITH CHANGES; r2 answers all five findings, not checked yet ([[DPT-PLAN-017_r2_Findings_Response]]); P17-1 answered YES by the Owner (S4); no receipt |
+| State | **ACCEPTANCE PENDING:** r2 checked by ChatGPT, READY WITH CHANGES, F17-01 to F17-05 closed; r3 corrects the two remaining findings, confirmation open ([[DPT-PLAN-017_r2_Findings_Response]], section 8); P17-1 answered YES by the Owner (S4); no receipt |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-24: no branch, commit, note or PR used `DPT-PLAN-017` or `IMP-READ-01`.
@@ -70,16 +70,19 @@ State: CLOSED. 2026-12-25. Class A. Starting SHA `6670081a7f812fc7166760d3fc0ada
 - **IMP-READ-01:** not started, because #57 is not merged.
 - **Next action:** publication of r2 if the Owner allows it; check by ChatGPT; answer to P17-1.
 
-### Session S4: publication of r2, Owner answer to P17-1
+### Session S4: publication of r2, Owner answer to P17-1, plan r3
 
-State: IN PROGRESS, open for the check of r2. 2026-12-25. Class A. Starting SHA `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf`.
+State: IN PROGRESS, open for the confirmation of r3; report and summary follow at its end. 2026-12-25. Class A. Starting SHA `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf`.
 
 - **Publication event** (publication authorization, Human Owner, "Publish both"): [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) from `5adddcc` to the starting SHA and [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) from `c3ffab4` to `37f980d4eee9727ba575d7b115b9c33fe643b869`, with both prepared descriptions, 2026-12-24T18:08:40Z. Read-back passed: both Draft, no auto-merge, `main` unchanged. The authorization has ended.
 - **P17-1** (Human Owner decision, 2026-12-25): **YES.** The Owner's words: "P17-1: yes". Search compares text as the mock does today: part of a name or house, without regard to large and small letters, Unicode forms made equal (NFKC); `cafe` does not find `café`. The expected results B-04 to B-08 stay as they are in r2.
 - **Plan not edited:** r2 is under review and keeps its SHA-256. Its section 6 still says that P17-1 is open; this entry is the later record. The sentence is corrected if the check leads to a new revision, otherwise the receipt names this entry.
 - **Not covered by this decision:** the open choices of U06, a publication, a merge, the start of IMP-READ-01.
-- **Not run:** the check of r2; T17-01 to T17-11.
-- **Next action:** ChatGPT checks r2; then receipt and Owner merge.
+- **Check of r2** (independent reviewer decision, ChatGPT, existing conversation, documents only, 2026-12-25): READY WITH CHANGES; F17-01 to F17-05 CLOSED; two corrections of wording, F17-R2-01 and F17-R2-02.
+- **Work after the check:** plan r3 at `62a1a63cb2973bd38a24887e141352ed091aeaaf`, SHA-256 `a7132c42b8e4fda1564b8c18a1e99d85c86b7ed13b1b891643820c2dc0bff86f`. This replaces the item "Plan not edited": section 6 now names the Owner's answer. Answers, cases, criteria count and scope unchanged.
+- **Checks:** published r2 plus the prepared difference gives exactly the hash of r3; the 82 case lines are identical in r2 and r3; `git diff --check` clean.
+- **Not run:** the confirmation of r3; T17-01 to T17-11; the author's trial (no answer changed).
+- **Next action:** ChatGPT confirms the two corrections; then receipt, one publication and Owner merge.
 
 ## Reports index
 

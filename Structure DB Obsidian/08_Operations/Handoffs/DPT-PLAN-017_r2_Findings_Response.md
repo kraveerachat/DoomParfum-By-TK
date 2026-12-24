@@ -2,7 +2,7 @@
 id: DPT-PLAN-017-R2-RESPONSE
 project: DoomParfum By TK
 type: review_handoff
-status: ready-to-send
+status: answered
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, planning, read-contract, test-cases, handoff, public-safe]
@@ -11,7 +11,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # DPT-PLAN-017 revision 2: answers to the planner findings
 
-Written by the author (Claude Code). **It is not a review and closes no finding.** Each answer is PROPOSED until the planner has checked it. This page replaces [[DPT-PLAN-017_r1_Review_Handoff]].
+Written by the author (Claude Code). **It is not a review and closes no finding.** The planner has checked revision 2; its result and revision 3 are in section 8. Sections 1 to 7 stay as they were sent. This page replaces [[DPT-PLAN-017_r1_Review_Handoff]].
 
 ## 1. What was received
 
@@ -107,3 +107,20 @@ It approves no building, publication or merge, and it is not a security review.
 | 6 | Counter-tests T17-06; names and addresses T17-07 |
 | 7 | All tests, type check, lint and the three builds in the container (`mock`, `live`, and `nodata` if #56 is merged by then); search in the finished images T17-09; allowed files T17-10 |
 | 8 | Records, review handoff, publication packet. The PR stays Draft until a non-author has reviewed it |
+
+## 8. Check of revision 2, and revision 3
+
+**Received on 2026-12-25 through the Human Owner:** ChatGPT (GPT-6.2 by its own statement), existing conversation, documents only, plan r2 at the hash of section 2. Result: **READY WITH CHANGES.** F17-01 to F17-05 are **CLOSED, 5 of 5,** by the reviewer. No design blocker. X-15 to X-18 need no separate Owner decision; the additions of section 4 are supported. The reviewer ran no test, could not read local commits, and approves no building, publication or merge.
+
+| Finding | Correction in r3 | Where | State |
+|---|---|---|---|
+| **F17-R2-01** An additional rule could be read as a refusal by READ-1 | Three results that are never merged: `contract` (`accept`, `refuse`, `not_stated`), `additional_rule` (`refuse` or null), `website`. X-15 to X-18, and only they, are `not_stated` with an additional rule | 4.4, 7, T17-03 | PROPOSED, waits for the confirmation |
+| **F17-R2-02** "Refers only to existing records" contradicts B-11 | Only **expected** records must exist. An absent or malformed id in a request is valid input of a negative case and is marked | 6, T17-11 | PROPOSED, waits for the confirmation |
+
+One entry is no finding: section 6 now says that the Owner answered P17-1 with yes.
+
+**r3:** commit `62a1a63cb2973bd38a24887e141352ed091aeaaf`, SHA-256 `a7132c42b8e4fda1564b8c18a1e99d85c86b7ed13b1b891643820c2dc0bff86f`. 10 lines added, 8 removed. The lines of all 70 answers and 12 behaviour cases are identical to r2; eleven criteria as before; READ-1 and code unchanged. The trial was not repeated, because no answer, request or result changed.
+
+**Two notes of the reviewer without a change of the plan,** for IMP-READ-01: every complete request in `cases.json` includes its `schema` key, as READ-1 demands; and the numbers of records in B-01 and B-02 are derived from the invented catalogue, they are no quotation of READ-1.
+
+**Still necessary:** the reviewer confirms these two corrections; no new full review. Then the receipt, one publication, and the Owner's merge.

@@ -1278,3 +1278,7 @@ The basis of every case is named, the duty of the service is separated from the 
 ## 2026-12-25 — DPT-PLAN-017 S4: search comparison decided
 
 The Owner answered P17-1 with yes: search compares text as the mock does today. Plan r2 is published in Draft #57 and unchanged; its check is pending. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: plan revision 3
+
+The planner closed the five findings on r1 and asked for two corrections of wording. The case list now keeps the contract, an additional rule and the website's result apart, and an id that is absent on purpose is valid input. No case, READ-1 rule or code is changed. [[DPT-PLAN-017_r2_Findings_Response]]
