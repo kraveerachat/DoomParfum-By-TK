@@ -852,3 +852,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Publication:** one non-forced update of #55 and #54 at exact commits, both set to Ready for Review. Used and ended. Later commits and #50 are not covered.
 - **Not decided:** the merges.
+
+## 2026-12-24 — Human Owner: eighth publication; merges of #55 and #54
+
+- **Publication authorization:** one non-forced update of #54 from `5d7fd520d044f8835b30a18b5ce91fa45297c4f6` to `396be7b3ed0bbcaa34a74404832d8dcba9cc5414`, with its description. Used and ended after the read-back at 13:33:12Z.
+- **Human Owner decision:** #55 merged at 13:17:46Z, `c90600ff07617132afad9e1c05c135057b57896c`. #54 merged at 13:57:18Z, `b4244759a119996c317bcbb5122ff4a6118e6ff4`. The sprint rules are in force since then.
+- **Not decided:** the merge of #50, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, the U03 review (S1), P17-1. DATA-01, DATA-04 and SEQ-01 stay PENDING.

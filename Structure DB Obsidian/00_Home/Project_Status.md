@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-24 — #55 and #54 merged; sprint rules in force
+
+Supersedes the entry below.
+
+- **`main` is `b424475`.** The Owner merged #55 (`c90600f`) and #54 (`b424475`). The rules for sprints are in force.
+- **In progress:** IMP-WEB-05, the pages without mock data, in its own workstream.
+- **New, LOCAL_ONLY:** DPT-PLAN-017, a plan for shared test cases of the website and the future read service. Nothing is built.
+- **Still waiting for reviewers:** policy r3 and amendment A1; U01 r14, hand-over not allowed; U03. 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no right to store or show.
+- **Next:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
 ## 2026-12-24 — #55 and #54 published, Ready for Review
 
 Supersedes "Local, not published" and "Next" in the entry below. On GitHub: #55 `d1b4c15`, #54 `5d7fd52`; not merged. The sprint rules are not in force; IMP-WEB-05 is not started. **Next:** the Owner merges #55, then #54.

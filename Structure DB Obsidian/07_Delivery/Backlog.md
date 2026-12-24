@@ -905,3 +905,16 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 | 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Records only | Fresh review of policy r3 |
 
 **Next building task:** IMP-WEB-05, after the merge of #55; its instruction is in section 10 of `DPT-PLAN-016_Implementation_Entry_Point.md`. #43, #44 and #8 are unchanged.
+
+## 2026-12-24 — PR Workstream Index update: #55 and #54 merged
+
+| Order | PR or task | State | Next |
+|---|---|---|---|
+| – | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016 | MERGED, `c90600f` | – |
+| – | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002 | MERGED, `b424475` | – |
+| 1 | IMP-WEB-05, pages without mock data (U07-A) | In progress, own workstream | Draft PR of its own |
+| 2 | DPT-PLAN-017, shared READ-1 test cases | r1, LOCAL_ONLY; PR NOT CREATED | Draft PR; review; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `c9b8045`; newer commits LOCAL_ONLY | Publication; fresh review of policy r3 and A1 |
+| 4 | U04 storage contract, no ID yet | Not started | Acceptance of policy r3 |
+
+#43, #44 and #8 are unchanged.

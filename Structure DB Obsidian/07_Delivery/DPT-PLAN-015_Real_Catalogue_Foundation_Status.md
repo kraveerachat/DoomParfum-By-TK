@@ -4,18 +4,18 @@ project: DoomParfum By TK
 type: planning_support
 status: proposed
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [doomparfum, planning, real-data, roadmap]
 source_of_truth: "../../README.md"
 ---
 
 # Real catalogue: current state and the way to the first perfume
 
-For the Human Owner. State on 2026-12-23, `main` `902cf087515a456667e3bec762ba866221c581f5`. This page replaces [[DPT-PLAN-015_Owner_Decision_Packet_S7]] and the state columns of [[DPT-PLAN-015_Milestone_Roadmap]]. The units and their prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. **Nothing here authorizes work, accepts a claim or grants a right.**
+For the Human Owner. State on 2026-12-24, `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4`. This page replaces [[DPT-PLAN-015_Owner_Decision_Packet_S7]] and the state columns of [[DPT-PLAN-015_Milestone_Roadmap]]. The units and their prerequisites come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged. **Nothing here authorizes work, accepts a claim or grants a right.**
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. The plan for the pages without mock data (U07-A) and the rules for sprints were reviewed on 2026-12-23: both READY WITH CHANGES. The answers, plan r3 and rules r5, wait for a short second check. Policy r3 and amendment A1 share one review package and still have no reviewer. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are being built as IMP-WEB-05; the rules are in force. Policy r3 and amendment A1 share one review package and still have no reviewer. The next steps are the open reviews in [[DPT-PLAN-015_Review_Handoff_Set]].
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -46,8 +46,8 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 |---|---|---|---|
 | **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, how a mistake is undone, and what happens to a stored value whose permission ends | U01, U02, U03 |
 | **U05**, reading | Two read functions and their rules | Which rows the application may read | U03, U04 |
-| **U06**, service | Two operations, limits, shared test cases | Nothing new; READ-1 is the design | U05 |
-| **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state, final specification of a first step without real data (U07-A) | Merge of that plan; UP-G1, H-1, H-2 for real data | U06 |
+| **U06**, service | Two operations, limits; plan for shared test cases (DPT-PLAN-017, own branch) | Nothing new; READ-1 is the design | U05 |
+| **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state, final specification of a first step without real data (U07-A) | UP-G1, H-1, H-2 for real data | U06 |
 
 Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 
@@ -65,8 +65,8 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44) | Nothing before the review | Security successor review: B-2, then B-3, T39, T46, C-PUBLIC-H, C-PROV, W-R7 | Commission it (S1) | This review |
 | **U04** storing facts | NOT STARTED; six questions with proposed answers | Contract text, after the U02 policy | Plan, then code | Right to store, field by field | U01, U02, U03 |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
-| **U06** read service | NOT STARTED; the design exists | Little | Plan, then code | Merge only | U05 |
-| **U07-A** pages without data, local preview | Plan r3 reviewed: READY; receipt written; building NOT PERMITTED | **Building as IMP-WEB-05, once #55 is merged** | Later a functional review and a person with a screen reader | Merge of #55; later the look at the pages | Only #55 |
+| **U06** read service | NOT STARTED; the design exists. **Shared test cases planned** as DPT-PLAN-017 r1, not merged | **The shared test cases (IMP-READ-01), after the merge of DPT-PLAN-017.** They need no database | Plan, then code | P17-1 and the merge of DPT-PLAN-017 | U05 for the service; nothing else for the test cases |
+| **U07-A** pages without data, local preview | Plan merged with #55; **IN PROGRESS as IMP-WEB-05** in its own workstream | Building, permitted since the merge of #55 | Later a functional review and a person with a screen reader | The look at the pages | Nothing |
 | **U07-B** live pages | BLOCKED; V1.2 merged, 44 texts approved, L1 = R as a plan | Nothing before U06 | Specialized review of H-1 and H-2; then code | Right to show; UP-G1 | U03, U06, H-1, H-2, UP-G1 |
 | **U08** taking in one image | NOT STARTED | Rights research for one file | Plan, then code | Permission for each image | U02, U03, U04; an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | Storage options; screen-reader text in two languages | Plan, then code | Right to show the image | U06, U07, U08 |
@@ -81,12 +81,13 @@ U04 to U06 may be tested with invented test rows. That does not replace an accep
 
 | Group | What belongs to it |
 |---|---|
-| **Goes on after #55 and #54 are merged** | #55: building the local preview U07-A as IMP-WEB-05. #54: one report for each sprint. **No other unit becomes free by these two merges** |
+| **Goes on now, without real data** | IMP-WEB-05 (U07-A), in progress. Then the shared test cases of U06, after the merge of DPT-PLAN-017 |
+| **Next, as soon as policy r3 is accepted** | The storage contract of U04 as a planning PR of its own. It is the next document on the way to the first perfume; building it still waits for U01, U02 and U03 |
 | **Needs an independent review** | Now: policy r3 and A1; U01 r14; U03. Later: the functional review of U07-A; H-1 and H-2; every later unit |
 | **Needs a decision of the Owner** | Section 8, "Still open" |
 | **Stays blocked** | Every real perfume: U01, U02, U03, and so U04, U05, U06, U07-B and U08 to U13. Also the live 404, G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01, UP-G1 |
 
-The papers named under "Can be prepared" for U04, U05 and U08 to U13 are possible, but **not recommended now:** they would wait for the same reviews and would bring no perfume closer.
+The papers named under "Can be prepared" for U05 and U08 to U13 are possible, but **not recommended now:** they would wait for the same reviews and would bring no perfume closer. The paper for U04 waits for policy r3.
 
 ## 5. Later features, U08 to U13
 
@@ -130,8 +131,8 @@ The first record is `afnan-9-am` with its house: **name, brand and source credit
 ```text
 now, side by side     U01 planning review · check of U02 r3 and of A1 · U03 successor review
                       one look at the maker's page
-beside it             merge of the plan for the pages without data (U07-A),
-                      then building them as a local preview
+beside it             building the pages without data (U07-A, IMP-WEB-05);
+                      shared test cases for U06 (DPT-PLAN-017, then IMP-READ-01)
 then                  U01 security review ► Q-F ► BatchA ► seven claims ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
 ```
@@ -149,13 +150,14 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
 | **M51** | #51 merged by the Owner at 09:01 UTC, `902cf08` | No code, no live use, no gate |
 | **P16** | P16-1 yes; P16-2 yes under conditions, only for the local preview; P16-3 yes; P16-4 yes | Planning only. Nothing may be built before the plan is merged |
-| **W** | W-1, W-2 and W-3 yes (rules for sprints, #54). The exact text of r5 may be put into both rule files locally: done | Not in force before the merge of #54 |
+| **W** | W-1, W-2 and W-3 yes (rules for sprints, #54). The exact text of r5 is in both rule files | In force since the merge of #54, `b424475` |
+| **M55, M54** | Both merged by the Owner on 2026-12-24: #55 at 13:17 UTC, `c90600f`; #54 at 13:57 UTC, `b424475` | No live use, no gate, no real data |
 | **P16-r3** | For plan r3: the words of the preview notice, LT-17 left out of the preview, ports 3000 and 3100, branch by the workflow | Planning only. The 44 texts are unchanged |
 | **ED1** | Option B: prepare an amendment to DATA-02 with its own review | DATA-02 stays in force. No identity is accepted |
 | **U02-R** | Only a fresh reviewer who is not an author | No reviewer is named yet |
@@ -167,13 +169,12 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Decision | Recommendation | Read |
 |---|---|---|---|
-| **R-16** | Merge #55? It is Ready for Review | Yes, first of the three; it opens IMP-WEB-05 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) |
-| **R-54** | Merge #54? It is Ready for Review | Yes, after #55 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) |
 | **R-34** | Which fresh reviewer reads policy r3 and amendment A1? | A person, or a model that is neither Claude nor ChatGPT | [[DPT-PLAN-015_U02_A1_Combined_Review_Package]], section 10 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r3, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
-| **S1** | Commission the U03 successor review? | Yes, later. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
+| **S1** | Commission the U03 successor review? | Yes, now, because U04 cannot be built without it. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
+| **P17** | Publish DPT-PLAN-017 as a Draft PR? Compare search text as in the mock today (P17-1)? | Yes to both; then a review by a non-author | Plan on the branch `plan/dpt-plan-017-shared-read-1-test-cases`, LOCAL_ONLY |
 
 **When the reviewer of policy r3 and A1 is found:** send the prepared message; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 
