@@ -54,6 +54,9 @@ U7A-01 to U7A-14 of the plan. **11 passed.** Open: U7A-09 (condition 5) and U7A-
 - **Security and privacy:** no real data, service, account or credential. The preview answers only on `127.0.0.1`. No security review was done.
 - **Known limits:** P16-DN01; the demo was down twice and was started again unchanged (report).
 
+- **Records:** commit `0f7e60a1eedb7fa0da49f665b07cf13e45fd5bcc`. Documentation validator, run after the report was written: 46 messages (`IMP-P1-01`) and 45 (`IMP-P1-02`), **not a clean result.** None comes from a line of this branch: 30 and 29 are the known ones, and 16 are old links in the index and the status, which this branch also changes. `git diff --check` clean, privacy scan 0 hits.
+- **Trial merge with `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4`** in a throw-away copy: conflicts only at the end of `Agent_Run_Log.md` and `Change_Log.md`; both entries are kept. `web/` is identical afterwards.
+
 ## Handoff / Next Action
 
 1. The Owner looks at the pages and answers two questions, and a person listens with a screen reader: [[2026-12-24_IMP-WEB-05_Checks_by_People]].
