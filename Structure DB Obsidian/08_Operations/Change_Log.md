@@ -1290,3 +1290,7 @@ Plan r3 passed the planning review and the one receipt is written. Building wait
 ## 2026-12-25 — IMP-READ-01 S1: shared READ-1 test cases
 
 70 invented answers, a small invented catalogue and one test now show what the website makes of READ-1, and wait for the read service (U06). The website's code, READ-1 and the database are unchanged. [[IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — IMP-READ-01 S2: review and closeout
+
+A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]

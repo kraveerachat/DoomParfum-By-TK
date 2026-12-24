@@ -21,7 +21,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Approved plan | [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]] r3, SHA-256 `a7132c42b8e4fda1564b8c18a1e99d85c86b7ed13b1b891643820c2dc0bff86f`, [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED 2026-12-24T18:33:59Z as `d6244a2aa2deb67699f8ee6c3aecf23e40fb2ff9` |
 | Branch, base | `test/imp-read-01-shared-read-1-test-cases`, from that merge commit |
 | PR | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58), Draft, published at `52695b5749c41527e6d523999e22e1c4b4d0485b` |
-| State | **Built and published as a Draft. REVIEW PENDING** |
+| State | **Review: ACCEPT WITH FINDINGS, both resolved. Receipt written. Publication of the closeout and Owner merge PENDING** |
 | Production mutation allowed | NO |
 
 ## Goal and scope
@@ -41,6 +41,16 @@ State: COMPLETE as a session. 2026-12-25. Class B. Starting SHA `d6244a2aa2deb67
 - **Publication:** 2026-12-24T18:52:01Z, with the Owner's authorization ("Publish IMP-READ-01"): new branch at `52695b5749c41527e6d523999e22e1c4b4d0485b` and new Draft PR [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58). Read back: commit, base, 82 files, Draft and description as prepared; no auto-merge. That authorization has ended. The S1 report was written before it and stays as it is.
 - **Next:** review by a non-author with [[IMP-READ-01_Review_Handoff]]; then the one receipt and the Owner's merge.
 
+### Session S2: publication, review, closeout
+
+State: COMPLETE as a session. 2026-12-25. Class A. Starting SHA `52695b5749c41527e6d523999e22e1c4b4d0485b`.
+
+- **Review:** [[2026-12-25_IMP-READ-01_Non_Author_Review]], ACCEPT WITH FINDINGS, two LOW.
+- **R1-01, B-10: RESOLVED.** Each scenario has its own token. **R1-02, B-09: RESOLVED.** The limit is stated; the check of the search in notes belongs to U06.
+- **Final code:** `3f8e60291c4d0afeadb83d7eb736963ecb8d2e39`, three files changed since the reviewed `f987810`; no answer and no expected result. The reviewer has not seen this difference.
+- **Checks:** complete regression again, all passed: [[2026-12-25_IMP-READ-01_S2_Report]].
+- **Next:** publication of the closeout in #58 with the Owner's authorization; Ready for Review; Owner merge.
+
 ## Events of the planning PR after its receipt
 
 The receipt of DPT-PLAN-017 is never edited, so they stand here.
@@ -54,7 +64,10 @@ The receipt of DPT-PLAN-017 is never edited, so they stand here.
 |---|---|---|---|
 | [[2026-12-25_IMP-READ-01_S1_Report]] | S1 | `3faab4dbb77e962ab7b1e5648f170e73228e19f3652954cdeb18549b8d6ba0f1` | PUBLIC_SAFE |
 | [[2026-12-25_IMP-READ-01_S1_Summary]] | S1 | `b0c5b5ddd8aaa8226e9d38555d7ff3330ace51c8b4bb29f3a00868b2feebb444` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-READ-01_Non_Author_Review]], reviewer's text unchanged | S2 | `0b174c025fa91239ef02db3ea867ac9d34a6883cae622955f775589011f37518` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-READ-01_S2_Report]] | S2 | `1c9f85917e7da79a609f891b6953367ffcee3da477984006e37b417f36ed1a97` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-READ-01_S2_Summary]] | S2 | `07a6cb2fca8473cc91c77d77e6726fa0bfce5d5943de42b536f2cec1fd9b3509` | PUBLIC_SAFE |
 
 ## Receipt
 
-NOT CREATED. It follows the review by a non-author.
+[[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]. The only one; never edited.
