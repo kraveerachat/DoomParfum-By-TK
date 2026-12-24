@@ -2,14 +2,16 @@
 id: DPT-PLAN-017-R1-HANDOFF
 project: DoomParfum By TK
 type: review_handoff
-status: ready-to-commission
+status: superseded
 owner: human-owner
-updated: 2026-12-24
+updated: 2026-12-25
 tags: [doomparfum, planning, read-contract, test-cases, handoff, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # DPT-PLAN-017 revision 1: request for an independent planning review
+
+> **Superseded on 2026-12-25. Do not send this message.** Revision 1 was assessed by ChatGPT (READY WITH CHANGES). The answers and the new message are in [[DPT-PLAN-017_r2_Findings_Response]]. The text below is kept as history.
 
 For the Human Owner, who sends it, and for the reviewer. Written by the author (Claude Code); **it is not a review.** State: **PENDING**, no reviewer appointed.
 
