@@ -1685,3 +1685,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | DPT-PLAN-017 / S3 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `5adddcc` | N/A | Plan r2, findings response, r1 handoff marked, task note, index, backlog, report, summary, logs | Trial 70 of 70 outside the repository | Check of r2 PENDING; LOCAL_ONLY | `104e85a`, records in this commit |
+
+## 2026-12-25 — DPT-PLAN-017 S4: publication of r2, Owner answer to P17-1
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | DPT-PLAN-017 / S4 | Claude Code (author) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | N/A | Task note, backlog, logs | Publication read-back passed; plan r2 unchanged | P17-1 YES (Owner); check of r2 PENDING; LOCAL_ONLY | This commit |

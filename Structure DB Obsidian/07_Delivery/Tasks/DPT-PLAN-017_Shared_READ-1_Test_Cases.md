@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-017-shared-read-1-test-cases`, from `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4` |
-| PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `5adddcca432c024a7071e047e697c31efaef0a80`; S2 and S3 LOCAL_ONLY |
-| State | **ACCEPTANCE PENDING:** r1 assessed by ChatGPT, READY WITH CHANGES; r2 answers all five findings, not checked yet ([[DPT-PLAN-017_r2_Findings_Response]]); P17-1 open; no receipt |
+| PR | Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) at `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf` (S1 to S3); S4 LOCAL_ONLY |
+| State | **ACCEPTANCE PENDING:** r1 assessed by ChatGPT, READY WITH CHANGES; r2 answers all five findings, not checked yet ([[DPT-PLAN-017_r2_Findings_Response]]); P17-1 answered YES by the Owner (S4); no receipt |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-24: no branch, commit, note or PR used `DPT-PLAN-017` or `IMP-READ-01`.
@@ -69,6 +69,17 @@ State: CLOSED. 2026-12-25. Class A. Starting SHA `6670081a7f812fc7166760d3fc0ada
 - **Not run:** B-01, B-02, B-03, B-10, B-11, B-12; T17-01 to T17-11; the website's own tests (no code changed); the check of r2.
 - **IMP-READ-01:** not started, because #57 is not merged.
 - **Next action:** publication of r2 if the Owner allows it; check by ChatGPT; answer to P17-1.
+
+### Session S4: publication of r2, Owner answer to P17-1
+
+State: IN PROGRESS, open for the check of r2. 2026-12-25. Class A. Starting SHA `e22a90f0644f3bbd9bcf8b49c075cf4f43a759cf`.
+
+- **Publication event** (publication authorization, Human Owner, "Publish both"): [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) from `5adddcc` to the starting SHA and [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) from `c3ffab4` to `37f980d4eee9727ba575d7b115b9c33fe643b869`, with both prepared descriptions, 2026-12-24T18:08:40Z. Read-back passed: both Draft, no auto-merge, `main` unchanged. The authorization has ended.
+- **P17-1** (Human Owner decision, 2026-12-25): **YES.** The Owner's words: "P17-1: yes". Search compares text as the mock does today: part of a name or house, without regard to large and small letters, Unicode forms made equal (NFKC); `cafe` does not find `café`. The expected results B-04 to B-08 stay as they are in r2.
+- **Plan not edited:** r2 is under review and keeps its SHA-256. Its section 6 still says that P17-1 is open; this entry is the later record. The sentence is corrected if the check leads to a new revision, otherwise the receipt names this entry.
+- **Not covered by this decision:** the open choices of U06, a publication, a merge, the start of IMP-READ-01.
+- **Not run:** the check of r2; T17-01 to T17-11.
+- **Next action:** ChatGPT checks r2; then receipt and Owner merge.
 
 ## Reports index
 

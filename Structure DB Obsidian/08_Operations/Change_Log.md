@@ -1274,3 +1274,7 @@ Plan r1 is on GitHub as Draft #57. The request for an independent review is read
 ## 2026-12-25 — DPT-PLAN-017 S3: plan revision 2
 
 The basis of every case is named, the duty of the service is separated from the form of the answer, and the open choices of U06 stay open. READ-1 and code are unchanged. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: search comparison decided
+
+The Owner answered P17-1 with yes: search compares text as the mock does today. Plan r2 is published in Draft #57 and unchanged; its check is pending. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
