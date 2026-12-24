@@ -22,6 +22,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
+| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc` | A non-author in a fresh session | **PENDING,** no reviewer appointed. The message is in `DPT-PLAN-017_r1_Review_Handoff` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. For 3 and 4, **a person, or a model that is neither Claude nor ChatGPT, is the cleanest choice**, because Claude wrote both texts, and ChatGPT read r2 and suggested the idea behind A1. If the Owner prefers a new ChatGPT session, the answer must state this, and the Owner decides whether it counts.
 

@@ -46,7 +46,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 |---|---|---|---|
 | **U04**, storing | Steps of one write, tables, cases that must fail | Who may write, how a mistake is undone, and what happens to a stored value whose permission ends | U01, U02, U03 |
 | **U05**, reading | Two read functions and their rules | Which rows the application may read | U03, U04 |
-| **U06**, service | Two operations, limits; plan for shared test cases (DPT-PLAN-017, own branch) | Nothing new; READ-1 is the design | U05 |
+| **U06**, service | Two operations, limits; plan for shared test cases (DPT-PLAN-017, Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)) | Nothing new; READ-1 is the design | U05 |
 | **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state, final specification of a first step without real data (U07-A) | UP-G1, H-1, H-2 for real data | U06 |
 
 Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]].
@@ -150,7 +150,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in. At 15:02 UTC: #50 `c3ffab4` and the new Draft #57 `5adddcc` | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -174,7 +174,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
 | **S1** | Commission the U03 successor review? | Yes, now, because U04 cannot be built without it. It is a security review with its own rules | `IMP-APP-01` notes on #43 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
-| **P17** | Publish DPT-PLAN-017 as a Draft PR? Compare search text as in the mock today (P17-1)? | Yes to both; then a review by a non-author | Plan on the branch `plan/dpt-plan-017-shared-read-1-test-cases`, LOCAL_ONLY |
+| **P17** | Who reviews DPT-PLAN-017? Compare search text as in the mock today (P17-1)? | Any fresh non-author; yes | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57); `DPT-PLAN-017_r1_Review_Handoff` on its branch |
 
 **When the reviewer of policy r3 and A1 is found:** send the prepared message; the package is public since 2026-12-23. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 

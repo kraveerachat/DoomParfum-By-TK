@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 to S25 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S25 published as Draft #50 (`c3ffab4`); S26 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -102,6 +102,13 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-24_DPT-PLAN-015_S24_Summary]] | S24 | `65b9307e011601bb90a49b910bb78f3f9fa354a2f5b105297831b5ded023bfb7` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S25_Report]], shared with DPT-PLAN-017 | S25 | `aa8e1b2bf4948cf00291ea8a14603958d68a81e7cd173644c19b33cba9e18e0a` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S25_Summary]], shared with DPT-PLAN-017 | S25 | `a12caef9805b1842d8ba9d53ae6d4d12e9958366cd4613ad231296742df0ae8c` | PUBLIC_SAFE |
+
+**S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | Session | SHA-256 |
+|---|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Report.md` | S26 | `95ca5e128d36f9556635d1e6479b283277359eb014bec4cc424d9ec256e37036` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-017/2026-12-24_DPT-PLAN-017_S2_Summary.md` | S26 | `58a2748bbace42bbad6d4e03ad9ae7c6c31e64a62bb659c33dbcbb1e9dc73b15` |
 
 ## Receipt
 
@@ -460,4 +467,16 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `7
 - **Checks:** both sides of the logs complete; hashes unchanged; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
 - **Not run:** independent reviews; website and database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S25 is LOCAL_ONLY.
+- **Next action:** the Owner names a reviewer for policy r3 and A1.
+
+### Session S26: publication 9
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `c3ffab4ba01a32eea6745f6032e23e4398773f1f`. Shared record: see the Reports index.
+
+- **Publication event:** #50 `c3ffab4` and the new Draft #57 `5adddcc`, read back at 15:02:34Z. The authorization has ended.
+- **Work:** status page, handoff set and overview pages. Policy r3, A1, their package and message are not edited.
+- **Decisions:** the publication (Human Owner).
+- **Checks:** preflight and read-back passed; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; website and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S26 is LOCAL_ONLY.
 - **Next action:** the Owner names a reviewer for policy r3 and A1.

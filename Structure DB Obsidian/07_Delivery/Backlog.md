@@ -918,3 +918,10 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 | 4 | U04 storage contract, no ID yet | Not started | Acceptance of policy r3 |
 
 #43, #44 and #8 are unchanged.
+
+## 2026-12-24 — PR Workstream Index update: #50 and #57 published
+
+| PR | State | Next |
+|---|---|---|
+| [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017, shared READ-1 test cases | Draft, `5adddcc` | Review by a non-author; P17-1; receipt; Owner merge |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4` | Fresh review of policy r3 and A1 |

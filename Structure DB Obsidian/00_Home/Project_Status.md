@@ -12,6 +12,10 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-24 — #50 and DPT-PLAN-017 published as Drafts
+
+Supersedes "LOCAL_ONLY" in the entry below. On GitHub: Draft #50 `c3ffab4` and the new Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) `5adddcc`. Both wait for reviewers; nothing is accepted. IMP-WEB-05 has its own Draft #56.
+
 ## 2026-12-24 — #55 and #54 merged; sprint rules in force
 
 Supersedes the entry below.

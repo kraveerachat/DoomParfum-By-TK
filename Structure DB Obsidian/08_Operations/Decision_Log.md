@@ -858,3 +858,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication authorization:** one non-forced update of #54 from `5d7fd520d044f8835b30a18b5ce91fa45297c4f6` to `396be7b3ed0bbcaa34a74404832d8dcba9cc5414`, with its description. Used and ended after the read-back at 13:33:12Z.
 - **Human Owner decision:** #55 merged at 13:17:46Z, `c90600ff07617132afad9e1c05c135057b57896c`. #54 merged at 13:57:18Z, `b4244759a119996c317bcbb5122ff4a6118e6ff4`. The sprint rules are in force since then.
 - **Not decided:** the merge of #50, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, the U03 review (S1), P17-1. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: ninth publication
+
+- **Publication authorization:** #50 from `c9b8045ecf803aa018b4a6f03c26bb9604d88167` to `c3ffab4ba01a32eea6745f6032e23e4398773f1f`, and the first publication of DPT-PLAN-017 at `5adddcca432c024a7071e047e697c31efaef0a80` as one Draft PR (#57). Used and ended after the read-back at 15:02:34Z.
+- **Not decided:** any merge, a reviewer for policy r3, A1 or DPT-PLAN-017, P17-1, P2, S1, the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
