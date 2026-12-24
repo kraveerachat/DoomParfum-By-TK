@@ -706,3 +706,30 @@ Supersedes the IMP-WEB-03 row above for state only.
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | `plan/p30-sus1-lr08-localized-404` | `540d049` | r5 reviewed, L1 = R for planning, receipt written; LOCAL_ONLY | Publication, Ready for Review, Owner merge |
+
+## 2026-12-24 — PR Workstream Index update: DPT-PLAN-017 allocated
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | NOT CREATED | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r1, LOCAL_ONLY | Draft PR; planning review by a non-author; receipt; Owner merge |
+
+IMP-READ-01 (building the test cases) is a proposed ID and starts only after that merge. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `5adddcc` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r2 `104e85a`, LOCAL_ONLY; r1 assessed READY WITH CHANGES | Publication; check of r2; P17-1; receipt; Owner merge |
+| IMP-READ-01 (proposed ID) | IMPLEMENT | NOT CREATED | not created | merged DPT-PLAN-017 | NOT STARTED | Starts directly after that merge |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2 published, P17-1 answered
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r2 `104e85a` published; P17-1 YES (Owner) | Check of r2; receipt; Owner merge |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r3
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-017, shared READ-1 test cases (part of U06) | PLAN | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) Draft at `e22a90f` | `plan/dpt-plan-017-shared-read-1-test-cases` | `b424475` | r3 `62a1a63` READY (planning review), receipt written, LOCAL_ONLY | Publication; Owner merge; then IMP-READ-01 |
