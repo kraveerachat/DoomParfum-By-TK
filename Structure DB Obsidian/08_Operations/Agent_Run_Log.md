@@ -1667,3 +1667,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-24 | DPT-GOV-WORKFLOW-002 / S9 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Ready for Review at `5d7fd52` | N/A | Merge of `main` (both logs), task note, report, summary, logs | Both rule files, proposal and receipts unchanged; validator 30/29, none from new text | PLANNING REVIEW READY; NOT IN FORCE; LOCAL_ONLY | `63a9c85` and this commit |
+
+## 2026-12-24 — DPT-PLAN-017 S1: shared READ-1 test cases, plan r1
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | DPT-PLAN-017 / S1 | Claude Code (author) | NOT CREATED | N/A | Plan, task note, index, backlog, logs | Trial 66 of 66 outside the repository; validator 10/9, none from new text | ACCEPTANCE PENDING; LOCAL_ONLY | This commit |

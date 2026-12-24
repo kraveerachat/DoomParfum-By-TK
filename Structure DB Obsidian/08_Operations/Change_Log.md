@@ -1262,3 +1262,7 @@ The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this 
 ## 2026-12-24 — DPT-GOV-WORKFLOW-002 S9: `main` taken in after #55
 
 Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
+
+## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
+
+New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]

@@ -31,3 +31,29 @@ One plan for recorded, invented answers that the website and the future read ser
 **Dependencies:** READ-1 accepted as a design (APP-05, APP-06). Nothing else.
 
 **Accepted when:** a non-author has reviewed the plan, the Owner has answered P17-1, the one receipt is written, and the Owner merges. Building is a task of its own (proposed ID IMP-READ-01).
+
+## Session register
+
+### Session S1: plan r1
+
+State: CLOSED. 2026-12-24. Class B. Starting SHA `b4244759a119996c317bcbb5122ff4a6118e6ff4`.
+
+- **Work:** [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]] r1 at `4f681a1d5743794909e856c3dbf90d824ed9dc81`, SHA-256 `243a3aaaabac01202814ef24b0df8f7d0f236201b4ecaaf17c6ca41a13930297`.
+- **Decisions:** routine agent decisions only (place and form of the files, both open to the review). No Owner or reviewer decision.
+- **Checks:** 66 of 66 invented answers gave the listed result with an unchanged copy of the website's reader, in a temporary folder; the search results were equal in Node and Python; documentation validator 10/9 messages, all old links in two overview pages, none from the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** T17-01 to T17-10; B-01, B-02 and B-10 to B-12; the website's own tests (no code changed); independent review.
+- **Limits:** the trial was made by the author, and its files were not kept.
+- **Next action:** first publication as one Draft PR if the Owner allows it; planning review by a non-author; answer to P17-1; receipt.
+
+## Reports index
+
+The records of S1 are shared with DPT-PLAN-015 (§4.8). **They are not part of this branch or its PR.** Record task: DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `c3ffab4ba01a32eea6745f6032e23e4398773f1f`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | Session | SHA-256 |
+|---|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-24_DPT-PLAN-015_S25_Report.md` | S1 | `aa8e1b2bf4948cf00291ea8a14603958d68a81e7cd173644c19b33cba9e18e0a` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-24_DPT-PLAN-015_S25_Summary.md` | S1 | `a12caef9805b1842d8ba9d53ae6d4d12e9958366cd4613ad231296742df0ae8c` |
+
+## Receipt
+
+NOT CREATED. It is written after the planning review.
