@@ -555,7 +555,8 @@ test.describe("CP4 selections (Owner, 2026-11-26)", () => {
     test(`T4: the first catalogue picture starts at or above 560px on ${path} at ${width}x900`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await ready(page, path);
-      const top = await page.locator("[data-entry] a > :first-child").first().evaluate((el) => el.getBoundingClientRect().top);
+      // C16-04 (DPT-PLAN-016): the title is now first in the source, so the picture is found by its own mark. The limit is unchanged.
+      const top = await page.locator("[data-entry] a > [data-image-placeholder]").first().evaluate((el) => el.getBoundingClientRect().top);
       expect(top).toBeLessThanOrEqual(560);
     });
   }
