@@ -978,3 +978,13 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 |---|---|---|
 | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017 | Draft, `5adddcc`; r2 LOCAL_ONLY | Publication; check of r2; P17-1; receipt; Owner merge; then IMP-READ-01 |
 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4`; S26 to S30 LOCAL_ONLY | Review of policy r3; a person for A1 |
+
+## 2026-12-25 — PR Workstream Index update: #58 merged; #43, #44 and #50 with `main` of 2026-12-25
+
+| PR | State | Next |
+|---|---|---|
+| [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) IMP-READ-01, shared test cases | MERGED, `88576b2` | Nothing; used by U06 |
+| [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) IMP-APP-01, U03 | Draft, `1f2642e`; `main` taken in, LOCAL_ONLY | Reading review by ChatGPT; own runs by a person; gates of U03 |
+| [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) W-R7 r15 | Draft, `cb34a1f`; `main` taken in, LOCAL_ONLY | The same request; PB-1 to PB-3 |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `37f980d`; `main` taken in, LOCAL_ONLY | Review of policy r3; a person for A1 |
+| [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) IMP-WEB-05 | Draft, own workstream | Acceptance |

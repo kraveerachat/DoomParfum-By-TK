@@ -19,7 +19,7 @@ Concrete proposals for the four units between the first accepted claim and the f
 |---|---|---|---|
 | **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
 | **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
-| **U06** | Service that answers READ-1 | U05 is accepted | Shared test cases first. They are planned as DPT-PLAN-017 (Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57), r2 not checked yet) |
+| **U06** | Service that answers READ-1 | U05 is accepted | The shared test cases are on `main` since 2026-12-24 (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)). The service waits |
 | **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is built as IMP-WEB-05 (Draft #56, not accepted yet). The parts with real data wait |
 
 **Nothing with real data may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
@@ -224,7 +224,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 | **U04-1** contract for storing | Prepared in sections 2 and 9; the planning PR follows the U02 policy | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
 | **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
-| **U06** application service | **Done:** the shared test cases are planned as DPT-PLAN-017 r2; check and merge are open | The test cases after that merge (IMP-READ-01); the service not | U05 for the service |
+| **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24 | The service not | U05 for the service |
 | **U07-A** live pages, tested with invented answers | Done: `DPT-PLAN-016`, merged with #55 on 2026-12-24 | Built as IMP-WEB-05, in its own workstream; acceptance pending | Nothing |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
 
@@ -240,7 +240,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 
 **From mock to live, one place.** V1.2 chooses its data source in `server/reader.ts`. In mode `live` it uses a closed reader today, which answers "temporarily unavailable". U07-B replaces only this one. The pages do not change with the data source.
 
-**Shared test cases for U06 and the website.** **Replaced by DPT-PLAN-017 r2** (70 answers, 12 behaviour cases; not checked yet). This first list is kept as history:
+**Shared test cases for U06 and the website.** **Replaced by DPT-PLAN-017 r3 and IMP-READ-01** (70 answers, 12 behaviour cases; on `main`). This first list is kept as history:
 
 | No. | Answer | Both sides |
 |---|---|---|
@@ -315,7 +315,7 @@ Way A gives the role membership in `dpt_curator`, which today may also change pu
 |---|---|
 | **U04** | A value with permission to store only ends without selection and without a catalogue value. The writer cannot write into another area; the reading login cannot write at all. A second permission for the same file row works. Approving and hiding leave an audit entry. A future time and a missing licence or credit are refused |
 | **U05** | Draft, archived and reopened records are never returned. Lost permission for name, brand and one other field: three different results. One origin record for a brand from two facts |
-| **U06** | A required credit that is missing makes the field `unavailable`. All cases of DPT-PLAN-017, once that plan is merged |
+| **U06** | A required credit that is missing makes the field `unavailable`. All cases of `web/tests/read-1-cases` (IMP-READ-01), and the behaviour cases that its README leaves to U06 |
 
 ### Effect on the order
 

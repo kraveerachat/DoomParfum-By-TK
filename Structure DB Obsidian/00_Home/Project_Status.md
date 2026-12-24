@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Test cases for the read service merged; U03 review request ready
+
+Supersedes "#57 is not merged, so IMP-READ-01 is not started" in the entry below.
+
+- **`main` is `88576b2`.** The Owner merged DPT-PLAN-017 (#57) and IMP-READ-01 (#58).
+- **#43, #44 and #50** have this `main` locally. Reviewed code, contracts and receipts are unchanged. LOCAL_ONLY.
+- **U03 is BLOCKED.** One request for ChatGPT covers what can be judged by reading. Own runs on a disposable database are a separate step.
+- **No approved core building task is free.** The next document is the storage contract of U04, after policy r3 is accepted. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4, 6 and 8.
+
 ## 2026-12-25 — DPT-PLAN-017 revised; no new answer for the real catalogue
 
 ChatGPT assessed DPT-PLAN-017 r1: READY WITH CHANGES. Revision 2 answers the five findings (local, not checked). #57 is not merged, so IMP-READ-01 is not started. Policy r3, A1, U01 and U03 have no reviewer answer. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

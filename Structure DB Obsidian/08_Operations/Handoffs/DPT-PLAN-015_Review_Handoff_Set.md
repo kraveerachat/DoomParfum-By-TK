@@ -22,7 +22,9 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
-| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r1 `5adddcc`; now r2 `104e85a` | ChatGPT, not the author, in the existing conversation | **r1 ANSWERED** 2026-12-25: READY WITH CHANGES, preliminary. **r2: check PENDING;** first it must be published. The message is in `DPT-PLAN-017_r2_Findings_Response` on the branch of [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) |
+| **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r3 | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: READY. **Merged by the Owner** on 2026-12-24 UTC, [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57). Nothing to send |
+| **9** | The test cases themselves, IMP-READ-01 | Code `f987810` | ChatGPT, not the author | **ANSWERED** 2026-12-25: ACCEPT WITH FINDINGS, two LOW, both corrected. **Merged by the Owner** on 2026-12-24 UTC, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58). Nothing to send |
+| **10** | **U03 and W-R7** (S1): documentation, and code by reading | `821ff41`, `2b78464`, `27e144b` | ChatGPT, not the author. Own runs: somebody else (S1-R) | **READY TO SEND.** `2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff` on the branch of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43), with message and answer form |
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 
@@ -30,12 +32,13 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 |---|---|---|
 | 8 | Did not write the plan; states earlier advice. A fresh session was only the author's wish and is withdrawn (2026-12-25): no accepted rule asks for it, and the Owner keeps the coordination in the existing conversation | **Yes** |
 | 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24,** for version `6543af4` and with that disclosure |
-| 4 | The same | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
+| 10 | Wrote none of the reviewed texts or code; states earlier advice (contract U03 r7, section 10) | **Yes, for reading.** It cannot do the required runs on a disposable database |
+| 4 | The same as 3 | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
 | 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
 
 Claude Code wrote all of these texts and cannot be their reviewer, in either workstream.
 
-Every answer goes to the Owner unchanged. None of these reviews is a security review, satisfies G-IND, accepts a claim or allows a merge. All links open; checked on 2026-12-23.
+Every answer goes to the Owner unchanged. None of these reviews is a security assessment with own runs, satisfies G-IND, accepts a claim or allows a merge. All links open; checked on 2026-12-23.
 
 ## 1. V1.2: answered
 
@@ -201,3 +204,5 @@ PLEASE STATE
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
 | 6 | Done and merged (`c90600f`). Building runs as IMP-WEB-05 | The Owner's look at the pages; every condition for real data |
 | 7 | Done and merged (`b424475`). The rules are in force | – |
+| 8, 9 | Done and merged (`d6244a2`, `88576b2`) | The behaviour of the service, in U06 |
+| 10 | Own runs for B-2 and T11; the Owner decides the order of the gates | B-3 for s14b, T39, T46, C-PUBLIC-H, PB-1 to PB-3, U03 acceptance |

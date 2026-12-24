@@ -876,3 +876,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Human Owner decision:** for policy r3 at `6543af45a37f6fa6c6dc7e26bc2b6dddc065717c`, a new ChatGPT chat counts as the reviewer required by U02-R. Amendment A1 waits for a person.
 - **Condition:** the answer states that an earlier ChatGPT conversation reviewed revision 2 and that its findings led to revision 3.
 - **Not decided:** any verdict, the policy, A1, the person for A1 (A1-P), P2, P17-1, U2-H, S1, any publication or merge. DATA-02 stays in force. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: #58 published and merged; core development first
+
+- **Publication authorization:** [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) from `52695b5749c41527e6d523999e22e1c4b4d0485b` to `41207c6afca954b8afccb80335b48ed224915ee2`, with its description, and Ready for Review. Done and read back at 2026-12-24T19:12:41Z; ended.
+- **Human Owner decision:** #58 (IMP-READ-01) merged at 2026-12-24T19:15:37Z as `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`. The files on `main` equal the published closeout. The Owner states that ChatGPT has checked the merge and both corrected findings.
+- **Human Owner decision:** one sprint for #43, #44 and #50. Order of work: U03, U01 and U02, then U04, U05, U06, U07-B. Changes of design and wording wait for Version 2.
+- **Not decided:** any merge of #43, #44 or #50; policy r3, A1, A1-P, P2, U2-H, S1, S1-R, S1-P. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
