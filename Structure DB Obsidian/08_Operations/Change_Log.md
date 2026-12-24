@@ -1203,6 +1203,66 @@ Records the publication of revision 5 in #51 and the author's comparison with co
 
 Takes in `main` `540d049`. Records the review of revision 5, the Owner's choice of option R for planning only, and the one receipt of #51. The amendment and contract r8 are unchanged; nothing is in force before the merge. [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
 
+## 2026-12-23 — DPT-PLAN-016 S1: plan for pages without mock data
+
+Proposes a third website build with approved texts and honest empty states, without invented or real records. No code is changed. [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]]
+
+## 2026-12-23 — DPT-PLAN-016 S2: Owner directions and final specification
+
+Plan r2 records P16-1 to P16-4, a stop rule for the 404 page, all search states and the proposal for the building task, and closes nine gaps in the criteria. No code is changed. [[2026-12-23_DPT-PLAN-016_S2_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S3: Draft PR #55, review and start prepared
+
+Records the publication; adds the reviewer message and the entry point for building. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S3_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S4: review answered, plan r3
+
+Plan r3 answers P16-A01 to P16-A04; the review is stored unchanged. No website code changed. [[2026-12-23_DPT-PLAN-016_S4_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S5: plan r3 published
+
+Records the publication and adds the sequence from the second check to the first change. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S5_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S6: planning closeout
+
+Plan r3 reviewed: READY. Receipt written, start of IMP-WEB-05 prepared. The plan and the website are unchanged. [[2026-12-23_DPT-PLAN-016_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1: proposal for consolidated sprints
+
+Proposes how one Owner instruction for several tasks is carried out and recorded. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S2: proposal r2
+
+Adds the check against the existing rules and the matching sentence for `AGENTS.md`. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S2_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S3: proposal r3
+
+Records Draft #54 and explains the practical effects of W-1 to W-3. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S4: answers W-1 to W-3, proposal r4
+
+Records the Owner's three answers, makes the text fit both rule files, and adds the package for review and closeout. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
+
+Records the publication and adds the reviewer message. Proposal and rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
+
+Proposal r5 answers W4-B01 to W4-B03; the review is stored unchanged. Both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S7: rules r5 published
+
+Records the publication and the closeout sequence. Proposal and both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S8: rule text applied, closeout
+
+The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this branch; not in force before the Owner's merge. Receipt written. [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]]
+
+## 2026-12-24 — DPT-GOV-WORKFLOW-002 S9: `main` taken in after #55
+
+Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
+
 ## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
 
 Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]
