@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useLocale, useT } from "@/i18n/client";
 import { localize } from "@/i18n/locale";
-import { LanguageLinks, type FilterIds } from "./language-links";
+import { LanguageLinks, type AddressKeys } from "./language-links";
 import { Lockup } from "./site-header";
 
-export function SiteFooter({ filterIds }: { filterIds: FilterIds }) {
+export function SiteFooter({ addressKeys }: { addressKeys: AddressKeys }) {
   const locale = useLocale();
   const t = useT();
   const links = [
@@ -29,7 +29,7 @@ export function SiteFooter({ filterIds }: { filterIds: FilterIds }) {
                 </li>
               ))}
             </ul>
-            <LanguageLinks filterIds={filterIds} size="full" className="lang-footer" />
+            <LanguageLinks addressKeys={addressKeys} size="full" className="lang-footer" />
           </div>
           <div className="mt-6 w768:w-[44ch] w768:max-w-1/2">
             <p className="flex flex-col whitespace-nowrap">

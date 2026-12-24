@@ -1079,6 +1079,222 @@ Documentation only, local. Reconciles U01 to U13 and PRs #43 to #46, registers t
 
 Documentation only, local. Plan revision 2 updates the PR states and next steps, records the Owner's proposed directions as non-answers, and adds [[DPT-PLAN-015_Field_Review_Batch_Outline]] for the 46 claims. No claim accepted, no right granted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S3_Report]]
 
+## 2026-12-20 — DPT-PLAN-011 A1-core (PR #42): PUB-S10 publication (records only)
+
+Draft PR #42 updated by fast-forward push `ebab200..e4d2d90f6bac25a22188691a3b31bde21fb478bc` (three records commits `266b7a8`, `8fbaee1`, `e4d2d90`; now 16 files, +794 / −0); PR body updated to the new head, files and review state (last update 2026-12-19T20:26:48Z UTC). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. Docs only; the merge accepts no implementation and changes no gate. S6 clarification not independently closed.
+
+## 2026-12-20 — DPT-PLAN-011 PR #42 post-merge reconciliation (S11)
+
+Records only, local. PR #42 MERGED on 2026-12-19T20:56:58Z at `fdd6c41` (head `e4d2d90`; S10 review: ACCEPT for the records). The unpublished `56ed822` (the PUB-S10 event) is preserved on the successor branch `docs/dpt-plan-011-pr42-post-merge-records`, with `origin/main` merged. No gate changed.
+
+## 2026-12-20 — DPT-PLAN-011: PUB-S11 publication of the PR #42 post-merge records (records only)
+
+New branch `docs/dpt-plan-011-pr42-post-merge-records` pushed at `cf186b4c2ab364900f311b4a32ddfebff3efbfa1` and Draft docs PR #46 created 2026-12-20T10:04:12Z (UTC) against `main` (3 commits, 4 files, +58 / −0; no equivalent PR existed). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. Docs only; changes no gate. U03 acceptance BLOCKED.
+
+## 2026-12-22 — DPT-PLAN-011 M6-PX: PR #45 merged; post-merge record (local)
+
+- PR #45 merged 2026-12-22T11:00:11Z as `c8a5181`. M6-PX r9 is effective as a planning amendment. The test integration on IMP-APP-01 is authorized; no implementation gate is accepted. `main` `de3e190` merged into this branch.
+
+## 2026-12-22 — DPT-OPS-005: validator and binary files (proposal)
+
+Documentation only, local. Explains why `validate_docs.py` stops at images and fonts and proposes a small, tested change. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-22 — DPT-OPS-005 S2: `main` integrated, plan revision r2
+
+Records Draft #52 at `ab091df`. The plan now gives a wrong file type its own message and lets the run continue after a wrong text encoding. Documentation only; the tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — DPT-OPS-005 S3: planning closeout
+
+The validator plan is ready for the Owner's review. One wrong statement about added messages is corrected; the implementation task IMP-OPS-01 is prepared, not started. The tool is not changed. [[DPT-OPS-005_Validator_Binary_Files]]
+
+## 2026-12-23 — IMP-OPS-01 S1: validator repair implemented
+
+`database/validate_docs.py` checks images and fonts by type, names wrong file types and keeps reporting after a wrong text encoding. 27 new tests. Independent review pending. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — IMP-OPS-01 S2: source review recorded
+
+Records Draft #53 and the non-author source review (ACCEPT WITH FINDINGS, tests not run by the reviewer). The code is unchanged. Owner decision OPS1 is open. [[IMP-OPS-01_Validator_Attachments]]
+
+## 2026-12-23 — IMP-OPS-01 S3: closeout
+
+Records Owner decision OPS1 = A and adds the final receipt [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. The code is unchanged. OBS-01 and F1 to F3 stay disclosed.
+
+## 2026-12-22 — IMP-WEB-03 S1: Mock Catalogue V1.2 built locally
+
+Local only. The merged DPT-PLAN-014 is implemented at `fe046df4d8c8cefb518ca6aa8f8600796614dc1e`: a read contract with a strict validator, 48 listed synthetic records, a server-side catalogue in English and Thai, and record pages by reference. Demo: `http://localhost:3000`. Pending: Owner review batch, independent review. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — IMP-WEB-03 S3: Owner corrections applied
+
+Local only. 19 Thai texts replaced, the refused-search text widened, older wording about empty note lists corrected, 32 unused strings removed. Candidate `9864eb69ae6e75017c502434f32dad4f2139b1a5`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Decisions]]
+
+## 2026-12-22 — IMP-WEB-03 S4: final Owner wording
+
+Local only. T1, T2, T7 and interface text 39 take the Owner's final Thai; T3 to T6 are approved unchanged. No Thai text is a draft any more (V12-A16 met). Candidate `1f54af83276ca871594c402473c6a69fa2ff3080`. Pending: independent review. [[2026-12-22_IMP-WEB-03_Owner_Localization_Approval]]
+
+## 2026-12-22 — IMP-WEB-03 S5: `main` integrated, review prepared
+
+Local only. `main` `de3e190` (PRs #45 and #49) is merged into the branch without a change in `web/`. The demo was checked again and the independent functional review is prepared. [[2026-12-22_IMP-WEB-03_S5_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S6: functional review package
+
+Records only. Adds the review package for the unchanged candidate `1f54af8` and records the Owner's hold on publishing #48. [[2026-12-22_IMP-WEB-03_S6_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S7: publication event and review handoff
+
+Draft #48 published at `c68b5b9` (Owner decision P1). Adds the reviewer entry page and 44 English and Thai screenshots of the unchanged candidate `1f54af8`, local only. [[2026-12-22_IMP-WEB-03_S7_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S8: publication event and review checklist
+
+Draft #48 published at `96d0200`. Adds one functional-review checklist for the unchanged candidate `1f54af8`, local only. [[2026-12-22_IMP-WEB-03_S8_Report]]
+
+## 2026-12-22 — IMP-WEB-03 S9: `main` integrated, review handoff updated
+
+Records Draft #48 at `2facfd2`. The functional-review handoff names the current checkpoint and asks about the spoken order of the list cards. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S10: `main` integrated, external review package
+
+Takes in `main` `12f829a` with the repaired validator. First complete documentation check of this branch: 44 of 44 screenshots, no new message. Adds one review package for a reviewer without local access. The website is unchanged. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S11: external review recorded
+
+Stores the bounded external review (ACCEPT WITH FINDINGS, reading only) and prepares two Owner decisions: ACC48 for the acceptance and WEB-01 for the spoken order of the list cards. The website is unchanged and not accepted. [[IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-23 — IMP-WEB-03 S12: ACC48 and WEB-01 answered
+
+The Owner chose a focused second reading before acceptance and deferred WEB-01 to U07. Records only; the website is unchanged. [[2026-12-23_IMP-WEB-03_Acceptance_Decision_and_Second_Reading]]
+
+## 2026-12-23 — IMP-WEB-03 S13: second reading, focused check, receipt
+
+The second reading gave ACCEPT WITH FINDINGS. Its finding on the language switch without JavaScript is answered by a focused check. The one receipt covers the mock only; no approval for live or shared use. The website is unchanged. [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S1: localized 404 amendment proposed
+
+Documentation only, local. Proposes how a missing live record is answered while the open Next.js fault exists. Contract r8 is not edited. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S2: amendment revision r2
+
+Records Draft #51 at `3cd6881`. Revision r2, local: withdraws the JavaScript-dependent 404 and recommends a redirect to one fixed, complete 404. Not in force. [[2026-12-22_DPT-PLAN-011_LR08_S2_Report]]
+
+## 2026-12-22 — DPT-PLAN-011 LR-08 S3: `main` integrated, amendment revision r3
+
+Records Draft #51 at `dc5088e` and the merge of #46. Revision r3 spells out the tradeoff of the redirect. The proposed clauses are unchanged and not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S4: review handoff for r3
+
+Takes in `main` `12f829a`. Adds a handoff for the planning reviewer with three points about revision 3. The amendment is unchanged and not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S5: external review and revision 4
+
+Stores the bounded external review of #48, #50 and #51 unchanged. Revision 4 names every affected clause of contract r8, keeps the live 404 blocked until the amended checks pass, and holds back one comparison exception for specialized review. Not in force. [[Post_PR30_SUS1_Amendment_LR08_Localized_404]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S6: review of revision 4 commissioned
+
+Records the publication of #51 and the Owner's decision to commission the check of revision 4. Option R stays the preferred direction, not an approval. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_r4_Delta_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S7: amendment revision 5
+
+Answers the review of revision 4 with two wording corrections in section 5.1. No rule, criterion or gate changes; contract r8 is not edited; the amendment is not in force. [[2026-12-23_DPT-PLAN-011_LR08_r5_Final_Review]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S8: revision 5 published and compared with r8
+
+Records the publication of revision 5 in #51 and the author's comparison with contract r8. No contradiction found; one question for the reviewer. The amendment is unchanged and not in force. [[2026-12-23_DPT-PLAN-011_LR08_S8_Report]]
+
+## 2026-12-23 — DPT-PLAN-011 LR-08 S9: planning closeout of revision 5
+
+Takes in `main` `540d049`. Records the review of revision 5, the Owner's choice of option R for planning only, and the one receipt of #51. The amendment and contract r8 are unchanged; nothing is in force before the merge. [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S1: plan for pages without mock data
+
+Proposes a third website build with approved texts and honest empty states, without invented or real records. No code is changed. [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]]
+
+## 2026-12-23 — DPT-PLAN-016 S2: Owner directions and final specification
+
+Plan r2 records P16-1 to P16-4, a stop rule for the 404 page, all search states and the proposal for the building task, and closes nine gaps in the criteria. No code is changed. [[2026-12-23_DPT-PLAN-016_S2_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S3: Draft PR #55, review and start prepared
+
+Records the publication; adds the reviewer message and the entry point for building. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S3_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S4: review answered, plan r3
+
+Plan r3 answers P16-A01 to P16-A04; the review is stored unchanged. No website code changed. [[2026-12-23_DPT-PLAN-016_S4_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S5: plan r3 published
+
+Records the publication and adds the sequence from the second check to the first change. The plan is unchanged. [[2026-12-23_DPT-PLAN-016_S5_Report]]
+
+## 2026-12-23 — DPT-PLAN-016 S6: planning closeout
+
+Plan r3 reviewed: READY. Receipt written, start of IMP-WEB-05 prepared. The plan and the website are unchanged. [[2026-12-23_DPT-PLAN-016_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S1: proposal for consolidated sprints
+
+Proposes how one Owner instruction for several tasks is carried out and recorded. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[DPT-GOV-WORKFLOW-002_Sprint_Execution_Proposal]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S2: proposal r2
+
+Adds the check against the existing rules and the matching sentence for `AGENTS.md`. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S2_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S3: proposal r3
+
+Records Draft #54 and explains the practical effects of W-1 to W-3. No rule is changed. [[2026-12-23_DPT-GOV-WORKFLOW-002_S3_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S4: answers W-1 to W-3, proposal r4
+
+Records the Owner's three answers, makes the text fit both rule files, and adds the package for review and closeout. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S4_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S5: revision 4 published
+
+Records the publication and adds the reviewer message. Proposal and rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S5_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S6: review answered, rules r5
+
+Proposal r5 answers W4-B01 to W4-B03; the review is stored unchanged. Both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S6_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S7: rules r5 published
+
+Records the publication and the closeout sequence. Proposal and both rule files are unchanged. [[2026-12-23_DPT-GOV-WORKFLOW-002_S7_Report]]
+
+## 2026-12-23 — DPT-GOV-WORKFLOW-002 S8: rule text applied, closeout
+
+The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this branch; not in force before the Owner's merge. Receipt written. [[2026-12-23_DPT-GOV-WORKFLOW-002_S8_Report]]
+
+## 2026-12-24 — DPT-GOV-WORKFLOW-002 S9: `main` taken in after #55
+
+Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
+
+## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
+
+New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-24 — DPT-PLAN-017 S2: published, review requested
+
+Plan r1 is on GitHub as Draft #57. The request for an independent review is ready. Plan, READ-1 and code are unchanged. [[2026-12-24_DPT-PLAN-017_S2_Report]]
+
+## 2026-12-25 — DPT-PLAN-017 S3: plan revision 2
+
+The basis of every case is named, the duty of the service is separated from the form of the answer, and the open choices of U06 stay open. READ-1 and code are unchanged. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: search comparison decided
+
+The Owner answered P17-1 with yes: search compares text as the mock does today. Plan r2 is published in Draft #57 and unchanged; its check is pending. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: plan revision 3
+
+The planner closed the five findings on r1 and asked for two corrections of wording. The case list now keeps the contract, an additional rule and the website's result apart, and an id that is absent on purpose is valid input. No case, READ-1 rule or code is changed. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: planning closeout
+
+Plan r3 passed the planning review and the one receipt is written. Building waits for the Owner's merge. [[2026-12-25_013015_DPT-PLAN-017_Shared_READ-1_Test_Cases_Planning]]
+
+## 2026-12-25 — IMP-READ-01 S1: shared READ-1 test cases
+
+70 invented answers, a small invented catalogue and one test now show what the website makes of READ-1, and wait for the read service (U06). The website's code, READ-1 and the database are unchanged. [[IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — IMP-READ-01 S2: review and closeout
+
+A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]
+
 ## 2026-12-16 — DPT-PLAN-011 standalone W-R7 successor (r5 to r8)
 
 Docs only, local, PROPOSED. New [[Post_PR30_U03_Amendment_WR7_Standalone]] on `plan/p30-u03-wr7-standalone` (from `main` `6c60de3`), head r8 `bf7e9bc`. Three non-author model review rounds (OpenAI Codex, author-assembled bundles; each REJECT; not independent); r8 handed to independent human review. Gates unchanged (W-R7 BLOCKED; PB-1 to PB-3 open). New: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].

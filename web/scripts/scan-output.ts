@@ -26,7 +26,8 @@ for (const file of all) {
 
 const secret = /-----BEGIN [A-Z ]*PRIVATE KEY|\bgh[pousr]_[A-Za-z0-9]{30,}|\bAKIA[0-9A-Z]{16}\b|postgres(?:ql)?:\/\/|\bsk-[A-Za-z0-9]{30,}/;
 const personal = /[A-Za-z]:[\\/]+Users[\\/]/;
-const fixture = /mock-perfume-0\d\d|paper-study-[a-l]|Luthmere|DoomParfum mock atelier/;
+// V1.2 adds the synthetic references, new names and the cursor internals: a client bundle needs none of them.
+const fixture = /mock-perfume-0\d\d|paper-study-[a-l]|Luthmere|DoomParfum mock atelier|0000000[123]-0000-4000-8000|Quarrow|Isenmere|aes-256-gcm|post30\.read\.response/;
 let scanned = 0;
 for (const file of all) {
   const path = name(file);

@@ -12,6 +12,12 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
+
+- **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.
+- **IMP-OPS-01:** implemented and tested by the author at `9055644`, Draft PR #53. A non-author source review gives ACCEPT WITH FINDINGS; the reviewer did not run the full tests. The Owner accepts this evidence as sufficient (OPS1 = A) and the receipt is written. Publication and the Owner's merge are open.
+- **All other workstreams and gates are unchanged.** Details: [[IMP-OPS-01_Validator_Attachments]].
+
 ## 2026-12-21 — DPT-PLAN-011 M6-PX S14: r9 independently accepted; PLANNING_REVIEW_READY (local)
 
 Supersedes the M6-PX statements of the entries below for current state only.
@@ -24,6 +30,12 @@ Supersedes the M6-PX statements of the entries below for current state only.
 - **Next:** PUB-S14, then the Owner merge decision on PR #45.
 
 [[2026-12-21_DPT-PLAN-011_M6PX_S14_Closeout_Report]]
+
+## 2026-12-20 — DPT-PLAN-011 A1-core: PR #42 MERGED (post-merge reconciliation, S11)
+
+- **PR [#42](https://github.com/kraveerachat/DoomParfum-By-TK/pull/42) MERGED** by the Human Owner on 2026-12-19T20:56:58Z. Merge commit `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, head `e4d2d90f6bac25a22188691a3b31bde21fb478bc`, docs only. The S10 consolidated independent review rated the reviewed records **ACCEPT**. The merge accepts no implementation and changes no gate.
+- **Reconciliation:** the unpublished records commit `56ed822` (the PUB-S10 publication event) is kept as is. It is carried on the local successor branch `docs/dpt-plan-011-pr42-post-merge-records`, which merges `origin/main` without changing content. It is `LOCAL_ONLY` and needs a separate publication authorization (PUB-S11 packet). No duplicate receipt.
+- **Unchanged:** U03 acceptance BLOCKED; W-R7 BLOCKED.
 
 ## 2026-12-16 — DPT-PLAN-011 A1-core S4: post-merge records in Draft PR #42
 

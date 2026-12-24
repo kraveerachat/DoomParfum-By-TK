@@ -1,0 +1,85 @@
+// IMP-WEB-03 S13: focused check of V12-A11 (language switch + filters + sort, without JavaScript),
+// and of V12-A08 / V12-A04 in both languages. Read-only, synthetic data, loopback only.
+// Run: node a11-check.mjs <path to web/package.json> <channel> <output.json>
+import { createRequire } from "node:module";
+import { writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+const [pkg, channel, out] = process.argv.slice(2);
+const { chromium } = createRequire(pkg)("@playwright/test");
+const O = "http://localhost:3000", NOTE = "00000003-0000-4000-8000-000000000008";
+const L = {
+  "": { other: "/th", lang: "en", next: "Next page", search: "Search", invalid: "This filter is unavailable", reset: "Reset filters", expired: "Go to the first page" },
+  "/th": { other: "", lang: "th", next: "หน้าถัดไป", search: "ค้นหา", invalid: "ใช้ตัวกรองนี้ไม่ได้" },
+};
+const results = [], browser = await chromium.launch({ channel });
+const ids = (p) => p.locator("[data-entry]").evaluateAll((e) => e.map((x) => x.dataset.entry));
+const shown = (p) => p.locator("main select").evaluateAll((e) => Object.fromEntries(e.map((x) => [x.name, x.value])));
+const check = async (name, js, width, fn) => {
+  const context = await browser.newContext({ javaScriptEnabled: js, viewport: { width, height: 900 } });
+  const page = await context.newPage(), outside = [];
+  page.on("request", (r) => new URL(r.url()).origin === O || outside.push(r.url()));
+  try { const detail = await fn(page); assert.deepEqual(outside, []); results.push({ name, js, width, ok: true, detail }); }
+  catch (e) { results.push({ name, js, width, ok: false, error: String(e.message).slice(0, 600) }); }
+  await context.close();
+};
+const inLang = async (p, lang) => assert.equal(await p.locator("html").getAttribute("lang"), lang);
+const jobs = [];
+for (const from of ["", "/th"]) for (const width of [375, 1280]) for (const place of ["header", "footer"]) for (const js of [false, true]) {
+  const { other, lang, next, search } = L[from], to = L[other].lang, q = "family=mock-family-ember&sort=name_desc";
+  const link = (p) => p.locator(`${place} a[hreflang="${to}"]:visible`).first();
+  // A: filters and sort, opened page 2, then the switch
+  jobs.push(() => check(`A11 page 2 with filter and sort, ${lang} to ${to}, ${place}`, js, width, async (p) => {
+    await p.goto(`${O}${from}/explore?${q}`);
+    const first = await ids(p), names = await shown(p); assert.equal(first.length, 10);
+    assert.equal(names.family, "mock-family-ember"); assert.equal(names.sort, "name_desc");
+    await Promise.all([p.waitForURL(/[?&]page=/), p.getByRole("link", { name: next }).click()]);
+    const second = await ids(p); assert.notDeepEqual(second, first);
+    await Promise.all([p.waitForURL((u) => u.pathname === `${other}/explore`), link(p).click()]);
+    assert.equal(p.url(), `${O}${other}/explore?${q}`); await inLang(p, to);
+    assert.deepEqual(await ids(p), first); assert.deepEqual(await shown(p), names);
+    // Negative control: without the sort the list is another one, so a lost sort would be seen.
+    await p.goto(`${O}${other}/explore?family=mock-family-ember`); assert.notDeepEqual(await ids(p), first);
+    await p.goto(`${O}${other}/explore?sort=name_desc`); assert.notDeepEqual(await ids(p), first);
+    return { url: `${other}/explore?${q}`, entries: first.length };
+  }));
+  // B: search text + two filters + sort sent by the form, then the switch and the way back
+  jobs.push(() => check(`A11 search text, two filters and sort, ${lang} to ${to} and back, ${place}`, js, width, async (p) => {
+    await p.goto(`${O}${from}/explore`);
+    if (js) await p.waitForFunction(() => Object.keys(document.querySelector("header button") ?? {}).some((k) => k.startsWith("__reactProps")));
+    if (js && width < 640) await p.locator(".filter-toggle").click();
+    await p.locator("main form").getByRole("textbox").fill("study");
+    await p.locator('main select[name="family"]').selectOption("mock-family-deep"); await p.locator('main select[name="note"]').selectOption(NOTE);
+    await p.locator('main select[name="sort"]').selectOption("name_desc");
+    await Promise.all([p.waitForURL(/[?&]page=/), p.locator("main form").getByRole("button", { name: search, exact: true }).click()]);
+    assert.equal(await p.locator("main form").getByRole("textbox").inputValue(), "study");
+    const want = `note=${NOTE}&family=mock-family-deep&sort=name_desc`;
+    for (const [target, t] of [[other, to], [from, lang]]) {
+      await Promise.all([p.waitForURL((u) => u.pathname === `${target}/explore`), p.locator(`${place} a[hreflang="${t}"]:visible`).first().click()]);
+      assert.equal(p.url(), `${O}${target}/explore?${want}`); await inLang(p, t);
+      assert.equal(await p.locator("main form").getByRole("textbox").inputValue(), "");
+      const v = await shown(p); assert.deepEqual([v.note, v.family, v.sort], [NOTE, "mock-family-deep", "name_desc"]);
+    }
+    return { url: want, entries: (await ids(p)).length };
+  }));
+}
+for (const from of ["", "/th"]) for (const js of [false, true]) {
+  jobs.push(() => check(`A08 invalid filter explained, ${L[from].lang}`, js, 375, async (p) => {
+    for (const q of ["family=floral", "sort=price", "family=mock-family-soft&family=mock-family-deep", "note="]) {
+      await p.goto(`${O}${from}/explore?${q}`); assert.equal(await p.getByText(L[from].invalid).isVisible(), true, q); assert.equal((await ids(p)).length, 0, q);
+    }
+    await p.locator("[data-state='invalid-filter'] a").click(); await p.waitForURL(`${O}${from}/explore`); assert.equal((await ids(p)).length, 10);
+  }));
+  jobs.push(() => check(`A04 handle used with other filters or language address, ${L[from].lang}`, js, 1280, async (p) => {
+    await p.goto(`${O}${from}/explore?family=mock-family-ember`); await Promise.all([p.waitForURL(/page=/), p.getByRole("link", { name: L[from].next }).click()]);
+    const h = new URL(p.url()).searchParams.get("page");
+    for (const q of [`page=${h}`, `family=mock-family-soft&page=${h}`, `family=mock-family-ember&sort=name_desc&page=${h}`]) {
+      await p.goto(`${O}${from}/explore?${q}`); assert.equal(await p.locator("[data-state='expired']").isVisible(), true, q); assert.equal((await ids(p)).length, 0, q);
+    }
+  }));
+}
+const work = async () => { for (let j; (j = jobs.shift()); ) await j(); };
+await Promise.all([1, 2, 3, 4].map(work));
+const version = browser.version(); await browser.close();
+results.sort((a, b) => (a.name + a.js + a.width).localeCompare(b.name + b.js + b.width));
+writeFileSync(out, JSON.stringify({ task: "IMP-WEB-03 S13", at: new Date().toISOString(), channel, version, passed: results.filter((r) => r.ok).length, total: results.length, results }, null, 1) + "\n");
+console.log(channel, version, results.filter((r) => r.ok).length, "/", results.length); for (const r of results.filter((r) => !r.ok)) console.log(r.name, r.js, r.width, r.error);

@@ -1,19 +1,11 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { filterEntries } from "@/catalogue/search";
+import { useEffect } from "react";
 import { useLocale, useT } from "@/i18n/client";
 import { localize } from "@/i18n/locale";
-import { studies } from "@/i18n/messages";
-import type { Entry } from "@/fixtures/view-model";
 import { keepFocus, type OverlayDialogProps } from "./menu-dialog";
-import { QueryInput } from "./query-input";
-import { ScriptText } from "./script-text";
-import { CountStatus } from "./count-status";
+import { SearchField } from "./search-field";
 import { Dialog, DialogDescription, DialogHeader, DialogPanel, DialogTitle } from "./ui/dialog";
-
-const NO_FILTERS = { family: null, note: null } as const;
 
 /** Keeps the panel inside the visual viewport while a virtual keyboard is open. */
 function useVisualViewport(active: boolean) {
@@ -37,60 +29,10 @@ function useVisualViewport(active: boolean) {
   }, [active]);
 }
 
-function SearchBody({ entries, onNavigate }: { entries: readonly Entry[]; onNavigate: () => void }) {
+/** Sends one explicit search to the catalogue. No record reaches the browser before that (SUS-1 section 12). */
+export function SearchDialog({ open, onClose }: Pick<OverlayDialogProps, "open" | "onClose">) {
   const t = useT();
   const locale = useLocale();
-  const [query, setQuery] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  const results = filterEntries(entries, query, NO_FILTERS);
-
-  return (
-    <>
-      <div className="border-divider flex-none border-b px-4 pb-4 md:px-6">
-        <QueryInput ref={input} label={t.nav.search} help={t.search.help} value={query} onChange={setQuery} />
-      </div>
-      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-3 pb-6 md:px-6">
-        <CountStatus text={studies(t, results.length)} className="text-meta text-text-secondary" />
-        {results.length === 0 ? (
-          <div className="py-8">
-            <p className="type-entry">{t.search.none}</p>
-            <button
-              type="button"
-              className="button-quiet mt-4"
-              onClick={() => {
-                setQuery("");
-                input.current?.focus();
-              }}
-            >
-              {t.search.clear}
-            </button>
-          </div>
-        ) : (
-          <ul className="mt-2">
-            {results.map((entry) => (
-              <li key={entry.id} className="border-divider border-b" data-focus-key="search-trigger">
-                <Link
-                  href={localize(locale, `/perfume/${entry.slug}`)}
-                  prefetch={false}
-                  onClick={onNavigate}
-                  className="can-hover:bg-gold-50 -mx-2 flex min-h-14 active:bg-gold-50 flex-wrap items-baseline justify-between gap-x-6 px-2 py-3"
-                >
-                  <ScriptText className="font-medium">{entry.name}</ScriptText>
-                  <span className="text-meta text-text-secondary">
-                    {t.mock} · {entry.family ? <span lang={locale === "th" ? "en" : undefined}>{entry.family.label}</span> : t.familyUnknown}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </>
-  );
-}
-
-export function SearchDialog({ open, onClose, onNavigate, entries }: OverlayDialogProps & { entries: readonly Entry[] }) {
-  const t = useT();
   useVisualViewport(open);
   return (
     <Dialog open={open} onOpenChange={(next) => !next && onClose()}>
@@ -106,8 +48,10 @@ export function SearchDialog({ open, onClose, onNavigate, entries }: OverlayDial
         <DialogHeader closeLabel={t.nav.close}>
           <DialogTitle className="text-entry font-medium">{t.search.title}</DialogTitle>
         </DialogHeader>
-        <DialogDescription className="sr-only">{t.search.description}</DialogDescription>
-        <SearchBody entries={entries} onNavigate={onNavigate} />
+        <DialogDescription className="sr-only">{t.catalogue.dialogText}</DialogDescription>
+        <form method="post" action={localize(locale, "/explore")} role="search" autoComplete="off" className="overflow-y-auto px-4 pb-6 md:px-6">
+          <SearchField label={t.catalogue.searchLabel} help={t.catalogue.searchHelp} />
+        </form>
       </DialogPanel>
     </Dialog>
   );
