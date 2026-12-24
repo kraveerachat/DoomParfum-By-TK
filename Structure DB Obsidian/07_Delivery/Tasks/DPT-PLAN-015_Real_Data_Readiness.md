@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning-merged-follow-up-local
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-24
 tags: [doomparfum, planning, real-data]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 to S24 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S21 published as Draft #50 (`c9b8045`); S22 to S25 are LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -100,6 +100,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-23_DPT-PLAN-015_S23_Summary]] | S23 | `589d1fa77e96da5b5ce1ff17a404fb964e72d78d378c76ff98d19961e0500ea2` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S24_Report]] | S24 | `93987644562723272f452216816f6471787f85c43c6f0aebd9c1fff32c1949c4` | PUBLIC_SAFE |
 | [[2026-12-24_DPT-PLAN-015_S24_Summary]] | S24 | `65b9307e011601bb90a49b910bb78f3f9fa354a2f5b105297831b5ded023bfb7` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S25_Report]], shared with DPT-PLAN-017 | S25 | `aa8e1b2bf4948cf00291ea8a14603958d68a81e7cd173644c19b33cba9e18e0a` | PUBLIC_SAFE |
+| [[2026-12-24_DPT-PLAN-015_S25_Summary]], shared with DPT-PLAN-017 | S25 | `a12caef9805b1842d8ba9d53ae6d4d12e9958366cd4613ad231296742df0ae8c` | PUBLIC_SAFE |
 
 ## Receipt
 
@@ -447,3 +449,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `9
 - **Not run:** website and database tests (no code changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S24 is LOCAL_ONLY.
 - **Next action:** the Owner merges #55, then #54.
+
+### Session S25: sprint; #50 with the newest `main`, plan DPT-PLAN-017
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-24. Class A. Starting SHA `71e6095f6b1fe93cdb529d914ff86330163c2f50`. This is the record task of the sprint (§4.8). Full record: [[2026-12-24_DPT-PLAN-015_S25_Report]]; summary: [[2026-12-24_DPT-PLAN-015_S25_Summary]].
+
+- **Events:** #54 published at `396be7b`, authorization ended; the Owner merged #55 (`c90600f`) and #54 (`b424475`).
+- **Work:** `main` `b4244759a119996c317bcbb5122ff4a6118e6ff4` taken in at `68946e15646dccacf7d7271583f55493affdefb3`; overview pages at `0ced4e3c105c5ff726753d97a94b6bea9ffff921`. Policy r3, A1, their package and message are not edited.
+- **Decisions:** the two merges (Human Owner). None by a reviewer.
+- **Checks:** both sides of the logs complete; hashes unchanged; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; privacy scan 0 hits.
+- **Not run:** independent reviews; website and database tests (no code changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING; all gates. S25 is LOCAL_ONLY.
+- **Next action:** the Owner names a reviewer for policy r3 and A1.

@@ -1338,3 +1338,7 @@ Records the second review and both closeouts. Policy r3, A1, DATA-02 and all cla
 ## 2026-12-24 — DPT-PLAN-015 S24: #55 and #54 published
 
 Both closeouts are on GitHub, Ready for Review, not merged. [[2026-12-24_DPT-PLAN-015_S24_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S25: `main` taken in after #55 and #54
+
+Records both merges and brings the overview pages up to date. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-24_DPT-PLAN-015_S25_Report]]
