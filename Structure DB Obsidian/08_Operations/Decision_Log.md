@@ -722,3 +722,10 @@ These answer the three questions of the same day.
 - **Direction:** complete Draft V1 on the existing roadmap; no new design or language tasks and no unnecessary planning branches.
 - **Not included:** U7A-14 in full (pages, languages, port 3100 and 375 px are not named), U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge, and every gate for real data.
 - [[2026-12-24_IMP-WEB-05_S4_Report]]
+
+## 2026-12-24 — Human Owner: U7A-14 complete (IMP-WEB-05)
+
+- **Confirmed in writing:** the Owner inspected Home, Catalogue, Notes and About on port 3100 in English and Thai, on the desktop and at 375 px, and approves the current layout for Draft V1. U7A-14 is complete. Phone size, not a real phone.
+- **Direction repeated:** design, layout and wording refinement waits for Version 2; no additional planning tasks.
+- **Not included:** U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge.
+- [[2026-12-24_IMP-WEB-05_S5_Report]]

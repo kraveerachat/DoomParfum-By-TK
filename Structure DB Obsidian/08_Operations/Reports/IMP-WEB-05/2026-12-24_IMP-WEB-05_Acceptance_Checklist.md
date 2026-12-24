@@ -14,7 +14,7 @@ source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 | Part | Who | State on 2026-12-24 |
 |---|---|---|
 | Three decisions | The Owner | **DONE** |
-| A. Look at the four pages (U7A-14) | The Owner | **PARTLY DONE:** looked, desktop and mobile layout; pages and languages not yet named |
+| A. Look at the four pages (U7A-14) | The Owner | **DONE:** all four pages, both languages, desktop and 375 px, approved for Draft V1 |
 | B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] |
 | C. Short second look | The reviewer | OPEN, after A and B |
 
@@ -58,13 +58,17 @@ The Owner has inspected the website in desktop and mobile layouts:
 - The current layout is acceptable for Draft V1.
 - No change of design, layout, localization or wording is requested during this development stage. Refinement of design and language is deferred to Version 2 ([[Backlog]]).
 
-**Not said, so not filled in above:** which pages, which languages, whether it was the preview on port 3100, and whether the mobile layout was 375 px wide. U7A-14 asks for the four pages in both languages, on the desktop and in phone size. One sentence of the Owner closes this.
+**Written confirmation of the Owner, later on 2026-12-24. It answers all 16 fields of the table above and closes U7A-14:**
+
+> I confirm that I inspected Home, Catalogue, Notes and About at http://localhost:3100 in both English and Thai, on desktop and at 375 px. I approve the current website layout for Draft V1. Design, layout and wording refinements are deferred to Version 2. Record U7A-14 as complete.
+
+This was phone size, not a real phone. A real phone stays NOT RUN.
 
 ## Part C. The reviewer
 
 - [ ] The listening sheet says who listened, with what and in which language, and has a result for each line
 - [ ] U7A-13: the Owner's decision answers F-01, and the record says that the demo itself was not stopped
-- [ ] The Owner's written answer for U7A-14
+- [ ] The Owner's written answer for U7A-14 (given, Part A)
 - [ ] `web/` still has the tree `dc41e49dced67d5789fb29ef44789946cad311ad`, or the change was reviewed
 - [ ] Result for the exact final commit, with what was not run
 
@@ -76,6 +80,6 @@ The Owner has inspected the website in desktop and mobile layouts:
 | U7A-13 | **Met with equal evidence, accepted by the Owner** | The reviewer confirms it in Part C |
 | U7A-09, WEB-01 | NOT RUN: condition 5 | S-8 in English and Thai |
 | U7A-11 | NOT RUN: S-1 to S-7 | The listening sheet, English and Thai |
-| U7A-14 | **PARTIAL:** layout acceptable for Draft V1, desktop and mobile | The Owner's confirmation of pages, languages, port 3100 and 375 px |
+| U7A-14 | **COMPLETE,** confirmed in writing by the Owner on 2026-12-24 | Nothing |
 
 Stays NOT RUN, not required here: a real phone, Firefox, Safari, a second screen reader.

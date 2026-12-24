@@ -16,7 +16,7 @@ source_of_truth: "../../README.md"
 
 Replaces the IMP-WEB-05 statement of the next entry.
 
-- **IMP-WEB-05:** Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) at `fd74235`; S3 and S4 are LOCAL_ONLY. Source review by ChatGPT: ACCEPT WITH FINDINGS, code unchanged. The Owner has decided three questions. **11 of 14 criteria are met,** U7A-13 with equal evidence accepted by the Owner. U7A-14 is partial: the Owner finds the layout acceptable for Draft V1, and still has to name the pages and languages. U7A-09 and U7A-11 need a person with a screen reader. No receipt.
+- **IMP-WEB-05:** Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) at `fd74235`; S3 to S5 are LOCAL_ONLY. Source review by ChatGPT: ACCEPT WITH FINDINGS, code unchanged. The Owner has decided three questions. **12 of 14 criteria are met,** U7A-13 with equal evidence accepted by the Owner. U7A-14 is complete: the Owner approved the four pages for Draft V1. U7A-09 and U7A-11 need a person with a screen reader. No receipt.
 - **Version 2:** refinement of design and language is deferred until Draft V1 and the core data functionality are complete ([[Backlog]]). No task or PR exists for it.
 - **Next:** [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
 

@@ -1278,3 +1278,7 @@ Records the publication of #56 at `fd74235` and three Owner decisions; adds a on
 ## 2026-12-24 — IMP-WEB-05 S4: the Owner's observations and the Version 2 deferral
 
 Records what the Owner saw, puts design and language refinement in the backlog as deferred Version 2 work, and completes the listening sheet. No website code changed. [[2026-12-24_IMP-WEB-05_S4_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S5: U7A-14 complete
+
+Records the Owner's written confirmation of the four pages. No website code changed. [[2026-12-24_IMP-WEB-05_S5_Report]]
