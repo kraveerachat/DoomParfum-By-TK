@@ -1,0 +1,60 @@
+DPT-PLAN-019 r3 — Delta Planning Review
+1. Reviewer and verification
+REVIEWER: ChatGPT, GPT-6.2, continuing the existing DoomParfum project conversation.
+I wrote none of the reviewed r3 text: YES.
+Earlier involvement: planning reviews of related DoomParfum contracts, the READ-1 shared cases, MC-2 dependency advice, and the original DPT-PLAN-019 r2 review.
+READ AT:
+
+* Plan r3 commit: `d7072748a7b83f41c73df2cbc29ffb6de474e587`
+* Published PR #61 head: `7afcfa050992eaffb925901c1adacd8453bebb80`
+* Independently computed SHA-256: `7f4f4d89214ddcd4664a949e1dcbf9a2defb2c1c34edc37c375671859bc00376`
+* Independently verified Git blob: `f3c891101de546b259dcd1c95ff0657490303050`
+
+The published plan and the commit-pinned reviewed plan are identical.
+Compared the changed sections with the previous findings, READ-1, READ-BUDGET-1, DPT-PLAN-018 section 6, and DPT-PLAN-017 at main:
+`508fb9faa42fa40b7f7c298f759bf12926da48a1`.
+NOT RUN: PostgreSQL trial, Python implementation, Unicode comparison corpus, performance tests, independent security assessment, browser tests, and production tests. The unpublished trial artifacts were not available for inspection.
+2. Original findings
+F19-01 — CLOSED
+The proposed E1–E4 conditions provide a conservative rule for representing both supporting brand facts through one provenance envelope.
+The revised text distinguishes identical attribution notices from permission to omit a different notice. The meaning of the combined dates is explicitly stated, and the affected U07-B wording remains subject to approval.
+The stricter source-address equality rule is acceptable as a conservative planning decision.
+F19-02 — CLOSED, planning scope only
+Revision 3 explicitly distinguishes an equivalent current state from an unchanged state.
+The revised plan defines the intended change semantics, cursor bindings, end dates, time reference, and the division of responsibility between U05 and U06.
+Controlled publication, session revalidation, cancellation, privilege acceptance, and proof of complete change tracking remain mandatory implementation and independent-review requirements.
+This closure does not establish that the proposed mechanism has already been independently proven.
+F19-03 — CLOSED
+The original P17-1 requirement has not been silently narrowed. T19-18 is explicitly NOT SATISFIED.
+The author now measures whole-text comparisons and acknowledges differences outside the original single-character observations.
+A separate Owner decision is proposed. Its wording still needs a small correction, as specified below.
+F19-04 — CLOSED
+T19-01 now separates repository observations from complete U06 acceptance.
+Malformed public requests, response equivalence, cursor behaviour, and the existing limitation of B-09 are correctly preserved.
+The deterministic fixture ordering requirement is addressed.
+3. Remaining delta review questions
+Q19-2: SATISFIED.
+Q19-3: SATISFIED as a planning specification, with all implementation and independent security requirements still open.
+Q19-5: NOT YET FULLY SATISFIED. Two small specification clarifications remain.
+Did r3 materially change Q19-1, Q19-4 or MC-2?
+NO.
+A2 narrows eligibility without widening the five mandatory storage conditions. MC-2 remains the same limited planning exception.
+P19-3: Is it put to the Owner correctly and completely?
+NO. The question in section 14 needs to explicitly include the remaining acknowledged exceptions and the limited meaning of the measured corpus.
+4. New findings, changed parts only
+F19-R3-01 — MEDIUM — Sections 11a and 14, P19-3
+The question in section 14 says equality for letters known to both systems.
+However, section 11a identifies eight differing texts even within the proposed common domain, and further differences outside it.
+State the exact proposed exception in the Owner decision itself. Distinguish tested-corpus equivalence from universal whole-text equivalence.
+Preserve an identifiable, reproducible comparison corpus and the documented expected exceptions for future acceptance tests.
+Do not change P17-1 or mark T19-18 satisfied without the explicit Owner decision.
+F19-R3-02 — LOW — Section 11, T19-06
+E4 is a mandatory condition in section 2, but T19-06 explicitly names only E1–E3.
+Extend the acceptance criterion to cover E4 as well, including the requirement that all mandatory provenance information is present and representable within the accepted limits.
+No additional implementation or new PR is required to make this planning correction.
+5. Verdict
+F19-01 through F19-04: CLOSED.
+MC-2: ACCEPT AS PLANNING, unchanged.
+RESULT: CHANGES REQUIRED — limited to the two new specification clarifications above.
+No full-plan review restart is requested.
+Accept no claim, identity, right, implementation start, publication, merge, or security approval.

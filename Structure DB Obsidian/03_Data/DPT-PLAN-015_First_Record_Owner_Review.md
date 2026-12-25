@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_packet
 status: draft-not-authorized
 owner: human-owner
-updated: 2026-12-23
+updated: 2026-12-25
 tags: [doomparfum, planning, real-data, data-review]
 source_of_truth: "../../README.md"
 ---
@@ -13,13 +13,15 @@ source_of_truth: "../../README.md"
 
 For the Human Owner. Record `afnan-9-am` with its house `afnan`: 19 claims. **Nothing here is answered or accepted, and nothing here needs an answer today.** The open Owner decisions are in [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8. It adds the field view to [[DPT-PLAN-015_First_Record_Evidence_Packet]]. Source values are not repeated.
 
+> **Correction, 2026-12-25** (review findings U01-PR14-03 and -04): the claims are **not** reviewed inside BatchA, and a claim record cannot say `OWNER_SELF`. Sections 1, 6 and 7 are corrected. How and when the claims are reviewed: [[DPT-PLAN-015_U01_Claim_Review_Guide]].
+
 ## 1. Seven separate questions
 
 One "yes" never answers another question.
 
 | Question | Decided in | By | State for all 19 claims |
 |---|---|---|---|
-| 1. Is the value copied correctly? | U01, inside BatchA | The designated claim reviewer | 17 DEFER, 2 UNKNOWN |
+| 1. Is the value copied correctly? | U01, **after** BatchA, under its own task | The designated claim reviewer. Nobody is designated | 17 DEFER, 2 UNKNOWN |
 | 2. Which real product and house is it? | U02 | Independent review, then the Owner | UNVERIFIED |
 | 3. Which edition is it? | U02 | The same | UNVERIFIED |
 | 4. When was it retrieved? | Done | – | **ESTABLISHED:** perfume 2026-12-22T15:07:39.022053Z, house 2026-12-22T14:27:45.330961Z ([[DPT-PLAN-015_Retrieval_R_CSV_Result]]) |
@@ -94,7 +96,7 @@ State on 2026-12-23. **None of the four proves another one.**
 | No. | Decision | Why it helps | Not included |
 |---|---|---|---|
 | **I1** | How may proof of identity be collected? **(a)** The Owner photographs the box and bottle, if they own this perfume. **(b)** One look at the house's own product page, recorded with address and time. | It can be prepared before BatchA, so the first record does not wait for it later | Accepting the identity; using the photo as a page image |
-| **U3**, open, needed for BatchA | Who will answer the claims? If the Owner does, each record says `OWNER_SELF`, meaning that no independent person checked it | Names the person before BatchA | Starting the review |
+| **U3**, answered 2026-12-25: **A,** nobody named yet (U3-P) | Who will answer the claims? **A:** another person, as the packet asks today. **B:** the Owner, after a written decision that changes the word "independent"; the claims then have no independent check. [[DPT-PLAN-015_U01_Claim_Review_Guide]], section 5 | Best before BatchA. Building U04 for name and brand needs a named person too | Starting the review |
 
 **I1 was answered on 2026-12-22:** official manufacturer references; photos are not required. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]]. The earlier recommendation is kept for the record: (a) if a bottle is at hand, otherwise (b). A photo of the box usually shows name, house and concentration together, and it needs no outside permission.
 
@@ -102,7 +104,8 @@ State on 2026-12-23. **None of the four proves another one.**
 
 | When | Decision |
 |---|---|
-| Inside BatchA | DATA-01, DATA-04 and SEQ-01. All PENDING |
+| Inside BatchA | **How** the claims are reviewed: DATA-01, DATA-04, SEQ-01 and the design. All PENDING. No claim is answered |
+| After BatchA, the planning PR, BatchB, the checking program and the signed empty ledger | The claim review, under its own task from the Owner. Then the Owner signs the answers |
 | After U02 | Accept product, house and edition |
 | Before U04 | Permit storage, field by field |
 | Before U07 shows it | Permit display, field by field, and the place of the credit |

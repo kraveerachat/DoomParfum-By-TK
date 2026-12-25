@@ -1517,3 +1517,25 @@ State: CLOSED. #50 is merged and the planning task is complete; the merge of #59
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
+
+## 2026-12-25, U03 acceptance stages (PR #59): MERGED, post-merge record (records only)
+
+Written in DPT-PLAN-015 on `docs/dpt-plan-015-post-merge-records`, because the branches of #59 and #60 are finished. Records only.
+
+| Item | Value |
+|---|---|
+| Publication | "Publish all four" (Human Owner), ended. Pushed together without force 2026-12-25T07:15:37Z, read back 07:16:05Z: #59 `9fe283608097a0dc74f653144dd1344a27976820` and #60 `dc8ef2e6700531f1b5384d411702abdd4afa6bc5` Ready for Review; #43 `21f73e90774f086e163f7de7d345725445820194` and #44 `97ebb2ab7caac6452b8381e7acbd3040d32bb5c5` Draft. This replaces "LOCAL_ONLY" for AS-S4, DPT-PLAN-018 S4, IMP-APP-01 S19 and W-R7 S18 |
+| Merge of #59 | Human Owner, 2026-12-25T07:22:28Z, `8dfd18760656e1fdb019cc21c116e88f7a5e8e97`; parents `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f` and `9fe283608097a0dc74f653144dd1344a27976820`. Read on GitHub 07:22:58Z |
+| Content | The tree of the merge commit, `6b9df408364f7459e80e45e473f9d6ec8f71020e`, is the one calculated from the two parents. Documents only |
+| **In force** | [[Post_PR30_U03_Amendment_Acceptance_Stages]] r2, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`, as planning: stage D, stage O, the order of W-R7 and C-PROV, the one exception in T39. [[Post_PR30_Owner_Decision_Register]] revision 11 is on `main` |
+| **Not changed** | **U03 stays BLOCKED, and so does W-R7. The known HIGH finding stays open. No line of list F is released, and no step of the order is authorized.** No condition of stage D has a confirmed PASS |
+| Receipt | [[2026-12-25_141003_DPT-PLAN-011_U03_Acceptance_Stages_Planning]], SHA-256 `2d77f670a48c9ea8a09993b19d703fab4dd819efc96c9c7029e943815a765394`; unchanged. No second receipt |
+| Reports | Report and summary of AS-S4 are ON MAIN now |
+
+**Next action:** the Owner names a technical reviewer with own runs (S1-R).
+
+## 2026-12-25, S1-R first part: a technical reviewer for E2 and E3 (records only)
+
+This replaces the next action above in part. **The Owner has a person for E2 and E3:** Technical Reviewer 1, own runs at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43). Exact words, conditions and limits: [[Post_PR30_Owner_Decision_Register]], section 22 (revision 12). The branch of #43 gets no commit, so the version under review stays as it is. U03 and W-R7 stay BLOCKED; E2 and E3 stay OPEN.
+
+**Next action:** the Owner sends the prepared message and confirms the start. After the answer: record it on #43, then decide the rest of S1-R.

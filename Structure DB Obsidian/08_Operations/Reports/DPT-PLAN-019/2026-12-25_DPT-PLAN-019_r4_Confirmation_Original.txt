@@ -1,0 +1,41 @@
+DPT-PLAN-019 r4 — Final Delta Planning Confirmation
+Reviewer and verification
+REVIEWER: ChatGPT, GPT-6.2, continuing the existing DoomParfum project conversation.
+I wrote none of the reviewed r4 text: YES.
+Earlier involvement: planning advice concerning the read contract, MC-2, and the r2 and r3 planning reviews.
+READ AT:
+
+* Revision 4 plan commit: `6f4b4d79955f4806dbd6b0cfdf4068481ece6d58`
+* Published PR #61 head: `794a925888c4c6321d5390fc9c458583d21ce3a1`
+* Confirmation request and Owner Decision Packet at the published head.
+* Previous revision r3: `d7072748a7b83f41c73df2cbc29ffb6de474e587`
+
+Independently computed SHA-256:
+`ff2d5c6366f5ba5569f014e46fbe6412aac425f1b3013f8f8590ce8debc91bcd`
+Independently computed Git blob:
+`7b5082e4c86a3e8910ae749b8159d0f232b17944`
+Both match the expected values. The published plan is identical to the commit-pinned review candidate.
+NOT RUN: PostgreSQL trials, Unicode corpus generation and comparison, Docker, implementation tests, independent security assessments, and production tests. The reported author trial results remain author evidence.
+Findings
+F19-R3-01 — CLOSED
+P19-3 now explicitly identifies both permitted exception categories:
+
+* Characters introduced after Unicode 15.0.
+* The specified Greek sigma context involving U+0295 or U+02E4.
+
+The comparison corpus is defined with a deterministic generator, ordered encoding, individual hashes, expected counts and eight exact exception texts.
+The reported totals are internally consistent: 1,702,055 texts in L1–L5, and 708 differences among 74,325 texts in N1–N4.
+The plan properly distinguishes finite test evidence from universal Unicode equivalence.
+P17-1 remains unchanged unless the Owner explicitly accepts P19-3. T19-18 remains NOT SATISFIED pending the applicable decision and actual implementation evidence.
+F19-R3-02 — CLOSED
+T19-06 now explicitly covers E1–E4 and distinguishes brand-only unavailability from the case where A2 also requires hiding the perfume.
+The definition of a present value excludes space-only content. Missing, blank, excessive and malformed required provenance entries are included in the applicable acceptance criteria.
+The new author-side trial is useful preparation, not independent acceptance.
+Remaining review questions
+Q19-5: SATISFIED as a test specification, not an executed acceptance result.
+P19-3 correctly and completely presented to the Owner: YES.
+Did r4 materially change Q19-1 to Q19-4 or MC-2? NO.
+NEW FINDINGS: NONE.
+RESULT: ACCEPT AS PLANNING.
+MC-2: ACCEPT AS PLANNING, unchanged.
+All six findings from the r2 and r3 review sequence are closed at planning level.

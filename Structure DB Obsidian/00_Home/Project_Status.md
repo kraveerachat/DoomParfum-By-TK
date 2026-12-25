@@ -12,6 +12,82 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Planning review of the U01 contract r14 complete
+
+Supersedes the state of U01 and #62, and "LOCAL_ONLY", in the entry below.
+
+- **ChatGPT confirmed the corrections:** all five planning findings are resolved, no r15 ([[2026-12-25_U01_r14_Delta_Confirmation]]). Planning only; no security approval and no gate.
+- **[#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)** has no open condition before the Owner's merge. MC-2 comes into force with it.
+- **Next for U01:** the independent security review (U1), which the Owner can commission now.
+- **No core unit is free to build.** Next is U04-NB; conditions and Owner actions: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The commit of this session is LOCAL_ONLY. Details: [[2026-12-25_DPT-PLAN-015_S42_Report]].
+
+## 2026-12-25 — Read contract for name and brand merged; remaining work in one list
+
+Supersedes the state of DPT-PLAN-019 and #61, and "LOCAL_ONLY", in the entry below.
+
+- **DPT-PLAN-019 r4 is on `main`:** the Owner merged [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at 15:43:09 UTC, `d2adca8`. The read contract and the two exceptions for the search are in force as planning.
+- **MC-2 is not in force yet.** It needs [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), which stays Draft until the short U01 check is answered.
+- **No core unit is free to build.** Next is U04-NB. What it waits for, and what the Owner can do in which order: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+- **New:** [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]. The reviewer of the write role can do both.
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The commits of this session are LOCAL_ONLY. Details: [[2026-12-25_DPT-PLAN-015_S41_Report]].
+
+## 2026-12-25 — Read contract accepted as planning; the Owner answered P19-1, P19-2 and P19-3 with yes
+
+Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019 r4,** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): accepted as planning by ChatGPT, no open finding. **The Owner accepted the plan, MC-2 and the two exceptions for the search.** The receipt is written. In force with the Owner's merge.
+- **MC-2** needs one thing more: register revision 13 on `main`, which is part of [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62).
+- **#62** still waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** The next one is U04-NB; it waits for U03 stage D, the U01 contract with DATA-01 and DATA-04, the review of the write role and an exact task. 43 DEFER, 3 UNKNOWN, 0 ACCEPT. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S40_Report]]; decisions: [[Post_PR30_Owner_Decision_Register]], section 23.
+
+## 2026-12-25 — Read contract: four findings closed, two small ones answered
+
+Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019,** Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): ChatGPT closed F19-01 to F19-04 on r3 and asked for two small corrections. **r4 answers them, not confirmed yet.**
+- **Three Owner decisions are prepared on one page** (P19-1, P19-2, P19-3), to be answered after the confirmation.
+- **#62** still waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S39_Report]].
+
+## 2026-12-25 — Read contract reviewed: four corrections made, not confirmed yet
+
+Supersedes "Not reviewed" and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019,** Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): ChatGPT reviewed r2, CHANGES REQUIRED. r3 answers the four findings. It waits for its publication and a short second review.
+- **MC-2 is accepted as planning by the reviewer.** It is in force only after the Owner's answer (P19-2) and the merge.
+- **New question to the Owner: P19-3,** letters in the search.
+- **The records of S35 to S37** are Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62). That PR waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S38_Report]].
+
+## 2026-12-25 — Core catalogue as one topic; the plan for reading name and brand is written
+
+Adds to the entries below, which stay valid.
+
+- **DPT-PLAN-019 r2** says which perfumes the service may read, and with which rights (U05, name and brand only). **Not reviewed.** Its branch and this one are LOCAL_ONLY.
+- **A gap in the way was found.** U05 has to wait for the whole of U04, notes included, and the notes have no contract. A limited exception, MC-2, is proposed to the Owner (P19-2). It is not in force.
+- **No core building task was free, and none was started.** U03 waits for a technical reviewer, U01 for the short check of its corrections. 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4, 7 and 8; [[2026-12-25_DPT-PLAN-015_S37_Report]].
+
+## 2026-12-25 — U01 r14: planning review done, READY WITH FINDINGS
+
+Adds to the entry below, which stays valid.
+
+- **ChatGPT reviewed the data rules of U01 r14:** 3 MEDIUM, 2 LOW, no HIGH in its scope. The answers are in [[DPT-PLAN-015_U01_Claim_Review_Guide]]; the contract is unchanged. The reviewer has not confirmed them. [[2026-12-25_U01_r14_Planning_Review]]
+- **Next for U01:** the reviewer's short check, then the security review (U1). The Owner decided on 2026-12-25 that **another person** answers the 46 claims (U3); nobody is named yet. G-IND NOT SATISFIED, BatchA not authorized.
+
+## 2026-12-25 — #59 and #60 merged; two steps for U03 and the storage plan in force
+
+Supersedes "In force with the merge of #59, then #60" in the entry below.
+
+- **`main` is `508fb9f`.** The Owner merged #59, then #60. In force as planning: U03 in two steps, the storage plan for name and brand, and its limited exception MC-1.
+- **U03 and W-R7 are BLOCKED.** The known HIGH finding is open. The Owner has a technical reviewer for the two checks E2 and E3; nobody is named for the rest (S1-R).
+- **No approved core building task is free.** IMP-DB-02 (proposed ID) waits for U03 stage D, the U01 contract with DATA-01 and DATA-04, a security review and an exact task. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
 ## 2026-12-25 — #50 merged, U02-NB in force; two plans accepted and waiting for the Owner's merge
 
 Supersedes "In force on `main` with the merge of #50" and "Second look asked" in the entry below.
