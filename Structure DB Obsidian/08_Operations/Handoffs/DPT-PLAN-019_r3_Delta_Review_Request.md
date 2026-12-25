@@ -37,10 +37,11 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the plan 
 | **F19-04** | Database part apart from U06 | T19-01 covers only the database part. A second table lists what belongs to U06: B-10, the malformed ID and equal bytes of B-11, notes in B-09 | 11 |
 | | Keep the order | The rows get the IDs of the file, so that order and pages can be compared exactly | 11 |
 
-**Two more changes, found by the author:**
+**Three more changes by the author:**
 
 1. r2 said that nobody can change the values behind a version. That was wrong for the publisher. r3 notices such a change (section 16).
 2. The new version part reads the log, only to count its rows. So the login gets one more table with two columns, and three more columns elsewhere (section 5). **That belongs to the later security review.**
+3. A2 in section 2 is stricter, for the perfume name too: if its permission holds a further condition, the perfume is hidden, because READ-1 has no place to show one. It only makes the rule narrower, but it touches Q19-1, which you had marked as satisfied.
 
 **Trial by the author, no acceptance evidence:** 139 of 139 invented cases gave the expected result. The changes that were undone were noticed by r3 and not by r2. Section 12.
 
