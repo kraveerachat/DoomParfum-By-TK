@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-018-storage-contract`, from `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` |
-| PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `dfba258`; r2 LOCAL_ONLY |
-| State | **DRAFT, r2 complete, not reviewed.** r1: CHANGES REQUIRED |
+| PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `7309f9a` (r2); r3 LOCAL_ONLY |
+| State | **DRAFT, r3 complete, not reviewed.** r2: CHANGES REQUIRED, only for E-R2-01 |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-018`.
@@ -28,7 +28,7 @@ ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-018`.
 
 One plan for writing a checked perfume name and brand into the database, with its input, refusals, undo and write role. **In scope:** contract, tests to be written, a proposed change of the dependency map (MC-1). **Out of scope:** code, a migration, a login, real data, notes and materials, a permission.
 
-**Dependencies:** for the merge, the accepted policy for names and brands (DPT-PLAN-015, r4). For building, section 8 of the plan.
+**Dependencies:** for the merge, the policy for names and brands on `main` (DPT-PLAN-015, r4, accepted by the Owner on 2026-12-25; #50 is not merged yet). For building, section 8 of the plan.
 
 **Accepted when:** a planning reviewer who is not the author has given a verdict on the final revision, section 7 has a security review (before building is accepted at the latest), the Owner has answered P18-1 and P18-2, the one receipt is written, and the Owner merges.
 
@@ -75,3 +75,26 @@ State: CLOSED. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `dfba
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Summary.md` | `0a02034f2241994790b476e3a0494388a7b27574d23f910cc379c5b798608fd3` |
 
 The review by ChatGPT is recorded on the same branch: `2026-12-25_Consolidated_Planning_Review.md`, commit `22378e34ae00dd19f54c8679104e78a8177349f9`. The overview logs are updated on the branch of the record task only.
+
+### Session S3: plan r3
+
+State: CLOSED. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `7309f9a7fee02ac9c5632046a31af68e8df6d2c9`.
+
+- **Publication event:** [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) moved from `dfba258` to `7309f9a` by one Owner authorization, now ended. Published 2026-12-25T03:17Z, read back 03:18:16Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S2.
+- **Independent reviewer decision:** ChatGPT on r2 (`d22a561b2d3618e627066181b715105b54b10db5`): **CHANGES REQUIRED, only for E-R2-01** (HIGH). E-02, E-03 and E-04 closed; Q18-2a, Q18-2b, Q18-5 satisfied; MC-1 ACCEPT AS PLANNING, with a decision of the Owner of its own. Planning only, nothing run.
+- **Human Owner decision, in DPT-PLAN-015:** U02-NB, policy r4, accepted on 2026-12-25; in force with the merge of #50.
+- **Work:** [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]] r3 at `e9c1f721bc3b83c8aebe5cd16364c476a601d91c`, SHA-256 `f62e201f30f139721a2a7fa20b78c54287d26ca3890ef65b1e492ec98d908495`: a signed evidence sheet ties each identity decision to its record, dataset revision, source file and claim reviews. What changed: its section 14. The request for one confirmation: [[DPT-PLAN-018_r3_Delta_Request]], `d3b113463caa541e3b5e1e3c53a52c9906fe6a89`.
+- **Decisions:** none by the Owner on this plan. Routine agent decision: a companion record instead of a new version of the accepted U02 form.
+- **Checks:** new trial with invented rows, 141 of 141 expected results, once with migrations 001 to 008 and once with `009` of #43; each of the nine new rules switched off alone, and its own cases failed each time. PostgreSQL 16.15 without network, removed afterwards. **Author's trial, no acceptance evidence.** In the first run one case was refused with another reason than planned; the order of two checks was corrected and everything repeated. Validator tests 27 of 27; documentation validator 2/1 messages, all old, not a clean result; `git diff --check` clean.
+- **Not run:** T18-01 to T18-21 as acceptance tests; the existing database test suite (no code changed); review of r3; security review.
+- **Limits:** the sketch is not reviewed and lies only on the author's computer; hashes in section 11 of the plan.
+- **Next action:** publication, if the Owner allows it; then the confirmation; then P18-1 and P18-2; the one receipt; merge after #50.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` (Draft [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `19e67e9d0ea1666489130976f86e0066d074d057`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Report.md` | `628849a3b9b6c42e09fbfbc2f7f37bb5966cfa29e0ee5241d1f3ee8771a95d0f` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Summary.md` | `08e231dcc32ee49f1082dcc5e95d3b34fe1b89b6577b71aef6db15dc8e13181c` |
+
+The review by ChatGPT is recorded on the same branch: `2026-12-25_U03_U04_Second_Planning_Review.md`, commit `857661bd531356dce59d559dcc3cfa47d1c92d80`. The dated log row is on the branch of the record task only.
