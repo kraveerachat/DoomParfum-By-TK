@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6. It proposes one change of the dependency map (MC-2), which the Owner accepts or refuses separately |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-019-read-contract`, from `main` `508fb9faa42fa40b7f7c298f759bf12926da48a1` |
-| PR | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), Draft since 2026-12-25. On GitHub: `19ab7e9dd4d76ee1324ab5f4b7278a4253449be8` (r2). The commits of session S2 are LOCAL_ONLY |
-| State | r2 reviewed: **CHANGES REQUIRED.** r3 answers the four findings, **not confirmed yet** |
+| PR | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), Draft since 2026-12-25. On GitHub: `7afcfa050992eaffb925901c1adacd8453bebb80` (r3). The commits of session S3 are LOCAL_ONLY |
+| State | r3 reviewed: F19-01 to F19-04 closed, **CHANGES REQUIRED** for two small points. r4 answers them, **not confirmed yet** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-019` or `IMP-DB-03`.
@@ -70,9 +70,31 @@ State: CLOSED. 2026-12-25. Class A, same task, branch and PR. Starting SHA `19ab
 - **Limits:** T19-18 is **not satisfied.** The sketch is not reviewed and lies only on the author's computer; hashes in section 12 of the plan.
 - **Next action:** publication of the new commits to #61, if the Owner allows it; then the short review of r3.
 
-**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, session S38, branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), commit `d08d7b230fe34be9e1f51bdd4dd860d2eb5e143a`. Availability: **LOCAL_ONLY.** The overview logs are updated on that branch only.
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, session S38, branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), commit `d08d7b230fe34be9e1f51bdd4dd860d2eb5e143a`. Availability: **ON BRANCH,** Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), since 2026-12-25. The overview logs are updated on that branch only.
 
 | Path from the repository root | SHA-256 |
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S38_Report.md` | `88c1ed386c771da0699d34d3a51d39b725872e2d1f174097de9f2780e9a88fbb` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S38_Summary.md` | `5fc4a884e1d605b202b0a3fae6a21dfbd86dcfabc6f18a8677c5892bb6d4ffad` |
+
+### Session S3: plan r4, two last points
+
+State: CLOSED. 2026-12-25. Class A, same task, branch and PR. Starting SHA `7afcfa050992eaffb925901c1adacd8453bebb80`.
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at the starting SHA, with its description. Read back on 2026-12-25 at 14:39 UTC. The permission has ended.
+- **Independent reviewer decision:** ChatGPT on r3 (`d7072748a7b83f41c73df2cbc29ffb6de474e587`): **F19-01 to F19-04 CLOSED,** Q19-2 satisfied, Q19-3 satisfied as a planning specification, MC-2 stays ACCEPT AS PLANNING; **CHANGES REQUIRED,** limited to F19-R3-01 (MEDIUM) and F19-R3-02 (LOW). Planning only, nothing run, no security approval. [[2026-12-25_DPT-PLAN-019_r3_Delta_Review]].
+- **Owner decisions:** none. P19-1, P19-2 and P19-3 are prepared on one page, [[DPT-PLAN-019_Owner_Decision_Packet]], to be answered after the confirmation of r4.
+- **Work:** [[DPT-PLAN-019_Read_Contract_Name_and_Brand]] **r4** at `6f4b4d79955f4806dbd6b0cfdf4068481ece6d58`, SHA-256 `ff2d5c6366f5ba5569f014e46fbe6412aac425f1b3013f8f8590ce8debc91bcd`; review record, request [[DPT-PLAN-019_r4_Confirmation_Request]] and decision page at `3b97ccc638187ea8ad54ac1c8bfa86d705af23ce`. Only sections 2, 11, 11a, 12, 14 and 16 of the plan changed.
+- **Routine decisions of the agent,** with reasons in the plan: the exception about letters is named by its cause (11a, 14); the comparison set stands in the plan as a listing with SHA-256 (11a); "present" is defined with the rule the database already has (2).
+- **Found by the author:** r3 said that all 8 differing texts have the one letter U+0295; four have U+02E4. E4 had not been tried on its own; the sketch takes a credit of only spaces as present.
+- **Checks:** E4: 42 of 42 expected results with invented rows, in new PostgreSQL 16.15 without network, removed afterwards. Letters: 1,702,055 texts, 8 differ, all expected; the set was built again from the listing in the plan with the same SHA-256. **Author's trial, no acceptance evidence.** Tests of the documentation validator 27 of 27; documentation validator 1 message (`--task IMP-P1-02`), the same as before, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** T19-01 to T19-19 as acceptance tests; the 139 cases of r3 (the sketch is unchanged); the existing database tests and U03's tests (no code changed); review of r4; security review.
+- **Limits:** T19-18 is **not satisfied.** The sketch is not reviewed and lies only on the author's computer; hashes in section 12 of the plan.
+- **Next action:** publication of the new commits to #61, if the Owner allows it; then the confirmation of r4; then P19-1 to P19-3, the receipt and the merge by the Owner.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, session S39, branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), commit `4ae632cd2f24122423fa11f93466fb379d5ee4fa`. Availability: **LOCAL_ONLY.** The overview logs are updated on that branch only.
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S39_Report.md` | `dec026dd2215886bc11a6c358f39b628111290a4476d53e12a70874c2098e99c` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S39_Summary.md` | `d10bc3bece54b2184cfae48d93f27bcbf9850da05d6b39ae0074f5ab05c892c3` |
