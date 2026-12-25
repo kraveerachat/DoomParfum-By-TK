@@ -1,0 +1,72 @@
+DPT-PLAN-019 r2 — Independent Planning Review and Core Catalogue Continuation
+1. Reviewer and evidence
+REVIEWER: ChatGPT, GPT-6.2.
+Existing DoomParfum project conversation. Earlier involvement includes planning advice concerning U01, U03, READ-1 shared test cases, storage planning, and the dependency issue addressed by MC-2.
+I wrote none of the reviewed DPT-PLAN-019 r2 text: YES.
+Planning review only, Part A.
+Reviewed plan:
+
+* DPT-PLAN-019_Read_Contract_Name_and_Brand.md
+* Revision: r2
+* Commit: `bed1e3d9f1858a001ac48613c78546f202de0230`
+* Independently computed SHA-256: `9597c88399cad08aa074d62d8284f0aba18e8174481f9129b8ba6cdb6402670c`
+* Verified Git blob: `443f06cbef5f7c879438a6b21d717ba973e27649`
+
+Reviewed handoff at PR #61 head:
+`19ab7e9dd4d76ee1324ab5f4b7278a4253449be8`
+Compared against main:
+`508fb9faa42fa40b7f7c298f759bf12926da48a1`
+Reference documents:
+
+* DPT-PLAN-018 Storage Contract r3, sections 6 and 8.
+* Post_PR30_First_Readonly_Web_Slice_ADR, READ-1 and READ-BUDGET-1.
+* Post_PR30_U03_Application_Principal_Contract_r7, relevant responsibility and timing requirements.
+* Post_PR30_Dependency_and_Gate_Map.
+* DPT-PLAN-017 shared READ-1 test-case plan.
+
+NOT RUN: PostgreSQL trial, Python implementation, Docker, browser tests, independent security assessment, and production tests. The author's unpublished trial files were not inspected.
+2. Answers
+Q19-1 — SATISFIED
+The five mandatory visibility conditions from DPT-PLAN-018 section 6 are preserved. A1–A4 narrow the eligible projection rather than widening it.
+The distinction between unavailable and unknown is appropriate for the proposed name-and-brand-only scope.
+Q19-2 — NOT SATISFIED
+The decision to hide the entire perfume when a mandatory DPT-PLAN-018 condition fails is correct.
+However, the combined brand provenance policy needs clarification. Equality of selected attribution metadata is not by itself proof that all required notices of both supporting facts can be represented by one provenance envelope.
+The stricter unavailable-brand policy is reasonable, but must preserve each applicable notice and source-use condition.
+Q19-3 — NOT SATISFIED
+The architectural separation between a catalogue page mark and an answer-specific final check is appropriate.
+The remaining issue is specification completeness: the plan must define all changes relevant to cursor invalidation and answer revalidation, including whether a currently equivalent state is sufficient under READ-BUDGET-1, and how applicable deadlines are represented.
+A successful author trial does not establish end-to-end publication acceptance.
+Q19-4 — SATISFIED
+MC-2 is an appropriate limited planning exception for name and brand.
+It addresses a real dependency gap created by splitting U04-NB from U04-MN. It does not inherently remove the independent reviews, data permissions, implementation authorizations, operational requirements or full-unit dependencies of subsequent features.
+Preserve those conditions explicitly.
+Q19-5 — NOT SATISFIED
+Most acceptance criteria are meaningful, but T19-18 currently asks for full comparison equivalence while simultaneously reporting known differences.
+T19-01 also needs a clearer division between repository-level evidence and full U06 transport/behaviour acceptance.
+3. Findings
+F19-01 — MEDIUM — Section 2: Brand provenance
+Define when all required notices of the brand-name fact and perfume-to-brand fact can be faithfully represented in one READ-1 provenance envelope.
+Clarify:
+
+* The distinction between matching metadata and permission to omit a separate required source attribution.
+* The meaning of the combined review and rights-check dates.
+* When the brand must remain unavailable because one envelope cannot faithfully represent all required notices.
+
+Do not silently discard a required notice or imply that composite dates are exact source-record timestamps.
+F19-02 — MEDIUM — Sections 4, 11 and 13: Change and deadline semantics
+Define the precise meaning of a changed selection or permission for page-handle invalidation, in accordance with READ-BUDGET-1.
+Clarify relevant versions, applicable selection/rights deadlines, and the division of responsibility between the repository result and U06's final publication decision.
+Keep controlled publication, session revalidation and cancellation acceptance open until they are independently demonstrated.
+F19-03 — MEDIUM — T19-18: Unicode comparison
+An acceptance criterion requiring equivalence for every character cannot be marked satisfied while known differences remain.
+Define a reproducible comparison domain and compatibility policy, or retain the exact requirement and mark the criterion not satisfied until equivalence is established.
+Do not silently narrow the Owner's P17-1 decision.
+F19-04 — LOW — T19-01: Shared behaviour test scope
+Separate the database/repository observations from complete READ-1 service behaviour.
+In particular, B-11 includes malformed public request handling and response-byte equivalence, which belong to U06 rather than a UUID-typed repository function.
+Preserve the existing limitation of B-09 regarding note-search proof, and preserve the catalogue's deterministic expected ordering when constructing equivalent fixtures.
+4. Verdict
+MC-2: ACCEPT AS PLANNING.
+DPT-PLAN-019 r2: CHANGES REQUIRED.
+This verdict accepts neither P19-1 nor P19-2 on behalf of the Owner. It grants no implementation, data acquisition, claim acceptance, identity acceptance, rights, merge, publication, or security approval.
