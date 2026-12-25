@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-26 — Plan for the read service: seven findings, revision 3 written
+
+Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.
+
+- **[#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) is a Draft PR** at `9137118` (Owner: "Publish draft PR", 2026-12-25 at 17:35 UTC). No merge.
+- **ChatGPT reviewed DPT-PLAN-020 r2: `CHANGES REQUIRED`,** one HIGH, five MEDIUM, one LOW ([[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]). All seven hold. **r3 answers them; the reviewer has not confirmed it.** The HIGH one was real: an answer could be confirmed after its permission had been withdrawn.
+- **New open point:** lists of perfumes need a change of a merged contract, because READ-1 forbids the source address there and DPT-PLAN-019 may need it. Named, not made.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S44_Report]].
+
 ## 2026-12-26 — MC-2 in force; plan for the read service (U06) proposed
 
 Supersedes the state of #62 and MC-2, and "LOCAL_ONLY", in the entry below.

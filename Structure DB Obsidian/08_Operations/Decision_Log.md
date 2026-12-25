@@ -988,3 +988,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Routine decisions of the agent:** a plan for U06 before U05 is built, because merged texts leave decisions to it ([[DPT-PLAN-020_Read_Service_Name_and_Brand]], section 2); #44 is not touched, because it has no conflict with `main`; one branch for the plan and these records, no PR for records alone.
 - **Proposed, not decided:** P20-1 (accept the read service contract), P20-2 (the encrypted hop belongs to the building task of U06-NB).
 - **Not decided:** publication of these commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — DPT-PLAN-020 r2 reviewed; r3 written (DPT-PLAN-015 S44)
+
+- **Publication authorization (Human Owner), ended:** "Publish draft PR": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) created as Draft at `9137118276ff22d6493414cb8923c68104ee85d1`, 2026-12-25 17:35Z.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** `CHANGES REQUIRED` for DPT-PLAN-020 r2; F20-01 HIGH, F20-02 to F20-06 MEDIUM, F20-07 LOW; Q20-2 and Q20-5 satisfied. Nothing run; no security approval. [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]
+- **Routine decisions of the agent, proposals until the plan is accepted:** one number for rights and selection for each login, a shared lock and a second look at the confirmation; 401 only if the session has ended; a list shows a perfume without its source address only if that is recorded as allowed.
+- **Named, not decided:** the amendment for the source address in lists, way A (READ-1) or way B (DPT-PLAN-018 and -019).
+- **Not decided:** P20-1, P20-2, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

@@ -1462,3 +1462,7 @@ New record of ChatGPT's confirmation. The pages follow; the timeline names the a
 ## 2026-12-26 — DPT-PLAN-020 r2 and DPT-PLAN-015 S43
 
 New: plan for the read service of name and brand, its task note and review request; one page with the readiness and first steps of U01 to U07-B. The pages follow the merge of #62 (MC-2 in force). Corrected: "nothing more before U05" for the plan of U06. No code, contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S43_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 r3 and DPT-PLAN-015 S44
+
+New: revision 3 of the plan for the read service, the unchanged review of revision 2 with its record, and the request for the confirmation. Corrected in the task proposals: the website's reader and adapter do need changes. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S44_Report]]
