@@ -191,8 +191,8 @@ Supersedes the PR statements of the entries below.
 
 Replaces the IMP-WEB-05 statement of the next entry.
 
-- **IMP-WEB-05:** Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) at `fd74235`; S3 to S6 are LOCAL_ONLY. Source review by ChatGPT: ACCEPT WITH FINDINGS, code unchanged. The Owner has decided three questions. **12 of 14 criteria are met,** U7A-13 with equal evidence accepted by the Owner. U7A-14 is complete: the Owner approved the four pages for Draft V1. U7A-09 and U7A-11 need a person with a screen reader; the Thai voice is installed since 2026-12-25, nobody has written down a result yet. No receipt.
-- **Other frontend work (2026-12-25):** none may be built now. Next is U07-B, blocked by U03, U06, H-1, H-2, UP-G1 and the permission to show ([[2026-12-25_IMP-WEB-05_S6_Report]]).
+- **IMP-WEB-05:** Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) at `fd74235`; S3 to S7 are LOCAL_ONLY. `main` `508fb9f` is taken in locally, the website code is unchanged, all three builds pass. Source review by ChatGPT: ACCEPT WITH FINDINGS, code unchanged. The Owner has decided three questions. **12 of 14 criteria are met,** U7A-13 with equal evidence accepted by the Owner. U7A-14 is complete: the Owner approved the four pages for Draft V1. U7A-09 and U7A-11 need a person with a screen reader; the Thai voice is installed since 2026-12-25, nobody has written down a result yet. No receipt.
+- **Other frontend work (2026-12-25, after #50, #59 and #60):** none may be built now. Next is U07-B, blocked by U03, U06, H-1, H-2, UP-G1 and the permission to show ([[2026-12-25_IMP-WEB-05_S7_Report]]).
 - **Version 2:** refinement of design and language is deferred until Draft V1 and the core data functionality are complete ([[Backlog]]). No task or PR exists for it.
 - **Next:** [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
 

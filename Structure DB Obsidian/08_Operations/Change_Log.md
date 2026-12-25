@@ -1287,6 +1287,10 @@ Records the Owner's written confirmation of the four pages. No website code chan
 
 Records the support work of the Claude Desktop session (Thai voice, machine check) and adds window names and simple keys to the listening sheet. No website code changed. [[2026-12-25_IMP-WEB-05_S6_Report]]
 
+## 2026-12-25 — IMP-WEB-05 S7: new `main` taken in
+
+Takes in `main` `508fb9f` and keeps both sides of six shared documents. All three website builds pass with the new READ-1 test cases. Lists what the website expects from the read service. No website code changed. [[2026-12-25_IMP-WEB-05_S7_Report]]
+
 ## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
 
 New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]

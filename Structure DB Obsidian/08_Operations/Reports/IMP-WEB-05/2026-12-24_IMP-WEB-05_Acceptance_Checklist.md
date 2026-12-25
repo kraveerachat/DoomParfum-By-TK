@@ -69,7 +69,7 @@ This was phone size, not a real phone. A real phone stays NOT RUN.
 - [ ] The listening sheet says who listened, with what and in which language, and has a result for each line
 - [ ] U7A-13: the Owner's decision answers F-01, and the record says that the demo itself was not stopped
 - [ ] The Owner's written answer for U7A-14 (given, Part A)
-- [ ] `web/` still has the tree `dc41e49dced67d5789fb29ef44789946cad311ad`, or the change was reviewed
+- [ ] The reviewed website code is unchanged. `web/` had the tree `dc41e49dced67d5789fb29ef44789946cad311ad` at the review. Since the merge of `main` on 2026-12-25 it is `13399ad81ae9ee1e080f52e5d25e9b3a7adb1020`, only because of the 74 test files of IMP-READ-01 (#58). Two commands to check this: [[2026-12-25_IMP-WEB-05_S7_Report]], section 2
 - [ ] Result for the exact final commit, with what was not run
 
 ## Result

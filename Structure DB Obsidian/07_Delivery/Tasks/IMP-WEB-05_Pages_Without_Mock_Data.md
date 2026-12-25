@@ -14,8 +14,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** ACCEPTANCE PENDING, 2026-12-25, after session S6. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
-- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `fd7423578aa7b5c5f0f52ac1befb25940e84f667`. S3 to S6 are LOCAL_ONLY.
+- **State:** ACCEPTANCE PENDING, 2026-12-25, after session S7. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
+- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `fd7423578aa7b5c5f0f52ac1befb25940e84f667`. S3 to S7 are LOCAL_ONLY. `main` `508fb9faa42fa40b7f7c298f759bf12926da48a1` is taken in locally; on GitHub the PR is in conflict until the next publication.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
 - Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `fd74235`; later commits are local.
@@ -48,7 +48,8 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | S3 | Second publication, Owner decisions, sheets for the checks by people | CLOSED | PARTIAL | `fd7423578aa7b5c5f0f52ac1befb25940e84f667` (published) | [[2026-12-24_IMP-WEB-05_S3_Report]] |
 | S4 | The Owner's observations, Version 2 deferral, listening test prepared | CLOSED | PARTIAL | the commit with the S4 report | [[2026-12-24_IMP-WEB-05_S4_Report]] |
 | S5 | U7A-14 closed by the Owner's written confirmation | CLOSED | PARTIAL | `509a8e19a14a36d5517e68ca3e89649ee7e06f39` | [[2026-12-24_IMP-WEB-05_S5_Report]] |
-| S6 | Support work for the listening test taken in; other frontend work checked | CLOSED | PARTIAL | the commit with the S6 report | [[2026-12-25_IMP-WEB-05_S6_Report]] |
+| S6 | Support work for the listening test taken in; other frontend work checked | CLOSED | PARTIAL | `24c88c73325c435abdfc43d0d75651e0b7ff645a` | [[2026-12-25_IMP-WEB-05_S6_Report]] |
+| S7 | New `main` taken in, three builds tested, other frontend work checked again | CLOSED | PARTIAL | `d389b19b34dbb3ea428d47b5addb50b9af590643` (merge) | [[2026-12-25_IMP-WEB-05_S7_Report]] |
 
 ### Session S1: the whole approved sequence
 
@@ -97,6 +98,15 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 - **Other frontend work:** none may be built now; the next task is U07-B, BLOCKED. Reasons in the report.
 - **Changed:** records only; `web/` is the reviewed tree. **Not run:** S-1 to S-8, the test suites (same code).
 
+### Session S7: new `main` taken in, three builds tested
+
+- **Work:** `main` `508fb9f` merged as `d389b19b34dbb3ea428d47b5addb50b9af590643`; six shared documents keep both sides. What the website expects from the read service is written down for the core workstream (report, section 6).
+- **Code:** `web/src`, `web/public`, `web/scripts` and `web/e2e` are the reviewed ones. New below `web/` are only the 74 test files of IMP-READ-01.
+- **Tests:** 233 of 233 unit tests, type check, lint and build in each of the three builds; search in the images passed in both directions. Browser tests not run again: the finished website is the same except for keys that each build makes new.
+- **Documentation validator:** **not clean,** 57 (`IMP-P1-01`) and 56 (`IMP-P1-02`) messages on the merge and with these records, the same numbers as in S6; none from a line of this branch.
+- **Other frontend work:** none may be built now, also with the new contracts. Next is U07-B, BLOCKED.
+- **Not run:** S-1 to S-8, browser tests, any security review.
+
 ## Handoff / Next Action
 
 1. A person with a screen reader fills in [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]].
@@ -132,3 +142,6 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | [[2026-12-25_IMP-WEB-05_S6_Summary]] | Summary, S6 | `1f9a343a4dbee9c5e0b1345f8df9e476e6fbf0389871ca36f15475b91a6936d9` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] | Open sheet with the voice, the keys and the window names, replaces the version of S4, S6 | `95a1c2a57ea002dc55ab745c404bd0c82fcac4a2a408133e9379bf2320317238` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist, state of 2026-12-25, replaces the version of S5, S6 | `bf28d6b2c3eed8429f5a0bff33546fb1c012e7492edc63c8ceff2dd3ca1d471e` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-WEB-05_S7_Report]] | Report, S7 | `f351848d20f71fbbdc83b6bdac087f52824ee31fa0f407d8297fb5497d52cf69` | PUBLIC_SAFE |
+| [[2026-12-25_IMP-WEB-05_S7_Summary]] | Summary, S7 | `6056f141c6202371f6e879caa12c7f0c035ae59748dde38bc6ca87d649731e35` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist, check of the website code after the merge of `main`, replaces the version of S6, S7 | `251582e6fb45018eebbc7eb5ff2dd7ed75d6aa77e33b308dd3326c17cbc528a0` | PUBLIC_SAFE |
