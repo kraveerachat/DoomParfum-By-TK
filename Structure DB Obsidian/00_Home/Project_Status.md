@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-26 — MC-2 in force; plan for the read service (U06) proposed
+
+Supersedes the state of #62 and MC-2, and "LOCAL_ONLY", in the entry below.
+
+- **The Owner merged [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)** on 2026-12-25 at 16:51:16 UTC, `6816fd1`. MC-2 is in force as planning: U05, U06 and U07 may follow for name and brand alone.
+- **New: [[DPT-PLAN-020_Read_Service_Name_and_Brand]] r1,** proposed, not reviewed. It proposes answers to the two points of READ-1 that were left to U06, and shows in an author's trial a way of handing over an answer that does not leave after the session has ended. It also found that no merged plan names who builds the encrypted hop between website and service.
+- **No core unit is free to build.** What each one waits for, and its first steps: [[2026-12-26_Core_Catalogue_Readiness_Handoff]].
+- **Waiting for people:** Technical Reviewer 1 (E2, E3); the security review of U01 (U1); a technical reviewer for the rest (S1-R).
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S43_Report]].
+
 ## 2026-12-25 — Planning review of the U01 contract r14 complete
 
 Supersedes the state of U01 and #62, and "LOCAL_ONLY", in the entry below.

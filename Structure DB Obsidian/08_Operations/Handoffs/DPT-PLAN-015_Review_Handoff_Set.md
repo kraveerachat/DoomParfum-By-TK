@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [doomparfum, review, handoff, public-safe]
 source_of_truth: "../../../README.md"
 ---
@@ -30,8 +30,10 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **13** | The write role of that plan, section 7, before building starts | r3 `e9c1f72` | A technical reviewer (S1-R), not the author. A planning review does not count | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]] |
 | **14** | Read contract for name and brand, DPT-PLAN-019, with MC-2 | r4 `6f4b4d7` | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: r4 ACCEPT AS PLANNING, all six findings closed. **Merged by the Owner** on 2026-12-25, [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61). Nothing to send |
 | **15** | The rights of the reading login, sections 2, 4, 5 and 7 of that plan, before building starts | r4 `6f4b4d7` | A technical reviewer (S1-R), not the author. Can be done together with number 13 | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]] |
+| **16** | Read service for name and brand, DPT-PLAN-020 | r1 `0d1551b` | ChatGPT, not the author, in the existing conversation | **PENDING.** Request ready: [[DPT-PLAN-020_r1_Review_Request]]. It can be sent after the branch is published |
+| **17** | How that service hands over an answer, sections 4, 5, 8 and 10, before building starts | The accepted revision | A technical reviewer (S1-R), not the author | **Not yet.** After number 16; nobody named |
 
-**What to send now to ChatGPT: nothing.** Numbers 5, 11, 12 and 14 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Numbers 13 and 15 wait for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
+**What to send now to ChatGPT: number 16,** after its publication. Numbers 5, 11, 12 and 14 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Numbers 13 and 15 wait for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 
