@@ -1454,7 +1454,7 @@ State: CLOSED. Agent: Claude Code (author). Class C, same task and branch, part 
 - **Independent reviewer decision:** ChatGPT on r2 (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`): **ACCEPT AS PLANNING.** B-01 and B-02 CLOSED at planning level, B-03 CLOSED. Planning only, nothing run, no security approval. [[2026-12-25_U03_U04_Second_Planning_Review]]
 - **Work:** the review recorded at `857661bd531356dce59d559dcc3cfa47d1c92d80`, its text stored unchanged. **The amendment r2 is not touched.** Its header keeps the words PROPOSED, revision 2, and its section 9 keeps the questions, so that the Owner decides about the reviewed bytes. This entry and the review record say how they were answered.
 - **Decisions:** none by the Owner. Routine agent decisions: R-1 to R-5 of the report.
-- **Checks:** validator tests 27 of 27; documentation validator 7/6 messages, all old, not a clean result; `git diff --check` clean.
+- **Checks:** validator tests 27 of 27; documentation validator 7/6 messages before the log row and **21/20 after it.** The 14 additional ones are links in old rows of Agent_Run_Log that are on `main` already; the validator reads the whole file as soon as one row is added. The report was committed before and names 7/6. Not a clean result; `git diff --check` clean.
 - **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment.
 - **Unchanged:** contract r7, W-R7 r15, migrations, receipts, all gates. **U03 stays BLOCKED. The known HIGH finding stays open. No line of list F is released.**
 - **Next action:** the Owner's decision S1-P. Then: `main` with #50 taken in, the decision in the register, the one receipt, Ready for Review, the Owner's merge.
