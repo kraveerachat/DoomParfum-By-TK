@@ -1403,3 +1403,23 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]] | LR08-S9 | `1348400c9f57cff8897228cd31d7f36db8987a7090114e374cb5bb522d7d7dbc` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
 | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S1): amendment r1
+
+State: CLOSED. Agent: Claude Code (author). Class C (§3.6): a change of acceptance needs its own planning amendment. Branch `plan/p30-u03-acceptance-stages`, starting SHA = `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`. PR NOT CREATED.
+
+- **Work:** [[Post_PR30_U03_Amendment_Acceptance_Stages]] r1 at `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`, SHA-256 `d48b7446c2d5e659ddb51b1a3efbc8d5919b7b3c2a506f25c2c551160cdb3313`: U03 is accepted in stage D (development) and stage O (operation); order of W-R7 and C-PROV; one exception in T39, the one the Owner approved for U03-T42.
+- **Decisions:** DIR-25 (Human Owner), a direction to separate development from operation and to keep every requirement. It does not accept this text. Routine agent decision: an amendment of its own instead of a change in #44, because #44 stays blocked for longer.
+- **Checks:** requirements of r7, the register and W-R7 r15 compared one by one with the two stages; the U03 code was searched for uses of the window rule: none. Validator tests 27 of 27; documentation validator 2/1 messages, both on `main` already, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** service tests, T39, T46, any security assessment, independent review.
+- **Unchanged:** contract r7, W-R7 r15, migrations, receipts, all gates. The known HIGH finding stays open.
+- **Next action:** publication as one Draft PR, if the Owner allows it; then part B of the one review request, `2026-12-25_Core_Sprint_Consolidated_Review_Request.md` (branch of #50, commit `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `b2f3c7390e9978475c9e6e295c228204496d0da3`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Report.md` | `8964380f7eaa7ab97ef2c7fd09c0aeab812156db689173a05d0f7dde5d9815c8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
+
+The overview logs are updated on the branch of the record task only.
