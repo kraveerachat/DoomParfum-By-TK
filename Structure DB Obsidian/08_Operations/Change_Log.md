@@ -1446,3 +1446,7 @@ On the branch of #61: DPT-PLAN-019 r3 with the answers to four findings, the rec
 ## 2026-12-25 — DPT-PLAN-015 S39: read contract r4, three Owner decisions on one page
 
 On the branch of #61: DPT-PLAN-019 r4, the record of the second review, a short confirmation request and one page with P19-1 to P19-3. Here: the pages follow r4, and one wrong statement of S38 about two letters is corrected. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S39_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S40: three Owner decisions recorded, register revision 13
+
+Owner decision register, new section 23: P19-1, P19-2 (MC-2) and P19-3. The pages follow. On the branch of #61: the record of the last review and the one receipt of DPT-PLAN-019; the plan itself is not changed. No code, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S40_Report]]

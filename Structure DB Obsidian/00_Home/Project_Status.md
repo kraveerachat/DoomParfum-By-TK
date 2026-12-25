@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Read contract accepted as planning; the Owner answered P19-1, P19-2 and P19-3 with yes
+
+Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019 r4,** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): accepted as planning by ChatGPT, no open finding. **The Owner accepted the plan, MC-2 and the two exceptions for the search.** The receipt is written. In force with the Owner's merge.
+- **MC-2** needs one thing more: register revision 13 on `main`, which is part of [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62).
+- **#62** still waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** The next one is U04-NB; it waits for U03 stage D, the U01 contract with DATA-01 and DATA-04, the review of the write role and an exact task. 43 DEFER, 3 UNKNOWN, 0 ACCEPT. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S40_Report]]; decisions: [[Post_PR30_Owner_Decision_Register]], section 23.
+
 ## 2026-12-25 — Read contract: four findings closed, two small ones answered
 
 Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.

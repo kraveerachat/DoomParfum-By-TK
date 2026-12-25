@@ -956,3 +956,13 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** F19-01 to F19-04 CLOSED; MC-2 stays ACCEPT AS PLANNING; **CHANGES REQUIRED,** limited to F19-R3-01 and F19-R3-02. No answer to P19-1, P19-2 or P19-3.
 - **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S39_Report]]: both findings accepted; the exception about letters is named by its cause; a small trial for E4 instead of a repetition; no plan for U06.
 - **Not decided:** P19-1, P19-2, P19-3, the publication of r4 and of these records, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: P19-1, P19-2 and P19-3 = yes (read contract for name and brand)
+
+- **Human Owner decision P19-1:** "Yes, accept". DPT-PLAN-019 r4 at `6f4b4d79955f4806dbd6b0cfdf4068481ece6d58` as planning. In force with the merge of [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61).
+- **Human Owner decision P19-2:** "Yes, accept". **MC-2, section 9 of the same text, a limited exception for name and brand only:** U05-NB may start when U04-NB is built, accepted and on `main`; U06-NB when U05-NB is accepted and on `main`; U07-B may use U06-NB for the list and the page of a perfume, when U06-NB is accepted and on `main`. Every other condition stays. In force when #61 and register revision 13 are both on `main`.
+- **Human Owner decision P19-3:** "Yes, only these two". For U05-NB the search may differ from P17-1 for (a) texts with a character that came into Unicode after version 15.0, and (b) texts with a capital Greek Σ and ʕ (also typed as ˤ) side by side or with only skipped signs between them. For every other text P17-1 stays. T19-18 is **not satisfied** by this.
+- All three with exact questions, versions and limits: [[Post_PR30_Owner_Decision_Register]], section 23.
+- **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** r4 ACCEPT AS PLANNING; F19-R3-01 and F19-R3-02 CLOSED; no new finding; nothing run; no security approval.
+- **Publication authorization (Human Owner), ended:** "Publish both": #61 to `794a925888c4c6321d5390fc9c458583d21ce3a1`, #62 to `4ae632cd2f24122423fa11f93466fb379d5ee4fa`, read back 14:59Z.
+- **Not decided:** the publication of these records, any merge, a building task, the security review for U04-NB and U05-NB, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

@@ -1071,3 +1071,12 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `d08d7b2`. S39 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
 
 All other rows of the table above are unchanged.
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 accepted as planning
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | Draft at `794a925`. r4 accepted as planning; P19-1, P19-2, P19-3 answered with yes; receipt written, LOCAL_ONLY | Publication and Ready for Review; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `4ae632c`. S40 with register revision 13 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
+
+All other rows are unchanged. The order of the core units above stays. MC-2 is accepted; it is in force when #61 and register revision 13 are both on `main`.
