@@ -1,0 +1,63 @@
+2. ChatGPT successor planning review
+REVIEWER: ChatGPT, GPT-6.2, continuing the existing project conversation.
+Earlier involvement: planning advice on policy r2/r3, review of policy r4, findings B-01–B-03 and E-01–E-04 against revision 1, and advice on dependency ordering.
+I authored none of the reviewed repository documents.
+READ AT:
+
+* Successor review request at `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5`.
+* U03 acceptance stages r1: `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`.
+* U03 acceptance stages r2: `fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`.
+* U04 storage contract r1: `c5182056450c344b0d37d9331490a6c92238ed82`.
+* U04 storage contract r2: `d22a561b2d3618e627066181b715105b54b10db5`.
+* Dependency and gate map and Owner Decision Register at main `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`.
+* Accepted U02-NB policy r4 at `8550fbbd140c0b2bb69f9f476803ef1920888d64` and its current #50 version.
+
+The GitHub connector confirmed identical document content and matching Git blob identifiers between the respective r2 candidates and the published heads of #59 and #60. Raw SHA-256 values were not independently recalculated.
+NOT RUN: Docker, PostgreSQL tests, service tests, T39, T46, independent runtime verification or security assessment. Author trial results are not independently verified.
+Part B — PR #59
+B-01: CLOSED at planning level.
+AS-2 requires confirmed passing evidence, independent verification, and exact candidate binding. AS-2b does not automatically release the requirements in list F. Their actual outcomes remain recorded.
+B-02: CLOSED at planning level.
+AS-4a distinguishes planning, controlled preparation, commissioning and normal use. It preserves separately authorized live preparation and operational prerequisites. The practical feasibility and security of these steps remain subject to independent technical assessment.
+B-03: CLOSED.
+AS-5 accurately distinguishes the nine manual-clock cases from the single representative container case. Formal T39 remains open.
+Answers to reviewer questions:
+
+1. Failed, author-only or incomplete results do not satisfy the mandatory requirements. Completeness of the technical separation assessment must still be independently established.
+2. The proposed separation assessment and subsequent explicit Owner decision are acceptable as a planning mechanism, not evidence that separation exists.
+3. The restrictions on artefact use are explicit. Technical enforcement has not been assessed.
+4. The proposed ordering resolves the stated dependency cycle at planning level. Actual commissioning remains separately gated.
+5. The two forms of T39 evidence are clearly distinguished.
+6. No planning acceptance constitutes execution authority or a passed runtime test.
+
+RESULT B: ACCEPT AS PLANNING.
+U03 remains BLOCKED. The known HIGH finding remains open.
+Part E — PR #60
+E-01: NOT CLOSED.
+Residual finding E-R2-01 — HIGH, sections 2–3, 5 and T18-14.
+The plan binds the U01 claim reviews to source key, row, dataset revision and source-file hash. However, the U02 identity form does not explicitly contain the same dataset-revision and source-file binding or the exact versioned claim-review references.
+The U02 policy revision is not the dataset revision. Claim numbers alone do not establish the version of their reviewed evidence.
+Require an authoritative, version-bound association between the U02 decision and the exact reviewed record and claim evidence. If the existing U02 form cannot establish that association, document the required compatible form extension or reviewed companion record. Do not silently infer the missing association.
+Align the refusal criteria and the planned acceptance evidence with that requirement. Preserve all other accepted policy rules.
+E-02: CLOSED.
+Section 4a defines source-scoped record identity, revision history, renewal, reopening and refusal of inconsistent identity transitions. Section 6 gives the later U05 a brand-dependent eligibility rule and does not rely on draft state alone.
+E-03: CLOSED.
+Section 8 retains DATA-04, M1–M4, the explicit M5 scope limitation and the downstream requirements. MC-1 requires a distinct Owner decision and must be recorded explicitly as the limited exception to the existing dependency map and associated register requirements.
+E-04: CLOSED at planning level.
+Sections 6 and 6a distinguish non-deletion by the proposed operations from a permanent retention decision. Real intake remains prohibited until retention obligations are decided and any necessary implementation is accepted.
+The technical distinction between invented and real records must still be independently verified during implementation and security review. The planning text is not evidence that the control works.
+Q18-1: NOT SATISFIED until E-R2-01 is corrected.
+Q18-2a: SATISFIED.
+Q18-2b: SATISFIED.
+Q18-4 / MC-1: ACCEPT AS PLANNING.
+Q18-5: SATISFIED AS PLANNING.
+RESULT E: CHANGES REQUIRED — bounded to E-R2-01.
+Do not reopen E-02, E-03, E-04, Q18-3 or the accepted direction of MC-1 unless the correction materially changes them.
+Preserved review boundaries
+
+* Policy r4: previous ACCEPT AS PLANNING for U02-NB only.
+* A1: not reviewed or accepted.
+* W-R7 r15 and U03 implementation: previous technical review remains incomplete.
+* No security approval.
+* No real login, identity, claim, permission, database write or production use accepted.
+* Preserve 43 DEFER / 3 UNKNOWN / 0 ACCEPT.
