@@ -1207,3 +1207,26 @@ The overview logs are updated on the branch of the record task only.
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Summary.md` | `08e231dcc32ee49f1082dcc5e95d3b34fe1b89b6577b71aef6db15dc8e13181c` |
 
 The dated log row is on the branch of the record task only.
+
+## Session S19 (2026-12-25): `main` with #50 taken in, reviewer commands tried
+
+**State:** CLOSED. COMPLETE as a session; U03 BLOCKED. Agent: Claude Code (author). Starting SHA `f3a74b3bb98d83a29c33318426e70127f87689f1`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) moved from `30599e7` to `f3a74b3` by one Owner authorization ("Publish all three"), now ended. Pushed from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged. This replaces "LOCAL_ONLY" for S18.
+- **Work:** `main` `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f` taken in at `9c69d512b6e2ca2af77a9db7e53dc39c21c81166`. Conflicts in Backlog, Agent_Run_Log and Change_Log; every line of both sides is kept. `service/` tree `8ec25691b60aa4c4c930f079065f9859e1edd872` and migrations tree `f47fd77f8ba482b0211b5fad65a04869a407f287` are unchanged.
+- **Commands for the technical reviewer, tried from a fresh public clone** at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0`: E2 106 of 106, scanner without a failure on both images; E3 8 of 8 and 11 of 11. **Author's run. No independent evidence. E2 and E3 stay open.**
+- **Fault found, not corrected:** the start command in the comment of `service/compose.yaml` ends when the one-shot `pki` container ends, so the tests never start. Working order: `up -d --wait db`, `run --rm --no-deps tests`, `down -v`. The file is part of the version under review; correct it with the answer to section 3 of the inventory, before the T39 run.
+- **Human Owner decision, in DPT-PLAN-011:** S1-P, the two steps for U03, accepted as planning. In force with the merge of #59. It accepts nothing on this branch.
+- **Checks:** validator tests 27 of 27; documentation validator 44/43 messages, the same numbers as in S18, not a clean result; `git diff --check` clean.
+- **Not run:** the full service tests (code unchanged since S15), T39, T46, H1, any security assessment.
+- **Open:** E1 to E10 and W1 to W6 of [[2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory]]; the known HIGH finding. ChatGPT's reading, the author's tests or another Claude session cannot close them.
+- **Next action:** the Owner names a technical reviewer (S1-R).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` ([#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
+
+The dated log row is on the branch of the record task only.
