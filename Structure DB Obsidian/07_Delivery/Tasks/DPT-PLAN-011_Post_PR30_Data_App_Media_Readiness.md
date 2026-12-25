@@ -1533,3 +1533,9 @@ Written in DPT-PLAN-015 on `docs/dpt-plan-015-post-merge-records`, because the b
 | Reports | Report and summary of AS-S4 are ON MAIN now |
 
 **Next action:** the Owner names a technical reviewer with own runs (S1-R).
+
+## 2026-12-25, S1-R first part: a technical reviewer for E2 and E3 (records only)
+
+This replaces the next action above in part. **The Owner has a person for E2 and E3:** Technical Reviewer 1, own runs at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43). Exact words, conditions and limits: [[Post_PR30_Owner_Decision_Register]], section 22 (revision 12). The branch of #43 gets no commit, so the version under review stays as it is. U03 and W-R7 stay BLOCKED; E2 and E3 stay OPEN.
+
+**Next action:** the Owner sends the prepared message and confirms the start. After the answer: record it on #43, then decide the rest of S1-R.

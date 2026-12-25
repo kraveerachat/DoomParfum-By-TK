@@ -1422,3 +1422,7 @@ Since the Owner's merges the two steps for U03, the storage plan for name and br
 ## 2026-12-25 — DPT-PLAN-018 S5: request for the review of the write role
 
 New: a one-page request for the security review that section 7 of the storage plan needs before building starts. The status page says that the security review of U01 is needed for building U04 too. The review set shows numbers 11 and 12 as answered. No plan text, receipt, claim state, gate or line of code is changed. [[2026-12-25_DPT-PLAN-018_S5_Report]]
+
+## 2026-12-25 — Decision register revision 12: a technical reviewer for E2 and E3
+
+The register, the decision log, the status pages and the review set record the first part of S1-R. The name of the reviewer is not published. No code, plan text, receipt, claim state or gate is changed; E2 and E3 stay OPEN. [[Post_PR30_Owner_Decision_Register]]

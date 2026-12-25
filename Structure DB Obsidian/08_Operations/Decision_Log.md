@@ -914,3 +914,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only):** amendment r2 and storage plan r3 ACCEPT AS PLANNING; all their findings closed at planning level.
 - **Publication authorizations (Human Owner), ended:** "Publish PR 50": #50 to `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5`, Ready for Review, read back 03:24:41Z. "Publish all three": #59 to `ed69da9dc5579f930610b3a251c0c538fff92621`, #60 to `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`, #43 to `f3a74b3bb98d83a29c33318426e70127f87689f1`, read back 04:24:55Z.
 - **Not decided:** A1, A1-P, P2, U2-H, S1-R, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: a technical reviewer for E2 and E3 of U03 (S1-R, first part)
+
+- **Human Owner decision:** "I have someone" and "Yes, all four", in answer to the question for a person and to the four conditions. **Technical Reviewer 1** does the checks E2 and E3 at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43). The name is not published. Exact questions, conditions and limits: [[Post_PR30_Owner_Decision_Register]], section 22.
+- **Merges (Human Owner):** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) at 2026-12-25T07:22:28Z, `8dfd18760656e1fdb019cc21c116e88f7a5e8e97`; [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) at 07:22:43Z, `508fb9faa42fa40b7f7c298f759bf12926da48a1`. S1-P, P18-1 and P18-2 are in force as planning.
+- **Publication authorization (Human Owner), ended:** "Publish all four", read back 07:16:05Z.
+- **Not decided:** the rest of S1-R (E1, E4 to E9, AS-2b, T39, T46, W-R7 r15, the write role), U1, U2-H, A1, A1-P, P2, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

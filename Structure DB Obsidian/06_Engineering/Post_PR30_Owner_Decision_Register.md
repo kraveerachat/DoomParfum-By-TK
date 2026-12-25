@@ -3,7 +3,7 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 11
+register_revision: 12
 owner: human-owner
 updated: 2026-12-25
 timezone: Asia/Bangkok
@@ -11,7 +11,7 @@ tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 11)
+# POST30-ODP-1 — Owner decision register (current: register revision 12)
 
 > [!NOTE]
 > Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**). Register revision 9 adds §19 (DPT-PLAN-011 S10: intake of the S9 focused review, the reviewer-eligibility determination, the resolution of its findings F-1 to F-3 in the decision wording, the Owner's coordinated decision set **A-1 and A-4** and the separate **APP-03** disposition) and one history row; §18, including its proposed texts, is unchanged; register revision 8's bytes (SHA-256 `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc`) are preserved at commit `1988e17`. Register revision 10 adds §20 (DPT-PLAN-015 S34: U02-NB accepted) and one history row; register revision 9's bytes (SHA-256 `7474afa36ca2f79533533ce5155811f96979a6c763afaa48c7f378a144e65def`) are preserved at commit `c2a9a80`. Register revision 11 adds §21 (DPT-PLAN-011 AS-S4: the Owner's decisions S1-P, P18-1 and P18-2) and one history row; register revision 10's bytes (SHA-256 `622b12b5a7a48b10fcca26ba0ceeb38cef421af6b4d97711a639f0463aaf6ad5`) are preserved at commit `902f34f`.
@@ -182,6 +182,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 9 | 2026-12-04 | S10 (§19): the S9 focused review VERIFIED (18619 B, `d939102b…cc67`; non-author, non-isolated, not G-IND) and imported as a sanitized record; reviewer eligibility determined (non-author required and met; isolation and a different model family stated preferences); findings F-1 to F-3 resolved in the decision wording; Owner **A-1** and **A-4** ACCEPT-DESIGN as one coordinated set; Owner **APP-03** ACCEPT-DESIGN `SEPARATE-UI-SERVER` with SUS-1 revision 8. Packet rows now **12 ACCEPT-DESIGN / 0 REQUEST-REVISION / 3 UNANSWERED** |
 | 10 | 2026-12-25 | DPT-PLAN-015 S34 (§20): Owner decision U02-A, **U02-NB accepted** as the planning contract for names and brands (policy r4). Packet rows unchanged (12 / 0 / 3); no claim, identity, right, amendment or gate |
 | 11 | 2026-12-25 | DPT-PLAN-011 AS-S4 (§21): Owner decisions **S1-P** (U03 accepted in two steps, amendment r2), **P18-1** (storage plan DPT-PLAN-018 r3) and **P18-2** (MC-1, a limited exception for U04-NB), all as planning. Packet rows unchanged (12 / 0 / 3); no code, claim, identity, right, release of list F or gate |
+| 12 | 2026-12-25 | IMP-APP-01 (§22): Owner decision **S1-R, first part:** a technical reviewer for the two checks E2 and E3 of U03. No result, no approval and no other review. Packet rows unchanged (12 / 0 / 3); no claim, right or gate changed |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -1116,3 +1117,46 @@ Two separate decisions, given in one answer. Channel, limits of a chat message a
 ### 21.5 Current state
 
 Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. Every gate and obligation of §19.10 stays; C-PROV gets the preparing step of the amendment in front, with every live gate before it. A1 to DATA-02 is not accepted.
+
+## 22. Register revision 12 — Owner decision S1-R, first part: a technical reviewer for E2 and E3 (appended 2026-12-25)
+
+§1 to §21 are unchanged. Revision 11 is on `main` since the merges of [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) and [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), so S1-P, P18-1 and P18-2 (§21) are in force as planning.
+
+### 22.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Questions put to the Owner | "Do you have a person for the independent technical review?", then "Does your reviewer meet all four conditions?" The conditions and the scope of a yes were in the same message |
+| Owner's answers, exact words | "I have someone", then "Yes, all four" |
+| Channel and time | Agent chat, 2026-12-25, before 07:36:43Z; exact time not recorded. As in §1, a chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed |
+| The reviewer | A person, called **Technical Reviewer 1** here, because the repository is public. The name is known to the Owner only. The recorder does not know it |
+| Recorded by | Claude Code, author of the code under review. It chose nobody, contacted nobody and has not checked the conditions |
+
+### 22.2 The conditions, as confirmed by the Owner
+
+1. Has written nothing in this repository, neither code nor plans. Earlier help or advice is stated.
+2. A person who does the runs personally, not an AI agent that does the review for them.
+3. Knows Python, Docker, and PostgreSQL roles and rights.
+4. Has an own computer with Docker and Git.
+
+### 22.3 What the decision covers
+
+| Check | Exact change |
+|---|---|
+| **E2,** the scanner for started programs (correction B-2) | `d3301dec30e5a23f0ee9cb48cd1ac47d747b5d1d` to `821ff4181d0bb243342110834106f555e2abaa49` |
+| **E3,** the agreed exception for database rights in U03-T11 (M6-PX) | `821ff4181d0bb243342110834106f555e2abaa49` to `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` |
+
+Both are read and run at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43). Questions and answer form: evidence inventory of 2026-12-25 on that branch, E2 and E3.
+
+**When an answer counts:** it names the person to the Owner, the full commits, the commands and results of the own runs, and what was not run; and the Owner confirms that it came from Technical Reviewer 1. An answer with the author's results only does not count.
+
+### 22.4 What the decision does not cover
+
+- Any result. E2 and E3 are **OPEN** until the answer is there, and an answer is a review, not an approval.
+- The rest of S1-R, for which **nobody is named:** E1 and E4 to E9, the separation of the window rule (AS-2b), T39, T46, W-R7 r15, and the write role of DPT-PLAN-018. E5, E7, E9, AS-2b and the write role need security experience with PostgreSQL. The Owner decides about the rest separately.
+- The security review of U01 (U1, G-IND), which has conditions of its own.
+- U03, stage D, a release of a line of list F, the known HIGH finding, or any merge.
+
+### 22.5 Current state
+
+Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. U03 and W-R7 stay BLOCKED.
