@@ -2,7 +2,7 @@
 id: DPT-PLAN-019-OWNER-DECISIONS
 project: DoomParfum By TK
 type: decision_brief
-status: prepared
+status: ready-for-owner
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, planning, decision, public-safe]
@@ -11,13 +11,13 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # Three decisions of the Owner: P19-1, P19-2 and P19-3
 
-**Not to be answered yet.** First the reviewer has to confirm r4 of [[DPT-PLAN-019_Read_Contract_Name_and_Brand]] ([[DPT-PLAN-019_r4_Confirmation_Request]]). Nothing is answered here; the recommendations are the author's. If the reviewer changes something, this page changes first.
+**Ready to be answered.** The reviewer accepted r4 of [[DPT-PLAN-019_Read_Contract_Name_and_Brand]] as planning on 2026-12-25 ([[2026-12-25_DPT-PLAN-019_r4_Confirmation]]) and recommends yes to all three. Nothing is answered here; a recommendation is not the Owner's answer.
 
 | No. | Question | Yes means | No means | Recommendation |
 |---|---|---|---|---|
-| **P19-1** | Accept the plan for reading a name and a brand? | The rules for reading are fixed as a plan. Building still waits for section 9 of the plan | The plan is changed or dropped. U05 has no contract | **Yes,** after the confirmation |
+| **P19-1** | Accept the plan for reading a name and a brand? | The rules for reading are fixed as a plan. Building still waits for section 9 of the plan | The plan is changed or dropped. U05 has no contract | **Yes** |
 | **P19-2** | Accept MC-2: after storing name and brand (U04), reading, service and pages (U05 to U07) may follow **for name and brand,** without waiting for the notes? | The first perfume can be shown with name and brand first; the notes come later | The notes come first. They have no contract today, so the first perfume waits longer | **Yes.** The reviewer accepted it as planning and found no forgotten condition |
-| **P19-3** | May the search differ from the website's in two rare cases, and only there? | Test T19-18 gets a wording that can be met. It still has to be shown when U05 is built | U05 cannot be accepted until the database has newer letter tables, which is a task of its own | **Yes,** after the confirmation |
+| **P19-3** | May the search differ from the website's in two rare cases, and only there? | Test T19-18 gets a wording that can be met. It still has to be shown when U05 is built | U05 cannot be accepted until the database has newer letter tables, which is a task of its own | **Yes** |
 
 ## P19-3 in plain words
 
