@@ -890,3 +890,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Human Owner decision, reviewer:** ChatGPT continues the review of the identity policy in the existing conversation and states that it reviewed revision 2. This replaces the words "new chat" in R-34. The rest of R-34 stays: A1 waits for a person.
 - **Prepared from it, all PROPOSED:** policy r4 (`8550fbbd140c0b2bb69f9f476803ef1920888d64`); the amendment with two steps for U03 (`eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`); DPT-PLAN-018 r1 (`c5182056450c344b0d37d9331490a6c92238ed82`).
 - **Not decided:** a direction accepts no contract, code, finding, claim, identity or right. Open: policy r4, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Five targets published; consolidated review received
+
+- **Publication authorization (Human Owner):** #43 to `30599e7c8f2ee5a1ae7aee24d86fa1cfbe4e99b2`, #44 to `d4448b0fa817cc966126c30f0b7be88e20c91f6d`, #50 to `b2f3c7390e9978475c9e6e295c228204496d0da3`, and two new Drafts, #59 at `1464df0b6f700d6e235af3e5618465a941655030` and #60 at `dfba25843577880872158b1ff0a0dc4818e06d2a`. Done and read back at 2026-12-25T02:45:44Z; ended.
+- **Independent reviewer decision (ChatGPT, planning only):** policy r4 ACCEPT AS PLANNING, U02-NB only; amendment with two steps for U03 r1 and storage plan r1 CHANGES REQUIRED; W-R7 r15, B-2 correction and M6-PX REVIEW INCOMPLETE, nothing closed. [[2026-12-25_Consolidated_Planning_Review]]
+- **Human Owner decision:** none. **U02-NB is reviewed, not accepted.**
+- **Prepared, PROPOSED:** amendment r2 (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`), storage plan r2 (`d22a561b2d3618e627066181b715105b54b10db5`).
+- **Not decided:** U02-A, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, retention after a permission ends, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

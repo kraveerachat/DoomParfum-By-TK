@@ -1000,3 +1000,13 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 | **DPT-PLAN-018,** storage plan for name and brand (U04) | NOT CREATED | `plan/dpt-plan-018-storage-contract`, base `88576b2` | r1, LOCAL_ONLY | Draft PR; planning review; P18-1, P18-2; merge after policy r4 |
 
 IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only after the merge of DPT-PLAN-018 and the conditions of its section 8.
+
+## 2026-12-25 — PR Workstream Index update: consolidated review answered
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `30599e7`; unchanged; review incomplete | A named technical reviewer with own runs |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `d4448b0`; unchanged; review incomplete | Technical review of two findings; PB-1 to PB-3 |
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | Draft at `1464df0`; r2 LOCAL_ONLY | Second look; Owner decision; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `b2f3c73`; policy r4 reviewed; records LOCAL_ONLY | Owner decision on U02-NB; a person for A1 |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `dfba258`; r2 LOCAL_ONLY | Second look; P18-1, P18-2; merge after U02-NB |

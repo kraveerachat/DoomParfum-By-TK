@@ -1402,3 +1402,7 @@ Records the merge of #58 and names what U03 and U06 still wait for. No policy, c
 ## 2026-12-25 — DPT-PLAN-015 S32: policy r4, one review request
 
 The identity policy separates claim, identity and right, gives rules for older documents of a house, and covers names and brands only. The status page names two new planning texts on other branches: two acceptance steps for U03, and the storage plan DPT-PLAN-018. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S32_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S33: review recorded, two texts corrected
+
+ChatGPT accepts policy r4 as planning for names and brands; the Owner decides next. The amendment for U03 and the storage plan have a revision 2 on their own branches. DATA-04 is named as a condition of U04, and what happens to stored rows after a permission ends is an open decision that stops real intake. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S33_Report]]
