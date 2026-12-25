@@ -73,7 +73,7 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 |---|---|---|---|
 | Stored perfume and brand with evidence, and the rule function "eligible" | IMP-DB-02 | IMP-DB-03, as the second, independent text of the rule | DPT-PLAN-018, section 6; T19-03 |
 | `list_page`, `get_profile`, `final_check`; versions, mark, end date, time of the database | IMP-DB-03 | IMP-READ-02 | DPT-PLAN-019, sections 3, 4, 6 |
-| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r1, **proposed, not reviewed** |
+| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r2, **proposed, not reviewed** |
 | The shared cases in `web/tests/read-1-cases/` | IMP-READ-01 | All three; the only copy | DPT-PLAN-017 |
 
 | Unit | Waits for |

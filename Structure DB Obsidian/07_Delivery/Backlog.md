@@ -1102,7 +1102,7 @@ All other rows are unchanged. MC-2 is in force with the merge of #62.
 
 | Task | PR | State | Next |
 |---|---|---|---|
-| **DPT-PLAN-020,** read service for name and brand (U06) | NOT CREATED; `plan/dpt-plan-020-read-service`, base `6816fd1` | r1 `0d1551b`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P20-1, P20-2; receipt; Owner merge |
+| **DPT-PLAN-020,** read service for name and brand (U06) | NOT CREATED; `plan/dpt-plan-020-read-service`, base `6816fd1` | r2 `8c52488`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P20-1, P20-2; receipt; Owner merge |
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) **MERGED,** `6816fd1` | S43 is on the branch of DPT-PLAN-020, LOCAL_ONLY | No PR for records alone |
 
 MC-2 is in force. `IMP-READ-02` is only a proposed ID for the later building task. All other rows are unchanged.

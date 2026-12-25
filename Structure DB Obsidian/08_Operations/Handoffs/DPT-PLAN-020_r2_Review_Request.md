@@ -1,5 +1,5 @@
 ---
-id: DPT-PLAN-020-R1-REVIEW-REQUEST
+id: DPT-PLAN-020-R2-REVIEW-REQUEST
 project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
@@ -15,10 +15,10 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the plan 
 
 | Item | Value |
 |---|---|
-| Text | [[DPT-PLAN-020_Read_Service_Name_and_Brand]], **r1** at [`0d1551b905aadfad9b182a89bb6df016828c029d`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/0d1551b905aadfad9b182a89bb6df016828c029d/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-020_Read_Service_Name_and_Brand.md) |
-| SHA-256, Git blob | `7cb1d0157ec042b87223a4cdaaed4f8208ea9610e20de51cb1141dff61300649`, `7e03bc867c4e37210b0b9ecfc1a13269b63da2c5` |
+| Text | [[DPT-PLAN-020_Read_Service_Name_and_Brand]], **r2** at [`8c52488e99a928cbedb653d0c7226d08911a55ee`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/8c52488e99a928cbedb653d0c7226d08911a55ee/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-020_Read_Service_Name_and_Brand.md) |
+| SHA-256, Git blob | `b31668f9ae313ef962ad7350f8e82db64ac5eb10252af38a3b8bb1eefc09ec0c`, `7e8cdbf6f7e3582fd267a948f04ca4dfcf3db3ae` |
 | Base | `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| Reviewed before | Nothing |
+| Reviewed before | Nothing. r1 was never sent; the author replaced it (section 18) |
 
 ## What to compare it with
 
@@ -39,7 +39,7 @@ Q20-1 to Q20-6 are in section 17 of the plan. **Three places where the author is
 
 1. **The source address in a list (section 7).** READ-1 says "No source URLs" for a list item and allows one in the origin record of the same item. The plan sends none. Is a licence served by that?
 2. **`epochs` stays empty (section 8).** U03's contract and LO-11 speak of rights and selection epochs of U06. The plan answers them with the last look in the database and gives U03 no mark.
-3. **A shorter page (section 6.2).** Is it "never a truncated success", or a change of READ-1 that needs its own amendment?
+3. **A shorter page (section 6.2).** READ-1 says that a failure to produce a bounded successful projection returns `temporarily_unavailable`, "never a truncated success". Is a shorter complete page allowed by that, or is it a change of READ-1 that needs its own amendment?
 
 **Not part of this review:** the security of sections 4, 5, 8 and 10. That needs a technical reviewer before building starts. A planning answer does not replace it.
 
@@ -63,10 +63,10 @@ RESULT:   ACCEPT AS PLANNING / CHANGES REQUIRED
 
 ```text
 Please review one new planning document of DoomParfum By TK, in our existing conversation:
-the read service for the name and brand of a perfume (DPT-PLAN-020, revision 1).
+the read service for the name and brand of a perfume (DPT-PLAN-020, revision 2).
 
 Start here, it has the exact commit, what to compare, the questions and the answer form:
-"DPT-PLAN-020_r1_Review_Request.md"
+"DPT-PLAN-020_r2_Review_Request.md"
 
 Say what you read at which commit and what you did not run. Accept no claim, identity,
 right, building start or merge. This is no security approval.

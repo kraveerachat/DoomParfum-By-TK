@@ -230,7 +230,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 | **U04-1** contract for storing | **Name and brand: done,** DPT-PLAN-018 r3, merged on 2026-12-25. Notes: waits for U02-MN | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
 | **U05** read-only repository | **Name and brand: written,** DPT-PLAN-019 r4, in force as planning. The rest: section 3 | No | U03, U04. For name and brand alone U04-NB (MC-2, in force) |
-| **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24. **Name and brand: DPT-PLAN-020 r1, proposed** | The service not | U05 for the service |
+| **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24. **Name and brand: DPT-PLAN-020 r2, proposed** | The service not | U05 for the service |
 | **U07-A** live pages, tested with invented answers | Done: `DPT-PLAN-016`, merged with #55 on 2026-12-24 | Built as IMP-WEB-05, in its own workstream; acceptance pending | Nothing |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
 

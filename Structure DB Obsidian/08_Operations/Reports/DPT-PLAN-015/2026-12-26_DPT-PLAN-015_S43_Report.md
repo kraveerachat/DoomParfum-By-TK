@@ -37,7 +37,7 @@ Classes: A continue, B new, C amend, D review. "Own evidence" means evidence fro
 | **D.** W-R7 r15, IMP-APP-01 | A and D | Design written. **BLOCKED** | No change needed: no conflict with `main` | Review of r15; HIGH finding open; W1 | #44 | Closed by a reviewer | Technical reviewer |
 | **E.** U04-NB, proposed IMP-DB-02 | B; DPT-PLAN-018, MC-1 | Planning COMPLETED. Implementation **NOT STARTED, BLOCKED** | No | U01 with DATA-01 and DATA-04; U3-P; U03 stage D; review of the write role; exact task | None yet | T18-01 to T18-21 | Security and functional review; one PR |
 | **F1.** U05-NB, proposed IMP-DB-03 | B; DPT-PLAN-019, MC-2 | Planning COMPLETED. Implementation **NOT STARTED, BLOCKED** | No | U04-NB on `main`; DATA-04; review of the reading login; exact task | None yet | T19-01 to T19-19; T19-18 is not satisfied | The same |
-| **F2.** U06-NB, proposed IMP-READ-02 | B; DPT-PLAN-020 | **Planning PARTIAL:** r1 written, not reviewed. Implementation NOT STARTED, BLOCKED | No | The plan accepted and merged; U05-NB on `main`; security review; exact task | None yet | T20-01 to T20-21 | The same |
+| **F2.** U06-NB, proposed IMP-READ-02 | B; DPT-PLAN-020 | **Planning PARTIAL:** r2 written, not reviewed. Implementation NOT STARTED, BLOCKED | No | The plan accepted and merged; U05-NB on `main`; security review; exact task | None yet | T20-01 to T20-21 | The same |
 | **G.** Plan for U06-NB | **B;** left to it by DPT-PLAN-017 and -019 | **PARTIAL:** author's part done | Yes, done | Planning review; P20-1, P20-2 | `plan/dpt-plan-020-read-service`, no PR yet | Task note of DPT-PLAN-020 | ChatGPT; receipt; Owner merge |
 | **H.** U07-B | B; no plan yet | NOT STARTED, BLOCKED | No | U06-NB, sign-in, H-1, H-2, UP-G1 | – | – | – |
 | **I.** U02-NB | A; policy r4 | COMPLETED as planning | – | For the first real perfume: A1 by a person, P2 | – | – | – |
@@ -46,7 +46,7 @@ Classes: A continue, B new, C amend, D review. "Own evidence" means evidence fro
 
 ## 3. DPT-PLAN-020: what was done
 
-[[DPT-PLAN-020_Read_Service_Name_and_Brand]] r1, `0d1551b905aadfad9b182a89bb6df016828c029d`, SHA-256 `7cb1d0157ec042b87223a4cdaaed4f8208ea9610e20de51cb1141dff61300649`. Why it bypasses no gate: its section 2.
+[[DPT-PLAN-020_Read_Service_Name_and_Brand]] **r2,** `8c52488e99a928cbedb653d0c7226d08911a55ee`, SHA-256 `b31668f9ae313ef962ad7350f8e82db64ac5eb10252af38a3b8bb1eefc09ec0c`. r1 (`0d1551b`) was never sent: the author compared the quotes with their sources, corrected one source, and added the half sentence of READ-1 that speaks against the shorter page. Why it bypasses no gate: its section 2.
 
 **Found while writing it:**
 
@@ -56,7 +56,8 @@ Classes: A continue, B new, C amend, D review. "Own evidence" means evidence fro
 | 2 | U03 closes the database connection before its step ends. A slow close makes the last look too old | The handing over lies inside that step. U03's code needs no change for it |
 | 3 | **No merged plan names who builds the encrypted hop** between the website's server and the service | Proposed for the building task of U06-NB (P20-2) |
 | 4 | READ-1 says two things about the source address in a list | Proposed: always empty in a list. Question Q20-3 |
-| 5 | The contract of U05 is sufficient for U06 | No change of DPT-PLAN-019 before its security review |
+| 5 | READ-1 can be read against a shorter page when 65,536 bytes are not enough | Both readings are shown in section 6.2; question Q20-2 |
+| 6 | The contract of U05 is sufficient for U06 | No change of DPT-PLAN-019 before its security review |
 
 **Author's trial, no acceptance evidence:** 20 of 20 expected results plain, 20 of 20 encrypted. Beside it a measurement of sizes; the website's unchanged validator accepted 4 of 4 shortened pages. Login binding, database connection and last look were stand-ins. Limits and hashes: section 15 of the plan.
 

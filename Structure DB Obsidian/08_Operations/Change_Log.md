@@ -1459,6 +1459,6 @@ The pages follow the merge of DPT-PLAN-019. The status page has one list of cond
 
 New record of ChatGPT's confirmation. The pages follow; the timeline names the authorized run of the checking program. The Owner page shows U3 as answered. Contract r14, the claim guide, claim states and gates are unchanged. [[2026-12-25_DPT-PLAN-015_S42_Report]]
 
-## 2026-12-26 — DPT-PLAN-020 r1 and DPT-PLAN-015 S43
+## 2026-12-26 — DPT-PLAN-020 r2 and DPT-PLAN-015 S43
 
 New: plan for the read service of name and brand, its task note and review request; one page with the readiness and first steps of U01 to U07-B. The pages follow the merge of #62 (MC-2 in force). Corrected: "nothing more before U05" for the plan of U06. No code, contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S43_Report]]
