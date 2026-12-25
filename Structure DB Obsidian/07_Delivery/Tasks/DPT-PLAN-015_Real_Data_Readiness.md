@@ -648,3 +648,14 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dp
 - **Next action:** the Owner decides who answers the claims (U3). Then the reviewer's short check, then U1.
 
 **After S36, the same day:** the Owner decided U3, "Another person" ([[Decision_Log]]). This replaces "Next action" above: the reviewer's short check, then U1. The person is not named (U3-P). [[DPT-PLAN-015_First_Record_Owner_Review]] still shows U3 as open on purpose, because its exact text is part of the check. Documentation only; LOCAL_ONLY.
+
+### Session S37: core catalogue foundation as one topic
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A for this task; record task of the sprint (§4.8), with DPT-PLAN-019 (class B). Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `f2456b1094ead2277386f35e46ff1dbe28eb1607`. Full record: [[2026-12-25_DPT-PLAN-015_S37_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S37_Summary]].
+
+- **Human Owner:** one instruction for the units U01 to U07-B. It is no publication authorization and closes no gate. Earlier the same day the Owner said yes to sending the short check folder of U01 to ChatGPT; no answer is recorded yet ([[Decision_Log]]).
+- **Work:** the status page shows the gap before U05 and withdraws its earlier advice against a paper for U05; the task proposals name the current state of DPT-PLAN-018; review set, backlog and project status follow. The new plan lies on its own branch: `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` r2, `bed1e3d9f1858a001ac48613c78546f202de0230`, not reviewed.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, website suites, any independent review; no code changed. The database tests for images (`test_image_validation.py`) were started by accident with a too wide pattern; their database class stopped with an error, because the project's test database is not running. It was not started, and nothing in it was changed.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S37 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the two branches. Then the planning review of DPT-PLAN-019, P19-1 and P19-2.

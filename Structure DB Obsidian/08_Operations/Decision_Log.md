@@ -935,3 +935,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Effect:** the Owner's part of finding U01-PR14-03 is answered, and this question needs no new version of contract r14. The reviewer has not confirmed the finding as closed.
 - **Channel:** agent chat, a provisional workflow instruction. It is no answer to BatchA or to Q-D.
 - **Not decided:** which person (U3-P), U1, Q-F, the hand-over of the check folder, any publication or merge. The claim review is not started. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: one instruction for the whole topic "Core Catalogue Foundation"
+
+- **Human Owner direction:** Claude Code (desktop) takes the topic from U01 to U07-B as one task and decides ordinary technical questions itself. Workstream A (VS Code) is paused. Codex and Gemini are not used. All mandatory reviews, gates and Owner decisions stay. **It is no publication authorization, no acceptance and no permission to build a blocked unit.**
+- **Human Owner decision, earlier the same day:** "Yes, I'll send it", in answer to "Will you send the short check folder to ChatGPT?". Scope: the corrections of the U01 planning review. No answer is recorded yet. No agent sent anything.
+- **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S37_Report]]: a planning task for U05, name and brand only (DPT-PLAN-019); the change of the dependency map is a separate question, MC-2; no contract for U06 yet; nothing changed on #43, #44 and #56.
+- **Not decided:** P19-1, P19-2, publication, every item under "Still open" in the status page. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

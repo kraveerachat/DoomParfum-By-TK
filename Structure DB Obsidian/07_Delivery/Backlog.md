@@ -1042,3 +1042,15 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `21f73e9`; code unchanged. **BLOCKED** | E2 and E3 by Technical Reviewer 1; then the rest of S1-R and of the evidence inventory |
 | DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `97ebb2a`; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
 | DPT-PLAN-015, real catalogue | NOT CREATED | `docs/dpt-plan-015-post-merge-records` | These records, LOCAL_ONLY | One Draft PR together with the next real change, not for records alone |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 allocated
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | NOT CREATED | `plan/dpt-plan-019-read-contract`, base `508fb9f` | r2 `bed1e3d`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P19-1, P19-2; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | NOT CREATED | `docs/dpt-plan-015-post-merge-records` | Records S35 to S37, LOCAL_ONLY | One Draft PR, together with DPT-PLAN-019 |
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `21f73e9`, unchanged. **BLOCKED** | E2 and E3 by Technical Reviewer 1; then the rest of S1-R |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `97ebb2a`, unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
+| IMP-WEB-05, pages without data | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) | its own | Draft at `c0cb04c`, unchanged | Listening test by a person, second look, receipt |
+
+**Order of the core units for name and brand:** U03 stage D ► U04-NB (IMP-DB-02) ► U05-NB (IMP-DB-03) ► U06-NB ► U07-B. **The part from U05-NB on needs MC-2;** without it the notes come first. IMP-DB-02 and IMP-DB-03 are proposed IDs; neither may start today.

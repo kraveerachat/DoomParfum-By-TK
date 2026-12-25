@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Core catalogue as one topic; the plan for reading name and brand is written
+
+Adds to the entries below, which stay valid.
+
+- **DPT-PLAN-019 r2** says which perfumes the service may read, and with which rights (U05, name and brand only). **Not reviewed.** Its branch and this one are LOCAL_ONLY.
+- **A gap in the way was found.** U05 has to wait for the whole of U04, notes included, and the notes have no contract. A limited exception, MC-2, is proposed to the Owner (P19-2). It is not in force.
+- **No core building task was free, and none was started.** U03 waits for a technical reviewer, U01 for the short check of its corrections. 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4, 7 and 8; [[2026-12-25_DPT-PLAN-015_S37_Report]].
+
 ## 2026-12-25 — U01 r14: planning review done, READY WITH FINDINGS
 
 Adds to the entry below, which stays valid.

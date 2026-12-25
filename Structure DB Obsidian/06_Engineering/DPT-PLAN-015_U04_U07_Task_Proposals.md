@@ -17,16 +17,16 @@ Concrete proposals for the four units between the first accepted claim and the f
 
 | Unit | Delivers | Code may start when | Next step, and when |
 |---|---|---|---|
-| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. A change that separates building from use is proposed in the plan (MC-1) | **The plan for name and brand is written: DPT-PLAN-018 r2,** 2026-12-25, Draft [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60). Its r1 was reviewed: CHANGES REQUIRED; r2 is not reviewed. It replaces section 2 for these fields and gives U05 a rule for what may be shown |
-| **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
+| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. For name and brand, MC-1 separates building from use | **The plan for name and brand is in force: DPT-PLAN-018 r3,** merged on 2026-12-25 ([#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60)), with MC-1. It replaces section 2 for these fields and gives U05 a rule for what may be shown |
+| **U05** | Read-only access to accepted facts | U03 and **all of U04, notes included,** are accepted, and its plan is merged. A change for name and brand alone is proposed (MC-2) | **The plan for name and brand is written: DPT-PLAN-019 r2,** 2026-12-25, not reviewed: `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` (branch `plan/dpt-plan-019-read-contract`, LOCAL_ONLY) |
 | **U06** | Service that answers READ-1 | U05 is accepted | The shared test cases are on `main` since 2026-12-24 (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)). The service waits |
 | **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is built as IMP-WEB-05 (Draft #56, not accepted yet). The parts with real data wait |
 
-**Nothing with real data may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
+**Nothing with real data may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted, and DPT-PLAN-018, section 8, says that U04 is finished only with the notes. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
 
 ## 2. U04: store reviewed facts
 
-**For name and brand, `DPT-PLAN-018_Storage_Contract_Name_and_Brand.md` counts** (branch `plan/dpt-plan-018-storage-contract`). It answers the six questions below, except one: whether a stored value is erased after its permission has ended. This section stays as the origin, and for the notes.
+**For name and brand, `DPT-PLAN-018_Storage_Contract_Name_and_Brand.md` counts** (on `main` since 2026-12-25). It answers the six questions below, except one: whether a stored value is erased after its permission has ended. This section stays as the origin, and for the notes.
 
 **U04-1, contract.** Six questions with the author's proposals, for the planning PR:
 
@@ -56,6 +56,8 @@ Concrete proposals for the four units between the first accepted claim and the f
 **Must not be reused:** `database/scento_etl.py`. It writes the import time as retrieval, rights and review time.
 
 ## 3. U05: read-only repository
+
+**For name and brand,** `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` (branch `plan/dpt-plan-019-read-contract`, LOCAL_ONLY) **replaces this section as soon as it is accepted and merged.** Until then it is a proposal. It differs in three points: the two functions get a checked connection and no session or list of fields; a lost permission of the brand hides the perfume; no reason for `None` is known or logged. This section stays as the origin, and for the other fields.
 
 **U05-1, contract:** which rows the application role may read, and what happens to `explicit_none` (proposed: shown as "unavailable", because READ-1 does not define it) and to a reopened record (proposed: not readable at once). **U05-2:** a new migration for read rules only, plus one Python module.
 
@@ -223,9 +225,9 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 
 | Task | Plan now | Build | Blocked by |
 |---|---|---|---|
-| **U04-1** contract for storing | **Name and brand: done,** DPT-PLAN-018 r1, review pending. Notes: waits for U02-MN | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
+| **U04-1** contract for storing | **Name and brand: done,** DPT-PLAN-018 r3, merged on 2026-12-25. Notes: waits for U02-MN | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
-| **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
+| **U05** read-only repository | **Name and brand: written,** DPT-PLAN-019 r2, review pending. The rest: section 3 | No | U03, U04. For name and brand alone also MC-2 |
 | **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24 | The service not | U05 for the service |
 | **U07-A** live pages, tested with invented answers | Done: `DPT-PLAN-016`, merged with #55 on 2026-12-24 | Built as IMP-WEB-05, in its own workstream; acceptance pending | Nothing |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |
@@ -294,11 +296,11 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 | **DB-2** | U03 gives the private area to the application's login, which may only read. A second login cannot write there. And only a curator may enter **another person** as reviewer | Three ways, below. To be settled in U04-1 |
 | **DB-3** | The link from perfume to brand is our own UUID. The source key in that place is refused | The value is our UUID. `claim_locator` points to the source field `house_id`, and `transform_version` names the rule. The source key stays in the house's source record |
 | **DB-4** | A permission can only be withdrawn. Its end date cannot be moved, a source record cannot get another permission, and the same file row cannot be entered again under the same key | Decide the key **before the first write**, because it can never be changed: source key plus permission number, for example `<key>#p1`. An end date only if the permission really has one. A renewal means new record, observations and selections |
-| **DB-5** | The existing function `entity_visible` hides the **whole** record as soon as one selected value loses its permission. READ-1 hides only the field | U05 does not use this function. Name lost: the record is left out. Brand or another field lost: this field is `unavailable` |
+| **DB-5** | The existing function `entity_visible` hides the **whole** record as soon as one selected value loses its permission. READ-1 hides only the field | U05 does not use this function. Name lost: the record is left out. Brand or another field lost: this field is `unavailable`. *Replaced for the brand on 2026-12-25:* DPT-PLAN-018, section 6, hides the whole perfume, and counts |
 | **DB-6** | In a private area the same function also shows drafts and archived records. A name cannot be withdrawn by selecting an empty value | A record stops being shown when its `review_status` is no longer `approved`. U05 returns only approved perfumes that are not archived, and a brand only under the same rule |
 | **DB-7** | The database writes an audit entry for selections and conflicts, but none when a record is approved or hidden | The U04 command writes that entry in the same transaction. Number and SHA-256 of the identity decision go into the reason of the selection, because no column exists for them |
 | **DB-8** | The database accepts a retrieval time in the future, and a permission to show without licence or credit | The U04 command refuses both. U06 checks the credit again before sending; without it the field is `unavailable`, as READ-1 says |
-| **DB-9** | READ-1 allows one origin record for each field, but a brand rests on two facts, and a note list on many | One origin record only if publisher, licence and credit are the same for all of them, with the **oldest** review and permission dates and the link of the shown name. Otherwise `unavailable`. *Not tried; for U05-1* |
+| **DB-9** | READ-1 allows one origin record for each field, but a brand rests on two facts, and a note list on many | One origin record only if publisher, licence and credit are the same for all of them, with the **oldest** review and permission dates and the link of the shown name. Otherwise `unavailable`. *Tried by the author on 2026-12-25 for a brand, not for note lists; DPT-PLAN-019, section 2* |
 | **DB-10** | Brand and perfume need a unique short name (`slug`) that no claim contains | The record's own UUID. Never a source key, and no name that could look like an accepted fact |
 
 ### DB-2: who writes
@@ -316,7 +318,7 @@ Way A gives the role membership in `dpt_curator`, which today may also change pu
 | Unit | Must be shown |
 |---|---|
 | **U04** | A value with permission to store only ends without selection and without a catalogue value. The writer cannot write into another area; the reading login cannot write at all. A second permission for the same file row works. Approving and hiding leave an audit entry. A future time and a missing licence or credit are refused |
-| **U05** | Draft, archived and reopened records are never returned. Lost permission for name, brand and one other field: three different results. One origin record for a brand from two facts |
+| **U05** | Draft, archived and reopened records are never returned. Lost permission for the name or the brand hides the perfume; for another field, only this field is `unavailable`. One origin record for a brand from two facts |
 | **U06** | A required credit that is missing makes the field `unavailable`. All cases of `web/tests/read-1-cases` (IMP-READ-01), and the behaviour cases that its README leaves to U06 |
 
 ### Effect on the order

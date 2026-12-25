@@ -1434,3 +1434,7 @@ One skipped U03 test ran for the first time (author only, no commit on #43). The
 ## 2026-12-25 — DPT-PLAN-015 S36: planning review of U01 r14, guide for the claim review
 
 New: a guide for the person who will review the 46 claims, and the record of the planning review. Corrected: seven pages that placed the claim review inside BatchA, promised a mark that a claim record does not have, or gave the four answers a wider meaning. No contract text, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S36_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S37: core catalogue topic, gap before U05 recorded
+
+New on another branch: DPT-PLAN-019, the read contract for name and brand. Here: the status page shows that U05 waits for the notes unless the Owner accepts MC-2, and withdraws its earlier advice against a paper for U05. The task proposals name the current state of DPT-PLAN-018, and DB-5 and DB-9 point to the later texts. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S37_Report]]

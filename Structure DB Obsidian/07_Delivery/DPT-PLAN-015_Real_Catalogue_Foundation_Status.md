@@ -45,7 +45,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | Unit | Prepared | First thing to settle | Waits for |
 |---|---|---|---|
 | **U04**, storing | **For name and brand: a complete plan, DPT-PLAN-018 r3** (2026-12-25), reviewed and accepted as planning, with write role, input, evidence sheet, refusals and undo; tried by the author with 141 invented cases; **on `main` since 2026-12-25 (#60)** | Building may start before the first real record (MC-1, accepted), but only after the conditions of its section 8. **What happens to a stored value whose permission ends must be decided before the first real row** | U01, U02, U03 |
-| **U05**, reading | Two read functions and their rules | Which rows the application may read (DB-5, DB-6). **The storage plan r3 gives it a rule:** the perfume and its brand must both be approved, permitted now and decided together; one origin record for a brand (DB-9) | U03, U04 |
+| **U05**, reading | **For name and brand: a plan, DPT-PLAN-019 r2** (2026-12-25), **not reviewed,** LOCAL_ONLY: which perfumes are visible, the rights of the reading login, three reads, speed. Tried by the author with 91 invented cases | Its planning review, then P19-1 and **P19-2 (MC-2)**. Without MC-2 the first perfume waits for the notes | U03, **all of U04** |
 | **U06**, service | Two operations, limits; 70 recorded answers and 12 behaviour cases on `main` (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)) | Nothing new; READ-1 is the design | U05 |
 | **U07**, pages | What V1.2 can reuse, seven tasks, 44 approved texts, one text for each state, final specification of a first step without real data (U07-A) | UP-G1, H-1, H-2 for real data | U06 |
 
@@ -64,10 +64,10 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 | **U02** identity and edition | **U02-NB in force** (names, brands; policy r4, planning only). **U02-MN** (materials, notes): no contract. A1 proposed | U02-NB: nothing more. U02-MN: a contract text, not needed for the first perfume | r4: **ACCEPT AS PLANNING,** ChatGPT, 2026-12-25. **PENDING:** A1 by a person | Who is the person for A1 (A1-P); second person (P2) | U01 for accepted claims; A1 for an edition that is not stated |
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44). Code and image s13a technically accepted; the B-2 correction, M6-PX in the tests and W-R7 r15: **review of 2026-12-25 incomplete, nothing closed.** **Two steps accepted as planning** (S1-P): stage D (development) and stage O (operation), in force since the merge of #59 | Nothing before the technical review | **With own runs, for stage D:** B-2, M6-PX, B-3 for s14b, T39, T46, the runbook, **and whether the window rule is separate from the code (AS-2b).** **For stage O:** PB-1 to PB-3, W-R7, C-PUBLIC-H, C-PROV and the rest | Who does the own runs after E2 and E3 (S1-R, second part) | These reviews; **E2 and E3 are with Technical Reviewer 1.** **The circle between W-R7 and C-PROV is answered (#59, in force)** |
 | **U04** storing facts | NOT STARTED. **Name and brand (U04-NB): plan DPT-PLAN-018 r3 accepted as planning** (P18-1, and P18-2 for MC-1), in force since the merge of #60. Notes (U04-MN): nothing | U04-NB: nothing more. U04-MN waits for U02-MN | A security review of the write role **before building starts** ([[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]], ready); then code | An exact task for building. Later the rights to store and to show, and what happens to rows after a permission ends | U01, U02, U03. With MC-1, building waits for the contracts of U01 and U02-NB, DATA-01, **DATA-04** and stage D |
-| **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
-| **U06** read service | NOT STARTED; the design exists. **Shared test cases MERGED** (IMP-READ-01, #58, `88576b2`) | Nothing more before U05. The service must later show B-01 to B-03, B-10 to B-12, the search in notes (B-09), D-01 to D-05 and S-01 | Plan, then code | Merge only | U05 |
+| **U05** reading facts | NOT STARTED. **Name and brand (U05-NB): plan DPT-PLAN-019 r2 written,** not reviewed, LOCAL_ONLY | Nothing more before the review | Planning review now; a security review of its sections 2, 4, 5 and 7 **before building**; then code | P19-1, **P19-2 (MC-2)**; an exact task for building | U03, **all of U04 with the notes.** With MC-2 only U04-NB |
+| **U06** read service | NOT STARTED; the design exists. **Shared test cases MERGED** (IMP-READ-01, #58, `88576b2`) | Nothing more before U05. The service must later show B-01 to B-03, B-10 to B-12, the search in notes (B-09), D-01 to D-05 and S-01 | Plan, then code | Merge only | U05. With MC-2, for name and brand, only U05-NB |
 | **U07-A** pages without data, local preview | Plan merged with #55; **built as IMP-WEB-05,** Draft #56, acceptance pending, in its own workstream | Building, permitted since the merge of #55 | Later a functional review and a person with a screen reader | The look at the pages | Nothing |
-| **U07-B** live pages | BLOCKED; V1.2 merged, 44 texts approved, L1 = R as a plan | Nothing before U06 | Specialized review of H-1 and H-2; then code | Right to show; UP-G1 | U03, U06, H-1, H-2, UP-G1 |
+| **U07-B** live pages | BLOCKED; V1.2 merged, 44 texts approved, L1 = R as a plan | Nothing before U06 | Specialized review of H-1 and H-2; then code | Right to show; UP-G1 | U03, U06, H-1, H-2, UP-G1. MC-2 changes only the edge from U06 |
 | **U08** taking in one image | NOT STARTED | Rights research for one file | Plan, then code | Permission for each image | U02, U03, U04; an accepted perfume or note |
 | **U09** storing and showing images | NOT STARTED | Storage options; screen-reader text in two languages | Plan, then code | Right to show the image | U06, U07, U08 |
 | **U10** data ready for matching | NOT STARTED | Proposal for one note vocabulary | Plan | DATA-04; the rule for materials that are not notes | U02, U04; accepted notes |
@@ -87,7 +87,7 @@ U04 to U06 may be tested with invented test rows. That does not replace an accep
 | **Needs a decision of the Owner** | Section 8, "Still open" |
 | **Stays blocked** | Every real perfume: U01, U02, U03, and so U04, U05, U06, U07-B and U08 to U13. Also the live 404, G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01, UP-G1 |
 
-The papers named under "Can be prepared" for U05 and U08 to U13 are possible, but **not recommended now:** they would wait for the same reviews and would bring no perfume closer. The paper for U04 is written (DPT-PLAN-018).
+The papers named under "Can be prepared" for U08 to U13 are possible, but **not recommended now:** they would wait for the same reviews and would bring no perfume closer. The paper for U04 is written (DPT-PLAN-018). **Corrected on 2026-12-25 for U05:** this page also advised against its paper. That was wrong. DPT-PLAN-018 keeps U05 behind the notes, which have no contract, so the way to the first visible perfume had a gap that only a new, reviewed change of the map can close (MC-2).
 
 ## 5. Later features, U08 to U13
 
@@ -117,7 +117,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 
 | No. | Blocker | Closed by |
 |---|---|---|
-| B7 | U05 and U06 built and reviewed | Agent, reviewers |
+| B7 | U05 and U06 built and reviewed. **Before that: MC-2 accepted, or all of U04 with the notes** | Agent, reviewers, Owner |
 | B8 | **DONE 2026-12-23:** V1.2 (#48) merged, as the base of the live pages | – |
 | B9 | Amendment r5 (#51): checked, L1 = R, **merged 2026-12-23**. **Open:** H-1 and H-2, and the tests of the live 404 | Specialized reviewer, Owner |
 | B10 | Permission to show any further field; the 44 texts are approved since 2026-12-23; UP-G1; U07 built and reviewed | Owner, agent, reviewers |
@@ -129,6 +129,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 | **The next documents in force:** policy r4, the two steps of U03, the storage plan | **Done,** 2026-12-25 (#50, #59, #60) | A1, U01 r14, own runs |
 | **The next core code,** U04 for name and brand, with invented rows | The merged storage plan. **With MC-1:** contract of U01 (with DATA-01 and DATA-04), policy r4, U03 stage D, security review of the write role. **Without MC-1:** B1, B3, B5 and B6 | U05 to U07; A1; with MC-1 also every real record |
 | **The first real perfume, stored** | The same, B2 and B4, and U04 built and reviewed | Notes, image, matching |
+| **The first real perfume, visible** | Also B7 to B10. **With MC-2** U05, U06 and U07 follow for name and brand; **without it** first the notes: a contract for U02-MN, then one for U04-MN | Image, matching |
 
 **Can wait:** images, matching, collection, deployment outside this computer, a Thai display font, showing the concentration and the notes of the first perfume, the other 39 claims, the validator follow-ups F1 to F3, more mock pages.
 
@@ -145,6 +146,7 @@ done                  shared test cases for U06 (IMP-READ-01, 2026-12-24)
 then                  U01 security review ► Q-F ► BatchA ► planning PR ► BatchB
                       ► checking program and signed empty ledger ► seven claims ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
+                      from U05 on only with MC-2; without it the notes come first
 ```
 
 1. **Ask for the open reviews at the same time.** They do not wait for each other. Each reviewer needs a fresh session, and must not have written the document.
@@ -198,6 +200,9 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **U1** | Who does the security review of U01 r14? | Another model family or a person. Decide it after the check of the corrections | Text below |
 | **S1-R** | **Answered for B-2 and M6-PX in T11** (E2, E3): Technical Reviewer 1, [[Post_PR30_Owner_Decision_Register]], section 22. Who does the rest: T39, T46, W-R7 r15, the separation of the window rule, the write role of U04? | A person with Docker and, for the security parts, experience with PostgreSQL, or an agent the Owner explicitly authorizes. It can be decided after E2 and E3. **Without it, neither U03 nor the building of U04 can move** | [[2026-12-25_Core_Sprint_Successor_Review_Request]], section 5; for the write role [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]] |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
+| **P19-1** | Accept the read contract DPT-PLAN-019? | After its planning review, not before | `DPT-PLAN-019_r2_Review_Request.md`, branch `plan/dpt-plan-019-read-contract` |
+| **P19-2** | Accept MC-2, a limited exception: U05, U06 and U07 for name and brand after U04 for name and brand? | Yes, if the review finds no forgotten condition. Without it the first perfume waits for the notes | The same plan, section 9 |
+| **P18-6a** | What happens to stored rows after a permission has ended or was withdrawn? | Ended: keep them hidden. Withdrawn: decide case by case. **If "delete" can ever be the answer, say it early:** today's database cannot delete these rows, so a deletion needs its own plan and review before the first real row | [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]], section 6a |
 
 **Message 2 for A1 can be sent now, to a person.** Message 1 (policy r3) is replaced and is not sent. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 
