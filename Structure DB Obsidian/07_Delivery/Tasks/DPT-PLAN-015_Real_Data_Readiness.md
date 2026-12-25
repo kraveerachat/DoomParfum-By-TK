@@ -120,6 +120,10 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_DPT-PLAN-015_S36_Report]] | S36 | `1892006fedc212c4627a46a7dc84c23412d05cb5cc2f0de779830e0eadd78543` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S36_Summary]] | S36 | `cbc513bb17e9d7ffad04526cc144527ca995bf7b3907f56a5682debc0fbd10ee` | PUBLIC_SAFE |
 | [[2026-12-25_U01_r14_Planning_Review]] | S36 | `b4a40df6c4de6f43c514d6c11fbe6de0ef2fe4bd68cf3d38540b3d43ddaf132e` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S37_Report]], shared with DPT-PLAN-019 | S37 | `512daf2b3aca59160054cb35f8ec2ca61792c8e001489097b123aa22362df975` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S37_Summary]], shared with DPT-PLAN-019 | S37 | `d51f1daa6c9d17cd29a37fbaff671327377fe91b6abd6906a757c964b457dc23` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S38_Report]], shared with DPT-PLAN-019 | S38 | `88c1ed386c771da0699d34d3a51d39b725872e2d1f174097de9f2780e9a88fbb` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S38_Summary]], shared with DPT-PLAN-019 | S38 | `5fc4a884e1d605b202b0a3fae6a21dfbd86dcfabc6f18a8677c5892bb6d4ffad` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -659,3 +663,16 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A for this task; r
 - **Not run:** tests of U03, website suites, any independent review; no code changed. The database tests for images (`test_image_validation.py`) were started by accident with a too wide pattern; their database class stopped with an error, because the project's test database is not running. It was not started, and nothing in it was changed.
 - **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S37 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication of the two branches. Then the planning review of DPT-PLAN-019, P19-1 and P19-2.
+
+### Session S38: answers to the review of the read contract, state of #62 and U01
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `a8ca040ee86ff81c1d1d29724b631a011f6b53d5`. Full record: [[2026-12-25_DPT-PLAN-015_S38_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S38_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** this branch at `a8ca040` as Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), and DPT-PLAN-019 at `19ab7e9` as Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61). Read back on 2026-12-25 at 13:43 UTC. The permission has ended.
+- **Independent reviewer decision:** none for this task. DPT-PLAN-019 r2: CHANGES REQUIRED, MC-2 accepted as planning (ChatGPT, planning only). The record is on the branch of #61.
+- **Work:** status page, task proposals, review set, backlog, project status and three logs follow plan r3 (`d7072748a7b83f41c73df2cbc29ffb6de474e587`) and the two open PRs.
+- **U01 and #62:** the five findings of the planning review are corrected by the author and **not confirmed.** No answer of the short check is recorded. The two public pages that the check refers to were not touched. #62 stays Draft until that answer is recorded.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any independent review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S38 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of #61 and #62. Then the short review of r3, and the answer of the U01 check.

@@ -12,6 +12,17 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Read contract reviewed: four corrections made, not confirmed yet
+
+Supersedes "Not reviewed" and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019,** Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): ChatGPT reviewed r2, CHANGES REQUIRED. r3 answers the four findings. It waits for its publication and a short second review.
+- **MC-2 is accepted as planning by the reviewer.** It is in force only after the Owner's answer (P19-2) and the merge.
+- **New question to the Owner: P19-3,** letters in the search.
+- **The records of S35 to S37** are Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62). That PR waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S38_Report]].
+
 ## 2026-12-25 — Core catalogue as one topic; the plan for reading name and brand is written
 
 Adds to the entries below, which stay valid.
