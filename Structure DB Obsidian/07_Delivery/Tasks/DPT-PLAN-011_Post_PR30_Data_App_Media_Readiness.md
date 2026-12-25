@@ -1766,3 +1766,24 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Report.md` | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Summary.md` | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` |
+
+### 2026-12-25 — DPT-PLAN-011 W-R7 S17: proposed answer to the circle with C-PROV (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `5a8d2c76a0008b700f19b2cdce57e3570023586c`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** #44 moved from `cb34a1f` to `5a8d2c7` by one Owner authorization, now ended. Published 2026-12-24T19:31:53Z, read back 19:32:17Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S16.
+- **The circle:** W-R7 may be merged only after C-PROV has shown PB-2, and C-PROV as written uses the W-R7 procedure. **Proposed answer:** `Post_PR30_U03_Amendment_Acceptance_Stages.md`, clause AS-4a, branch `plan/p30-u03-acceptance-stages`, commit `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`. First a live server without any login, and its evidence for PB-2; then the merge of W-R7; then login and activation. **Not reviewed, not in force.**
+- **Why it is not in this PR:** #44 stays blocked until PB-1 to PB-3 are shown. An answer inside it could not take effect before.
+- **Unchanged:** W-R7 r15 (`27e144bd3d4e78581adccabdf6feafe623c38156`, SHA-256 `3bfac055e1132abb362bb9179a9c81e2eac10783599b5f949840c2c8b4e1f0db`), OD-W7-5 (a), migrations, receipts. No new revision.
+- **Not run:** any experiment.
+- **Conditions for the merge of this PR:** review of S12-W7-02 and S12-W7-03; the Owner accepts r15 as a design; PB-1, PB-2 and PB-3 shown with evidence; a final check; the one receipt; Owner merge. If the amendment is merged, this PR belongs to stage O (operation) and does not hold up stage D of U03.
+- **Next action:** part C of the one review request, `2026-12-25_Core_Sprint_Consolidated_Review_Request.md` (branch of #50, commit `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `b2f3c7390e9978475c9e6e295c228204496d0da3`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Report.md` | `8964380f7eaa7ab97ef2c7fd09c0aeab812156db689173a05d0f7dde5d9815c8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
+
+The overview logs are updated on the branch of the record task only.
