@@ -12,11 +12,291 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — U02-NB accepted as planning; two texts wait for a second look
+
+Supersedes "after policy r3 is accepted" in the entry below.
+
+- **U02-NB accepted** by the Owner: policy r4 for names and brands, planning only. In force on `main` with the merge of #50. It accepts no claim, identity, right, amendment A1 or building.
+- **Second look asked from ChatGPT:** U03 accepted in two steps (#59, r2) and the storage plan for name and brand (#60, r2).
+- **U03 is BLOCKED.** The review of the U03 code and W-R7 r15 is incomplete; a technical reviewer with own runs is not named.
+- **No approved core building task is free.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
+## 2026-12-25 — Test cases for the read service merged; U03 review request ready
+
+Supersedes "#57 is not merged, so IMP-READ-01 is not started" in the entry below.
+
+- **`main` is `88576b2`.** The Owner merged DPT-PLAN-017 (#57) and IMP-READ-01 (#58).
+- **#43, #44 and #50** have this `main` locally. Reviewed code, contracts and receipts are unchanged. LOCAL_ONLY.
+- **U03 is BLOCKED.** One request for ChatGPT covers what can be judged by reading. Own runs on a disposable database are a separate step.
+- **No approved core building task is free.** The next document is the storage contract of U04, after policy r3 is accepted. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4, 6 and 8.
+
+## 2026-12-25 — DPT-PLAN-017 revised; no new answer for the real catalogue
+
+ChatGPT assessed DPT-PLAN-017 r1: READY WITH CHANGES. Revision 2 answers the five findings (local, not checked). #57 is not merged, so IMP-READ-01 is not started. Policy r3, A1, U01 and U03 have no reviewer answer. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-24 — U04 to U06 compared with the database
+
+Ten gaps between the proposals for storing and reading and the real database are recorded (DB-1 to DB-10, [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 15). One changes the order of decisions: permission to show name and brand is needed before U04. No reviewer has answered for #50 or #57. Nothing is accepted; LOCAL_ONLY.
+
+## 2026-12-24 — #50 and DPT-PLAN-017 published as Drafts
+
+Supersedes "LOCAL_ONLY" in the entry below. On GitHub: Draft #50 `c3ffab4` and the new Draft [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) `5adddcc`. Both wait for reviewers; nothing is accepted. IMP-WEB-05 has its own Draft #56.
+
+## 2026-12-24 — #55 and #54 merged; sprint rules in force
+
+Supersedes the entry below.
+
+- **`main` is `b424475`.** The Owner merged #55 (`c90600f`) and #54 (`b424475`). The rules for sprints are in force.
+- **In progress:** IMP-WEB-05, the pages without mock data, in its own workstream.
+- **New, LOCAL_ONLY:** DPT-PLAN-017, a plan for shared test cases of the website and the future read service. Nothing is built.
+- **Still waiting for reviewers:** policy r3 and amendment A1; U01 r14, hand-over not allowed; U03. 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no right to store or show.
+- **Next:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
+## 2026-12-24 — #55 and #54 published, Ready for Review
+
+Supersedes "Local, not published" and "Next" in the entry below. On GitHub: #55 `d1b4c15`, #54 `5d7fd52`; not merged. The sprint rules are not in force; IMP-WEB-05 is not started. **Next:** the Owner merges #55, then #54.
+
+## 2026-12-23 — Plan r3 and sprint rules r5 reviewed: READY; waiting for the Owner
+
+Supersedes "Open" and "Next" in the entry below.
+
+- **Review:** both READY; all seven findings closed. One note for the later look at the pages (P16-DN01).
+- **Local, not published:** closeout of #55 `d1b4c15` and #54 `5d7fd52`, each with its receipt. The sprint rules are in both rule files on the branch of #54 and **not in force.**
+- **Prepared, not permitted:** IMP-WEB-05. V1.2 tests on the unchanged code passed again (215 unit, 330 Chrome, 330 Edge; author).
+- **Next:** the Owner allows the publication, then merges #55 and #54.
+
+## 2026-12-23 — Plan r3 and sprint rules r5 published; second check open
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** Drafts #55 `e52eb53`, #54 `454264b`, #50 `c9b8045`. `main` is still `902cf08`.
+- **Open:** one short second check of plan r3 and rules r5; the message is in [[DPT-PLAN-015_Review_Handoff_Set]]. No finding is closed.
+- **Prepared, not permitted:** building U07-A, and the change of both rule files.
+- **Next:** the reader's answer, receipts, the Owner's merges.
+
+## 2026-12-23 — Two reviews answered: plan r3 and sprint rules r5
+
+Supersedes "Waiting for reviewers" and "Next" in the entry below. The published heads there are still right.
+
+- **Reviewed by ChatGPT, documents only:** the plan for the pages without mock data (r2) and the rules for sprints (r4), both READY WITH CHANGES. All seven findings are answered in plan r3 and rules r5. **A short second check is open;** nothing is accepted yet.
+- **LOCAL_ONLY:** plan r3, rules r5 and the new records of #50, #54 and #55. `main` is still `902cf08`, both rule files are unchanged, no website code changed.
+- **Dependencies of U01 to U13 in one table:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 4.
+- **Still without a reviewer:** policy r3 and amendment A1; U01 r14, hand-over not allowed; U03. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication, second checks, receipts, the Owner's merges of #55 and #54, then building the local preview U07-A.
+
+## 2026-12-23 — Four texts published and waiting for reviewers
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** Drafts #50 `03ebac3`, #54 `bbf65cf` and the new #55 `f006af8` (DPT-PLAN-016). `main` is still `902cf08`.
+- **Waiting for reviewers, nobody appointed:** the plan for the pages without mock data, the rules for sprints, policy r3 and amendment A1. [[DPT-PLAN-015_Review_Handoff_Set]]
+- **Building of U07-A** is prepared on the branch of #55 and not permitted before review, receipt and merge.
+- **Next:** the Owner names reviewers.
+
+## 2026-12-23 — #51 merged; plan for the pages without mock data final; rules for sprints agreed
+
+Supersedes the state of `main` and #51, and "Next", in the entry below.
+
+- **`main` is `902cf08`:** the Owner merged #51. A missing live record will be answered by a redirect to a fixed 404 page. This is a plan only; H-1, H-2, UP-G1 and U03 stay open, and the live 404 stays blocked.
+- **Owner directions, planning only:** P16-1, P16-3 and P16-4 yes; P16-2 yes under conditions and never for live. DPT-PLAN-016 revision 2 is the final specification. Nothing is built.
+- **Rules for sprints (#54):** W-1 to W-3 yes. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` are unchanged until review and merge.
+- **LOCAL_ONLY:** the new states of #50, #54 and DPT-PLAN-016.
+- **Still waiting for reviewers:** policy r3 and amendment A1, [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication, then the planning reviews of DPT-PLAN-016 and #54.
+
+## 2026-12-23 — #51 Ready for Review; plan for the pages without mock data
+
+Supersedes "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** #51 `9783178`, **Ready for Review**; #50 `cd1492c` and the new #54 `503f0b0` (workflow proposal), Drafts. `main` is still `540d049`.
+- **Merge checklist for #51:** [[2026-12-23_DPT-PLAN-015_S18_Report]], section 3. The merge accepts a plan only; the live 404 stays blocked.
+- **New, LOCAL_ONLY:** the plan DPT-PLAN-016 for pages without invented and without real data (U07-A), on its own branch. Nothing is built.
+- **Still waiting for reviewers:** policy r3 and amendment A1, [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** the merge of #51, then the Owner's review of DPT-PLAN-016.
+
+## 2026-12-23 — Mock catalogue V1.2 merged; L1 answered for planning
+
+Supersedes the state of #48, "404 revision 5" under "Waiting for reviewers" and "Next" in the entry below.
+
+- **`main` is `540d049`:** the Owner merged #48. V1.2 is accepted as a mock on one computer, not for live or shared use.
+- **404 for missing records:** revision 5 is reviewed; the Owner chose L1 = R for planning. The receipt is on the branch of #51, LOCAL_ONLY. H-1, H-2 and UP-G1 stay open, the live 404 stays blocked.
+- **Live catalogue:** the plan for U04 to U07 separates what can be planned now from what is blocked: [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 11.
+- **Still waiting for reviewers:** policy r3 and amendment A1, nobody appointed; U01 r14, hand-over not allowed. 0 claims, 0 identities, no right to store or show.
+- **Next:** publication of #50 and #51, then the merge of #51.
+
+## 2026-12-23 — V1.2 ready for the Owner's merge; one package for policy r3 and A1
+
+Supersedes the published heads, "LOCAL_ONLY" and "Next" in the entry below.
+
+- **On GitHub, authorization ended:** #48 `8b001e6`, **Ready for Review**; #50 `d0012e2` and #51 `f5d8966`, Drafts. `main` is still `12f829a`; nothing is merged.
+- **Merge checklist for #48:** [[2026-12-23_DPT-PLAN-015_S16_Report]], section 3. The merge accepts the mock only.
+- **Waiting for reviewers:** 404 revision 5; policy r3 and amendment A1 ([[DPT-PLAN-015_U02_A1_Combined_Review_Package]]), nobody appointed; U01 r14, hand-over not allowed.
+- **New, LOCAL_ONLY:** the package, more exact plans for U04 to U13, and a proposal for sprints (`DPT-GOV-WORKFLOW-002`, own branch).
+- **Nothing accepted for the live catalogue:** 0 claims, 0 identities, no right to store or show. DATA-02 is in force unchanged.
+- **Next:** merge of #48, then the open reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
+## 2026-12-23 — V1.2 has its receipt; 404 revision 5; reviews for U02 and A1 ready
+
+Supersedes the published heads, "V1.2 waits for the second reading" and "Next" in the entry below.
+
+- **Drafts on GitHub, authorization ended:** #48 `3f1c704`, #50 `b5dc206`, #51 `b72c2d0`. `main` is still `12f829a`; nothing is merged.
+- **New, LOCAL_ONLY:** #48 with the second reading (ACCEPT WITH FINDINGS), a focused check of its finding and the one receipt, for the mock only; #51 with amendment r5; #50 with complete review requests for policy r3 and amendment A1.
+- **Nothing accepted for the live catalogue:** 0 claims, 0 identities, no right to store or show. DATA-02 is in force unchanged.
+- **Next:** publication, merge of #48, and the open reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
+## 2026-12-23 — Answers published, Owner decisions recorded
+
+Supersedes "LOCAL_ONLY", "0 texts" and "Next" in the entry below.
+
+- **Drafts on GitHub, authorization ended:** #48 `a5a950f`, #50 `8d42f30`, #51 `2e169cf`. `main` is still `12f829a`; nothing is merged.
+- **Owner decisions:** ACC48 B, WEB-01 to U07, review of 404 r4 commissioned, ED1 B, fresh reviewer for U02, all 44 live texts approved. No second person is named, and no private file may be handed over yet.
+- **New, LOCAL_ONLY:** amendment A1 to DATA-02, PROPOSED (`3fbc530`). DATA-02 stays in force.
+- **Nothing accepted:** 0 claims, 0 identities. V1.2 waits for the second reading.
+- **Next:** the five reviews, [[DPT-PLAN-015_Review_Handoff_Set]].
+
+## 2026-12-23 — External review of #48, #50 and #51 answered
+
+Supersedes "none is reviewed" and "Next" in the entry below; the rest of it stays valid.
+
+- **Review:** ChatGPT, bounded and without running anything. #48 ACCEPT WITH FINDINGS; #51 READY WITH CHANGES; U02 policy CHANGES NEEDED; U01 r14 not reviewed. It closes no gate. [[2026-12-23_PR48_PR50_PR51_Bounded_External_Review]]
+- **Answered, LOCAL_ONLY:** #48 `a5a950f` (website unchanged), #51 `2e169cf` (amendment r4), #50 with policy r3 (`6543af4`) and one decision for the 44 texts. GitHub still shows `1a33491`, `f6ca645` and `36d4a83`.
+- **Nothing accepted:** 0 claims, 0 identities, 0 texts. DATA-02 is unchanged.
+- **Next:** the Owner's answers, [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+
+## 2026-12-23 — Current truth after the merge of PR #53
+
+Supersedes the PR statements of the entries below.
+
+- **`main` = `12f829a4e07907031d65060aceaef2b9aa1fa5a4`.** [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) (IMP-OPS-01, validator repair) merged by the Human Owner on 2026-12-22T20:25:25Z. OBS-01 and F1 to F3 stay open.
+- **Drafts, published 2026-12-22T20:43Z, authorization ended:** #48 `1a33491`, #50 `36d4a83`, #51 `f6ca645`. All contain `main`; none is merged or reviewed.
+- **Owner directions:** D-LIVE-1 approved in principle; Thai phrase for LT-13. The other texts are open.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **Real data:** 0 accepted claims, 0 stored records. The real catalogue keeps its scope of 1,479 perfumes and 160 houses.
+- **All units, blockers and the shortest way:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **Next:** independent reviews of #48, #51, the U02 policy and U01 r14; the Owner's reading of the live texts.
+
 ## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
 
 - **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.
 - **IMP-OPS-01:** implemented and tested by the author at `9055644`, Draft PR #53. A non-author source review gives ACCEPT WITH FINDINGS; the reviewer did not run the full tests. The Owner accepts this evidence as sufficient (OPS1 = A) and the receipt is written. Publication and the Owner's merge are open.
 - **All other workstreams and gates are unchanged.** Details: [[IMP-OPS-01_Validator_Attachments]].
+
+## 2026-12-22 — Current truth after the merge of PR #46
+
+Supersedes the PR statements of the entries below; the table of areas in the entry "after session S7" stays valid. Read on GitHub at 2026-12-22T16:43:35Z.
+
+- **`main` = `101df04687d638f8abab24cc23f67588a4722703`.** #46 merged by the Human Owner on 2026-12-22T15:57:11Z.
+- **Drafts:** #48 `2facfd2`, #50 `cc52963`, #51 `dc5088e`, #52 `ab091df`. As published, they conflict with `main` in their logs. **Solved locally on all four branches;** publication needs an authorization.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **New, all proposed:** U02 identity and edition policy for the whole catalogue; revision r3 of the 404 amendment; revision r2 of the validator plan.
+- **Next:** publication decision, then reviews by non-authors. Details: [[DPT-PLAN-015_Real_Data_Readiness]], session S10.
+
+## 2026-12-22 — Current truth after the publication of #48, #50, #51 and #52
+
+Supersedes the PR statements of the entry below; its table of areas stays valid. Verified on GitHub at 2026-12-22T15:40:19Z.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Drafts, authorization ended:** #48 `2facfd2`, #50 `cc52963`, #51 `dc5088e` (revision 2), new #52 `ab091df` (validator plan).
+- **Ready for the Owner's merge:** #46 `3d0dcee`, first in the queue.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+- **Owner direction:** option R for the localized 404, not yet approved as an amendment.
+- **Next:** reviews by non-authors. Details: [[DPT-PLAN-015_Real_Data_Readiness]], session S8.
+
+## 2026-12-22 — Current truth after session S7
+
+Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub at 2026-12-22T15:22:40Z.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Published, authorization ended:** #48 `96d0200`, #50 `ca23e96` and the new #51 `3cd6881`, all Drafts without conflict.
+- **Ready for the Owner's merge:** #46 `3d0dcee`.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 author-tested; review checklist ready; reviewer not named |
+| Localized 404 for live pages | BLOCKED. Revision 2 recommends a redirect that works without JavaScript; Owner decision L1 |
+| Real data | All seven source files retrieved with real times. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| Live texts | 44 drafts wait for the Owner |
+| U01 | BLOCKED. Handoff for the planning reviewer ready; no reviewer commissioned |
+| U03 | BLOCKED. B-2 awaits its successor review; B-3, T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, L1, UP-G1 and D-LIVE-1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** [[DPT-PLAN-015_Owner_Decision_Packet_S7]].
+
+[[2026-12-22_DPT-PLAN-015_S7_Report]]
+
+## 2026-12-22 — Current truth after session S6
+
+Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub at 2026-12-22T14:43Z.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Published, authorization ended:** #48 `c68b5b9` and #50 `bf6a394`, both Drafts without conflict.
+- **Ready for the Owner's merge:** #46 `3d0dcee`.
+- **Unchanged:** #44 `cb34a1f`, #43 `1f2642e`; #8 deferred.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 author-tested and on GitHub; independent functional review not commissioned |
+| Localized 404 for live pages | BLOCKED. Amendment proposed, local; Owner decision L1 |
+| Real data | Six source files retrieved with real times, unchanged since November; `perfumes.csv` open (R-CSV). 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| U01 | BLOCKED. Package for the planning review ready; security review not commissioned |
+| U03 | BLOCKED, as in the entry below |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, L1, UP-G1 and D-LIVE-1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** [[DPT-PLAN-015_Owner_Decision_Packet_S6]].
+
+[[2026-12-22_DPT-PLAN-015_S6_Report]]
+
+## 2026-12-22 — Current truth after the publication of #43, #44, #46 and #50
+
+Supersedes the PR and next-action statements of the entry below, which stays as history. Verified on GitHub on 2026-12-22.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`**, unchanged. Nothing was merged.
+- **Published by the Owner's one-time authorization, now ended:** #46 `3d0dcee` (Ready for Review), #50 `d389172` (new Draft), #44 `cb34a1f`, #43 `1f2642e`.
+- **On hold:** #48 stays at `e0e5c51` and conflicts with `main`. The local branch is complete and solves the conflict. Owner decision P1.
+- **Deferred:** #8.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 author-tested again on current browsers; review package ready, independent review pending |
+| Localized 404 for live pages | LR-08-B BLOCKED on Next.js 16.4.6 for missing records (IMP-WEB-04, local). Owner decision L1 |
+| Real data | Retrieval record of 2026-11-10 found; Owner decision R. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| U01 | BLOCKED. The planning part of r14 is ready to be reviewed; the security review is not commissioned |
+| U03 | BLOCKED. B-2 awaits its successor review; B-3, formal T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, L1 and UP-G1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** nine Owner decisions in [[DPT-PLAN-015_Owner_Decision_Packet_S5]].
+
+[[2026-12-22_DPT-PLAN-015_S5_Report]]
+
+## 2026-12-22 — Current truth after PRs #45, #47 and #49
+
+Supersedes the Git, PR and next-action statements of the entries below, which stay as history. Verified on GitHub on 2026-12-22.
+
+- **`main` = `de3e1906668012c405116e5b28c156cfe760b57b`.** Merged by the Human Owner on 2026-12-22: PR #47 (`fd8404e`, plan for the mock catalogue V1.2), PR #45 (`c8a5181`, M6-PX) and PR #49 (`de3e190`, real-data readiness).
+- **Effective as planning:** M6-PX r9 for U03-T11 and T46 at prefixes 005 and 006; the readiness plan DPT-PLAN-015. Neither accepts an implementation, a claim or a decision row.
+- **Open Draft PRs:** #48 (IMP-WEB-03), #46 (merge records), #44 (W-R7), #43 (IMP-APP-01) and #8 (deferred). #43, #44, #46 and #48 hold newer local commits that are not published.
+
+| Area | State |
+|---|---|
+| Website on synthetic data | V1.1 merged. V1.2 built and author-tested; independent functional review pending |
+| U01 human review of claims | BLOCKED. Contract r14 awaits its independent review. 46 claims: 43 DEFER, 3 UNKNOWN, 0 ACCEPT |
+| U03 application login | BLOCKED. M6-PX integrated in the tests on #43, author-verified. B-2 awaits its successor review; formal T39, T46, C-PUBLIC-H, C-PROV and W-R7 are open |
+| U02, U04 to U06, U08 to U13 | NOT STARTED |
+| U07 live pages | BLOCKED by U06, LR-08-B and UP-G1 |
+| Production | None. Nothing is deployed |
+
+- **Next:** the Owner decisions in [[DPT-PLAN-015_Owner_Decision_Packet_S4]]. Order of work: [[DPT-PLAN-015_Milestone_Roadmap]].
+
+[[2026-12-22_DPT-PLAN-015_S4_Report]]
 
 ## 2026-12-21 — DPT-PLAN-011 M6-PX S14: r9 independently accepted; PLANNING_REVIEW_READY (local)
 

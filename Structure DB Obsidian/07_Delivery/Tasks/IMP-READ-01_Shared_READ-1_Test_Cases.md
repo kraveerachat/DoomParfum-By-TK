@@ -2,7 +2,7 @@
 id: IMP-READ-01
 project: DoomParfum By TK
 type: implementation_task
-status: in-progress
+status: merged
 owner: human-owner
 updated: 2026-12-25
 planning_pr: 57
@@ -20,8 +20,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Agent | Claude Code (author) |
 | Approved plan | [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]] r3, SHA-256 `a7132c42b8e4fda1564b8c18a1e99d85c86b7ed13b1b891643820c2dc0bff86f`, [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED 2026-12-24T18:33:59Z as `d6244a2aa2deb67699f8ee6c3aecf23e40fb2ff9` |
 | Branch, base | `test/imp-read-01-shared-read-1-test-cases`, from that merge commit |
-| PR | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58), Draft, published at `52695b5749c41527e6d523999e22e1c4b4d0485b` |
-| State | **Review: ACCEPT WITH FINDINGS, both resolved. Receipt written. Publication of the closeout and Owner merge PENDING** |
+| PR | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58), MERGED by the Owner 2026-12-24T19:15:37Z |
+| State | **Review: ACCEPT WITH FINDINGS, both resolved. Receipt written. MERGED as `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`.** Record: [[Decision_Log]], entry of 2026-12-25 on #58 |
 | Production mutation allowed | NO |
 
 ## Goal and scope
