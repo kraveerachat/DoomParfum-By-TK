@@ -2,7 +2,7 @@
 id: DPT-PLAN-019-OWNER-DECISIONS
 project: DoomParfum By TK
 type: decision_brief
-status: ready-for-owner
+status: answered
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, planning, decision, public-safe]
@@ -11,7 +11,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # Three decisions of the Owner: P19-1, P19-2 and P19-3
 
-**Ready to be answered.** The reviewer accepted r4 of [[DPT-PLAN-019_Read_Contract_Name_and_Brand]] as planning on 2026-12-25 ([[2026-12-25_DPT-PLAN-019_r4_Confirmation]]) and recommends yes to all three. Nothing is answered here; a recommendation is not the Owner's answer.
+**Answered by the Owner on 2026-12-25:** P19-1 yes, P19-2 yes, P19-3 yes, only these two exceptions. Exact words and limits: owner decision register, revision 13, section 23 (branch of [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)). The page below is the question as it was put.
+
+The reviewer accepted r4 of [[DPT-PLAN-019_Read_Contract_Name_and_Brand]] as planning on 2026-12-25 ([[2026-12-25_DPT-PLAN-019_r4_Confirmation]]) and recommended yes to all three; that was not the Owner's answer.
 
 | No. | Question | Yes means | No means | Recommendation |
 |---|---|---|---|---|
