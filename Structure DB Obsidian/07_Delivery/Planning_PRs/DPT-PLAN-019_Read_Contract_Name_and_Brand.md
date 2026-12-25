@@ -5,14 +5,14 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-25
-revision: r1
+revision: r2
 tags: [doomparfum, planning, database, read, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Read contract for the name and the brand of a perfume (U05, first part)
 
-**Planning only, revision 1.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-019_U05_Read_Contract]]. Nothing here is in force before the Owner merges it. The merge allows no real perfume to be stored or shown.
+**Planning only, revision 2.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-019_U05_Read_Contract]]. Nothing here is in force before the Owner merges it. The merge allows no real perfume to be stored or shown.
 
 ## 1. Goal
 
@@ -20,7 +20,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 | Included | Not included |
 |---|---|
-| Three reads: a page of the list, one perfume, and "has anything changed?" | The service that answers the website (U06), the pages (U07) |
+| Three reads: a page of the list, one perfume, and "may this answer still be sent?" | The service that answers the website (U06), the pages (U07) |
 | Perfume name, brand, and the origin of both | Concentration, year, notes, images: always "not available" here |
 | The rights of the database user of the service, for reading only | Sign-in and connection (U03), writing (U04) |
 | A proposed change of the dependency map, **MC-2** (section 9) | Any permission, claim or identity decision |
@@ -70,30 +70,37 @@ Each is **one statement.** So all its parts see the same moment.
 
 | Read | Input | Result |
 |---|---|---|
-| `list_page` | Search text, page size 1 to 20, the last ID of the page before or nothing | Up to `size` perfumes in rising order of ID; whether at least one more visible perfume follows; the mark |
-| `get_profile` | One ID | The perfume, or nothing; the mark |
-| `current_mark` | – | The mark |
+| `list_page` | Search text, page size 1 to 20, the last ID of the page before or nothing | Up to `size` perfumes in rising order of ID; whether at least one more visible perfume follows; the mark of section 4 |
+| `get_profile` | One ID | The perfume, or nothing |
+| `final_check` | The versions of the perfumes of one answer | Whether each of them is still visible and unchanged; their earliest end date |
 
 **Search** (P17-1, decided by the Owner on 2026-12-25): the text is a part of a name or of a visible brand, without regard to large and small letters, Unicode forms made equal, spaces around it ignored. It is plain text; `%`, `_` and `.*` are ordinary characters. **Both sides are prepared by the same expression in the database,** so that the two cannot drift apart: `lower(normalize(text, NFKC) COLLATE "und-x-icu")`. Notes, keys and hidden values are never searched. The new migration stops if the database is not UTF-8 or lacks this sort order.
 
 **The next page** is found with `size + 1`: the extra perfume is itself a visible one, and only its existence is reported.
 
-## 4. The mark: "has anything changed?"
+## 4. "Has anything changed?"
 
-READ-BUDGET-1 wants two things that need the same knowledge. A page handle must end when the selection or a permission changes, and permissions must be checked once more directly before sending.
+READ-BUDGET-1 asks this twice. A page handle must end when the selection or a permission changes, and permissions must be checked once more directly before sending. **These are two different questions, so there are two answers.** Both rest on the **version** of a perfume: the IDs of the perfume, its brand, both evidence rows, the three selected values and their permissions. The database does not let anybody change these values and permissions afterwards; a permission can only be withdrawn, and then the perfume is hidden.
 
-**The mark is a SHA-256 over all visible perfumes of the area:** for each the IDs of perfume, brand, both evidence rows, the three selected values and their permissions. Beside it stands the earliest end date of a permission.
+| | The mark | The final check |
+|---|---|---|
+| Question | May this page handle go on? | May this answer still be sent? |
+| Covers | All visible perfumes of the area, as one SHA-256 | Only the perfumes of this answer, with the extra one of section 3 |
+| Read | Together with each page, in the same statement | Afterwards, alone, on the **same connection** |
 
-| Event | Mark |
-|---|---|
-| Nothing changed; a write was refused | The same |
-| A perfume was added, taken back, renewed, or its permission withdrawn | Different |
-| A permission reached its end date, and nobody wrote anything | Different |
+| Event | The mark | The final check |
+|---|---|---|
+| Nothing changed; a write was refused | The same | Passes |
+| **Another** perfume was added, taken back, renewed, or its permission withdrawn | Different | Passes |
+| A perfume **of the answer** was taken back, renewed, or its permission withdrawn | Different | Fails |
+| A permission of a perfume of the answer reached its end date, and nobody wrote anything | Different | Fails |
 
-- **It is never sent to the website and never logged.** It tells whether something happened, not what.
+- **Neither the versions nor the mark are ever sent to the website or logged.** The mark tells whether something happened, not what.
 - **One mark for the whole area, on purpose.** A change of one perfume ends all open page handles; the visitor starts the list again. Writes are rare, and a finer rule would have more ways to be wrong.
-- **The final check** reads the mark again on the **same connection.** The accepted transaction mode, `READ COMMITTED`, lets the second statement see what others have written since the first.
-- Between that check and sending, only the end date can still pass by itself. U06 gets it, and compares it with the clock.
+- **Why the final check does not use the mark:** the accepted 100 ms count from the **end** of the check (U03 contract, E15), but what a statement saw is as old as its start. The check of one answer needs about 10 ms, the mark 50 to 130 ms (section 8).
+- The accepted transaction mode, `READ COMMITTED`, lets the second statement see what others have written since the first.
+- In the last 100 ms somebody can still withdraw a permission. READ-BUDGET-1 accepts that. An end date is known in advance: U06 gets it and treats it as a strict deadline.
+- An answer without perfumes has nothing to check here. The checks of the session, by U03, stay.
 
 ## 5. Rights of the login
 
@@ -136,7 +143,7 @@ One new Python module beside U03's code. It gets a connection that U03 has opene
 ```python
 async def list_page(conn, query: str, size: int, after: UUID | None) -> Page: ...
 async def get_profile(conn, profile_id: UUID) -> Profile | None: ...
-async def current_mark(conn) -> Mark: ...
+async def final_check(conn, seen: list[Version]) -> Check: ...
 ```
 
 - **No login name, area, table name or SQL is a parameter.** The area follows from the login.
@@ -166,18 +173,19 @@ So the building task changes, in the same PR as the migration:
 
 ## 8. Speed
 
-The dataset in question has 1,479 perfumes. The mark is built from all visible ones at each request, so it has to be fast. **The first version of the author's sketch was not:** 3.8 seconds with 2,000 perfumes, against an accepted limit of 3 seconds for a statement. With 10,000 a search was stopped without a result after 53 seconds, and a second attempt after four minutes. Cause: the planner of the database expected one row and compared everything with everything.
+The dataset in question has 1,479 perfumes. The mark is built from all visible ones for each page, so it has to be fast. **The first version of the author's sketch was not:** 3.8 seconds with 2,000 perfumes, against an accepted limit of 3 seconds for a statement. With 10,000 a search was stopped without a result after 53 seconds, and a second attempt after four minutes. Cause: the planner of the database expected one row and compared everything with everything.
 
 **Rule for building:** each of the three facts of a perfume is fetched by its key, one at a time (`LATERAL … LIMIT 1`), and the rule on observations is not tied to the single row. With that:
 
-| Statement, with the mark | 2,000 perfumes | 10,000 perfumes |
+| Statement | 2,000 perfumes | 10,000 perfumes |
 |---|---:|---:|
-| First page | 0.13 s | 0.63 s |
-| Search | 0.13 s | 0.64 s |
-| One perfume, without the mark | 0.01 s | 0.02 s |
-| The mark alone | 0.06 s | 0.29 s |
+| First page, with the mark | 0.11 s | 0.63 s |
+| Search, with the mark | 0.12 s | 0.66 s |
+| The mark alone | 0.05 s | 0.27 s |
+| One perfume | 0.01 s | 0.02 s |
+| Final check of a full page | 0.01 s | 0.02 s |
 
-Measured on the author's computer with copied invented rows. This is a size, not a promise. Without any statistics of the database, which is the state after a large write, the first page with 2,000 perfumes took 0.25 s.
+Measured on the author's computer with copied invented rows. This is a size, not a promise. Without any statistics of the database, which is the state after a large write, the first page with 2,000 perfumes took 0.27 s and the final check 0.01 s.
 
 ## 9. When may it be built, and when may it be used?
 
@@ -244,37 +252,37 @@ Proposed ID **IMP-DB-03,** to be checked when it is assigned. One branch, one PR
 | T19-05 | Permission renewed for perfume or brand: visible again without a new decision | Yes |
 | T19-06 | Brand with another credit: `unavailable`, no ID, no name, not found by search | Yes |
 | T19-07 | Missing and hidden perfume: the same bytes from the same statement | Yes |
-| T19-08 | The mark: all rows of section 4 | Yes |
-| T19-09 | A permission withdrawn between reading and final check, on one connection: the mark differs | Yes |
+| T19-08 | The mark and the final check: all rows of section 4 | Yes |
+| T19-09 | A permission withdrawn between reading and final check, on one connection: the final check fails | Yes |
 | T19-10 | The login reads exactly the columns and views of section 5, cannot name the tables below, cannot write, cannot take on a role; another application login sees nothing | Yes |
 | T19-11 | A condition that the login writes itself never gets a hidden value to see | Yes |
 | T19-12 | No function added; every rule that existed before is unchanged | Yes |
 | T19-13 | Start-up check: holds with the new list; stops with one column more, one less, or a right on `dpt_intake` | In part: the comparison was tried, not U03's code |
 | T19-14 | **With U03's real connection code:** the three reads work; a statement is stopped by withdrawal of the session, by a lost browser and by the time limit; no late result; the connection is not used again | No |
 | T19-15 | U03-T11 and U03-T46 repeated, new lists reviewed; the existing database tests pass unchanged | No |
-| T19-16 | 2,000 invented perfumes: each statement below 1 second on the test machine, with fresh **and** with missing statistics | Yes |
+| T19-16 | 2,000 invented perfumes: each statement below 1 second and the final check below 0.05 seconds on the test machine, with fresh **and** with missing statistics | Yes |
 | T19-17 | **The tests notice a missing rule:** each condition of the views and rules is left out once, and at least one test fails | Yes, 20 conditions one by one |
 | T19-18 | Letters: the same result as the website's comparison for every character | Yes, except 65 letters that the newest Unicode versions added and the database does not know yet |
-| T19-19 | No value of a perfume, no mark and no search text in a log or an error text | No |
+| T19-19 | No value of a perfume, no version, no mark and no search text in a log or an error text | No |
 
 Also: an independent functional review, and the two security reviews of section 9.
 
 ## 12. The trial behind this plan
 
-**Author's trial on 2026-12-25. It is no acceptance evidence and no independent review.** A sketch of the views and rules, on top of migrations 001 to 008, U03's `009` (Draft #43, SHA-256 `9b1ba032f41d453218683af6e3c142725ac0602a1b3f88cb1f5197afc3cc586d`) and the storage sketch of DPT-PLAN-018 r3; invented rows; two new PostgreSQL 16.15 without network, removed afterwards. **88 of 88 cases gave the expected result.** One of them confirms a gap in row M4 and not a success (section 7).
+**Author's trial on 2026-12-25. It is no acceptance evidence and no independent review.** A sketch of the views and rules, on top of migrations 001 to 008, U03's `009` (Draft #43, SHA-256 `9b1ba032f41d453218683af6e3c142725ac0602a1b3f88cb1f5197afc3cc586d`) and the storage sketch of DPT-PLAN-018 r3; invented rows; new PostgreSQL 16.15 without network, removed afterwards. **91 of 91 cases gave the expected result.** One of them confirms a gap in row M4 and not a success (section 7).
 
-**What the trial changed in the plan:** the start-up check that would stop the service (7); the first version that was too slow (8); the byte limits of READ-1 for names and credits follow from the character limits, so they need no own rule. Two mistakes were in the cases themselves and were corrected.
+**What the trial changed in the plan:** the start-up check that would stop the service (7); the first version that was too slow (8); the final check, which first read the whole area (4); the byte limits of READ-1 for names and credits follow from the character limits, so they need no own rule. Some mistakes were in the cases themselves and were corrected.
 
 **What it does not show:** no Python of the service ran, no real login with password and certificate, no stopping of a statement. The author wrote the rule, the sketch and the cases. No existing database was opened.
 
-The sketch is not part of this PR and is not to be copied without review. Its files are kept on the author's computer: `012_read_sketch.sql` `50e02ae79a149cafaae4362da20c31486386f9fb6feb7c2a0b3106d9f38af66d`, `013_disposable_login.sql` `0603f20ebabd65587eeb9f979b1fcb3d51869645c35e57aa875b1d3967ea41a1`, `run.py` `7fe84929c923c3c835bb35374140189341999a77698eb1143cfd793247d9e2ad`, `perf.py` `0e706964307cb2de3ce78b2b9dd5265809f1c6382ab350b39298be4f0e215154`, `scale.py` `df666aa441db834a4799a92f9aef02113daf64787fafe63431360c00a7ef5cfb`, `fold.py` `17230fa08a04651d8c4972034b3f4d8f682b386e753c3c0923658cc3da0a9768`.
+The sketch is not part of this PR and is not to be copied without review. Its files are kept on the author's computer: `012_read_sketch.sql` `50e02ae79a149cafaae4362da20c31486386f9fb6feb7c2a0b3106d9f38af66d`, `013_disposable_login.sql` `0603f20ebabd65587eeb9f979b1fcb3d51869645c35e57aa875b1d3967ea41a1`, `run.py` `4563a637ebac41a8547cc4487abd3a1519512c344f7358faaca5ac9fce040d84`, `perf.py` `0e706964307cb2de3ce78b2b9dd5265809f1c6382ab350b39298be4f0e215154`, `scale.py` `0dcb42c4ea3f8713d0540b2e4c8c9ea860a3ca72b7f31ddb2052030ff6679d8b`, `fold.py` `17230fa08a04651d8c4972034b3f4d8f682b386e753c3c0923658cc3da0a9768`.
 
 ## 13. What U06 gets, and what stays open there
 
 | U06 needs | It gets from here | Its own work |
 |---|---|---|
 | Page handle | The last ID and the mark | Binding to session, search text and size; 60 seconds; at most 128 |
-| Final check, at most 100 ms before sending | `current_mark` on the same connection, and the earliest end date | The order of the steps, and the repeat or refusal |
+| Final check, at most 100 ms before sending | `final_check` on the same connection, and the earliest end date | The order of the steps, the 100 ms after it, and the repeat or refusal |
 | Fields and origins | Values that fit READ-1 | The answer itself, its size limit, the origin's random reference, times in the form of READ-1 |
 | "Not available" | `None` | Which of the two forms of READ-1 it takes |
 
@@ -288,7 +296,7 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 |---|---|
 | Q19-1 | Does section 2 take over the rule of DPT-PLAN-018 completely, and do A1 to A4 only make it narrower? |
 | Q19-2 | Is the treatment of the brand right, above all: hidden perfume, or `unavailable` brand? |
-| Q19-3 | Does the mark fulfil what READ-BUDGET-1 asks for page handles and the final check, as far as U05 has to supply it? |
+| Q19-3 | Do the mark and the final check together fulfil what READ-BUDGET-1 asks for page handles and the final check, as far as U05 has to supply it? |
 | Q19-4 | Does MC-2 leave out a condition that is in force, or loosen one without saying so? |
 | Q19-5 | Can each row of section 11 be tested as written? |
 
@@ -305,4 +313,5 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 
 | Revision | Commit, SHA-256 | Result |
 |---|---|---|
-| r1 | This text | **Not reviewed** |
+| r1 | `c157aa68d9e55ad708ea83b8fdad9cf88984b24c`, `4d0fedff219f1bf608b4040f02cfabb25766b4746cd96ade7e91bf1a11ad8487` | Never published or sent. The author's own check found that the final check read the whole area, longer than needed (section 4) |
+| **r2** | This text | **Not reviewed** |
