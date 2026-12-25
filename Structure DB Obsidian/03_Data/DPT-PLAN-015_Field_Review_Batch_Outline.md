@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_outline
 status: draft-not-authorized
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-25
 tags: [doomparfum, data-review, provenance, planning]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -13,20 +13,22 @@ source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 
 A working outline for the human reviewer. **The review has not started and is not authorized.** Every answer column is empty on purpose. The outline does not replace the U01 contract; where they differ, the contract wins.
 
+> **Correction, 2026-12-25:** contract r14 asks only whether a value was copied correctly. How to compare, what the four answers mean and when the review happens: [[DPT-PLAN-015_U01_Claim_Review_Guide]]. It replaces the older, wider meanings that stood here.
+
 Sources: [[Post_PR30_Canonical_Field_Review_Packet]], [[DPT-PLAN-015_Five_Record_Source_and_Rights_Register]].
 
 ## 1. Before the first answer
 
-1. U01 contract accepted and BatchA authorized.
+1. U01 contract accepted, BatchA answered, and the later steps done, up to the signed empty ledger.
 2. DATA-01 answered formally; DATA-04 answered, because it fixes what "missing" means.
-3. The reviewer named, and the word "independent" in the packet settled for that person.
-4. The exact intended use stated, for example "private display in the app". An answer without a use counts as no answer.
+3. The reviewer named. The packet asks for an independent person; the Owner can answer only after a separate written decision.
+4. The exact intended use stated. Proposed in r14: `SOURCE_FIDELITY_REVIEW` (Q-C, open). Display is not a use of this review.
 5. The private source values available to the reviewer on this computer. They are not copied into this public repository.
 6. A decision on how to collect new evidence. Looking things up on outside sites needs its own approval.
 
 ## 2. Evidence
 
-Most evidence serves several claims, so collect it in this order.
+**The claim review needs only the pinned source file and the private preview, which belong to E1.** E2 to E8 are for the later decisions about identity (U02), storing (U04) and showing (U05, U07). Most evidence serves several claims, so collect it in this order.
 
 | Code | Evidence | Claims it serves | Known today |
 |---|---|---|---|
@@ -45,13 +47,13 @@ If E1 cannot be completed, record that as a finding. Canonical intake needs a re
 
 | Answer | Use it when | Effect |
 |---|---|---|
-| ACCEPT | The evidence supports the value, its meaning and the stated use | The claim can go on to identity mapping. It writes nothing and shows nothing |
-| REJECT | The evidence contradicts the value | The source value stays on record; it is not used |
-| DEFER | The evidence is not enough and none is expected soon | Stays as today |
-| REQUEST MORE EVIDENCE | You know what is missing | Name it. This does not approve collecting it |
+| ACCEPT | You compared the source cell with the recorded value, and they are the same | The claim can go on to identity mapping. It writes nothing and shows nothing |
+| REJECT | You compared them, and they differ | The source value stays on record; the recorded value is not used |
+| DEFER | No decision yet | Stays as today |
+| REQUEST_EVIDENCE | You tried and cannot decide, because something is missing | Name it. This does not approve collecting it |
 
 - A missing value (005, 018, 030) has nothing to accept. It stays UNKNOWN unless new evidence brings a value, which is then a new claim.
-- Accepting a note list says that these notes are listed. It does not say that the list is complete.
+- Accepting a note list says that these entries stand in the source, in this order and with any repeats. It does not say that the list is complete.
 - One answer covers one claim. "Accept all" is not valid.
 - A corrected answer is added as a new entry; the old one stays.
 
@@ -68,7 +70,7 @@ Claim ID · packet version and hash · evidence with its location and hash · in
 | 3. Second perfume | 014 to 026 | Same questions; check that the two products and editions are not mixed up | 13 |
 | 4. Materials | 033 to 046 | Same seven questions, twice | 14 |
 
-Within a perfume, answer identity first (`id`, `name`, `house_id`, `house`). If identity is not accepted, defer the other fields.
+Within a perfume, start with `id`, `name`, `house_id` and `house`. Every claim is still answered alone: whether the product is the right one is decided in U02, not here.
 
 ## 6. Answer sheet
 

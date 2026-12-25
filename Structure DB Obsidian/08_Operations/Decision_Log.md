@@ -921,3 +921,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Merges (Human Owner):** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) at 2026-12-25T07:22:28Z, `8dfd18760656e1fdb019cc21c116e88f7a5e8e97`; [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) at 07:22:43Z, `508fb9faa42fa40b7f7c298f759bf12926da48a1`. S1-P, P18-1 and P18-2 are in force as planning.
 - **Publication authorization (Human Owner), ended:** "Publish all four", read back 07:16:05Z.
 - **Not decided:** the rest of S1-R (E1, E4 to E9, AS-2b, T39, T46, W-R7 r15, the write role), U1, U2-H, A1, A1-P, P2, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: U01 r14 handed over for the planning review (U2-H)
+
+- **Human Owner decision:** "Yes, I'll send it", in answer to "Will you hand the U01 r14 review folder to ChatGPT?". Scope: the private folder with contract r14, Gate Package r14 and six public notes, for the planning review only. The Owner sent it; no agent sent anything.
+- **Independent reviewer decision (ChatGPT, planning only):** READY WITH FINDINGS, 3 MEDIUM, 2 LOW. [[2026-12-25_U01_r14_Planning_Review]]
+- **Routine agent decision:** the findings are answered in guides; contract r14 stays unchanged. The reviewer has not confirmed this.
+- **Not decided:** U3 (who answers the claims), U1, Q-F, any other hand-over, publication or merge. G-IND NOT SATISFIED. DATA-01, DATA-04 and SEQ-01 stay PENDING. BatchA is not authorized. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

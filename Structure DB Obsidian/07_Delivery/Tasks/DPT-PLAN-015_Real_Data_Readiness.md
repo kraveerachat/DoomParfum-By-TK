@@ -117,6 +117,9 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_DPT-PLAN-015_S34_Summary]] | S34 | `9a9bd0549bec35aa8dc5d68394d3df2d704bc05a10e7a41deb92ea05ee7f9a1d` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S35_Report]] | S35 | `394d16bf3c014321ed03d567daf66de0a5ace8e26e95d03387ef8aeb94600865` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S35_Summary]] | S35 | `c70956cbfe3f10494bd789716085b00339b585c63ce587e0ecca355ff2a02655` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S36_Report]] | S36 | `1892006fedc212c4627a46a7dc84c23412d05cb5cc2f0de779830e0eadd78543` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S36_Summary]] | S36 | `cbc513bb17e9d7ffad04526cc144527ca995bf7b3907f56a5682debc0fbd10ee` | PUBLIC_SAFE |
+| [[2026-12-25_U01_r14_Planning_Review]] | S36 | `b4a40df6c4de6f43c514d6c11fbe6de0ef2fe4bd68cf3d38540b3d43ddaf132e` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -631,3 +634,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dp
 - **Not run:** full U03 regression, T39, T46, database and website suites, any independent review.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 UNANSWERED; all gates; the one receipt of this task. S35 is LOCAL_ONLY.
 - **Next action:** the Owner decides U2-H, the hand-over of the two private files of U01 r14 to the planning reviewer.
+
+### Session S36: planning review of U01 r14
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `a97c256173ffc5e8c8c6e29793174d18bed1914a`. Full record: [[2026-12-25_DPT-PLAN-015_S36_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S36_Summary]].
+
+- **Human Owner, U2-H:** the review folder of r14 was handed to ChatGPT, for the planning review only.
+- **Review:** READY WITH FINDINGS, 3 MEDIUM, 2 LOW, [[2026-12-25_U01_r14_Planning_Review]]. It is no security review and does not satisfy G-IND.
+- **Answer:** [[DPT-PLAN-015_U01_Claim_Review_Guide]], seven corrected pages and a private guide to BatchA. Contract r14 is unchanged; no r15. All five findings are ANSWERED, NOT CONFIRMED.
+- **Checks:** validator tests 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits. The private guide to BatchA was compared line by line with section 14.1 of the contract, by the author.
+- **Not run:** any test of U03, database and website suites, any independent review. No code changed.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S36 is LOCAL_ONLY.
+- **Next action:** the Owner decides who answers the claims (U3). Then the reviewer's short check, then U1.

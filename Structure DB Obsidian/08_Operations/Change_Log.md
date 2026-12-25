@@ -1430,3 +1430,7 @@ The register, the decision log, the status pages and the review set record the f
 ## 2026-12-25 — DPT-PLAN-015 S35: core sprint, records
 
 One skipped U03 test ran for the first time (author only, no commit on #43). The private package for the planning review of U01 r14 was checked; nothing was sent. No code, plan text, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S35_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S36: planning review of U01 r14, guide for the claim review
+
+New: a guide for the person who will review the 46 claims, and the record of the planning review. Corrected: seven pages that placed the claim review inside BatchA, promised a mark that a claim record does not have, or gave the four answers a wider meaning. No contract text, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S36_Report]]

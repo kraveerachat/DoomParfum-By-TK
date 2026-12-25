@@ -64,7 +64,7 @@ A record appears in the list when its **name** is accepted and permitted. Everyt
 
 | Step | Missing now |
 |---|---|
-| Accept a claim | U01 contract r14 reviewed; BatchA authorized; DATA-01 and DATA-04 answered; a reviewer who may do it; evidence E1 to E8 |
+| Accept a claim | U01 contract r14 reviewed; BatchA answered with DATA-01 and DATA-04; the checking program built and accepted; the empty ledger signed; a named reviewer with an own task ([[DPT-PLAN-015_U01_Claim_Review_Guide]], section 6) |
 | Bind it to a product | The U02 contract; product, house and edition evidence (E2, E3) |
 | Store it | U03 and U04 accepted; a real retrieval time; storage permission |
 | Show it | U05 to U07 accepted; display permission for that field |

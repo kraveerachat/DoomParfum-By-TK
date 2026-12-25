@@ -11,7 +11,7 @@ source_of_truth: "../../README.md"
 
 # First real perfume: evidence and field-review packet
 
-What must be true before the first real perfume can appear with its name and brand. **Nothing here is answered or accepted.** The review waits for BatchA; identity work waits for U02.
+What must be true before the first real perfume can appear with its name and brand. **Nothing here is answered or accepted.** The review comes after BatchA and further steps ([[DPT-PLAN-015_U01_Claim_Review_Guide]], section 6); identity work waits for U02.
 
 > **Current state of the evidence, 2026-12-23: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2.** Section 3 below shows the state before the house was looked up.
 

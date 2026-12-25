@@ -19,7 +19,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
 | **3** | Identity policy for names and brands, now **revision 4** (U02-R) | `8550fbb` | **ChatGPT, in the existing conversation** (Owner, 2026-12-25; before: R-34, new chat) | Revision 3 got advice and **no verdict.** Revision 4: **ANSWERED** 2026-12-25: ACCEPT AS PLANNING, U02-NB only. **The Owner accepted U02-NB** on 2026-12-25. Nothing to send |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | **A person** (R-34); separate verdict | **PENDING,** nobody named |
-| **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
+| **5** | Data rules of U01 r14 (U2) | Two private files | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: READY WITH FINDINGS, 3 MEDIUM, 2 LOW ([[2026-12-25_U01_r14_Planning_Review]]). Corrected in guides, r14 unchanged. **PENDING:** a short check of the corrections |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
 | **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r3 | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: READY. **Merged by the Owner** on 2026-12-24 UTC, [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57). Nothing to send |
@@ -29,7 +29,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **12** | Storage plan for name and brand, DPT-PLAN-018 | r3 `e9c1f72` | ChatGPT, not the author | r1 and r2: CHANGES REQUIRED. r3: **ANSWERED** 2026-12-25, accepted as planning. **Merged by the Owner** on 2026-12-25, [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60). Nothing to send |
 | **13** | The write role of that plan, section 7, before building starts | r3 `e9c1f72` | A technical reviewer (S1-R), not the author. A planning review does not count | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]] |
 
-**What to send now: nothing to ChatGPT,** unless the Owner allows the hand-over for number 5. Numbers 11 and 12 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Number 13 waits for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
+**What to send now to ChatGPT: only the short check for number 5,** if the Owner wants it; section 5. Numbers 11 and 12 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Number 13 waits for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 
@@ -39,7 +39,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24 and 2026-12-25,** in the existing conversation and with that disclosure. For r4 it also says that its advice on r3 led to it |
 | 10 | Wrote none of the reviewed texts or code; states earlier advice (contract U03 r7, section 10) | **Yes, for reading.** It cannot do the required runs on a disposable database |
 | 4 | The same as 3 | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
-| 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
+| 5 | Another model family than the authors, or a person | **Yes,** and it stated that it reviewed r12 and r13 and has advised since. The Owner handed the files over on 2026-12-25 (U2-H) |
 
 Claude Code wrote all of these texts and cannot be their reviewer, in either workstream.
 
@@ -106,7 +106,9 @@ paper, and use the form in section 10 of the amendment. It is not in force.
 Accept no perfume, claim or right.
 ```
 
-## 5. U01 r14: ready, nothing is handed over
+## 5. U01 r14: answered, one short check left
+
+**State 2026-12-25:** the Owner handed the folder to ChatGPT (U2-H). Result: READY WITH FINDINGS, [[2026-12-25_U01_r14_Planning_Review]]. The author answered the five findings in [[DPT-PLAN-015_U01_Claim_Review_Guide]] and in a private guide to BatchA. **The author does not close them.** A small private folder for the reviewer's check is ready: a message, the two guides and the corrected Owner page. It holds no contract text and is not sent. The rest of this section is the state before the hand-over.
 
 **Private, held by the Owner:** contract r14, SHA-256 `9a97aa61587d9ba419ad6a6c08bfbadb2607de3ab7621b911ac0714ea36262e3`, and Gate Package r14, SHA-256 `1f633dffa86693e229395782ab8b075543dc14552f0aa39cf0ecc62a9f3a6c92`. Both hashes were computed again on 2026-12-23 and match. The private folder has a start page with the message for the reviewer, and a manifest of exactly these two files. **Nothing is sent or uploaded before the Owner separately and explicitly allows it.**
 
@@ -206,7 +208,7 @@ PLEASE STATE
 | 2 | Done and merged: L1 = R, as an accepted plan only | H-1, H-2, UP-G1; the live 404 stays blocked |
 | 3 | **Good, and U02-NB accepted by the Owner, 2026-12-25.** In force with the merge of #50 | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
-| 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
+| 5 | **Good, with findings.** After the check of the corrections and U3, the security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
 | 6 | Done and merged (`c90600f`). Building runs as IMP-WEB-05 | The Owner's look at the pages; every condition for real data |
 | 7 | Done and merged (`b424475`). The rules are in force | – |
 | 8, 9 | Done and merged (`d6244a2`, `88576b2`) | The behaviour of the service, in U06 |
