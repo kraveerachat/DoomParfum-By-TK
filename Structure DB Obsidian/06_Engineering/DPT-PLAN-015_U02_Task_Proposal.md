@@ -2,7 +2,7 @@
 id: DPT-PLAN-015-U02-PROPOSAL
 project: DoomParfum By TK
 type: task_proposal
-status: proposed
+status: accepted-planning-u02-nb-only
 owner: human-owner
 updated: 2026-12-25
 revision: r4
@@ -10,7 +10,14 @@ tags: [doomparfum, planning, real-data]
 source_of_truth: "../../README.md"
 ---
 
-# U02: identity and edition policy (PROPOSED, r4)
+# U02: identity and edition policy (r4)
+
+> [!NOTE]
+> **U02-NB accepted** by the Human Owner on 2026-12-25, as the planning contract for names and brands. Accepted version: this file at commit `8550fbbd140c0b2bb69f9f476803ef1920888d64`, SHA-256 `3da56a65cd744c3b79be2bc08628b29d7eb05e1aa41b18397f648912f919022d`. Independent planning review before that: ACCEPT AS PLANNING, U02-NB only ([[2026-12-25_Consolidated_Planning_Review]]). Decision: [[Post_PR30_Owner_Decision_Register]], section 20.
+>
+> Since that version only the status, the title and this note have changed. The text below is the accepted text, word for word; its remark that nobody has reviewed r4 yet describes the day it was written. It comes into force on `main` when the Owner merges the pull request that holds it.
+>
+> **Not accepted by this:** amendment A1 and option B, U02-MN (materials and notes), U02 as a whole, any claim, identity, right, database write or building.
 
 **For:** the independent planning reviewer, then the Human Owner. **Not authorized, no task ID assigned, nothing started.** This document accepts no claim, gives no right to store or show, and changes no accepted contract. **DATA-02 stays in force word for word.**
 

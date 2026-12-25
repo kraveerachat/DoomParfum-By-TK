@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — U02-NB accepted as planning; two texts wait for a second look
+
+Supersedes "after policy r3 is accepted" in the entry below.
+
+- **U02-NB accepted** by the Owner: policy r4 for names and brands, planning only. In force on `main` with the merge of #50. It accepts no claim, identity, right, amendment A1 or building.
+- **Second look asked from ChatGPT:** U03 accepted in two steps (#59, r2) and the storage plan for name and brand (#60, r2).
+- **U03 is BLOCKED.** The review of the U03 code and W-R7 r15 is incomplete; a technical reviewer with own runs is not named.
+- **No approved core building task is free.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
 ## 2026-12-25 — Test cases for the read service merged; U03 review request ready
 
 Supersedes "#57 is not merged, so IMP-READ-01 is not started" in the entry below.

@@ -15,7 +15,7 @@ For the Human Owner. State on 2026-12-25, `main` `88576b24f4ec5b0d827b0a86b7161b
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are built as IMP-WEB-05 (Draft #56, not accepted yet); the rules are in force. **The shared test cases for the read service are on `main`** (IMP-READ-01, #58, merged by the Owner on 2026-12-24). **On 2026-12-25 three texts were added:** policy **r4** for names and brands, an amendment that accepts U03 in two steps, and the plan for storing a name and a brand (DPT-PLAN-018). **ChatGPT reviewed them on 2026-12-25** ([[2026-12-25_Consolidated_Planning_Review]]): policy r4 is accepted as planning for names and brands, and the Owner may now decide on it. The two other texts needed changes. **Their revision 2 is written and waits for a second look:** [[2026-12-25_Core_Sprint_Successor_Review_Request]]. The questions about the U03 code and W-R7 stay open, because they need a technical review. Amendment A1 waits for a person.
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are built as IMP-WEB-05 (Draft #56, not accepted yet); the rules are in force. **The shared test cases for the read service are on `main`** (IMP-READ-01, #58, merged by the Owner on 2026-12-24). **On 2026-12-25 three texts were added:** policy **r4** for names and brands, an amendment that accepts U03 in two steps, and the plan for storing a name and a brand (DPT-PLAN-018). **ChatGPT reviewed them on 2026-12-25** ([[2026-12-25_Consolidated_Planning_Review]]): policy r4 passed as planning for names and brands. **The Owner accepted U02-NB on the same day** ([[Post_PR30_Owner_Decision_Register]], section 20). The two other texts needed changes. **Their revision 2 is written and waits for a second look:** [[2026-12-25_Core_Sprint_Successor_Review_Request]]. The questions about the U03 code and W-R7 stay open, because they need a technical review. Amendment A1 waits for a person.
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -32,7 +32,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 | Topic | What is ready | What is missing | Who acts |
 |---|---|---|---|
 | **U01**, reviewing claims | Contract r14 and a complete private package for the planning reviewer, hashes checked again on 2026-12-23; claim register and batch outline | Planning review, security review, Q-F, G-IND, BatchA | Reviewers, then the Owner |
-| **U02**, identity and edition | Policy **r4**, for names and brands only (U02-NB). **Reviewed: ACCEPT AS PLANNING.** Amendment A1, unchanged | **The Owner's decision on U02-NB;** a person for A1; a second named person for identities. **Materials and notes (U02-MN) have no contract yet** | Owner |
+| **U02**, identity and edition | Policy **r4**, for names and brands only. **U02-NB accepted** by the Owner on 2026-12-25, in force with the merge of #50. Amendment A1, unchanged | The merge of #50; a person for A1; a second named person for identities. **Materials and notes (U02-MN) have no contract yet** | Owner |
 | **Retrieval data** | Real retrieval time, file hash and dataset revision for all five pilot records | Nothing for the pilot. The same two files also hold all 1,479 perfumes and 160 houses | – |
 | **First perfume** | The evidence in four separate kinds: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2 | One look at the maker's page; seven accepted claims; a second person | Owner, then reviewers |
 | **Enough evidence?** | For identity: U02 policy, sections 2 and 7 | For claims in general: how many sources are enough, and what to do when good sources disagree (question G3 of the U01 planning review) | U01 reviewer |
@@ -61,7 +61,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 | Unit | State | Can be prepared or built | Independent review | Owner decision | Blocked by |
 |---|---|---|---|---|---|
 | **U01** human review of claims | BLOCKED | Nothing more; the package is ready | Planning review of r14; then security review with Q-F and G-IND | Hand-over of the two private files (U2-H); later the claim reviewer and BatchA with DATA-01, DATA-04, SEQ-01 | These reviews |
-| **U02** identity and edition | NOT STARTED. **U02-NB** (names, brands): policy r4, reviewed, not yet accepted by the Owner. **U02-MN** (materials, notes): no contract. A1 proposed | U02-NB: nothing more. U02-MN: a contract text, not needed for the first perfume | r4: **ACCEPT AS PLANNING,** ChatGPT, 2026-12-25. **PENDING:** A1 by a person | **U02-NB, now (U02-A);** who is the person for A1 (A1-P); second person (P2) | U01 for accepted claims; A1 for an edition that is not stated |
+| **U02** identity and edition | NOT STARTED. **U02-NB accepted** (names, brands; policy r4, planning only). **U02-MN** (materials, notes): no contract. A1 proposed | U02-NB: nothing more. U02-MN: a contract text, not needed for the first perfume | r4: **ACCEPT AS PLANNING,** ChatGPT, 2026-12-25. **PENDING:** A1 by a person | The merge of #50; who is the person for A1 (A1-P); second person (P2) | U01 for accepted claims; A1 for an edition that is not stated |
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44). Code and image s13a technically accepted; the B-2 correction, M6-PX in the tests and W-R7 r15: **review of 2026-12-25 incomplete, nothing closed.** **Proposal r2:** stage D (development) and stage O (operation), Draft #59 | Nothing before the review | Second look at the proposal (part B). **With own runs, for stage D:** B-2, M6-PX, B-3 for s14b, T39, T46, the runbook, **and whether the window rule is separate from the code (AS-2b).** **For stage O:** PB-1 to PB-3, W-R7, C-PUBLIC-H, C-PROV and the rest | Send the request (S1); who does the own runs (S1-R); the amendment after its verdict (S1-P) | These reviews. **The circle between W-R7 and C-PROV has a proposed answer; it is not in force** |
 | **U04** storing facts | NOT STARTED. **Name and brand (U04-NB): plan DPT-PLAN-018 r2 written,** Draft #60. Notes (U04-MN): nothing | U04-NB: nothing more. U04-MN waits for U02-MN | Second look at the plan (part E); a security review of its write role **before building starts;** then code | The plan (P18-1); building before the first real record, yes or no (P18-2, MC-1). Later the rights to store and to show, and what happens to rows after a permission ends | U01, U02, U03. With MC-1, building waits for the contracts of U01 and U02-NB, DATA-01, **DATA-04** and stage D |
 | **U05** reading facts | NOT STARTED | Contract text | Plan, then code | Merge only | U03, U04 |
@@ -82,7 +82,7 @@ U04 to U06 may be tested with invented test rows. That does not replace an accep
 | Group | What belongs to it |
 |---|---|
 | **Goes on now, without real data** | IMP-WEB-05 (U07-A), acceptance, in its own workstream. **No other approved building task is free on 2026-12-25** |
-| **Next core building task** | U04 for name and brand (proposed ID IMP-DB-02), after the merge of its plan. Without MC-1 it waits for U01, U02 and U03 as a whole; with MC-1 for the contract of U01 with DATA-01 and DATA-04, policy r4, U03 stage D and the security review of the write role |
+| **Next core building task** | U04 for name and brand (proposed ID IMP-DB-02), after the merge of its plan. Without MC-1 it waits for U01, U02 and U03 as a whole; with MC-1 for the contract of U01 with DATA-01 and DATA-04, the merged policy r4, U03 stage D and the security review of the write role |
 | **Needs an independent review** | Now: the second look at the two steps of U03 and at the storage plan (one request); **by somebody with technical means:** W-R7 r15, the U03 corrections, the separation of the window rule, the write role; by a person: A1; U01 r14. Later: the functional review of U07-A; H-1 and H-2; every later unit |
 | **Needs a decision of the Owner** | Section 8, "Still open" |
 | **Stays blocked** | Every real perfume: U01, U02, U03, and so U04, U05, U06, U07-B and U08 to U13. Also the live 404, G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01, UP-G1 |
@@ -108,7 +108,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 |---|---|---|
 | B1 | U01 contract r14: planning review, then security review with Q-F and G-IND | Two reviewers, Owner |
 | B2 | BatchA with DATA-01, DATA-04 and SEQ-01; a named claim reviewer; seven accepted claims | Owner, claim reviewer |
-| B3 | U02 policy for names and brands (r4): **reviewed 2026-12-25;** the Owner's acceptance; amendment A1 to DATA-02 reviewed, accepted and merged (ED1 = B); `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
+| B3 | U02 policy for names and brands (r4): **reviewed and accepted 2026-12-25;** merge of #50; amendment A1 to DATA-02 reviewed, accepted and merged (ED1 = B); `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
 | B4 | One look by a person at the maker's page of the perfume, with address and time | Owner or a named person |
 | B5 | U03 complete, **both steps.** Stage D: reading review, own runs for B-2 and T11, B-3, T39, T46, the separation of the window rule. Stage O: PB-1 to PB-3, W-R7, C-PUBLIC-H, C-PROV and the other conditions of live use. The two steps are proposed, not in force | Reviewers, Owner |
 | B6 | Permission to store the needed fields, **and to show name and brand; the decision what happens to rows after a permission ends;** U04 built and reviewed | Owner, agent, reviewer |
@@ -126,7 +126,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 
 | Goal | Needs | Not needed for it |
 |---|---|---|
-| **The next documents in force:** policy r4, the two steps of U03, the storage plan | Policy r4: **the Owner's decision, now.** The two others: one answer to the successor request, then the Owner's decisions | A1, U01 r14, own runs |
+| **The next documents in force:** policy r4, the two steps of U03, the storage plan | Policy r4: **accepted; the merge of #50.** The two others: one answer to the successor request, then the Owner's decisions | A1, U01 r14, own runs |
 | **The next core code,** U04 for name and brand, with invented rows | The merged storage plan. **With MC-1:** contract of U01 (with DATA-01 and DATA-04), policy r4, U03 stage D, security review of the write role. **Without MC-1:** B1, B3, B5 and B6 | U05 to U07; A1; with MC-1 also every real record |
 | **The first real perfume, stored** | The same, B2 and B4, and U04 built and reviewed | Notes, image, matching |
 
@@ -137,7 +137,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 The first record is `afnan-9-am` with its house: **name, brand and source credit.** Seven claims: 001 to 004, 006, 027 and 028. Claim 006, the concentration, is needed to decide the identity, even if the page does not show it. **This corrects "six claims" in earlier pages.** Notes, year and image are shown as missing.
 
 ```text
-now, side by side     Owner: U02-NB · second look: U03, storage plan · A1 by a person · U01 planning review
+now, side by side     Owner: merge #50 · second look: U03, storage plan · A1 by a person · U01 planning review
                       a technical reviewer for U03 (own runs)
                       one look at the maker's page
 beside it             accepting the pages without data (U07-A, IMP-WEB-05)
@@ -159,7 +159,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in. At 15:02 UTC: #50 `c3ffab4` and the new Draft #57 `5adddcc`. At 18:08 UTC: #50 `37f980d` and #57 `e22a90f`. Then #57 and #58 up to their closeouts, 19:12 UTC. At 19:31 UTC: #43 `a917c26`, #44 `5a8d2c7` and #50 `38ecea4`. On 2026-12-25 at 02:44 UTC: #43 `30599e7`, #44 `d4448b0`, #50 `b2f3c73` and the new Drafts #59 `1464df0` and #60 `dfba258` | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in. At 15:02 UTC: #50 `c3ffab4` and the new Draft #57 `5adddcc`. At 18:08 UTC: #50 `37f980d` and #57 `e22a90f`. Then #57 and #58 up to their closeouts, 19:12 UTC. At 19:31 UTC: #43 `a917c26`, #44 `5a8d2c7` and #50 `38ecea4`. On 2026-12-25 at 02:44 UTC: #43 `30599e7`, #44 `d4448b0`, #50 `b2f3c73` and the new Drafts #59 `1464df0` and #60 `dfba258`. At 03:17 UTC: #50 `f041be3`, #59 `0b34bfb` and #60 `7309f9a` | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -177,6 +177,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **P17-1** | 2026-12-25: yes. The read service compares search text as the mock does today | No service is built |
 | **M57, M58** | The Owner merged DPT-PLAN-017 (#57, `d6244a2`) and IMP-READ-01 (#58, `88576b2`) on 2026-12-24 | Test files only; no service, no real data |
 | **DIR-25** | 2026-12-25, directions for this sprint: separate development from operation where the order blocks legitimate development; keep every operational, security, data-rights and review requirement; ChatGPT continues the policy review **in the existing conversation,** with the disclosure about revision 2; core functions before visual work; #43, #44 and #50 in one sprint | A direction, not an acceptance. No contract, code, finding, identity or right is accepted. In R-34 only the words "new chat" are replaced; A1 still waits for a person |
+| **U02-A** | 2026-12-25: **U02-NB accepted.** Policy r4 (`8550fbb`) is the planning contract for names and brands | It accepts no A1, claim, identity, right, write or building, not U02-MN and not U02 as a whole. In force with the merge of #50 |
 | **U2** | Prepare the planning review of U01 r14 for ChatGPT | **No hand-over of private files** without a separate permission |
 
 **Still open**
@@ -186,11 +187,11 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **A1-P** | Which person reviews amendment A1? | Anyone who did not write it and has not worked on the project | [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]], message 2 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r4, section 7 |
 | **U2-H** | May the two private U01 files be handed over, and to whom? | Yes, for the planning review only | [[DPT-PLAN-015_Review_Handoff_Set]], section 5 |
-| **U02-A** | Accept U02-NB, policy r4, as the planning contract for names and brands? | **Yes.** Reviewed without a blocking finding. It accepts no A1, claim, identity or right | [[2026-12-25_Consolidated_Planning_Review]], section 4 |
-| **S1** | Send the successor request to ChatGPT? | Yes, after the publication. The first request is answered | [[2026-12-25_Core_Sprint_Successor_Review_Request]], section 8 |
+| **M50** | Merge #50? | **Yes.** It brings policy r4 and the records to `main`. The proposals in it stay proposals, and A1 does not come into force | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) |
+| **S1** | Send the successor request to ChatGPT? | **Yes, now.** Published on 2026-12-25; the first request is answered | [[2026-12-25_Core_Sprint_Successor_Review_Request]], section 8 |
 | **S1-R** | Who does the technical reviews with own runs: B-2, M6-PX in T11, T39, T46, W-R7 r15, the separation of the window rule, the write role of U04? | A person with Docker, or an agent the Owner explicitly authorizes. **Without a name here, neither U03 nor the building of U04 can move** | [[2026-12-25_Core_Sprint_Successor_Review_Request]], section 5 |
 | **S1-P** | Accept the amendment with two steps for U03? | Yes, **if** the second look at r2 has no open finding. Every condition of live use stays | `Post_PR30_U03_Amendment_Acceptance_Stages`, Draft [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) |
-| **P18-1** | Accept the storage plan for name and brand? | After the second look at r2, and after U02-A | `DPT-PLAN-018_Storage_Contract_Name_and_Brand`, Draft [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) |
+| **P18-1** | Accept the storage plan for name and brand? | After the second look at r2 and the merge of #50 | `DPT-PLAN-018_Storage_Contract_Name_and_Brand`, Draft [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) |
 | **P18-2** | MC-1: may U04-NB be built with invented rows before the first real record is accepted? | Yes, **if** the reviewer finds that no check is lost | The same, section 8 |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 

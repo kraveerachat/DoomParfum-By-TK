@@ -898,3 +898,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Human Owner decision:** none. **U02-NB is reviewed, not accepted.**
 - **Prepared, PROPOSED:** amendment r2 (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`), storage plan r2 (`d22a561b2d3618e627066181b715105b54b10db5`).
 - **Not decided:** U02-A, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, retention after a permission ends, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: U02-NB accepted (U02-A)
+
+- **Human Owner decision:** U02-NB accepted. Exact words: "Accept U02-NB", in answer to "Do you accept policy r4 as the planning contract for names and brands only?". Version: [[DPT-PLAN-015_U02_Task_Proposal]] r4 at `8550fbbd140c0b2bb69f9f476803ef1920888d64`, SHA-256 `3da56a65cd744c3b79be2bc08628b29d7eb05e1aa41b18397f648912f919022d`. Recorded in [[Post_PR30_Owner_Decision_Register]], section 20. In force on `main` with the merge of #50.
+- **Publication authorization (Human Owner), ended:** "Publish all three". #50 to `f041be3e8b05de83b2363e3c09933b8050e6fec6`, #59 to `0b34bfbf9e8fb6b17116a7e3f6946452968b3701`, #60 to `7309f9a7fee02ac9c5632046a31af68e8df6d2c9`. Done at 2026-12-25T03:17Z, read back at 03:18:16Z: all Draft, no conflict with `main`.
+- **Not decided:** A1, A1-P, P2, U2-H, S1-R, S1-P, P18-1, P18-2, retention after a permission ends, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

@@ -17,7 +17,7 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 |---|---|---|---|---|
 | 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
 | **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
-| **3** | Identity policy for names and brands, now **revision 4** (U02-R) | `8550fbb` | **ChatGPT, in the existing conversation** (Owner, 2026-12-25; before: R-34, new chat) | Revision 3 got advice and **no verdict.** Revision 4: **ANSWERED** 2026-12-25: ACCEPT AS PLANNING, U02-NB only. **The Owner decides next** (U02-A). Nothing to send |
+| **3** | Identity policy for names and brands, now **revision 4** (U02-R) | `8550fbb` | **ChatGPT, in the existing conversation** (Owner, 2026-12-25; before: R-34, new chat) | Revision 3 got advice and **no verdict.** Revision 4: **ANSWERED** 2026-12-25: ACCEPT AS PLANNING, U02-NB only. **The Owner accepted U02-NB** on 2026-12-25. Nothing to send |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | **A person** (R-34); separate verdict | **PENDING,** nobody named |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
@@ -203,7 +203,7 @@ PLEASE STATE
 |---|---|---|
 | 1 | Done and merged | Security check before live or shared use; WEB-01 in U07 |
 | 2 | Done and merged: L1 = R, as an accepted plan only | H-1, H-2, UP-G1; the live 404 stays blocked |
-| 3 | **Good, 2026-12-25.** The Owner decides about the policy (U02-A) | U01, a second person (P2), every record |
+| 3 | **Good, and U02-NB accepted by the Owner, 2026-12-25.** In force with the merge of #50 | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
 | 5 | The security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
 | 6 | Done and merged (`c90600f`). Building runs as IMP-WEB-05 | The Owner's look at the pages; every condition for real data |
