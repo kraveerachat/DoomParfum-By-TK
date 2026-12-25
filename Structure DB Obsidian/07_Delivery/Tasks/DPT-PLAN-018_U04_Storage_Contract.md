@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-018-storage-contract`, from `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` |
-| PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `7309f9a` (r2); r3 LOCAL_ONLY |
-| State | **DRAFT, r3 complete, not reviewed.** r2: CHANGES REQUIRED, only for E-R2-01 |
+| PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `5c7e5b4` (r3); records of S4 LOCAL_ONLY |
+| State | **r3: ACCEPT AS PLANNING** (ChatGPT, 2026-12-25), no open finding. **Waits for the Owner:** merge of #50, P18-1, P18-2 |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-018`.
@@ -98,3 +98,41 @@ State: CLOSED. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `7309
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Summary.md` | `08e231dcc32ee49f1082dcc5e95d3b34fe1b89b6577b71aef6db15dc8e13181c` |
 
 The review by ChatGPT is recorded on the same branch: `2026-12-25_U03_U04_Second_Planning_Review.md`, commit `857661bd531356dce59d559dcc3cfa47d1c92d80`. The dated log row is on the branch of the record task only.
+
+### Session S4: final planning review, Owner decisions prepared
+
+State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`.
+
+- **Publication event:** [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) moved from `7309f9a` to `5c7e5b4` by one Owner authorization ("Publish all three"), now ended. Pushed from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S3.
+- **Independent reviewer decision:** ChatGPT on r3 (`e9c1f721bc3b83c8aebe5cd16364c476a601d91c`): **ACCEPT AS PLANNING.** E-R2-01 CLOSED, Q18-1 SATISFIED, no new finding. Nothing run, no security approval. [[2026-12-25_Storage_Plan_r3_Final_Planning_Review]].
+- **Human Owner decision on this plan: none yet.** The review is not one.
+- **State of [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50), read 2026-12-25T05:33:12Z:** open, not merged. So policy r4 is not in force, and this plan is not ready to merge.
+
+**The two decisions of the Owner.** They are separate. A yes to the first is no yes to the second.
+
+| | P18-1, the plan | P18-2, MC-1 |
+|---|---|---|
+| Question | Is r3 the planning contract for storing a perfume name and its brand? | May the code be built with invented rows on a throw-away database before the first real perfume has passed U01 and U02? |
+| Sentence that would be enough | "I accept the storage plan DPT-PLAN-018, revision 3 at commit `e9c1f721bc3b83c8aebe5cd16364c476a601d91c`, as planning." | "I accept MC-1, section 8 of the same text, as a limited exception for U04-NB to the dependency map and to the requirements for U04 in the register." |
+| Yes means | The input, the refusals, the evidence sheet, the undo and the tests are fixed for the building task. In force with the Owner's merge of #60 | Building needs only the middle column of the table in section 8 |
+| Yes does not mean | A permission to build, a right to store or to show, an approval of the write role | A real row, a shorter list for real use, a change for U04-MN, U05, U08 or U10 |
+| No means | The plan is changed or stopped | The strict reading stays: building waits for accepted real records and for U03 as a whole |
+| Recommendation of the author | Yes | Yes. No check is dropped, it only comes at the first real row instead of before the code |
+
+**The next building task, and what is missing for it.** IMP-DB-02 (proposed ID, sections 9 and 10 of the plan): one migration, one command, tests with invented rows. **Not eligible.** With MC-1 it needs:
+
+| No. | Prerequisite | State | Who |
+|---|---|---|---|
+| 1 | #50 on `main` | Open | Owner |
+| 2 | P18-1, P18-2, the one receipt, #60 on `main` | Open | Owner; receipt: agent |
+| 3 | #59 on `main` (S1-P accepted on 2026-12-25) | Open, after 1 | Owner; closeout: agent |
+| 4 | U03 accepted for development: E1 to E10 of the evidence inventory on the branch of #43 | **No reviewer named (S1-R)** | Technical reviewer, Owner |
+| 5 | U01 contract r14: planning review, security review, BatchA with DATA-01 and DATA-04, a named person for the claims | The hand-over of two private files (U2-H) is not allowed yet | Owner, reviewers |
+| 6 | Security review of section 7 | **No reviewer named (S1-R)** | Technical reviewer |
+| 7 | An exact task from the Owner | After 1 to 6 | Owner |
+
+**The smallest bounded task that moves this** is no code of the author: a technical reviewer repeats E1, E2 and E3 (one full test run, the correction for B-2, the rule M6-PX in T11). Versions, limits and answer form are in `2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory.md`, commit `a8b1be89918ee5997ee5561a2fdb27799c0971d5`. These three do not wait for #50 or #59. E4 does, because clause AS-5 has to be in force first.
+
+- **Decisions:** routine agent decisions: the plan text is not edited, so that the merged bytes are the reviewed bytes; the receipt is not written now, because it is written once and #50, P18-1 and P18-2 are open; if the Owner answers P18-1 and P18-2 before #59 is closed, they go into the same register revision as S1-P, so that this branch does not change the register and stays without a conflict.
+- **Not run:** T18-01 to T18-21 as acceptance tests; the database tests (no code changed); security review.
+- **Next action:** the Owner's answers and the merge of #50; then take in `main`, receipt, report and summary shared with session AS-S4 of DPT-PLAN-011; publication; the Owner's merge.
