@@ -5,14 +5,14 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-26
-revision: r1
+revision: r2
 tags: [doomparfum, planning, service, read, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Read service for the name and the brand of a perfume (U06, first part)
 
-**Planning only, revision 1.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-020_U06_Read_Service]]. Nothing here is in force before the Owner merges it. The merge starts no building task and allows no real perfume to be shown.
+**Planning only, revision 2.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-020_U06_Read_Service]]. Nothing here is in force before the Owner merges it. The merge starts no building task and allows no real perfume to be shown.
 
 ## 1. Goal
 
@@ -124,6 +124,8 @@ A list never gives "not available". An empty list is `ok` with no items.
 | READ-1: `has_more` only from "an additional independently authorized projected item" | It is the first record left out. It was read in the same statement, and the last look includes it |
 | READ-1: "never a truncated success" | Every record in the answer is complete, and the answer says that more follows |
 
+**What speaks against it.** The whole sentence of READ-1 is: "A failure to produce a bounded successful projection returns temporarily_unavailable, never a truncated success." Somebody can read it so that a page of the asked size that does not fit **is** such a failure. This plan reads it differently: the size is known before the answer is built, the shorter page is a bounded projection of its own, and only if that fails too is the answer 503. **Because both readings are possible, the reviewer is asked (Q20-2).** If the strict reading is right, the shorter page needs an amendment of READ-1, and until then the answer is 503.
+
 **The alternative was 503.** Then a page with long credits could never be opened, and the visitor could do nothing about it.
 
 **One record always fits,** so there is never an empty page with a next page. Measured with invented values:
@@ -172,7 +174,7 @@ The shared cases C-02 to C-08 have a source address in list items, and nobody ha
 | `deadlines` | `request`: arrival + 5,000 ms. `rights`, only if there is an end date: **the time at which the check was sent,** plus (end date − time of the database), rounded down. `selection`: none, because U05 has none |
 | `epochs` | **Empty** |
 
-**Why `epochs` stays empty.** This is the point that DPT-PLAN-019 left open. U03 compares each named mark with a value in the memory of the service. The mark of the catalogue lives in the database, and a change there reaches this memory only when somebody asks. A name that nobody has set refuses every answer (trial). A name that is set to the last mark seen would add no safety, because each answer has its own last look, and it would refuse good answers when two requests overlap with a write. **What this does not cover:** a permission withdrawn after the handing over, before the website has confirmed (at most 2,000 ms). READ-BUDGET-1 accepts it: "Rights change after approved enqueue cannot retract bytes already sent". The end of a session is covered, because U03 ends the handle in the same step.
+**Why `epochs` stays empty.** This is the point that DPT-PLAN-019 left open. U03 compares each named mark with a value in the memory of the service. The mark of the catalogue lives in the database, and a change there reaches this memory only when somebody asks. A name that nobody has set refuses every answer (trial). A name that is set to the last mark seen would add no safety, because each answer has its own last look, and it would refuse good answers when two requests overlap with a write. **What this does not cover:** a permission withdrawn after the handing over, before the website has confirmed (at most 2,000 ms). The merged [[Post_PR30_Principal_and_Authorization_Plan]] accepts it: "Rights change after approved enqueue cannot retract bytes already sent". READ-BUDGET-1 says the same in other words. The end of a session is covered, because U03 ends the handle in the same step.
 
 **Handing over in one step.** SUS-1 r8, section 11, rule 3 demands that nothing waits between the last look at the conditions and the handing over to the server. The normal `await send(…)` of Uvicorn 0.54.0 may wait before it writes. In the trial it did: the session ended during the wait, and the complete answer left afterwards.
 
@@ -372,4 +374,5 @@ def one_step(send):
 
 | Revision | Date | Change |
 |---|---|---|
-| r1 | 2026-12-26 | First version. Not reviewed |
+| r1 | 2026-12-26 | First version, `0d1551b905aadfad9b182a89bb6df016828c029d`. Never sent to a reviewer |
+| r2 | 2026-12-26 | Found by the author when comparing the quotes with their sources: section 6.2 left out the half sentence of READ-1 that speaks against the shorter page; section 8 named the wrong source for a quote. The proposals and the tests are unchanged. Not reviewed |
