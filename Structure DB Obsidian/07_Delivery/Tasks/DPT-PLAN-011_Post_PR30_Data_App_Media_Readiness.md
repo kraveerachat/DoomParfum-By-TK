@@ -1788,6 +1788,27 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 
 The overview logs are updated on the branch of the record task only.
 
+### 2026-12-25 — DPT-PLAN-011 W-R7 S18: `main` with #50 taken in (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `d4448b0fa817cc966126c30f0b7be88e20c91f6d`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** #44 moved from `5a8d2c7` to `d4448b0` by one Owner authorization, now ended. Published 2026-12-25T02:44Z, read back 02:45:44Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S17.
+- **Work:** `main` `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f` taken in at `3092956d806c28972652ca3ded11b142e3bc9d13`. Conflicts in this note, Agent_Run_Log and Change_Log; every line of both sides is kept.
+- **The answer to the circle with C-PROV,** clause AS-4a, is now revision 2 of the amendment (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`): ACCEPT AS PLANNING by ChatGPT, accepted by the Owner as planning (S1-P), in force with the merge of #59. **It shows none of PB-1 to PB-3 and does not unblock this PR.**
+- **Unchanged:** W-R7 r15 (SHA-256 `3bfac055e1132abb362bb9179a9c81e2eac10783599b5f949840c2c8b4e1f0db`), OD-W7-5 (a), migrations, receipts. The review of 2026-12-25 was incomplete; S12-W7-02 and S12-W7-03 stay open.
+- **Checks:** validator tests 27 of 27; documentation validator 35/34 messages, all from older text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** any experiment or security assessment.
+- **Next action:** the Owner names a technical reviewer (S1-R).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` ([#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
+
+The dated log row is on the branch of the record task only.
+
 ## 2026-12-23, LR-08 (PR #51): MERGED, post-merge record (records only)
 
 Written in DPT-PLAN-015 S19 on the branch of #50, because the branch of #51 is finished.
