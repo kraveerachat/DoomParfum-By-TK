@@ -2,7 +2,7 @@
 id: IMP-WEB-03
 project: DoomParfum By TK
 type: implementation_task
-status: in-progress
+status: merged
 owner: human-owner
 updated: 2026-12-23
 requirements: [R01, R03, R04, R13, R14, R21]
@@ -15,6 +15,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
+- **State: MERGED** by the Human Owner on 2026-12-23 in #48, as a mock for one computer only. Record: "Post-merge" at the end. The next line is the state before the merge.
 - **State:** S13 complete 2026-12-23. Code `1f54af8` unchanged. Second reading: ACCEPT WITH FINDINGS; its finding on V12-A11 is answered by a focused check. **Mock acceptance conditions met on the agent side; receipt written: [[2026-12-23_142924_IMP-WEB-03_Mock_Catalogue_V1_2]]. Waiting for the Owner's publication authorization, review and merge.** Not approved for live or shared use.
 - Type: IMPLEMENTATION, mock only. Agent: Claude Code. Intake class B.
 - ID check: no `IMP-WEB-03` branch, PR or task note existed in any ref; the ID appeared only as the proposed name in the merged plan.
@@ -289,3 +290,16 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-23. Starting SHA `3f1c704ed1
 - **Checks on the records:** validator 33 and 32 messages, none new, not a clean result; `git diff --check` clean; privacy scan 0 hits.
 - **Not run:** complete browser suites (code unchanged since S4), screen reader, real phone, Firefox, Safari, specialized security check. **Tools:** Git, Python, Docker, Playwright with Chrome and Edge.
 - **Next action:** Owner publication authorization, then the Owner's review and merge of #48. LOCAL_ONLY.
+
+### Post-merge record (2026-12-23, written in DPT-PLAN-015 S17)
+
+| Item | Value |
+|---|---|
+| Merge | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48), by the Human Owner (`kraveerachat`), 2026-12-23T08:07:05Z |
+| Merge commit, new `main` | `540d0499e17b41a450bb8adbd681530f603c2f3a`, a merge commit with the parents `12f829a4e07907031d65060aceaef2b9aa1fa5a4` and `8b001e6a82c605bc3b3ea055330c6469482bb099` |
+| Code | `web/` tree `2eb8ece744bb2575c8c3457dee821047e7844338`: equal at `1f54af83276ca871594c402473c6a69fa2ff3080`, at the merged head and on `main` |
+| Receipt on `main` | SHA-256 `ff3c8a21b8b52e0f63a4c149151c49e44528a9fcb7049be9c87345e3707f0d80`, unchanged |
+
+- **The merge accepts the mock only:** invented data, one computer. **Not accepted:** live or shared use, security, independent runtime tests.
+- **Moves to U07:** WEB-01 (OPEN, LOW), the two missing tests, and the 404 for live records.
+- This supersedes "Draft", "LOCAL_ONLY" and "Owner merge open" above. No code was changed or tested again after the merge, because the code is identical.

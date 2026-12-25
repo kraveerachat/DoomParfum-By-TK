@@ -1403,3 +1403,15 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]] | LR08-S9 | `1348400c9f57cff8897228cd31d7f36db8987a7090114e374cb5bb522d7d7dbc` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
 | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |
+
+## 2026-12-23, LR-08 (PR #51): MERGED, post-merge record (records only)
+
+Written in DPT-PLAN-015 S19 on the branch of #50, because the branch of #51 is finished.
+
+| Item | Value |
+|---|---|
+| Merge | Human Owner, 2026-12-23T09:01:29Z, `902cf087515a456667e3bec762ba866221c581f5`; parents `540d0499e17b41a450bb8adbd681530f603c2f3a` and `9783178262def0612d62ddc695bd5bc4c4596940` |
+| Receipt | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]], SHA-256 `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb`; unchanged. No second receipt |
+| In force | Section 5.1 of [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r5, as a plan. L1 = option R |
+| Not in force | Section 5.2: H-1 and H-2 |
+| Still pending | H-1, H-2, UP-G1, U03, the spike criteria SP-01 to SP-08 and APP03-T10. **The live 404 stays BLOCKED** |
