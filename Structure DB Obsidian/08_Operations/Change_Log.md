@@ -1398,3 +1398,7 @@ The overview pages name the present state of DPT-PLAN-017 and IMP-WEB-05. No pol
 ## 2026-12-25 — DPT-PLAN-015 S31: `main` taken in, unit status corrected
 
 Records the merge of #58 and names what U03 and U06 still wait for. No policy, contract or claim state is changed. [[2026-12-25_DPT-PLAN-015_S31_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S32: policy r4, one review request
+
+The identity policy separates claim, identity and right, gives rules for older documents of a house, and covers names and brands only. The status page names two new planning texts on other branches: two acceptance steps for U03, and the storage plan DPT-PLAN-018. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S32_Report]]

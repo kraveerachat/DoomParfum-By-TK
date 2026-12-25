@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S30 published as Draft #50 (`37f980d`); S31 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S31 published as Draft #50 (`38ecea4`); S32 is LOCAL_ONLY. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -555,3 +555,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Starting SHA `3
 - **Not run:** independent reviews; database and website test suites (no code of this branch changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; policy r3 and A1 PENDING and separate; all gates. S31 is LOCAL_ONLY.
 - **Next action:** the Owner sends message 1 (policy r3) and the U03 request.
+
+### Session S32: sprint, core completion
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Starting SHA `38ecea41399922709c76ee9ec4c5fc40bed42529`. Record task of the sprint. Full record: [[2026-12-25_DPT-PLAN-015_S32_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S32_Summary]].
+
+- **Publication event:** #50 moved from `37f980d` to `38ecea4` by one Owner authorization, now ended. Published 2026-12-24T19:31:53Z, read back 19:32:17Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S31.
+- **Work:** policy r4 at `8550fbbd140c0b2bb69f9f476803ef1920888d64`; one review request, status page, handoff set, U04 to U07 proposals at `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`. Amendment A1 and its package are not edited; message 1 for policy r3 is history.
+- **Decisions:** DIR-25 (Human Owner), [[Decision_Log]]. None by a reviewer. ChatGPT's advice on r3 came in the Owner's instruction and is recorded as advice, not as a verdict. Routine agent decisions: R-1 to R-7 of the report.
+- **Checks:** validator tests 27 of 27; documentation validator 57/56 messages, none caused by the new text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** independent reviews; database and website test suites (no code of this branch changed).
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; all gates. Policy r4 and A1 PENDING and separate. S32 is LOCAL_ONLY.
+- **Next action:** publication, if the Owner allows it; then the Owner sends the one request to ChatGPT, and message 2 to a person for A1.

@@ -883,3 +883,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Human Owner decision:** #58 (IMP-READ-01) merged at 2026-12-24T19:15:37Z as `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`. The files on `main` equal the published closeout. The Owner states that ChatGPT has checked the merge and both corrected findings.
 - **Human Owner decision:** one sprint for #43, #44 and #50. Order of work: U03, U01 and U02, then U04, U05, U06, U07-B. Changes of design and wording wait for Version 2.
 - **Not decided:** any merge of #43, #44 or #50; policy r3, A1, A1-P, P2, U2-H, S1, S1-R, S1-P. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: directions for the core completion sprint (DIR-25)
+
+- **Human Owner decision, directions:** separate the acceptance of development from the acceptance of operation, where the present order blocks legitimate development. Keep every requirement for operation, security, data rights and independent review. Core functions come before visual work for Draft V1. #43, #44 and #50 are handled in one sprint. Ordinary engineering decisions are made by the agent and recorded.
+- **Human Owner decision, reviewer:** ChatGPT continues the review of the identity policy in the existing conversation and states that it reviewed revision 2. This replaces the words "new chat" in R-34. The rest of R-34 stays: A1 waits for a person.
+- **Prepared from it, all PROPOSED:** policy r4 (`8550fbbd140c0b2bb69f9f476803ef1920888d64`); the amendment with two steps for U03 (`eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`); DPT-PLAN-018 r1 (`c5182056450c344b0d37d9331490a6c92238ed82`).
+- **Not decided:** a direction accepts no contract, code, finding, claim, identity or right. Open: policy r4, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

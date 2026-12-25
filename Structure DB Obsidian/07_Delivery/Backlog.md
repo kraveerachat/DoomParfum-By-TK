@@ -988,3 +988,15 @@ Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #
 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) W-R7 r15 | Draft, `cb34a1f`; `main` taken in, LOCAL_ONLY | The same request; PB-1 to PB-3 |
 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `37f980d`; `main` taken in, LOCAL_ONLY | Review of policy r3; a person for A1 |
 | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) IMP-WEB-05 | Draft, own workstream | Acceptance |
+
+## 2026-12-25 — PR Workstream Index update: two steps for U03, policy r4, DPT-PLAN-018 allocated
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `a917c26`; code unchanged | Reading review; own runs; T39, T46, B-3; stage D |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `5a8d2c7`; r15 unchanged | Review of two findings; PB-1 to PB-3; belongs to stage O |
+| DPT-PLAN-011, two acceptance steps for U03 | NOT CREATED | `plan/p30-u03-acceptance-stages`, base `88576b2` | r1, LOCAL_ONLY | Draft PR; planning review; Owner decision; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `38ecea4`; policy r4 LOCAL_ONLY | Review of r4; a person for A1 |
+| **DPT-PLAN-018,** storage plan for name and brand (U04) | NOT CREATED | `plan/dpt-plan-018-storage-contract`, base `88576b2` | r1, LOCAL_ONLY | Draft PR; planning review; P18-1, P18-2; merge after policy r4 |
+
+IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only after the merge of DPT-PLAN-018 and the conditions of its section 8.
