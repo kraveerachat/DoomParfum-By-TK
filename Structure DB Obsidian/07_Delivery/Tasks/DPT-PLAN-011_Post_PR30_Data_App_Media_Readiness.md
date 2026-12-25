@@ -1423,3 +1423,25 @@ State: CLOSED. Agent: Claude Code (author). Class C (§3.6): a change of accepta
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
 
 The overview logs are updated on the branch of the record task only.
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S2): amendment r2
+
+State: CLOSED. Agent: Claude Code (author). Class C, same task and branch. Starting SHA `1464df0b6f700d6e235af3e5618465a941655030`.
+
+- **Publication event:** first publication of this branch at `1464df0` as Draft [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) by one Owner authorization, now ended. Published 2026-12-25T02:44Z, read back 02:45:44Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for AS-S1.
+- **Independent reviewer decision:** ChatGPT on r1 (`eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`): **CHANGES REQUIRED,** B-01 HIGH, B-02 HIGH, B-03 MEDIUM. Planning only, nothing run.
+- **Work:** [[Post_PR30_U03_Amendment_Acceptance_Stages]] r2 at `fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`. Only a confirmed `PASS` counts for stage D; the five lines that rest on the window rule keep their real outcome and block stage D until they are released; twelve steps with every live gate before the first live step; two kinds of evidence for the T39 exception.
+- **Decisions:** none by the Owner. Routine agent decision: a live server without a login counts as live provisioning.
+- **Checks:** no use of the window rule found in `service/principal/`, `app.py`, `config.py` and migration 009 (search and reading, no proof of separation); the templates name disposable use only; the order of the steps has no circle, with and without the separation. Validator tests 27 of 27; documentation validator 7 messages, all old, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment, review of r2.
+- **Unchanged:** contract r7, W-R7 r15, OD-W7-5 (a), migrations, receipts, all gates. The known HIGH finding stays open. U03 stays BLOCKED.
+- **Next action:** publication, if the Owner allows it; then part B of `2026-12-25_Core_Sprint_Successor_Review_Request.md` (branch of #50).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `f041be3e8b05de83b2363e3c09933b8050e6fec6`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Report.md` | `960519fc3c2a2b65cd5a882ddc951979e9c5574d05063377af8394a5affa71e6` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Summary.md` | `0a02034f2241994790b476e3a0494388a7b27574d23f910cc379c5b798608fd3` |
+
+The review by ChatGPT is recorded on the same branch: `2026-12-25_Consolidated_Planning_Review.md`, commit `22378e34ae00dd19f54c8679104e78a8177349f9`. The overview logs are updated on the branch of the record task only.
