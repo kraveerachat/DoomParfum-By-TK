@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-020-read-service`, from `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| PR | NOT CREATED. Everything is LOCAL_ONLY |
-| State | r2 written, **not reviewed.** Nothing is in force. **No building task may start** |
+| PR | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), Draft at `9137118276ff22d6493414cb8923c68104ee85d1`. The commits of S2 are LOCAL_ONLY |
+| State | r2: `CHANGES REQUIRED`, seven findings. **r3 answers them and is not reviewed.** Nothing is in force. **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-26: no branch, commit, note or PR used `DPT-PLAN-020` or `IMP-READ-02`.
@@ -32,7 +32,7 @@ One plan for the service that answers the website for name and brand: requests, 
 
 **Dependencies:** for the merge none that is open. For building, section 14 of the plan.
 
-**Accepted when:** a planning reviewer who is not the author has given a verdict on the final revision, the Owner has answered P20-1 and P20-2, the one receipt is written, and the Owner merges. The security review of sections 4, 5, 8 and 10 is needed before building starts.
+**Accepted when:** a planning reviewer who is not the author has given a verdict on the final revision, the Owner has answered P20-1 and P20-2, the one receipt is written, and the Owner merges. The security review of sections 4, 5, 8, 9 and 10 is needed before building starts, and the amendment for the source address in lists (section 7).
 
 ## Session register
 
@@ -54,3 +54,24 @@ State: CLOSED. 2026-12-26. Class B, part of a sprint (§4.8). Starting SHA `6816
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S43_Report.md` | `804712f6b7b43269c45bdc667fcb177e0826df8d3eceb3089eb1b4ac1a8ca99f` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S43_Summary.md` | `e6846b3e37bb23dd8e3c81da870dc64aeef227778e5a96ce495222dc373ecb31` |
+
+### Session S2: the review of r2, plan r3
+
+State: CLOSED. 2026-12-26. Class A, part of a sprint (§4.8). Starting SHA `9137118276ff22d6493414cb8923c68104ee85d1`.
+
+- **Publication (Human Owner, "Publish draft PR"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) as Draft at the starting SHA, 2026-12-25 at 17:35 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** `CHANGES REQUIRED` for r2; F20-01 HIGH, F20-02 to F20-06 MEDIUM, F20-07 LOW; Q20-2 and Q20-5 satisfied. Stored unchanged: [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]].
+- **Work:** plan **r3** at `35204631156e1db6e3c10ce6625f0d2ee5c28c2e`, SHA-256 `d24324fe968cd2a15aba1b6feebedce5efcebc64dec2b520580f75644d68802b`; request [[DPT-PLAN-020_r3_Delta_Review_Request]]. All seven findings hold; section 18 of the plan says where each is answered. The points FB-05, FB-06, FB-07 and FB-10 of the website work are compared in section 11.2.
+- **Routine decisions of the agent,** proposals until the plan is accepted: a number for rights and selection, a shared database lock and a second look at the confirmation (8); 401 only if the session has ended (9.2); a list shows a perfume without its source address only if that is recorded as allowed (7).
+- **Found:** a list needs a change of a merged contract, READ-1 or DPT-PLAN-018 with -019 (7). Named, not made.
+- **Checks:** author's trial with U03's published code, a throw-away PostgreSQL and invented rows, 30 of 30 expected results; the end of an answer on the real server, 5 of 5. **No acceptance evidence.** Tests of the documentation validator 27 of 27; documentation validator 51 messages, not a clean result, 0 caused by this branch; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** T20-01 to T20-28 as acceptance tests; the tests of U03, database and website (no code changed); the confirmation of r3; security review.
+- **Limits:** the real server and the real database were not tried in one run; U05 was a sketch. The gate of SUS-1 for the controlled handing over stays open.
+- **Next action:** publication of the new commits, if the Owner allows it; then the confirmation of r3.
+
+**The report and summary are shared (§4.8).** Record task DPT-PLAN-015, session S44, on this branch, commit `b801c657e483d21b8904e91a36ec74b543756e67`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S44_Report.md` | `4346663c67603e29f6148917c7e2a41e33b71287ce8f04c01b6951fdf54c9565` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S44_Summary.md` | `8d05d3c528cbea7ac116597ef4bee122ba6dbe161a0b0c9631f5bdfbaf879218` |

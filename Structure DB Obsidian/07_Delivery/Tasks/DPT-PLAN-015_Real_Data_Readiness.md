@@ -135,6 +135,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_DPT-PLAN-015_S42_Summary]] | S42 | `199f86c3a0a2846e7d4ea69ca3d37c3bba214a6dd49dfe6df183e5791102c86e` | PUBLIC_SAFE |
 | [[2026-12-26_DPT-PLAN-015_S43_Report]], shared with DPT-PLAN-020 | S43 | `804712f6b7b43269c45bdc667fcb177e0826df8d3eceb3089eb1b4ac1a8ca99f` | PUBLIC_SAFE |
 | [[2026-12-26_DPT-PLAN-015_S43_Summary]], shared with DPT-PLAN-020 | S43 | `e6846b3e37bb23dd8e3c81da870dc64aeef227778e5a96ce495222dc373ecb31` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S44_Report]], shared with DPT-PLAN-020 | S44 | `4346663c67603e29f6148917c7e2a41e33b71287ce8f04c01b6951fdf54c9565` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S44_Summary]], shared with DPT-PLAN-020 | S44 | `8d05d3c528cbea7ac116597ef4bee122ba6dbe161a0b0c9631f5bdfbaf879218` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -757,3 +759,16 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT
 - **Not run:** tests of U03, database and website suites (no code changed), any review.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S43 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication, names the security reviewer for U01 (U1) and brings the answer of Technical Reviewer 1.
+
+### Session S44: the plan for U06 after its first review
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT-PLAN-020 S2 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `9137118276ff22d6493414cb8923c68104ee85d1`. Full record: [[2026-12-26_DPT-PLAN-015_S44_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S44_Summary]].
+
+- **Publication (Human Owner, "Publish draft PR"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) as Draft at the starting SHA, 2026-12-25 at 17:35 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only):** DPT-PLAN-020 r2 `CHANGES REQUIRED`, seven findings. Answered in r3, not confirmed.
+- **Work:** the plan in its own task; status page, review set, readiness page, task proposals, backlog, project status and three logs follow. One new condition for U05-NB and U06-NB: the amendment for the source address in lists.
+- **Corrected openly:** the task proposals said that the website's reader and adapter need no change.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S2 of [[DPT-PLAN-020_U06_Read_Service]].
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S44 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) and sends the request for r3. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
