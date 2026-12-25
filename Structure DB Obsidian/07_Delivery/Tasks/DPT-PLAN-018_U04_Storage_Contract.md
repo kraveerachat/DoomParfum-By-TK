@@ -131,7 +131,7 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Clas
 | 6 | Security review of section 7 | **No reviewer named (S1-R)** | Technical reviewer |
 | 7 | An exact task from the Owner | After 1 to 6 | Owner |
 
-**The smallest bounded task that moves this** is no code of the author: a technical reviewer repeats E1, E2 and E3 (one full test run, the correction for B-2, the rule M6-PX in T11). Versions, limits and answer form are in `2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory.md`, commit `a8b1be89918ee5997ee5561a2fdb27799c0971d5`. These three do not wait for #50 or #59. E4 does, because clause AS-5 has to be in force first.
+**The smallest bounded task that moves this** is no code of the author: a technical reviewer reads and repeats E2 and E3 (the correction for B-2, the rule M6-PX in T11). Versions, limits and answer form are in `2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory.md`, commit `a8b1be89918ee5997ee5561a2fdb27799c0971d5`. These two do not wait for #50 or #59. The full run E1 and the others follow in a second visit, after the merge of #59 and the answer to section 3 of the inventory, so that all runs are on one final commit.
 
 - **Decisions:** routine agent decisions: the plan text is not edited, so that the merged bytes are the reviewed bytes; the receipt is not written now, because it is written once and #50 is not on `main`; P18-1 and P18-2 go into the same register revision as S1-P, on the branch of #59, so that this branch does not change the register and stays without a conflict.
 - **Not run:** T18-01 to T18-21 as acceptance tests; the database tests (no code changed); security review.
