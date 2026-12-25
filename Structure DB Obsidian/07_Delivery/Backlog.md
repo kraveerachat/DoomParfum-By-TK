@@ -802,3 +802,271 @@ Supersedes the S13 rows for these workstreams, for PR state and next action only
 | Task | Type | PR | Branch | Base | State | Next |
 |---|---|---|---|---|---|---|
 | IMP-APP-01 | IMPLEMENT | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft (`84513e7e`) | `feat/p30-u03-disposable-principal` | #49 / `de3e190` merged into the branch | M6-PX integrated in T11 (`2b78464`, local); U03 BLOCKED | Independent successor review; publication decision |
+
+## 2026-12-22 — PR Workstream Index update: after PRs #45 and #49
+
+Supersedes the preceding sections for state only.
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 / M6-PX | PLAN AMENDMENT | [#45](https://github.com/kraveerachat/DoomParfum-By-TK/pull/45) MERGED (`c8a5181`) | `plan/p30-u03-m6-prefix-exception` | — | Effective as planning | Test integration on #43 |
+| DPT-PLAN-015 | PLAN | [#49](https://github.com/kraveerachat/DoomParfum-By-TK/pull/49) MERGED (`de3e190`) | `plan/dpt-plan-015-real-data-readiness` | — | Accepted as planning | Follow-up below |
+| DPT-PLAN-015 / S4 follow-up | PLAN | NOT CREATED | `docs/dpt-plan-015-live-catalogue-preparation` | #49 / `de3e190` | Ready for Owner review; LOCAL_ONLY | Owner decisions A1 to A6; publication decision |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: after the bounded publication (S5)
+
+Supersedes the preceding sections for state only.
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 records | DOCS | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Ready for Review | `docs/dpt-plan-011-pr42-post-merge-records` | `main` | `3d0dcee` | Owner: merge decision P2 |
+| DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `d389172` published; S5 LOCAL_ONLY | Owner decisions |
+| DPT-PLAN-011 / W-R7 | PLAN | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft | `plan/p30-u03-wr7-standalone` | `main` | `cb34a1f`; BLOCKED (PB-1 to PB-3) | Owner route decision |
+| IMP-APP-01 / U03 | IMPL | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft | `feat/p30-u03-disposable-principal` | `main` | `1f2642e`; BLOCKED | Successor review S1 |
+| IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft, HOLD | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `e0e5c51` published; candidate `1f54af8` local | P1, then the functional review |
+| IMP-WEB-04 | SPIKE | NOT CREATED | `feat/imp-web-04-localized-404-spike` | `de3e190` | BLOCKED on L1; LOCAL_ONLY | Owner decision L1 |
+
+[[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-22 — PR Workstream Index update: after DPT-PLAN-015 S6
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 records | PLAN | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Ready for Review | `docs/dpt-plan-011-pr42-post-merge-records` | `main` | `3d0dcee` | Owner merge |
+| DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `bf6a394` published; S6 LOCAL_ONLY | Owner decisions |
+| IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `c68b5b9` published, code `1f54af8`; S7 LOCAL_ONLY | Functional review |
+| DPT-PLAN-011 LR-08 | PLAN | NOT CREATED | `plan/p30-sus1-lr08-localized-404` | `de3e190` | PROPOSED; LOCAL_ONLY | Owner decision L1 |
+
+## 2026-12-22 — PR Workstream Index update: after DPT-PLAN-015 S7
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| DPT-PLAN-011 records | PLAN | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) Ready for Review | `docs/dpt-plan-011-pr42-post-merge-records` | `main` | `3d0dcee` | Owner merge |
+| DPT-PLAN-015 follow-up | PLAN | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) Draft | `docs/dpt-plan-015-live-catalogue-preparation` | `de3e190` | `ca23e96` published; S7 LOCAL_ONLY | Owner decisions |
+| IMP-WEB-03 | IMPL | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) Draft | `feat/imp-web-03-mock-catalogue-v1-2` | `main` | `96d0200` published, code `1f54af8`; S8 LOCAL_ONLY | Functional review |
+| DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft | `plan/p30-sus1-lr08-localized-404` | `de3e190` | `3cd6881` published; revision 2 LOCAL_ONLY | Owner decision L1 |
+| DPT-OPS-005 | PLAN | NOT CREATED | `plan/dpt-ops-005-validator-binary-files` | `de3e190` | PROPOSED; LOCAL_ONLY | Owner decision VAL1 |
+
+## 2026-12-22 — PR Workstream Index update: Owner merge queue
+
+| Order | PR | Head | State | Before the merge |
+|---|---|---|---|---|
+| 1 | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) records | `3d0dcee` | **Ready for the Owner** | Short read |
+| 2 | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) DPT-OPS-005 plan | `ab091df` | Draft | Non-author review; VAL1 |
+| 3 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404, r2 | `dc5088e` | Draft | Independent planning review; L1 |
+| 4 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) live catalogue preparation | `cc52963` | Draft | Owner reads and accepts as planning only |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `2facfd2` | Draft, code `1f54af8` | Independent functional review |
+| – | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44), [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) U03 | `cb34a1f`, `1f2642e` | Drafts | Deferred security review; not in this queue |
+| – | [#8](https://github.com/kraveerachat/DoomParfum-By-TK/pull/8) | `84dccb1` | Deferred | – |
+
+After each merge, the next PR needs `main` merged in, because all add lines to the same logs.
+
+## 2026-12-22 — PR Workstream Index update: after the merge of #46
+
+| Order | PR | Published head | State | Before the merge |
+|---|---|---|---|---|
+| done | [#46](https://github.com/kraveerachat/DoomParfum-By-TK/pull/46) records | `3d0dcee` | MERGED (`101df04`) | – |
+| 1 | [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52) DPT-OPS-005 plan | `ab091df`; r2 LOCAL_ONLY | Draft | Independent planning review; VAL1 |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `dc5088e`; r3 LOCAL_ONLY | Draft | Independent planning review; L1 |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) live catalogue preparation, U02 policy | `cc52963`; S8 to S10 LOCAL_ONLY | Draft | Independent planning review of the U02 policy; the rest is planning |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `2facfd2`; S9 LOCAL_ONLY | Draft, code `1f54af8` | Independent functional review |
+| – | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44), [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) U03 | `cb34a1f`, `1f2642e` | Drafts | Deferred security review; not in this queue |
+
+The order is a recommendation. After each merge the others need `main` again, because all add lines to the same logs.
+
+## 2026-12-23 — PR Workstream Index update: after the merge of #53
+
+| Order | PR | Published head | State | Before the merge |
+|---|---|---|---|---|
+| done | [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) IMP-OPS-01 | `90a394b` | MERGED (`12f829a`) | – |
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404, r3 | `f6ca645` | Draft | Independent planning review; L1 |
+| 2 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue preparation, U02 policy | `36d4a83`; S12 LOCAL_ONLY | Draft | Independent planning review of the U02 policy; the rest is planning |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `1a33491` | Draft, code `1f54af8` | Independent functional review |
+| – | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44), [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) U03 | `cb34a1f`, `1f2642e` | Drafts | Deferred security review; not in this queue |
+
+The order is a recommendation, and #48 may come first if its review is ready. After each merge the others need `main` again. All units: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+
+## 2026-12-23 — PR Workstream Index update: after the external review
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f6ca645`, r3 | `2e169cf`, r4 | Check of r4; L1 |
+| 2 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, U02 policy | `36d4a83`, r2 | S13, policy r3 `6543af4` | Check of r3; ED1 can be answered later |
+| – | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `1a33491` | `a5a950f`, code still `1f54af8` | ACC48, WEB-01, then the receipt |
+
+All three are Drafts. #43, #44 and #8 are unchanged. The order is a recommendation.
+
+## 2026-12-23 — PR Workstream Index update: after the Owner decisions
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `a5a950f`, code `1f54af8` | Records of the decisions | Second reading (ACC48 B), receipt |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404, r4 | `2e169cf` | Records of the decisions | Check of r4, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `8d42f30`, policy r3 | S14 with amendment A1 | Fresh review of r3 |
+
+All three are Drafts. A1 to DATA-02 has its own review and does not come into force with a merge of #50. WEB-01 is taken over by U07. #43, #44 and #8 are unchanged. The order is a recommendation.
+
+## 2026-12-23 — PR Workstream Index update: after the second reading and the check of 404 r4
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `3f1c704`, code `1f54af8` | Second reading, focused check, receipt | Publication, then the Owner |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `b72c2d0`, r4 | Revision 5 | Final check of r5, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `b5dc206`, policy r3, A1 r1 | Review requests, updated evidence and proposals | Fresh review of r3 |
+
+All three are Drafts. New follow-up for U07: two missing tests of V1.2 (U07-7). New question for U02: a rule for the two materials of the pilot. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #48 Ready for Review
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | `8b001e6`, code `1f54af8`, **Ready for Review** | Nothing | The Owner |
+| 2 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f5d8966`, r5 | S8, consistency check | Final check of r5, then L1, receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `d0012e2`, policy r3, A1 r1 | S16, combined package | Fresh review of r3 |
+| – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | `b1ed25e`, proposal | The Owner's answers W-1 to W-3 |
+
+After the merge of #48, `main` is taken into #50 and #51; three log files will conflict, and both sides are kept. #43, #44 and #8 are unchanged. New question for U04-1: what happens to a stored value whose permission has ended.
+
+## 2026-12-23 — PR Workstream Index update: #48 merged
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| Done | [#48](https://github.com/kraveerachat/DoomParfum-By-TK/pull/48) V1.2 | MERGED at `540d049` | – | – |
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `f5d8966`, r5 | `9783178`, L1 = R, receipt | Publication, then the Owner |
+| 2 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `d0012e2`, policy r3, A1 r1 | S16 and S17 | Fresh review of r3 |
+| – | Not created: `DPT-GOV-WORKFLOW-002`, sprints | – | Proposal | The Owner's answers W-1 to W-3 |
+
+Proposed, no ID yet: a planning PR for U07-A (live pages without real data), after the merge of #51. After the merge of #51, #50 needs `main` again; the logs will conflict, and both sides are kept. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #51 Ready for Review, #54 and DPT-PLAN-016
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | `9783178`, L1 = R, receipt, **Ready for Review** | Nothing | The Owner |
+| 2 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `0fe6cf1`, plan r1 | #51; answers P16-1 to P16-4; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | `cd1492c` | S18 | Fresh review of r3 |
+| – | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `49bf928`, r3 | The Owner's answers W-1 to W-3 |
+
+IMP-WEB-05 is only a proposed ID for building U07-A; the task does not exist yet. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #51 merged
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| – | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) localized 404 | **MERGED** 2026-12-23, `902cf08` | – | – |
+| 1 | Not created: DPT-PLAN-016, pages without mock data (U07-A), branch `plan/dpt-plan-016-live-pages-without-data` | – | `f006af8`, plan r2 | Draft PR; planning review; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `503f0b0`, r2 | `bbf65cf`, r4 | Review; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `cd1492c` | S18, S19 | Fresh review of r3 |
+
+The order is a recommendation; none of the three needs another one first. The last to be merged takes in `main` again. IMP-WEB-05 is still only a proposed ID. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: #55 open
+
+| Order | PR | Published head | Before the merge |
+|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016, pages without mock data (U07-A), Draft | `f006af8`, plan r2 | Planning review; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `bbf65cf`, r4 | Review; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `03ebac3` | Fresh review of r3 |
+
+Newer local commits on the three branches hold records and messages only. IMP-WEB-05 is still only a proposed ID. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: reviews of #55 and #54 answered
+
+| Order | PR | Published head | Local, not published | Before the merge |
+|---|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016, pages without mock data (U07-A), Draft | `f006af8`, r2 | r3 `07b1fa4` and records | Publication; second check; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `bbf65cf`, r4 | r5 `a9cbf5f` and records | Publication; second check; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `03ebac3` | S20, S21 | Fresh review of r3 |
+
+**Next building task:** IMP-WEB-05 (proposed ID), only after the merge of #55. It does not wait for #54 or #50. After each merge the other branches take in `main` again. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: r3 and r5 published
+
+| Order | PR | Published head | Before the merge |
+|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016, Draft | `e52eb53`, r3 | Second check; receipt |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002, Draft | `454264b`, r5 | Second check; the change of both rule files; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `c9b8045` | Fresh review of policy r3 |
+
+Newer local commits hold records only. IMP-WEB-05 is still a proposed ID. #43, #44 and #8 are unchanged.
+
+## 2026-12-23 — PR Workstream Index update: r3 and r5 READY
+
+| Order | PR | Local closeout | Before the merge |
+|---|---|---|---|
+| 1 | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016 | `d1b4c15` | Publication, Ready for Review |
+| 2 | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002 | `5d7fd52` | The same; after #55 it takes in `main` again |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Records only | Fresh review of policy r3 |
+
+**Next building task:** IMP-WEB-05, after the merge of #55; its instruction is in section 10 of `DPT-PLAN-016_Implementation_Entry_Point.md`. #43, #44 and #8 are unchanged.
+
+## 2026-12-24 — PR Workstream Index update: #55 and #54 merged
+
+| Order | PR or task | State | Next |
+|---|---|---|---|
+| – | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) DPT-PLAN-016 | MERGED, `c90600f` | – |
+| – | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) DPT-GOV-WORKFLOW-002 | MERGED, `b424475` | – |
+| 1 | IMP-WEB-05, pages without mock data (U07-A) | In progress, own workstream | Draft PR of its own |
+| 2 | DPT-PLAN-017, shared READ-1 test cases | r1, LOCAL_ONLY; PR NOT CREATED | Draft PR; review; receipt |
+| 3 | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue, Draft | `c9b8045`; newer commits LOCAL_ONLY | Publication; fresh review of policy r3 and A1 |
+| 4 | U04 storage contract, no ID yet | Not started | Acceptance of policy r3 |
+
+#43, #44 and #8 are unchanged.
+
+## 2026-12-24 — PR Workstream Index update: #50 and #57 published
+
+| PR | State | Next |
+|---|---|---|
+| [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017, shared READ-1 test cases | Draft, `5adddcc` | Review by a non-author; P17-1; receipt; Owner merge |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4` | Fresh review of policy r3 and A1 |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-017 r2
+
+| PR | State | Next |
+|---|---|---|
+| [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) DPT-PLAN-017 | Draft, `5adddcc`; r2 LOCAL_ONLY | Publication; check of r2; P17-1; receipt; Owner merge; then IMP-READ-01 |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `c3ffab4`; S26 to S30 LOCAL_ONLY | Review of policy r3; a person for A1 |
+
+## 2026-12-25 — PR Workstream Index update: #58 merged; #43, #44 and #50 with `main` of 2026-12-25
+
+| PR | State | Next |
+|---|---|---|
+| [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) IMP-READ-01, shared test cases | MERGED, `88576b2` | Nothing; used by U06 |
+| [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) IMP-APP-01, U03 | Draft, `1f2642e`; `main` taken in, LOCAL_ONLY | Reading review by ChatGPT; own runs by a person; gates of U03 |
+| [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) W-R7 r15 | Draft, `cb34a1f`; `main` taken in, LOCAL_ONLY | The same request; PB-1 to PB-3 |
+| [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) real catalogue | Draft, `37f980d`; `main` taken in, LOCAL_ONLY | Review of policy r3; a person for A1 |
+| [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) IMP-WEB-05 | Draft, own workstream | Acceptance |
+
+## 2026-12-25 — PR Workstream Index update: two steps for U03, policy r4, DPT-PLAN-018 allocated
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `a917c26`; code unchanged | Reading review; own runs; T39, T46, B-3; stage D |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `5a8d2c7`; r15 unchanged | Review of two findings; PB-1 to PB-3; belongs to stage O |
+| DPT-PLAN-011, two acceptance steps for U03 | NOT CREATED | `plan/p30-u03-acceptance-stages`, base `88576b2` | r1, LOCAL_ONLY | Draft PR; planning review; Owner decision; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `38ecea4`; policy r4 LOCAL_ONLY | Review of r4; a person for A1 |
+| **DPT-PLAN-018,** storage plan for name and brand (U04) | NOT CREATED | `plan/dpt-plan-018-storage-contract`, base `88576b2` | r1, LOCAL_ONLY | Draft PR; planning review; P18-1, P18-2; merge after policy r4 |
+
+IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only after the merge of DPT-PLAN-018 and the conditions of its section 8.
+
+## 2026-12-25 — PR Workstream Index update: consolidated review answered
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `30599e7`; unchanged; review incomplete | A named technical reviewer with own runs |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `d4448b0`; unchanged; review incomplete | Technical review of two findings; PB-1 to PB-3 |
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | Draft at `1464df0`; r2 LOCAL_ONLY | Second look; Owner decision; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `b2f3c73`; policy r4 reviewed; records LOCAL_ONLY | Owner decision on U02-NB; a person for A1 |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `dfba258`; r2 LOCAL_ONLY | Second look; P18-1, P18-2; merge after U02-NB |
+
+## 2026-12-25 — PR Workstream Index update: U02-NB accepted
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `f041be3`; U02-NB accepted; closeout LOCAL_ONLY | Publication, Ready for Review, Owner merge; a person for A1 |
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | Draft at `0b34bfb`, r2 | Second look; Owner decision; receipt; Owner merge |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `7309f9a`, r2 | Second look; P18-1, P18-2; receipt; merge after #50 |
+
+#43 and #44 are unchanged since the entry above.
