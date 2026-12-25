@@ -1414,3 +1414,7 @@ The Owner accepted policy r4 as the planning contract for names and brands. The 
 ## 2026-12-25 — DPT-PLAN-011 AS-S4: #50 merged, three Owner decisions recorded
 
 Policy r4 is in force for names and brands since the merge of #50. The decision register has revision 11 with S1-P, P18-1 and P18-2. The status page, the backlog and the project status follow. The texts of the amendment and of the storage plan, DATA-02, A1, the claim states, all gates and every line of code are not changed. [[2026-12-25_DPT-PLAN-011_AS-S4_Report]]
+
+## 2026-12-25 — DPT-PLAN-011 and DPT-PLAN-018: #59 and #60 merged
+
+Since the Owner's merges the two steps for U03, the storage plan for name and brand and MC-1 are in force as planning. The status page, the backlog, the project status and both task notes follow. No plan text, receipt, claim state, gate or line of code is changed. U03 and W-R7 stay BLOCKED.

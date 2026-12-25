@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — #59 and #60 merged; two steps for U03 and the storage plan in force
+
+Supersedes "In force with the merge of #59, then #60" in the entry below.
+
+- **`main` is `508fb9f`.** The Owner merged #59, then #60. In force as planning: U03 in two steps, the storage plan for name and brand, and its limited exception MC-1.
+- **U03 and W-R7 are BLOCKED.** The known HIGH finding is open. A technical reviewer with own runs is not named (S1-R).
+- **No approved core building task is free.** IMP-DB-02 (proposed ID) waits for U03 stage D, the U01 contract with DATA-01 and DATA-04, a security review and an exact task. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8.
+
 ## 2026-12-25 — #50 merged, U02-NB in force; two plans accepted and waiting for the Owner's merge
 
 Supersedes "In force on `main` with the merge of #50" and "Second look asked" in the entry below.

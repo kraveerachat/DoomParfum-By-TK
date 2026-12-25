@@ -169,3 +169,19 @@ This replaces the two readings of #50 as open in this session, and row 1 of the 
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
 
 The dated log row is on the branch of the record task only.
+
+## Publication and merge event of #60 (2026-12-25)
+
+Written in DPT-PLAN-015 on `docs/dpt-plan-015-post-merge-records`, because the branches of #59 and #60 are finished. Records only.
+
+| Item | Value |
+|---|---|
+| Publication | "Publish all four" (Human Owner), ended. `5c7e5b4` to `dc8ef2e6700531f1b5384d411702abdd4afa6bc5` and Ready for Review, pushed without force 2026-12-25T07:15:37Z, read back 07:16:05Z. This replaces "LOCAL_ONLY" for S4 |
+| Merge | Human Owner, 2026-12-25T07:22:43Z, `508fb9faa42fa40b7f7c298f759bf12926da48a1`; parents `8dfd18760656e1fdb019cc21c116e88f7a5e8e97` (#59) and `dc8ef2e6700531f1b5384d411702abdd4afa6bc5`. Read on GitHub 07:22:58Z |
+| Content | The tree of the merge commit, `1a0c2a6d6b2df400120ce21520c31231f87a62f9`, is the one calculated from the two parents. Documents only |
+| **In force** | **P18-1:** [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]] r3, SHA-256 `f62e201f30f139721a2a7fa20b78c54287d26ca3890ef65b1e492ec98d908495`, as the planning contract. **P18-2:** MC-1, because #60 and register revision 11 are both on `main` |
+| **Not in force** | Building, the write role, a right to store or to show, a real row; everything for U04-MN |
+| Receipt | [[2026-12-25_141103_DPT-PLAN-018_Storage_Contract_Planning]], SHA-256 `60e81ef4dcc09303e9b6c7610f0fd4ae89afbbf55683dd2440c5e1d9eb51f9a4`; unchanged. No second receipt |
+| Reports | The shared report and summary (AS-S4) are ON MAIN now |
+
+**IMP-DB-02 is still not eligible.** Of the prerequisites in session S4, rows 1 to 3 are done with this merge. Rows 4 to 7 are open: U03 stage D, the U01 contract with DATA-01 and DATA-04, the security review of section 7, and an exact task of the Owner.

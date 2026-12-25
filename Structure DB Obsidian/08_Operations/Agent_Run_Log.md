@@ -1904,3 +1904,9 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | DPT-PLAN-011 / AS-S4 and W-R7 S18; DPT-PLAN-018 / S4; IMP-APP-01 / S19 | Claude Code (author); ChatGPT (planning review, read only) | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) MERGED `a2487cd`; [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) Draft at `ed69da9`; [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) Draft at `5c7e5b4`; [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft at `d4448b0` | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft at `f3a74b3` | Register r11, merge record of #50, status pages, logs, task notes, report, summary, two receipts; `main` taken in on four branches | See [[2026-12-25_DPT-PLAN-011_AS-S4_Report]] | #59 and #60 `planning_review_ready`; U03 and W-R7 BLOCKED; LOCAL_ONLY | `81505f3`; `0a5bcd5`; `9c69d51`; `3092956` |
+
+## 2026-12-25 — DPT-PLAN-011 and DPT-PLAN-018: merge of #59 and #60 recorded (records only)
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | DPT-PLAN-011, DPT-PLAN-018 / post-merge record | Claude Code | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) MERGED `8dfd187`; [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) MERGED `508fb9f` | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) Draft at `21f73e9` | Two task notes, status page, project status, backlog, two logs | GitHub read 07:22:58Z; both merge trees equal the calculated ones; amendment r2 and plan r3 have the reviewed SHA-256 | Plans in force; U03 and W-R7 BLOCKED; LOCAL_ONLY | This commit |

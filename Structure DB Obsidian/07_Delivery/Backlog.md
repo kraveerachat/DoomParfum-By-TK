@@ -1032,3 +1032,13 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft; `main` `a2487cd` taken in, LOCAL_ONLY; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
 
 **Next core building task:** IMP-DB-02 (proposed ID), U04 for name and brand with invented rows. **Not eligible:** the list of prerequisites is in the task note of DPT-PLAN-018, session S4.
+
+## 2026-12-25 — PR Workstream Index update: #59 and #60 merged
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | **MERGED** 2026-12-25, `8dfd187` | None; stage D needs S1-R |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | **MERGED** 2026-12-25, `508fb9f` | IMP-DB-02 (proposed ID), not eligible |
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `21f73e9`; code unchanged. **BLOCKED** | S1-R; then E1 to E10 of the evidence inventory |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `97ebb2a`; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
+| DPT-PLAN-015, real catalogue | NOT CREATED | `docs/dpt-plan-015-post-merge-records` | These records, LOCAL_ONLY | One Draft PR together with the next real change, not for records alone |
