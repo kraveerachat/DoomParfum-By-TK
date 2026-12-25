@@ -1406,3 +1406,7 @@ The identity policy separates claim, identity and right, gives rules for older d
 ## 2026-12-25 — DPT-PLAN-015 S33: review recorded, two texts corrected
 
 ChatGPT accepts policy r4 as planning for names and brands; the Owner decides next. The amendment for U03 and the storage plan have a revision 2 on their own branches. DATA-04 is named as a condition of U04, and what happens to stored rows after a permission ends is an open decision that stops real intake. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S33_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S34: U02-NB accepted
+
+The Owner accepted policy r4 as the planning contract for names and brands. The policy got a new status, title and note; its rules are unchanged. The decision register has revision 10. DATA-02, A1, the claim states and all gates are not changed. [[2026-12-25_DPT-PLAN-015_S34_Report]]

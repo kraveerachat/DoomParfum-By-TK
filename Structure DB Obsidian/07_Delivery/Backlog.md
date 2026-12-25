@@ -1010,3 +1010,13 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | Draft at `1464df0`; r2 LOCAL_ONLY | Second look; Owner decision; receipt; Owner merge |
 | DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `b2f3c73`; policy r4 reviewed; records LOCAL_ONLY | Owner decision on U02-NB; a person for A1 |
 | DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `dfba258`; r2 LOCAL_ONLY | Second look; P18-1, P18-2; merge after U02-NB |
+
+## 2026-12-25 — PR Workstream Index update: U02-NB accepted
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | Draft at `f041be3`; U02-NB accepted; closeout LOCAL_ONLY | Publication, Ready for Review, Owner merge; a person for A1 |
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | Draft at `0b34bfb`, r2 | Second look; Owner decision; receipt; Owner merge |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `7309f9a`, r2 | Second look; P18-1, P18-2; receipt; merge after #50 |
+
+#43 and #44 are unchanged since the entry above.
