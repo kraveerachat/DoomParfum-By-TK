@@ -4,18 +4,18 @@ project: DoomParfum By TK
 type: review_form
 status: open
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [doomparfum, frontend, live-pages, accessibility, public-safe]
 source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # IMP-WEB-05: what is left for the acceptance (PUBLIC_SAFE)
 
-| Part | Who | State on 2026-12-25 |
+| Part | Who | State on 2026-12-26 |
 |---|---|---|
 | Three decisions | The Owner | **DONE** |
 | A. Look at the four pages (U7A-14) | The Owner | **DONE:** all four pages, both languages, desktop and 375 px, approved for Draft V1 |
-| B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN, NOT RUN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]]. Voices and pages are ready |
+| B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN, NOT RUN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]], one packet with the instructions in both languages and one place for the answers. Voices and pages are ready |
 | C. Short second look | The reviewer | OPEN, after A and B |
 
 An empty field means NOT RUN. Nobody fills in a field for somebody else.
@@ -69,17 +69,30 @@ This was phone size, not a real phone. A real phone stays NOT RUN.
 - [ ] The listening sheet says who listened, with what and in which language, and has a result for each line
 - [ ] U7A-13: the Owner's decision answers F-01, and the record says that the demo itself was not stopped
 - [ ] The Owner's written answer for U7A-14 (given, Part A)
-- [ ] The reviewed website code is unchanged. `web/` had the tree `dc41e49dced67d5789fb29ef44789946cad311ad` at the review. Since the merge of `main` on 2026-12-25 it is `13399ad81ae9ee1e080f52e5d25e9b3a7adb1020`, only because of the 74 test files of IMP-READ-01 (#58). Two commands to check this: [[2026-12-25_IMP-WEB-05_S7_Report]], section 2
+- [ ] The reviewed website code is unchanged. `web/` had the tree `dc41e49dced67d5789fb29ef44789946cad311ad` at the review. Since the merge of `main` on 2026-12-25 it is `13399ad81ae9ee1e080f52e5d25e9b3a7adb1020`, only because of the 74 test files of IMP-READ-01 (#58). The merge of `main` on 2026-12-26 did not change it. Two commands to check this: [[2026-12-26_IMP-WEB-05_S8_Report]], section 2
 - [ ] Result for the exact final commit, with what was not run
 
-## Result
+## Result: all 14 criteria on 2026-12-26
 
-| Criterion | Now | Missing |
-|---|---|---|
-| U7A-01 to -08, -10, -12 | Passed in the author's tests, supported by the source review | Nothing |
-| U7A-13 | **Met with equal evidence, accepted by the Owner** | The reviewer confirms it in Part C |
-| U7A-09, WEB-01 | NOT RUN: condition 5 | S-8 in English and Thai |
-| U7A-11 | NOT RUN: S-1 to S-7 | The listening sheet, English and Thai |
-| U7A-14 | **COMPLETE,** confirmed in writing by the Owner on 2026-12-24 | Nothing |
+**12 of 14 are met.** Evidence of the tests: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]; unit tests, type check and builds again in [[2026-12-25_IMP-WEB-05_S7_Report]]. The website code has not changed since these tests.
+
+| Criterion | What it asks | Result | Based on |
+|---|---|---|---|
+| U7A-01 | Eight pages answer 200, complete without JavaScript, in the right language | **MET** | Author's tests, Chrome and Edge; source review |
+| U7A-02 | The preview line is on every page; every text is an approved one | **MET** | Author's tests; source review |
+| U7A-03 | The catalogue in all five cases: no number, record or filter | **MET** | Author's tests; source review |
+| U7A-04 | Every perfume address and unknown address gives the 404 page in its language | **MET** | Author's tests; source review |
+| U7A-05 | No mock content in the preview, and nothing of the preview elsewhere | **MET** | Search in the finished images, both directions, again on 2026-12-25 |
+| U7A-06 | `live` shows only its one message; an unknown mode stops the build | **MET** | Author's tests; source review |
+| U7A-07 | A source that fails never gives the empty text | **MET** | Unit test; source review |
+| U7A-08 | V1.2 unchanged except the order inside a list card | **MET** | 336 of 336 tests in each browser. One test changed, with its reason |
+| **U7A-09** | The perfume name comes first in a list card (WEB-01) | **OPEN.** Conditions 1 to 4 met; condition 5 NOT RUN | **Missing: S-8, English and Thai** |
+| U7A-10 | The two missing tests of V1.2, without JavaScript | **MET** | Author's tests; source review |
+| **U7A-11** | Screen sizes, keyboard, without JavaScript, **and a person who listens** | **OPEN.** The machine part is met; the listening is NOT RUN | **Missing: S-1 to S-7, English and Thai** |
+| U7A-12 | Links, language, Back, reload; no outside request; nothing stored | **MET** | Author's tests; source review |
+| U7A-13 | Same protection as V1.2; both sites run side by side | **MET with equal evidence,** accepted by the Owner | The accepted demo itself was not stopped. The reviewer confirms it in Part C |
+| U7A-14 | The Owner has looked and approved in writing | **MET** | The Owner's confirmation of 2026-12-24, Part A |
+
+**A test by a machine is not a listening result.** U7A-09 and U7A-11 stay open until a person has written down what was heard.
 
 Stays NOT RUN, not required here: a real phone, Firefox, Safari, a second screen reader.

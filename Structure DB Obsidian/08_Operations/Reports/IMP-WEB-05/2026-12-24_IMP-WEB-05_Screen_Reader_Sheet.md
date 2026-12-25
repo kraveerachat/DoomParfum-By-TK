@@ -4,68 +4,112 @@ project: DoomParfum By TK
 type: review_form
 status: open
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [doomparfum, frontend, live-pages, accessibility, public-safe]
 source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# Listening test with a screen reader: S-1 to S-8 (PUBLIC_SAFE)
+# Listening test S-1 to S-8: the one packet (PUBLIC_SAFE)
 
-For the person who listens. It takes place on the Owner's computer, because the pages open only there. **Write the words you really hear, also when something is wrong.** Leave a field empty if you did not do it; empty means NOT RUN. The author and an AI must not fill it in.
+For the person who listens, on the Owner's computer. **State: NOT RUN, English and Thai.** This is the only form to fill in. It takes the place of the older version and of the local file `LISTENING_CHECKLIST_S1_S8.md`; answers already written there count too.
 
-| About you and the program | |
+**How it works:** do run 1 in English and run 2 in Thai, and write your answers in section 4. **Write the words you really hear, also when something is wrong.** A wrong or unclear result is a useful result. An empty line means NOT RUN. Only the listener fills this in, never the author or an AI.
+
+## 1. Before you start
+
+Use Edge. The pages are already running; nothing has to be installed or started.
+
+| To do this | Press |
 |---|---|
-| Your role (no name needed), date | |
-| Do you use a screen reader every day? | |
-| Do you understand Thai? | |
-| Program and version, browser and version | |
-| English voice, Thai voice | |
+| Narrator on or off | Windows + Ctrl + Enter |
+| Choose the voice | Windows + Ctrl + N. English pages: an English voice. Thai pages: Microsoft Pattara |
+| Hear the page title | F5 |
+| Next part, previous part | Down arrow, Up arrow |
+| Next heading | H |
+| Next button, link or field; open it | Tab; Enter |
+| Stop speaking | Ctrl |
 
-**Narrator:** start and stop Ctrl+Windows+Enter. Next heading H. List of headings Narrator+F6. Page title Narrator+T. Next voice Narrator+Alt+Plus. **What was just said, to copy the exact words: Narrator+Alt+X.** The Narrator key is Caps Lock or Insert. Use Edge.
+If the arrow keys stay silent: hold Caps Lock and press Space once.
 
-**If the keys with the Narrator key do not work:** page title F5, next part Down arrow, next heading H, next button, link or field Tab, open it Enter, stop speaking Ctrl. This is enough for S-1 to S-8.
+## 2. Run 1: English
 
-| Line | Do this | Expected | Heard, English page | Heard, Thai page | OK? |
-|---|---|---|---|---|---|
-| **S-1** | Open [Home](http://localhost:3100/) and [Thai Home](http://localhost:3100/th) | Page title in the right language. The notice "Local preview — no real fragrance data" comes before the main heading | | | |
-| **S-2** | List the headings of Home, Explore, Notes, About | One main heading, no skipped level. Explore has "No fragrance is ready to be shown yet" | | | |
-| **S-3** | Home: read past the drawings | The large drawing is described once. Other drawings and ornaments are silent | | | |
-| **S-4** | [Explore](http://localhost:3100/explore), [Thai](http://localhost:3100/th/explore): search for any word | The field says its name and help text. After the search you can find the heading of S-2 | | | |
-| **S-5** | Open and close Search and Profile. Make the window narrow and do the same with Menu | The name of each window is read. You can reach Close. Afterwards you are back on the button | | | |
-| **S-6** | Open a wrong address: [English](http://localhost:3100/nope), [Thai](http://localhost:3100/th/nope) | Title, notice, heading and the link to the catalogue are read | | | |
-| **S-7** | Listen to: the brand name at the top; the two language links; on [Thai About](http://localhost:3100/th/about) the first paragraph and the last section | Foreign words are read in their own language, as far as a voice is installed | | | |
-| **S-8** | The Owner starts the test copy first. Then the list on [port 3101](http://localhost:3101/explore), [Thai](http://localhost:3101/th/explore) | The perfume name comes **before** "Image not available" | | | |
+| Line | Do this | You should hear |
+|---|---|---|
+| **S-1** | Open [Home](http://localhost:3100/). F5, then Down arrow to the large heading | Title "Home · DoomParfum By TK". Then "Local preview — no real fragrance data" **before** "A personal atlas of scent" |
+| **S-2** | Press H through [Home](http://localhost:3100/), [Explore](http://localhost:3100/explore), [Notes](http://localhost:3100/notes), [About](http://localhost:3100/about) | On each page exactly one "heading level 1", and no level is skipped. On Explore also "No fragrance is ready to be shown yet" |
+| **S-3** | [Home](http://localhost:3100/): Down arrow past the drawings | One description, once: "Abstract drawing: a folded paper sheet and a dark slab crossed by contour lines." The other drawings are silent |
+| **S-4** | [Explore](http://localhost:3100/explore): Tab to the search field in the page. Type any word, Enter. Then H | "Search by name or brand" and "Only record names and brands are searched." After the search, H finds "No fragrance is ready to be shown yet" |
+| **S-5** | Tab to "Search the catalogue", Enter; go to Close, Enter. The same with "Profile is not available yet". Make the window narrow, then the same with "Menu" | The windows are called "Search", "Profile" and **"Navigation"** (this is right for Menu). You can reach Close. Afterwards you are back on the button |
+| **S-6** | Open [a wrong address](http://localhost:3100/nope) | "Unavailable · DoomParfum By TK", the "Local preview" line, "This page is unavailable", "The page you asked for cannot be shown. The link may be incomplete.", and the link "Return to the catalogue" |
+| **S-7** | Listen to the name at the top and to the two language links | The name is understandable. "ภาษาไทย" is read in Thai, as far as the voice can |
+| **S-8** | Open [the test copy with cards](http://localhost:3101/explore) and go through three cards | The perfume name comes **before** "Image not available", for example "Ash pencil study" |
 
-**S-7:** in Thai text, "DoomParfum By TK" and the names of fonts and licences have no language mark of their own; the same is true for the short "TH" and "EN". Please say whether you can understand them.
+## 3. รอบที่ 2: หน้าภาษาไทย
 
-**S-5, the right names of the windows.** Some differ from the button:
+เลือกเสียง Microsoft Pattara ก่อนเริ่ม แล้วจดคำที่ได้ยินจริงลงในส่วนที่ 4
 
-| Button, English | Window | Button, Thai | Window |
-|---|---|---|---|
-| "Search the catalogue" | "Search" | "ค้นหาในแคตตาล็อก" | "ค้นหา" |
-| "Profile is not available yet" | "Profile" | "โปรไฟล์ยังไม่เปิดใช้งาน" | "โปรไฟล์" |
-| "Menu" | **"Navigation"** | "เมนู" | "เมนู" |
+| บรรทัด | สิ่งที่ต้องทำ | สิ่งที่ควรได้ยิน |
+|---|---|---|
+| **S-1** | เปิด [หน้าแรก](http://localhost:3100/th) กด F5 แล้วกดลูกศรลงจนถึงหัวข้อใหญ่ | ชื่อหน้า "หน้าแรก · DoomParfum By TK" จากนั้น "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง" **ก่อน** "แผนที่กลิ่นส่วนตัว" คำว่า "ส่วนตัว" ฟังเป็นคำเดียวหรือไม่ |
+| **S-2** | กด H ไล่หัวข้อใน [หน้าแรก](http://localhost:3100/th) [สำรวจ](http://localhost:3100/th/explore) [โน้ตกลิ่น](http://localhost:3100/th/notes) [เกี่ยวกับเรา](http://localhost:3100/th/about) | แต่ละหน้ามีหัวข้อระดับ 1 เพียงหัวข้อเดียว และไม่ข้ามระดับ หน้าสำรวจมี "ยังไม่มีน้ำหอมที่พร้อมแสดง" |
+| **S-3** | [หน้าแรก](http://localhost:3100/th): กดลูกศรลงผ่านภาพวาด | คำอธิบายภาพเพียงครั้งเดียว: "ภาพวาดนามธรรม: แผ่นกระดาษพับและแท่งสีเข้มที่มีเส้นชั้นความสูงพาดผ่าน" ภาพอื่นไม่มีเสียงอ่าน |
+| **S-4** | [สำรวจ](http://localhost:3100/th/explore): กด Tab ไปที่ช่องค้นหาในหน้า พิมพ์คำใดก็ได้ กด Enter แล้วกด H | "ค้นหาจากชื่อหรือแบรนด์" และ "ค้นหาเฉพาะชื่อน้ำหอมและแบรนด์" หลังค้นหา กด H แล้วพบ "ยังไม่มีน้ำหอมที่พร้อมแสดง" |
+| **S-5** | กด Tab ไปที่ "ค้นหาในแคตตาล็อก" กด Enter แล้วไปที่ปุ่มปิด กด Enter ทำแบบเดียวกันกับ "โปรไฟล์ยังไม่เปิดใช้งาน" จากนั้นย่อหน้าต่างให้แคบแล้วทำกับ "เมนู" | หน้าต่างชื่อ "ค้นหา" "โปรไฟล์" และ "เมนู" ไปถึงปุ่ม "ปิด" ได้ เมื่อปิดแล้วกลับมาอยู่ที่ปุ่มเดิม |
+| **S-6** | เปิด [ที่อยู่ที่ไม่มีจริง](http://localhost:3100/th/nope) | "ไม่พบหน้านี้ · DoomParfum By TK" ข้อความตัวอย่างเว็บไซต์ "ไม่พบหน้านี้" "ไม่สามารถแสดงหน้าที่คุณต้องการได้ ลิงก์อาจไม่ครบถ้วน" และลิงก์ "กลับไปยังแคตตาล็อก" |
+| **S-7** | ฟังชื่อเว็บไซต์ด้านบน และ "TH" กับ "EN" จากนั้นฟังย่อหน้าแรกและส่วนสุดท้ายของ [เกี่ยวกับเรา](http://localhost:3100/th/about) | คำภาษาอังกฤษอ่านเป็นภาษาอังกฤษเท่าที่เสียงทำได้ ฟังแล้วเข้าใจหรือไม่ |
+| **S-8** | เปิด [ชุดทดสอบที่มีรายการน้ำหอม](http://localhost:3101/th/explore) แล้วฟังสามรายการ | ชื่อน้ำหอมมาก่อน "ไม่มีภาพให้แสดง" |
 
-**S-1 and S-2, Thai Home:** "ส่วนตัว" in the main heading holds an invisible character that keeps the word on one line. Please say whether the voice breaks the word there.
+## 4. Answers / คำตอบ
 
-**S-8, for the Owner:** `docker run -d --rm --name doomparfum-web-05-mock -p 127.0.0.1:3101:3000 doomparfum-web:imp-web-05-mock`, and at the end `docker stop doomparfum-web-05-mock`. This does not touch the demo on port 3000, which still has the old order.
+Write after "heard" what you really heard, and at the end **ok** or **problem**. Short is fine. จดคำที่ได้ยินจริงหลัง "heard" แล้วลงท้ายด้วย **ok** หรือ **problem** สั้น ๆ ได้
 
-**Words on the Thai pages, for comparison only; they are not results:**
+```text
+Date:
+Role of the listener (no name needed):
+Uses a screen reader every day (yes/no):
+Understands Thai (yes/no):
+Voice for English:
+Voice for Thai:
 
-| Line | Text on the page |
-|---|---|
-| S-1 | Title "หน้าแรก · DoomParfum By TK"; notice "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง" |
-| S-2 | Explore: "ยังไม่มีน้ำหอมที่พร้อมแสดง" |
-| S-4 | "ค้นหาจากชื่อหรือแบรนด์"; help "ค้นหาเฉพาะชื่อน้ำหอมและแบรนด์" |
-| S-5 | Windows "ค้นหา", "โปรไฟล์", "เมนู"; Close is "ปิด" |
-| S-6 | "ไม่พบหน้านี้"; link "กลับไปยังแคตตาล็อก" |
-| S-8 | "ไม่มีภาพให้แสดง" comes after the perfume name |
+ENGLISH
+S-1  heard:                                                    ->
+S-2  heard:                                                    ->
+S-3  heard:                                                    ->
+S-4  heard:                                                    ->
+S-5  heard:                                                    ->
+S-6  heard:                                                    ->
+S-7  heard:                                                    ->
+S-8  heard:                                                    ->
 
-## What the Thai column needs
+THAI / ภาษาไทย
+S-1  heard:                                                    ->
+S-2  heard:                                                    ->
+S-3  heard:                                                    ->
+S-4  heard:                                                    ->
+S-5  heard:                                                    ->
+S-6  heard:                                                    ->
+S-7  heard:                                                    ->
+S-8  heard:                                                    ->
+```
 
-1. **A Thai voice: present.** Microsoft Pattara (th-TH) is installed, with the Owner's permission; found on this computer on 2026-12-25. NVDA is not installed.
-2. **Program versions, read on 2026-12-25:** Narrator 10.0.26100.10075, Edge 159.0.4402.78.
-3. **The right voice for each page.** Not confirmed: whether Narrator changes the voice by itself. So choose Pattara by hand for the Thai pages and write it down.
-4. **A listener who understands Thai.**
+Program versions on this computer, read on 2026-12-25: Narrator 10.0.26100.10075, Edge 159.0.4402.78. If another program was used, please write it in the first lines.
 
-**As long as a column is empty,** that part stays NOT RUN, and U7A-09 and U7A-11 stay open.
+## 5. What the answers decide
+
+| Lines | Criterion | Met when |
+|---|---|---|
+| S-1 to S-7, both languages | U7A-11 | Every line has words and "ok", or a problem was corrected and listened to again |
+| S-8, both languages | U7A-09 condition 5, WEB-01 | The perfume name comes first in both languages |
+| S-7 | F-02, a finding of the source review | The reviewer decides with these words |
+
+- **One language only is a valid partial result.** The other one stays NOT RUN, and both criteria stay open.
+- **A problem is recorded as it is.** A correction inside the approved task follows, and only the affected lines are heard again. A change of design or approved text is not made here.
+- After that the reviewer has a short second look: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]], part C.
+
+## 6. Notes for the records
+
+- **S-7, known before the test:** on Thai pages "DoomParfum By TK", the names of fonts and licences, and the short "TH" and "EN" have no language mark of their own.
+- **S-1, Thai Home:** "ส่วนตัว" holds an invisible character that keeps the word on one line. Listen whether the voice breaks it.
+- **S-8:** port 3101 is a test copy of the mock with the new order of a card. The accepted demo on port 3000 still has the old order and is not used here. If port 3101 does not answer: `docker run -d --rm --name doomparfum-web-05-mock -p 127.0.0.1:3101:3000 doomparfum-web:imp-web-05-mock`. After the test it can be stopped with `docker stop doomparfum-web-05-mock`.
+- **Checked on 2026-12-26 by a script:** the addresses answer, and the words of sections 2 and 3 are on the pages, except the names of the three windows, which appear only when they are opened. **This is not a listening result.**
+- **Corrected in this version:** S-6 now names the sentence "The page you asked for cannot be shown. The link may be incomplete." The plan asks for it (section 10.2); the earlier version left it out.

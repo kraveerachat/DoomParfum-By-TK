@@ -1291,6 +1291,10 @@ Records the support work of the Claude Desktop session (Thai voice, machine chec
 
 Takes in `main` `508fb9f` and keeps both sides of six shared documents. All three website builds pass with the new READ-1 test cases. Lists what the website expects from the read service. No website code changed. [[2026-12-25_IMP-WEB-05_S7_Report]]
 
+## 2026-12-26 — IMP-WEB-05 S8: listening packet, task map, points for the live pages
+
+Takes in `main` `6816fd1` without a conflict. One packet for the listening test in English and Thai, one table for all 14 criteria, one page for all frontend tasks, and 12 open points between the website and the read service. No website code changed. [[2026-12-26_IMP-WEB-05_S8_Report]]
+
 ## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
 
 New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]

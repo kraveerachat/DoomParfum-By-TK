@@ -719,6 +719,16 @@ Direction of the Human Owner on 2026-12-24 (IMP-WEB-05). **DEFERRED.** No task I
 
 Not part of this list: the open listening test of [[IMP-WEB-05_Pages_Without_Mock_Data]]. It is an acceptance condition, not a refinement.
 
+## 2026-12-26 — PR Workstream Index update: frontend
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-05 | IMPL | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `c0cb04c` | `feat/imp-web-05-pages-without-mock-data` | `c90600f`, with `main` `6816fd1` | ACCEPTANCE PENDING, 12 of 14; S8 LOCAL_ONLY | Listening test S-1 to S-8; second look; receipt; Owner merge |
+| U07-B, live pages (no ID allocated) | PLAN, then IMPL | NOT CREATED | not created | merged plan of U06 | BLOCKED | The U06 plan answers four points of [[2026-12-26_U07-B_Frontend_Open_Points]] |
+| Browser test A08, unstable under load | TEST | NOT CREATED | not created | next task that may change `web/e2e` | Correction tested, not applied; LOW | [[2026-12-26_IMP-WEB-05_S8_Report]], section 5 |
+
+All frontend tasks: [[Frontend_Draft_V1_Task_Map]]
+
 ## 2026-12-24 — PR Workstream Index update: DPT-PLAN-017 allocated
 
 | Task | Type | PR | Branch | Base | State | Next |

@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: implementation_task
 status: in-progress
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 planning_pr: 55
 tags: [doomparfum, implementation, frontend, live-pages, localization, accessibility, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
@@ -14,11 +14,11 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** ACCEPTANCE PENDING, 2026-12-25, after session S7. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
-- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `fd7423578aa7b5c5f0f52ac1befb25940e84f667`. S3 to S7 are LOCAL_ONLY. `main` `508fb9faa42fa40b7f7c298f759bf12926da48a1` is taken in locally; on GitHub the PR is in conflict until the next publication.
+- **State:** ACCEPTANCE PENDING, 2026-12-26, after session S8. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
+- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `c0cb04c491205a5772e3baf62c00e84a3832d961` (S7, 2026-12-25), no conflict. S8 is LOCAL_ONLY; it takes in `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
-- Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `fd74235`; later commits are local.
+- Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `c0cb04c`; later commits are local.
 - Starting SHA `c90600ff07617132afad9e1c05c135057b57896c` (merge of #55 by the Owner, 2026-12-24, equal to remote `main`). Starting `web/` tree `2eb8ece744bb2575c8c3457dee821047e7844338`.
 - Approved plan: [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]] r3, SHA-256 `5c797dd24d5fc30c409e96f929e4951a601e46af736230708a886e550273cc75` (checked on `main`). Start: [[DPT-PLAN-016_Implementation_Entry_Point]].
 - Production mutation allowed: NO.
@@ -37,7 +37,7 @@ Real data, a live or public build, sign-in, new design or texts, dependencies, `
 
 ## Acceptance Criteria
 
-U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by the source review. **U7A-13 is met with equal evidence,** accepted by the Owner on 2026-12-24 (F-01); the accepted demo itself was not stopped, and the reviewer still confirms it. U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; **U7A-14 is complete,** confirmed in writing by the Owner on 2026-12-24. Evidence: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]. What is left: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]. Unchanged by S6: a machine check is not a listening result ([[2026-12-25_IMP-WEB-05_S6_Report]]).
+U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by the source review. **U7A-13 is met with equal evidence,** accepted by the Owner on 2026-12-24 (F-01); the accepted demo itself was not stopped, and the reviewer still confirms it. U7A-09 (condition 5) and U7A-11 (S-1 to S-8) need a person with a screen reader; **U7A-14 is complete,** confirmed in writing by the Owner on 2026-12-24. Evidence: [[2026-12-24_IMP-WEB-05_S1_Report]], corrected by [[2026-12-24_IMP-WEB-05_S2_Report]]. What is left: [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]. Unchanged by S6: a machine check is not a listening result ([[2026-12-25_IMP-WEB-05_S6_Report]]). All 14 in one table: the checklist, section "Result".
 
 ## Session Register
 
@@ -50,6 +50,7 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | S5 | U7A-14 closed by the Owner's written confirmation | CLOSED | PARTIAL | `509a8e19a14a36d5517e68ca3e89649ee7e06f39` | [[2026-12-24_IMP-WEB-05_S5_Report]] |
 | S6 | Support work for the listening test taken in; other frontend work checked | CLOSED | PARTIAL | `24c88c73325c435abdfc43d0d75651e0b7ff645a` | [[2026-12-25_IMP-WEB-05_S6_Report]] |
 | S7 | New `main` taken in, three builds tested, other frontend work checked again | CLOSED | PARTIAL | `d389b19b34dbb3ea428d47b5addb50b9af590643` (merge) | [[2026-12-25_IMP-WEB-05_S7_Report]] |
+| S8 | Frontend sprint: `main` taken in, one listening packet, points for the live pages, task map | CLOSED | PARTIAL | `5780f9a55d9bdb0065f09314117d647c8075f030` (merge) | [[2026-12-26_IMP-WEB-05_S8_Report]] |
 
 ### Session S1: the whole approved sequence
 
@@ -107,6 +108,17 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 - **Other frontend work:** none may be built now, also with the new contracts. Next is U07-B, BLOCKED.
 - **Not run:** S-1 to S-8, browser tests, any security review.
 
+### Session S8: frontend sprint
+
+- **Work:** `main` `6816fd1` merged as `5780f9a55d9bdb0065f09314117d647c8075f030` without a conflict. The listening sheet is now one packet with instructions in English and Thai. All 14 criteria stand in one table. New: [[Frontend_Draft_V1_Task_Map]] and, for the core workstream, [[2026-12-26_U07-B_Frontend_Open_Points]].
+- **"#56 not mergeable":** not reproducible. GitHub and a trial merge show no conflict; the PR is a Draft on purpose.
+- **Listening:** no result exists anywhere. 12 of 14 criteria are met, as before.
+- **Changed:** records only; `web/` is byte for byte the one of S7, so no suite was run again.
+- **A08:** a correction for the unstable test is tested, not applied (report, section 5). OPEN, LOW.
+- **Documentation validator:** **not clean,** 57 (`IMP-P1-01`) and 56 (`IMP-P1-02`) messages, the same list before and after these records; none names a file of this task.
+- **Other frontend work:** none may be built now. Next is U07-B, BLOCKED.
+- **Not run:** S-1 to S-8, unit tests, builds and browser suites (same code), any security review.
+
 ## Handoff / Next Action
 
 1. A person with a screen reader fills in [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]].
@@ -145,3 +157,8 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | [[2026-12-25_IMP-WEB-05_S7_Report]] | Report, S7 | `f351848d20f71fbbdc83b6bdac087f52824ee31fa0f407d8297fb5497d52cf69` | PUBLIC_SAFE |
 | [[2026-12-25_IMP-WEB-05_S7_Summary]] | Summary, S7 | `6056f141c6202371f6e879caa12c7f0c035ae59748dde38bc6ca87d649731e35` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist, check of the website code after the merge of `main`, replaces the version of S6, S7 | `251582e6fb45018eebbc7eb5ff2dd7ed75d6aa77e33b308dd3326c17cbc528a0` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_S8_Report]] | Report, S8 | `d225f82d7553682d69af10569b4c293122415e64a4fe613d990e8c5652fb5f6f` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_S8_Summary]] | Summary, S8 | `994c0d89edfc51ad68e7e480832694992b939b62aab3d7261ab55ee70aa61a83` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] | Open packet for the listener, both languages, one place for the answers, replaces the version of S6, S8 | `408d8ea9e2c7142c47e6d7f051ab1e6c95b51fdadfbb5ee9aca08ed981909e51` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist with all 14 criteria in one table, replaces the version of S7, S8 | `c7ff643c58193bae0b87169918bfa6b6dc2552fcf160263e1db1f4c33ed71f79` | PUBLIC_SAFE |
+| [[2026-12-26_U07-B_Frontend_Open_Points]] | For the core workstream and the U07-B plan, S8 | `316f88f0154af2f297d34995aefdefaf5f8709163df182462425d5a2825cc4bb` | PUBLIC_SAFE |

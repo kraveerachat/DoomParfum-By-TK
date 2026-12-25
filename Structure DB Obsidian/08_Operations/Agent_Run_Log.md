@@ -1710,6 +1710,12 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | IMP-WEB-05 / S7 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Merge of `main` `508fb9f`; checklist, report, summary, task note, logs, status, index | 233 of 233 unit tests, type check, lint and build in each of three builds; search in the images passed; browser tests not run again, same finished website | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | `d389b19` (merge); this commit |
 
+## 2026-12-26 — IMP-WEB-05 S8: frontend sprint
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-26 | IMP-WEB-05 / S8 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `c0cb04c` | Merge of `main` `6816fd1`; listening packet, checklist, task map, open points for U07-B, report, summary, task note, backlog, logs, status, index | `web/` byte for byte unchanged, so suites not run again; invented answers through the unchanged pages in a throw-away copy; A08: 4 of 40 failed with delays, 0 of 40 with the correction, not applied | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | `5780f9a` (merge); this commit |
+
 ## 2026-12-24 — DPT-PLAN-017 S1: shared READ-1 test cases, plan r1
 
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
