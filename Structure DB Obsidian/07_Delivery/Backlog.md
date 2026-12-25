@@ -1032,3 +1032,68 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft; `main` `a2487cd` taken in, LOCAL_ONLY; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
 
 **Next core building task:** IMP-DB-02 (proposed ID), U04 for name and brand with invented rows. **Not eligible:** the list of prerequisites is in the task note of DPT-PLAN-018, session S4.
+
+## 2026-12-25 — PR Workstream Index update: #59 and #60 merged
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | **MERGED** 2026-12-25, `8dfd187` | None; stage D needs S1-R |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | **MERGED** 2026-12-25, `508fb9f` | IMP-DB-02 (proposed ID), not eligible |
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `21f73e9`; code unchanged. **BLOCKED** | E2 and E3 by Technical Reviewer 1; then the rest of S1-R and of the evidence inventory |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `97ebb2a`; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
+| DPT-PLAN-015, real catalogue | NOT CREATED | `docs/dpt-plan-015-post-merge-records` | These records, LOCAL_ONLY | One Draft PR together with the next real change, not for records alone |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 allocated
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | NOT CREATED | `plan/dpt-plan-019-read-contract`, base `508fb9f` | r2 `bed1e3d`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P19-1, P19-2; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | NOT CREATED | `docs/dpt-plan-015-post-merge-records` | Records S35 to S37, LOCAL_ONLY | One Draft PR, together with DPT-PLAN-019 |
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft at `21f73e9`, unchanged. **BLOCKED** | E2 and E3 by Technical Reviewer 1; then the rest of S1-R |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft at `97ebb2a`, unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
+| IMP-WEB-05, pages without data | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) | its own | Draft at `c0cb04c`, unchanged | Listening test by a person, second look, receipt |
+
+**Order of the core units for name and brand:** U03 stage D ► U04-NB (IMP-DB-02) ► U05-NB (IMP-DB-03) ► U06-NB ► U07-B. **The part from U05-NB on needs MC-2;** without it the notes come first. IMP-DB-02 and IMP-DB-03 are proposed IDs; neither may start today.
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 r3, #61 and #62 open
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | `plan/dpt-plan-019-read-contract` | Draft at `19ab7e9` (r2, CHANGES REQUIRED). r3 `d707274` LOCAL_ONLY | Publication; short review of r3; P19-1, P19-2, P19-3; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | `docs/dpt-plan-015-post-merge-records` | Draft at `a8ca040`. S38 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
+| IMP-APP-01 ([#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43)), W-R7 r15 ([#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44)), IMP-WEB-05 ([#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56)) | as named | their own | Unchanged Drafts | As in the table above |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 r4
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | Draft at `7afcfa0` (r3, two points left). r4 `6f4b4d7` LOCAL_ONLY | Publication; confirmation of r4; P19-1, P19-2, P19-3; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `d08d7b2`. S39 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
+
+All other rows of the table above are unchanged.
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 accepted as planning
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | Draft at `794a925`. r4 accepted as planning; P19-1, P19-2, P19-3 answered with yes; receipt written, LOCAL_ONLY | Publication and Ready for Review; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `4ae632c`. S40 with register revision 13 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
+
+All other rows are unchanged. The order of the core units above stays. MC-2 is accepted; it is in force when #61 and register revision 13 are both on `main`.
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 merged
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| DPT-PLAN-019, reading name and brand | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | **MERGED,** `d2adca8`. Planning finished | Security review of sections 2, 4, 5 and 7, before IMP-DB-03 |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `f0e05b8`. S41 LOCAL_ONLY | The answer of the U01 check; publication; Owner merge |
+
+All other rows and the order of the core units are unchanged. MC-2 is in force with the merge of #62.
+
+## 2026-12-25 — PR Workstream Index update: U01 planning review complete
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `3b7bed6`. U01 corrections confirmed; S42 LOCAL_ONLY | Publication with Ready for Review; Owner merge |
+
+All other rows are unchanged. MC-2 is in force with the merge of #62.

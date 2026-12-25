@@ -1414,3 +1414,47 @@ The Owner accepted policy r4 as the planning contract for names and brands. The 
 ## 2026-12-25 — DPT-PLAN-011 AS-S4: #50 merged, three Owner decisions recorded
 
 Policy r4 is in force for names and brands since the merge of #50. The decision register has revision 11 with S1-P, P18-1 and P18-2. The status page, the backlog and the project status follow. The texts of the amendment and of the storage plan, DATA-02, A1, the claim states, all gates and every line of code are not changed. [[2026-12-25_DPT-PLAN-011_AS-S4_Report]]
+
+## 2026-12-25 — DPT-PLAN-011 and DPT-PLAN-018: #59 and #60 merged
+
+Since the Owner's merges the two steps for U03, the storage plan for name and brand and MC-1 are in force as planning. The status page, the backlog, the project status and both task notes follow. No plan text, receipt, claim state, gate or line of code is changed. U03 and W-R7 stay BLOCKED.
+
+## 2026-12-25 — DPT-PLAN-018 S5: request for the review of the write role
+
+New: a one-page request for the security review that section 7 of the storage plan needs before building starts. The status page says that the security review of U01 is needed for building U04 too. The review set shows numbers 11 and 12 as answered. No plan text, receipt, claim state, gate or line of code is changed. [[2026-12-25_DPT-PLAN-018_S5_Report]]
+
+## 2026-12-25 — Decision register revision 12: a technical reviewer for E2 and E3
+
+The register, the decision log, the status pages and the review set record the first part of S1-R. The name of the reviewer is not published. No code, plan text, receipt, claim state or gate is changed; E2 and E3 stay OPEN. [[Post_PR30_Owner_Decision_Register]]
+
+## 2026-12-25 — DPT-PLAN-015 S35: core sprint, records
+
+One skipped U03 test ran for the first time (author only, no commit on #43). The private package for the planning review of U01 r14 was checked; nothing was sent. No code, plan text, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S35_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S36: planning review of U01 r14, guide for the claim review
+
+New: a guide for the person who will review the 46 claims, and the record of the planning review. Corrected: seven pages that placed the claim review inside BatchA, promised a mark that a claim record does not have, or gave the four answers a wider meaning. No contract text, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S36_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S37: core catalogue topic, gap before U05 recorded
+
+New on another branch: DPT-PLAN-019, the read contract for name and brand. Here: the status page shows that U05 waits for the notes unless the Owner accepts MC-2, and withdraws its earlier advice against a paper for U05. The task proposals name the current state of DPT-PLAN-018, and DB-5 and DB-9 point to the later texts. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S37_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S38: read contract r3, state of #62 and U01
+
+On the branch of #61: DPT-PLAN-019 r3 with the answers to four findings, the record of the review and a short second request. Here: the pages follow r3, the publication of #61 and #62 is recorded, and the state of the U01 check is written down. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S38_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S39: read contract r4, three Owner decisions on one page
+
+On the branch of #61: DPT-PLAN-019 r4, the record of the second review, a short confirmation request and one page with P19-1 to P19-3. Here: the pages follow r4, and one wrong statement of S38 about two letters is corrected. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S39_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S40: three Owner decisions recorded, register revision 13
+
+Owner decision register, new section 23: P19-1, P19-2 (MC-2) and P19-3. The pages follow. On the branch of #61: the record of the last review and the one receipt of DPT-PLAN-019; the plan itself is not changed. No code, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S40_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S41: merge of #61 recorded, request for the review of the reading login
+
+The pages follow the merge of DPT-PLAN-019. The status page has one list of conditions for the next code and one of Owner actions. New: the security review request for sections 2, 4, 5 and 7 of the read contract. No plan text, code, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S41_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S42: planning review of U01 r14 complete
+
+New record of ChatGPT's confirmation. The pages follow; the timeline names the authorized run of the checking program. The Owner page shows U3 as answered. Contract r14, the claim guide, claim states and gates are unchanged. [[2026-12-25_DPT-PLAN-015_S42_Report]]

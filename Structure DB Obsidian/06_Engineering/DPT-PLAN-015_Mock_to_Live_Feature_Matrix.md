@@ -62,6 +62,8 @@ U03 successor review ► W-R7 ► U03 accepted ───────────
 L1: decision about the 404 ───────────────────────────────────────────────────────────────────► U07
 ```
 
+**Correction, 2026-12-25:** in the first line, DATA-01 and DATA-04 are answered inside BatchA, and between BatchA and the review of house and perfume come the planning PR, BatchB, the checking program and the signed empty ledger ([[DPT-PLAN-015_U01_Claim_Review_Guide]], section 6).
+
 1. **Start with one perfume and its house:** seven claims (001 to 004, 006, 027, 028) are enough for a first record with name and brand; 006 is needed to decide the identity. All 46 claims still belong to the batch.
 2. **Accept an empty catalogue as the first live result.** The accepted order still puts U04 before U05.
 3. **Leave out for now:** Notes list, filters, images, featured records. None is needed for the first slice.

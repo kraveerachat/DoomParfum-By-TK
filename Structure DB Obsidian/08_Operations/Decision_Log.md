@@ -914,3 +914,69 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only):** amendment r2 and storage plan r3 ACCEPT AS PLANNING; all their findings closed at planning level.
 - **Publication authorizations (Human Owner), ended:** "Publish PR 50": #50 to `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5`, Ready for Review, read back 03:24:41Z. "Publish all three": #59 to `ed69da9dc5579f930610b3a251c0c538fff92621`, #60 to `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`, #43 to `f3a74b3bb98d83a29c33318426e70127f87689f1`, read back 04:24:55Z.
 - **Not decided:** A1, A1-P, P2, U2-H, S1-R, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: a technical reviewer for E2 and E3 of U03 (S1-R, first part)
+
+- **Human Owner decision:** "I have someone" and "Yes, all four", in answer to the question for a person and to the four conditions. **Technical Reviewer 1** does the checks E2 and E3 at `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0` of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43). The name is not published. Exact questions, conditions and limits: [[Post_PR30_Owner_Decision_Register]], section 22.
+- **Merges (Human Owner):** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) at 2026-12-25T07:22:28Z, `8dfd18760656e1fdb019cc21c116e88f7a5e8e97`; [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) at 07:22:43Z, `508fb9faa42fa40b7f7c298f759bf12926da48a1`. S1-P, P18-1 and P18-2 are in force as planning.
+- **Publication authorization (Human Owner), ended:** "Publish all four", read back 07:16:05Z.
+- **Not decided:** the rest of S1-R (E1, E4 to E9, AS-2b, T39, T46, W-R7 r15, the write role), U1, U2-H, A1, A1-P, P2, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: U01 r14 handed over for the planning review (U2-H)
+
+- **Human Owner decision:** "Yes, I'll send it", in answer to "Will you hand the U01 r14 review folder to ChatGPT?". Scope: the private folder with contract r14, Gate Package r14 and six public notes, for the planning review only. The Owner sent it; no agent sent anything.
+- **Independent reviewer decision (ChatGPT, planning only):** READY WITH FINDINGS, 3 MEDIUM, 2 LOW. [[2026-12-25_U01_r14_Planning_Review]]
+- **Routine agent decision:** the findings are answered in guides; contract r14 stays unchanged. The reviewer has not confirmed this.
+- **Not decided:** U3 (who answers the claims), U1, Q-F, any other hand-over, publication or merge. G-IND NOT SATISFIED. DATA-01, DATA-04 and SEQ-01 stay PENDING. BatchA is not authorized. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: another person answers the 46 claims of U01 (U3)
+
+- **Human Owner decision:** "Another person", in answer to "Who will review the 46 claims?". The choices were another person or the Owner. This is option A of [[DPT-PLAN-015_U01_Claim_Review_Guide]], section 5: the wording "Owner-designated independent human reviewer" stays as it is.
+- **Effect:** the Owner's part of finding U01-PR14-03 is answered, and this question needs no new version of contract r14. The reviewer has not confirmed the finding as closed.
+- **Channel:** agent chat, a provisional workflow instruction. It is no answer to BatchA or to Q-D.
+- **Not decided:** which person (U3-P), U1, Q-F, the hand-over of the check folder, any publication or merge. The claim review is not started. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: one instruction for the whole topic "Core Catalogue Foundation"
+
+- **Human Owner direction:** Claude Code (desktop) takes the topic from U01 to U07-B as one task and decides ordinary technical questions itself. Workstream A (VS Code) is paused. Codex and Gemini are not used. All mandatory reviews, gates and Owner decisions stay. **It is no publication authorization, no acceptance and no permission to build a blocked unit.**
+- **Human Owner decision, earlier the same day:** "Yes, I'll send it", in answer to "Will you send the short check folder to ChatGPT?". Scope: the corrections of the U01 planning review. No answer is recorded yet. No agent sent anything.
+- **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S37_Report]]: a planning task for U05, name and brand only (DPT-PLAN-019); the change of the dependency map is a separate question, MC-2; no contract for U06 yet; nothing changed on #43, #44 and #56.
+- **Not decided:** P19-1, P19-2, publication, every item under "Still open" in the status page. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — DPT-PLAN-019 r2: publication, planning review, answers
+
+- **Publication authorization (Human Owner):** "Publish both", for two exact heads as new Draft PRs: [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) `19ab7e9` and [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) `a8ca040`. Done and read back at 13:43 UTC. It has ended and covers no later commit.
+- **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-019 r2 **CHANGES REQUIRED,** F19-01 to F19-04; **MC-2 ACCEPT AS PLANNING.** No answer to P19-1 or P19-2. The record is on the branch of #61.
+- **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S38_Report]]: all four findings accepted; every change ends open page handles; the source address belongs to the conditions for a brand; the requirement about letters is not made smaller; no plan for U06 yet.
+- **Not decided:** P19-1, P19-2, **P19-3 (new),** the publication of r3 and of these records, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — DPT-PLAN-019 r3: publication, second planning review, answers
+
+- **Publication authorization (Human Owner):** "Publish both", for [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) `7afcfa0` and [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) `d08d7b2` with their descriptions. Done and read back at 14:39 UTC. It has ended and covers no later commit.
+- **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** F19-01 to F19-04 CLOSED; MC-2 stays ACCEPT AS PLANNING; **CHANGES REQUIRED,** limited to F19-R3-01 and F19-R3-02. No answer to P19-1, P19-2 or P19-3.
+- **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S39_Report]]: both findings accepted; the exception about letters is named by its cause; a small trial for E4 instead of a repetition; no plan for U06.
+- **Not decided:** P19-1, P19-2, P19-3, the publication of r4 and of these records, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: P19-1, P19-2 and P19-3 = yes (read contract for name and brand)
+
+- **Human Owner decision P19-1:** "Yes, accept". DPT-PLAN-019 r4 at `6f4b4d79955f4806dbd6b0cfdf4068481ece6d58` as planning. In force with the merge of [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61).
+- **Human Owner decision P19-2:** "Yes, accept". **MC-2, section 9 of the same text, a limited exception for name and brand only:** U05-NB may start when U04-NB is built, accepted and on `main`; U06-NB when U05-NB is accepted and on `main`; U07-B may use U06-NB for the list and the page of a perfume, when U06-NB is accepted and on `main`. Every other condition stays. In force when #61 and register revision 13 are both on `main`.
+- **Human Owner decision P19-3:** "Yes, only these two". For U05-NB the search may differ from P17-1 for (a) texts with a character that came into Unicode after version 15.0, and (b) texts with a capital Greek Σ and ʕ (also typed as ˤ) side by side or with only skipped signs between them. For every other text P17-1 stays. T19-18 is **not satisfied** by this.
+- All three with exact questions, versions and limits: [[Post_PR30_Owner_Decision_Register]], section 23.
+- **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** r4 ACCEPT AS PLANNING; F19-R3-01 and F19-R3-02 CLOSED; no new finding; nothing run; no security approval.
+- **Publication authorization (Human Owner), ended:** "Publish both": #61 to `794a925888c4c6321d5390fc9c458583d21ce3a1`, #62 to `4ae632cd2f24122423fa11f93466fb379d5ee4fa`, read back 14:59Z.
+- **Not decided:** the publication of these records, any merge, a building task, the security review for U04-NB and U05-NB, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Merge of #61 (DPT-PLAN-015 S41)
+
+- **Merge (Human Owner):** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), 15:43:09Z, `d2adca8b2bc2944f83346797ddc75918f867ef2a`. P19-1 and P19-3 are in force as planning. MC-2 (P19-2) is not: register revision 13 is part of [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62).
+- **Publication authorization (Human Owner), ended:** "Publish both": #61 to `f12efe9ec4a54d957f0a2523d8de4bec38758c05` with Ready for Review, #62 to `f0e05b82f6066460fa387c5862f8c31d9323a40d` as Draft, 15:30Z.
+- **Direction (Human Owner):** #62 stays Draft until the check of the U01 corrections is confirmed.
+- **Independent reviewer decision:** none new.
+- **Not decided:** the publication of these records, any other merge, a building task, every security review, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — U01 r14, corrections confirmed (DPT-PLAN-015 S42)
+
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** CONFIRMED; U01-PR14-01 to -05 resolved; no new finding; no r15. Nothing run; no security approval; G-IND not satisfied. [[2026-12-25_U01_r14_Delta_Confirmation]]
+- **Publication authorization (Human Owner), ended:** "Publish PR 62": [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) to `3b7bed6a69462379f2c54ed0eb5fc3dfa50386d2`, Draft, read back 15:51Z.
+- **Not decided:** the publication of these records, Ready for Review and the merge of #62, who does the security review of U01 (U1), Q-F, BatchA, a building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

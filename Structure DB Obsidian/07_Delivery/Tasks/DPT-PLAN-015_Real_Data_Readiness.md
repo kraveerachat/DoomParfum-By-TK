@@ -115,6 +115,24 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | `2026-12-25_Consolidated_Planning_Review_Original.txt`, with the record [[2026-12-25_Consolidated_Planning_Review]] | S33, review text | `e2d6b559d3c8a67274cc360a5f2bc06dc42db5639a150a6ee3bf193c2368032f` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S34_Report]] | S34 | `7fbe1cd806e840dd0a926c84adb7d20de6a47ffd0d82acb466ef67f2beb92598` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S34_Summary]] | S34 | `9a9bd0549bec35aa8dc5d68394d3df2d704bc05a10e7a41deb92ea05ee7f9a1d` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S35_Report]] | S35 | `394d16bf3c014321ed03d567daf66de0a5ace8e26e95d03387ef8aeb94600865` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S35_Summary]] | S35 | `c70956cbfe3f10494bd789716085b00339b585c63ce587e0ecca355ff2a02655` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S36_Report]] | S36 | `1892006fedc212c4627a46a7dc84c23412d05cb5cc2f0de779830e0eadd78543` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S36_Summary]] | S36 | `cbc513bb17e9d7ffad04526cc144527ca995bf7b3907f56a5682debc0fbd10ee` | PUBLIC_SAFE |
+| [[2026-12-25_U01_r14_Planning_Review]] | S36 | `b4a40df6c4de6f43c514d6c11fbe6de0ef2fe4bd68cf3d38540b3d43ddaf132e` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S37_Report]], shared with DPT-PLAN-019 | S37 | `512daf2b3aca59160054cb35f8ec2ca61792c8e001489097b123aa22362df975` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S37_Summary]], shared with DPT-PLAN-019 | S37 | `d51f1daa6c9d17cd29a37fbaff671327377fe91b6abd6906a757c964b457dc23` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S38_Report]], shared with DPT-PLAN-019 | S38 | `88c1ed386c771da0699d34d3a51d39b725872e2d1f174097de9f2780e9a88fbb` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S38_Summary]], shared with DPT-PLAN-019 | S38 | `5fc4a884e1d605b202b0a3fae6a21dfbd86dcfabc6f18a8677c5892bb6d4ffad` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S39_Report]], shared with DPT-PLAN-019 | S39 | `dec026dd2215886bc11a6c358f39b628111290a4476d53e12a70874c2098e99c` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S39_Summary]], shared with DPT-PLAN-019 | S39 | `d10bc3bece54b2184cfae48d93f27bcbf9850da05d6b39ae0074f5ab05c892c3` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S40_Report]], shared with DPT-PLAN-019 | S40 | `80f6130da9b2a713f997cec3bc55d4d49579538616eea4393bad5b0cb9952238` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S40_Summary]], shared with DPT-PLAN-019 | S40 | `dd8ec4f32152a165932f4cd2dc59b1d57232ccc52da3b90abfe56ecbd021698f` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S41_Report]], shared with DPT-PLAN-019 | S41 | `8a48009f10f8632c1466b738333fba5e7c7a076755bcc78ce9247b052c440b2f` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S41_Summary]], shared with DPT-PLAN-019 | S41 | `99b3e50ec56a1e295d2e0a59e4c63d024dd17aa665f5d99e8d0d9e8853f3f154` | PUBLIC_SAFE |
+| [[2026-12-25_U01_r14_Delta_Confirmation]] | S42 | `d91f9d4034bbf8d5260734860d7df4d9c54b067de794c1d4da959bca1183b652` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S42_Report]] | S42 | `71b7df02d031f47b0f8c628fac2708a736668d68d7cbc92f26bf0905f0b5b0d3` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S42_Summary]] | S42 | `199f86c3a0a2846e7d4ea69ca3d37c3bba214a6dd49dfe6df183e5791102c86e` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -617,3 +635,108 @@ Written in DPT-PLAN-011 AS-S4 on the branch of #59, because the branch of #50 is
 | Reports | The records of S4 to S34 are ON MAIN now |
 
 **Still open here:** A1-P, P2, U2-H, I1-P, and the missing-permission rule for stored rows. Overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+
+### Session S35: core sprint, continued after a cleared context
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `99fd08d2c9c29086cf57bb49d1ef7eb614e14683`. Record task of the sprint. Full record: [[2026-12-25_DPT-PLAN-015_S35_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S35_Summary]].
+
+- **Result:** no core building task is eligible. The checkpoints of `main`, #43, #44 and #56 are as expected.
+- **IMP-APP-01:** one skipped U03 test has an author's result now (passed, with a failing control). No commit on #43. E2 and E3 stay OPEN; the Owner says that the message was sent.
+- **DPT-GATE-012:** the private package for the planning review of U01 r14 is complete, 10 of 10 hashes. Nothing was sent.
+- **Checks:** validator tests 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** full U03 regression, T39, T46, database and website suites, any independent review.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 UNANSWERED; all gates; the one receipt of this task. S35 is LOCAL_ONLY.
+- **Next action:** the Owner decides U2-H, the hand-over of the two private files of U01 r14 to the planning reviewer.
+
+### Session S36: planning review of U01 r14
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `a97c256173ffc5e8c8c6e29793174d18bed1914a`. Full record: [[2026-12-25_DPT-PLAN-015_S36_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S36_Summary]].
+
+- **Human Owner, U2-H:** the review folder of r14 was handed to ChatGPT, for the planning review only.
+- **Review:** READY WITH FINDINGS, 3 MEDIUM, 2 LOW, [[2026-12-25_U01_r14_Planning_Review]]. It is no security review and does not satisfy G-IND.
+- **Answer:** [[DPT-PLAN-015_U01_Claim_Review_Guide]], seven corrected pages and a private guide to BatchA. Contract r14 is unchanged; no r15. All five findings are ANSWERED, NOT CONFIRMED.
+- **Checks:** validator tests 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits. The private guide to BatchA was compared line by line with section 14.1 of the contract, by the author.
+- **Not run:** any test of U03, database and website suites, any independent review. No code changed.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S36 is LOCAL_ONLY.
+- **Next action:** the Owner decides who answers the claims (U3). Then the reviewer's short check, then U1.
+
+**After S36, the same day:** the Owner decided U3, "Another person" ([[Decision_Log]]). This replaces "Next action" above: the reviewer's short check, then U1. The person is not named (U3-P). [[DPT-PLAN-015_First_Record_Owner_Review]] still shows U3 as open on purpose, because its exact text is part of the check. Documentation only; LOCAL_ONLY.
+
+### Session S37: core catalogue foundation as one topic
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A for this task; record task of the sprint (§4.8), with DPT-PLAN-019 (class B). Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `f2456b1094ead2277386f35e46ff1dbe28eb1607`. Full record: [[2026-12-25_DPT-PLAN-015_S37_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S37_Summary]].
+
+- **Human Owner:** one instruction for the units U01 to U07-B. It is no publication authorization and closes no gate. Earlier the same day the Owner said yes to sending the short check folder of U01 to ChatGPT; no answer is recorded yet ([[Decision_Log]]).
+- **Work:** the status page shows the gap before U05 and withdraws its earlier advice against a paper for U05; the task proposals name the current state of DPT-PLAN-018; review set, backlog and project status follow. The new plan lies on its own branch: `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` r2, `bed1e3d9f1858a001ac48613c78546f202de0230`, not reviewed.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, website suites, any independent review; no code changed. The database tests for images (`test_image_validation.py`) were started by accident with a too wide pattern; their database class stopped with an error, because the project's test database is not running. It was not started, and nothing in it was changed.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S37 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the two branches. Then the planning review of DPT-PLAN-019, P19-1 and P19-2.
+
+### Session S38: answers to the review of the read contract, state of #62 and U01
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `a8ca040ee86ff81c1d1d29724b631a011f6b53d5`. Full record: [[2026-12-25_DPT-PLAN-015_S38_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S38_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** this branch at `a8ca040` as Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), and DPT-PLAN-019 at `19ab7e9` as Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61). Read back on 2026-12-25 at 13:43 UTC. The permission has ended.
+- **Independent reviewer decision:** none for this task. DPT-PLAN-019 r2: CHANGES REQUIRED, MC-2 accepted as planning (ChatGPT, planning only). The record is on the branch of #61.
+- **Work:** status page, task proposals, review set, backlog, project status and three logs follow plan r3 (`d7072748a7b83f41c73df2cbc29ffb6de474e587`) and the two open PRs.
+- **U01 and #62:** the five findings of the planning review are corrected by the author and **not confirmed.** No answer of the short check is recorded. The two public pages that the check refers to were not touched. #62 stays Draft until that answer is recorded.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any independent review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S38 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of #61 and #62. Then the short review of r3, and the answer of the U01 check.
+
+### Session S39: two last points on the read contract, three Owner decisions prepared
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `d08d7b230fe34be9e1f51bdd4dd860d2eb5e143a`. Full record: [[2026-12-25_DPT-PLAN-015_S39_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S39_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** this branch at `d08d7b2` to [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), and DPT-PLAN-019 at `7afcfa0` to [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), with both descriptions. Read back on 2026-12-25 at 14:39 UTC. The permission has ended.
+- **Independent reviewer decision:** none for this task. DPT-PLAN-019 r3: F19-01 to F19-04 closed, two small points left (ChatGPT, planning only). The record is on the branch of #61.
+- **Work:** status page, task proposals, review set, backlog, project status and three logs follow plan r4 (`6f4b4d79955f4806dbd6b0cfdf4068481ece6d58`). One wrong statement of S38 about two letters is corrected in the new report; S38 itself is not rewritten.
+- **U01 and #62:** no answer of the short check is recorded. The five findings are not confirmed, the two public pages under check were not touched, and #62 stays Draft.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any independent review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S39 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of #61 and #62. Then the confirmation of r4, P19-1 to P19-3, and the answer of the U01 check.
+
+### Session S40: read contract accepted as planning, three Owner decisions recorded
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `4ae632cd2f24122423fa11f93466fb379d5ee4fa`. Full record: [[2026-12-25_DPT-PLAN-015_S40_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S40_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** this branch at `4ae632c` to [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), and DPT-PLAN-019 at `794a925` to [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), with both descriptions. Read back on 2026-12-25 at 14:59 UTC. The permission has ended.
+- **Human Owner decisions:** P19-1, P19-2 (MC-2) and P19-3, all yes, with the limits in [[Post_PR30_Owner_Decision_Register]], section 23 (revision 13). MC-2 is in force when #61 and this revision are both on `main`.
+- **Independent reviewer decision:** none for this task. DPT-PLAN-019 r4: ACCEPT AS PLANNING (ChatGPT, planning only). The record is on the branch of #61.
+- **Work:** register, status page, task proposals, review set, backlog, project status and three logs follow the decisions.
+- **U01 and #62:** no answer of the short check is recorded. The five findings are not confirmed, the two public pages under check were not touched, and #62 stays Draft.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any security review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S40 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of #61 and #62, then merges #61. The answer of the U01 check is still needed for #62.
+
+### Session S41: read contract merged, remaining work in one list
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `f0e05b82f6066460fa387c5862f8c31d9323a40d`. Full record: [[2026-12-25_DPT-PLAN-015_S41_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S41_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at `f12efe9`, Ready for Review, and [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) at the starting SHA, Draft. 2026-12-25, 15:30 UTC. The permission has ended.
+- **Merge (Human Owner):** #61 on 2026-12-25 at 15:43:09 UTC, `d2adca8b2bc2944f83346797ddc75918f867ef2a`. Read from GitHub; the plan and the receipt on `main` are the reviewed bytes. P19-1 and P19-3 are in force; MC-2 needs #62 too.
+- **Independent reviewer decision:** none new.
+- **Work:** `main` taken in without a conflict; status page with one list of conditions and one of Owner actions; request [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]; task proposals, review set, backlog, project status, three logs and the note of DPT-PLAN-019 follow.
+- **Finding for the security reviewer:** for an ended permission or an open conflict only the view hides the name, not the row rules (question R5-1). The accepted plan is not changed.
+- **U01 and #62:** no answer of the short check is recorded. The five findings are not confirmed, the two public pages under check were not touched, and #62 stays Draft.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any security review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S41 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication, and brings the answers of the U01 check and of Technical Reviewer 1.
+
+### Session S42: the corrections for U01 r14 are confirmed
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `3b7bed6a69462379f2c54ed0eb5fc3dfa50386d2`. Full record: [[2026-12-25_DPT-PLAN-015_S42_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S42_Summary]].
+
+- **Publication (Human Owner, "Publish PR 62"), done before this session:** [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) at the starting SHA, Draft. Read back on 2026-12-25 at 15:51 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** CONFIRMED, all five findings U01-PR14-01 to -05 resolved, no new finding, no r15. [[2026-12-25_U01_r14_Delta_Confirmation]]. No security review, no G-IND, no Q-F, no BatchA.
+- **Work:** review record; status page, review set, backlog, project status and three logs follow. The claim guide keeps the confirmed bytes. In [[DPT-PLAN-015_First_Record_Owner_Review]] one row changed: U3 is shown as answered.
+- **#62:** the condition for leaving Draft is met. Ready for Review waits for the Owner's permission to publish.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits; the hashes named by the reviewer are equal to the files.
+- **Not run:** tests of U03, database and website suites (no code changed), any security review.
+- **Unchanged:** contract r14; #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S42 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication and merges #62. Then the security review of U01 (U1), and the answer of Technical Reviewer 1.
