@@ -1185,3 +1185,25 @@ Class 4 stays necessary for every real use, before and after that merge. The kno
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
 
 The overview logs are updated on the branch of the record task only.
+
+## Session S18 (2026-12-25): one inventory of the missing evidence
+
+**State:** CLOSED. COMPLETE as a session; U03 BLOCKED. Agent: Claude Code (author). Starting SHA `30599e7c8f2ee5a1ae7aee24d86fa1cfbe4e99b2`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) moved from `a917c26` to `30599e7` by one Owner authorization, now ended. Read back 2026-12-25T02:45:44Z: Draft, not merged. This replaces "LOCAL_ONLY" for S17.
+- **Work:** [[2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory]] at `a8b1be89918ee5997ee5561a2fdb27799c0971d5`, SHA-256 `e7134c568dda4aad4ac0d668a65cdf1e8dbeefc90dc83296531cbc6052353978`: what is missing for stage D (E1 to E10) and for operation (W1 to W6), the exact versions, who may do it, the answer form. It takes the place of the table M1 to M8 of S17 as the working list.
+- **Independent reviewer decision, on the amendment and not on this code:** the two steps for U03 are ACCEPT AS PLANNING (ChatGPT, 2026-12-25). Not in force before the Owner's merge of #59. **The technical review of this code stays INCOMPLETE.**
+- **Checks (author):** `test_static_startup` on the image s14b-test with the lock file mounted read-only, no network: 17 of 17, among them `test_installed_set_equals_lock`, which is skipped in the normal run. `service/` tree `8ec25691b60aa4c4c930f079065f9859e1edd872` and migrations tree `f47fd77f8ba482b0211b5fad65a04869a407f287` are unchanged. Documentation validator 44/43 messages, the same numbers as in S16, not a clean result.
+- **Not run:** `test_expected_listing_is_git_ls_tree_of_the_commit` (needs the packages outside the image); the full service tests, because the code is unchanged since S15; T39, T46, H1, any security assessment.
+- **Open question for the reviewer:** the operator files say "disposable only" and do not mention the known fault of the window rule. Section 3 of the inventory. Nothing was changed.
+- **Decisions:** none by the Owner or a reviewer on this code.
+- **Next action:** the Owner names a technical reviewer (S1-R).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` (Draft [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `19e67e9d0ea1666489130976f86e0066d074d057`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Report.md` | `628849a3b9b6c42e09fbfbc2f7f37bb5966cfa29e0ee5241d1f3ee8771a95d0f` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Summary.md` | `08e231dcc32ee49f1082dcc5e95d3b34fe1b89b6577b71aef6db15dc8e13181c` |
+
+The dated log row is on the branch of the record task only.
