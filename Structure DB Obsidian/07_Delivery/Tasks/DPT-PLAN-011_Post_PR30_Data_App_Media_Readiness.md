@@ -1403,3 +1403,117 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]] | LR08-S9 | `1348400c9f57cff8897228cd31d7f36db8987a7090114e374cb5bb522d7d7dbc` | PUBLIC_SAFE |
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
 | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |
+
+## 2026-12-23, LR-08 (PR #51): MERGED, post-merge record (records only)
+
+Written in DPT-PLAN-015 S19 on the branch of #50, because the branch of #51 is finished.
+
+| Item | Value |
+|---|---|
+| Merge | Human Owner, 2026-12-23T09:01:29Z, `902cf087515a456667e3bec762ba866221c581f5`; parents `540d0499e17b41a450bb8adbd681530f603c2f3a` and `9783178262def0612d62ddc695bd5bc4c4596940` |
+| Receipt | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]], SHA-256 `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb`; unchanged. No second receipt |
+| In force | Section 5.1 of [[Post_PR30_SUS1_Amendment_LR08_Localized_404]] r5, as a plan. L1 = option R |
+| Not in force | Section 5.2: H-1 and H-2 |
+| Still pending | H-1, H-2, UP-G1, U03, the spike criteria SP-01 to SP-08 and APP03-T10. **The live 404 stays BLOCKED** |
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S1): amendment r1
+
+State: CLOSED. Agent: Claude Code (author). Class C (§3.6): a change of acceptance needs its own planning amendment. Branch `plan/p30-u03-acceptance-stages`, starting SHA = `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`. PR NOT CREATED.
+
+- **Work:** [[Post_PR30_U03_Amendment_Acceptance_Stages]] r1 at `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`, SHA-256 `d48b7446c2d5e659ddb51b1a3efbc8d5919b7b3c2a506f25c2c551160cdb3313`: U03 is accepted in stage D (development) and stage O (operation); order of W-R7 and C-PROV; one exception in T39, the one the Owner approved for U03-T42.
+- **Decisions:** DIR-25 (Human Owner), a direction to separate development from operation and to keep every requirement. It does not accept this text. Routine agent decision: an amendment of its own instead of a change in #44, because #44 stays blocked for longer.
+- **Checks:** requirements of r7, the register and W-R7 r15 compared one by one with the two stages; the U03 code was searched for uses of the window rule: none. Validator tests 27 of 27; documentation validator 2/1 messages for the amendment, 7/6 with this note, all from text that is on `main` already, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** service tests, T39, T46, any security assessment, independent review.
+- **Unchanged:** contract r7, W-R7 r15, migrations, receipts, all gates. The known HIGH finding stays open.
+- **Next action:** publication as one Draft PR, if the Owner allows it; then part B of the one review request, `2026-12-25_Core_Sprint_Consolidated_Review_Request.md` (branch of #50, commit `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `b2f3c7390e9978475c9e6e295c228204496d0da3`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Report.md` | `8964380f7eaa7ab97ef2c7fd09c0aeab812156db689173a05d0f7dde5d9815c8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
+
+The overview logs are updated on the branch of the record task only.
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S2): amendment r2
+
+State: CLOSED. Agent: Claude Code (author). Class C, same task and branch. Starting SHA `1464df0b6f700d6e235af3e5618465a941655030`.
+
+- **Publication event:** first publication of this branch at `1464df0` as Draft [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) by one Owner authorization, now ended. Published 2026-12-25T02:44Z, read back 02:45:44Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for AS-S1.
+- **Independent reviewer decision:** ChatGPT on r1 (`eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`): **CHANGES REQUIRED,** B-01 HIGH, B-02 HIGH, B-03 MEDIUM. Planning only, nothing run.
+- **Work:** [[Post_PR30_U03_Amendment_Acceptance_Stages]] r2 at `fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`. Only a confirmed `PASS` counts for stage D; the five lines that rest on the window rule keep their real outcome and block stage D until they are released; twelve steps with every live gate before the first live step; two kinds of evidence for the T39 exception.
+- **Decisions:** none by the Owner. Routine agent decision: a live server without a login counts as live provisioning.
+- **Checks:** no use of the window rule found in `service/principal/`, `app.py`, `config.py` and migration 009 (search and reading, no proof of separation); the templates name disposable use only; the order of the steps has no circle, with and without the separation. Validator tests 27 of 27; documentation validator 7 messages, all old, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment, review of r2.
+- **Unchanged:** contract r7, W-R7 r15, OD-W7-5 (a), migrations, receipts, all gates. The known HIGH finding stays open. U03 stays BLOCKED.
+- **Next action:** publication, if the Owner allows it; then part B of `2026-12-25_Core_Sprint_Successor_Review_Request.md` (branch of #50).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `f041be3e8b05de83b2363e3c09933b8050e6fec6`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Report.md` | `960519fc3c2a2b65cd5a882ddc951979e9c5574d05063377af8394a5affa71e6` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Summary.md` | `0a02034f2241994790b476e3a0494388a7b27574d23f910cc379c5b798608fd3` |
+
+The review by ChatGPT is recorded on the same branch: `2026-12-25_Consolidated_Planning_Review.md`, commit `22378e34ae00dd19f54c8679104e78a8177349f9`. The overview logs are updated on the branch of the record task only.
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S3): second review recorded, Owner decision prepared
+
+State: CLOSED. Agent: Claude Code (author). Class C, same task and branch, part of a sprint (§4.8). Starting SHA `0b34bfbf9e8fb6b17116a7e3f6946452968b3701`.
+
+- **Publication event:** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) moved from `1464df0` to `0b34bfb` by one Owner authorization, now ended. Published 2026-12-25T03:17Z, read back 03:18:16Z: Draft, not merged, no conflict with `main`. This replaces "LOCAL_ONLY" for AS-S2.
+- **Independent reviewer decision:** ChatGPT on r2 (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`): **ACCEPT AS PLANNING.** B-01 and B-02 CLOSED at planning level, B-03 CLOSED. Planning only, nothing run, no security approval. [[2026-12-25_U03_U04_Second_Planning_Review]]
+- **Work:** the review recorded at `857661bd531356dce59d559dcc3cfa47d1c92d80`, its text stored unchanged. **The amendment r2 is not touched.** Its header keeps the words PROPOSED, revision 2, and its section 9 keeps the questions, so that the Owner decides about the reviewed bytes. This entry and the review record say how they were answered.
+- **Decisions:** none by the Owner. Routine agent decisions: R-1 to R-5 of the report.
+- **Checks:** validator tests 27 of 27; documentation validator 7/6 messages before the log row and **21/20 after it.** The 14 additional ones are links in old rows of Agent_Run_Log that are on `main` already; the validator reads the whole file as soon as one row is added. The report was committed before and names 7/6. Not a clean result; `git diff --check` clean.
+- **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment.
+- **Unchanged:** contract r7, W-R7 r15, migrations, receipts, all gates. **U03 stays BLOCKED. The known HIGH finding stays open. No line of list F is released.**
+- **Next action:** the Owner's decision S1-P. Then: `main` with #50 taken in, the decision in the register, the one receipt, Ready for Review, the Owner's merge.
+
+**Report and summary of this session** (shared by three tasks, §4.8). DPT-PLAN-011 is the record task. Commit `19e67e9d0ea1666489130976f86e0066d074d057`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Report.md` | `628849a3b9b6c42e09fbfbc2f7f37bb5966cfa29e0ee5241d1f3ee8771a95d0f` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S3_Summary.md` | `08e231dcc32ee49f1082dcc5e95d3b34fe1b89b6577b71aef6db15dc8e13181c` |
+
+The overview files other than Agent_Run_Log follow when #50 is on `main`.
+
+## Session 2026-12-25 (U03 acceptance stages, AS-S4): Owner decision S1-P
+
+State: CLOSED. #50 is merged and the planning task is complete; the merge of #59 is the Owner's. Agent: Claude Code (author). Class C, same task and branch, record task of a sprint (§4.8). Starting SHA `ed69da9dc5579f930610b3a251c0c538fff92621`.
+
+- **Publication event:** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) moved from `0b34bfb` to `ed69da9` by one Owner authorization ("Publish all three", together with #60 `5c7e5b4` and #43 `f3a74b3`), now ended. Pushed without force from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged, no conflict with `main`. This replaces "LOCAL_ONLY" for AS-S3.
+
+**Human Owner decision S1-P: ACCEPTED as planning.**
+
+| Item | Value |
+|---|---|
+| Question put to the Owner | "Do you accept the two steps for U03 (PR 59, revision 2) as planning?" |
+| Owner's answer, exact words | "Accept S1-P" |
+| Exact version | [[Post_PR30_U03_Amendment_Acceptance_Stages]] revision 2 at `fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`. The text on this branch is still the same, byte for byte |
+| Channel and time | Agent chat, 2026-12-25, before 04:33Z; exact time not recorded. As in section 1 of the register, a chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed |
+| Review before the decision | ChatGPT, not the author: ACCEPT AS PLANNING, by reading. [[2026-12-25_U03_U04_Second_Planning_Review]] |
+| Comes into force | On `main`, with the Owner's merge of #59. **Not before** |
+
+**Not accepted by it:** U03 or any code; a release of a line of list F (AS-2b asks for a decision of its own after an independent assessment); the known HIGH finding, which stays OPEN; W-R7; any step of S1 to S12; a real login; the merge of #59. **U03 stays BLOCKED.**
+
+- **Why the task is not closed now (routine agent decision):** the decision belongs into [[Post_PR30_Owner_Decision_Register]] as revision 11. Revision 10 lies in #50 and is not on `main`. The one receipt can be written only once and has to name the final files, so it follows after that.
+- **Next action at that time:** after the merge of #50: take in `main`, register revision 11, overview files, receipt, report and summary of this session; then publication and Ready for Review, if the Owner allows it; then the Owner's merge.
+
+**Second part, after the merge of #50 (2026-12-25T07:00:02Z, `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f`)**
+
+- **Work:** `main` taken in at `d1b68cbde232b563f635d741f16765ad6958e2db`; at `81505f3b66d31c0a8ac7a80b1084e37611e7862c` register revision 11 with S1-P, P18-1 and P18-2, the merge record of #50 in the note of DPT-PLAN-015, status page, project status, backlog, decision log, change log.
+- **Checks:** validator tests 27 of 27; documentation validator 57/56 messages, all from older text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits; both sides of both logs complete; amendment r2 unchanged, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`.
+- **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment.
+- **Unchanged:** contract r7, W-R7 r15, migrations, older receipts, all gates. **U03 stays BLOCKED. The known HIGH finding stays open. No line of list F is released.**
+- **Receipt:** the one receipt of PR #59 is written in the last commit of this branch, [[2026-12-25_141003_DPT-PLAN-011_U03_Acceptance_Stages_Planning]].
+- **Next action:** publication and Ready for Review, if the Owner allows it; then the Owner's merge, before #60.
+
+**Report and summary of this session** (shared by three tasks, §4.8). DPT-PLAN-011 is the record task. Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |

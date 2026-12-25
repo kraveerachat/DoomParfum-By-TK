@@ -736,3 +736,220 @@ These answer the three questions of the same day.
 - **Unchanged:** S-1 to S-8 are NOT RUN and stay a condition for U7A-09 and U7A-11. A machine check does not replace a person.
 - **Not included:** a receipt, publication, Ready for Review, a merge.
 - [[2026-12-25_IMP-WEB-05_S6_Report]]
+
+## 2026-12-25 — Human Owner: P17-1 = yes, search comparison
+
+- **Owner decision:** search compares text as the mock does today: part of a perfume name or house, without regard to large and small letters, with Unicode forms made equal (NFKC). `cafe` does not find `café`.
+- **Basis:** question P17-1 in the plan DPT-PLAN-017; recommended by the planner and the author.
+- **Not included:** the two open choices of U06, publication, the merge of #57, the start of IMP-READ-01.
+- [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-22 — DPT-PLAN-015: Human Owner merge of PR #49 (post-merge record)
+
+- **Owner decision:** PR #49 merged on 2026-12-22T11:00:28Z as `de3e1906668012c405116e5b28c156cfe760b57b`. This accepts the readiness plan as planning.
+- **Not decided:** DATA-01, DATA-04 and SEQ-01 (PENDING, inside U01 BatchA); whether the Owner is an "independent" reviewer; every item in [[DPT-PLAN-015_Owner_Decision_Packet_S4]].
+- PR #45 was merged on the same day (`c8a5181`). Its record belongs to DPT-PLAN-011.
+
+## 2026-12-22 — Human Owner: bounded publication, hold on #48, 404 prototype
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one normal push for #43, #44, #46 and the DPT-PLAN-015 follow-up, #46 to Ready for Review. Used; ended;
+  - #48 on hold; its history is not rewritten;
+  - a bounded 404 prototype on synthetic data, if the workflow permits it. Done as IMP-WEB-04; LR-08-B is BLOCKED.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S5]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of #48 and #50, retrieval R1
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - P1: publish #48 with its history as it is, and #50, by normal pushes at exact heads. Used; ended;
+  - R1: one bounded retrieval of six named files, kept private, without import. Done.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S6]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of #48, #50 and #51, retrieval R-CSV
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one normal push of three exact heads and one new Draft PR for the 404 amendment. Used; ended;
+  - R-CSV: one bounded retrieval of `perfumes.csv`, kept private, without import. Done;
+  - draft live texts for Home, Notes and About may be prepared, apart from the accepted mock. Done; the wording is not approved.
+- **Not decided:** everything in [[DPT-PLAN-015_Owner_Decision_Packet_S7]]; DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: publication of four checkpoints, direction for the localized 404
+
+- **Owner decisions** (instruction of 2026-12-22):
+  - one non-forced push for #48, #50, #51 and a new Draft PR for DPT-OPS-005 (#52), at exact heads. Used; ended.
+- **Owner directions, not approvals:**
+  - **L1: option R is preferred.** A missing record redirects to a localized page that is a complete, genuine HTTP 404 and needs no JavaScript. Accepted limits: the first response is a redirect, and the browser address changes. It takes effect only after an independent planning review and the Owner's approval of the amendment;
+  - **I1:** original photos of the perfume box and bottle, if available; otherwise a request for an authorized official product reference.
+- **Not decided:** the live texts, VAL1, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-22 — Human Owner: I1 approved, scope of the pilot
+
+- **I1 APPROVED:** authorized official manufacturer references may be used to verify identity and edition of `afnan-9-am`. Ownership of the perfume or photos by the Owner are not required. This replaces the I1 direction in the entry above.
+- **Scope:** the dataset of 1,479 perfumes, 160 houses and 420 materials and the registry of 226 brand candidates are preserved. The five-record pilot is a validation sample, not a replacement for the full catalogue.
+- **Not included:** import, acceptance of claims, rights to store or show. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]].
+
+## 2026-12-22 — Human Owner: merge of PR #46, directions for product identity
+
+- **Owner decision:** PR #46 merged on 2026-12-22T15:57:11Z as `101df04687d638f8abab24cc23f67588a4722703`. Records only; it accepts no implementation and no gate.
+- **Owner directions** (instruction of 2026-12-22):
+  - the scope of 1,479 perfumes, 160 houses, 420 materials and 226 brand candidates stays; ownership of a perfume is not required;
+  - no further automated request to the maker's address that answered HTTP 429;
+  - no invented editions; DATA-02 is changed only through a reviewed and approved plan;
+  - option R stays the proposed direction for the localized 404, with its tradeoff written down.
+- **Not decided:** the U02 policy, L1, VAL1, the 44 live texts, D-LIVE-1, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of PR #53, scope of the next sprint
+
+- **Owner decision:** PR #53 merged on 2026-12-22T20:25:25Z as `12f829a4e07907031d65060aceaef2b9aa1fa5a4`. It accepts the validator repair with OBS-01 and F1 to F3 open. It closes no other gate.
+- **Owner directions** (instruction of 2026-12-23): the full real catalogue stays the goal and the five records are a sample; brands are reviewed step by step, without invented classifications and without automatic acceptance; Home, Notes and About are prepared as pages without data; U08 to U13 are planned, not built.
+- **Not decided:** D-LIVE-1, the 44 texts, L1, the U02 policy, the order of houses, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: publication of three checkpoints, D-LIVE-1 in principle, LT-13
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended.
+- **D-LIVE-1: approved in principle.** Home, Notes and About start with honest fixed content and no perfume data. No catalogue fact may be invented for them.
+- **LT-13:** "โน้ตกลิ่นที่ระบุในแหล่งข้อมูล" is the proposed Thai wording, subject to a check of the full English text and related terms. The check is done; the full sentence waits for the Owner.
+- **Not decided:** the other texts, any unit, any claim, any gate, all reviewers. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: external review handed over, remediation commissioned
+
+- **Owner instruction:** record the review unchanged, answer its findings on the existing branches, prepare the open decisions. Local work only.
+- **Kept by the instruction:** DATA-02 stays until an amendment is approved; option R stays the direction for the 404 page; the approved V1.2 frontend and texts stay.
+- **Not decided:** ACC48, WEB-01, L1, ED1, the second person for identities, LT-13 (a) and the other texts, the hand-over of U01 r14, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: publication and eight decisions
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended. Successor commits are not covered.
+- **ACC48: option B.** A focused second reading of six files and three test files before V1.2 is accepted.
+- **WEB-01: deferred to U07.** The finding stays open.
+- **L1: review of revision 4 commissioned.** Option R stays the preferred direction, not a final approval of the contract text.
+- **ED1: option B.** A separately reviewed amendment to DATA-02 is prepared for products whose maker states no edition. No identity is approved automatically.
+- **U02-R:** an eligible, fresh reviewer who is not an author is required.
+- **P2:** the second reviewer stays unassigned until an eligible person is named.
+- **TXT-1: all 44 live texts approved as recommended,** LT-13 with sentence (a). English and Thai keep the same meaning. The approved V1.2 texts stay.
+- **U2:** the planning review of U01 r14 by ChatGPT is prepared. Private files are not transferred without a separate, explicit authorization.
+- **Not authorized:** live implementation, real data, promotion of claims, closing of a security gate, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: second publication, results of two reviews handed over
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads. Used and ended. Successor commits are not covered.
+- **Handed over by the Owner:** the second reading of V1.2 (ACCEPT WITH FINDINGS) and the check of 404 revision 4 (READY WITH CHANGES), both by ChatGPT in a continued session.
+- **Instruction:** if the conditions for the mock are met, write the acceptance records and the receipt; correct the 404 amendment as little as possible; complete the review packages for U02, A1 and U01.
+- **Not decided:** L1, A1, the U02 policy, a reviewer for both, the second person (P2), the hand-over of the private U01 files, any merge. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: third publication, #48 Ready for Review, instruction for the closeout
+
+- **Publication:** one non-forced update of #48, #50 and #51 to exact heads, with their descriptions, and #48 set to Ready for Review. Used and ended. Successor commits are not covered.
+- **Instruction:** prepare the merge of V1.2; one package for policy r3 and A1 with separate verdicts; a manifest for the private U01 files, without a hand-over; plans for U04 to U13; a proposal, not a change, for the workflow.
+- **Not decided:** the merge of #48, L1, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of #48, L1 = R for planning
+
+- **Merge:** #48 at `540d0499e17b41a450bb8adbd681530f603c2f3a`, 2026-12-23T08:07:05Z. It accepts V1.2 as a mock on one computer only.
+- **L1:** option R, **for planning only,** after ChatGPT's result READY FOR OWNER DECISION L1 on revision 5. The full entry and the receipt are on the branch of #51. H-1, H-2, UP-G1, U03 and all conditions for building stay pending.
+- **Not decided:** publication of the new commits, the merge of #51, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, W-1 to W-3. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: fourth publication, instruction for U07-A planning
+
+- **Publication:** one non-forced update of #50 and #51, one new Draft PR for DPT-GOV-WORKFLOW-002, and #51 set to Ready for Review, at exact commits. Used and ended. Successor commits are not covered.
+- **Instruction:** plan U07-A; build nothing before its planning conditions and the Owner's approval are met.
+- **Not decided:** the merge of #51, P16-1 to P16-4, W-1 to W-3, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: merge of #51, P16-1 to P16-4, W-1 to W-3
+
+- **Merge:** #51 at `902cf087515a456667e3bec762ba866221c581f5`, 2026-12-23T09:01:29Z. **L1 = option R is an accepted planning direction only.** H-1, H-2, UP-G1 and U03 stay pending.
+- **P16-1: yes.** A separate local no-data preview. The restrictions of the live build are unchanged.
+- **P16-2: yes, with conditions.** The experimental 404 function may be proposed for the local, non-production preview only, never for live or production use. If compatibility or a safeguard cannot be kept, the blocker stays and an ordinary supported alternative is proposed.
+- **P16-3: yes.** The search field stays, with honest feedback for the empty catalogue.
+- **P16-4: yes.** WEB-01 is part of the changes to the shared card, with the V1.2 tests afterwards.
+- **P16 is for the planning closeout only.** Nothing may be built before the plan is reviewed, approved and merged.
+- **W-1, W-2, W-3: yes.** The text stays a proposal until review and the Owner's merge.
+- **Not decided:** publication of the new commits, reviewers for DPT-PLAN-016 and #54, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: fifth publication, reviews to be handed over
+
+- **Publication:** one non-forced update of #50 and #54 and one new Draft PR (#55) for DPT-PLAN-016, at exact commits. Used and ended. Successor commits are not covered.
+- **Instruction:** hand over four texts for review; prepare the start of the building of U07-A without building.
+- **Not decided:** the reviewers, the merge of #50, #54 and #55, policy r3, A1, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: directions for plan r3 and sprint rules r5
+
+- **Preview notice:** "Local preview — no real fragrance data" and "ตัวอย่างเว็บไซต์บนเครื่องนี้ — ไม่มีข้อมูลน้ำหอมจริง", on the pages without mock data only.
+- **LT-17** is left out of that preview until paging exists. The 44 approved text pairs are unchanged.
+- **Ports:** the V1.2 demo keeps 3000; the preview gets 3100. The branch for building follows the workflow.
+- **Sprint rules:** the two wording corrections of r4 are agreed in principle. The rules are not in force before review and merge.
+- **For planning only.** Building, publication and merge are not allowed by this.
+- **Not decided:** publication of the new commits, the second checks, the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: sixth publication, delta review
+
+- **Publication:** one non-forced update of #50, #54 and #55 at exact commits. Used and ended. Successor commits are not covered.
+- **Review:** ChatGPT may continue its earlier non-author planning review of #55 and #54, for the changed parts only, with its continuity and limits stated.
+- **Not decided:** the merge of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-23 — Human Owner: sprint rules r5 applied locally
+
+- **Decision:** the exact reviewed text of revision 5 (`a9cbf5f32058b80ac1f288c6049c6ad53d614f28`) goes into `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` in one local commit. Done: `622f1949384a9400bd6bda0b3cfdf3c9cac755aa`, on the branch of #54.
+- **In force only after the Owner's merge of #54.** No publication or merge is decided.
+- **Reviewer's results, not Owner decisions:** plan r3 READY; sprint rules r5 READY; seven findings closed.
+- **Not decided:** the merges of #50, #54 and #55, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: seventh publication
+
+- **Publication:** one non-forced update of #55 and #54 at exact commits, both set to Ready for Review. Used and ended. Later commits and #50 are not covered.
+- **Not decided:** the merges.
+
+## 2026-12-24 — Human Owner: eighth publication; merges of #55 and #54
+
+- **Publication authorization:** one non-forced update of #54 from `5d7fd520d044f8835b30a18b5ce91fa45297c4f6` to `396be7b3ed0bbcaa34a74404832d8dcba9cc5414`, with its description. Used and ended after the read-back at 13:33:12Z.
+- **Human Owner decision:** #55 merged at 13:17:46Z, `c90600ff07617132afad9e1c05c135057b57896c`. #54 merged at 13:57:18Z, `b4244759a119996c317bcbb5122ff4a6118e6ff4`. The sprint rules are in force since then.
+- **Not decided:** the merge of #50, policy r3, A1, a reviewer for both, the second person (P2), the hand-over of the private U01 files, the U03 review (S1), P17-1. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: ninth publication
+
+- **Publication authorization:** #50 from `c9b8045ecf803aa018b4a6f03c26bb9604d88167` to `c3ffab4ba01a32eea6745f6032e23e4398773f1f`, and the first publication of DPT-PLAN-017 at `5adddcca432c024a7071e047e697c31efaef0a80` as one Draft PR (#57). Used and ended after the read-back at 15:02:34Z.
+- **Not decided:** any merge, a reviewer for policy r3, A1 or DPT-PLAN-017, P17-1, P2, S1, the hand-over of the private U01 files. DATA-01, DATA-04 and SEQ-01 stay PENDING.
+
+## 2026-12-24 — Human Owner: R-34, reviewers of policy r3 and amendment A1
+
+- **Human Owner decision:** for policy r3 at `6543af45a37f6fa6c6dc7e26bc2b6dddc065717c`, a new ChatGPT chat counts as the reviewer required by U02-R. Amendment A1 waits for a person.
+- **Condition:** the answer states that an earlier ChatGPT conversation reviewed revision 2 and that its findings led to revision 3.
+- **Not decided:** any verdict, the policy, A1, the person for A1 (A1-P), P2, P17-1, U2-H, S1, any publication or merge. DATA-02 stays in force. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: #58 published and merged; core development first
+
+- **Publication authorization:** [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) from `52695b5749c41527e6d523999e22e1c4b4d0485b` to `41207c6afca954b8afccb80335b48ed224915ee2`, with its description, and Ready for Review. Done and read back at 2026-12-24T19:12:41Z; ended.
+- **Human Owner decision:** #58 (IMP-READ-01) merged at 2026-12-24T19:15:37Z as `88576b24f4ec5b0d827b0a86b7161b12e33d32e3`. The files on `main` equal the published closeout. The Owner states that ChatGPT has checked the merge and both corrected findings.
+- **Human Owner decision:** one sprint for #43, #44 and #50. Order of work: U03, U01 and U02, then U04, U05, U06, U07-B. Changes of design and wording wait for Version 2.
+- **Not decided:** any merge of #43, #44 or #50; policy r3, A1, A1-P, P2, U2-H, S1, S1-R, S1-P. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: directions for the core completion sprint (DIR-25)
+
+- **Human Owner decision, directions:** separate the acceptance of development from the acceptance of operation, where the present order blocks legitimate development. Keep every requirement for operation, security, data rights and independent review. Core functions come before visual work for Draft V1. #43, #44 and #50 are handled in one sprint. Ordinary engineering decisions are made by the agent and recorded.
+- **Human Owner decision, reviewer:** ChatGPT continues the review of the identity policy in the existing conversation and states that it reviewed revision 2. This replaces the words "new chat" in R-34. The rest of R-34 stays: A1 waits for a person.
+- **Prepared from it, all PROPOSED:** policy r4 (`8550fbbd140c0b2bb69f9f476803ef1920888d64`); the amendment with two steps for U03 (`eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`); DPT-PLAN-018 r1 (`c5182056450c344b0d37d9331490a6c92238ed82`).
+- **Not decided:** a direction accepts no contract, code, finding, claim, identity or right. Open: policy r4, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Five targets published; consolidated review received
+
+- **Publication authorization (Human Owner):** #43 to `30599e7c8f2ee5a1ae7aee24d86fa1cfbe4e99b2`, #44 to `d4448b0fa817cc966126c30f0b7be88e20c91f6d`, #50 to `b2f3c7390e9978475c9e6e295c228204496d0da3`, and two new Drafts, #59 at `1464df0b6f700d6e235af3e5618465a941655030` and #60 at `dfba25843577880872158b1ff0a0dc4818e06d2a`. Done and read back at 2026-12-25T02:45:44Z; ended.
+- **Independent reviewer decision (ChatGPT, planning only):** policy r4 ACCEPT AS PLANNING, U02-NB only; amendment with two steps for U03 r1 and storage plan r1 CHANGES REQUIRED; W-R7 r15, B-2 correction and M6-PX REVIEW INCOMPLETE, nothing closed. [[2026-12-25_Consolidated_Planning_Review]]
+- **Human Owner decision:** none. **U02-NB is reviewed, not accepted.**
+- **Prepared, PROPOSED:** amendment r2 (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`), storage plan r2 (`d22a561b2d3618e627066181b715105b54b10db5`).
+- **Not decided:** U02-A, A1, A1-P, P2, U2-H, S1, S1-R, S1-P, P18-1, P18-2, retention after a permission ends, any publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: U02-NB accepted (U02-A)
+
+- **Human Owner decision:** U02-NB accepted. Exact words: "Accept U02-NB", in answer to "Do you accept policy r4 as the planning contract for names and brands only?". Version: [[DPT-PLAN-015_U02_Task_Proposal]] r4 at `8550fbbd140c0b2bb69f9f476803ef1920888d64`, SHA-256 `3da56a65cd744c3b79be2bc08628b29d7eb05e1aa41b18397f648912f919022d`. Recorded in [[Post_PR30_Owner_Decision_Register]], section 20. In force on `main` with the merge of #50.
+- **Publication authorization (Human Owner), ended:** "Publish all three". #50 to `f041be3e8b05de83b2363e3c09933b8050e6fec6`, #59 to `0b34bfbf9e8fb6b17116a7e3f6946452968b3701`, #60 to `7309f9a7fee02ac9c5632046a31af68e8df6d2c9`. Done at 2026-12-25T03:17Z, read back at 03:18:16Z: all Draft, no conflict with `main`.
+- **Not decided:** A1, A1-P, P2, U2-H, S1-R, S1-P, P18-1, P18-2, retention after a permission ends, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: S1-P, P18-1 and P18-2 accepted; #50 merged
+
+- **Human Owner decision S1-P:** "Accept S1-P". The amendment that accepts U03 in two steps, r2 at `fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`, as planning. In force with the merge of #59.
+- **Human Owner decisions P18-1 and P18-2:** "Accept P18-1 and P18-2". The storage plan DPT-PLAN-018, r3 at `e9c1f721bc3b83c8aebe5cd16364c476a601d91c`, as planning; and **MC-1, section 8 of the same text, as a limited exception, for U04-NB only, to the merged dependency map and to the requirements for U04 in section 15.7 of the register. It is not a reading of them.** P18-1 is in force with the merge of #60; MC-1 when #60 and register revision 11 are both on `main`.
+- All three with exact questions, versions and limits: [[Post_PR30_Owner_Decision_Register]], section 21.
+- **Merge (Human Owner):** [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) at 2026-12-25T07:00:02Z, `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f`. **U02-NB is in force** as planning policy.
+- **Independent reviewer decision (ChatGPT, planning only):** amendment r2 and storage plan r3 ACCEPT AS PLANNING; all their findings closed at planning level.
+- **Publication authorizations (Human Owner), ended:** "Publish PR 50": #50 to `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5`, Ready for Review, read back 03:24:41Z. "Publish all three": #59 to `ed69da9dc5579f930610b3a251c0c538fff92621`, #60 to `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`, #43 to `f3a74b3bb98d83a29c33318426e70127f87689f1`, read back 04:24:55Z.
+- **Not decided:** A1, A1-P, P2, U2-H, S1-R, retention after a permission ends, the release of any line of list F, any later publication or merge. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

@@ -334,3 +334,15 @@ New S4 records supersede historical publication/decision status without changing
 
 ## 2026-12-25 — IMP-WEB-05 S6
 [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]], [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]], [[2026-12-25_IMP-WEB-05_S6_Report]], [[2026-12-25_IMP-WEB-05_S6_Summary]]. [[IMP-WEB-05_Pages_Without_Mock_Data]]
+
+## 2026-12-24 — DPT-PLAN-017 Shared READ-1 test cases
+[[DPT-PLAN-017_Shared_READ-1_Test_Cases]], [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]]. Planning only.
+
+## 2026-12-25 — DPT-PLAN-017 revision 2
+[[DPT-PLAN-017_r2_Findings_Response]]: answers to the planner findings and the steps to the start of IMP-READ-01.
+
+## 2026-12-25 — IMP-READ-01 S1
+[[IMP-READ-01_Shared_READ-1_Test_Cases]], [[2026-12-25_IMP-READ-01_S1_Report]], [[2026-12-25_IMP-READ-01_S1_Summary]], [[IMP-READ-01_Review_Handoff]]. Test files only.
+
+## 2026-12-25 — IMP-READ-01 S2
+[[2026-12-25_IMP-READ-01_Non_Author_Review]], [[2026-12-25_IMP-READ-01_S2_Report]], [[2026-12-25_IMP-READ-01_S2_Summary]], [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]].

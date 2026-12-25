@@ -1286,3 +1286,155 @@ Records the Owner's written confirmation of the four pages. No website code chan
 ## 2026-12-25 — IMP-WEB-05 S6: listening sheet completed
 
 Records the support work of the Claude Desktop session (Thai voice, machine check) and adds window names and simple keys to the listening sheet. No website code changed. [[2026-12-25_IMP-WEB-05_S6_Report]]
+
+## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
+
+New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-24 — DPT-PLAN-017 S2: published, review requested
+
+Plan r1 is on GitHub as Draft #57. The request for an independent review is ready. Plan, READ-1 and code are unchanged. [[2026-12-24_DPT-PLAN-017_S2_Report]]
+
+## 2026-12-25 — DPT-PLAN-017 S3: plan revision 2
+
+The basis of every case is named, the duty of the service is separated from the form of the answer, and the open choices of U06 stay open. READ-1 and code are unchanged. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: search comparison decided
+
+The Owner answered P17-1 with yes: search compares text as the mock does today. Plan r2 is published in Draft #57 and unchanged; its check is pending. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: plan revision 3
+
+The planner closed the five findings on r1 and asked for two corrections of wording. The case list now keeps the contract, an additional rule and the website's result apart, and an id that is absent on purpose is valid input. No case, READ-1 rule or code is changed. [[DPT-PLAN-017_r2_Findings_Response]]
+
+## 2026-12-25 — DPT-PLAN-017 S4: planning closeout
+
+Plan r3 passed the planning review and the one receipt is written. Building waits for the Owner's merge. [[2026-12-25_013015_DPT-PLAN-017_Shared_READ-1_Test_Cases_Planning]]
+
+## 2026-12-25 — IMP-READ-01 S1: shared READ-1 test cases
+
+70 invented answers, a small invented catalogue and one test now show what the website makes of READ-1, and wait for the read service (U06). The website's code, READ-1 and the database are unchanged. [[IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-25 — IMP-READ-01 S2: review and closeout
+
+A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
+
+Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S5: publication, evidence and readiness
+
+Records the bounded publication of #43, #44, #46 and #50 and the hold on #48. Adds the retrieval evidence report, the 46-claim register, the U01 and U02 review handoff, the mock-to-live matrix, the data and media inventory and a new decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S5_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S6: live data foundation
+
+Records the bounded publication of #48 and #50 and the one approved retrieval of six source files. Adds the U01 planning review package, the packet for the first real record, task proposals for U04 to U07, dependencies for U08 to U12 and a new decision packet. Corrects what an accepted U01 claim means. No claim accepted, no right granted. [[2026-12-22_DPT-PLAN-015_S6_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S7: review readiness and the first real record
+
+Records the bounded publication of #48, #50 and #51 and the one approved retrieval of `perfumes.csv`. Adds the field-by-field review of the first record, the U01 planning-review handoff, a U02 proposal, 44 draft live texts, the shortest path to one real record and a new decision packet. Corrects the text count of S6. No claim, right or gate changed. [[2026-12-22_DPT-PLAN-015_S7_Report]]
+
+## 2026-12-22 — DPT-PLAN-015 S10: PR #46 merged; U02 policy r2
+
+`main` `101df04` integrated. The U02 proposal becomes an identity and edition policy for all 1,479 records, for independent review; DATA-02 is unchanged. Documentation only. [[DPT-PLAN-015_U02_Task_Proposal]]
+
+## 2026-12-23 — DPT-PLAN-015 S11: merge of #53 recorded; real catalogue foundation
+
+`main` `12f829a` integrated. Closes out IMP-OPS-01. Adds the state of all units with blockers and shortest way, an order for reviewing 1,479 perfumes, one Owner table for the 44 live texts and a review handoff for the U02 policy. Documentation only; no claim, right or gate changed. [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]]
+
+## 2026-12-23 — DPT-PLAN-015 S12: publication recorded; D-LIVE-1 and LT-13
+
+Records the bounded publication of #48, #50 and #51, the approval in principle of D-LIVE-1 and the Owner's Thai phrase for LT-13. Documentation only. [[DPT-PLAN-015_Live_Text_Owner_Table]]
+
+## 2026-12-23 — DPT-PLAN-015 S13: external review answered; U02 policy r3
+
+Stores the external review unchanged. Policy r3 answers U02-01 to U02-04 and gives the Owner a choice for products without a stated edition; DATA-02 is not changed. Corrects the pilot count and the number of claims for the first record. One decision for the 44 live texts. Documentation only. [[DPT-PLAN-015_U02_Task_Proposal]]
+
+## 2026-12-23 — DPT-PLAN-015 S14: publication, Owner decisions, proposed amendment to DATA-02
+
+Records the bounded publication of #48, #50 and #51 and eight Owner decisions. Adds the proposed amendment A1 to DATA-02 (not in force), the approved wording of all 44 live texts, WEB-01 as a condition of U07, and one handoff page for five reviews. Documentation only. [[DPT-PLAN-015_Review_Handoff_Set]]
+
+## 2026-12-23 — DPT-PLAN-015 S15: complete review requests, evidence for the first perfume
+
+Adds a review request for amendment A1, makes the one for policy r3 self-contained, sorts the evidence for the first perfume into four kinds, and turns the U04 to U07 proposals into start conditions and next steps. Outdated retrieval states and "six claims" are corrected. DATA-02, policy r3, A1 and all claim states are unchanged. [[DPT-PLAN-015_Review_Handoff_Set]]
+
+## 2026-12-23 — DPT-PLAN-015 S16: combined review package, permissions for each field, U13
+
+Puts the reviews of policy r3 and amendment A1 into one package with two verdicts. Adds permissions for each field, one text for each state and U13 to the plans. Corrects outdated retrieval states and mixed-up state texts. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S16_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S17: merge of V1.2 recorded, plan for U04 to U07
+
+Records the merge of #48. Adds to the unit plans what can be planned now, the connections between the units, shared test cases, images until U09 and a draft for U07-A. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S17_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S18: publication, checklist for #51, reviewer message
+
+Records the publication of #50, #51 and #54. Adds the merge checklist and one message for the reviewer of policy r3 and A1. Points U07-A to its own plan. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S18_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S19: merge of #51, Owner directions
+
+Records the merge of #51, P16-1 to P16-4 and W-1 to W-3, and brings the overview pages up to date. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S19_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S20: publication, four reviews
+
+Records the publication of #50, #54 and #55 and lists four open reviews. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S20_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S21: one matrix for U01 to U13
+
+Replaces the unit table in the status page by one dependency matrix; records two answered reviews. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S21_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S22: publication, delta review
+
+Records the publication of #50, #54 and #55; one message for the delta review. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S22_Report]]
+
+## 2026-12-23 — DPT-PLAN-015 S23: #55 and #54 ready
+
+Records the second review and both closeouts. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-23_DPT-PLAN-015_S23_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S24: #55 and #54 published
+
+Both closeouts are on GitHub, Ready for Review, not merged. [[2026-12-24_DPT-PLAN-015_S24_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S25: `main` taken in after #55 and #54
+
+Records both merges and brings the overview pages up to date. Policy r3, A1, DATA-02 and all claim states are unchanged. [[2026-12-24_DPT-PLAN-015_S25_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S26: #50 and #57 published
+
+Records the ninth publication. Policy r3, A1, DATA-02 and all claim states are unchanged. [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-24 — DPT-PLAN-015 S27: storing and reading compared with the database
+
+Adds ten gaps, DB-1 to DB-10, to the U04 to U07 proposals and corrects stale state lines. No contract, policy or claim state is changed. [[2026-12-24_DPT-PLAN-015_S27_Report]]
+
+## 2026-12-24 — DPT-PLAN-015 S28: who may review
+
+The reviewer requests no longer assume another AI model. No reviewer condition is changed. [[DPT-PLAN-015_Real_Data_Readiness]]
+
+## 2026-12-24 — DPT-PLAN-015 S29: reviewers of policy r3 and A1
+
+Records the Owner decision R-34 and gives each reviewer an own message. No policy, contract or claim state is changed. [[2026-12-24_DPT-PLAN-015_S29_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S30: states corrected
+
+The overview pages name the present state of DPT-PLAN-017 and IMP-WEB-05. No policy, contract or claim state is changed.
+
+## 2026-12-25 — DPT-PLAN-015 S31: `main` taken in, unit status corrected
+
+Records the merge of #58 and names what U03 and U06 still wait for. No policy, contract or claim state is changed. [[2026-12-25_DPT-PLAN-015_S31_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S32: policy r4, one review request
+
+The identity policy separates claim, identity and right, gives rules for older documents of a house, and covers names and brands only. The status page names two new planning texts on other branches: two acceptance steps for U03, and the storage plan DPT-PLAN-018. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S32_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S33: review recorded, two texts corrected
+
+ChatGPT accepts policy r4 as planning for names and brands; the Owner decides next. The amendment for U03 and the storage plan have a revision 2 on their own branches. DATA-04 is named as a condition of U04, and what happens to stored rows after a permission ends is an open decision that stops real intake. DATA-02, A1 and the claim states are not changed. [[2026-12-25_DPT-PLAN-015_S33_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S34: U02-NB accepted
+
+The Owner accepted policy r4 as the planning contract for names and brands. The policy got a new status, title and note; its rules are unchanged. The decision register has revision 10. DATA-02, A1, the claim states and all gates are not changed. [[2026-12-25_DPT-PLAN-015_S34_Report]]
+
+## 2026-12-25 — DPT-PLAN-011 AS-S4: #50 merged, three Owner decisions recorded
+
+Policy r4 is in force for names and brands since the merge of #50. The decision register has revision 11 with S1-P, P18-1 and P18-2. The status page, the backlog and the project status follow. The texts of the amendment and of the storage plan, DATA-02, A1, the claim states, all gates and every line of code are not changed. [[2026-12-25_DPT-PLAN-011_AS-S4_Report]]

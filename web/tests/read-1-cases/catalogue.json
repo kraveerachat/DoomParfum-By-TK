@@ -1,0 +1,204 @@
+{
+  "set": "Shared READ-1 test cases",
+  "plan": "DPT-PLAN-017 r3",
+  "contract": "POST30-READ-1, POST30-READ-BUDGET-1",
+  "data": "invented",
+  "records": [
+    {"no":1,"id":"00000000-0000-4000-8000-000000000001","name":"Invented Sample 01 Lantern","brand":"Example House North","state":"listed"},
+    {"no":2,"id":"00000000-0000-4000-8000-000000000002","name":"Invented Sample 02 Lantern","brand":"Example House South","state":"listed"},
+    {"no":3,"id":"00000000-0000-4000-8000-000000000003","name":"Invented Sample 03 lantern","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":4,"id":"00000000-0000-4000-8000-000000000004","name":"Invented Sample 04 Harbour","brand":"Example House North","state":"listed"},
+    {"no":5,"id":"00000000-0000-4000-8000-000000000005","name":"Invented Sample 05 Harbour","brand":null,"state":"listed"},
+    {"no":6,"id":"00000000-0000-4000-8000-000000000006","name":"Invented Sample 06 Meadow 100%","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":7,"id":"00000000-0000-4000-8000-000000000007","name":"Invented Sample 07 Meadow_Road","brand":"Example House North","state":"listed"},
+    {"no":8,"id":"00000000-0000-4000-8000-000000000008","name":"Invented Sample 08 ตัวอย่างโคมไฟ","brand":"Example House South","state":"listed"},
+    {"no":9,"id":"00000000-0000-4000-8000-000000000009","name":"Invented Sample 09 ตัวอย่างสวน","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":10,"id":"00000000-0000-4000-8000-000000000010","name":"Invented Sample 10 Café Row","brand":"Example House North","state":"listed"},
+    {"no":11,"id":"00000000-0000-4000-8000-000000000011","name":"Invented Sample 11 Quiet Hall","brand":"Example House South","state":"listed"},
+    {"no":12,"id":"00000000-0000-4000-8000-000000000012","name":"Invented Sample 12 Ｗｉｄｅ Gate","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":13,"id":"00000000-0000-4000-8000-000000000013","name":"Invented Sample 13 Lantern","brand":"Example House North","state":"listed"},
+    {"no":14,"id":"00000000-0000-4000-8000-000000000014","name":"Invented Sample 14 Lantern","brand":"Example House South","state":"listed"},
+    {"no":15,"id":"00000000-0000-4000-8000-000000000015","name":"Invented Sample 15 lantern","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":16,"id":"00000000-0000-4000-8000-000000000016","name":"Invented Sample 16 Harbour","brand":"Example House North","state":"listed"},
+    {"no":17,"id":"00000000-0000-4000-8000-000000000017","name":"Invented Sample 17 Harbour","brand":"Example House South","state":"listed"},
+    {"no":18,"id":"00000000-0000-4000-8000-000000000018","name":"Invented Sample 18 Meadow 100%","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":19,"id":"00000000-0000-4000-8000-000000000019","name":"Invented Sample 19 Meadow_Road","brand":"Example House North","state":"listed"},
+    {"no":20,"id":"00000000-0000-4000-8000-000000000020","name":"Invented Sample 20 ตัวอย่างโคมไฟ","brand":"Example House South","state":"listed"},
+    {"no":21,"id":"00000000-0000-4000-8000-000000000021","name":"Invented Sample 21 ตัวอย่างสวน","brand":"บ้านตัวอย่างทดสอบ","state":"listed"},
+    {"no":22,"id":"00000000-0000-4000-8000-000000000022","name":"Invented Sample 22 Café Row","brand":"Example House North","state":"listed"},
+    {"no":23,"id":"00000000-0000-4000-8000-000000000023","name":null,"brand":"Example House South","state":"no_usable_name"},
+    {"no":24,"id":"00000000-0000-4000-8000-000000000024","name":"Invented Sample 24 Ｗｉｄｅ Gate","brand":"บ้านตัวอย่างทดสอบ","state":"hidden"}
+  ],
+  "cases": [
+    {
+      "no": "B-01",
+      "title": "Browse, 10 per page",
+      "kind": "complete",
+      "released": "all",
+      "basis": "R",
+      "place": "Request, Page. The numbers follow from this catalogue",
+      "answer": null,
+      "rule": "Every record once, ascending ids.",
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[11,12,13,14,15,16,17,18,19,20],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":2,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[21,22],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-02",
+      "title": "Browse, 11 per page",
+      "kind": "complete",
+      "released": "all",
+      "basis": "R",
+      "place": "Page: has_more. The numbers follow from this catalogue",
+      "answer": null,
+      "rule": "No third page is announced.",
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":11,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10,11],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":11,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[12,13,14,15,16,17,18,19,20,21,22],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-03",
+      "title": "Browse, no record released",
+      "kind": "complete",
+      "released": "none",
+      "basis": "R",
+      "place": "Page",
+      "answer": "C-01",
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-04",
+      "title": "Large and small letters",
+      "kind": "text",
+      "released": "all",
+      "basis": "P17-1",
+      "place": "Plan, section 6",
+      "answer": null,
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"LANTERN","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,13,14,15],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-05",
+      "title": "House name",
+      "kind": "text",
+      "released": "all",
+      "basis": "R, P17-1",
+      "place": "Request: names and brand labels are searched; plan, section 6",
+      "answer": null,
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"house north","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,4,7,10,13,16,19,22],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-06",
+      "title": "Thai text",
+      "kind": "text",
+      "released": "all",
+      "basis": "P17-1",
+      "place": "Plan, section 6",
+      "answer": null,
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"โคมไฟ","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[8,20],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-07",
+      "title": "Signs that are wildcards elsewhere",
+      "kind": "text",
+      "released": "all",
+      "basis": "R, P17-1",
+      "place": "Request: literal text; plan, section 6, for a part of a name",
+      "answer": null,
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"%","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[6,18],"has_more":false}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"_","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[7,19],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-08",
+      "title": "Another Unicode form",
+      "kind": "text",
+      "released": "all",
+      "basis": "P17-1",
+      "place": "Plan, section 6",
+      "answer": null,
+      "rule": null,
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"café","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[10,22],"has_more":false}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"wide","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[12],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-09",
+      "title": "Nothing is found: notes are not searched, and .* is no pattern",
+      "kind": "text",
+      "released": "all",
+      "basis": "R",
+      "place": "Request",
+      "answer": "C-10",
+      "rule": "The text comparison shows only that the three texts are in no listed name and no listed house. The records here have no notes. That a service does not search notes is not tested here and belongs to U06, with a released record that has a note of this name.",
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"Example note","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"zzz","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":".*","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[],"has_more":false}}
+      ]
+    },
+    {
+      "no": "B-10",
+      "title": "Token after 60 seconds, or with another search",
+      "kind": "complete",
+      "released": "all",
+      "basis": "R",
+      "place": "Budget: Page and cursor, for the refusal; DPT-PLAN-014, 5.3, for the code",
+      "answer": "E-03",
+      "rule": "Two separate scenarios, each with its own token: steps 1 and 2, then steps 3 and 4. In the second one the token is not too old; only the other search text is the reason for the refusal.",
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":61,"request_id_is":null,"expect":{"outcome":"invalid_request","records":[],"has_more":null}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"lantern","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":3,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"invalid_request","records":[],"has_more":null}}
+      ]
+    },
+    {
+      "no": "B-11",
+      "title": "Detail of a hidden, an absent and a malformed id",
+      "kind": "complete",
+      "released": "all",
+      "basis": "R",
+      "place": "All causes share identical unavailable",
+      "answer": null,
+      "rule": "The three answers are the same, byte for byte, except request_ref. Which of the two forms of unavailable the service uses is decided by the plan of U06.",
+      "steps": [
+        {"request":{"schema":"post30.profile.request.v1","profile_id":"00000000-0000-4000-8000-000000000024","projection_fields":["name","brand","concentration","release_year","notes.top","notes.heart","notes.base","notes.general"]},"cursor_from_step":null,"wait_seconds":0,"request_id_is":"hidden","expect":{"outcome":"unavailable","records":[],"has_more":null}},
+        {"request":{"schema":"post30.profile.request.v1","profile_id":"00000000-0000-4000-8000-000000000999","projection_fields":["name","brand","concentration","release_year","notes.top","notes.heart","notes.base","notes.general"]},"cursor_from_step":null,"wait_seconds":0,"request_id_is":"absent","expect":{"outcome":"unavailable","records":[],"has_more":null}},
+        {"request":{"schema":"post30.profile.request.v1","profile_id":"not-an-id","projection_fields":["name","brand","concentration","release_year","notes.top","notes.heart","notes.base","notes.general"]},"cursor_from_step":null,"wait_seconds":0,"request_id_is":"malformed","expect":{"outcome":"unavailable","records":[],"has_more":null}}
+      ]
+    },
+    {
+      "no": "B-12",
+      "title": "Browse; no. 23 has no usable name",
+      "kind": "complete",
+      "released": "all",
+      "basis": "R",
+      "place": "Item: excluded before paging",
+      "answer": null,
+      "rule": "No. 23 is not in the list, not counted, and leaves no gap in a page.",
+      "steps": [
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":null,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[1,2,3,4,5,6,7,8,9,10],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":1,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[11,12,13,14,15,16,17,18,19,20],"has_more":true}},
+        {"request":{"schema":"post30.catalogue.request.v1","query_text":"","filters":{},"page_size":10,"cursor":null,"sort":"canonical_id_asc"},"cursor_from_step":2,"wait_seconds":0,"request_id_is":null,"expect":{"outcome":"ok","records":[21,22],"has_more":false}}
+      ]
+    }
+  ]
+}

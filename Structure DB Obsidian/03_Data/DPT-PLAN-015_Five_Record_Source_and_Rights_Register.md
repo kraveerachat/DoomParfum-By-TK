@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: data_readiness_register
 status: draft-for-owner-review
 owner: human-owner
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [doomparfum, data-rights, provenance, planning]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -16,6 +16,8 @@ Planning register. It grants no right and accepts no claim. Source values are no
 Authority: [[Post_PR30_Canonical_Field_Review_Packet]] (46-claim matrix), [[Source_Registry]], [[Rights_and_Attribution]], [[Post_PR30_Media_Rights_Readiness]].
 
 **Totals:** 46 claims. 43 PRESENT and deferred, 3 MISSING and unknown, 0 accepted, 0 rejected.
+
+> **Newer state, 2026-12-23.** The files were fetched again on 2026-12-22 with a real time, and their hashes are equal to the ones below ([[DPT-PLAN-015_Retrieval_R1_Result]], [[DPT-PLAN-015_Retrieval_R_CSV_Result]]). "NOT ESTABLISHED" in section 1 and point 1 of section 5 now concern only the older copy of 2026-11. The new time proves the fetch. It proves no fact, identity or right.
 
 ## 1. What all five records share
 
