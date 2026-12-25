@@ -1140,3 +1140,48 @@ This records commit is LOCAL_ONLY and is not covered by the exception.
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Report.md` | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Summary.md` | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` |
+
+## Session S17 (2026-12-25): state in five classes, way to development acceptance
+
+**State:** CLOSED. COMPLETE as a session; U03 BLOCKED. Agent: Claude Code (author). Starting SHA `a917c26f093c088ec3a65484a0e3f7e0d0dff1e2`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** #43 moved from `1f2642e` to `a917c26` by one Owner authorization, now ended. Published 2026-12-24T19:31:53Z, read back 19:32:17Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S16.
+- **Work:** records only. **No finding needed a code change.** `service/` tree `8ec25691b60aa4c4c930f079065f9859e1edd872` and migrations tree `f47fd77f8ba482b0211b5fad65a04869a407f287` are unchanged.
+- **Not run:** service tests, because the tested code is byte for byte that of the full run of S15; T39, T46, H1, any security assessment.
+- **Decisions:** DIR-25 (Human Owner): separate development from operation where the order blocks legitimate development, and keep every requirement. It accepts nothing here. None by a reviewer.
+
+| Class | What belongs to it |
+|---|---|
+| **1. Accepted by an independent reviewer** | The code at `d3301dec30e5a23f0ee9cb48cd1ac47d747b5d1d`, technically (S13); image s13a for B-3 |
+| **2. Finished and checked by the author only** | B-2 correction `821ff4181d0bb243342110834106f555e2abaa49`; M6-PX in T11 `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0`; full run of S15 (614 tests, 611 pass, 3 skipped); images s14b; list for T46 |
+| **3. Waits for an independent confirmation** | Reading review of both, then own runs (B-2 closure, 26 controls of T11); formal T39; T46; B-3 for s14b; the runbook |
+| **4. Needed for operation** | W-R7 with PB-1 to PB-3, T45 and the amended T47; C-PUBLIC-H; C-PROV; the other live conditions |
+| **5. Really blocks development** | Class 3, and the merged texts, which accept U03 only as a whole |
+
+**Proposed answer to class 5:** `Post_PR30_U03_Amendment_Acceptance_Stages.md`, branch `plan/p30-u03-acceptance-stages`, commit `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`. It accepts U03 in two steps and clarifies one clause of T39. **It is not reviewed and not in force. Until its merge U03 is accepted only as a whole.**
+
+**Conditions for the merge of this PR, if that amendment is merged (stage D):**
+
+| No. | Condition | Who |
+|---|---|---|
+| M1 | The amendment is reviewed, accepted by the Owner and merged | Reviewer, Owner |
+| M2 | B-2 correction: reading review and own run | Reviewer; a person with Docker |
+| M3 | M6-PX in T11: reading review and own run | The same |
+| M4 | Formal T39 with the clarified clause | An independent runner |
+| M5 | T46: the list is reviewed for security | Security reviewer |
+| M6 | B-3 for s14b, or the acceptance names s13a | Owner |
+| M7 | Review of the runbook and templates in `service/provisioning` | Reviewer |
+| M8 | One overall independent verdict on a throw-away database, no open HIGH finding against the code, the one receipt | Reviewer; then Owner merge |
+
+Class 4 stays necessary for every real use, before and after that merge. The known HIGH finding about the window rule of r7 stays open.
+
+- **Next action:** the Owner sends the one review request, `2026-12-25_Core_Sprint_Consolidated_Review_Request.md` (branch of #50, commit `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`). It replaces the message of S16; the questions of S16 are still used in it.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `b2f3c7390e9978475c9e6e295c228204496d0da3`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Report.md` | `8964380f7eaa7ab97ef2c7fd09c0aeab812156db689173a05d0f7dde5d9815c8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
+
+The overview logs are updated on the branch of the record task only.
