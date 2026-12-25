@@ -1482,7 +1482,7 @@ The overview files other than Agent_Run_Log follow when #50 is on `main`.
 
 ## Session 2026-12-25 (U03 acceptance stages, AS-S4): Owner decision S1-P
 
-State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner's merge of [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50). Agent: Claude Code (author). Class C, same task and branch. Starting SHA `ed69da9dc5579f930610b3a251c0c538fff92621`.
+State: CLOSED. #50 is merged and the planning task is complete; the merge of #59 is the Owner's. Agent: Claude Code (author). Class C, same task and branch, record task of a sprint (§4.8). Starting SHA `ed69da9dc5579f930610b3a251c0c538fff92621`.
 
 - **Publication event:** [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) moved from `0b34bfb` to `ed69da9` by one Owner authorization ("Publish all three", together with #60 `5c7e5b4` and #43 `f3a74b3`), now ended. Pushed without force from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged, no conflict with `main`. This replaces "LOCAL_ONLY" for AS-S3.
 
@@ -1500,4 +1500,20 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner's merge of [#50](
 **Not accepted by it:** U03 or any code; a release of a line of list F (AS-2b asks for a decision of its own after an independent assessment); the known HIGH finding, which stays OPEN; W-R7; any step of S1 to S12; a real login; the merge of #59. **U03 stays BLOCKED.**
 
 - **Why the task is not closed now (routine agent decision):** the decision belongs into [[Post_PR30_Owner_Decision_Register]] as revision 11. Revision 10 lies in #50 and is not on `main`. The one receipt can be written only once and has to name the final files, so it follows after that.
-- **Next action:** after the merge of #50: take in `main`, register revision 11, overview files, receipt, report and summary of this session; then publication and Ready for Review, if the Owner allows it; then the Owner's merge.
+- **Next action at that time:** after the merge of #50: take in `main`, register revision 11, overview files, receipt, report and summary of this session; then publication and Ready for Review, if the Owner allows it; then the Owner's merge.
+
+**Second part, after the merge of #50 (2026-12-25T07:00:02Z, `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f`)**
+
+- **Work:** `main` taken in at `d1b68cbde232b563f635d741f16765ad6958e2db`; at `81505f3b66d31c0a8ac7a80b1084e37611e7862c` register revision 11 with S1-P, P18-1 and P18-2, the merge record of #50 in the note of DPT-PLAN-015, status page, project status, backlog, decision log, change log.
+- **Checks:** validator tests 27 of 27; documentation validator 57/56 messages, all from older text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits; both sides of both logs complete; amendment r2 unchanged, SHA-256 `4188dba0865f4e623056a997782b47c40377cd7a380822c84744f534d2c8c20a`.
+- **Not run:** service tests, T39, T46, the assessment of AS-2b, any security assessment.
+- **Unchanged:** contract r7, W-R7 r15, migrations, older receipts, all gates. **U03 stays BLOCKED. The known HIGH finding stays open. No line of list F is released.**
+- **Receipt:** the one receipt of PR #59 is written in the last commit of this branch, [[2026-12-25_141003_DPT-PLAN-011_U03_Acceptance_Stages_Planning]].
+- **Next action:** publication and Ready for Review, if the Owner allows it; then the Owner's merge, before #60.
+
+**Report and summary of this session** (shared by three tasks, §4.8). DPT-PLAN-011 is the record task. Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
