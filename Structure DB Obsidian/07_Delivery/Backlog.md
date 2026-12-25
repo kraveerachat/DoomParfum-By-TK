@@ -1020,3 +1020,15 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | Draft at `7309f9a`, r2 | Second look; P18-1, P18-2; receipt; merge after #50 |
 
 #43 and #44 are unchanged since the entry above.
+
+## 2026-12-25 — PR Workstream Index update: #50 merged; #59 and #60 ready to merge
+
+| Task | PR | Branch | State | Next |
+|---|---|---|---|---|
+| DPT-PLAN-015, real catalogue | [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) | `docs/dpt-plan-015-live-catalogue-preparation` | **MERGED** 2026-12-25, `a2487cd` | A person for A1 (A1-P) |
+| DPT-PLAN-011, two acceptance steps for U03 | [#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59) | `plan/p30-u03-acceptance-stages` | r2 accepted as planning; closeout with receipt, LOCAL_ONLY | Publication, Ready for Review, Owner merge **first** |
+| DPT-PLAN-018, storage plan for name and brand (U04) | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) | `plan/dpt-plan-018-storage-contract` | r3 accepted as planning; closeout with receipt, LOCAL_ONLY | Publication, Ready for Review, Owner merge **after #59** |
+| IMP-APP-01, U03 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `feat/p30-u03-disposable-principal` | Draft; `main` `a2487cd` taken in, LOCAL_ONLY; code unchanged. **BLOCKED** | S1-R; then E1 to E10 of the evidence inventory |
+| DPT-PLAN-011, W-R7 r15 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `plan/p30-u03-wr7-standalone` | Draft; `main` `a2487cd` taken in, LOCAL_ONLY; r15 unchanged. **BLOCKED** | Technical review; PB-1 to PB-3 |
+
+**Next core building task:** IMP-DB-02 (proposed ID), U04 for name and brand with invented rows. **Not eligible:** the list of prerequisites is in the task note of DPT-PLAN-018, session S4.

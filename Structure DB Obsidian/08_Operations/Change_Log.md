@@ -1410,3 +1410,7 @@ ChatGPT accepts policy r4 as planning for names and brands; the Owner decides ne
 ## 2026-12-25 — DPT-PLAN-015 S34: U02-NB accepted
 
 The Owner accepted policy r4 as the planning contract for names and brands. The policy got a new status, title and note; its rules are unchanged. The decision register has revision 10. DATA-02, A1, the claim states and all gates are not changed. [[2026-12-25_DPT-PLAN-015_S34_Report]]
+
+## 2026-12-25 — DPT-PLAN-011 AS-S4: #50 merged, three Owner decisions recorded
+
+Policy r4 is in force for names and brands since the merge of #50. The decision register has revision 11 with S1-P, P18-1 and P18-2. The status page, the backlog and the project status follow. The texts of the amendment and of the storage plan, DATA-02, A1, the claim states, all gates and every line of code are not changed. [[2026-12-25_DPT-PLAN-011_AS-S4_Report]]

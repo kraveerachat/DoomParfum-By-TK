@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — #50 merged, U02-NB in force; two plans accepted and waiting for the Owner's merge
+
+Supersedes "In force on `main` with the merge of #50" and "Second look asked" in the entry below.
+
+- **`main` is `a2487cd`.** The Owner merged #50. Policy r4 is the planning contract for names and brands. A1 is not in force.
+- **Accepted by the Owner as planning:** U03 in two steps (S1-P, #59) and the storage plan for name and brand with its limited exception MC-1 (P18-1, P18-2, #60). In force with the merge of #59, then #60.
+- **U03 and W-R7 are BLOCKED.** The known HIGH finding is open. A technical reviewer with own runs is not named (S1-R).
+- **No approved core building task is free.** IMP-DB-02 (proposed ID, storing name and brand) waits for U03 stage D, the U01 contract with DATA-01 and DATA-04, a security review and an exact task. 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+- **Details:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8; decisions: [[Post_PR30_Owner_Decision_Register]], section 21.
+
 ## 2026-12-25 — U02-NB accepted as planning; two texts wait for a second look
 
 Supersedes "after policy r3 is accepted" in the entry below.
