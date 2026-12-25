@@ -208,7 +208,7 @@ PLEASE STATE
 | 2 | Done and merged: L1 = R, as an accepted plan only | H-1, H-2, UP-G1; the live 404 stays blocked |
 | 3 | **Good, and U02-NB accepted by the Owner, 2026-12-25.** In force with the merge of #50 | U01, a second person (P2), every record |
 | 4 | The Owner accepts or rejects A1 in writing; then a separate merge with the register entry | The same as for 3 |
-| 5 | **Good, with findings.** After the check of the corrections and U3, the security review of r14 can be commissioned | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
+| 5 | **Good, with findings.** After the check of the corrections, the security review of r14 can be commissioned. U3 is answered: another person, not named yet | G-IND, Q-F, BatchA, DATA-01, DATA-04, SEQ-01 |
 | 6 | Done and merged (`c90600f`). Building runs as IMP-WEB-05 | The Owner's look at the pages; every condition for real data |
 | 7 | Done and merged (`b424475`). The rules are in force | – |
 | 8, 9 | Done and merged (`d6244a2`, `88576b2`) | The behaviour of the service, in U06 |

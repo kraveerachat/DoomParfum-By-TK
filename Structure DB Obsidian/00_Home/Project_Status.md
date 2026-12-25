@@ -17,7 +17,7 @@ source_of_truth: "../../README.md"
 Adds to the entry below, which stays valid.
 
 - **ChatGPT reviewed the data rules of U01 r14:** 3 MEDIUM, 2 LOW, no HIGH in its scope. The answers are in [[DPT-PLAN-015_U01_Claim_Review_Guide]]; the contract is unchanged. The reviewer has not confirmed them. [[2026-12-25_U01_r14_Planning_Review]]
-- **Next for U01:** the Owner decides who answers the 46 claims (U3); then the short check; then the security review. G-IND NOT SATISFIED, BatchA not authorized.
+- **Next for U01:** the reviewer's short check, then the security review (U1). The Owner decided on 2026-12-25 that **another person** answers the 46 claims (U3); nobody is named yet. G-IND NOT SATISFIED, BatchA not authorized.
 
 ## 2026-12-25 — #59 and #60 merged; two steps for U03 and the storage plan in force
 

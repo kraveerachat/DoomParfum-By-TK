@@ -928,3 +928,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only):** READY WITH FINDINGS, 3 MEDIUM, 2 LOW. [[2026-12-25_U01_r14_Planning_Review]]
 - **Routine agent decision:** the findings are answered in guides; contract r14 stays unchanged. The reviewer has not confirmed this.
 - **Not decided:** U3 (who answers the claims), U1, Q-F, any other hand-over, publication or merge. G-IND NOT SATISFIED. DATA-01, DATA-04 and SEQ-01 stay PENDING. BatchA is not authorized. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Human Owner: another person answers the 46 claims of U01 (U3)
+
+- **Human Owner decision:** "Another person", in answer to "Who will review the 46 claims?". The choices were another person or the Owner. This is option A of [[DPT-PLAN-015_U01_Claim_Review_Guide]], section 5: the wording "Owner-designated independent human reviewer" stays as it is.
+- **Effect:** the Owner's part of finding U01-PR14-03 is answered, and this question needs no new version of contract r14. The reviewer has not confirmed the finding as closed.
+- **Channel:** agent chat, a provisional workflow instruction. It is no answer to BatchA or to Q-D.
+- **Not decided:** which person (U3-P), U1, Q-F, the hand-over of the check folder, any publication or merge. The claim review is not started. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

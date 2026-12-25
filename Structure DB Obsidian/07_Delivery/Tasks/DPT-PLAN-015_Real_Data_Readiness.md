@@ -646,3 +646,5 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dp
 - **Not run:** any test of U03, database and website suites, any independent review. No code changed.
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S36 is LOCAL_ONLY.
 - **Next action:** the Owner decides who answers the claims (U3). Then the reviewer's short check, then U1.
+
+**After S36, the same day:** the Owner decided U3, "Another person" ([[Decision_Log]]). This replaces "Next action" above: the reviewer's short check, then U1. The person is not named (U3-P). [[DPT-PLAN-015_First_Record_Owner_Review]] still shows U3 as open on purpose, because its exact text is part of the check. Documentation only; LOCAL_ONLY.
