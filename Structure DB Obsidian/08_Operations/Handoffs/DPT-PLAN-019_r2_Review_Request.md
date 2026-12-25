@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 For the Human Owner, who sends it to ChatGPT. Written by the author of the plan (Claude Code); **it is not a review.** The links work after this branch is published.
 
-**Part A is answered** (2026-12-25, CHANGES REQUIRED): [[2026-12-25_DPT-PLAN-019_r2_Planning_Review]]. It is not sent again; the next request is [[DPT-PLAN-019_r3_Delta_Review_Request]]. **Part B is open** and is now about r3.
+**Part A is answered** (2026-12-25, CHANGES REQUIRED): [[2026-12-25_DPT-PLAN-019_r2_Planning_Review]]. It is not sent again; the next request is [[DPT-PLAN-019_r3_Delta_Review_Request]]. **Part B is replaced** by [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]], which is about the merged r4.
 
 | Item | Value |
 |---|---|

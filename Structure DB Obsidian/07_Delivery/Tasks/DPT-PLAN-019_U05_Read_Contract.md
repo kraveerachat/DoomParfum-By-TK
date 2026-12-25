@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6. It proposes one change of the dependency map (MC-2), which the Owner accepts or refuses separately |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-019-read-contract`, from `main` `508fb9faa42fa40b7f7c298f759bf12926da48a1` |
-| PR | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), Draft since 2026-12-25. On GitHub: `794a925888c4c6321d5390fc9c458583d21ce3a1` (r4). The commits of session S4 are LOCAL_ONLY |
-| State | **`planning_review_ready`.** r4 accepted as planning by the reviewer; the Owner answered P19-1, P19-2 and P19-3 with yes. Receipt written. Waits for its publication and the Owner's merge |
+| PR | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), **MERGED** by the Owner on 2026-12-25 at 15:43:09 UTC, merge commit `d2adca8b2bc2944f83346797ddc75918f867ef2a` |
+| State | **Planning finished.** r4 is on `main`; P19-1 and P19-3 are in force. MC-2 (P19-2) also needs register revision 13 on `main` (#62). **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-019` or `IMP-DB-03`.
@@ -112,9 +112,25 @@ State: CLOSED. 2026-12-25. Class A, same task, branch and PR. Starting SHA `794a
 - **Limits:** T19-18 is **not satisfied** until the building task has shown it. No building task may start.
 - **Next action:** publication of the new commits and Ready for Review, if the Owner allows it; then the merge by the Owner.
 
-**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, session S40, branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), commit `f0e05b82f6066460fa387c5862f8c31d9323a40d`. Availability: **LOCAL_ONLY.** The register and the overview logs are updated on that branch only.
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, session S40, branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), commit `f0e05b82f6066460fa387c5862f8c31d9323a40d`. Availability: **ON BRANCH,** Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), since 2026-12-25. The register and the overview logs are updated on that branch only.
 
 | Path from the repository root | SHA-256 |
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S40_Report.md` | `80f6130da9b2a713f997cec3bc55d4d49579538616eea4393bad5b0cb9952238` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S40_Summary.md` | `dd8ec4f32152a165932f4cd2dc59b1d57232ccc52da3b90abfe56ecbd021698f` |
+
+### Session S5: merge recorded, request for the security review
+
+State: CLOSED. 2026-12-25. Class A. On the branch `docs/dpt-plan-015-post-merge-records` ([#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)), not on the merged one. LOCAL_ONLY.
+
+- **Publication (Human Owner, "Publish both"):** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at `f12efe9ec4a54d957f0a2523d8de4bec38758c05`, Ready for Review, 2026-12-25, 15:30 UTC.
+- **Merge (Human Owner):** 2026-12-25, 15:43:09 UTC, `d2adca8b2bc2944f83346797ddc75918f867ef2a`. The plan on `main` has the SHA-256 of the reviewed r4, `ff2d5c6366f5ba5569f014e46fbe6412aac425f1b3013f8f8590ce8debc91bcd`. The receipt is unchanged.
+- **New:** [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]] for sections 2, 4, 5 and 7. It replaces part B of the r2 request. Written by the author; it closes nothing. **The plan is unchanged.**
+- **Open point, handed to that reviewer (R5-1):** for an ended permission or an open conflict the row rules do not hide the stored name. Only the view does, and the missing right to use the schema keeps the login from the table.
+- **Not run:** T19-01 to T19-19; any security review. T19-18 stays NOT SATISFIED.
+- **Next action:** the Owner names a technical reviewer (S1-R). Building (IMP-DB-03) waits for section 9 of the plan.
+
+| Record, shared with DPT-PLAN-015 (S41) | SHA-256 | Class |
+|---|---|---|
+| [[2026-12-25_DPT-PLAN-015_S41_Report]] | `8a48009f10f8632c1466b738333fba5e7c7a076755bcc78ce9247b052c440b2f` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S41_Summary]] | `99b3e50ec56a1e295d2e0a59e4c63d024dd17aa665f5d99e8d0d9e8853f3f154` | PUBLIC_SAFE |

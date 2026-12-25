@@ -1080,3 +1080,12 @@ All other rows of the table above are unchanged.
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `4ae632c`. S40 with register revision 13 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
 
 All other rows are unchanged. The order of the core units above stays. MC-2 is accepted; it is in force when #61 and register revision 13 are both on `main`.
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 merged
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| DPT-PLAN-019, reading name and brand | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | **MERGED,** `d2adca8`. Planning finished | Security review of sections 2, 4, 5 and 7, before IMP-DB-03 |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `f0e05b8`. S41 LOCAL_ONLY | The answer of the U01 check; publication; Owner merge |
+
+All other rows and the order of the core units are unchanged. MC-2 is in force with the merge of #62.

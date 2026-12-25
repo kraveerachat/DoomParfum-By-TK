@@ -128,6 +128,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_DPT-PLAN-015_S39_Summary]], shared with DPT-PLAN-019 | S39 | `d10bc3bece54b2184cfae48d93f27bcbf9850da05d6b39ae0074f5ab05c892c3` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S40_Report]], shared with DPT-PLAN-019 | S40 | `80f6130da9b2a713f997cec3bc55d4d49579538616eea4393bad5b0cb9952238` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S40_Summary]], shared with DPT-PLAN-019 | S40 | `dd8ec4f32152a165932f4cd2dc59b1d57232ccc52da3b90abfe56ecbd021698f` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S41_Report]], shared with DPT-PLAN-019 | S41 | `8a48009f10f8632c1466b738333fba5e7c7a076755bcc78ce9247b052c440b2f` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S41_Summary]], shared with DPT-PLAN-019 | S41 | `99b3e50ec56a1e295d2e0a59e4c63d024dd17aa665f5d99e8d0d9e8853f3f154` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -707,3 +709,18 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of 
 - **Not run:** tests of U03, database and website suites (no code changed), any security review.
 - **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S40 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication of the new commits of #61 and #62, then merges #61. The answer of the U01 check is still needed for #62.
+
+### Session S41: read contract merged, remaining work in one list
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A; record task of the topic (§4.8), with DPT-PLAN-019. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `f0e05b82f6066460fa387c5862f8c31d9323a40d`. Full record: [[2026-12-25_DPT-PLAN-015_S41_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S41_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at `f12efe9`, Ready for Review, and [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) at the starting SHA, Draft. 2026-12-25, 15:30 UTC. The permission has ended.
+- **Merge (Human Owner):** #61 on 2026-12-25 at 15:43:09 UTC, `d2adca8b2bc2944f83346797ddc75918f867ef2a`. Read from GitHub; the plan and the receipt on `main` are the reviewed bytes. P19-1 and P19-3 are in force; MC-2 needs #62 too.
+- **Independent reviewer decision:** none new.
+- **Work:** `main` taken in without a conflict; status page with one list of conditions and one of Owner actions; request [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]; task proposals, review set, backlog, project status, three logs and the note of DPT-PLAN-019 follow.
+- **Finding for the security reviewer:** for an ended permission or an open conflict only the view hides the name, not the row rules (question R5-1). The accepted plan is not changed.
+- **U01 and #62:** no answer of the short check is recorded. The five findings are not confirmed, the two public pages under check were not touched, and #62 stays Draft.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** tests of U03, database and website suites (no code changed), any security review.
+- **Unchanged:** #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S41 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication, and brings the answers of the U01 check and of Technical Reviewer 1.

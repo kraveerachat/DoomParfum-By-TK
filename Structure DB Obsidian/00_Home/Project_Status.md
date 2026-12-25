@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Read contract for name and brand merged; remaining work in one list
+
+Supersedes the state of DPT-PLAN-019 and #61, and "LOCAL_ONLY", in the entry below.
+
+- **DPT-PLAN-019 r4 is on `main`:** the Owner merged [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) at 15:43:09 UTC, `d2adca8`. The read contract and the two exceptions for the search are in force as planning.
+- **MC-2 is not in force yet.** It needs [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62), which stays Draft until the short U01 check is answered.
+- **No core unit is free to build.** Next is U04-NB. What it waits for, and what the Owner can do in which order: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+- **New:** [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]. The reviewer of the write role can do both.
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The commits of this session are LOCAL_ONLY. Details: [[2026-12-25_DPT-PLAN-015_S41_Report]].
+
 ## 2026-12-25 — Read contract accepted as planning; the Owner answered P19-1, P19-2 and P19-3 with yes
 
 Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.

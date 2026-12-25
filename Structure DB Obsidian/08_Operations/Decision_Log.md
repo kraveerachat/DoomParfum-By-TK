@@ -966,3 +966,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** r4 ACCEPT AS PLANNING; F19-R3-01 and F19-R3-02 CLOSED; no new finding; nothing run; no security approval.
 - **Publication authorization (Human Owner), ended:** "Publish both": #61 to `794a925888c4c6321d5390fc9c458583d21ce3a1`, #62 to `4ae632cd2f24122423fa11f93466fb379d5ee4fa`, read back 14:59Z.
 - **Not decided:** the publication of these records, any merge, a building task, the security review for U04-NB and U05-NB, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — Merge of #61 (DPT-PLAN-015 S41)
+
+- **Merge (Human Owner):** [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), 15:43:09Z, `d2adca8b2bc2944f83346797ddc75918f867ef2a`. P19-1 and P19-3 are in force as planning. MC-2 (P19-2) is not: register revision 13 is part of [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62).
+- **Publication authorization (Human Owner), ended:** "Publish both": #61 to `f12efe9ec4a54d957f0a2523d8de4bec38758c05` with Ready for Review, #62 to `f0e05b82f6066460fa387c5862f8c31d9323a40d` as Draft, 15:30Z.
+- **Direction (Human Owner):** #62 stays Draft until the check of the U01 corrections is confirmed.
+- **Independent reviewer decision:** none new.
+- **Not decided:** the publication of these records, any other merge, a building task, every security review, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
