@@ -2,7 +2,7 @@
 id: DPT-PLAN-015
 project: DoomParfum By TK
 type: task
-status: planning-merged-follow-up-local
+status: planning-merged-follow-up-merged
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, planning, real-data]
@@ -13,7 +13,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). S4 to S33 published as Draft #50 (`f041be3`); S34 is LOCAL_ONLY. **U02-NB accepted** by the Owner on 2026-12-25; the merge of #50 is open. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
+- **State:** plan revision 2 MERGED with PR #49 on 2026-12-22 (`de3e190`). **S4 to S34 MERGED with PR #50 on 2026-12-25** (`a2487cd`). **U02-NB accepted** by the Owner and in force on `main`. A1 is not accepted. Current overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - Type: PLANNING, documentation only. Agent: Claude Code.
 - ID check: no `DPT-PLAN-015` branch, commit, note or PR existed.
 - Branch `plan/dpt-plan-015-real-data-readiness`, own worktree, starting SHA `fd8404e2e1c38b92c8013e8c48b204d62c1d9ee1`. S1 published as Draft #49 (`04195db`); S2 and S3 are LOCAL_ONLY.
@@ -599,3 +599,21 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Starting SHA `f
 - **Not run:** independent technical reviews; database and website test suites (no code of this branch changed).
 - **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-02; A1 PENDING; all gates; the one receipt of this task. S34 is LOCAL_ONLY.
 - **Next action:** publication of #50 as Ready for Review, if the Owner allows it; the Owner's merge.
+
+## Publication and merge event of #50 (2026-12-25)
+
+Written in DPT-PLAN-011 AS-S4 on the branch of #59, because the branch of #50 is finished. Records only.
+
+| Item | Value |
+|---|---|
+| Publication | "Publish PR 50" (Human Owner), ended. `f041be3` to `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5` and Ready for Review, pushed without force 2026-12-25T03:24:23Z, read back 03:24:41Z. This replaces "LOCAL_ONLY" for S34 |
+| Merge | Human Owner, 2026-12-25T07:00:02Z, `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f`; parents `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` and `8fe69db0f2d82de6a658f5d85bec2cbee7e33bc5`. Read on GitHub 07:02:09Z |
+| Content | The tree of the merge commit, `53f0c29a8966137995505571099e9007b0e1551e`, is the one calculated from the two parents. Nothing was added in the merge |
+| Policy on `main` | [[DPT-PLAN-015_U02_Task_Proposal]] r4, blob `47cd8d4105de37428e6494c10524ae29ca0c8480`. Compared with the accepted version `8550fbbd140c0b2bb69f9f476803ef1920888d64`: only status, title and the acceptance note differ; sections 1 to 9 are the same |
+| **In force** | **U02-NB:** policy r4 as the planning contract for names and brands |
+| **Not in force** | A1 to DATA-02 (waits for a person); option B; U02-MN (materials and notes, no contract); U02 as a whole. DATA-02 applies word for word |
+| Unchanged | 43 DEFER, 3 UNKNOWN, 0 ACCEPT; no identity, no right to store or show, no database write; all gates |
+| Receipt | The one receipt of this task, [[2026-12-22_164417_DPT-PLAN-015_Real_Data_Readiness_Planning]], is unchanged. No second receipt |
+| Reports | The records of S4 to S34 are ON MAIN now |
+
+**Still open here:** A1-P, P2, U2-H, I1-P, and the missing-permission rule for stored rows. Overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
