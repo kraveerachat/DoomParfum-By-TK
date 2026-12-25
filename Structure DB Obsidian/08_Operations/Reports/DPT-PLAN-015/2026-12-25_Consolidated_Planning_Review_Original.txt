@@ -1,0 +1,132 @@
+Consolidated Independent Planning Review — 2026-12-25
+Reviewer provenance
+REVIEWER: ChatGPT, GPT-6.2.
+
+* I reviewed revision 2 of the policy, and my findings led to revision 3.
+* I advised on revision 3, and my advice led to revision 4.
+* I advised on the sequence of W-R7 and C-PROV.
+* I wrote none of the reviewed repository documents or implementation code.
+* This is a continuing conversation, as permitted by the Owner's updated R-34 direction. It is not a fresh-session review.
+
+Review scope and verification
+Read the consolidated handoff at `b2f3c7390e9978475c9e6e295c228204496d0da3`.
+Verified all five published PR heads against GitHub.
+Verified that the planning documents for A, B, C and E have identical Git blob identities at their named review commits and their corresponding published PR heads. The SHA-256 values supplied in the handoff were not independently recomputed.
+Read the accepted U03 r7 contract, relevant Owner decision register, dependency map, S16 handoff, DR-S14-2, selected activation-source references and provisioning documentation.
+Compared the policy r3/r4 text directly. Inspected the changed-file boundaries for D1 and D2 and read the reported S15 evidence.
+No Docker, database, runtime, browser, regression or security assessment was executed. Author-run results remain author evidence. No private U01 document or real perfume evidence was inspected.
+A — Policy r4, PR #50
+Reviewed version: `8550fbbd140c0b2bb69f9f476803ef1920888d64`.
+RESULT: ACCEPT AS PLANNING — U02-NB only.
+A-1: CLOSED. Sections 1, 2 and 7 consistently separate claim acceptance, identity acceptance, rights and write authorization. The previous contradictory sentence has been corrected.
+A-2: CLOSED. Section 4 limits dated manufacturer documents to distinguishing product descriptions. It explicitly rejects using a current page as proof of historical identity. Missing evidence, known renaming and contradictions retain their appropriate uncertainty. The documented limitation concerning silent renaming is preserved.
+A-3: CLOSED. Section 9 explicitly separates U02-NB from U02-MN. The claim allocation accounts for all 46 claims. Acceptance of U02-NB cannot be interpreted as completion of U02 or implementation authorization.
+A-4: ACCEPT. Section 7 correctly requires amendment A1 to be in force before applying the proposed exception. The versioned form and replacement reference improve traceability.
+A-5: ACCEPT. The remaining changes are consistent with the declared corrections, supporting examples and status updates. Direct comparison confirms that the six option-B conditions and amendment wording remain unchanged.
+New blocking findings: none within this delta-review scope.
+The Owner may decide on accepting U02-NB as a planning contract. Prepare its normal closeout without reopening unchanged policy questions.
+This verdict accepts neither amendment A1 nor a claim, identity, data right, database write, U02-MN or the complete U02 unit.
+Claims remain 43 DEFER, 3 UNKNOWN and 0 ACCEPT.
+B — U03 acceptance stages, PR #59
+Reviewed version: `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`.
+RESULT: CHANGES REQUIRED.
+The proposed separation of development and operation is sound in principle. However, the current document must establish an unambiguous acceptance boundary rather than merely defer unresolved requirements.
+Answers
+
+1. AS-1 to AS-3: The overall separation is appropriate, but the Stage D acceptance wording is insufficiently explicit about failed effective tests and unresolved findings within its accepted scope.
+2. Section 4: I confirmed that the candidate's activation source contains a reference to the window-check evidence. This does not establish that the runtime independently validates the procedure, nor does it prove complete independence from it. A complete technical dependency judgment remains unverified.
+3. AS-4: The prohibition on real use is appropriate. The accepted scope of every affected template and procedure must be explicitly consistent with that prohibition.
+4. AS-4a: Separating preliminary preparation from application-login provisioning is a reasonable planning direction. It must not authorize earlier live activity or circumvent the existing live prerequisites. OD-W7-5 (a) remains unchanged.
+5. AS-5: The exception corresponds in substance to DR-S14-2. Clarify which evidence is produced by the in-process cases and which is produced by the running-container case. Do not imply that all nine timing cases have individually been executed in the running container.
+6. The document generally states that it grants no authorization. The sequencing ambiguity identified below still needs correction.
+
+Findings
+B-01 — HIGH — AS-2, AS-3 and section 4
+AS-2 requires every effective test to have a result, but does not sufficiently establish that every applicable requirement has passed before Stage D acceptance.
+Required correction:
+Define an explicit acceptance matrix distinguishing mandatory Stage D requirements from separately approved operational requirements. An unresolved failure within Stage D must block acceptance. Preserve actual test outcomes and existing HIGH findings. A result, recorded failure or scoped experiment must not be represented as a pass.
+Do not accept the assertion that W-R7 is entirely independent of the implementation without sufficient non-author technical evidence.
+B-02 — HIGH — AS-1, AS-3 and AS-4a
+The new C-PROV staging must not introduce another circular dependency or permit live activity merely because no application login has yet been created.
+Required correction:
+Clarify the boundary between planning, separately authorized controlled preparation or commissioning, and normal operational use. Preserve all applicable live gates and independent evidence requirements. Resolve the sequencing explicitly without granting any present live access or operational authorization.
+B-03 — MEDIUM — AS-5
+Make the distinction between manual-clock evidence and running-container evidence explicit throughout the T39 exception.
+The approved exception remains narrow. Formal T39 remains open.
+C — W-R7 r15, PR #44
+Reviewed document identity: `27e144bd3d4e78581adccabdf6feafe623c38156`.
+S12-W7-02: NOT CLOSED by this review.
+S12-W7-03: NOT CLOSED by this review.
+RESULT: REVIEW INCOMPLETE — no design acceptance.
+Verified the published document identity and reviewed the disposition record and acceptance-gate sections. The author records targeted corrections, but the full security-sensitive technical consistency and all associated control semantics have not been independently established in this review.
+The author's open observation in section 16.10 remains open.
+No new technical defect is asserted solely because verification is incomplete.
+PB-1, PB-2, PB-3, operational W-R7 acceptance and the relevant U03 conditions remain blocked.
+Do not rewrite r15 merely to produce another review version.
+D1 — B-2 correction, PR #43
+Correction checkpoint: `821ff4181d0bb243342110834106f555e2abaa49`.
+S13-B2-01: Independent technical closure not established.
+S13-B2-02: Independent technical closure not established.
+RESULT: REVIEW INCOMPLETE.
+Confirmed that the service-side changes in the comparison are confined to the three named test files. This verifies the reported change boundary, not the complete correctness of the security-sensitive checker.
+No independent closure run or exhaustive verification was performed.
+Preserve the previously accepted backend evidence at its exact scope. Do not reopen the complete implementation without new evidence.
+D2 — M6-PX in U03-T11
+Checkpoint: `2b784642aa14b0a39a9c63bf3a6a837db06ab3a0`.
+RESULT: REVIEW INCOMPLETE — author evidence preserved.
+The comparison identifies six changed service test files.
+The S15 report records 611 passes, 3 skips, 0 failures, and 26 of 26 expected negative-control outcomes.
+These are author-run results, not independently reproduced results.
+The report distinguishes fresh-cluster evidence and full-regression evidence. Preserve that distinction. Do not treat modified fixture conditions as automatically equivalent to an independently verified baseline.
+The exact M6-PX integration, classifier equivalence and required controls remain subject to the designated technical review.
+No security approval or formal U03 acceptance is granted.
+E — DPT-PLAN-018 storage contract, PR #60
+Reviewed version: `c5182056450c344b0d37d9331490a6c92238ed82`.
+RESULT: CHANGES REQUIRED.
+The name-and-brand storage scope is appropriate. Correct the following data-integrity and dependency issues before accepting the contract.
+Answers
+Q18-1: NOT FULLY ESTABLISHED. The plan requires accepted claims, identity and permissions, but the contract needs explicit binding between each proposed value and its authoritative decision evidence.
+Q18-2: PARTIALLY ACCEPT. Append-only evidence and stable entity identities are appropriate. The scope of source-key uniqueness and reuse needs clarification.
+Q18-3: ACCEPT. Refusing store-only permission is a legitimate restriction of this first implementation slice. It is not a general rule that storage and display permissions must always coincide.
+Q18-4, MC-1: ACCEPT THE DIRECTION; CHANGES REQUIRED TO THE TEXT. Synthetic-only development may be separated from real-data use, but the amendment must explicitly preserve or narrowly scope every effective prerequisite.
+Findings
+E-01 — HIGH — Sections 3–5 and 10
+The input lists claim numbers and states, but the normative validation requirements do not explicitly establish that every required accepted claim belongs to the exact source record, revision and value being written.
+Required correction:
+Require authoritative, version-bound evidence for each required field and identity decision, together with current, matching field-level permissions. Define incomplete, inconsistent or mismatched evidence as a refusal.
+The database records evidence; it does not independently certify that a human decision occurred.
+Preserve the distinction between U04 storage and U05 display eligibility.
+E-02 — MEDIUM — Sections 4–6
+Clarify the identity namespace and reuse rules. Source keys must be interpreted within their authoritative source context, not as universally unique values.
+Define how revisions, permission renewals, conflicting identities and reopened records retain the correct entity reference and historical evidence.
+Ensure that an affected brand decision is reflected in later eligibility decisions for linked perfumes. Do not assume that marking a record as draft alone provides a visibility guarantee.
+E-03 — HIGH — Section 8, MC-1
+The existing dependency map and Owner register require the U01–U03 contracts, DATA conditions and M1–M5 scope. The proposed U04-NB milestone must explicitly state its normative relationship to those requirements.
+DATA-04 must not simply disappear because the initial writer does not populate optional fields. Preserve the agreed interpretation of missing values. Any inapplicable requirement needs an explicit, reviewed scope limitation.
+Make clear that:
+
+* Synthetic development remains subject to U03 Stage D and the applicable independent assessment.
+* U04-NB is not completion of all U04.
+* Real intake retains the required claim, identity, rights and operational approvals.
+* Materials, notes, M5 and subsequent units retain their existing prerequisites unless separately amended.
+
+E-04 — MEDIUM — Sections 6 and 8
+Reconcile the unconditional statement that records are never deleted with the unresolved retention decision after withdrawal or expiry of rights.
+No real intake may rely on this plan until the applicable retention obligation and permitted handling have been decided.
+Verification limitations
+The 51-case trial is useful author evidence, not an independent review. The document already identifies acceptance cases that remain incomplete or untested.
+Section 7's security design is explicitly outside this planning verdict and still requires its designated independent review.
+Consolidated next action
+
+1. Close out policy r4 on #50 as accepted planning, subject to the Owner's approval and publication workflow.
+2. Correct B-01 through B-03 on #59 in one revision.
+3. Correct E-01 through E-04 on #60 in one revision.
+4. Preserve #43 and #44 without speculative implementation changes or unnecessary revision cycles.
+5. Keep outstanding technical and security-assessment requirements visible.
+6. Prepare one bounded successor package covering only corrected planning findings.
+7. Advance every legitimately authorized core development task without unnecessary intermediate questions.
+
+Do not claim independent test completion, gate acceptance, data acceptance, real-use approval or merge authorization.
+PRODUCTION_MUTATION_PERFORMED=NO
+SECURITY_APPROVAL=NO
+OWNER_MERGE_ONLY=YES
