@@ -5,14 +5,14 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-25
-revision: r2
+revision: r3
 tags: [doomparfum, planning, database, storage, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Storage contract for the name and the brand of a perfume (U04, first part)
 
-**Planning only, revision 2.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-018_U04_Storage_Contract]]. Nothing here is in force before the Owner merges it, and the merge allows no real perfume to be stored. What changed since revision 1: section 14.
+**Planning only, revision 3.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-018_U04_Storage_Contract]]. Nothing here is in force before the Owner merges it, and the merge allows no real perfume to be stored. What changed since revision 2: section 14.
 
 ## 1. Goal
 
@@ -41,23 +41,24 @@ The two parts of U04 are called **U04-NB** (names and brands, this plan) and **U
 
 | Checked by | What |
 |---|---|
-| **The command**, from the signed records themselves | It reads the U01, U02 and permission records, calculates their SHA-256, and takes each value from them. Nothing of it is typed in. A record that is not in its fixed form is refused |
+| **The command**, from the signed records themselves | It reads the U01, U02 and permission records and the evidence sheet (section 3a), calculates their SHA-256, and takes each value and each link between them from there. Nothing of it is typed in, **and a missing link is never filled in.** A record that is not in its fixed form is refused |
 | **The database function**, from the file and the stored rows | Everything in section 5: the parts belong together and to this record, they are complete, and they are valid now |
 | **Nobody automatically** | That the named person really decided and really checked. That is shown only by comparing the signed records with the numbers and hashes in the database. The independent reviewer of the real intake does this |
 
 ## 3. The input: one file for one record
 
-Format `dpt.intake.v2`. **Exactly these parts;** a missing or an additional one is refused.
+Format `dpt.intake.v3`. **Exactly these parts;** a missing or an additional one is refused.
 
 | Part | Content |
 |---|---|
-| `format`, `kind` | `dpt.intake.v2`; `brand` or `perfume` |
+| `format`, `kind` | `dpt.intake.v3`; `brand` or `perfume` |
 | `name` | The accepted value, letter for letter |
 | `brand_key` | For a perfume: the source key of its brand. For a brand: empty |
 | `source` | Name, address and publisher of the dataset |
 | `record` | Source key, row, revision of the dataset, SHA-256 and address of the source file, permission number, **time of retrieval of that file** |
 | `claims` | **One entry for each claim:** claim number, field, state, accepted value; number, SHA-256 and time of its U01 review record; and the source key, row, revision and file SHA-256 that this review was about |
-| `identity` | Number and SHA-256 of the U02 form, form version `U02-NB-1`, policy revision, source key and row, claim numbers, result, conflicts, which decision it replaces; who decided and who checked, both times, same result; for a perfume also number and SHA-256 of the brand's identity decision |
+| `identity` | Number and SHA-256 of the U02 form, form version `U02-NB-1`, policy revision, source key and row, claim numbers, result, conflicts, which decision it replaces; who decided and who checked, both times, same result |
+| `sheet` | Number and SHA-256 of the evidence sheet of section 3a, and every line of it |
 | `rights` | Number and SHA-256 of the permission record; the source key, revision and file SHA-256 it was given for; **for each field: store, show;** proof, licence and its address, credit, time of the check, end date or none, who decided |
 
 **The claims that must be there, no more and no fewer:**
@@ -78,7 +79,39 @@ These are conditions 1 and 2 of section 7 of the U02 policy. `concentration` is 
 
 The command builds this file from the decision records and shows it **before** it writes. The file holds private evidence and stays outside the public repository.
 
-**Two dependencies on other texts.** The review record of U01 is not fixed yet. It has to give the entries of `claims`; if it does not, this section is corrected before building. The form `U02-NB-1` has no line for the brand's decision and needs none: the file names it, and the perfume must not have been decided earlier than that brand decision.
+**One dependency on another text.** The review record of U01 is not fixed yet. It has to give the entries of `claims`; if it does not, this section is corrected before building.
+
+### 3a. The evidence sheet: what a U02 decision was about
+
+**The gap (finding E-R2-01).** The form `U02-NB-1` names the source key, the row and the **numbers** of the claims. It names no dataset revision, no source file and no version of a claim review. Its line `POLICY REVISION` is the revision of the policy, not of the dataset. A claim keeps its number when it is reviewed again. **So the form alone does not show which evidence the two people had in front of them.** A decision about revision 1 of the dataset could be stored with claims about revision 2.
+
+**The answer: one signed companion record for each U02 decision.** Policy r4 and its form stay exactly as accepted.
+
+```text
+SHEET VERSION:       NB-EV-1            NUMBER: <used once>
+U02 DECISION:        <number, and SHA-256 of the complete form>
+SOURCE:              <name and address of the dataset>
+SOURCE KEY AND ROW:
+DATASET REVISION:    <as the source names it; not the policy revision>
+SOURCE FILE:         <SHA-256>
+CLAIM REVIEWS:       <for each claim of this record: number, field, and number and SHA-256 of its U01 review record>
+BRAND:               <only for a perfume: number and SHA-256 of the brand's U02 decision, and of the brand's sheet>
+STATEMENT:           The decision was made on exactly this evidence.
+DECIDED BY:          <the person of the form>
+CHECKED BY:          <the second person of the form>
+SIGNED BY BOTH, TIME:
+```
+
+| Point | Rule |
+|---|---|
+| **Who** | The two people of the form, both. Not the person who starts the command, and not the command |
+| **When** | After the form is complete, because the sheet names its SHA-256; before the file of section 3 is built |
+| **How often** | One sheet for one decision. It is never changed. A wrong line, another file or a new review of a claim needs a **new U02 decision** with a new sheet |
+| **No sheet, or one of the two cannot confirm it** | The identity stays what U02 made it. **U04 refuses it.** Nobody derives the link later from dates, file names or other records; the record is decided again |
+| **Brand of a perfume** | The perfume's form lists the claims of its house by number (027 and 028). Their versions are in the **brand's** sheet, and the perfume's sheet names that one by SHA-256. The brand may have been decided on another dataset revision; its own sheet says which |
+| **Where the rule belongs** | It is a condition of U04 for its input. It adds no condition to a U02 result and is no new version of the U02 form. If that form ever gets these lines, by its own review and acceptance, a revision of this plan can drop the sheet |
+
+The sheet accepts nothing and grants no right.
 
 ## 4. One write
 
@@ -88,10 +121,10 @@ The command builds this file from the decision records and shows it **before** i
 | 2. Source | `sources` | The one source that is set for this area |
 | 3. Permission | `rights_assessments` | One new row for each record; its `scope` names record, revision, permission number and fields. Storing and showing `allowed`; the five other uses `unknown` |
 | 4. Source record | `source_records` | Key: `<kind>:<source key>#p<permission number>`. Never changed later (DB-4) |
-| 5. Brand of a perfume | `brands` | Approved, with a permission that is valid now, and with the identity decision that the file names. Found by its source key **in the same source, never by its name** |
+| 5. Brand of a perfume | `brands` | Approved, with a permission that is valid now, and with the identity decision and the sheet that the perfume's evidence sheet names. Found by its source key **in the same source, never by its name** |
 | 6. Entity | `entities`, `brands` or `perfumes` | Section 4a. A new entity gets a random ID. The short name (`slug`) is that ID (DB-10) |
 | 7. Link to the source | `entity_source_links` | |
-| 8. Evidence | New table, rows are only added | One row for each write: number and SHA-256 of the identity form, of the brand's decision, of the permission and of each claim's review record; which decision was replaced; SHA-256 of the file; the real login; the time. No value of `concentration` |
+| 8. Evidence | New table, rows are only added | One row for each write: number and SHA-256 of the identity form, of its evidence sheet, of the brand's decision, of the permission and of each claim's review record; which decision was replaced; SHA-256 of the file; the real login; the time. No value of `concentration` |
 | 9. What the source says | `source_observations` | Field `name`; for a perfume also `brand_id`, our own ID with the rule `house-key-to-brand-v1` (DB-3). Each names its claim number |
 | 10. Selection | `canonical_selections` | The person who decided, the real time; in the reason the numbers of step 8 (DB-7) |
 | 11. Approve | `brands` or `perfumes` | State `approved`. `matching_eligible` stays false |
@@ -108,8 +141,8 @@ Edition, concentration and year stay empty. **Empty means "not stored in this ve
 | First record of this source, kind and key | New random ID | Everything in section 3 | – |
 | Same name, other key | Another entity. Never merged | The same | – |
 | Same key in another source | Another entity. This first part allows **one** source, so it is refused. Joining two sources is a decision that does not exist yet | A plan of its own | – |
-| **New permission,** nothing else changed | The same ID | The next permission number. Identity decision, claims, name, row, revision and file must be exactly those stored | New permission, source record and evidence row. Old ones stay |
-| **New revision of the dataset,** or another file, row or name | The same ID | New claim reviews for that revision, and a new identity decision that names the one it replaces and is later | Old and new values stay as observations; the selection names the new one |
+| **New permission,** nothing else changed | The same ID | The next permission number. Identity decision, evidence sheet, claims, name, row, revision and file must be exactly those stored | New permission, source record and evidence row. Old ones stay |
+| **New revision of the dataset,** or another file, row or name | The same ID | New claim reviews for that revision, and a new identity decision, with its own evidence sheet, that names the one it replaces and is later | Old and new values stay as observations; the selection names the new one |
 | **The key now stands for another real product or house** | **None. Refused** | U02 must say OPEN or REJECT for it. A person looks at it; the old record is reopened if it is in doubt. A later task may give the new product an entity; this plan has no way to do it | Nothing changes |
 | The perfume now belongs to another brand | **None. Refused** | The same | Nothing changes |
 | A reopened record | The same ID | A **new** identity decision. A new permission alone is not enough | All decisions stay in the evidence table |
@@ -125,9 +158,10 @@ Always with one fixed reason, without a value from the file in the message, and 
 | **Form** | A missing or additional part; another format or form version; a source key with unexpected characters; a time that is no time |
 | **Claims** | One that is missing, additional or there twice; a state other than `ACCEPT`; one that was reviewed for another key, row, revision or file; an accepted value that differs from the name, key or brand key that is written; a house name that differs from the stored brand; no number or no SHA-256 of the review record; a review later than the identity decision |
 | **Identity** | A result other than `ACCEPT`; the checker came to another result; one person for both roles, or a missing name; an open conflict in the form or in the database; a form for another record, or with other claims than those of this file and, for a perfume, of its brand; a decision number that another record already used; a new decision that does not name the one it replaces, or is not later |
+| **Evidence sheet** | Missing; another sheet version; no number or no SHA-256; made for another decision, or for another text of the same decision; another source, key, row, dataset revision or source file than the record; a claim review that is missing, additional, there twice, or **another version than the one in the file**; signed by other people than the form; signed before the decision; a sheet number that another decision used; another sheet for a decision that is stored already |
 | **Permission** | One for another record, revision or file; a field that is missing; a name or brand link that may be stored but not shown (DB-1); no licence, licence address, credit or proof; one that has ended; a number that is skipped or already used |
-| **Brand of a perfume** | Missing, not approved, without a valid permission now; another decision than the one the file names; a perfume decided earlier than that decision |
-| **Time** | Any time of retrieval, check or decision that lies in the future |
+| **Brand of a perfume** | Missing, not approved, without a valid permission now; another decision, or another sheet of it, than the ones the perfume's evidence sheet names; a perfume decided earlier than that decision |
+| **Time** | Any time of retrieval, check, decision or signature that lies in the future |
 | **Retention** | Every source that is not an invented one, until the decision of section 6a is recorded |
 
 ## 6. Taking something back, and what U05 must check
@@ -194,12 +228,14 @@ The merged map ([[Post_PR30_Dependency_and_Gate_Map]]) puts U01, U02 and U03, an
 
 ### Proposed change of the map, MC-1
 
-**A separate question to the Owner. The rest of this plan does not depend on it.** It follows the Owner's direction of 2026-12-25 to separate development from operation. It adds a first part of U04 and says for **each** requirement in force how that part stands to it. A requirement that is not in this table applies in full.
+**A separate question to the Owner (P18-2). The rest of this plan does not depend on it, and the merge of this plan does not answer it.** MC-1 is a **limited exception,** for U04-NB only, to the merged map and to the requirements for U04 in the accepted register. It is not a reading of them. If the Owner accepts it, the decision is recorded with these words in the Decision Log and in a new revision of the register, before building starts.
+
+It follows the Owner's direction of 2026-12-25 to separate development from operation. It adds a first part of U04 and says for **each** requirement in force how that part stands to it. A requirement that is not in this table applies in full.
 
 | Requirement in force | **Build** U04-NB: code and tests, invented rows, throw-away database | **Use** U04-NB: the first real row |
 |---|---|---|
 | **U01** | The U01 contract is accepted. That needs the Owner's answers to DATA-01 and DATA-04, a named human reviewer and the fixed form of the review record | The needed claims of this record are `ACCEPT`, one by one |
-| **U02** | The contract of U02-NB is accepted. **Limited:** U02-MN is not needed, because this part writes no material and no note | The identity of this brand and of this perfume is `ACCEPT`, each by two named people. The other pilot records are not needed |
+| **U02** | The contract of U02-NB is accepted (Owner, 2026-12-25) and on `main`. **Limited:** U02-MN is not needed, because this part writes no material and no note | The identity of this brand and of this perfume is `ACCEPT`, each by two named people and with its evidence sheet. The other pilot records are not needed |
 | **U03** | **Stage D is accepted, with the independent review it asks for,** including the answer about the window rule (AS-2b), if the amendment about two stages is merged. Otherwise U03 as a whole | **Stage O**, complete |
 | **DATA-01** | Answered (today: UNANSWERED) | The same |
 | **DATA-02, 03, 05** | Accepted as a design (they are) | Fulfilled and shown for this record |
@@ -233,7 +269,7 @@ Proposed ID **IMP-DB-02**, to be checked when it is assigned. One branch, one PR
 | Part | Content |
 |---|---|
 | New migration, next free number after U03's `009` | Internal role, area table, evidence table, rules, three functions. It changes no existing table, rule or function |
-| `database/intake/` | Command: read the decision records, build the file, show it, write it, take it back. Uses the operator login only |
+| `database/intake/` | Command: read the decision records and the evidence sheets, build the file, show it, write it, take it back. Uses the operator login only. An empty form for the evidence sheet |
 | Tests | Section 10, on a throw-away database, with invented rows |
 
 **Look first at what exists:** the check of the local database address and the migration run in `database/local.py`. **Not reused:** `database/scento_etl.py`, because it writes the time of the import as the time of retrieval, permission and review.
@@ -248,7 +284,7 @@ Proposed ID **IMP-DB-02**, to be checked when it is assigned. One branch, one PR
 |---|---|---|
 | T18-01 | Brand, then perfume: stored, approved, linked; edition, concentration, year empty; no row for a missing value; not eligible for matching | Yes |
 | T18-02 | Perfume before its brand: refused, no row | Yes |
-| T18-03 | **Each** point of section 5: refused with its fixed reason, the row counts of all tables are the same before and after, no value in the message | In part: 62 refusals from all groups. Not tried: an open conflict row in the database, a missing name, a missing proof, a permission check in the future |
+| T18-03 | **Each** point of section 5: refused with its fixed reason, the row counts of all tables are the same before and after, no value in the message | In part: 95 refusals from all groups. Not tried: an open conflict row in the database, a missing name, a missing proof, a permission check in the future |
 | T18-04 | An error in the middle of a write leaves no row | Yes, at the last step |
 | T18-05 | Two identical files at the same time: stored once, the second refused with a fixed reason | Yes |
 | T18-06 | Same name, different key: two records | Yes |
@@ -259,46 +295,46 @@ Proposed ID **IMP-DB-02**, to be checked when it is assigned. One branch, one PR
 | T18-11 | Each row of section 4a: the right entity or a refusal; nothing deleted; old values and decisions still there | Yes, as far as the database can see it. Whether a key stands for another real product is decided by people. A second source is refused |
 | T18-12 | A permission that reaches its end date hides the value without any operation | Yes |
 | T18-13 | Wrong transaction mode: refused | Yes |
-| T18-14 | Values and hashes come from the decision records; a changed record, or one not in its fixed form, is refused by the command | No |
+| T18-14 | **The command** calculates the SHA-256 of the U02 form, the evidence sheet, each claim review, the permission record and the source file itself, and takes every value and link from them. It refuses: a changed record; one not in its fixed form; a form without its sheet; a sheet with a line that does not match the records or the file that were read. It says which line is missing or different, without its value, and fills in nothing | No |
 | T18-15 | No secret and no private value in output or error text | In part: error texts of the refusals only |
 | T18-16 | The existing database tests pass unchanged with the new migration, and U03-T46 is repeated | No |
 | T18-17 | The rule of section 6 for U05: perfume or brand reopened, permission of either withdrawn or ended, brand decided again: not eligible each time. Renewed or decided again: eligible as described | In part. Not tried: permission of the perfume withdrawn, permission of the brand ended by its date |
 | T18-18 | A source or file that is not invented is refused without the decision of section 6a | Yes |
 | T18-19 | No right on, and no change in, `perfume_notes` and `note_aliases` | Yes |
-| T18-20 | **The tests notice a missing rule:** each rule of section 5 is switched off once, and at least one test fails | In part: ten rules, in two groups |
+| T18-20 | **The tests notice a missing rule:** each rule of section 5 is switched off once, and at least one test fails | In part: the nine rules of the evidence sheet, one by one; ten others in two groups, with revision 2 |
+| T18-21 | **Decision and evidence belong together.** A decision about one dataset revision, source file or version of a claim review cannot be stored with another one, also when record, claims and permission agree with each other. Each line of the evidence sheet is wrong once, and refused | Yes |
 
 Also: an independent functional review, and the two security reviews of section 7.
 
 ## 11. The trial behind this plan
 
-**Author's trial on 2026-12-25. It is no acceptance evidence and no independent review.** A new sketch with the rules of revision 2 and 108 cases with invented rows, in a new PostgreSQL 16.15 without network, removed afterwards. **108 of 108 gave the expected result,** once with migrations 001 to 008 and once with U03's `009` in addition (SHA-256 `9b1ba032f41d453218683af6e3c142725ac0602a1b3f88cb1f5197afc3cc586d`, not merged). Two of the 108 confirm a gap of today's reading rule and not a success (section 6).
+**Author's trial on 2026-12-25. It is no acceptance evidence and no independent review.** The sketch of revision 2 with the evidence sheet added, and 141 cases with invented rows (the 108 of revision 2 and 33 new ones), in a new PostgreSQL 16.15 without network, removed afterwards. **141 of 141 gave the expected result,** once with migrations 001 to 008 and once with U03's `009` in addition (SHA-256 `9b1ba032f41d453218683af6e3c142725ac0602a1b3f88cb1f5197afc3cc586d`, not merged). Two of the 141 confirm a gap of today's reading rule and not a success (section 6).
 
-**Do the cases notice a missing rule?** Ten rules were switched off in two groups of five. 23 and 16 cases then failed. That shows it for the groups, not for each rule.
+**The case of finding E-R2-01,** a decision about revision 1 with record, claims and permission of revision 2: refused. With the rule for the record switched off it **was stored,** so the gap was real.
 
-The sketch simplifies: it always asks for a concentration, it does not read decision records (T18-14), and it knows one source. No existing database was opened.
+**Do the cases notice a missing rule?** Each of the nine rules of the evidence sheet was switched off alone. Each time the cases for that rule failed. In revision 2, ten other rules were switched off in two groups of five, and 23 and 16 cases failed. That shows it for the groups, not for each of the ten.
 
-The sketch is not part of this PR and is not to be copied without review. Its files are kept on the author's computer: `r2/010_sketch.sql` `27ab364dbebff6314751eb9dc616e9ec102426d4899ce8dcf7d6f2d78367f83f`, `r2/011_disposable_login.sql` `8eccdc2da373f4e3dcfcb43123ba0f4fd395e38364acf43ffd0c5cd1f1711f2a`, `r2/run.py` `031a4f79da9036ac06329f9b5ad86133ef63f0ab2e877a44968abb9a505626b9`. The trial of revision 1 (51 cases) is named in that revision.
+The sketch simplifies: it always asks for a concentration, it does not read decision records or sheets (T18-14), and it knows one source. **It checks that the lines agree with each other. It cannot see whether two people really signed.** No existing database was opened.
+
+The sketch is not part of this PR and is not to be copied without review. Its files are kept on the author's computer: `r3/010_sketch.sql` `0986def67dbe0f9d49aa70cad95accb816b1541517af12801ab2e234cbb02c68`, `r3/011_disposable_login.sql` `8eccdc2da373f4e3dcfcb43123ba0f4fd395e38364acf43ffd0c5cd1f1711f2a`, `r3/run.py` `20acdf64ea155f1ede3b37c69170bbdde193076130db4f6fe83a45f098ac0441`, `r3/probe_gap.py` `e01817fcc69ce16218c01dc2bcda166539c4e0afed4c25044d5ce00fdd9daf15`. The trials of revisions 1 and 2 (51 and 108 cases) are named in those revisions.
 
 ## 12. Questions
 
-**For the planning reviewer.** Only the changes since revision 1. Q18-3 was accepted and is not asked again.
+**For the planning reviewer.** Only the correction of E-R2-01. Q18-2a, Q18-2b and Q18-5 are satisfied, Q18-3 and Q18-4 (MC-1) accepted as planning; they are not asked again.
 
 | No. | Finding | Question |
 |---|---|---|
-| Q18-1 | E-01 | Do sections 3 and 5 bind every needed claim, the identity and each permission to exactly the record, revision and value that is written, and is every gap a refusal? |
-| Q18-2a | E-02 | Is it clear in section 4a which entity a record belongs to, in each case, and what of the history stays? |
-| Q18-2b | E-02 | Does the rule for U05 in section 6 carry a decision about a brand over to its perfumes, without relying on `draft`? |
-| Q18-4 | E-03 | Does the table of section 8 name every requirement in force, with DATA-04 kept and M5 as a limit of scope? |
-| Q18-5 | E-04 | Do sections 6 and 6a leave retention open, and stop real intake until it is decided? |
+| Q18-1 | E-R2-01 | Do section 3a, the group "Evidence sheet" of section 5 and the tests T18-14 and T18-21 tie the U02 decision to exactly the record, the dataset revision, the source file and the versions of the claim reviews, with every gap a refusal and no link filled in by anybody else? |
 
 **For the security reviewer:** is section 7 narrow enough, above all the membership in `dpt_curator` as a mark, the deviation from `dpt_writer`, and the two new tables?
 
-**For the Owner, after the review:** P18-1, accept this contract? P18-2, accept MC-1, yes or no? **Later, before the first real row:** permission to store and to show for each field, and the decision of section 6a.
+**For the Owner, after the review:** P18-1, accept this contract? P18-2, accept MC-1 as the limited exception of section 8, yes or no? **Later, before the first real row:** permission to store and to show for each field, and the decision of section 6a.
 
 ## 13. What it waits for
 
-- **The review of revision 2** can start now. Section 3 uses the form `U02-NB-1` of policy r4 (DPT-PLAN-015, Draft PR #50). The reviewer accepted that policy as planning on 2026-12-25; the Owner has not decided yet. If the form changes, section 3 is corrected.
-- **The merge of this plan** follows the acceptance of that policy. The author proposes this order, because otherwise the plan would refer to a text that is not in force.
+- **The confirmation of the one correction** in this revision (Q18-1).
+- **The merge of [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50).** The Owner accepted U02-NB, policy r4, on 2026-12-25. It is in force when #50 is on `main`. This plan is merged after it, because otherwise it would refer to a text that is not in force.
+- **The Owner's answers** to P18-1 and P18-2.
 - **Building** waits for section 8.
 
 ## 14. Revisions
@@ -306,7 +342,20 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 | Revision | Commit, SHA-256 | Result |
 |---|---|---|
 | r1 | `c5182056450c344b0d37d9331490a6c92238ed82`, `d4c479748b52eb159ec11a67d29ff22047657b371cb351fa5b0dc90e1aae4da5` | Planning review by ChatGPT, 2026-12-25: `CHANGES REQUIRED`, E-01 to E-04. Q18-3 `ACCEPT` |
-| r2 | This text | **Not reviewed** |
+| r2 | `d22a561b2d3618e627066181b715105b54b10db5`, `5e63660fecfb7bb8acf85f3a9155b52d638b3bb141b58f519d0b07e0a369a4b8` | Second look by ChatGPT, 2026-12-25: `CHANGES REQUIRED`, only for **E-R2-01**, HIGH, the rest of E-01. E-02, E-03 and E-04 closed; MC-1 `ACCEPT AS PLANNING` |
+| r3 | This text | **Not reviewed** |
+
+**Revision 3 changes only this:**
+
+| Point | Changed in r3 |
+|---|---|
+| **E-R2-01** | New section 3a, the evidence sheet. Because of it: section 2 (the command); 3, format `v3` and the part `sheet`, which now also carries the brand's decision; 4, steps 5 and 8; 4a, two rows; 5, the new group and three words elsewhere; 9, the command; T18-03, T18-14, T18-20, T18-21; 11 |
+| Remark of the reviewer on MC-1 | Section 8: it is named as a limited exception with a decision of its own. **Its table keeps every condition;** the evidence sheet is added to the first real row |
+| State | Sections 8 and 13: U02-NB accepted by the Owner |
+
+**Not changed:** the rule for U05 (6), retention (6a), who may write (7), the conditions of section 8, the limits of the trial.
+
+**Changed in revision 2:**
 
 | Finding | Severity | Changed in r2 |
 |---|---|---|
