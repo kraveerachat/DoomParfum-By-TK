@@ -133,8 +133,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_U01_r14_Delta_Confirmation]] | S42 | `d91f9d4034bbf8d5260734860d7df4d9c54b067de794c1d4da959bca1183b652` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S42_Report]] | S42 | `71b7df02d031f47b0f8c628fac2708a736668d68d7cbc92f26bf0905f0b5b0d3` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S42_Summary]] | S42 | `199f86c3a0a2846e7d4ea69ca3d37c3bba214a6dd49dfe6df183e5791102c86e` | PUBLIC_SAFE |
-| [[2026-12-26_DPT-PLAN-015_S43_Report]], shared with DPT-PLAN-020 | S43 | `e013391214dcea0e1ca710540f6e2cde702d2ecc1720418d85563c0e6103f19b` | PUBLIC_SAFE |
-| [[2026-12-26_DPT-PLAN-015_S43_Summary]], shared with DPT-PLAN-020 | S43 | `d2d883397359d1802e67aad61f1f21447cf77050ef696f5acf21c2de03671fd3` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S43_Report]], shared with DPT-PLAN-020 | S43 | `804712f6b7b43269c45bdc667fcb177e0826df8d3eceb3089eb1b4ac1a8ca99f` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S43_Summary]], shared with DPT-PLAN-020 | S43 | `e6846b3e37bb23dd8e3c81da870dc64aeef227778e5a96ce495222dc373ecb31` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -753,7 +753,7 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT
 - **Work:** [[2026-12-26_Core_Catalogue_Readiness_Handoff]] with the conditions and first steps of U01 to U07-B, one page for the Owner about U01, and the handoff to Workstream A; the plan DPT-PLAN-020 in its own task; status page, task proposals, review set, backlog, project status, three logs and the note of DPT-PLAN-019 follow the merge.
 - **Corrected openly:** the status page advised against a plan for U06 before U05.
 - **Not touched:** #43 (frozen for its reviewer), #44 (no conflict with `main`), #56 and everything of Workstream A.
-- **Checks:** Tests of the documentation validator 27 of 27; documentation validator 51 messages (`--task IMP-P1-02`), not a clean result: 50 are old links that stand in `main` in the same files and are reported because these files changed, 1 is about a tool file that this branch does not change; 0 caused by this branch. `git diff --check` clean; scan for private data and secrets 0 hits in 837 added lines; no conflict with `main`.
+- **Checks:** Tests of the documentation validator 27 of 27; documentation validator 51 messages (`--task IMP-P1-02`), not a clean result: 50 are old links that stand in `main` in the same files and are reported because these files changed, 1 is about a tool file that this branch does not change; 0 caused by this branch. `git diff --check` clean; scan for private data and secrets 0 hits; no conflict with `main`.
 - **Not run:** tests of U03, database and website suites (no code changed), any review.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S43 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication, names the security reviewer for U01 (U1) and brings the answer of Technical Reviewer 1.
