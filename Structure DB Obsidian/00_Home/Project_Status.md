@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Read contract: four findings closed, two small ones answered
+
+Supersedes the state of DPT-PLAN-019 and "LOCAL_ONLY" in the entry below.
+
+- **DPT-PLAN-019,** Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61): ChatGPT closed F19-01 to F19-04 on r3 and asked for two small corrections. **r4 answers them, not confirmed yet.**
+- **Three Owner decisions are prepared on one page** (P19-1, P19-2, P19-3), to be answered after the confirmation.
+- **#62** still waits for the answer of the short U01 check. The five U01 findings are not closed.
+- **No core unit is free to build.** 43 DEFER, 3 UNKNOWN, 0 ACCEPT. All gates unchanged. The commits of this session are LOCAL_ONLY.
+- **Details:** [[2026-12-25_DPT-PLAN-015_S39_Report]].
+
 ## 2026-12-25 — Read contract reviewed: four corrections made, not confirmed yet
 
 Supersedes "Not reviewed" and "LOCAL_ONLY" in the entry below.

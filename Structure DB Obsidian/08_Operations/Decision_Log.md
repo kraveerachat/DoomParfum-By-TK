@@ -949,3 +949,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-019 r2 **CHANGES REQUIRED,** F19-01 to F19-04; **MC-2 ACCEPT AS PLANNING.** No answer to P19-1 or P19-2. The record is on the branch of #61.
 - **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S38_Report]]: all four findings accepted; every change ends open page handles; the source address belongs to the conditions for a brand; the requirement about letters is not made smaller; no plan for U06 yet.
 - **Not decided:** P19-1, P19-2, **P19-3 (new),** the publication of r3 and of these records, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — DPT-PLAN-019 r3: publication, second planning review, answers
+
+- **Publication authorization (Human Owner):** "Publish both", for [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) `7afcfa0` and [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) `d08d7b2` with their descriptions. Done and read back at 14:39 UTC. It has ended and covers no later commit.
+- **Independent reviewer decision (ChatGPT, planning only, handed over by the Owner):** F19-01 to F19-04 CLOSED; MC-2 stays ACCEPT AS PLANNING; **CHANGES REQUIRED,** limited to F19-R3-01 and F19-R3-02. No answer to P19-1, P19-2 or P19-3.
+- **Routine agent decisions,** with reasons in [[2026-12-25_DPT-PLAN-015_S39_Report]]: both findings accepted; the exception about letters is named by its cause; a small trial for E4 instead of a repetition; no plan for U06.
+- **Not decided:** P19-1, P19-2, P19-3, the publication of r4 and of these records, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

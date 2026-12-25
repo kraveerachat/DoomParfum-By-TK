@@ -18,7 +18,7 @@ Concrete proposals for the four units between the first accepted claim and the f
 | Unit | Delivers | Code may start when | Next step, and when |
 |---|---|---|---|
 | **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. For name and brand, MC-1 separates building from use | **The plan for name and brand is in force: DPT-PLAN-018 r3,** merged on 2026-12-25 ([#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60)), with MC-1. It replaces section 2 for these fields and gives U05 a rule for what may be shown |
-| **U05** | Read-only access to accepted facts | U03 and **all of U04, notes included,** are accepted, and its plan is merged. A change for name and brand alone is proposed (MC-2) | **The plan for name and brand is written: DPT-PLAN-019 r3,** 2026-12-25; r2 was reviewed (CHANGES REQUIRED), r3 not yet: `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` (branch of Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61)) |
+| **U05** | Read-only access to accepted facts | U03 and **all of U04, notes included,** are accepted, and its plan is merged. A change for name and brand alone is proposed (MC-2) | **The plan for name and brand is written: DPT-PLAN-019 r4,** 2026-12-25; the findings on r2 are closed, two small ones on r3 are answered and not confirmed yet: `DPT-PLAN-019_Read_Contract_Name_and_Brand.md` (branch of Draft [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61)) |
 | **U06** | Service that answers READ-1 | U05 is accepted | The shared test cases are on `main` since 2026-12-24 (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)). The service waits |
 | **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is built as IMP-WEB-05 (Draft #56, not accepted yet). The parts with real data wait |
 
@@ -227,7 +227,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 |---|---|---|---|
 | **U04-1** contract for storing | **Name and brand: done,** DPT-PLAN-018 r3, merged on 2026-12-25. Notes: waits for U02-MN | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
-| **U05** read-only repository | **Name and brand: written,** DPT-PLAN-019 r3, second review pending. The rest: section 3 | No | U03, U04. For name and brand alone also MC-2 |
+| **U05** read-only repository | **Name and brand: written,** DPT-PLAN-019 r4, confirmation of two points pending. The rest: section 3 | No | U03, U04. For name and brand alone also MC-2 |
 | **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24 | The service not | U05 for the service |
 | **U07-A** live pages, tested with invented answers | Done: `DPT-PLAN-016`, merged with #55 on 2026-12-24 | Built as IMP-WEB-05, in its own workstream; acceptance pending | Nothing |
 | **U07-B** sign-in, session, 404, connection to U06 | Only the list of open points | No | U03, U06, L1 in force, H-1, H-2, UP-G1, permission to show |

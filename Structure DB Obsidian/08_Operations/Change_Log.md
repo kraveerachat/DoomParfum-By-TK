@@ -1442,3 +1442,7 @@ New on another branch: DPT-PLAN-019, the read contract for name and brand. Here:
 ## 2026-12-25 — DPT-PLAN-015 S38: read contract r3, state of #62 and U01
 
 On the branch of #61: DPT-PLAN-019 r3 with the answers to four findings, the record of the review and a short second request. Here: the pages follow r3, the publication of #61 and #62 is recorded, and the state of the U01 check is written down. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S38_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S39: read contract r4, three Owner decisions on one page
+
+On the branch of #61: DPT-PLAN-019 r4, the record of the second review, a short confirmation request and one page with P19-1 to P19-3. Here: the pages follow r4, and one wrong statement of S38 about two letters is corrected. No contract text in force, code, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S39_Report]]

@@ -1062,3 +1062,12 @@ IMP-DB-02 (building U04 for name and brand) is a proposed ID. It starts only aft
 | **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | `plan/dpt-plan-019-read-contract` | Draft at `19ab7e9` (r2, CHANGES REQUIRED). r3 `d707274` LOCAL_ONLY | Publication; short review of r3; P19-1, P19-2, P19-3; receipt; Owner merge |
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | `docs/dpt-plan-015-post-merge-records` | Draft at `a8ca040`. S38 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
 | IMP-APP-01 ([#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43)), W-R7 r15 ([#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44)), IMP-WEB-05 ([#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56)) | as named | their own | Unchanged Drafts | As in the table above |
+
+## 2026-12-25 — PR Workstream Index update: DPT-PLAN-019 r4
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-019,** read contract for name and brand (U05) | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61) | Draft at `7afcfa0` (r3, two points left). r4 `6f4b4d7` LOCAL_ONLY | Publication; confirmation of r4; P19-1, P19-2, P19-3; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `d08d7b2`. S39 LOCAL_ONLY | Publication; the answer of the U01 check; Owner merge |
+
+All other rows of the table above are unchanged.
