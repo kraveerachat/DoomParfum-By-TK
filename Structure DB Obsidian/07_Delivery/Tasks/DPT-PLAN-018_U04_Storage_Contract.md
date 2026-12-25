@@ -101,7 +101,7 @@ The review by ChatGPT is recorded on the same branch: `2026-12-25_U03_U04_Second
 
 ### Session S4: final planning review, Owner decisions prepared
 
-State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`.
+State: CLOSED. The planning task is complete; the merge of #60 is the Owner's. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `5c7e5b472a6d82c3bc0e9dfe3cc33621088d2cdf`.
 
 - **Publication event:** [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) moved from `7309f9a` to `5c7e5b4` by one Owner authorization ("Publish all three"), now ended. Pushed from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S3.
 - **Independent reviewer decision:** ChatGPT on r3 (`e9c1f721bc3b83c8aebe5cd16364c476a601d91c`): **ACCEPT AS PLANNING.** E-R2-01 CLOSED, Q18-1 SATISFIED, no new finding. Nothing run, no security approval. [[2026-12-25_Storage_Plan_r3_Final_Planning_Review]].
@@ -149,3 +149,23 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Clas
 | Channel and time | Agent chat, before 2026-12-25T05:51:55Z; exact time not recorded. A chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed | The same |
 
 **Not accepted by them:** the start of building (an exact task of the Owner, U03 stage D, the U01 contract with DATA-01 and DATA-04, and the security review of section 7 come first); the write role; any claim, identity, right to store or to show; a real row; any change for U04-MN, U05, U08 or U10; the merge of #60. [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) was still open at 05:51:55Z.
+
+**Second part, after the merge of #50 (2026-12-25T07:00:02Z, `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f`)**
+
+This replaces the two readings of #50 as open in this session, and row 1 of the table of prerequisites: **#50 is on `main`, policy r4 is in force.** Rows 2 and 3 now wait for publication and the Owner's merges only. Rows 4 to 7 are unchanged and open, so **IMP-DB-02 is still not eligible.**
+
+- **Work:** `main` taken in at `0a5bcd5519ce7050a3589c954bac0f79f8ca0fbd`, no conflict.
+- **Register:** P18-1 and P18-2 are in [[Post_PR30_Owner_Decision_Register]], section 21.4, revision 11, on the branch of #59. **On this branch the register still has revision 10.** Therefore #59 is merged first; MC-1 is in force when both are on `main`.
+- **Checks:** validator tests 27 of 27; documentation validator 2/1 messages, both known, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits; plan r3 unchanged, SHA-256 `f62e201f30f139721a2a7fa20b78c54287d26ca3890ef65b1e492ec98d908495`. No conflict with `main` plus #59.
+- **Not run:** T18-01 to T18-21, the database tests, any security review.
+- **Receipt:** the one receipt of this task is written in the last commit of this branch, [[2026-12-25_141103_DPT-PLAN-018_Storage_Contract_Planning]].
+- **Next action:** publication and Ready for Review, if the Owner allows it; the Owner's merge after #59.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` ([#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
+
+The dated log row is on the branch of the record task only.
