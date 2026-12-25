@@ -2,7 +2,7 @@
 id: IMP-OPS-01
 project: DoomParfum By TK
 type: implementation_task
-status: agent-verified-human-review-pending
+status: merged
 owner: human-owner
 updated: 2026-12-23
 planning_pr: 52
@@ -15,9 +15,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** implemented and tested by the author. A non-author source review gives ACCEPT WITH FINDINGS, and the Owner accepts the evidence as sufficient (**OPS1 = A**). Receipt: [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. **Open:** publication and the Owner's merge.
+- **State:** implemented and tested by the author. A non-author source review gives ACCEPT WITH FINDINGS, and the Owner accepts the evidence as sufficient (**OPS1 = A**). Receipt: [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]]. **MERGED** by the Human Owner with PR [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53) on 2026-12-22T20:25:25Z, merge commit `12f829a4e07907031d65060aceaef2b9aa1fa5a4`.
 - **Approved plan:** [[DPT-OPS-005_Validator_Binary_Files]], PR [#52](https://github.com/kraveerachat/DoomParfum-By-TK/pull/52), MERGED by the Human Owner on 2026-12-22T19:49:44Z, merge commit `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. The files on `main` equal the reviewed head `37065b0b4d9246a3ca33a524e9408b955e6a5afd`.
-- **Branch:** `fix/imp-ops-01-validator-attachments`, starting SHA `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. Draft [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53), published at `71d73db973719ccc11dae1e851faaa621e5cef0c`. Later commits are LOCAL_ONLY.
+- **Branch:** `fix/imp-ops-01-validator-attachments`, starting SHA `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`. Draft [#53](https://github.com/kraveerachat/DoomParfum-By-TK/pull/53), published at `71d73db973719ccc11dae1e851faaa621e5cef0c`. Final head `90a394b594bd90b5eaad45686657fcd77b491bc9`, published before the merge (S4).
 - **Reviewed code:** `90556445657c183ac008e8d338f719fcb674c310`. Later commits add records only.
 - Type: IMPLEMENTATION, class B. Agent: Claude Code. ID checked again at the start: not used before.
 - Production mutation: NO.
@@ -175,6 +175,7 @@ Not part of it: U01 to U13, #8, #43, #44, and every review that is still pending
 | S1 | Implementation, tests, check of #48, review handoff | CLOSED | Author checks met; published as Draft #53 | This note |
 | S2 | Source review recorded and compared with the plan; continuation prepared | CLOSED | ACCEPTANCE PENDING on OPS1; LOCAL_ONLY | This note and [[2026-12-23_IMP-OPS-01_Non_Author_Source_Review]], SHA-256 `bf05c8a1a2a843bed063e9f514023c7110cf4b1e796bb652e3b20caf5dfc2017`, PUBLIC_SAFE |
 | S3 | OPS1 recorded, receipt, closeout, publication packet | CLOSED | `agent_verified_human_review_pending`; LOCAL_ONLY | This note and [[2026-12-23_031830_IMP-OPS-01_Validator_Attachments]], SHA-256 `451143359770a2342289c135be1ab16dc1162ff6e34eba97d511c575f55fef5b`, PUBLIC_SAFE |
+| S4 | Publication, merge and closeout, recorded on the branch of #50 | CLOSED | MERGED | This note |
 
 This note is the full record of S1; there is no separate report. **Authority:** the Owner's instruction of 2026-12-23, phase 3. **Tools:** Git, Python `unittest`, GitHub CLI (reading only); nothing installed. **Checks on the records:** the new tool on this branch gives 52 diagnostics (`IMP-P1-01`), all on text that `main` already has, and 51 (`IMP-P1-02`): 50 inherited and the one expected message. None else is new; not a clean result. 0 secret candidates; `git diff --check` clean; privacy scan 0 hits.
 
@@ -197,8 +198,15 @@ No receipt yet: it follows after the independent review.
 - **Checks on the records:** regular validator 52 messages in the default mode and 51 in the second mode, none new; `git diff --check` without a finding; no secret found; earlier receipts and migrations unchanged. This is not a clean result. The rehearsal for #48, #50 and #51 was repeated with this content and gave the results in the table above.
 - **Not run:** independent execution of the tests, database tests, security review. **Tools:** Git, Python, GitHub CLI (reading only); nothing installed.
 
+**S4, after the merge.** Agent: Claude Code (author), 2026-12-23. Written in session S11 of [[DPT-PLAN-015_Real_Data_Readiness]], because the branch of #53 is closed.
+
+- **Publication event:** #53 moved from `71d73db973719ccc11dae1e851faaa621e5cef0c` to `90a394b594bd90b5eaad45686657fcd77b491bc9` by one Owner authorization, now ended, and became Ready for Review at 2026-12-22T20:23:38Z. This supersedes "LOCAL_ONLY" for S2 and S3.
+- **Merge event, read on GitHub:** MERGED by the Human Owner on 2026-12-22T20:25:25Z. Merge commit `12f829a4e07907031d65060aceaef2b9aa1fa5a4`, parents `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e` and `90a394b594bd90b5eaad45686657fcd77b491bc9`. The files on `main` equal those of the authorized head. 0 reviews and 0 comments on GitHub; the source review had come through the Owner.
+- **Receipt:** unchanged, SHA-256 `451143359770a2342289c135be1ab16dc1162ff6e34eba97d511c575f55fef5b`.
+- **Still open:** OBS-01 (nobody except the author ran the full tests) and the follow-ups F1 to F3. The merge does not close them.
+- **Not done, on purpose:** no code change, no repeated test, no new review.
+- **Follow-up:** `main` is merged into the local branches of #48, #50 and #51, as prepared above. On #48 the tool now checks all 44 screenshots.
+
 ## Next action
 
-1. The Owner authorizes the publication of the exact closeout SHA to #53.
-2. The Owner reviews and merges #53.
-3. The prepared continuation starts for #48, #50 and #51.
+None for this task. F1 to F3 need their own small task, if the Owner wants them.
