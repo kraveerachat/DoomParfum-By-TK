@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-018-storage-contract`, from `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` |
-| PR | NOT CREATED; LOCAL_ONLY |
-| State | **DRAFT, r1 complete, not reviewed** |
+| PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `dfba258`; r2 LOCAL_ONLY |
+| State | **DRAFT, r2 complete, not reviewed.** r1: CHANGES REQUIRED |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-018`.
@@ -53,3 +53,25 @@ State: CLOSED. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `8857
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
 
 The overview logs are updated on the branch of the record task only.
+
+### Session S2: plan r2
+
+State: CLOSED. 2026-12-25. Class B, part of a sprint (§4.8). Starting SHA `dfba25843577880872158b1ff0a0dc4818e06d2a`.
+
+- **Publication event:** first publication of this branch at `dfba258` as Draft [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) by one Owner authorization, now ended. Published 2026-12-25T02:44Z, read back 02:45:44Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S1.
+- **Independent reviewer decision:** ChatGPT on r1: **CHANGES REQUIRED,** E-01 HIGH, E-02 MEDIUM, E-03 HIGH, E-04 MEDIUM; Q18-3 ACCEPT; MC-1 accepted in direction only. Planning only, nothing run; section 7 is outside the verdict.
+- **Work:** [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]] r2 at `d22a561b2d3618e627066181b715105b54b10db5`, SHA-256 `5e63660fecfb7bb8acf85f3a9155b52d638b3bb141b58f519d0b07e0a369a4b8`. What changed for each finding: its section 14.
+- **Decisions:** none by the Owner. Routine agent decisions: the write lock comes before the first check; a security review of section 7 before building starts, not only before acceptance; a technical stop for sources that are not invented.
+- **Checks:** new trial with invented rows, 108 of 108 expected results, once with migrations 001 to 008 and once with `009` of #43; with ten rules switched off in two groups, 23 and 16 cases failed. PostgreSQL 16.15 without network, removed afterwards. **Author's trial, no acceptance evidence.** Validator tests 27 of 27; documentation validator 2 messages, both old, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** T18-01 to T18-20 as acceptance tests; the existing database test suite (no code changed); review of r2; security review.
+- **Limits:** the sketch is not reviewed and lies only on the author's computer; hashes in section 11 of the plan.
+- **Next action:** publication, if the Owner allows it; then part E of `2026-12-25_Core_Sprint_Successor_Review_Request.md` (branch of #50). Merge only after the Owner accepts U02-NB.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `f041be3e8b05de83b2363e3c09933b8050e6fec6`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Report.md` | `960519fc3c2a2b65cd5a882ddc951979e9c5574d05063377af8394a5affa71e6` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S33_Summary.md` | `0a02034f2241994790b476e3a0494388a7b27574d23f910cc379c5b798608fd3` |
+
+The review by ChatGPT is recorded on the same branch: `2026-12-25_Consolidated_Planning_Review.md`, commit `22378e34ae00dd19f54c8679104e78a8177349f9`. The overview logs are updated on the branch of the record task only.
