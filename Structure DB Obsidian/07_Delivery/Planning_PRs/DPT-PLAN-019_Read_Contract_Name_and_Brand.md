@@ -5,14 +5,14 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-25
-revision: r3
+revision: r4
 tags: [doomparfum, planning, database, read, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Read contract for the name and the brand of a perfume (U05, first part)
 
-**Planning only, revision 3.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-019_U05_Read_Contract]]. Nothing here is in force before the Owner merges it. The merge allows no real perfume to be stored or shown.
+**Planning only, revision 4.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-019_U05_Read_Contract]]. Nothing here is in force before the Owner merges it. The merge allows no real perfume to be stored or shown.
 
 ## 1. Goal
 
@@ -60,6 +60,10 @@ A brand rests on two facts: the brand's own name, and the link from the perfume.
 | E2 | Publisher, licence name, licence address, credit **and source address** are the same, letter for letter | Then the second notice would repeat the first |
 | E3 | Neither permission holds a further condition | READ-1 has no place to show one |
 | E4 | Everything is present and within the limits of A2 | READ-1: "otherwise field unavailable" |
+
+**"Present"** in A2 and E4 means: with at least one character that is not a space. The database already uses this rule for other required texts (`dpt.nonempty`), but not for the licence and the credit.
+
+**Where E4 decides alone:** only for the brand's own name, if it is too long or holds a control character. The perfume name and the link always rest on one source record. So if the same entry is missing at both facts of the brand, A2 fails too, and the whole perfume is hidden.
 
 **Equal entries show that both notices are the same text. They are no permission to leave out a different one,** and this plan never does. The stored permission does not say whether naming the address is a duty; so another address counts as another notice.
 
@@ -325,7 +329,7 @@ Proposed ID **IMP-DB-03,** to be checked when it is assigned. One branch, one PR
 | T19-03 | For all these cases the visible set is the same as by the rule function of U04-NB, a second and independently written text of the rule | Yes |
 | T19-04 | A1 and A2: each point fails once, and the perfume is hidden although the rule of U04 passes | Yes, 10 cases; not every limit |
 | T19-05 | Permission renewed for perfume or brand: visible again without a new decision | Yes |
-| T19-06 | Each of E1 to E3 fails once: brand `unavailable`, no ID, no name, no origin, not found by search; the perfume is shown. The two dates of a brand are the earlier ones, each for itself | Yes, 6 cases. Another publisher only together with another source |
+| T19-06 | Each of **E1 to E4** fails once: brand `unavailable`, no ID, no name, no origin, not found by search; the perfume is shown. **E4 in three ways,** with publisher, licence name, licence address, credit and source address each missing, only spaces, too long, with a control character or not `https://`, as far as the database can store it: (a) only at the brand's own fact; (b) at both facts alike, so that E1 to E3 hold: the whole perfume is hidden (A2); (c) the brand's own name too long or with a control character. The two dates of a brand are the earlier ones, each for itself | Yes. E1 to E3 and the dates: 6 cases; another publisher only together with another source. E4: 14, 14 and 2 cases. **Open: the sketch lets a licence name and a credit of only spaces through;** the rule above closes that, tried |
 | T19-07 | Missing and hidden perfume: the same bytes from the same statement | Yes |
 | T19-08 | The mark and the final check: all rows of section 4, above all **changes that were undone,** and an end date that passes inside one transaction; the earliest end date, also of a brand that is `unavailable` | Yes, in the database. The counting of the remaining time belongs to U06 |
 | T19-09 | A permission withdrawn between reading and final check, on one connection: the final check fails | Yes |
@@ -337,7 +341,7 @@ Proposed ID **IMP-DB-03,** to be checked when it is assigned. One branch, one PR
 | T19-15 | U03-T11 and U03-T46 repeated, new lists reviewed; the existing database tests pass unchanged | No |
 | T19-16 | 2,000 invented perfumes: each statement below 1 second and the final check below 0.05 seconds on the test machine, with fresh **and** with missing statistics | Yes |
 | T19-17 | **The tests notice a missing rule:** each condition of the views and rules is left out once, and at least one test fails. The same for the times and the event numbers in the version | Yes, 25 conditions one by one, and both parts of the version |
-| T19-18 | Letters: for **every** text the same result as the website's comparison (P17-1) | **NOT SATISFIED.** Section 11a |
+| T19-18 | Letters: for **every** text the same result as the website's comparison (P17-1). **Only if the Owner answers P19-3 with yes:** the wording at the end of section 11a | **NOT SATISFIED.** Section 11a |
 | T19-19 | No value of a perfume, no version, no mark and no search text in a log or an error text | No |
 
 Also: an independent functional review, and the two security reviews of section 9.
@@ -355,30 +359,85 @@ Also: an independent functional review, and the two security reviews of section 
 
 ## 11a. Letters: what is equal and what is not
 
-**Decided by the Owner (P17-1): the comparison of the website as it is today. This plan does not narrow that.**
+**Decided by the Owner (P17-1): the comparison of the website as it is today. This plan does not narrow that.** Only the Owner can, with P19-3 (section 14).
 
-**What was compared:** the website's own function (`fold` in `web/src/catalogue/search.ts`) with the Node of its image, 24.22.3, which knows Unicode 17.0; and the expression of section 3 in PostgreSQL 16.15, which knows fewer letters. **The set "known to both"** is made of all 286,718 characters of Unicode 15.0. Anybody can build it again from the table of Python 3.12.
+**What was compared:** how each side prepares a text before it searches. On the website that is `fold` in `web/src/catalogue/search.ts`, with the Node of its image, 24.22.3, which knows Unicode 17.0. In the database it is the expression of section 3 in PostgreSQL 16.15, which knows fewer letters. If both prepare the searched text and the name in the same way, both find the same.
 
-| Texts | Number | Different results |
-|---|---:|---:|
-| Known to both: each character alone | 286,718 | 0 |
-| The same, taken apart into letter and marks | 17,045 | 0 |
-| Two marks in both orders | 101,420 | 0 |
-| Letters around a Greek sigma at the end of a word | 141,212 | **8,** all with the one letter U+0295 |
-| Random texts of 2 to 8 characters | 150,000 | 0 |
-| **Newer** characters, added after Unicode 15.0: alone | 10,615 | **65** |
-| Newer, taken apart | 20 | **20** |
-| Newer, together with a mark | 21,230 | **171** |
+### The comparison set: characters known to both
 
-**r2 said "except 65 letters". That was too favourable:** it had looked only at single characters.
+All characters of Unicode 15.0, 286,718 of them, alone and in texts, together 1,702,055 texts. **This listing defines the set.** It is test data, not a part of the service:
+
+```python
+# Python 3.12. The comparison set "known to both", characters of Unicode 15.0.
+import hashlib, random, unicodedata as U
+assert U.unidata_version == "15.0.0"
+K = [chr(c) for c in range(1, 0x110000) if not 0xD800 <= c < 0xE000 and U.category(chr(c)) != "Cn"]
+marks = [c for c in K if U.combining(c)]
+kinds = list({U.combining(c): c for c in marks}.values())  # the last mark of each class
+BIG = ("CJK", "HANGUL SYL", "TANGUT", "NUSHU", "KHITAN", "EGYPTIAN", "CUNEIFORM", "ANATOLIAN")
+common = [c for c in K if not U.name(c, "").startswith(BIG) and U.category(c) != "Co"]
+R = random.Random(19)
+SETS = {
+    "L1": K,
+    "L2": [t for c in K for t in sorted({U.normalize("NFD", c), U.normalize("NFKD", c)} - {c})],
+    "L3": ["a" + x + y for m in marks for k in kinds for x, y in ((m, k), (k, m))],
+    "L4": [t for c in K for t in ("αΣ" + c, c + "Σ", "αΣ" + c + "α", "α" + c + "Σ")],
+    "L5": ["".join(R.choice(common) for _ in range(R.randint(2, 8))) for _ in range(150000)],
+}
+for name, texts in SETS.items():
+    data = "".join(t.encode().hex() + "\n" for t in texts)
+    print(name, len(texts), hashlib.sha256(data.encode()).hexdigest())
+```
+
+| Part | Texts | Number | SHA-256 | Different |
+|---|---|---:|---|---:|
+| L1 | Each character alone | 286,718 | `a08900a68839b8c2b1b54ad07603fb335b93c7a3a8dbbd8bd17d9f24a3b869ab` | 0 |
+| L2 | Each one that can be taken apart into letter and marks, taken apart | 17,045 | `6108f42446c9f2133f6a68297a9835195de9a53698842b313dfe517b5183e9ef` | 0 |
+| L3 | Two marks in both orders | 101,420 | `1db5db7bc039aaa371b7c81834eee55c3a903ab37aba36dfe8a49a766ce6a6cd` | 0 |
+| L4 | Each character at four places around a capital Greek sigma (Σ) | 1,146,872 | `9da68398acb30b0a05b9c037b99f79b64ccad747a9b19acc05f5701e83a9ddc4` | **8** |
+| L5 | Random texts of 2 to 8 characters | 150,000 | `240950db8856c1d678ae4ce535e00b2105e2d7c8d303a28e2b870c45adfd5014` | 0 |
+
+The SHA-256 is taken over all texts of the part in their order: each text as UTF-8 in small hexadecimal digits, then a line feed. With other numbers it is not this set.
+
+**The expected exceptions are exactly these 8 texts of L4** (code points):
+
+| With U+0295 (ʕ) | With U+02E4 (ˤ) |
+|---|---|
+| `03B1 03A3 0295` | `03B1 03A3 02E4` |
+| `0295 03A3` | `02E4 03A3` |
+| `03B1 03A3 0295 03B1` | `03B1 03A3 02E4 03B1` |
+| `03B1 0295 03A3` | `03B1 02E4 03A3` |
+
+**One cause for all 8:** a small sigma has another form at the end of a word. Unicode 15.0 calls ʕ a small letter, Unicode 17.0 does not. So the two sides disagree whether the word ends there. ˤ becomes ʕ when a text is prepared. The same happens with signs between the two letters that both sides skip: 4,842 of 298,360 such texts differ, and each holds Σ and ʕ. Exception (b) of P19-3 therefore names the cause and not only the 8 texts.
+
+**Correction:** r3 said that all 8 have the one letter U+0295. That was wrong; four have U+02E4. And the set of r3 could not be built again with the same order; this one was built three times with the same numbers.
+
+### Newer characters
+
+The website knows 10,615 characters that came into Unicode after version 15.0 (September 2022). For them the two sides do **not** agree in general:
+
+| Part | Texts | Number | Different |
+|---|---|---:|---:|
+| N1 | Alone | 10,615 | **65:** U+A7CE, A7D2, A7D4, A7F1, 16EA0 to 16EB8, 1CCD6 to 1CCF9 |
+| N2 | Taken apart | 20 | **20** |
+| N3 | Together with a mark, both orders | 21,230 | **171** |
+| N4 | At four places around a capital Greek sigma | 42,460 | **452** |
+
+162 of the 10,615 characters take part in one of these 708 differences. No list of "good" newer characters is made: equality is promised for none of them.
+
+### What this shows, and what not
+
+- **Shown, by the author:** the two sides agree on the texts of L1 to L5 except these 8.
+- **Not shown:** that they agree on **every** text of known characters. No set of texts can show that.
+- **Why the author does not expect more:** Unicode promises that the first step (NFKC) never changes for characters that a version knows. The second step, small letters, looks at one character at a time, and L1 has all of them. Only the sigma looks at its neighbours, and L4 has every neighbour. **This is a reason, not a proof,** and nobody else has checked it.
 
 **What a visitor would notice:** a name with such a letter is found if it is typed in the same way. It may not be found with the other capital or small form, or with a letter that is put together differently. Nothing hidden is shown, and there is no error.
 
-**What follows:**
+### What follows
 
 1. **T19-18 stays as it is and is not satisfied.** U05-NB cannot be accepted while this is so.
-2. It can be settled in two ways: the database gets tables that are as new as the website's, which is a task of its own; or **the Owner decides (P19-3)** that equality for the letters known to both, without U+0295 beside a sigma, is enough. The agent may not assume that.
-3. If the Owner says yes, T19-18 reads: no difference in the first five rows of the table except the 8 named texts; the last three rows are measured and listed. The measurement is repeated whenever the image of the website or of the database changes.
+2. It can be settled in two ways: the database gets tables that are as new as the website's, which is a task of its own; or **the Owner answers P19-3 with yes.** The agent may not assume that.
+3. **Only after a yes, T19-18 reads:** "The set L1 to L5 is built again and has the same numbers and SHA-256. The two sides differ in exactly the 8 named texts, no more and no fewer. N1 to N4 are measured again and listed." Another result is a failure. It goes back to the Owner and is not added to the list silently. The measurement is repeated whenever the image of the website or of the database changes.
 
 ## 12. The trial behind this plan
 
@@ -397,6 +456,17 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 | `run.py`, `run_changes.py` | `37e3f187e6c2eb83bef63d915f1c581fbd716ad195c532f26457a807e1b3e472`, `aaada2eb15d052414996b1e1ffb011ec3ba821e68e9539cba66a60e629f81b7d` |
 | `text.py` | `b76651f3cbe0a9074ef19dc4b600a902d5cf03b065ac8e5b725098b162720688` |
 | `perf.py`, `scale.py` | `0e706964307cb2de3ce78b2b9dd5265809f1c6382ab350b39298be4f0e215154`, `542157053b2b110eac31e729657192856265bc657133d16f8c0e6ccffced2500` |
+
+**For r4 only what was new was tried,** with the unchanged sketch of r3. The 139 cases were not repeated.
+
+- **E4:** 42 of 42 cases as expected, in a database of their own. Three of them are about the gap of T19-06: two confirm it, one shows that the rule in section 2 closes it without changing anything else. The database itself refuses a missing or empty publisher, source address, perfume name and brand name.
+- **Letters:** the exact set and the newer characters of section 11a. `text.py` of r3 is replaced by `compare.py`.
+
+| File of r4 | SHA-256 |
+|---|---|
+| `run_e4.py` | `ed0965de1655576d9fa80e3c88b16f79a951c31b4d175def24142a13d7016d60` |
+| `letters_set.py`, the listing in section 11a | `e7b9341129b0c994ce913c9d4465dc08a3a7191410a8e6d93023cc7d3c2202b1` |
+| `compare.py` | `f3702a065319064dbc2d713917ea381f73577b75f593b7fac153459c407a9186` |
 
 ## 13. What U06 gets, and what stays open there
 
@@ -432,13 +502,27 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 
 **Answers to r2 on 2026-12-25** (ChatGPT, planning review): Q19-1 and Q19-4 satisfied, MC-2 accepted as planning. Q19-2, Q19-3 and Q19-5 not satisfied; findings F19-01 to F19-04. Section 16 says what r3 does about them. **Sections 7, 9, 10 and 15 are unchanged.**
 
+**Answers to r3 on 2026-12-25** (ChatGPT, planning review): F19-01 to F19-04 closed. Q19-2 satisfied; Q19-3 satisfied as a planning specification; Q19-1, Q19-4 and MC-2 not materially changed. Q19-5 not yet fully satisfied: F19-R3-01 and F19-R3-02. **r4 changes only sections 2 (two paragraphs after E4), 11 (T19-06, T19-18), 11a, 12, 14 and 16.**
+
 **For the Owner, after the review:**
 
 | No. | Question |
 |---|---|
 | P19-1 | Accept this contract? |
 | P19-2 | Accept MC-2 as the limited exception of section 9, yes or no? |
-| P19-3 | Is it enough that the search treats large and small letters like the website for the letters known to both (section 11a)? Without an answer the strict requirement stays, and U05-NB cannot be accepted. **The merge of this plan does not answer it** |
+| P19-3 | May the search differ from the website's in the two cases below, and only there? |
+
+**P19-3 in full.** P17-1 asks for the same result as the website for **every** text. May U05-NB be accepted with these two exceptions?
+
+| | Exception | Measured |
+|---|---|---|
+| **(a)** | Texts with a character that came into Unicode **after version 15.0** (September 2022). Equality is promised for none of them | 708 of 74,325 such texts differ |
+| **(b)** | Texts that hold, after they are prepared for the search, a capital Greek sigma (Σ) and the letter ʕ (U+0295, also typed as ˤ, U+02E4) side by side, or with only signs between them that both sides skip | Exactly 8 texts of the comparison set |
+
+- **For every other text P17-1 stays in force without change.** It is checked with the fixed set of section 11a, 1,702,055 texts. **That is a test with many texts, not a proof for every possible text.** A further difference would be a defect, not a part of this exception.
+- **Yes** changes only the wording of T19-18, as section 11a says. It does not make the test pass: the building task still has to show it. It accepts nothing else.
+- **No, or no answer:** the strict requirement stays, and U05-NB cannot be accepted until the database has newer tables.
+- **The merge of this plan does not answer it.**
 
 ## 15. What it waits for
 
@@ -451,7 +535,8 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 |---|---|---|
 | r1 | `c157aa68d9e55ad708ea83b8fdad9cf88984b24c`, `4d0fedff219f1bf608b4040f02cfabb25766b4746cd96ade7e91bf1a11ad8487` | Never published or sent. The author's own check found that the final check read the whole area, longer than needed (section 4) |
 | r2 | `bed1e3d9f1858a001ac48613c78546f202de0230`, `9597c88399cad08aa074d62d8284f0aba18e8174481f9129b8ba6cdb6402670c` | **CHANGES REQUIRED,** ChatGPT, 2026-12-25; MC-2 ACCEPT AS PLANNING |
-| **r3** | This text | **Not reviewed** |
+| r3 | `d7072748a7b83f41c73df2cbc29ffb6de474e587`, `7f4f4d89214ddcd4664a949e1dcbf9a2defb2c1c34edc37c375671859bc00376` | **CHANGES REQUIRED,** ChatGPT, 2026-12-25, only for F19-R3-01 and F19-R3-02. F19-01 to F19-04 closed |
+| **r4** | This text | **Not confirmed by the reviewer** |
 
 **What r3 does about the findings:**
 
@@ -463,3 +548,12 @@ The sketch is not part of this PR and is not to be copied without review. Its fi
 | F19-04, LOW: shared cases | Database part and U06 part separated; the limit of B-09 kept; the IDs and the order of the file | 11; T19-01 |
 
 **Found by the author while correcting, beyond the findings:** r2 said that nobody can change the values behind a version. **That was wrong for the publisher:** its row can be changed, and r2's version of the perfume stayed the same while another publisher was shown. The version of r3 notices it.
+
+**What r4 does about the findings on r3:**
+
+| Finding | Answer | Where |
+|---|---|---|
+| F19-R3-01, MEDIUM: the question P19-3 | Both exceptions stand in the question itself. A tested set and "every text" are told apart. The set is fixed by a listing, numbers and SHA-256, with the 8 expected exceptions by code point | 11a, 14; T19-18 |
+| F19-R3-02, LOW: E4 in T19-06 | T19-06 covers E4 in three ways, with every required entry and its limits | 2, 11; T19-06 |
+
+**Found by the author while correcting r3:** the 8 texts have two letters, not one (11a). "Present" was not defined, and the sketch takes a credit of only spaces as present (2, T19-06). P17-1 and T19-18 are not changed.
