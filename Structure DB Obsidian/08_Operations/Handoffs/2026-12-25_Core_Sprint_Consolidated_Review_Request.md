@@ -2,7 +2,7 @@
 id: CORE-SPRINT-REVIEW-2026-12-25
 project: DoomParfum By TK
 type: review_handoff
-status: ready-after-publication
+status: answered
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, review, handoff, public-safe]
@@ -10,6 +10,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # One review request for ChatGPT: U02, U03 and U04
+
+**ANSWERED on 2026-12-25:** [[2026-12-25_Consolidated_Planning_Review]]. The next request is [[2026-12-25_Core_Sprint_Successor_Review_Request]]. The text below stays as it was sent.
 
 For the Human Owner, who sends it. Written by the author of all texts (Claude Code); **it is not a review.** It replaces two older requests as the thing to send: message 1 of [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] (policy r3) and the message in `2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff`. The details of the second one are still used in parts C and D. Both stay as history.
 

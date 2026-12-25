@@ -17,7 +17,7 @@ Concrete proposals for the four units between the first accepted claim and the f
 
 | Unit | Delivers | Code may start when | Next step, and when |
 |---|---|---|---|
-| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. A change that separates building from use is proposed in the plan (MC-1) | **The plan for name and brand is written: DPT-PLAN-018 r1,** 2026-12-25, not reviewed. It replaces section 2 for these fields |
+| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. A change that separates building from use is proposed in the plan (MC-1) | **The plan for name and brand is written: DPT-PLAN-018 r2,** 2026-12-25, Draft [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60). Its r1 was reviewed: CHANGES REQUIRED; r2 is not reviewed. It replaces section 2 for these fields and gives U05 a rule for what may be shown |
 | **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
 | **U06** | Service that answers READ-1 | U05 is accepted | The shared test cases are on `main` since 2026-12-24 (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)). The service waits |
 | **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is built as IMP-WEB-05 (Draft #56, not accepted yet). The parts with real data wait |
