@@ -185,3 +185,19 @@ Written in DPT-PLAN-015 on `docs/dpt-plan-015-post-merge-records`, because the b
 | Reports | The shared report and summary (AS-S4) are ON MAIN now |
 
 **IMP-DB-02 is still not eligible.** Of the prerequisites in session S4, rows 1 to 3 are done with this merge. Rows 4 to 7 are open: U03 stage D, the U01 contract with DATA-01 and DATA-04, the security review of section 7, and an exact task of the Owner.
+
+### Session S5: what building still needs
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `1bdaed9919f83a98869cb886c04cad880b224c0b`, work at `91ffafea5873b353f673605dbf0a2700a0fceea2`. LOCAL_ONLY, no PR.
+
+- **Result:** IMP-DB-02 is not eligible. The full list of prerequisites is in [[2026-12-25_DPT-PLAN-018_S5_Report]].
+- **Finding:** DATA-01 and DATA-04 may be answered only after the security review of U01, Q-F and the approval of its contract. MC-1 does not change that, so building waits for this review too.
+- **New:** [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]] for row 7. It is written by the author and closes nothing. It shows what the membership in `dpt_curator` does today beyond the mark that section 7 describes. The plan is unchanged.
+- **Checks:** validator tests 27 of 27; documentation validator 49/48 messages, none from new text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** T18-01 to T18-21, any database or website test, any security review.
+- **Next action:** the Owner names a technical reviewer (S1-R) and a security reviewer for U01 (U1).
+
+| Record | Session | SHA-256 | Class |
+|---|---|---|---|
+| [[2026-12-25_DPT-PLAN-018_S5_Report]] | S5 | `c5abd3b3d304c36edfef54c0b35d37d90f69de4a1047078249e64aa845e256b4` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-018_S5_Summary]] | S5 | `112033d5c229cc20484400c48262123713d51d93cf2320bc76396876706f6661` | PUBLIC_SAFE |
