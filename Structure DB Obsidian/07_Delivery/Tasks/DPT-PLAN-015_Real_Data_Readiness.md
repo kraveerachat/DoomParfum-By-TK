@@ -115,6 +115,8 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | `2026-12-25_Consolidated_Planning_Review_Original.txt`, with the record [[2026-12-25_Consolidated_Planning_Review]] | S33, review text | `e2d6b559d3c8a67274cc360a5f2bc06dc42db5639a150a6ee3bf193c2368032f` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S34_Report]] | S34 | `7fbe1cd806e840dd0a926c84adb7d20de6a47ffd0d82acb466ef67f2beb92598` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S34_Summary]] | S34 | `9a9bd0549bec35aa8dc5d68394d3df2d704bc05a10e7a41deb92ea05ee7f9a1d` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S35_Report]] | S35 | `394d16bf3c014321ed03d567daf66de0a5ace8e26e95d03387ef8aeb94600865` | PUBLIC_SAFE |
+| [[2026-12-25_DPT-PLAN-015_S35_Summary]] | S35 | `c70956cbfe3f10494bd789716085b00339b585c63ce587e0ecca355ff2a02655` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -617,3 +619,15 @@ Written in DPT-PLAN-011 AS-S4 on the branch of #59, because the branch of #50 is
 | Reports | The records of S4 to S34 are ON MAIN now |
 
 **Still open here:** A1-P, P2, U2-H, I1-P, and the missing-permission rule for stored rows. Overview: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+
+### Session S35: core sprint, continued after a cleared context
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dpt-plan-015-post-merge-records`, starting SHA `99fd08d2c9c29086cf57bb49d1ef7eb614e14683`. Record task of the sprint. Full record: [[2026-12-25_DPT-PLAN-015_S35_Report]]; summary: [[2026-12-25_DPT-PLAN-015_S35_Summary]].
+
+- **Result:** no core building task is eligible. The checkpoints of `main`, #43, #44 and #56 are as expected.
+- **IMP-APP-01:** one skipped U03 test has an author's result now (passed, with a failing control). No commit on #43. E2 and E3 stay OPEN; the Owner says that the message was sent.
+- **DPT-GATE-012:** the private package for the planning review of U01 r14 is complete, 10 of 10 hashes. Nothing was sent.
+- **Checks:** validator tests 27 of 27; documentation validator 56 messages (`--task IMP-P1-02`), 56 before, 0 new, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** full U03 regression, T39, T46, database and website suites, any independent review.
+- **Unchanged:** 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 UNANSWERED; all gates; the one receipt of this task. S35 is LOCAL_ONLY.
+- **Next action:** the Owner decides U2-H, the hand-over of the two private files of U01 r14 to the planning reviewer.

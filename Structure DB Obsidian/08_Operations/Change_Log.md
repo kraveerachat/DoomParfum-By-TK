@@ -1426,3 +1426,7 @@ New: a one-page request for the security review that section 7 of the storage pl
 ## 2026-12-25 — Decision register revision 12: a technical reviewer for E2 and E3
 
 The register, the decision log, the status pages and the review set record the first part of S1-R. The name of the reviewer is not published. No code, plan text, receipt, claim state or gate is changed; E2 and E3 stay OPEN. [[Post_PR30_Owner_Decision_Register]]
+
+## 2026-12-25 — DPT-PLAN-015 S35: core sprint, records
+
+One skipped U03 test ran for the first time (author only, no commit on #43). The private package for the planning review of U01 r14 was checked; nothing was sent. No code, plan text, receipt, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S35_Report]]
