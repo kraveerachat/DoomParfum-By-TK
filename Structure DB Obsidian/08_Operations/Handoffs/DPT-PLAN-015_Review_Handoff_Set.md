@@ -17,21 +17,25 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 |---|---|---|---|---|
 | 1 | Second reading of V1.2 (ACC48) | Code `1f54af8` | ChatGPT | **ANSWERED** 2026-12-23: ACCEPT WITH FINDINGS. **Merged by the Owner** on 2026-12-23 |
 | **2** | Localized 404, **revision 5** (L1) | `3c0a796` | A non-author. The reader of revision 4 may continue | **ANSWERED** 2026-12-23 by ChatGPT: READY FOR OWNER DECISION L1. The Owner chose option R for planning and **merged #51** on 2026-12-23. Nothing to send |
-| **3** | Identity policy, revision 3 (U02-R) | `6543af4` | **ChatGPT in a new chat.** The Owner decided that it counts as fresh and not an author (R-34) | **PENDING,** message ready |
+| **3** | Identity policy for names and brands, now **revision 4** (U02-R) | `8550fbb` | **ChatGPT, in the existing conversation** (Owner, 2026-12-25; before: R-34, new chat) | Revision 3 got advice and **no verdict.** Revision 4: **PENDING.** Send the consolidated request below |
 | **4** | Amendment A1 to DATA-02 (ED1) | `3fbc530` | **A person** (R-34); separate verdict | **PENDING,** nobody named |
 | **5** | Data rules of U01 r14 (U2) | Two private files | A model of another family, or a person | **PENDING.** The Owner has not allowed the hand-over |
 | **6** | Plan for the pages without mock data | r3 `07b1fa4` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all four findings closed. **Merged by the Owner** on 2026-12-24, [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55). Nothing to send |
 | **7** | Rules for sprints | r5 `a9cbf5f` | ChatGPT, not the author | **ANSWERED** 2026-12-23: READY; all three findings closed. **Merged by the Owner** on 2026-12-24, [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54). Nothing to send |
 | **8** | Plan for shared READ-1 test cases, DPT-PLAN-017 | r3 | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: READY. **Merged by the Owner** on 2026-12-24 UTC, [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57). Nothing to send |
 | **9** | The test cases themselves, IMP-READ-01 | Code `f987810` | ChatGPT, not the author | **ANSWERED** 2026-12-25: ACCEPT WITH FINDINGS, two LOW, both corrected. **Merged by the Owner** on 2026-12-24 UTC, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58). Nothing to send |
-| **10** | **U03 and W-R7** (S1): documentation, and code by reading | `821ff41`, `2b78464`, `27e144b` | ChatGPT, not the author. Own runs: somebody else (S1-R) | **READY TO SEND.** `2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff` on the branch of [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43), with message and answer form |
+| **10** | **U03 and W-R7** (S1): documentation, and code by reading | `821ff41`, `2b78464`, `27e144b` | ChatGPT, not the author. Own runs: somebody else (S1-R) | **PENDING.** Parts C and D of the consolidated request |
+| **11** | U03 accepted in two steps, with one clause of T39 | `eb0ec50` | ChatGPT, not the author | **PENDING.** Part B |
+| **12** | Storage plan for name and brand, DPT-PLAN-018 | r1 `c518205` | ChatGPT, not the author. The write role: a security reviewer | **PENDING.** Part E |
+
+**What to send now: one message to ChatGPT,** section 10 of [[2026-12-25_Core_Sprint_Consolidated_Review_Request]]. It covers numbers 3, 10, 11 and 12. Its links work after the publication. **Separately, to a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 
 | No. | Condition | Can ChatGPT do it? |
 |---|---|---|
 | 8 | Did not write the plan; states earlier advice. A fresh session was only the author's wish and is withdrawn (2026-12-25): no accepted rule asks for it, and the Owner keeps the coordination in the existing conversation | **Yes** |
-| 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24,** for version `6543af4` and with that disclosure |
+| 3 | Fresh **and** not an author (U02-R) | It wrote no text of r3, but its findings on r2 shaped it. **Yes, decided by the Owner on 2026-12-24 and 2026-12-25,** in the existing conversation and with that disclosure. For r4 it also says that its advice on r3 led to it |
 | 10 | Wrote none of the reviewed texts or code; states earlier advice (contract U03 r7, section 10) | **Yes, for reading.** It cannot do the required runs on a disposable database |
 | 4 | The same as 3 | It suggested the idea behind A1, so it would judge its own idea. **No: the Owner waits for a person** |
 | 5 | Another model family than the authors, or a person | **Yes,** if it states that it reviewed r12 and r13 and has advised since. First the Owner must allow the hand-over (U2-H) |
@@ -67,9 +71,9 @@ H-2; they belong to a specialized security review.
 
 ## 3 and 4: one package, two reviewers
 
-**Send the two messages in** [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]]: the first to ChatGPT for policy r3, the second to a person for A1. Both lead to the [review package](https://github.com/kraveerachat/DoomParfum-By-TK/blob/cd1492c0dd7fbc30637f4acbc836e76d0190c30a/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-PLAN-015_U02_A1_Combined_Review_Package.md), published on 2026-12-23, which covers policy r3 and amendment A1 with **two separate verdicts**. The next two sections stay as background.
+**Since 2026-12-25 only the part for A1 is current;** the policy is asked about in the consolidated request. **Send message 2 in** [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] to a person for A1. Message 1 is history. Both lead to the [review package](https://github.com/kraveerachat/DoomParfum-By-TK/blob/cd1492c0dd7fbc30637f4acbc836e76d0190c30a/Structure%20DB%20Obsidian/08_Operations/Handoffs/DPT-PLAN-015_U02_A1_Combined_Review_Package.md), published on 2026-12-23, which covers policy r3 and amendment A1 with **two separate verdicts**. The next two sections stay as background.
 
-## 3. Identity policy, revision 3
+## 3. Identity policy, revision 3 (history, not sent)
 
 | Read | Link |
 |---|---|

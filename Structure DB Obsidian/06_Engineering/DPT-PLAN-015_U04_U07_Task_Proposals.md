@@ -17,7 +17,7 @@ Concrete proposals for the four units between the first accepted claim and the f
 
 | Unit | Delivers | Code may start when | Next step, and when |
 |---|---|---|---|
-| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged | Planning PR "U04-1", **as soon as the U02 policy is accepted.** Its questions and proposed answers are in section 2 |
+| **U04** | Reviewed facts in the database | U01, U02 and U03 are accepted, permission to store **and to show** is given for name and brand (DB-1), and its plan is merged. A change that separates building from use is proposed in the plan (MC-1) | **The plan for name and brand is written: DPT-PLAN-018 r1,** 2026-12-25, not reviewed. It replaces section 2 for these fields |
 | **U05** | Read-only access to accepted facts | U03 and U04 are accepted, and its plan is merged | Planning PR "U05-1", beside the building of U04 |
 | **U06** | Service that answers READ-1 | U05 is accepted | The shared test cases are on `main` since 2026-12-24 (IMP-READ-01, [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58)). The service waits |
 | **U07** | Live pages | For real data: U06 is accepted; H-1, H-2 and UP-G1 are settled; permission to show is given. For U07-A: sections 11 and 14 | The plan for the parts without real data, `DPT-PLAN-016`, is merged (#55, 2026-12-24) and is built as IMP-WEB-05 (Draft #56, not accepted yet). The parts with real data wait |
@@ -25,6 +25,8 @@ Concrete proposals for the four units between the first accepted claim and the f
 **Nothing with real data may be built today.** Already settled for U07: D-LIVE-1 is approved as a direction, and the 44 live texts are approved (2026-12-23). The merged map lets U05 start only after U04 is accepted. An empty catalogue can still be the first thing a visitor sees: U04 may be accepted with synthetic test rows, before a real claim passes.
 
 ## 2. U04: store reviewed facts
+
+**For name and brand, `DPT-PLAN-018_Storage_Contract_Name_and_Brand.md` counts** (branch `plan/dpt-plan-018-storage-contract`). It answers the six questions below, except one: whether a stored value is erased after its permission has ended. This section stays as the origin, and for the notes.
 
 **U04-1, contract.** Six questions with the author's proposals, for the planning PR:
 
@@ -221,7 +223,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 
 | Task | Plan now | Build | Blocked by |
 |---|---|---|---|
-| **U04-1** contract for storing | Prepared in sections 2 and 9; the planning PR follows the U02 policy | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
+| **U04-1** contract for storing | **Name and brand: done,** DPT-PLAN-018 r1, review pending. Notes: waits for U02-MN | No | U01, U02, U03; permission to store; DATA-01 to DATA-05 |
 | **U04-2** one write path | Test cases from section 2 | No | U04-1 merged and all of the above |
 | **U05** read-only repository | Prepared in section 3 | No | U03, U04 |
 | **U06** application service | **Done:** plan and shared test cases (DPT-PLAN-017, IMP-READ-01), merged on 2026-12-24 | The service not | U05 for the service |
@@ -307,7 +309,7 @@ State on 2026-12-24, after the merge of #48, #51, #54 and #55. **Planning means 
 | B. A shared area: the writer owns it, the application's user is a reader | Changes the U03 contract, which plans a private area | Works: the application's user reads and cannot write |
 | C. Write as database administrator | No separation, all row rules are bypassed | Not recommended |
 
-Way A gives the role membership in `dpt_curator`, which today may also change public data. **U04-1 must limit that, and this part of its plan needs a security review.**
+Way A gives the role membership in `dpt_curator`, which today may also change public data. **U04-1 must limit that, and this part of its plan needs a security review.** *Update 2026-12-25:* DPT-PLAN-018, section 7, proposes a membership without inherited rights and without switching, and three fixed functions as the only way in. Tried; not reviewed.
 
 ### Tests that U04 to U06 must add
 

@@ -13,6 +13,8 @@ source_of_truth: "../../README.md"
 
 For the Human Owner, who sends them. Written by the author of both texts (Claude Code); it is not a review. The [[DPT-PLAN-015_U02_A1_Combined_Review_Package]] is unchanged. **Both verdicts are PENDING.**
 
+> **Update 2026-12-25: send message 2 only.** Message 1 is replaced by part A of [[2026-12-25_Core_Sprint_Consolidated_Review_Request]], because the policy is now revision 4 and the Owner wants its review in the existing conversation. The person who reviews A1 judges it with policy r4 and is asked one more thing: does "told apart by the house's own evidence" in A1-3 (e) allow documents of different dates, as section 4 of r4 describes it?
+
 **Owner decision R-34, 2026-12-24:** for policy r3, version `6543af4`, a new ChatGPT chat counts as the fresh reviewer who is not an author, if it states the earlier involvement of ChatGPT. **Amendment A1 waits for a person,** because ChatGPT suggested its idea. Therefore the one message is now two. This replaces sections 10 and 13 of the package in this point.
 
 ## Message 1: policy r3, for ChatGPT
