@@ -2,7 +2,7 @@
 id: DPT-PLAN-019-R2-REVIEW-REQUEST
 project: DoomParfum By TK
 type: review_handoff
-status: ready-after-publication
+status: answered
 owner: human-owner
 updated: 2026-12-25
 tags: [doomparfum, review, handoff, public-safe]
@@ -12,6 +12,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 # Planning review: read contract for name and brand
 
 For the Human Owner, who sends it to ChatGPT. Written by the author of the plan (Claude Code); **it is not a review.** The links work after this branch is published.
+
+**Part A is answered** (2026-12-25, CHANGES REQUIRED): [[2026-12-25_DPT-PLAN-019_r2_Planning_Review]]. It is not sent again; the next request is [[DPT-PLAN-019_r3_Delta_Review_Request]]. **Part B is open** and is now about r3.
 
 | Item | Value |
 |---|---|
