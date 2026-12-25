@@ -19,7 +19,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-018-storage-contract`, from `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` |
 | PR | [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60), OPEN, Draft at `5c7e5b4` (r3); records of S4 LOCAL_ONLY |
-| State | **r3: ACCEPT AS PLANNING** (ChatGPT, 2026-12-25), no open finding. **Waits for the Owner:** merge of #50, P18-1, P18-2 |
+| State | **r3: ACCEPT AS PLANNING** (ChatGPT, 2026-12-25), no open finding. **P18-1 and P18-2 accepted by the Owner, 2026-12-25.** Waits for the merge of #50 |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-018`.
@@ -105,7 +105,7 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Clas
 
 - **Publication event:** [#60](https://github.com/kraveerachat/DoomParfum-By-TK/pull/60) moved from `7309f9a` to `5c7e5b4` by one Owner authorization ("Publish all three"), now ended. Pushed from 2026-12-25T04:24:21Z, read back 04:24:55Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S3.
 - **Independent reviewer decision:** ChatGPT on r3 (`e9c1f721bc3b83c8aebe5cd16364c476a601d91c`): **ACCEPT AS PLANNING.** E-R2-01 CLOSED, Q18-1 SATISFIED, no new finding. Nothing run, no security approval. [[2026-12-25_Storage_Plan_r3_Final_Planning_Review]].
-- **Human Owner decision on this plan: none yet.** The review is not one.
+- **Human Owner decisions:** P18-1 and P18-2, given after the review and recorded at the end of this session. The review itself is not one.
 - **State of [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50), read 2026-12-25T05:33:12Z:** open, not merged. So policy r4 is not in force, and this plan is not ready to merge.
 
 **The two decisions of the Owner.** They are separate. A yes to the first is no yes to the second.
@@ -124,7 +124,7 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Clas
 | No. | Prerequisite | State | Who |
 |---|---|---|---|
 | 1 | #50 on `main` | Open | Owner |
-| 2 | P18-1, P18-2, the one receipt, #60 on `main` | Open | Owner; receipt: agent |
+| 2 | P18-1, P18-2, the one receipt, #60 on `main` | P18-1 and P18-2 **accepted;** receipt and merge open, after 1 | Owner; receipt: agent |
 | 3 | #59 on `main` (S1-P accepted on 2026-12-25) | Open, after 1 | Owner; closeout: agent |
 | 4 | U03 accepted for development: E1 to E10 of the evidence inventory on the branch of #43 | **No reviewer named (S1-R)** | Technical reviewer, Owner |
 | 5 | U01 contract r14: planning review, security review, BatchA with DATA-01 and DATA-04, a named person for the claims | The hand-over of two private files (U2-H) is not allowed yet | Owner, reviewers |
@@ -133,6 +133,19 @@ State: IN PROGRESS, ACCEPTANCE PENDING. It waits for the Owner. 2026-12-25. Clas
 
 **The smallest bounded task that moves this** is no code of the author: a technical reviewer repeats E1, E2 and E3 (one full test run, the correction for B-2, the rule M6-PX in T11). Versions, limits and answer form are in `2026-12-25_IMP-APP-01_S18_Technical_Evidence_Inventory.md`, commit `a8b1be89918ee5997ee5561a2fdb27799c0971d5`. These three do not wait for #50 or #59. E4 does, because clause AS-5 has to be in force first.
 
-- **Decisions:** routine agent decisions: the plan text is not edited, so that the merged bytes are the reviewed bytes; the receipt is not written now, because it is written once and #50, P18-1 and P18-2 are open; if the Owner answers P18-1 and P18-2 before #59 is closed, they go into the same register revision as S1-P, so that this branch does not change the register and stays without a conflict.
+- **Decisions:** routine agent decisions: the plan text is not edited, so that the merged bytes are the reviewed bytes; the receipt is not written now, because it is written once and #50 is not on `main`; P18-1 and P18-2 go into the same register revision as S1-P, on the branch of #59, so that this branch does not change the register and stays without a conflict.
 - **Not run:** T18-01 to T18-21 as acceptance tests; the database tests (no code changed); security review.
-- **Next action:** the Owner's answers and the merge of #50; then take in `main`, receipt, report and summary shared with session AS-S4 of DPT-PLAN-011; publication; the Owner's merge.
+- **Next action:** the merge of #50; then take in `main`, receipt, report and summary shared with session AS-S4 of DPT-PLAN-011; publication; the Owner's merge.
+
+**Human Owner decisions P18-1 and P18-2: both ACCEPTED, 2026-12-25.**
+
+| Item | P18-1, the plan | P18-2, MC-1 |
+|---|---|---|
+| Question put to the Owner | "Which of the two decisions on the storage plan (PR 60, revision 3) do you accept?" Both were explained separately in the same message | The same |
+| Owner's answer, exact words | "Accept P18-1 and P18-2" | "Accept P18-1 and P18-2" |
+| Exact version | r3 at `e9c1f721bc3b83c8aebe5cd16364c476a601d91c`, SHA-256 `f62e201f30f139721a2a7fa20b78c54287d26ca3890ef65b1e492ec98d908495`. Calculated again after the answer: unchanged | The same text, section 8 |
+| What is accepted | The planning contract for storing a perfume name and its brand | **A limited exception,** for U04-NB only, to the merged dependency map and to the requirements for U04 in the accepted register. It is not a reading of them |
+| In force | With the Owner's merge of #60 | When #60 and the register revision with this decision are both on `main`, and before building starts |
+| Channel and time | Agent chat, before 2026-12-25T05:51:55Z; exact time not recorded. A chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed | The same |
+
+**Not accepted by them:** the start of building (an exact task of the Owner, U03 stage D, the U01 contract with DATA-01 and DATA-04, and the security review of section 7 come first); the write role; any claim, identity, right to store or to show; a real row; any change for U04-MN, U05, U08 or U10; the merge of #60. [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50) was still open at 05:51:55Z.
