@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-25 — Planning review of the U01 contract r14 complete
+
+Supersedes the state of U01 and #62, and "LOCAL_ONLY", in the entry below.
+
+- **ChatGPT confirmed the corrections:** all five planning findings are resolved, no r15 ([[2026-12-25_U01_r14_Delta_Confirmation]]). Planning only; no security approval and no gate.
+- **[#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)** has no open condition before the Owner's merge. MC-2 comes into force with it.
+- **Next for U01:** the independent security review (U1), which the Owner can commission now.
+- **No core unit is free to build.** Next is U04-NB; conditions and Owner actions: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], section 8.
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The commit of this session is LOCAL_ONLY. Details: [[2026-12-25_DPT-PLAN-015_S42_Report]].
+
 ## 2026-12-25 — Read contract for name and brand merged; remaining work in one list
 
 Supersedes the state of DPT-PLAN-019 and #61, and "LOCAL_ONLY", in the entry below.

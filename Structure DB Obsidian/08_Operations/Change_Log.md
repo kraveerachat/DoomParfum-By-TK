@@ -1454,3 +1454,7 @@ Owner decision register, new section 23: P19-1, P19-2 (MC-2) and P19-3. The page
 ## 2026-12-25 — DPT-PLAN-015 S41: merge of #61 recorded, request for the review of the reading login
 
 The pages follow the merge of DPT-PLAN-019. The status page has one list of conditions for the next code and one of Owner actions. New: the security review request for sections 2, 4, 5 and 7 of the read contract. No plan text, code, claim state or gate is changed. [[2026-12-25_DPT-PLAN-015_S41_Report]]
+
+## 2026-12-25 — DPT-PLAN-015 S42: planning review of U01 r14 complete
+
+New record of ChatGPT's confirmation. The pages follow; the timeline names the authorized run of the checking program. The Owner page shows U3 as answered. Contract r14, the claim guide, claim states and gates are unchanged. [[2026-12-25_DPT-PLAN-015_S42_Report]]

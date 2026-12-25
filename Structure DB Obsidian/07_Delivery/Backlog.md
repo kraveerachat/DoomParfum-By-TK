@@ -1089,3 +1089,11 @@ All other rows are unchanged. The order of the core units above stays. MC-2 is a
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `f0e05b8`. S41 LOCAL_ONLY | The answer of the U01 check; publication; Owner merge |
 
 All other rows and the order of the core units are unchanged. MC-2 is in force with the merge of #62.
+
+## 2026-12-25 — PR Workstream Index update: U01 planning review complete
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `3b7bed6`. U01 corrections confirmed; S42 LOCAL_ONLY | Publication with Ready for Review; Owner merge |
+
+All other rows are unchanged. MC-2 is in force with the merge of #62.

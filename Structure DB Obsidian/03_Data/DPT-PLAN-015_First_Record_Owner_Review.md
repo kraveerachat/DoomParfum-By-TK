@@ -96,7 +96,7 @@ State on 2026-12-23. **None of the four proves another one.**
 | No. | Decision | Why it helps | Not included |
 |---|---|---|---|
 | **I1** | How may proof of identity be collected? **(a)** The Owner photographs the box and bottle, if they own this perfume. **(b)** One look at the house's own product page, recorded with address and time. | It can be prepared before BatchA, so the first record does not wait for it later | Accepting the identity; using the photo as a page image |
-| **U3**, open | Who will answer the claims? **A:** another person, as the packet asks today. **B:** the Owner, after a written decision that changes the word "independent"; the claims then have no independent check. [[DPT-PLAN-015_U01_Claim_Review_Guide]], section 5 | Best before BatchA. Building U04 for name and brand needs a named person too | Starting the review |
+| **U3**, answered 2026-12-25: **A,** nobody named yet (U3-P) | Who will answer the claims? **A:** another person, as the packet asks today. **B:** the Owner, after a written decision that changes the word "independent"; the claims then have no independent check. [[DPT-PLAN-015_U01_Claim_Review_Guide]], section 5 | Best before BatchA. Building U04 for name and brand needs a named person too | Starting the review |
 
 **I1 was answered on 2026-12-22:** official manufacturer references; photos are not required. Result: [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]]. The earlier recommendation is kept for the record: (a) if a bottle is at hand, otherwise (b). A photo of the box usually shows name, house and concentration together, and it needs no outside permission.
 

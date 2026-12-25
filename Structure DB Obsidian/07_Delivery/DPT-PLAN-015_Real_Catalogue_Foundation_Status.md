@@ -15,7 +15,7 @@ For the Human Owner. State on 2026-12-25 after the merge of #61, `main` `d2adca8
 
 ## 1. Where we are
 
-**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are built as IMP-WEB-05 (Draft #56, not accepted yet); the rules are in force. **The shared test cases for the read service are on `main`** (IMP-READ-01, #58, merged by the Owner on 2026-12-24). **On 2026-12-25 three texts were added:** policy **r4** for names and brands, an amendment that accepts U03 in two steps, and the plan for storing a name and a brand (DPT-PLAN-018). **ChatGPT reviewed them on 2026-12-25** ([[2026-12-25_Consolidated_Planning_Review]]): policy r4 passed as planning for names and brands. **The Owner accepted U02-NB on the same day** ([[Post_PR30_Owner_Decision_Register]], section 20). **Policy r4 is in force since the Owner's merge of #50 on 2026-12-25.** The two other texts were corrected, passed as planning and were accepted by the Owner the same day (S1-P, P18-1, P18-2; register, section 21). **They are in force as planning since the Owner merged #59 and #60 the same day.** **The plan for reading a name and a brand (DPT-PLAN-019) followed:** reviewed, accepted by the Owner and merged with #61 on 2026-12-25. The questions about the U03 code and W-R7 stay open, because they need a technical review. Amendment A1 waits for a person.
+**No real perfume is accepted yet.** What can be prepared without a decision is prepared. **The Owner merged the mock catalogue V1.2 on 2026-12-23 (#48).** It is accepted as a mock on one computer, not for live or shared use. **The Owner also merged the 404 amendment (#51)** with option R; it is an accepted plan, and the live 404 stays blocked. **On 2026-12-24 the Owner merged the plan for the pages without mock data (#55, U07-A) and the rules for sprints (#54).** The pages are built as IMP-WEB-05 (Draft #56, not accepted yet); the rules are in force. **The shared test cases for the read service are on `main`** (IMP-READ-01, #58, merged by the Owner on 2026-12-24). **On 2026-12-25 three texts were added:** policy **r4** for names and brands, an amendment that accepts U03 in two steps, and the plan for storing a name and a brand (DPT-PLAN-018). **ChatGPT reviewed them on 2026-12-25** ([[2026-12-25_Consolidated_Planning_Review]]): policy r4 passed as planning for names and brands. **The Owner accepted U02-NB on the same day** ([[Post_PR30_Owner_Decision_Register]], section 20). **Policy r4 is in force since the Owner's merge of #50 on 2026-12-25.** The two other texts were corrected, passed as planning and were accepted by the Owner the same day (S1-P, P18-1, P18-2; register, section 21). **They are in force as planning since the Owner merged #59 and #60 the same day.** **The plan for reading a name and a brand (DPT-PLAN-019) followed:** reviewed, accepted by the Owner and merged with #61 on 2026-12-25. **The corrections for the U01 contract r14 were confirmed the same day** ([[2026-12-25_U01_r14_Delta_Confirmation]]); its security review is still to come. The questions about the U03 code and W-R7 stay open, because they need a technical review. Amendment A1 waits for a person.
 
 | Amount | What it is | State |
 |---:|---|---|
@@ -31,7 +31,7 @@ The pilot is a sample that tests the process. It is not the size of the catalogu
 
 | Topic | What is ready | What is missing | Who acts |
 |---|---|---|---|
-| **U01**, reviewing claims | Contract r14; **planning review done, READY WITH FINDINGS** (2026-12-25); claim register, batch outline and [[DPT-PLAN-015_U01_Claim_Review_Guide]] | Confirmation of the corrections, security review, Q-F, G-IND, BatchA | Reviewers, then the Owner |
+| **U01**, reviewing claims | Contract r14; **planning review done, all five findings resolved** (2026-12-25); claim register, batch outline and [[DPT-PLAN-015_U01_Claim_Review_Guide]] | Security review, Q-F, G-IND, BatchA | Reviewers, then the Owner |
 | **U02**, identity and edition | Policy **r4**, for names and brands only. **U02-NB accepted** by the Owner on 2026-12-25 and **in force** since the merge of #50. Amendment A1, unchanged | A person for A1; a second named person for identities. **Materials and notes (U02-MN) have no contract yet** | Owner |
 | **Retrieval data** | Real retrieval time, file hash and dataset revision for all five pilot records | Nothing for the pilot. The same two files also hold all 1,479 perfumes and 160 houses | – |
 | **First perfume** | The evidence in four separate kinds: [[DPT-PLAN-015_First_Record_Owner_Review]], section 2 | One look at the maker's page; seven accepted claims; a second person | Owner, then reviewers |
@@ -60,7 +60,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 
 | Unit | State | Can be prepared or built | Independent review | Owner decision | Blocked by |
 |---|---|---|---|---|---|
-| **U01** human review of claims | BLOCKED | Findings answered in guides, not in the contract; r14 is unchanged | **Planning review: READY WITH FINDINGS,** 3 MEDIUM, 2 LOW ([[2026-12-25_U01_r14_Planning_Review]]). Next: a short check of the corrections (they lie in Draft [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62); no answer is recorded yet); then security review with Q-F and G-IND | Who does the security review (U1); the name of the claim reviewer (U3-P); later BatchA with DATA-01, DATA-04, SEQ-01 | These reviews |
+| **U01** human review of claims | BLOCKED | Findings answered in guides, not in the contract; r14 is unchanged | **Planning review done:** READY WITH FINDINGS, then CONFIRMED on 2026-12-25 ([[2026-12-25_U01_r14_Planning_Review]], [[2026-12-25_U01_r14_Delta_Confirmation]]). **Next: security review** with Q-F and G-IND | Who does the security review (U1); the name of the claim reviewer (U3-P); later BatchA with DATA-01, DATA-04, SEQ-01 | These reviews |
 | **U02** identity and edition | **U02-NB in force** (names, brands; policy r4, planning only). **U02-MN** (materials, notes): no contract. A1 proposed | U02-NB: nothing more. U02-MN: a contract text, not needed for the first perfume | r4: **ACCEPT AS PLANNING,** ChatGPT, 2026-12-25. **PENDING:** A1 by a person | Who is the person for A1 (A1-P); second person (P2) | U01 for accepted claims; A1 for an edition that is not stated |
 | **U03** sign-in and least privilege | Built, acceptance BLOCKED (Drafts #43, #44). Code and image s13a technically accepted; the B-2 correction, M6-PX in the tests and W-R7 r15: **review of 2026-12-25 incomplete, nothing closed.** **Two steps accepted as planning** (S1-P): stage D (development) and stage O (operation), in force since the merge of #59 | Nothing before the technical review | **With own runs, for stage D:** B-2, M6-PX, B-3 for s14b, T39, T46, the runbook, **and whether the window rule is separate from the code (AS-2b).** **For stage O:** PB-1 to PB-3, W-R7, C-PUBLIC-H, C-PROV and the rest | Who does the own runs after E2 and E3 (S1-R, second part) | These reviews; **E2 and E3 are with Technical Reviewer 1.** **The circle between W-R7 and C-PROV is answered (#59, in force)** |
 | **U04** storing facts | NOT STARTED. **Name and brand (U04-NB): plan DPT-PLAN-018 r3 accepted as planning** (P18-1, and P18-2 for MC-1), in force since the merge of #60. Notes (U04-MN): nothing | U04-NB: nothing more. U04-MN waits for U02-MN | A security review of the write role **before building starts** ([[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]], ready); then code | An exact task for building. Later the rights to store and to show, and what happens to rows after a permission ends | U01, U02, U03. With MC-1, building waits for the contracts of U01 and U02-NB, DATA-01, **DATA-04** and stage D |
@@ -106,7 +106,7 @@ U13 does not wait for images or matching. U12 does not either. More detail for U
 
 | No. | Blocker | Closed by |
 |---|---|---|
-| B1 | U01 contract r14: planning review **(done, findings to be confirmed)**, then security review with Q-F and G-IND | Two reviewers, Owner |
+| B1 | U01 contract r14: planning review **(done and confirmed, 2026-12-25)**, then security review with Q-F and G-IND | Two reviewers, Owner |
 | B2 | BatchA with DATA-01, DATA-04 and SEQ-01; a named claim reviewer; seven accepted claims | Owner, claim reviewer |
 | B3 | U02 policy for names and brands (r4): **reviewed, accepted and in force 2026-12-25;** amendment A1 to DATA-02 reviewed, accepted and merged (ED1 = B); `afnan-9-am` and its house decided, with a second named person | Reviewer, Owner |
 | B4 | One look by a person at the maker's page of the perfume, with address and time | Owner or a named person |
@@ -139,12 +139,13 @@ The first record is `afnan-9-am` with its house: **name, brand and source credit
 
 ```text
 now, side by side     a technical reviewer for U03 (own runs)
-                      A1 by a person · U01 check of the corrections
+                      A1 by a person · U01 security review
                       one look at the maker's page
 beside it             accepting the pages without data (U07-A, IMP-WEB-05)
 done                  shared test cases for U06 (IMP-READ-01, 2026-12-24)
-then                  U01 security review ► Q-F ► BatchA ► planning PR ► BatchB
-                      ► checking program and signed empty ledger ► seven claims ► U02 decision
+then                  Q-F ► BatchA ► planning PR ► BatchB
+                      ► checking program and signed empty ledger ► seven claims, signed
+                      ► authorized run of the program ► U02 decision
 when U03 is accepted  U04 store it ► U05 and U06 read it ► U07 show it
                       from U05 on with MC-2 (accepted; in force with the merge of #62)
 ```
@@ -162,7 +163,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 
 | No. | Answer | What it does not do |
 |---|---|---|
-| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in. At 15:02 UTC: #50 `c3ffab4` and the new Draft #57 `5adddcc`. At 18:08 UTC: #50 `37f980d` and #57 `e22a90f`. Then #57 and #58 up to their closeouts, 19:12 UTC. At 19:31 UTC: #43 `a917c26`, #44 `5a8d2c7` and #50 `38ecea4`. On 2026-12-25 at 02:44 UTC: #43 `30599e7`, #44 `d4448b0`, #50 `b2f3c73` and the new Drafts #59 `1464df0` and #60 `dfba258`. At 03:17 UTC: #50 `f041be3`, #59 `0b34bfb` and #60 `7309f9a`. At 03:24 UTC: #50 `8fe69db`, Ready for Review. At 04:24 UTC: #59 `ed69da9`, #60 `5c7e5b4` and #43 `f3a74b3`. At 07:15 UTC: #59 `9fe2836` and #60 `dc8ef2e`, Ready for Review, #43 `21f73e9` and #44 `97ebb2a`. At 13:43 UTC: the new Drafts #61 `19ab7e9` and #62 `a8ca040`. At 14:39 UTC: #61 `7afcfa0` and #62 `d08d7b2`. At 14:59 UTC: #61 `794a925` and #62 `4ae632c`. At 15:30 UTC: #61 `f12efe9`, Ready for Review, and #62 `f0e05b8` | Later commits are not covered |
+| **PUB** | Three exact heads published at 07:45 UTC, and #48 set to Ready for Review. Again at 08:51 UTC: #50, #51 (Ready for Review) and the new Draft #54. Again at 10:24 UTC: #50, #54 and the new Draft #55. Again at 12:59 UTC: #50, #54 and #55 with plan r3 and rules r5. On 2026-12-24 at 12:49 UTC: the closeouts of #55 and #54, Ready for Review. At 13:32 UTC: #54 `396be7b`, with `main` taken in. At 15:02 UTC: #50 `c3ffab4` and the new Draft #57 `5adddcc`. At 18:08 UTC: #50 `37f980d` and #57 `e22a90f`. Then #57 and #58 up to their closeouts, 19:12 UTC. At 19:31 UTC: #43 `a917c26`, #44 `5a8d2c7` and #50 `38ecea4`. On 2026-12-25 at 02:44 UTC: #43 `30599e7`, #44 `d4448b0`, #50 `b2f3c73` and the new Drafts #59 `1464df0` and #60 `dfba258`. At 03:17 UTC: #50 `f041be3`, #59 `0b34bfb` and #60 `7309f9a`. At 03:24 UTC: #50 `8fe69db`, Ready for Review. At 04:24 UTC: #59 `ed69da9`, #60 `5c7e5b4` and #43 `f3a74b3`. At 07:15 UTC: #59 `9fe2836` and #60 `dc8ef2e`, Ready for Review, #43 `21f73e9` and #44 `97ebb2a`. At 13:43 UTC: the new Drafts #61 `19ab7e9` and #62 `a8ca040`. At 14:39 UTC: #61 `7afcfa0` and #62 `d08d7b2`. At 14:59 UTC: #61 `794a925` and #62 `4ae632c`. At 15:30 UTC: #61 `f12efe9`, Ready for Review, and #62 `f0e05b8`. At 15:51 UTC: #62 `3b7bed6` | Later commits are not covered |
 | **ACC48** | Option B: a second reading of six files and three tests first. **Done:** ACCEPT WITH FINDINGS | The mock is ready for the Owner's merge, not for live or shared use |
 | **WEB-01** | Deferred to U07. The finding stays open | No change in V1.2 |
 | **L1** | Review of revision 4 commissioned. Option R stays the preferred direction. **Answered:** revision 5 READY; **L1 = option R, planning only** | In force as a plan since the merge of #51. H-1, H-2 and UP-G1 stay open; the live 404 stays blocked |
@@ -191,7 +192,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | **M59, M60** | The Owner merged #59 (`8dfd187`, 07:22:28 UTC) and #60 (`508fb9f`, 07:22:43 UTC) on 2026-12-25 | Planning only. No code, result, claim, right or gate |
 | **M61** | The Owner merged #61 on 2026-12-25 at 15:43:09 UTC, `d2adca8` | Planning only. No building start, no real perfume, no right, no security approval |
 | **U2** | Prepare the planning review of U01 r14 for ChatGPT | **No hand-over of private files** without a separate permission |
-| **U2-H** | 2026-12-25: "Yes, I'll send it". The Owner handed the review folder of r14 to ChatGPT, for the planning review only. **Answered the same day:** READY WITH FINDINGS, [[2026-12-25_U01_r14_Planning_Review]] | No security review, no G-IND, no Q-F, no BatchA. No other hand-over |
+| **U2-H** | 2026-12-25: "Yes, I'll send it". The Owner handed the review folder of r14 to ChatGPT, for the planning review only. **Answered the same day:** READY WITH FINDINGS, [[2026-12-25_U01_r14_Planning_Review]] | No security review, no G-IND, no Q-F, no BatchA. No other hand-over than the small check folder the same day. **Its answer: CONFIRMED,** [[2026-12-25_U01_r14_Delta_Confirmation]] |
 | **U3** | 2026-12-25: **another person** answers the 46 claims, not the Owner (option A). Contract r14 needs no change for it | Nobody is named. No claim is answered, the review is not started, and Q-D of the contract is not answered |
 
 **What stands before the next code: U04-NB, storing a name and a brand, with invented rows**
@@ -199,7 +200,7 @@ The long steps are the U01 security review and the U03 review. No date is given,
 | Condition (DPT-PLAN-018, section 8) | State | Moves when |
 |---|---|---|
 | Plan, MC-1, policy r4, DATA-02, DATA-03 and DATA-05 as a design | **Done** | – |
-| U01 contract accepted; DATA-01 and DATA-04 answered; a named person for the claims | **Open** | The short check is answered, then the security review (U1), Q-F and G-IND, then BatchA |
+| U01 contract accepted; DATA-01 and DATA-04 answered; a named person for the claims | **Open** | The security review is done (U1), then Q-F and G-IND, then BatchA. The planning review is complete |
 | U03, stage D | **Open** | E2 and E3 are answered, then the rest of the own runs (S1-R) |
 | Security review of the write role | **Open** | A reviewer is named (S1-R) |
 | Exact task of the Owner | **Open** | Last, after the three rows above |
@@ -210,10 +211,10 @@ U05-NB comes after it, and also needs MC-2 in force and the review of the readin
 
 | No. | Action | What it frees |
 |---|---|---|
-| 1 | Bring ChatGPT's answer to the short U01 check. If the message was not sent: [[DPT-PLAN-015_Review_Handoff_Set]], section 5 | The merge of #62, and with it MC-2; then U1 |
+| 1 | Merge #62 when it is Ready for Review | MC-2 comes into force |
 | 2 | Bring the answer of Technical Reviewer 1 for E2 and E3 | The first part of U03, stage D |
 | 3 | Name a technical reviewer for the rest (**S1-R**). One person may do all of it, with experience in PostgreSQL security | The rest of stage D, the write role, the reading login |
-| 4 | Name who does the security review of U01 (**U1**), after number 1 | Q-F, G-IND, then BatchA with DATA-01, DATA-04 and SEQ-01 |
+| 4 | Name who does the security review of U01 (**U1**). Possible now. The papers for it are ready and held privately by the Owner | Q-F, G-IND, then BatchA with DATA-01, DATA-04 and SEQ-01 |
 | 5 | Name the person who answers the 46 claims (**U3-P**) | BatchA, and the building of U04-NB |
 | 6 | Name the person for A1 (**A1-P**) and the second person for identities (**P2**); look at the maker's page (**I1-P**); decide **P18-6a** | The first real perfume. The code does not wait for these |
 
@@ -224,11 +225,11 @@ U05-NB comes after it, and also needs MC-2 in force and the review of the readin
 | **A1-P** | Which person reviews amendment A1? | Anyone who did not write it and has not worked on the project | [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]], message 2 |
 | **P2** | Who is the second named person for identities? | Anyone who neither decides nor fills in the form | Policy r4, section 7 |
 | **U3-P** | Which person answers the 46 claims? | A person who wrote none of the preview, the contract or the plans, and compares carefully. No knowledge of perfume or programming is needed. Best before BatchA; building U04 for name and brand needs the name too | [[DPT-PLAN-015_U01_Claim_Review_Guide]], sections 1 and 5 |
-| **U1** | Who does the security review of U01 r14? | Another model family or a person. Decide it after the check of the corrections | Text below |
+| **U1** | Who does the security review of U01 r14? | A person, or another model family that the Owner explicitly authorizes. **It can be decided now;** the planning review is complete | Text below |
 | **S1-R** | **Answered for B-2 and M6-PX in T11** (E2, E3): Technical Reviewer 1, [[Post_PR30_Owner_Decision_Register]], section 22. Who does the rest: T39, T46, W-R7 r15, the separation of the window rule, the write role of U04, the reading login of U05? | A person with Docker and, for the security parts, experience with PostgreSQL, or an agent the Owner explicitly authorizes. It can be decided after E2 and E3. **Without it, neither U03 nor the building of U04 can move** | [[2026-12-25_Core_Sprint_Successor_Review_Request]], section 5; for the write role [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]]; for the reading login [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]] |
 | **I1-P** | Who looks at the maker's page? | The Owner | [[DPT-PLAN-015_I1_Manufacturer_Reference_Result]] |
 | **P18-6a** | What happens to stored rows after a permission has ended or was withdrawn? | Ended: keep them hidden. Withdrawn: decide case by case. **If "delete" can ever be the answer, say it early:** today's database cannot delete these rows, so a deletion needs its own plan and review before the first real row | [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]], section 6a |
 
 **Message 2 for A1 can be sent now, to a person.** Message 1 (policy r3) is replaced and is not sent. At the acceptance of the preview, not before: is a look in phone size enough, without a real phone?
 
-**Later, before the first real row of U04:** permission to store and to show the name and the brand of the first perfume, and what happens to the rows when a permission ends, answered together. **U1 (who does the security review of r14):** another model family or a person, on a machine and account that agents do not use, with the hashes given by the Owner directly. **It is needed for the building of U04 too,** because DATA-01 and DATA-04 may be answered only after it, Q-F and the approval of the contract; MC-1 does not change that. The planning review is no gate of the contract; it came first because a changed text would need a new security review. **Later:** W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.
+**Later, before the first real row of U04:** permission to store and to show the name and the brand of the first perfume, and what happens to the rows when a permission ends, answered together. **U1 (who does the security review of r14):** a person, or another model family with the Owner's explicit authorization, on a machine and account that agents do not use, with the hashes given by the Owner directly. **It is needed for the building of U04 too,** because DATA-01 and DATA-04 may be answered only after it, Q-F and the approval of the contract; MC-1 does not change that. The planning review is no gate of the contract; it came first because a changed text would need a new security review. **Later:** W1 (route for W-R7). **Only inside BatchA:** DATA-01, DATA-04, SEQ-01, all PENDING.

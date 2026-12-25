@@ -974,3 +974,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Direction (Human Owner):** #62 stays Draft until the check of the U01 corrections is confirmed.
 - **Independent reviewer decision:** none new.
 - **Not decided:** the publication of these records, any other merge, a building task, every security review, the confirmation of the U01 corrections. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-25 — U01 r14, corrections confirmed (DPT-PLAN-015 S42)
+
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** CONFIRMED; U01-PR14-01 to -05 resolved; no new finding; no r15. Nothing run; no security approval; G-IND not satisfied. [[2026-12-25_U01_r14_Delta_Confirmation]]
+- **Publication authorization (Human Owner), ended:** "Publish PR 62": [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) to `3b7bed6a69462379f2c54ed0eb5fc3dfa50386d2`, Draft, read back 15:51Z.
+- **Not decided:** the publication of these records, Ready for Review and the merge of #62, who does the security review of U01 (U1), Q-F, BatchA, a building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
