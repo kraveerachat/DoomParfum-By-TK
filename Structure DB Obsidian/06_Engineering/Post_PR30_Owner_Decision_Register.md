@@ -3,15 +3,15 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 13
+register_revision: 14
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 timezone: Asia/Bangkok
 tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 13)
+# POST30-ODP-1 — Owner decision register (current: register revision 14)
 
 > [!NOTE]
 > Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**). Register revision 9 adds §19 (DPT-PLAN-011 S10: intake of the S9 focused review, the reviewer-eligibility determination, the resolution of its findings F-1 to F-3 in the decision wording, the Owner's coordinated decision set **A-1 and A-4** and the separate **APP-03** disposition) and one history row; §18, including its proposed texts, is unchanged; register revision 8's bytes (SHA-256 `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc`) are preserved at commit `1988e17`. Register revision 10 adds §20 (DPT-PLAN-015 S34: U02-NB accepted) and one history row; register revision 9's bytes (SHA-256 `7474afa36ca2f79533533ce5155811f96979a6c763afaa48c7f378a144e65def`) are preserved at commit `c2a9a80`. Register revision 11 adds §21 (DPT-PLAN-011 AS-S4: the Owner's decisions S1-P, P18-1 and P18-2) and one history row; register revision 10's bytes (SHA-256 `622b12b5a7a48b10fcca26ba0ceeb38cef421af6b4d97711a639f0463aaf6ad5`) are preserved at commit `902f34f`.
@@ -1214,5 +1214,43 @@ Only for name and brand. In force when #61 and this revision are both on `main`.
 - The merge of #61 or #62.
 
 ### 23.6 Current state
+
+Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. U03 and W-R7 stay BLOCKED.
+
+## 24. Register revision 14 — Owner decisions P20-1 and P20-2: read service for name and brand (appended 2026-12-26)
+
+§1 to §23 are unchanged.
+
+### 24.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Exact version | `DPT-PLAN-020_Read_Service_Name_and_Brand` **r4** at commit `64e8eae09c24ee80b8a21cb5aab0ddef3b518de2`, SHA-256 `44ea7bfa8d40ca4e013d2afdf5aaa7835b8ed49e797b8defda217fe3dcaa36eb` (branch of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63)) |
+| Channel and time | Two separate questions in one dialog of the agent chat, 2026-12-26, before 06:20:36Z; exact time not recorded. The Owner chose one of two prepared answers for each. As in §1, a chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed |
+| Review before the decision | ChatGPT, not the author, 2026-12-26: r4 ACCEPT AS PLANNING, no open finding, by reading. It said that both questions still need the Owner. The Owner's working document of the same day names yes to P20-2 as the recommendation. Neither was the Owner's answer |
+| Recorded by | Claude Code, author of the plan. It records the decisions; it did not make or review them |
+
+| No. | Question put to the Owner | Chosen answer, exact words |
+|---|---|---|
+| P20-1 | "Do you accept the plan for the read service for perfume name and brand (DPT-PLAN-020, revision 4) as planning?" | "Yes, accept (Recommended)" |
+| P20-2 | "Shall the later building task of that service (U06-NB) also build the service's side of the encrypted connection between the website's server and the service, as section 10 of the plan describes?" | "Yes, with U06-NB (Recommended)" |
+
+### 24.2 P20-1: the plan
+
+The planning contract for the service that answers the website for name and brand (U06-NB). In force with the Owner's merge of #63.
+
+### 24.3 P20-2: who builds the encrypted hop
+
+The building task of U06-NB builds and tests **the service's side,** for every route, as section 10 of the plan says. **The website's side stays with U07-B.** A real certificate and a real credential stay in stage O of U03, each step with its own authorization. In force with the merge of #63.
+
+### 24.4 What is not accepted
+
+- Building U06-NB (proposed ID IMP-READ-02), or any other building start. It waits for section 14 of the plan: U05-NB on `main`, a merged decision about the source address in lists, the security review of sections 4, 5, 8, 9 and 10, and an exact task of the Owner.
+- P21-1, the source address in lists. It is not asked yet.
+- A security approval, a real certificate or credential, or any result of the author's trials as acceptance evidence. SUS-1's gate for the controlled sending stays BLOCKED / NOT DEMONSTRATED; UP-G1 stays BLOCKED.
+- A real perfume, a claim, an identity, a right.
+- The merge of #63.
+
+### 24.5 Current state
 
 Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. U03 and W-R7 stay BLOCKED.

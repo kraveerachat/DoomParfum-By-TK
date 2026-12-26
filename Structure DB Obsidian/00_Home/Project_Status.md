@@ -12,6 +12,43 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-26 — Read service plan accepted; amendment for lists corrected
+
+Supersedes the state of DPT-PLAN-020 and DPT-PLAN-021, and "LOCAL_ONLY", in the entry below.
+
+- **DPT-PLAN-020 r4 is accepted as planning:** by ChatGPT ([[2026-12-26_DPT-PLAN-020_r4_Confirmation]]) and by the Owner (P20-1, P20-2 yes). It is in force with the Owner's merge of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63).
+- **DPT-PLAN-021** ([#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), Draft): r1 got one finding, r2 answers it, not confirmed yet. The Owner decides P21-1 after that.
+- **New:** a request for the security review of the service, and [[2026-12-26_1330_DPT-PLAN-015_Core_Continuity_Pack]] for the next agent or chat.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S46_Report]].
+
+## 2026-12-26 — Read service plan: seven findings closed, one correction left; amendment for lists proposed
+
+Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.
+
+- **[#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) is a Draft PR** at `80d6540` with r3 (Owner: "Publish PR 63", 2026-12-25 at 18:58 UTC). No merge.
+- **ChatGPT checked r3:** all seven findings closed as planning, one new MEDIUM finding, `CHANGES REQUIRED` for this point only ([[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]). One test mixed the service with the website. **r4 separates them; not confirmed yet.**
+- **New: DPT-PLAN-021,** an amendment to READ-1 on its own branch. It lets a list carry the source address; without a decision the list would be empty. Proposed, not reviewed; the Owner decides (P21-1).
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S45_Report]].
+
+## 2026-12-26 — Plan for the read service: seven findings, revision 3 written
+
+Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.
+
+- **[#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) is a Draft PR** at `9137118` (Owner: "Publish draft PR", 2026-12-25 at 17:35 UTC). No merge.
+- **ChatGPT reviewed DPT-PLAN-020 r2: `CHANGES REQUIRED`,** one HIGH, five MEDIUM, one LOW ([[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]). All seven hold. **r3 answers them; the reviewer has not confirmed it.** The HIGH one was real: an answer could be confirmed after its permission had been withdrawn.
+- **New open point:** lists of perfumes need a change of a merged contract, because READ-1 forbids the source address there and DPT-PLAN-019 may need it. Named, not made.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S44_Report]].
+
+## 2026-12-26 — MC-2 in force; plan for the read service (U06) proposed
+
+Supersedes the state of #62 and MC-2, and "LOCAL_ONLY", in the entry below.
+
+- **The Owner merged [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62)** on 2026-12-25 at 16:51:16 UTC, `6816fd1`. MC-2 is in force as planning: U05, U06 and U07 may follow for name and brand alone.
+- **New: [[DPT-PLAN-020_Read_Service_Name_and_Brand]] r2,** proposed, not reviewed. It proposes answers to the two points of READ-1 that were left to U06, and shows in an author's trial a way of handing over an answer that does not leave after the session has ended. It also found that no merged plan names who builds the encrypted hop between website and service.
+- **No core unit is free to build.** What each one waits for, and its first steps: [[2026-12-26_Core_Catalogue_Readiness_Handoff]].
+- **Waiting for people:** Technical Reviewer 1 (E2, E3); the security review of U01 (U1); a technical reviewer for the rest (S1-R).
+- 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S43_Report]].
+
 ## 2026-12-25 — Planning review of the U01 contract r14 complete
 
 Supersedes the state of U01 and #62, and "LOCAL_ONLY", in the entry below.

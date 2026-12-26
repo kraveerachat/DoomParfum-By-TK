@@ -133,6 +133,10 @@ C1 unit map · C2 register · C3 brief · D1 PR states · D2 roadmap · E1 field
 | [[2026-12-25_U01_r14_Delta_Confirmation]] | S42 | `d91f9d4034bbf8d5260734860d7df4d9c54b067de794c1d4da959bca1183b652` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S42_Report]] | S42 | `71b7df02d031f47b0f8c628fac2708a736668d68d7cbc92f26bf0905f0b5b0d3` | PUBLIC_SAFE |
 | [[2026-12-25_DPT-PLAN-015_S42_Summary]] | S42 | `199f86c3a0a2846e7d4ea69ca3d37c3bba214a6dd49dfe6df183e5791102c86e` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S43_Report]], shared with DPT-PLAN-020 | S43 | `804712f6b7b43269c45bdc667fcb177e0826df8d3eceb3089eb1b4ac1a8ca99f` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S43_Summary]], shared with DPT-PLAN-020 | S43 | `e6846b3e37bb23dd8e3c81da870dc64aeef227778e5a96ce495222dc373ecb31` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S44_Report]], shared with DPT-PLAN-020 | S44 | `4346663c67603e29f6148917c7e2a41e33b71287ce8f04c01b6951fdf54c9565` | PUBLIC_SAFE |
+| [[2026-12-26_DPT-PLAN-015_S44_Summary]], shared with DPT-PLAN-020 | S44 | `8d05d3c528cbea7ac116597ef4bee122ba6dbe161a0b0c9631f5bdfbaf879218` | PUBLIC_SAFE |
 
 **S26 is shared with DPT-PLAN-017 and not part of this branch or PR** (§4.8). Record task DPT-PLAN-017, branch `plan/dpt-plan-017-shared-read-1-test-cases` ([#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57)), commit `6670081a7f812fc7166760d3fc0adace6ca01721`. Availability: **ON MAIN** since the merge of #57, 2026-12-24.
 
@@ -740,3 +744,55 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-25. Class A. Branch `docs/dp
 - **Not run:** tests of U03, database and website suites (no code changed), any security review.
 - **Unchanged:** contract r14; #43, #44, #56; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S42 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication and merges #62. Then the security review of U01 (U1), and the answer of Technical Reviewer 1.
+
+### Session S43: MC-2 in force, core catalogue readiness, plan for U06
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT-PLAN-020 S1 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`. Full record: [[2026-12-26_DPT-PLAN-015_S43_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S43_Summary]].
+
+- **Publication (Human Owner, "Publish and set ready"), done before this session:** [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) to `83d6fed3456360237a013e51b09c5a7cdcd9e983`, Ready for Review. Read back on 2026-12-25 at 16:26 UTC. The permission has ended.
+- **Merge (Human Owner):** #62 on 2026-12-25 at 16:51:16 UTC, `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`. Register revision 13 is on `main`. **MC-2 is in force.**
+- **Independent reviewer decision:** none new. No answer to E2 or E3 was received.
+- **Work:** [[2026-12-26_Core_Catalogue_Readiness_Handoff]] with the conditions and first steps of U01 to U07-B, one page for the Owner about U01, and the handoff to Workstream A; the plan DPT-PLAN-020 in its own task; status page, task proposals, review set, backlog, project status, three logs and the note of DPT-PLAN-019 follow the merge.
+- **Corrected openly:** the status page advised against a plan for U06 before U05.
+- **Not touched:** #43 (frozen for its reviewer), #44 (no conflict with `main`), #56 and everything of Workstream A.
+- **Checks:** Tests of the documentation validator 27 of 27; documentation validator 51 messages (`--task IMP-P1-02`), not a clean result: 50 are old links that stand in `main` in the same files and are reported because these files changed, 1 is about a tool file that this branch does not change; 0 caused by this branch. `git diff --check` clean; scan for private data and secrets 0 hits; no conflict with `main`.
+- **Not run:** tests of U03, database and website suites (no code changed), any review.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S43 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication, names the security reviewer for U01 (U1) and brings the answer of Technical Reviewer 1.
+
+### Session S44: the plan for U06 after its first review
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT-PLAN-020 S2 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `9137118276ff22d6493414cb8923c68104ee85d1`. Full record: [[2026-12-26_DPT-PLAN-015_S44_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S44_Summary]].
+
+- **Publication (Human Owner, "Publish draft PR"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) as Draft at the starting SHA, 2026-12-25 at 17:35 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only):** DPT-PLAN-020 r2 `CHANGES REQUIRED`, seven findings. Answered in r3, not confirmed.
+- **Work:** the plan in its own task; status page, review set, readiness page, task proposals, backlog, project status and three logs follow. One new condition for U05-NB and U06-NB: the amendment for the source address in lists.
+- **Corrected openly:** the task proposals said that the website's reader and adapter need no change.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S2 of [[DPT-PLAN-020_U06_Read_Service]].
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S44 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication of the new commits of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) and sends the request for r3. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S45: the plan for U06 after its second review, an amendment for lists
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, shared with DPT-PLAN-020 S3 and DPT-PLAN-021 S1 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `80d6540bb2fabdd77e7ac4aced97dabec1db0902`. Full record: [[2026-12-26_DPT-PLAN-015_S45_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S45_Summary]].
+
+- **Publication (Human Owner, "Publish PR 63"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at the starting SHA, still Draft, 2026-12-25 at 18:58 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only):** DPT-PLAN-020 r3: seven findings closed, one new, `CHANGES REQUIRED` for this point only. Answered in r4, not confirmed.
+- **Work:** the plan in its own task; DPT-PLAN-021, a proposed amendment to READ-1, on its own branch; status page, review set, readiness page, task proposals, backlog, project status and three logs follow.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S3 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S45 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication and sends the two requests. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S46: the plan for U06 accepted, the amendment for lists corrected
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, shared with DPT-PLAN-020 S4 and DPT-PLAN-021 S2 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `08258e43cb62688c01ed8bb025a967af5555a4bc`. Full record: [[2026-12-26_DPT-PLAN-015_S46_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S46_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at the starting SHA and the new Draft [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), 2026-12-26 at 05:38 UTC. The permission has ended.
+- **Reviewer decisions (ChatGPT, planning only):** DPT-PLAN-020 r4 accepted; DPT-PLAN-021 r1 one finding, answered in r2, not confirmed. **Owner:** P20-1 yes, P20-2 yes.
+- **Work:** the two plans in their own tasks; register revision 14; [[2026-12-26_1330_DPT-PLAN-015_Core_Continuity_Pack]]; status page, review set, readiness page, task proposals, backlog, project status and three logs follow.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S4 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S46 is LOCAL_ONLY.
+- **Next action:** section M of the continuity pack. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.

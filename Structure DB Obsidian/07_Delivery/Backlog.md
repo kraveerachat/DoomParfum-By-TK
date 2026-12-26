@@ -1097,3 +1097,39 @@ All other rows and the order of the core units are unchanged. MC-2 is in force w
 | DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) | Draft at `3b7bed6`. U01 corrections confirmed; S42 LOCAL_ONLY | Publication with Ready for Review; Owner merge |
 
 All other rows are unchanged. MC-2 is in force with the merge of #62.
+
+## 2026-12-26 — PR Workstream Index update: DPT-PLAN-020 allocated, #62 merged
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | NOT CREATED; `plan/dpt-plan-020-read-service`, base `6816fd1` | r2 `8c52488`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P20-1, P20-2; receipt; Owner merge |
+| DPT-PLAN-015, real catalogue | [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) **MERGED,** `6816fd1` | S43 is on the branch of DPT-PLAN-020, LOCAL_ONLY | No PR for records alone |
+
+MC-2 is in force. `IMP-READ-02` is only a proposed ID for the later building task. All other rows are unchanged.
+
+## 2026-12-26 — PR Workstream Index update: DPT-PLAN-020 r3 (DPT-PLAN-015 S44)
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) Draft at `9137118` | r2: CHANGES REQUIRED, seven findings. r3 `3520463`, LOCAL_ONLY | Publication; confirmation of r3; P20-1, P20-2; receipt; Owner merge |
+| **Amendment: source address in lists** (no ID yet) | NOT CREATED | Needed before U05-NB and U06-NB are built. Two ways in DPT-PLAN-020 r3, section 7 | After the confirmation of r3: an own planning text |
+
+All other rows are unchanged.
+
+## 2026-12-26 — PR Workstream Index update: DPT-PLAN-020 r4, DPT-PLAN-021 allocated (DPT-PLAN-015 S45)
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) Draft at `80d6540` | r3: seven findings closed, one new (F20-R3-01). r4 `64e8eae`, LOCAL_ONLY | Publication; confirmation of r4; P20-1, P20-2; receipt; Owner merge |
+| **DPT-PLAN-021,** amendment to READ-1: source address in lists | NOT CREATED; `plan/dpt-plan-021-read-1-source-address`, base `6816fd1` | r1 `c725fdd`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P21-1; receipt; Owner merge |
+
+DPT-PLAN-021 replaces the row "Amendment: source address in lists (no ID yet)". All other rows are unchanged.
+
+## 2026-12-26 — PR Workstream Index update: DPT-PLAN-020 accepted, DPT-PLAN-021 r2 (DPT-PLAN-015 S46)
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) Draft at `08258e4` | r4 `64e8eae`: ACCEPT AS PLANNING; P20-1 and P20-2 yes; receipt written. New commits LOCAL_ONLY | Publication, Ready for Review; Owner merge |
+| **DPT-PLAN-021,** amendment to READ-1: source address in lists | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) Draft at `d9f9e1e` | r1: CHANGES REQUIRED, F21-01. r2 `462ede3`, not confirmed, LOCAL_ONLY | Publication; confirmation of r2; P21-1; receipt; Owner merge **after #63** |
+
+All other rows are unchanged.

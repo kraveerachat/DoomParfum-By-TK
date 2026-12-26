@@ -1,0 +1,217 @@
+DPT-PLAN-020 r2 — Planning Review
+REVIEWER: ChatGPT, GPT-6.2, OpenAI.
+DATE: 2026-12-26, Asia/Bangkok.
+I wrote none of the reviewed text: YES.
+I have previously provided planning advice and reviewed related DoomParfum contracts, including DPT-PLAN-017, DPT-PLAN-018 and DPT-PLAN-019. This review continues that conversation.
+This is a planning and contract-consistency review only. It is not an independent security assessment, runtime verification or implementation authorization.
+1. Candidate verification
+PR: #63, open and Draft.
+Published head:
+`9137118276ff22d6493414cb8923c68104ee85d1`
+Reviewed plan revision:
+`8c52488e99a928cbedb653d0c7226d08911a55ee`
+Base main:
+`6816fd1cb2c3bb72d82627e37aa468a6c77ec598`
+Plan SHA-256, independently computed from the retrieved file bytes:
+`b31668f9ae313ef962ad7350f8e82db64ac5eb10252af38a3b8bb1eefc09ec0c`
+Git blob:
+`7e8cdbf6f7e3582fd267a948f04ca4dfcf3db3ae`
+All values match the review request. The plan retrieved at its revision commit is identical to the plan at the published PR head.
+PR #63 contains 16 changed files, all documentation.
+2. Material reviewed
+At base `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`:
+
+* Post_PR30_First_Readonly_Web_Slice_ADR: READ-1 and READ-BUDGET-1.
+* DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan, particularly section 8.
+* Post_PR30_APP03_Separate_UI_Server_Contract_Proposal_r8, particularly sections 3, 4 and 11.
+* Post_PR30_U03_Application_Principal_Contract_r7, particularly sections 5B, 5C and 6.
+* DPT-PLAN-019_Read_Contract_Name_and_Brand, particularly sections 2, 3, 4 and 13.
+* Post_PR30_Backend_Stack_ADR_r4, section 4.7.
+* Post_PR30_Principal_and_Authorization_Plan, final authorization and publication boundary.
+* Post_PR30_U03_Amendment_Acceptance_Stages, Stage D and Stage O requirements.
+
+At U03 commit `21f73e90774f086e163f7de7d345725445820194`:
+
+* `service/app.py`
+* `service/config.py`
+* Relevant portions of `service/principal/primitive.py`
+* Relevant portions of `service/principal/broker.py`
+
+All requested contract documents were accessible.
+Not accessible from the published candidate:
+
+* The author's private experimental scripts and complete execution logs.
+* The unpublished VS Code S8 handoff containing the exact contents of FB-05, FB-06, FB-07 and FB-10.
+
+The reported experiments are accepted as author-reported observations only.
+3. Answers to the six questions
+Q20-1 — NOT SATISFIED
+The overall order of request validation, authorization, database projection, bounded serialization, final re-evaluation and controlled handoff is consistent with the intended architecture.
+Executing the final handoff before database-connection cleanup is a reasonable direction.
+However, the confirmation request association, epoch requirements and late-refusal classification are not fully preserved.
+See F20-01, F20-02 and F20-04.
+Actual controlled enqueue remains BLOCKED / NOT DEMONSTRATED. The author's trial does not close that gate.
+Q20-2 — SATISFIED
+Both decisions in section 6 are acceptable as planning, subject to the following interpretation.
+404 representation: selecting the `unavailable` safe error with HTTP 404 is consistent with READ-1 and resolves the first ambiguity recorded in DPT-PLAN-017 section 8.
+Shorter complete page: READ-1 permits up to 20 items and does not require the requested maximum to be returned on every successful page.
+A deliberately constructed, complete, bounded prefix of authorized items may therefore be a valid successful page, rather than a truncated response.
+This interpretation requires:
+
+* Selection of the complete bounded page before publication.
+* No incomplete record, shortened mandatory credit or partial JSON.
+* A continuation based on the last emitted item.
+* `has_more` supported by an independently authorized additional item.
+* Final verification of the emitted items and the additional item used to establish continuation.
+* `temporarily_unavailable` if no compliant bounded projection can be produced.
+
+Under these conditions I do not require a separate READ-1 amendment merely to permit shorter complete pages.
+An empirical example of the largest record is not an exhaustive proof of its maximum serialized size. See F20-06.
+Q20-3 — NOT SATISFIED
+The specialized catalogue-item restriction against source URLs is stronger than the general nullable provenance field.
+However, choosing `source_url: null` for every list item does not by itself establish that all required attribution notices remain complete.
+DPT-PLAN-019 r4 requires a complete origin and explicitly includes the source address in A2 and E1–E4.
+The plan must reconcile the actual list representation with those already-accepted eligibility requirements. It must not silently discard required attribution information.
+See F20-03.
+Q20-4 — NOT SATISFIED
+An empty `epochs` value is not an adequate implementation contract for this scope.
+SUS-1 r8 section 11, rule 3 and LO-11 explicitly assign rights and selection epochs to U06.
+U03 section 5B, O-PUB and section 5C PH-5 and PH-10 require applicable epoch consistency and publication-record invalidation.
+DPT-PLAN-019's database final check does not remove these conditions. The final check, cursor mark and authority epoch requirements have different purposes.
+The accepted residual concerning bytes already handed off does not automatically authorize a later successful confirmation under an invalidated rights or selection decision.
+See F20-01.
+Q20-5 — SATISFIED
+Assigning the service side of the P1 encrypted hop to U06-NB is a reasonable planning allocation.
+The existing U03 candidate is a disposable development implementation; it does not itself demonstrate the complete P1 channel.
+This allocation must remain subject to P20-2, the separate pre-implementation review, and every applicable operational gate.
+The scope of this allocation and its downstream verification need clarification, as described in F20-05.
+This answer is not approval of a particular TLS or credential implementation.
+Q20-6 — NOT SATISFIED
+The acceptance table contains a useful set of 21 criteria, and most are suitable future test requirements.
+However, it does not yet distinguish every applicable contract outcome precisely enough, and several required integration observations are absent or ambiguous.
+See F20-02, F20-04, F20-05 and F20-06.
+4. Findings
+F20-01 — HIGH
+Sections 4, 8, 13 and 15: applicable rights and selection epoch requirements are removed rather than satisfied.
+The plan explicitly supplies an empty epoch set and substitutes the database final check for the epoch conditions required by U03 and SUS-1.
+The final check establishes a bounded database observation. It does not by itself establish compliance with the separate authority and publication-record lifecycle requirements.
+The plan also extends the accepted residual for already handed-off bytes to a later confirmation without an adequate governing contract change.
+Required correction:
+Preserve the applicable rights and selection epoch conditions and their role in publication-record eligibility and confirmation.
+If the existing design cannot provide them, explicitly identify the unresolved contract requirement and retain the blocker until a suitable design or separately reviewed amendment exists.
+Do not treat an empty epoch set, the author's trial or the 100 ms gate as sufficient evidence for removing this requirement.
+Retain the independent security review.
+F20-02 — MEDIUM
+Sections 3, 9 and T20-14: contradictory request-reference semantics for confirmation.
+Section 3 declares that `DPT-Request-Ref` is new for every call, while the confirmation body contains only the publication handle.
+SUS-1 UP-02 and U03 PH-5 require confirmation to be associated with the original read request's reference.
+The current text does not consistently distinguish the reference of the read being confirmed from any separate correlation reference of the confirmation operation.
+Required correction:
+Define the original-read association unambiguously without changing the frozen READ-1 envelope.
+Make the successful confirmation, incorrect association, replay and wrong-owner expectations explicit in T20-14. Preserve PH-6, including its requirement that an incorrect presentation must not change the valid record.
+F20-03 — MEDIUM
+Sections 7, 11 and T20-11: unconditional omission of the source address is not reconciled with DPT-PLAN-019.
+The catalogue-specific URL restriction makes the author's proposed representation understandable.
+Nevertheless, the accepted U05 contract requires complete authorized origin information. The fact that the website accepts a null URL is not evidence that the corresponding attribution remains sufficient.
+DPT-PLAN-019 also explains that the stored permission does not establish whether naming the address is obligatory.
+Required correction:
+Define the list eligibility and attribution rule consistently with both governing contracts.
+Do not represent a field as usable when a required notice would be omitted. Where a compliant representation cannot be established, preserve the appropriate unavailable or excluded state and the authorized paging semantics.
+If this requires a material change to DPT-PLAN-019 or READ-1, identify it as such and use the normal amendment procedure.
+Include acceptance evidence for both an allowed omission and a case in which the omission cannot be permitted.
+This finding does not determine the actual licensing rights of any real source.
+F20-04 — MEDIUM
+Sections 4, 8, 9 and T20-08: late refusal outcomes are not consistently defined.
+SUS-1 section 11 distinguishes authorization invalidation before response start, internal faults, and the inability to complete a response after its start has been handed off.
+Section 4 of the new plan broadly assigns 503 or connection closure to step 5e, and section 8 assigns 503 when the final session check for a 404 response fails.
+That does not preserve the complete authentication-required versus internal-fault distinction.
+The acceptance test also does not clearly differentiate a definite non-acceptance from an uncertain handoff.
+Required correction:
+Use one consistent refusal and terminal-state oracle derived from U03 T-1 through T-6 and SUS-1 section 11.
+Specify which failures require authentication_required, which require temporarily_unavailable, and which require response termination.
+Do not claim that an uncertain handoff delivered no bytes.
+Keep the proposed one-step mechanism subject to later technical verification.
+F20-05 — MEDIUM
+Section 10, section 14 and T20-15: the P1 work-package boundary is incomplete.
+The proposed ownership allocation is reasonable, but P1 is not exclusively a catalogue-response feature.
+The same component boundary is relevant to authentication, session operations and confirmation. The plan must not leave older service routes outside its accepted transport requirements.
+Furthermore, T20-15 mentions verification on the website's side while section 12 does not authorize website source changes and section 16 assigns that side to U07-B.
+Required correction:
+Explicitly define the service-wide scope, required credential-lifecycle behavior, test scope and the handoff between U06, the affected U03 components and U07-B.
+Distinguish service-side verification using authorized fixtures from eventual verification of the real website integration.
+Any affected accepted U03 behavior must receive appropriate regression and review evidence. Preserve all Stage O conditions.
+The Owner may retain the proposed allocation under P20-2.
+F20-06 — MEDIUM
+Sections 11 and 13: incomplete or ambiguous acceptance evidence.
+The plan identifies the U05 additional-item version as a wish, although that information is needed for the final check establishing `has_more`.
+The acceptance table also does not fully enumerate the applicable publication-record and U06 integration requirements.
+Examples include:
+
+* The required internal information for verifying the independently authorized continuation item.
+* The maximum bounded representation and the refusal outcome if a compliant record does not fit.
+* Applicable publication-record capacity, reservation, expiry and reclamation requirements.
+* Consistent confirmation outcomes under the controlling U03 and SUS-1 oracle.
+* The difference between author experiments and verification of the actual integrated service.
+
+Required correction:
+Make the necessary U05-to-U06 interface requirements normative rather than optional.
+Reference the governing acceptance oracle directly and add or refine acceptance rows for the missing integration observations.
+Do not replace inherited mandatory requirements with the narrower list of author experiments.
+No test in section 15 is promoted to independent acceptance evidence.
+F20-07 — LOW
+Section 3: request-language forwarding discrepancy.
+SUS-1 SP-02 includes the request's language among the metadata forwarded to the service.
+The new plan states that the visitor's language is not sent.
+It is reasonable that the service's fixed READ-1 response does not depend on language, but that is different from omitting an existing required metadata element.
+Required correction:
+Reconcile the wording with SP-02 and distinguish internal metadata from language-neutral response generation.
+Do not add a new key to the frozen READ-1 request schema.
+5. Author experiments and limitations
+The reported 20/20 plain and 20/20 encrypted author trials are useful feasibility observations.
+They do not demonstrate:
+
+* The complete real database and authorization path.
+* Independent functional correctness.
+* Actual security acceptance.
+* The complete controlling publication and confirmation requirements.
+* UP-G1 or the complete U07-B integration.
+
+The plan correctly leaves the controlled-enqueue gate open. Preserve that distinction.
+6. Twin-workstream coordination
+Workstream A has reported four frontend-to-U06 handoff points:
+FB-05, FB-06, FB-07 and FB-10.
+Their exact contents were not included in this published review candidate.
+Before finalizing the successor revision, read the actual VS Code S8 handoff and reconcile each point against DPT-PLAN-020.
+Do not assume the points were resolved merely because both agents worked on the same general interface.
+This is a coordination requirement, not an additional confirmed finding against the unavailable frontend document.
+7. Not run
+
+* U03 service tests.
+* U04/U05 database tests.
+* U06 implementation tests.
+* Browser or screen-reader tests.
+* Author experimental scripts.
+* Controlled-enqueue runtime verification.
+* Independent security assessment.
+* Documentation validator on a local repository checkout.
+
+Performed: read-only GitHub retrieval, candidate identity verification, independent SHA-256 computation and static contract-consistency analysis.
+No repository file, PR state, database or production resource was modified.
+8. Final verdict
+RESULT: CHANGES REQUIRED
+Findings:
+
+* HIGH: 1
+* MEDIUM: 5
+* LOW: 1
+
+The U06 planning effort is legitimate and useful. Continue it in PR #63.
+Prepare revision 3, correct the seven findings together, preserve the exact original review and provide a successor-review request identifying the new candidate.
+P20-1 and P20-2 remain Owner decisions after the necessary review.
+Do not start implementation because of this review.
+No claim, identity, right, review gate, real login, building start, publication or merge is approved.
+U03 and the remaining Core Catalogue Foundation blockers remain unchanged.
+SECURITY_APPROVAL=NO
+IMPLEMENTATION_AUTHORIZED=NO
+PRODUCTION_MUTATION_PERFORMED=NO
+OWNER_MERGE_ONLY=YES

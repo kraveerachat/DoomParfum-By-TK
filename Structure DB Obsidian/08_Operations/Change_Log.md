@@ -1458,3 +1458,19 @@ The pages follow the merge of DPT-PLAN-019. The status page has one list of cond
 ## 2026-12-25 — DPT-PLAN-015 S42: planning review of U01 r14 complete
 
 New record of ChatGPT's confirmation. The pages follow; the timeline names the authorized run of the checking program. The Owner page shows U3 as answered. Contract r14, the claim guide, claim states and gates are unchanged. [[2026-12-25_DPT-PLAN-015_S42_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 r2 and DPT-PLAN-015 S43
+
+New: plan for the read service of name and brand, its task note and review request; one page with the readiness and first steps of U01 to U07-B. The pages follow the merge of #62 (MC-2 in force). Corrected: "nothing more before U05" for the plan of U06. No code, contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S43_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 r3 and DPT-PLAN-015 S44
+
+New: revision 3 of the plan for the read service, the unchanged review of revision 2 with its record, and the request for the confirmation. Corrected in the task proposals: the website's reader and adapter do need changes. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S44_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 r4, DPT-PLAN-021 r1 and DPT-PLAN-015 S45
+
+New: revision 4 of the plan for the read service, which separates the tests of the service from those of the website; the unchanged delta review of revision 3 with its record; the request for the confirmation. On its own branch: DPT-PLAN-021, a proposed amendment to READ-1 for the source address in lists. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S45_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 accepted, DPT-PLAN-021 r2 and DPT-PLAN-015 S46
+
+New: the unchanged final review of DPT-PLAN-020 r4 with its record; register revision 14; the receipt; the request for the security review of the service; a continuity pack. On the branch of #64: DPT-PLAN-021 r2 and the unchanged review of r1. The plan of the read service itself was not changed. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S46_Report]]

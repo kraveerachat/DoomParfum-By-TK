@@ -19,7 +19,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-019-read-contract`, from `main` `508fb9faa42fa40b7f7c298f759bf12926da48a1` |
 | PR | [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61), **MERGED** by the Owner on 2026-12-25 at 15:43:09 UTC, merge commit `d2adca8b2bc2944f83346797ddc75918f867ef2a` |
-| State | **Planning finished.** r4 is on `main`; P19-1 and P19-3 are in force. MC-2 (P19-2) also needs register revision 13 on `main` (#62). **No building task may start** |
+| State | **Planning finished.** r4 is on `main`; P19-1 and P19-3 are in force. MC-2 (P19-2) is in force too, since the merge of #62 on 2026-12-25 at 16:51:16 UTC (`6816fd1`). **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-25: no branch, commit, note or PR used `DPT-PLAN-019` or `IMP-DB-03`.
