@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-26 — Read service plan: seven findings closed, one correction left; amendment for lists proposed
+
+Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.
+
+- **[#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) is a Draft PR** at `80d6540` with r3 (Owner: "Publish PR 63", 2026-12-25 at 18:58 UTC). No merge.
+- **ChatGPT checked r3:** all seven findings closed as planning, one new MEDIUM finding, `CHANGES REQUIRED` for this point only ([[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]). One test mixed the service with the website. **r4 separates them; not confirmed yet.**
+- **New: DPT-PLAN-021,** an amendment to READ-1 on its own branch. It lets a list carry the source address; without a decision the list would be empty. Proposed, not reviewed; the Owner decides (P21-1).
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S45_Report]].
+
 ## 2026-12-26 — Plan for the read service: seven findings, revision 3 written
 
 Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.

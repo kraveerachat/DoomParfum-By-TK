@@ -73,14 +73,14 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 |---|---|---|---|
 | Stored perfume and brand with evidence, and the rule function "eligible" | IMP-DB-02 | IMP-DB-03, as the second, independent text of the rule | DPT-PLAN-018, section 6; T19-03 |
 | `list_page`, `get_profile`, `final_check`; versions, mark, end date, time of the database | IMP-DB-03 | IMP-READ-02 | DPT-PLAN-019, sections 3, 4, 6 |
-| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r3, **proposed, not reviewed** (r2: CHANGES REQUIRED). Section 11.1 there lists nine things that IMP-DB-03 must deliver |
+| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r4, **proposed.** r3: seven findings closed, one narrow correction asked for; r4 answers it, not confirmed. Section 11.1 there lists nine things that IMP-DB-03 must deliver. **Section 13 is what IMP-READ-02 must show; section 13.1 is what U07-B must show** (T20-W1 to T20-W11) |
 | The shared cases in `web/tests/read-1-cases/` | IMP-READ-01 | All three; the only copy | DPT-PLAN-017 |
 
 | Unit | Waits for |
 |---|---|
-| **U05-NB** (IMP-DB-03) | U04-NB on `main`; DATA-04; security review of DPT-PLAN-019, sections 2, 4, 5 and 7 (request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]); **the amendment for the source address in lists** (DPT-PLAN-020 r3, section 7), because one of its two ways changes `list_page`; an exact task. **MC-2 is met.** T19-18 is not satisfied until this task shows it |
-| **U06-NB** (proposed IMP-READ-02) | U05-NB on `main`; DPT-PLAN-020 reviewed, accepted and merged; the same amendment; security review of its sections 4, 5, 8, 9 and 10; an exact task |
-| **U07-B** | U06-NB on `main`; sign-in; H-1, H-2; UP-G1; an own plan |
+| **U05-NB** (IMP-DB-03) | U04-NB on `main`; DATA-04; security review of DPT-PLAN-019, sections 2, 4, 5 and 7 (request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]); **a decision about the source address in lists** (DPT-PLAN-020, section 7), because one of the two ways changes `list_page`. Way A is proposed as DPT-PLAN-021, an own text on its own branch; an exact task. **MC-2 is met.** T19-18 is not satisfied until this task shows it |
+| **U06-NB** (proposed IMP-READ-02) | U05-NB on `main`; DPT-PLAN-020 reviewed, accepted and merged; the same decision. **It does not wait for the website;** security review of its sections 4, 5, 8, 9 and 10; an exact task |
+| **U07-B** | U06-NB on `main`; sign-in; H-1, H-2; UP-G1; an own plan, which takes over T20-W1 to T20-W11 |
 
 ## 6. For Workstream A (website, IMP-WEB-05)
 
@@ -90,7 +90,7 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 |---|---|
 | `main` is `6816fd1`. MC-2 is in force | Documents only. The branch of #56 has taken it in locally |
 | New branch `plan/dpt-plan-020-read-service` | Changes these shared pages: `Project_Status`, `Backlog`, `Decision_Log`, `Change_Log`, `Agent_Run_Log`. If #56 is merged first, this branch takes in `main` and keeps both sides, and the other way round |
-| For U07-B, later | Every answer that is used must be confirmed within 2 seconds. A list may hold fewer records than asked for, with a next page. The source address in a list is open: without an amendment a perfume may appear in a list only if its permission allows to leave the address out (DPT-PLAN-020 r3, section 7). FB-05, FB-06, FB-07 and FB-10 of your list are answered in section 11.2 there. For a brand, "Reviewed on" and "Rights checked on" say more than is known (DPT-PLAN-019, section 2) |
+| For U07-B, later | Every answer that is used must be confirmed within 2 seconds. A list may hold fewer records than asked for, with a next page. The source address in a list is open: without an amendment a perfume may appear in a list only if its permission allows to leave the address out (DPT-PLAN-020, section 7). With DPT-PLAN-021 (proposed) the answer for a list carries the address; that alone does not put it on the page. **What the pages must show for each refusal is now listed for you** in section 13.1 of DPT-PLAN-020 r4; it is required, not tested, and nothing of it is needed for the preview without data. FB-05, FB-06, FB-07 and FB-10 of your list are answered in section 11.2 there. For a brand, "Reviewed on" and "Rights checked on" say more than is known (DPT-PLAN-019, section 2) |
 
 ## 7. The way to the first visible perfume
 
@@ -98,7 +98,7 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 now, side by side   E2 and E3 ► rest of U03 stage D (S1-R)
                     U01 security review (U1) ► Q-F ► BatchA ► planning PR of U01
                     reviews of the write role and the reading login (S1-R)
-                    planning review of DPT-PLAN-020 r3 ► amendment for lists
+                    confirmation of DPT-PLAN-020 r4; review of DPT-PLAN-021 (lists)
 then                U04-NB ► U05-NB ► U06-NB ► U07-B, with invented rows
 beside it           seven signed claims, identity by two people, look at the maker's page,
                     permission to store and to show, P18-6a, U03 stage O with W-R7

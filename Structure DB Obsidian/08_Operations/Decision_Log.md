@@ -996,3 +996,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Routine decisions of the agent, proposals until the plan is accepted:** one number for rights and selection for each login, a shared lock and a second look at the confirmation; 401 only if the session has ended; a list shows a perfume without its source address only if that is recorded as allowed.
 - **Named, not decided:** the amendment for the source address in lists, way A (READ-1) or way B (DPT-PLAN-018 and -019).
 - **Not decided:** P20-1, P20-2, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — DPT-PLAN-020 r3 reviewed; r4 and DPT-PLAN-021 r1 written (DPT-PLAN-015 S45)
+
+- **Publication authorization (Human Owner), ended:** "Publish PR 63": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `80d6540bb2fabdd77e7ac4aced97dabec1db0902`, still Draft, 2026-12-25 18:58Z.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** F20-01 to F20-07 closed at the planning level; new F20-R3-01, MEDIUM; `CHANGES REQUIRED` for this point only. Way A for lists, as advice. Nothing run; no security approval. [[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]
+- **Routine decisions of the agent, proposals until the plans are accepted:** the acceptance of U06-NB needs no page of the website, and eleven lines are carried forward to U07-B (DPT-PLAN-020 r4, section 13.1); the amendment is an own task, DPT-PLAN-021, with an own branch, because it changes an accepted contract and has an own verdict.
+- **Not decided:** P20-1, P20-2, P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

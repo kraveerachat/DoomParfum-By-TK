@@ -1115,3 +1115,12 @@ MC-2 is in force. `IMP-READ-02` is only a proposed ID for the later building tas
 | **Amendment: source address in lists** (no ID yet) | NOT CREATED | Needed before U05-NB and U06-NB are built. Two ways in DPT-PLAN-020 r3, section 7 | After the confirmation of r3: an own planning text |
 
 All other rows are unchanged.
+
+## 2026-12-26 — PR Workstream Index update: DPT-PLAN-020 r4, DPT-PLAN-021 allocated (DPT-PLAN-015 S45)
+
+| Task | PR | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) Draft at `80d6540` | r3: seven findings closed, one new (F20-R3-01). r4 `64e8eae`, LOCAL_ONLY | Publication; confirmation of r4; P20-1, P20-2; receipt; Owner merge |
+| **DPT-PLAN-021,** amendment to READ-1: source address in lists | NOT CREATED; `plan/dpt-plan-021-read-1-source-address`, base `6816fd1` | r1 `c725fdd`, not reviewed, LOCAL_ONLY | Draft PR; planning review; P21-1; receipt; Owner merge |
+
+DPT-PLAN-021 replaces the row "Amendment: source address in lists (no ID yet)". All other rows are unchanged.
