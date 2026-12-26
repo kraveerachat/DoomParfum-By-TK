@@ -1,0 +1,19 @@
+## Appendix A — Separate actual review: DPT-PLAN-020 r4, PR #63
+
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed repository text: YES. Continuing reviewer in the existing DoomParfum conversation; I issued the earlier F20 findings and F20-R3-01. This is a bounded planning confirmation, not a new independent security review.
+
+READ AT:
+- Published head: 08258e43cb62688c01ed8bb025a967af5555a4bc.
+- Exact r4 plan: 64e8eae09c24ee80b8a21cb5aab0ddef3b518de2.
+- Git blob: 9b320750e5687d2d4f417494ccbaca35a789abdb.
+- SHA-256 calculated independently from retrieved file bytes: 44ea7bfa8d40ca4e013d2afdf5aaa7835b8ed49e797b8defda217fe3dcaa36eb; 61,459 bytes. Matches handoff and published blob.
+- Read the r4 confirmation request and the specified sections 3, 10, 11.2–14, 16–18; cross-checked SUS-1 r8 LO-11, APP03-T48/T52/T56, READ-1 and shared cases plan at base 6816fd1cb2c3bb72d82627e37aa468a6c77ec598. Also read the now-published S8 frontend open-points handoff and web validator at #56 e95dead51c09314f2ad831897d4b3ba6864b06bd.
+- Public files needed for the bounded question opened. The author's Windows checkout, private trial code/logs and local listener evidence were not independently available.
+
+F20-R3-01: CLOSED.
+Section 13 and T20-12 now restrict U06 acceptance to service responses, validation, codes/status and transport result with a test client and unchanged validator, without opening pages. Section 13.1 explicitly allocates T20-W1 to T20-W11 to U07-B with an actual website and accepted service. It carries the refusal/display behaviors, confirmation, cancellation, internal metadata, integration and UP-G1 obligations forward without treating any of them as tested. The split of APP03-T48/T52/T56 preserves their service portion and separately identifies their website portion (W7/W8/W9). Sections 10/11.2/14/16 agree with the ownership boundary. The unchanged validator does return the typed safe error code, so T20-12's comparison is meaningful as a plan. The section 3/T20-01 language comparison specifies fresh metadata exceptions, preserving language neutrality.
+
+Q20-6: SATISFIED AS PLANNING for the previously outstanding issue. Did r4 reopen or weaken any of seven closed findings? NO, within reviewed delta. NEW FINDINGS: none. All earlier technical/security/runtime obligations and separate source-address amendment remain in place.
+
+RESULT: ACCEPT AS PLANNING for exactly r4 above.
+NOT RUN: author experiments, U03/database/U05/U06 tests, web/browser/accessibility tests, security assessment. No actual runtime acceptance, claim/identity/right, building start, gate release, publication or merge. P20-1/P20-2 still require actual Owner decisions.
