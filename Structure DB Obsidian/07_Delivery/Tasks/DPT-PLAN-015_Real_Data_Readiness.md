@@ -784,3 +784,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, sh
 - **Checks, not run, limits:** in the entry S3 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S45 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication and sends the two requests. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S46: the plan for U06 accepted, the amendment for lists corrected
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, shared with DPT-PLAN-020 S4 and DPT-PLAN-021 S2 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `08258e43cb62688c01ed8bb025a967af5555a4bc`. Full record: [[2026-12-26_DPT-PLAN-015_S46_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S46_Summary]].
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at the starting SHA and the new Draft [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), 2026-12-26 at 05:38 UTC. The permission has ended.
+- **Reviewer decisions (ChatGPT, planning only):** DPT-PLAN-020 r4 accepted; DPT-PLAN-021 r1 one finding, answered in r2, not confirmed. **Owner:** P20-1 yes, P20-2 yes.
+- **Work:** the two plans in their own tasks; register revision 14; [[2026-12-26_1330_DPT-PLAN-015_Core_Continuity_Pack]]; status page, review set, readiness page, task proposals, backlog, project status and three logs follow.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S4 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S46 is LOCAL_ONLY.
+- **Next action:** section M of the continuity pack. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.

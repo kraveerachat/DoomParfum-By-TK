@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-020-read-service`, from `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| PR | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), Draft at `80d6540bb2fabdd77e7ac4aced97dabec1db0902`. The commits of S3 are LOCAL_ONLY |
-| State | The seven findings on r2 are closed as planning. r3: `CHANGES REQUIRED` for one narrow point, F20-R3-01. **r4 answers it and is not confirmed.** Nothing is in force. **No building task may start** |
+| PR | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), Draft at `08258e43cb62688c01ed8bb025a967af5555a4bc`. The commits of S4 are LOCAL_ONLY |
+| State | **r4 is accepted as planning** by the reviewer and the Owner (P20-1, P20-2). The receipt is written. In force with the Owner's merge of #63. **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-26: no branch, commit, note or PR used `DPT-PLAN-020` or `IMP-READ-02`.
@@ -95,3 +95,23 @@ State: CLOSED. 2026-12-26. Class A, part of a sprint (§4.8). Starting SHA `80d6
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S45_Report.md` | `df4cfaa06266ecf0d91366a682d22494621b7466e0cd7a052c7194e3e16955ac` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S45_Summary.md` | `010ca7eb4bc6dd264db6012bf8e557042061ba97da1f15b4503842292c24b442` |
+
+### Session S4: r4 accepted as planning, Owner decisions, receipt
+
+State: CLOSED. 2026-12-26. Class A, part of a sprint (§4.8). Starting SHA `08258e43cb62688c01ed8bb025a967af5555a4bc`.
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at the starting SHA with a new description, still Draft, 2026-12-26 at 05:38 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** r4 (`64e8eae09c24ee80b8a21cb5aab0ddef3b518de2`) **ACCEPT AS PLANNING.** F20-R3-01 closed, Q20-6 satisfied as planning, no new finding. Nothing run, no security approval. [[2026-12-26_DPT-PLAN-020_r4_Confirmation]]
+- **Human Owner decisions,** asked and answered together: **P20-1 yes; P20-2 yes.** Exact words and limits: [[Post_PR30_Owner_Decision_Register]], section 24.
+- **Work:** review record, register revision 14, receipt, request for the security review [[2026-12-26_DPT-PLAN-020_Handover_Security_Review_Request]]. **The plan was not changed after the review.** The one receipt: `08_Operations/Receipts/2026-12-26_132427_DPT-PLAN-020_Read_Service_Planning.md`.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 51 messages (`--task IMP-P1-02`), not a clean result, 0 caused by this branch; `git diff --check` clean; scan for private data and secrets 0 hits. No trial was repeated.
+- **Not run:** T20-01 to T20-28 and T20-W1 to T20-W11; tests of U03, database and website (no code changed); security review.
+- **Limits:** the gate of SUS-1 for the controlled handing over and UP-G1 stay open. No building task may start.
+- **Next action:** publication of the new commits and Ready for Review, if the Owner allows it; then the merge by the Owner. The merge is recorded on the branch of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64).
+
+**The report and summary are shared (§4.8).** Record task DPT-PLAN-015, session S46, on this branch, commit `a7ed0c1aad722dd176bf8a52730ba576baa11784`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Report.md` | `4e946f290276cc3f473c522562e9ffa8997f12555ba2c86f1c796c55f0f5fe9d` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Summary.md` | `8aa39fe6c12a75f14671bc95fd7a605e1ac1755c16188577ba6238720b6f44b6` |
