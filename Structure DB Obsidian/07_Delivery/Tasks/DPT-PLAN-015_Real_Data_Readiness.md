@@ -772,3 +772,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A, shared with DPT
 - **Checks, not run, limits:** in the entry S2 of [[DPT-PLAN-020_U06_Read_Service]].
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S44 is LOCAL_ONLY.
 - **Next action:** the Owner decides about the publication of the new commits of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) and sends the request for r3. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S45: the plan for U06 after its second review, an amendment for lists
+
+State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, shared with DPT-PLAN-020 S3 and DPT-PLAN-021 S1 (§4.8). Branch `plan/dpt-plan-020-read-service`, starting SHA `80d6540bb2fabdd77e7ac4aced97dabec1db0902`. Full record: [[2026-12-26_DPT-PLAN-015_S45_Report]]; summary: [[2026-12-26_DPT-PLAN-015_S45_Summary]].
+
+- **Publication (Human Owner, "Publish PR 63"), done before this session:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at the starting SHA, still Draft, 2026-12-25 at 18:58 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only):** DPT-PLAN-020 r3: seven findings closed, one new, `CHANGES REQUIRED` for this point only. Answered in r4, not confirmed.
+- **Work:** the plan in its own task; DPT-PLAN-021, a proposed amendment to READ-1, on its own branch; status page, review set, readiness page, task proposals, backlog, project status and three logs follow.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the entry S3 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S45 is LOCAL_ONLY.
+- **Next action:** the Owner decides about the publication and sends the two requests. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
