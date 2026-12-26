@@ -5,16 +5,16 @@ type: planning_proposal
 status: proposed
 owner: human-owner
 updated: 2026-12-26
-revision: r3
+revision: r4
 tags: [doomparfum, planning, service, read, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Read service for the name and the brand of a perfume (U06, first part)
 
-**Planning only, revision 3.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-020_U06_Read_Service]]. Nothing here is in force before the Owner merges it. The merge starts no building task and allows no real perfume to be shown.
+**Planning only, revision 4.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-020_U06_Read_Service]]. Nothing here is in force before the Owner merges it. The merge starts no building task and allows no real perfume to be shown.
 
-Revision 2 was reviewed on 2026-12-26 with the result `CHANGES REQUIRED` and seven findings: [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]. Section 18 says where each one is answered. **Sections 2, 5 and 6.1 are unchanged.**
+Two reviews on 2026-12-26. Revision 2: `CHANGES REQUIRED`, seven findings ([[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]). Revision 3: **all seven closed as planning findings,** one new finding, F20-R3-01 ([[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]). Revision 4 answers this one: **which test belongs to the service, and which to the website** (section 13). No rule for the service was changed. Section 18 lists every changed place.
 
 ## 1. Goal
 
@@ -64,7 +64,7 @@ READ-1 leaves the paths open. Proposed:
 - A refusal has the form `Post30SafeError.v1`, which needs a `request_ref`. It repeats the one of the read; if the request has no valid one, U03's `new_request_ref` makes one.
 - The confirmation is no operation of READ-1 and has a schema name of its own. **READ-1 stays as it is.**
 
-**The language is passed on, but no answer depends on it.** SP-02 names "the request's language" among the things that the website's server passes on. So it comes as a header, for this request only: checked, not logged, no key of READ-1. The same request with `en` and with `th` gives the same status, the same bytes and the same order.
+**The language is passed on, but no answer depends on it.** SP-02 names "the request's language" among the things that the website's server passes on. So it comes as a header, for this request only: checked, not logged, no key of READ-1. The same request with `en` and with `th` gives the same status, the same records and the same order, and the same bytes **except the values that are made anew for each answer:** `request_ref`, the `reference` of each origin, the page handle, and in the headers the publication handle.
 
 - A good answer to the two read requests carries `DPT-Publication-Handle`. It is no key of the answer, so READ-1 stays closed. The website's server removes it.
 - Every answer: `Cache-Control: no-store, private`; no compression, no cookie, one complete body with its length.
@@ -386,8 +386,8 @@ The Owner chose P1: encryption between the website's server and the service, plu
 | Tests of the service's side | – | With a test client, invented certificate and credential. **This shows the service, not the website** | – |
 | All tests of U03 again, with the hop switched on | The expected results stay the same. Only the way the test client connects may change, and each such change is listed | Runs them | – |
 | The changed files of U03 | – | Hands them to an independent reviewer who runs them again, as line D-5 of stage D asks | – |
-| The website's side: client, check of the certificate, no fallback | – | Hands over: address, names of headers, certificate authority, test client | Builds it |
-| **The real website with the real service** | – | – | Tests it. Only this shows the whole hop |
+| The website's side: client, check of the certificate, no fallback | – | Hands over: address, names of headers, certificate authority, test client, the answers kept by T20-12 | Builds it |
+| **The real website with the real service** | – | – | Tests it: T20-W10. Only this shows the whole hop |
 | Real certificate and real credential | Stage O. **All its conditions stay,** each step with its own authorization | – | – |
 
 If the Owner decides against this at P20-2, the service's side becomes a task of its own between U03 and U06-NB, with the same table. It has to exist before U06-NB is accepted and before stage O.
@@ -418,9 +418,9 @@ The frontend work (IMP-WEB-05, session S8) keeps a list of open points for U07-B
 
 | Point | What it says | Answer here | Left for U07-B |
 |---|---|---|---|
-| FB-05 | The website answers a malformed ID itself. SUS-1, LR-05 sends every ID to the service | **Agreed.** Section 7: like an unknown one, 404. T20-02 | To take out its own check |
-| FB-06 | The website shows five refusals as "temporarily unavailable" with status 200 | **Agreed for the service:** sections 9.1 to 9.3 keep the codes apart. T20-12, T20-25 | To show them as SUS-1, section 9 says, for example 303 to the sign-in |
-| FB-07 | The website's `ReadAdapter` has no place for session secret, `request_ref`, handle, a cancelled request, a time limit | **Answered:** section 3 (headers; the handle comes in `DPT-Publication-Handle`; `POST /v1/read/confirm`), 5,000 ms, and closing the connection means "cancelled". READ-1 does not change | To give the adapter these arguments and the handle as a result; when to confirm |
+| FB-05 | The website answers a malformed ID itself. SUS-1, LR-05 sends every ID to the service | **Agreed.** Section 7: like an unknown one, 404. T20-02 | To take out its own check: T20-W3 |
+| FB-06 | The website shows five refusals as "temporarily unavailable" with status 200 | **Agreed for the service:** sections 9.1 to 9.3 keep the codes apart. T20-12 and T20-25 show code and status, not a page | To show them as SUS-1, section 9 says, for example 303 to the sign-in: T20-W2 to T20-W6 |
+| FB-07 | The website's `ReadAdapter` has no place for session secret, `request_ref`, handle, a cancelled request, a time limit | **Answered:** section 3 (headers; the handle comes in `DPT-Publication-Handle`; `POST /v1/read/confirm`), 5,000 ms, and closing the connection means "cancelled". READ-1 does not change | To give the adapter these arguments and the handle as a result; when to confirm: T20-W7 to T20-W9 |
 | FB-10 | Spaces are removed before the Unicode forms are made equal, never after | **Agreed.** Section 7 and I-9. T20-01 | Nothing. The website does it already |
 
 **No point of that list contradicts this plan.** The others (FB-01 to FB-04, FB-08, FB-09, FB-11, FB-12) belong to U07-B alone.
@@ -433,7 +433,7 @@ Proposed ID **IMP-READ-02,** to be checked when it is assigned. One branch, one 
 |---|---|
 | `service/read/` | Requests, page handles, answers, number and lock, handing over, confirmation. One small module for each |
 | U03's files | Section 10, nothing else |
-| Tests | Section 13. Invented rows, throw-away database and certificates |
+| Tests | Section 13, without 13.1. Invented rows, throw-away database and certificates |
 
 **Look first at what exists:** U03's strict parser, error texts, `new_request_ref`, watcher and test helpers; the shared cases in `web/tests/read-1-cases/`. **The shared cases are read from that folder, not copied:** the test container gets it read-only, and each file is compared with its SHA-256 in `cases.json`. All rules of DPT-PLAN-017, section 4.5 (X-15 to X-18) are kept.
 
@@ -441,11 +441,13 @@ Proposed ID **IMP-READ-02,** to be checked when it is assigned. One branch, one 
 
 **The sources decide, not this table.** For the late failures and the handles: U03 r7, sections 5B (O-PUB), 5C (PH-1 to PH-12) and 5E (P-1 to P-15); SUS-1 r8, section 11 and APP03-T48, T51 to T56, T68 to T70. For the answers: READ-1, READ-BUDGET-1 and the shared cases. If a row says less than its source, the source counts.
 
+**This table decides the acceptance of U06-NB, and only that. No row waits for a page, a browser or a change of the website.** What only the website can show stands in 13.1. The line between the two is the one of SUS-1, LO-11: the real handing over through the server belongs to U06, "UP-01 to UP-05 in the pages, and UP-G1" to U07. Three of the tests named above speak of both sides: APP03-T48, T52 and T56. U06-NB shows their part inside the service, 13.1 has the rest.
+
 **The integrated service decides, not the trials.** Every row is shown with the finished service: U03's real code, U05's real functions, a real throw-away database, the real server, encrypted. The last column says what the author has seen in a sketch. **It is no pass, and it replaces nothing.**
 
 | No. | Must be shown | Author's sketch |
 |---|---|---|
-| T20-01 | Every rule for a request, each at its limit and one beyond: body 8,192 and 8,193 bytes, text 128 and 129 characters, 512 and 513 bytes, page size 0, 1, 20, 21, a number as text, `true`, `10.0`, unknown, missing and double keys, depth, order of the fields, media type, compression, version; number and language missing, wrong, double. `en` and `th` give the same bytes. The 25 spaces and the 50 characters of section 7 give the same search as the website | In part: the two sets of characters |
+| T20-01 | Every rule for a request, each at its limit and one beyond: body 8,192 and 8,193 bytes, text 128 and 129 characters, 512 and 513 bytes, page size 0, 1, 20, 21, a number as text, `true`, `10.0`, unknown, missing and double keys, depth, order of the fields, media type, compression, version; number and language missing, wrong, double. `en` and `th` give the same answer as section 3 says, and only the values named there may differ. The 25 spaces and the 50 characters of section 7 give the same search as the website | In part: the two sets of characters |
 | T20-02 | B-11 complete: malformed, unknown, hidden; also withdrawn, ended, another user's area. Same status, headers and body except `request_ref` | No |
 | T20-03 | B-01 to B-12 through the service, with the IDs of the file, on a throw-away database | No |
 | T20-04 | Page handle: each binding of section 5 changed alone gives 400; 59,999 ms works, 60,000 ms does not; a handle from an answer that was not handed over does not work | No |
@@ -456,7 +458,7 @@ Proposed ID **IMP-READ-02,** to be checked when it is assigned. One branch, one 
 | T20-09 | Closing the database connection takes 150 ms: the answer still leaves in time | Yes, with a stand-in for the connection |
 | T20-10 | The source of the server's `send` is the reviewed one; another one stops the build | In part: the check, not the build |
 | T20-11 | D-01 to D-05 and X-15 to X-18 are never sent, although the website accepts some of them; S-01: a missing credit gives an unavailable brand or a hidden perfume | No |
-| T20-12 | The website's unchanged reader accepts every good answer and shows the listed result for every refusal | In part: shortened lists |
+| T20-12 | **The form of the answers.** The finished service answers all three requests: lists (first, middle, last, shortened and empty page), single perfumes, confirmations, and **each of the eight codes of READ-1** where 9.1 to 9.3 give it. Bytes and status are kept. (a) The website's check, `web/src/read/validate.ts` from `main`, unchanged, accepts every good answer to the two read requests. (b) The same check accepts every refusal and returns **exactly the code** of 9.1 to 9.3. (c) The status is the one of these tables. (d) "Connection closed" is no answer; the test client notes that nothing complete arrived. **No page is opened, and nothing is said about what a visitor sees:** 13.1 | In part: shortened lists |
 | T20-13 | 2, 8 and 30: the next one gets 429. After an error or a stop the place is free again. A confirmation takes a place and does not count among the 30 | No |
 | T20-14 | **Confirmation, every row of 9.3:** the `request_ref` of the read works, once. Refused: a second time; another valid session; another `request_ref`; the number in the header instead of the body. **After each wrong try the handle is unchanged, and the right one still works.** Also: before the body, after an abort, after a cancel, after the end of the session, after 2,000 ms, after the read's connection is gone | In part: all but "before the body", "cancel" and the header |
 | T20-15 | **The encrypted hop on every route of the service:** no plain port; credential wrong, missing and replaced, refused before session, body and database; each fault at the start of section 10; wrong certificate refused by the test client; the credential alone gives no data | No |
@@ -476,6 +478,30 @@ Proposed ID **IMP-READ-02,** to be checked when it is assigned. One branch, one 
 
 Also: an independent functional review and a security review of the finished code.
 
+**How T20-12 (a) and (b) are run:** the tests of the service write each answer into a file. The website's own test program reads the files, as `web/tests/read-1-cases.test.ts` does today with the shared cases. `web/` is read only. If its check refuses an answer, the service is wrong, or it is a finding; the check is not adapted.
+
+### 13.1 What is carried forward to U07-B
+
+**Required, not tested, and not dropped.** U07-B is accepted only with the real website and the real, accepted service, in English and Thai. Its own plan takes over every line. **U06-NB does not wait for any of them, and its acceptance shows none of them.**
+
+| No. | What U07-B must show | Source | What U06-NB shows of it before | The website today |
+|---|---|---|---|---|
+| T20-W1 | A good answer becomes a page only after its confirmation | UP-02 | T20-12, T20-14 | Shows it; knows no confirmation |
+| T20-W2 | `authentication_required`: 303 to the sign-in in the right language, or a view with 401. No hint about what was asked for | SUS-1, section 9 | T20-12, T20-25: 401 | "Temporarily unavailable", 200 |
+| T20-W3 | `unavailable`: 307 to the fixed address, then the 404 page in the right language, the same for every cause. **The website asks the service for a malformed ID too** | SUS-1, section 9 and LR-05, with the merged amendment [[Post_PR30_SUS1_Amendment_LR08_Localized_404]], AC-404-1 to -12; H-1, H-2 | T20-02, T20-12: 404 | Answers a malformed ID itself |
+| T20-W4 | `invalid_request`: a view with 400 | SUS-1, section 9 | T20-01, T20-04, T20-12: 400 | Own views, "expired" and "refused", 200 |
+| T20-W5 | `request_too_large`, `unsupported_media_type`, `unsupported_version`, `rate_limited`: a view each with 413, 415, 406 and 429 | SUS-1, section 9 | T20-01, T20-12, T20-13: the four codes | "Temporarily unavailable", 200 |
+| T20-W6 | `temporarily_unavailable`, time limit, service not reachable, **connection closed without a complete answer:** a view with 503. Never a part, an old page or an example | SUS-1, section 9; APP03-T15 | T20-08, T20-12: 503, or the closed connection | "Temporarily unavailable", 200 |
+| T20-W7 | Any answer to a confirmation except 200: the data is thrown away, sign-in or 503 is shown, no second try under another identity. **No order of events shows an answer whose confirmation failed** | UP-04; APP03-T48 | T20-14, T20-24, T20-27: the service refuses | No confirmation |
+| T20-W8 | The publication handle and the credential of the website's server stand in no answer to the browser and in no log of the website | APP03-T56; section 10 | T20-16: the logs of the service | Not there yet |
+| T20-W9 | The visitor leaves: the website closes its request to the service, "best effort" | APP03-T52, LO-03 | T20-17: what the service does then | Not there yet |
+| T20-W10 | The encrypted hop with the website's real client: check of name and authority, no fallback | Section 10 | T20-15, with a test client | Not there yet |
+| T20-W11 | Nothing private goes to the browser after the session has ended or a right was withdrawn | UP-03, **UP-G1: BLOCKED** | Nothing. T20-23 and T20-24 end at the service | Not there yet |
+
+- **Five shared cases change with it.** They list "temporarily unavailable" as the public result, "the website's rule of today". DPT-PLAN-017, section 4.3: if U07-B builds the views, "it changes these five expected public results in its own plan; the recorded answers stay". U06-NB does not touch them.
+- **How a page of the website can answer with 400, 406, 413, 415, 429 or 503** is a question for the plan of U07-B. It is not answered here.
+- The other points for U07-B, for example the check of an address before it becomes a link (D-04), stay where they are written.
+
 ## 14. When may it be built, and when may it be used?
 
 **MC-2 is in force** since the merge of #61 and #62. This plan adds conditions and takes none away.
@@ -487,7 +513,7 @@ Also: an independent functional review and a security review of the finished cod
 | This plan | Merged; planning review; P20-1 and P20-2 answered | – |
 | Source address in lists | The amendment of section 7, way A or B, merged | – |
 | Security | Independent review of sections 4, 5, 8, 9 and 10 before the start, of the finished code before acceptance | Independent review of the live state |
-| U07 | – | U07-B with sign-in, UP-G1, H-1 and H-2 |
+| U07 | – (nothing in section 13 waits for it) | U07-B with sign-in, UP-G1, H-1 and H-2, and all of 13.1 |
 | Permission, claims, identity | None. Invented rows only | For this record, as in DPT-PLAN-018 and DPT-PLAN-019 |
 | Task | An exact task of the Owner | The Owner authorizes the first real perfume by name |
 
@@ -568,16 +594,16 @@ authority.emit_body(lease, enqueue, body)
 
 | Open | Who |
 |---|---|
-| The amendment for the source address in lists, way A or B | An own planning text, after the review of this revision |
+| The amendment for the source address in lists | An own planning text for way A, which the reviewer advises too (Q20-7): DPT-PLAN-021, proposed. The Owner decides |
 | UP-G1: the website hands nothing to the browser after the session has ended or a right was withdrawn | U07-B, own trial with an own permission |
-| When the website confirms, and that it uses nothing before | U07-B |
+| When the website confirms, and that it uses nothing before; what a visitor sees for each refusal | U07-B: 13.1 |
 | The website's side of the encrypted hop, and the test of the whole hop | U07-B |
 | LO-G1: stopping a statement, in the whole path | T19-14 and T20-17 |
 | Notes, year, concentration | The later parts of U04 to U07 |
 
 ## 17. Questions
 
-**For the planning reviewer.** Q20-2 and Q20-5 were satisfied in revision 2; their conditions are now rules in 6.2 and 10.
+**For the planning reviewer: only Q20-6 is open,** and only for the split between service and website. The others were answered: Q20-2 and Q20-5 in revision 2, and revision 3 did not weaken them; Q20-1, Q20-3 and Q20-4 satisfied as planning in revision 3, with the security review still to come; Q20-7 way A, as advice.
 
 | No. | Question |
 |---|---|
@@ -602,9 +628,19 @@ authority.emit_body(lease, enqueue, body)
 |---|---|---|
 | r1 | 2026-12-26 | First version, `0d1551b905aadfad9b182a89bb6df016828c029d`. Never sent to a reviewer |
 | r2 | 2026-12-26 | `8c52488e99a928cbedb653d0c7226d08911a55ee`. Two quotes corrected by the author. Reviewed: `CHANGES REQUIRED` |
-| r3 | 2026-12-26 | The seven findings, below. Not reviewed |
+| r3 | 2026-12-26 | `35204631156e1db6e3c10ce6625f0d2ee5c28c2e`. The seven findings, below. Reviewed: all seven closed, `CHANGES REQUIRED` for one new finding |
+| r4 | 2026-12-26 | F20-R3-01, below. Not reviewed |
 
-**Answered is not closed. The reviewer decides that.**
+**F20-R3-01, MEDIUM. Answered is not closed; the reviewer decides that.**
+
+| What was wrong in r3 | Now |
+|---|---|
+| T20-12 asked that the website "shows the listed result for every refusal". It meant the results that the shared cases list for today's website, but did not say so. These are the results that U07-B has to change, and sections 10 and 11.2 give the pages to U07-B | T20-12 checks bytes, code and status of the service. The pages are T20-W1 to T20-W11 in 13.1, for U07-B |
+| **Found by the author with it:** the sources named in section 13 mix the two sides in three more tests, APP03-T48, T52 and T56 | The part of the website is T20-W7, T20-W8 and T20-W9 |
+
+**Changed places in r4:** the text before section 1; section 3, one sentence, and T20-01, because the reviewer pointed out that values made anew cannot be the same in two answers; section 10, two lines; 11.2, three lines; 12, one line; 13; 13.1, new; 14, one line; 16; 17; 18. **Sections 1, 2, 4 to 9, 11.1 and 15 are the same as in r3.**
+
+**The seven findings on r2, closed by the reviewer as planning findings on 2026-12-26.** This is no proof of a running service. The database lock and SUS-1's gate stay open for the security review.
 
 | Finding | What was wrong in r2 | Where it is answered |
 |---|---|---|
