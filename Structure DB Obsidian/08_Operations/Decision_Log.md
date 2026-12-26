@@ -1003,3 +1003,11 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** F20-01 to F20-07 closed at the planning level; new F20-R3-01, MEDIUM; `CHANGES REQUIRED` for this point only. Way A for lists, as advice. Nothing run; no security approval. [[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]
 - **Routine decisions of the agent, proposals until the plans are accepted:** the acceptance of U06-NB needs no page of the website, and eleven lines are carried forward to U07-B (DPT-PLAN-020 r4, section 13.1); the amendment is an own task, DPT-PLAN-021, with an own branch, because it changes an accepted contract and has an own verdict.
 - **Not decided:** P20-1, P20-2, P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — P20-1 and P20-2: DPT-PLAN-020 r4 accepted; DPT-PLAN-021 r2 written (DPT-PLAN-015 S46)
+
+- **Publication authorization (Human Owner), ended:** "Publish both": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `08258e43cb62688c01ed8bb025a967af5555a4bc`; [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) created as Draft at `d9f9e1e5b38be2f301f4e16c7dd2232c067e6064`, 2026-12-26 05:38Z.
+- **Reviewer decisions (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-020 r4 `ACCEPT AS PLANNING`, F20-R3-01 closed; DPT-PLAN-021 r1 `CHANGES REQUIRED`, F21-01, MEDIUM. Nothing run; no security approval.
+- **Human Owner, 2026-12-26: P20-1 yes** (the plan, as planning); **P20-2 yes** (the task of U06-NB also builds the service's side of the encrypted hop). [[Post_PR30_Owner_Decision_Register]], section 24. In force with the merge of #63.
+- **Routine decisions of the agent:** the wording of T20-26 for the time after the amendment stands in DPT-PLAN-021, because the accepted text of DPT-PLAN-020 is not edited; #63 is merged before #64, which then carries the last records.
+- **Not decided:** P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.

@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2026-12-26 — Read service plan accepted; amendment for lists corrected
+
+Supersedes the state of DPT-PLAN-020 and DPT-PLAN-021, and "LOCAL_ONLY", in the entry below.
+
+- **DPT-PLAN-020 r4 is accepted as planning:** by ChatGPT ([[2026-12-26_DPT-PLAN-020_r4_Confirmation]]) and by the Owner (P20-1, P20-2 yes). It is in force with the Owner's merge of [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63).
+- **DPT-PLAN-021** ([#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), Draft): r1 got one finding, r2 answers it, not confirmed yet. The Owner decides P21-1 after that.
+- **New:** a request for the security review of the service, and [[2026-12-26_1330_DPT-PLAN-015_Core_Continuity_Pack]] for the next agent or chat.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2026-12-26_DPT-PLAN-015_S46_Report]].
+
 ## 2026-12-26 — Read service plan: seven findings closed, one correction left; amendment for lists proposed
 
 Supersedes the state of DPT-PLAN-020, and "LOCAL_ONLY", in the entry below.

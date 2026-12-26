@@ -1470,3 +1470,7 @@ New: revision 3 of the plan for the read service, the unchanged review of revisi
 ## 2026-12-26 — DPT-PLAN-020 r4, DPT-PLAN-021 r1 and DPT-PLAN-015 S45
 
 New: revision 4 of the plan for the read service, which separates the tests of the service from those of the website; the unchanged delta review of revision 3 with its record; the request for the confirmation. On its own branch: DPT-PLAN-021, a proposed amendment to READ-1 for the source address in lists. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S45_Report]]
+
+## 2026-12-26 — DPT-PLAN-020 accepted, DPT-PLAN-021 r2 and DPT-PLAN-015 S46
+
+New: the unchanged final review of DPT-PLAN-020 r4 with its record; register revision 14; the receipt; the request for the security review of the service; a continuity pack. On the branch of #64: DPT-PLAN-021 r2 and the unchanged review of r1. The plan of the read service itself was not changed. No code, merged contract, claim state or gate changed. [[2026-12-26_DPT-PLAN-015_S46_Report]]
