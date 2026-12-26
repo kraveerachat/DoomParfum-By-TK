@@ -921,6 +921,78 @@ Docs only. Register revision 9 §19 appended to [[Post_PR30_Owner_Decision_Regis
 ## 2026-12-04 — DPT-PLAN-011 S11
 Publication: branches `plan/post30-app-decision-preparation` (`c2a9a80`) and `docs/imp-web-02-post-merge-records` (`25b4bdd`) pushed; Draft PR #39 and Draft PR #40 opened. Docs only (S11-c): new receipt [[2026-12-04_201625_DPT-PLAN-011_Part1_APP_Decisions_Planning]], [[2026-12-04_DPT-PLAN-011_S11_Report]], [[2026-12-04_DPT-PLAN-011_S11_Summary]]; task-note S11 section, S10 rows completed with `c2a9a80`, one matrix row; current-status updates in [[Project_Status]], [[Backlog]] (two rows in place), [[Roadmap]] (dated pointer), [[Agent_Run_Log]] (S10 commit cell completed additively), [[Agent_Tool_Registry]] (publishing-identity status). Contracts, register r9, the frozen packet, earlier receipts, reports and records unchanged.
 
+## 2026-12-04 — IMP-APP-01 S1
+Implementation (local only, not pushed). New `service/` (U03 HTTP surface, authority, admission, activation, §7.4 broker, H1 back-channel, start-up guards, audit ring, tests, disposable compose environment, provisioning templates), new `database/migrations/009_application_principal.sql` (additive; migrations 001–008 unchanged). Records: [[IMP-APP-01_P30_U03_Disposable_Principal]], [[2026-12-04_IMP-APP-01_S1_Report]], [[2026-12-04_IMP-APP-01_S1_Summary]], [[2026-12-04_IMP-APP-01_PR_Description_Draft]], [[2026-12-04_IMP-APP-01_Independent_Review_Handoff]]. Accepted contracts, receipts, `web/`, `matching_math/`, ETL and the other database code are unchanged.
+
+## 2026-12-05 — IMP-APP-01 S2
+Implementation (local only, not pushed). `service/`: new OIDC sign-in (`principal/oidc.py`, `principal/proof.py`), Authlib 1.9.11 with an exact PKCE-only allowlist, the U03 r7 §5 timeouts, H1 strict result acceptance, start-up wiring of bindings, auth and purge; new tests and drivers (OIDC proof, transactions and routes, rotation with the D3 bound, T46 inventory, T29, T39) and the T46 CANDIDATE list. Records: [[IMP-APP-01_P30_U03_Disposable_Principal]] (S2 section), [[2026-12-05_IMP-APP-01_S2_Report]], [[2026-12-05_IMP-APP-01_S2_Summary]], [[2026-12-05_IMP-APP-01_PR_Description_Draft_S2]], [[2026-12-05_IMP-APP-01_S2_Independent_Review_Handoff]]. Migrations 001–009, accepted contracts, receipts, S1 records, `web/`, `matching_math/` and ETL are unchanged.
+
+
+## 2026-12-06 — IMP-APP-01 S3
+Implementation (local only, not pushed). `service/principal/errors.py`, `service/app.py`: the frozen `Post30SafeError.v1` envelope, AT-08 independent of cause, PROVISIONAL closed success bodies. New tests: error envelope, integrated T08 (g)/T36, T47 I-AUTH/I-ROT, T47 traceability (61 rows); rotation tests rewritten for the accepted r7 rule only; EXPERIMENTAL W-R7 Amendment A1 validation kept apart. Records: [[IMP-APP-01_P30_U03_Disposable_Principal]] (S3 section), [[2026-12-06_IMP-APP-01_S3_Report]], [[2026-12-06_IMP-APP-01_S3_Summary]], [[2026-12-06_IMP-APP-01_S3_Consolidated_Review_Handoff]], [[2026-12-06_IMP-APP-01_PR_Description_Draft_S3]], [[2026-12-06_IMP-APP-01_D1_Authlib_Dependency_Patch_Record]], [[2026-12-06_IMP-APP-01_T46_Candidate_Review_Packet]]. Code checkpoint `13716b9`. Amendment A1 on its own branch (`080706f`). No accepted or frozen document changed.
+
+
+## 2026-12-09 — IMP-APP-01 S4 (targeted remediation of the S3 independent review)
+Implementation branch `feat/p30-u03-disposable-principal`, local. Code `ed35f19` → `1eae6b9` → `d2a5adb`: R1 runtime reload/refusal wiring, snapshot currency, G1 start-up check, migration 009 no longer adopts a pre-existing role, cancellation and observed dispositions; R2 exact-method APIRoutes, session-end Origin and LO-02 clearing, budget-first callback accounting, T8 → T9 before purge, disconnect propagation, PV-14, claim-time sampling; R3 structured E-SUB-1 probe and lock check; R5 T46 successor comparator and candidate; R6 independent provisioning ledger, runtime T05/T09/T17 and R-e/R-l/R-m/R-q coverage, corrected T47 mappings; R7 H1 worker lifetime and start failure. Records: [[IMP-APP-01_P30_U03_Disposable_Principal]] (S4 section), [[2026-12-09_IMP-APP-01_S3_Independent_Review_Record]], [[2026-12-09_IMP-APP-01_S4_Report]], [[2026-12-09_IMP-APP-01_S4_Summary]], [[2026-12-09_IMP-APP-01_S4_Delta_Review_Handoff]], [[2026-12-09_IMP-APP-01_PR_Description_Draft_S4]], [[2026-12-09_IMP-APP-01_T46_Successor_Candidate_Packet]]. Amendment A1 r2 on its own branch. No accepted or frozen document changed. Verdict BLOCKED until independent closure.
+
+
+## 2026-12-14 — IMP-APP-01 S5 (focused runtime closure of the S4 focused delta review)
+
+Implementation branch `feat/p30-u03-disposable-principal`, local. Code `92f0d56`:
+
+- **R1-a:** the refusal hook and `Authority.stop_binding` are bound to the refused snapshot's generation; a supersession during the awaited checks is not a refusal; stale refusals are recorded only.
+- **R2:** route callback teardown with `CallbackControl`, revocation of an unpublished session, and a bounded, shielded drain.
+- New tests:
+  - T08/T17 supersession;
+  - callback teardown;
+  - T11 M2 and per-prefix G1;
+  - T36 genuine process restart;
+  - T15 sweep;
+  - T46 independent expected surface.
+- Experimental: the A1 r3 fence (kept distinct).
+- Per-case T39.
+
+Records:
+- [[IMP-APP-01_P30_U03_Disposable_Principal]] (S5 section)
+- [[2026-12-14_IMP-APP-01_S4_Focused_Delta_Review_Record]]
+- [[2026-12-14_IMP-APP-01_S5_Report]]
+- [[2026-12-14_IMP-APP-01_S5_Summary]]
+- [[2026-12-14_IMP-APP-01_S5_Delta_Review_Handoff]]
+
+Amendment A1 r3 is on its own branch. No accepted or frozen document changed. Verdict BLOCKED until independent closure.
+
+## 2026-12-15 — IMP-APP-01 S6 (split delivery and focused closure)
+Code, branch `feat/p30-u03-disposable-principal`:
+- `82683c0`: R2 publication bound to the ASGI send outcome and a bounded disconnect drain; T11 per-prefix G/L; T15 derived population and response oracle; T39 persisted-log predicate and cases.
+- `7b8eb85`: test-only T26 lock cleanup.
+
+New records:
+- [[2026-12-14_IMP-APP-01_S5_Focused_Delta_Review_Record]]
+- [[2026-12-14_IMP-APP-01_S6_Report]]
+- [[2026-12-14_IMP-APP-01_S6_Summary]]
+- [[2026-12-14_IMP-APP-01_S6_Review_Handoff]]
+- the task-note S6 section.
+
+Separate local branches:
+- A1-core `plan/p30-u03-a1-core` (`d21dcb8`, PROPOSED);
+- the W-R7 status and Owner decision on `plan/p30-u03-amendment-a1` (`8e7cf88`, BLOCKED).
+
+No migration, accepted or frozen document changed. No push, PR, merge, live database, credential or settings action.
+
+## 2026-12-15 — IMP-APP-01 S7 (remaining W-R7 and implementation closure)
+Branch `feat/p30-u03-disposable-principal` (local):
+- C1 deadline fix `1e28c09`;
+- T15, T36 and T39 `3089b9c`; T11 `17b5e33`;
+- `test_signature` flaky-oracle fix `d558839` (S7b image source);
+- T46 review fixture `1cb9289`.
+
+New records:
+- [[2026-12-15_IMP-APP-01_S6_Split_Independent_Review_Record]], [[2026-12-15_IMP-APP-01_S7_Report]], [[2026-12-15_IMP-APP-01_S7_Summary]], [[2026-12-15_IMP-APP-01_S7_Review_Handoff]];
+- [[2026-12-15_IMP-APP-01_S7_T46_Allowlist_Review_Package]].
+
+Task note updated. Final S7b full suite: 330 run, OK, 3 skipped. Verdict BLOCKED. W-R7, T46 and C-PUBLIC-H BLOCKED.
+
+No push, PR, merge, install, live database, credential or settings action.
 ## 2026-12-14 — DPT-PLAN-011 A1-core (standalone U03 amendment split, proposed)
 Docs only. New branch `plan/p30-u03-a1-core` from `main` `31fe9ab`, as authorized by the Owner in the IMP-APP-01 S6 instruction.
 
@@ -1294,6 +1366,107 @@ Plan r3 passed the planning review and the one receipt is written. Building wait
 ## 2026-12-25 — IMP-READ-01 S2: review and closeout
 
 A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]
+
+## 2026-12-16 — IMP-APP-01 S8: post-A1-core integration, conformance and successor images
+
+Local only; verdict BLOCKED. Merged `main` `6c60de3` (`cd7e980`). A1-core conformance tests `e8a0452`; the implementation already conformed. A non-author model review (OpenAI Codex, author-assembled bundle; REJECT on the proof; not independent) led to test-only strengthening `b844061` (8 of 8 seeded mutants killed, against 1 of 8 before). s8b images from `b844061`: parity, E-SUB-1, T29, start-up, full suite 339 OK (skipped = 3) and T39 PASS. No B-2, B-3 or U03 acceptance is claimed. New: [[2026-12-16_IMP-APP-01_S8_Report]], [[2026-12-16_IMP-APP-01_S8_Summary]], [[2026-12-16_IMP-APP-01_S8_Review_Handoff]].
+
+## 2026-12-19 — IMP-APP-01 S9 (Post-PR42 consolidated review remediation)
+
+Code and tests, local. `54be518` fixes the review findings 1–5 and adds the T46 per-prefix oracle, the B-2 probes and the T39 stack driver; `4bee6a8` is test-only (T39 fixes and controls).
+
+Final images `s9b`: full suite 406 OK (skipped 3); T39 phases 1 and 2 PASS; FIPS off; B-2 closure ok; parity exact. B3 re-verified with no pin changed.
+
+U03 BLOCKED; T46 and C-PUBLIC-H BLOCKED. New: [[2026-12-19_IMP-APP-01_S9_Report]], [[2026-12-19_IMP-APP-01_S9_Review_Handoff]], [[2026-12-19_IMP-APP-01_S9_Summary]], [[2026-12-19_S9_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01 S10 integrated continuation
+
+Local, LOCAL_ONLY. Two rounds of author-commissioned non-author model review (Codex, bundle-based; not independent closure). Fixes:
+- `2411024` and `6bf55a6`: round 1;
+- `2aba025`: round 2. Broker factory start and abandoned-task tracking; commit-bound T39 provenance; B-2 service-source scan and attribute pins; T46 artifact reproduction and runner binding.
+
+`s10b` images: fail-closed checks pass; full suite 452 OK (skipped 4), T39 phases 1 and 2 PASS, mutation 8/8. Dependency matrix with no pin change. U03 acceptance BLOCKED. New: [[2026-12-20_IMP-APP-01_S10_Report]], [[2026-12-20_IMP-APP-01_S10_Summary]], [[2026-12-20_S10_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01: PUB-S10 publication (records only)
+
+Draft PR #43 created 2026-12-19T20:26:52Z (UTC) from `feat/p30-u03-disposable-principal` at `0239cfb80bb4d5286239f35545280e8f0c492c02` (new branch; 40 commits, 143 files, +160,178 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. U03 acceptance BLOCKED; independent review not closed (S10 Codex rounds are not independent; round 2 all REJECT); B-2 not satisfied; T46 NOT PASSED; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+
+## 2026-12-20 — IMP-APP-01 S11: S10 review remediation, dependency directions, final images
+
+Local and unpushed:
+- Fixes for S10-BE-01..03, S10-B2-01 and S10-T46-01, each RED → GREEN.
+- CPython 3.14.11 and Authlib 1.9.12 per Owner direction.
+- Merge of `origin/main` `fdd6c41` (`ac0a4e3`).
+
+On the s11b images: full regression 499 OK (4 skips explained); checks AGGREGATE PASS; T39 phases 1 and 2 PASS; mutation 8/8; H1 rerun.
+
+U03 BLOCKED. New:
+- [[2026-12-20_IMP-APP-01_S10_Consolidated_Review_Record]];
+- [[2026-12-20_IMP-APP-01_S11_Report]], [[2026-12-20_IMP-APP-01_S11_Summary]];
+- [[2026-12-20_IMP-APP-01_S11_Review_Handoff]];
+- [[2026-12-20_S11_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01: PUB-S11 publication (records only)
+
+Draft PR #43 updated by fast-forward push `0239cfb..7a5cf77c7f88c445437dd273d04b730ec32439f3` (code checkpoint `ac0a4e3`; 10 new commits; PR now 50 commits, 158 files, +284,825 / −0); title and body updated to the S11 head, evidence and blockers (update 2026-12-20T10:04:05Z UTC). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; independent review not closed (S11 corrections unreviewed); B-2/B-3 not promoted; T46 corrected, NOT accepted (OD-T46-S11 pending); C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED.
+
+## 2026-12-20 — IMP-APP-01 S12: S11 review remediation, final images, readiness
+
+Local and unpushed:
+- Fixes for S11-BE-01, S11-BE-02 and S11-B2-01, each RED → GREEN (`9ea3d82`, `6a89927`, `805bbff`, `20a0870`).
+- Test-only follow-ups found by the author's own runs: `825a7b4` (test doubles) and `8e01a0c` (T39 lock-wait watcher).
+- No dependency changes.
+
+On the s12d images: full regression 546 OK (4 skips explained); checks AGGREGATE PASS; T39 phases 1 and 2 PASS; mutation 8/8; H1 rerun. OD-T46-S11(a) recorded; T46 not accepted.
+
+U03 BLOCKED. New:
+- [[2026-12-20_IMP-APP-01_S11_Consolidated_Review_Record]];
+- [[2026-12-20_IMP-APP-01_S12_Report]], [[2026-12-20_IMP-APP-01_S12_Summary]];
+- [[2026-12-20_IMP-APP-01_S12_Review_Handoff]];
+- [[2026-12-20_IMP-APP-01_S12_Review_Environment_Readiness]];
+- [[2026-12-20_S12_Publication_Authorization_Packet]].
+
+## 2026-12-20 — IMP-APP-01: PUB-S12 publication (records only)
+
+Draft PR #43 updated by fast-forward push `7a5cf77..4adbfa48abb3fe469a323eda1bb3884852824e08` (code checkpoint `8e01a0c`; 8 new commits; PR now 58 commits, 168 files, +286,866 / −0); title and body updated to the S12 head, evidence and blockers (update 2026-12-20T14:30:59Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; S12 corrections not independently reviewed; B-2 not promoted; B-3 INSUFFICIENT EVIDENCE; T46 review input only, NOT formally accepted; C-PUBLIC-H BLOCKED; raw M6 CONTRACT-OPEN; W-R7 BLOCKED (PB-1..3 unresolved).
+
+## 2026-12-21 — IMP-APP-01 S13: root-cause remediation (local)
+
+`5224bf0` (S12-BE-01: lifecycle-owned cleanup), `eeaad1e` (S12-B2-01: set-union binding scanner, with an exact shutil pin and AST gate), `d3301de` (T39 teardown `docker rm -fv`).
+
+s13a images: author-run full regression 578 OK, checks 13/13, T39 PASS, H1 within bounds. B-3 Owner-accepted at s12d; s13a needs successor verification. OD-T42-S13 pending.
+
+New: [[2026-12-21_IMP-APP-01_S13_Report]], [[2026-12-21_IMP-APP-01_S13_Summary]], [[2026-12-21_IMP-APP-01_S12_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S13_Decision_Records]], [[2026-12-21_IMP-APP-01_S13_Successor_Review_Handoff]], [[2026-12-21_S13_Publication_Authorization_Packet]]. U03 BLOCKED.
+
+## 2026-12-21 — IMP-APP-01: PUB-S13 publication (records only)
+
+Draft PR #43 updated by fast-forward push `4adbfa4..fad585680d246bfc56516bf2d0f40347397c900d` (code `d3301de`; 5 new commits; 176 files, +288,363 / −0); title and body updated to S13. Bounded one-time Owner exception PUB-S13 (expired after the operation); Draft only, no merge, no gate changed. U03 acceptance BLOCKED; B-3 accepted for S12 only; OD-T42-S13 pending.
+
+## 2026-12-21 — IMP-APP-01 S14: B-2 remediation and S14 records (local)
+
+`821ff41` (S13-B2-01/02: fail-closed expression resolver, a stricter shutil gate, 2 appended `os.py` pins; test tree only). RED 18 of 27 on `d3301de` → GREEN 106; full regression 605 OK (4 skips). s14b keeps the s13a runtime platform manifest, config and layers; B-3 stays bound to s13a.
+
+Owner decisions recorded: B-3 at s13a; OD-T42-S13 (a); provenance.
+
+New: [[2026-12-21_IMP-APP-01_S14_Report]], [[2026-12-21_IMP-APP-01_S14_Summary]], [[2026-12-21_IMP-APP-01_S13_Independent_Review_Record]], [[2026-12-21_IMP-APP-01_S14_Decision_Records]], [[2026-12-21_IMP-APP-01_S14_Successor_Review_Handoff]], [[2026-12-21_S14_Publication_Authorization_Packet]]. U03 BLOCKED. LOCAL_ONLY.
+
+## 2026-12-22 — IMP-APP-01: PUB-S14 publication (records only)
+
+- Draft PR #43 updated by a fast-forward push, `fad5856..84513e7ef962001418c2ba54960de347e9da0197` (B-2 `821ff41`); title and body updated to S14.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. #43 stays Draft; nothing was merged.
+- New local note: [[2026-12-22_IMP-APP-01_S14_Consolidated_Successor_Review_Handoff]].
+
+## 2026-12-22 — IMP-APP-01: status reconciliation and functional checkpoint (records only)
+
+- Author-run offline checkpoint on the s14b images matched S14; no code change since `821ff41`. PR #45 not yet merged. LOCAL_ONLY.
+
+## 2026-12-22 — IMP-APP-01 S15: M6-PX integrated into U03-T11
+
+Local only, tests only. After the merge of PR #45 the raw M6 check at prefixes 005 and 006 is asserted under the M6-PX rule instead of skipped (`2b78464`). Service, migrations and images unchanged. U03 stays BLOCKED. [[2026-12-22_IMP-APP-01_S15_Report]]
+
+## 2026-12-25 — IMP-APP-01 S16: `main` taken in, review request for #43 and #44
+
+One request joins the open questions of S14 and S15 and separates reading from own runs. No code, contract or gate is changed. [[2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff]]
 
 ## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
 
