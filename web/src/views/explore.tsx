@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { ADDRESS_KEYS } from "@/catalogue/href";
 import { CatalogueEntry } from "@/components/catalogue-entry";
 import { CatalogueForm, DropUnknownKeys, type FormControl } from "@/components/catalogue-form";
+import { CatalogueMessage } from "@/components/catalogue-message";
 import { SyntheticNotice } from "@/components/mock-label";
 import { localize, textLang, type Locale } from "@/i18n/locale";
 import { format, MESSAGES, type Dictionary } from "@/i18n/messages";
@@ -48,37 +49,21 @@ function controls({ capabilities, filters, sort }: CatalogueState, locale: Local
   return offered.length > 1 ? [...list, { name: "sort", label: t.explore.sort, value: sort, options: offered }] : list;
 }
 
-function Message({ state, title, text, href, action }: { state: string; title: string; text: string; href?: string; action?: string }) {
-  return (
-    <div className="py-12" data-state={state}>
-      <h2 tabIndex={-1} data-list-heading className="type-entry">
-        {title}
-      </h2>
-      <p className="text-text-secondary mt-2 max-w-[52ch]">{text}</p>
-      {href && (
-        <Link href={href} prefetch={false} data-focus-key="state-action" className="button-quiet mt-5">
-          {action}
-        </Link>
-      )}
-    </div>
-  );
-}
-
 function Outcome({ state, base, locale, t }: { state: CatalogueState; base: string; locale: Locale; t: Dictionary }) {
   const c = t.catalogue;
   switch (state.kind) {
     case "invalid-filter":
-      return <Message state={state.kind} title={t.explore.invalidTitle} text={c.invalidFilterText} href={base} action={t.explore.resetFilters} />;
+      return <CatalogueMessage state={state.kind} title={t.explore.invalidTitle} text={c.invalidFilterText} href={base} action={t.explore.resetFilters} />;
     case "invalid-request":
-      return <Message state={state.kind} title={c.refused} text={c.refusedText} href={base} action={c.refusedAction} />;
+      return <CatalogueMessage state={state.kind} title={c.refused} text={c.refusedText} href={base} action={c.refusedAction} />;
     case "expired":
-      return <Message state={state.kind} title={c.expired} text={c.expiredText} href={state.firstHref} action={c.expiredAction} />;
+      return <CatalogueMessage state={state.kind} title={c.expired} text={c.expiredText} href={state.firstHref} action={c.expiredAction} />;
     case "unavailable":
-      return <Message state={state.kind} title={c.unavailable} text={c.unavailableText} />;
+      return <CatalogueMessage state={state.kind} title={c.unavailable} text={c.unavailableText} />;
     case "empty":
-      return <Message state={state.kind} title={c.empty} text={c.emptyText} href={localize(locale, "/about")} action={t.explore.noDataLink} />;
+      return <CatalogueMessage state={state.kind} title={c.empty} text={c.emptyText} href={localize(locale, "/about")} action={t.explore.noDataLink} />;
     case "no-results":
-      return <Message state={state.kind} title={c.noResults} text={c.noResultsText} href={base} action={c.clear} />;
+      return <CatalogueMessage state={state.kind} title={c.noResults} text={c.noResultsText} href={base} action={c.clear} />;
     case "results":
       return (
         <>

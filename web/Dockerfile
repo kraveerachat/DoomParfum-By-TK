@@ -15,9 +15,14 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 FROM deps AS builder
+# Which website to build: mock (default), nodata (compose.nodata.yaml) or live. next.config.ts refuses the rest.
+ARG DPT_UI_MODE=mock
+ENV DPT_UI_MODE=$DPT_UI_MODE
 COPY . .
 RUN npm run typecheck:gen && npm run lint && npm test && npm run build
 RUN find .next/standalone .next/static -name "*.map" -not -path "*/node_modules/*" -delete
+# The no-data preview ships only the four drawings it shows (DPT-PLAN-016 5.3).
+RUN if [ "$DPT_UI_MODE" = nodata ]; then find public/studies -type f ! -name hero.svg ! -name "folio-*.svg" -delete; fi
 
 FROM base AS runner
 ENV NODE_ENV=production PORT=3000 HOSTNAME=0.0.0.0

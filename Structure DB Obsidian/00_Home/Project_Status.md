@@ -263,6 +263,21 @@ Supersedes the PR statements of the entries below.
 - **All units, blockers and the shortest way:** [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]].
 - **Next:** independent reviews of #48, #51, the U02 policy and U01 r14; the Owner's reading of the live texts.
 
+## 2026-12-24 — Website preview without mock data: source review done, checks by people open
+
+Replaces the IMP-WEB-05 statement of the next entry.
+
+- **IMP-WEB-05 (2026-12-26):** Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) at `e95dead` (S8), no conflict; S9 is LOCAL_ONLY. `main` `6816fd1` is taken in, the website code is unchanged. Source review by ChatGPT: ACCEPT WITH FINDINGS. **12 of 14 criteria are met.** U7A-09 and U7A-11 need a person with a screen reader; nobody has written down a result yet. One packet for the listener, English and Thai: [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]]. The request for the reviewer's second look is ready: [[2026-12-26_IMP-WEB-05_Second_Look_Request]]. No receipt.
+- **Other frontend work (2026-12-26, after #61 and #62):** none may be built now. Next is U07-B, blocked by U03, U06, H-1, H-2, UP-G1 and the permission to show. All frontend tasks: [[Frontend_Draft_V1_Task_Map]]. Points for the live pages: [[2026-12-26_U07-B_Frontend_Open_Points]]; the plan of the read service (#63, Draft) has answered its four. To go on in a new chat: [[2026-12-26_IMP-WEB-05_Chat_Continuity_Pack]].
+- **Version 2:** refinement of design and language is deferred until Draft V1 and the core data functionality are complete ([[Backlog]]). No task or PR exists for it.
+- **Next:** [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]].
+
+## 2026-12-24 — Website preview without mock data: built, acceptance pending (local)
+
+- **PR #55 (DPT-PLAN-016)** merged by the Human Owner on 2026-12-24T13:17:46Z, `c90600ff07617132afad9e1c05c135057b57896c`. **PR #54 (DPT-GOV-WORKFLOW-002)** merged on 2026-12-24T13:57:18Z, `b4244759a119996c317bcbb5122ff4a6118e6ff4`.
+- **IMP-WEB-05:** built and tested by the author, code at `b51a976`, LOCAL_ONLY, no PR. 11 of 14 criteria passed. Open: a person with a screen reader (U7A-09, U7A-11), the Owner's look (U7A-14), the functional review.
+- **Unchanged:** the accepted demo V1.2 on port 3000; `live` stays closed; no real fragrance data; all other gates. Details: [[IMP-WEB-05_Pages_Without_Mock_Data]].
+
 ## 2026-12-23 — Validator repair: plan merged, implementation reviewed at source level
 
 - **`main` = `f22d6718ba1ea6e6a6bd34cb03812cc9a4adfd4e`.** PR #52 (DPT-OPS-005) merged by the Human Owner on 2026-12-22T19:49:44Z.

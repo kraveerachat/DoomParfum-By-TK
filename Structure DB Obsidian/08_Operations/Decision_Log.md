@@ -698,6 +698,45 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Direction:** no unverified assurance about what the redirect discloses is added to the text.
 - [[2026-12-23_DPT-PLAN-011_LR08_S9_Report]]
 
+## 2026-12-24 — IMP-WEB-05: three Owner decisions asked, none decided
+
+- **OPEN 1:** is phone size (375 px in a browser) enough for U7A-14?
+- **OPEN 2, P16-DN01:** keep the approved text of a refused search in the preview, or approve other words? The author suggests to keep it.
+- **OPEN 3, F-01:** is a second container of the same image equal evidence for "demo stopped, preview unchanged" (U7A-13)? The author suggests yes.
+- These are suggestions of the author, not decisions. [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]]
+
+## 2026-12-24 — Human Owner: three decisions for IMP-WEB-05
+
+These answer the three questions of the same day.
+
+- **Phone size:** 375 px in a browser is enough for this local preview; a test on a real phone is deferred. This is not the acceptance of U7A-14, which still needs the Owner's look and written confirmation.
+- **P16-DN01:** the approved text of a refused search stays. No change of words or code.
+- **F-01, U7A-13:** the stand-in container is accepted as equal evidence for the test on this computer, subject to the workflow and the plan. The accepted demo was not stopped on purpose, and must not be stopped.
+- **Not included:** U7A-09, U7A-11, the receipt, Ready for Review, a merge, installing a voice or a program, any live use.
+- [[2026-12-24_IMP-WEB-05_S3_Report]]
+
+## 2026-12-24 — Human Owner: direction for Draft V1 (IMP-WEB-05)
+
+- **Observed by the Owner** in desktop and mobile layouts: the website opens and works normally; no layout problem; the layout is acceptable for Draft V1.
+- **Direction:** no change of design, layout, localization or wording in this stage. Refinement is deferred to Version 2, after Draft V1 and the core data functionality; recorded in [[Backlog]] without a task or PR.
+- **Direction:** complete Draft V1 on the existing roadmap; no new design or language tasks and no unnecessary planning branches.
+- **Not included:** U7A-14 in full (pages, languages, port 3100 and 375 px are not named), U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge, and every gate for real data.
+- [[2026-12-24_IMP-WEB-05_S4_Report]]
+
+## 2026-12-24 — Human Owner: U7A-14 complete (IMP-WEB-05)
+
+- **Confirmed in writing:** the Owner inspected Home, Catalogue, Notes and About on port 3100 in English and Thai, on the desktop and at 375 px, and approves the current layout for Draft V1. U7A-14 is complete. Phone size, not a real phone.
+- **Direction repeated:** design, layout and wording refinement waits for Version 2; no additional planning tasks.
+- **Not included:** U7A-09, U7A-11, a receipt, publication, Ready for Review, a merge.
+- [[2026-12-24_IMP-WEB-05_S5_Report]]
+
+## 2026-12-25 — Human Owner: no further support work for the listening test (IMP-WEB-05)
+
+- **Direction:** no further voice installation, Windows repair, change of settings or repeated guidance through Narrator. Development goes on with work that does not depend on the listening test.
+- **Unchanged:** S-1 to S-8 are NOT RUN and stay a condition for U7A-09 and U7A-11. A machine check does not replace a person.
+- **Not included:** a receipt, publication, Ready for Review, a merge.
+- [[2026-12-25_IMP-WEB-05_S6_Report]]
+
 ## 2026-12-25 — Human Owner: P17-1 = yes, search comparison
 
 - **Owner decision:** search compares text as the mock does today: part of a perfume name or house, without regard to large and small letters, with Unicode forms made equal (NFKC). `cafe` does not find `café`.

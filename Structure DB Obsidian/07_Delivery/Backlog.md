@@ -707,6 +707,28 @@ Supersedes the IMP-WEB-03 row above for state only.
 |---|---|---|---|---|---|---|
 | DPT-PLAN-011 LR-08 | PLAN | [#51](https://github.com/kraveerachat/DoomParfum-By-TK/pull/51) Draft at `f5d8966` | `plan/p30-sus1-lr08-localized-404` | `540d049` | r5 reviewed, L1 = R for planning, receipt written; LOCAL_ONLY | Publication, Ready for Review, Owner merge |
 
+## 2026-12-24 — Deferred to Version 2: design and language refinement
+
+Direction of the Human Owner on 2026-12-24 (IMP-WEB-05). **DEFERRED.** No task ID, branch, plan or PR exists for these items, and none is created now. They are considered after Draft V1 and the core data functionality are complete, and then go through the normal intake. The approved design and texts stay in force until then.
+
+| Item | Today |
+|---|---|
+| Refinement of design and layout | The current layout is acceptable for Draft V1; no fault is known |
+| Refinement of English and Thai wording | The approved texts stay, including the text of a refused search (P16-DN01) |
+| Thai display font (T1) and the other optional design tests T2 to T8 | Defaults stay; they already waited for the Owner's choice |
+
+Not part of this list: the open listening test of [[IMP-WEB-05_Pages_Without_Mock_Data]]. It is an acceptance condition, not a refinement.
+
+## 2026-12-26 — PR Workstream Index update: frontend
+
+| Task | Type | PR | Branch | Base | State | Next |
+|---|---|---|---|---|---|---|
+| IMP-WEB-05 | IMPL | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `e95dead` | `feat/imp-web-05-pages-without-mock-data` | `c90600f`, with `main` `6816fd1` | ACCEPTANCE PENDING, 12 of 14; S9 LOCAL_ONLY | Listening test S-1 to S-8; second look; receipt; Owner merge |
+| U07-B, live pages (no ID allocated) | PLAN, then IMPL | NOT CREATED | not created | merged plan of U06 | BLOCKED | Merge of the U06 plan (#63); then an own plan with [[2026-12-26_U07-B_Frontend_Open_Points]] and T20-W1 to T20-W11 |
+| Browser test A08, unstable under load | TEST | NOT CREATED | not created | next task that may change `web/e2e` | Correction tested, not applied; LOW | [[2026-12-26_IMP-WEB-05_S8_Report]], section 5 |
+
+All frontend tasks: [[Frontend_Draft_V1_Task_Map]]
+
 ## 2026-12-24 — PR Workstream Index update: DPT-PLAN-017 allocated
 
 | Task | Type | PR | Branch | Base | State | Next |
