@@ -2,7 +2,7 @@
 id: DPT-PLAN-021-R1-REVIEW-REQUEST
 project: DoomParfum By TK
 type: review_handoff
-status: ready-to-commission
+status: answered
 owner: human-owner
 updated: 2026-12-26
 tags: [doomparfum, review, handoff, public-safe]
@@ -11,7 +11,9 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # Planning review: may a list carry the source address? (amendment to READ-1)
 
-For the Human Owner, who sends it to ChatGPT. Written by the author of the text (Claude Code); **it is not a review.** The links work after this branch is published.
+For the Human Owner, who sends it to ChatGPT. Written by the author of the text (Claude Code); **it is not a review.**
+
+**Answered** on 2026-12-26: `CHANGES REQUIRED` for one point, F21-01, [[2026-12-26_DPT-PLAN-021_r1_Planning_Review]]. It is not sent again; the next request is [[DPT-PLAN-021_r2_Confirmation_Request]].
 
 | Item | Value |
 |---|---|

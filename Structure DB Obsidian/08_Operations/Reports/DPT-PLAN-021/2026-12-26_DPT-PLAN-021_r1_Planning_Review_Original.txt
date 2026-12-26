@@ -1,0 +1,24 @@
+## Appendix B — Separate actual review: DPT-PLAN-021 r1, PR #64
+
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed repository text: YES. Continuing reviewer; previously recommended Way A as planning advice, not acceptance of this text.
+
+READ AT:
+- Published head: d9f9e1e5b38be2f301f4e16c7dd2232c067e6064.
+- Exact r1 plan: c725fdd5b889b9efd226b4ec599171490f38c669.
+- Git blob: 5c8a6baf29ca2188bd2a1c26840d0f19c25551a2.
+- SHA-256 independently calculated: 39f6256385f536e877912b06f0671a64f35102f0d9ce76f4cda30c99343cf936; 11,639 bytes. Matches handoff and published blob.
+- Read r1 review request and full amendment; relevant READ-1/budget ADR, DPT-PLAN-018, DPT-PLAN-019 r4 §2, DPT-PLAN-017 and SUS-1 r8 at base 6816fd1, plus DPT-PLAN-020 r4 §7 and T20-26 at the pinned #63 candidate. Read the published S8 points (including FB-02). The author's local bound4.py and original calculations were not available; no exhaustive search of every historical repository text is claimed.
+
+Q21-1: SATISFIED for the controlling READ-1 text inspected. The narrow change permits only existing authorized provenance address fields, does not edit the frozen original and does not introduce a new schema key or unrestricted locator. General historical references outside the inspected contracts have not been exhaustively audited.
+Q21-2: SATISFIED in principle. R1–R4 retain complete-or-unavailable, existing limits, permission and no truncation. Null remains a possibility in general READ-1 where legitimately permitted, not for usable NB fields under P19 A2/E1–E4. The amendment properly states that service carriage does not fulfill a public attribution duty. Carry the mandatory actual display/licence-notice obligation into U07-B: Owner may choose presentation, not waive a required notice. If it cannot be met, do not display that value. This is an explicit handoff clarification, not acceptance of any actual licence.
+Q21-3: NOT SATISFIED in one narrow respect (acceptance oracle below). The proposed direction can leave U04/U05's substantive eligibility rules unchanged, but T21-01/T21-02 must unambiguously apply them.
+
+F21-01 — MEDIUM — §2 R3, §4, §7 T21-01 and T21-02.
+The proposed test wording implies complete brand provenance can be returned even when the name and brand use different sources, and states a missing or invalid address "at the brand" yields only brand unavailable. P19 §2 A2/A4 and E1–E4 distinguish cases: the perfume name and its brand-link rest on the same source record; two brand facts must meet all E conditions for a usable brand; if common required origin is invalid, A2 hides the perfume, while an origin problem confined to the brand's own fact may leave a visible perfume with unavailable brand. A different source for the brand's own fact versus its link cannot become a usable brand by adding a URL to the DTO. The conditional "if permitted to show" rule of the amendment should not be read as replacing those prior eligibility checks.
+
+Required outcome: make the test oracle explicitly distinguish eligible/complete name and brand, distinct incompatible brand origins, brand-only invalid origin, and shared invalid origin that hides the entire perfume. Keep the same behavior across list/search/profile. Align T20-26's post-amendment wording in the authoritative cross-reference so "in all cases" means only usable fields with authorized origin, never unavailable fields. This is a bounded planning/test-wording correction; choose the best formulation, do not weaken any accepted P19 condition. No unrelated redesign or repeated author trial is required to address this finding.
+
+The size calculation is plausible as a conservative author planning bound and the proposal preserves the fixed page cap; it is not independently executed or runtime evidence. Recompute in the actual eligible implementation. The meaning of 'one record fits' and the later complete-page limit remain required.
+
+RESULT: CHANGES REQUIRED — narrow acceptance-oracle correction only. Way A remains recommended; no P21-1 approval yet. After the bounded correction obtain the required successor confirmation without reopening unrelated accepted design.
+NOT RUN: any code/test, author sizing script, database, service, frontend or security assessment. No claim/identity/right, building authorization, publication, merge or security approval.
