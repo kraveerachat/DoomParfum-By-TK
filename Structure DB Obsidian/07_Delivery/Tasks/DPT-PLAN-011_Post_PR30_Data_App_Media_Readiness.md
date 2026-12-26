@@ -1404,6 +1404,411 @@ State: CLOSED. Agent: Claude Code (author). Class A, same task and branch. Start
 | [[2026-12-23_DPT-PLAN-011_LR08_S9_Summary]] | LR08-S9 | `c8e78b93325f9362c72a9b3103f851798dbf7b120c25704118d3edd18a2ced10` | PUBLIC_SAFE |
 | [[2026-12-23_150919_DPT-PLAN-011_LR08_Localized_404_Planning]] | LR08-S9, receipt | `11dcd771a7be20bf6e17280695af354e313e231d3770d8bc8224776fcba9c7eb` | PUBLIC_SAFE |
 
+## Session 2026-12-16 (W-R7 standalone) — successor amendment r5 to r8, model review rounds, review handoff
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development Continuation: Post-PR42", topic C, option (a). **Classification:** C (docs-only planning amendment; own branch `plan/p30-u03-wr7-standalone` from `main` `6c60de3`; PROPOSED).
+
+**Work:** [[Post_PR30_U03_Amendment_WR7_Standalone]] written and revised r5 `d745dce` → r6 `74bbe74` → r7 `92334c6` → r8 `bf7e9bc4d36d75fadf626f31b49dd3bfc147f2d4` (file SHA-256 `15db2f70f80c03d3cf6ca4064ddd5a969ad72dead881ea82aeeaf01134ad11ea`). P0–P8 and the A1 r3 §4.4/§4.5 mechanics copied exactly (four blocks re-verified after each revision); OD-W7-1 (a) and OD-W7-2 (i) kept; the A1-1, A1-3, AT-04-M1 and IDX-1 duplicates dropped; "not merged" wording corrected; P9 restated and marked conditional; PB-1 to PB-3 analysed without end-state substitution, without claiming C-PROV and without accepting risk.
+
+**Reviews:** three rounds by OpenAI Codex (`gpt-5.6-sol`, read-only) on author-assembled bundles: r5, r6 and r7 each **REJECT**; dispositions in the amendment §16. Author-commissioned, non-author model; not independent. r8 not model-reviewed; handoff for an independent human review: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+**Gates:** unchanged. W-R7 / A1-2 BLOCKED; PB-1 to PB-3 unresolved; C-PROV not authorized. **Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports (W-R7 standalone):** [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]] (PUBLIC_SAFE; SHA-256 of the LF Git blobs: report `8d7dcd02903b0c32c511e62e3de8ea5d8bfc30360202e4fbba7c6af514eeeb1a`, summary `a46e5defb10b2fbc5eff5ecf3b845e9e5f9fb195c09e38e4b84afd9bc36bbee2`, handoff `de7bdaa4857276019f5ddbfbc59c29066a90f05c5706a0ef07e096905165ea98`).
+
+**Next action:** (1) Owner decisions OD-W7-3 to OD-W7-7; (2) authorization to publish this branch as one Draft Planning Amendment PR; (3) independent review at `bf7e9bc`.
+
+## Session 2026-12-19 (W-R7 r9, S9): independent-review remediation
+
+**Authority:** Owner instruction "DoomParfum By TK — Integrated Development S9: Independent Review Remediation", Topic C. **Classification:** C. Same branch; no new task or PR.
+
+**Input:** Post-PR42 consolidated independent technical review of r8 at `bf7e9bc`, held privately. W-R7 verdict BLOCKED (3 BLOCKER, 2 HIGH).
+
+**Work:**
+- r9 `81e3fa84599e930fd90c79bf670e8776ae7bc212`:
+  - W-3c/W-3d/W-3e;
+  - F-0..F-3 and GT-3b;
+  - §6.13 (a)–(e) and the §6.14 table;
+  - §12 deltas;
+  - OD-W7-3..7 restated;
+  - §16.4 dispositions.
+- Precedence clause `be09ecb837fce592cad8a4084426c34b889180e6`.
+- Final document Git LF SHA-256 `2bd01b7463e665687ae5296a60fc33c3369a18facee8c732048f59631058815f`.
+
+**Gates:** W-R7 PROPOSED r9, **BLOCKED**. PB-1, PB-2 and PB-3 unsatisfied. A1-core and IDX-1 unchanged. No backend W-R7 implementation.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Records (W-R7 r9):** [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+**Next action:** OD-W7-6 (publication and the exact-SHA independent review at `be09ecb`), then OD-W7-3/4/5/7.
+
+## Session 2026-12-20 (W-R7 r10 and r11, S10): delta review rounds 1 and 2
+
+**Authority:** Owner instruction "DoomParfum By TK — S10 Integrated Continuation", §5. **Classification:** C, a continuation on the same branch with no new task or PR.
+
+**Reviews:** two author-commissioned non-author model rounds (OpenAI Codex, read-only, bundle-based). Both were REJECT, and neither is independent closure.
+- Round 1 on r9 (records `5bc80eb`): R9-N1..N6.
+- Round 2 on r10 `553ae97`: R2-01..04.
+
+**Work:**
+- r10 `553ae97f5d7bc2d80b6c46a188a4a653d66bcf5b`:
+  - E-attr/C-6b;
+  - E-wprof/C-13 (`max_worker_processes` = 0, run `wr7-exp5`);
+  - E-walcfg;
+  - IL-27..41 and NC-W7-17b/22/23;
+  - the precedence scope;
+  - the §15.1 Owner matrix.
+- r11 `bb899733a7d592436a5aee62a01d88e198f4e226`:
+  - P16 rewritten;
+  - NC-W7-22 isolating fixture IL-35 (c);
+  - the compare-and-set checks named in full in §6.14, §7, §8.3, §10.4 and §12 T45/T47;
+  - §10.5 `wr7-exp5` with its hash.
+- Final document Git LF SHA-256 `a093e8f8ae508c3fe57f9df88166426d4ad0d43dd192ac67ba466823c244d1b3`.
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical);
+- A1-core and IDX-1;
+- OD-W7-1 (a) and OD-W7-2 (i);
+- C-PROV.
+
+No backend implementation of W-R7.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- Independent review pending.
+- OD-W7-3 to OD-W7-7 open.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED` / `PR_NOT_CREATED`; `AGENT_CREDENTIAL_REQUIRED`.
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].
+
+**Next action:**
+1. Publication authorization.
+2. Independent review of r11 at `bb89973`.
+3. Owner decisions OD-W7-3 to OD-W7-7.
+
+### 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S10 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #44 created 2026-12-19T20:26:55Z (UTC) from `plan/p30-u03-wr7-standalone` at `bca729af16f692dcc07c1df4aee972ffdadc93f3` (new branch; 11 commits, 12 files, +1,431 / −0).
+
+Same operation: PR #42 updated to `e4d2d90`; Draft PR #43 (IMP-APP-01) at `0239cfb`; Draft PR #45 (M6-PX) at `bca980ad`.
+
+Authority: fresh one-time Owner exception PUB-S10 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local SHA, ancestry from `main` `6c60de3` (PR #42: fast-forward from `ebab200`), append-only diff (0 removed lines), migrations 001–008 and receipts untouched, validator at baseline with 0 secret candidates, `git diff --check` clean, full-history secret and privacy scan of every newly exposed commit clean (only the public owner login and labelled synthetic test values matched). Post-push: every remote head equals the authorized SHA; every PR is OPEN and Draft, base `main` `6c60de3`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main`. `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** W-R7 BLOCKED; PB-1 to PB-3 unsatisfied; independent review pending; OD-W7-3 to OD-W7-7 open.
+
+**Next action:**
+1. Qualified independent review of r11 at `bb89973` (PR #44).
+2. Owner decisions OD-W7-3 to OD-W7-7.
+3. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (W-R7 r12, S11): S10 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S11 Integrated Technical Remediation and Integration", §2 and §5. **Classification:** C, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Review:** the S10 consolidated independent technical review of r11 at `bb89973` (records `bca729a`; held privately, 55,524 bytes, SHA-256 `28dc24b6…7c2e`). Verdict on W-R7: REJECT, with findings S10-W7-01 to S10-W7-05.
+
+**Work:**
+- r12 `30271bc`: new normative §6.16:
+  - (a) locked insertion frontier, bounded flush wait, coverage for both scans;
+  - (b) C-PROV admission epoch AE-1 to AE-3, the gate G-ADM and the C-12 recheck;
+  - (c) GT-4a ledger ownership in every GT;
+  - (d) predicate tests and full-flow controls;
+  - (e) a T47 binding for every §11 row.
+- New items: IL-42 to IL-46, IL-31 (b), NC-W7-24 to NC-W7-26, PR-1b and PR-2a.
+- Owner directions OD-W7-3 to OD-W7-7 recorded in §15.
+- Document Git LF SHA-256 `d95643e8207e5ed59c7ac4b76b640b32b4c10e1edf5ebfe2ce6a3d3adc62b994`.
+- Merge of `origin/main` `fdd6c41`: `cce037f` (both sides of the append-only logs kept).
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical);
+- A1-core and IDX-1;
+- OD-W7-1 (a) and OD-W7-2 (i).
+
+No backend implementation and no C-PROV.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- r12 not reviewed; exact-SHA independent re-review required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `bca729af`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S11 packet).
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r12_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r12_Summary]].
+
+### 2026-12-20 — DPT-PLAN-011 W-R7 standalone: PUB-S11 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #44 updated by fast-forward push `bca729a..be05a9834817cfed710c58a597d5bec562571722` (r12 `30271bc`; 4 new commits; PR now 15 commits, 14 files, +1,731 / −0); title and body updated to r12 (update 2026-12-20T10:04:07Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `7a5cf77`; Draft PR #44 (W-R7) to `be05a98`; Draft PR #45 (M6-PX) to `007478e`; new Draft docs PR #46 (PR #42 post-merge records) at `cf186b4`.
+
+Authority: fresh one-time Owner exception PUB-S11 for account `kraveerachat`, the four branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0` (PR #42 merge verified, 2026-12-19T20:56:58Z), ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit, secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused and no duplicate docs PR. Post-push: every remote head equals the authorized SHA; PRs #43–#46 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (158 / 14 / 13 / 4). CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main` and PR #8 unchanged. No merge, no Ready for Review, no privilege change. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** W-R7 BLOCKED (PB-1..3 unresolved); independent review of r12 pending; nothing implemented.
+
+**Next action:**
+1. Qualified independent review of r12 at `30271bc` (exact-SHA handoff on Draft #43).
+2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-20 (W-R7 r13, S12): S11 consolidated independent delta review
+
+**Authority:** Owner instruction "DoomParfum By TK — S12 Targeted Remediation and Acceptance Readiness", §6 (Workstream C). **Classification:** A, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Status:** IN PROGRESS → author work complete; **W-R7 BLOCKED**.
+
+**Review:** the S11 consolidated independent delta review of r12 at `30271bc` (records `be05a98`; held privately, 51,949 bytes, SHA-256 `49c22ebb…e11e2`). Verdict on W-R7: REJECT, with findings S11-W7-01 to S11-W7-03 (HIGH) and S11-W7-04 (LOW erratum).
+
+**Work:**
+- r13 `e2560089fe7f44a99d101a14e7c9aaf029f5eedf`: new normative §6.17:
+  - (a) WAL coverage from W-3b's contiguous record stream through T, with W-3's block projection reconciled by record identity;
+  - (b) controlled detector fixtures and full-flow controls with documented bypasses; NC-W7-25's explicit order; IL-31 (c);
+  - (c) R-r replaced as a whole, R-s expanded, §12.1 62-row T47 crosswalk;
+  - (d) the §10.4 REL_16_16 erratum, with the cited lines re-read (all 16 hashes match).
+- New items: IL-31 (c), IL-47 to IL-49, NC-W7-27 and NC-W7-28.
+- Disposable experiment `wr7-exp6` (§10.6): 7 of 7 checks; run record SHA-256 `1389cff2…bdd5`.
+- Document Git LF SHA-256 `733019400defb934eca66e1cd2abc0b53bb6870f02623d2f099e945b77536d05`.
+
+**Unchanged:**
+- §4.1, §6.3 and §8.1 (byte-identical to r12, by section hash);
+- A1-core, IDX-1 and the history;
+- OD-W7-1 to OD-W7-7.
+
+No runtime implementation and no C-PROV.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- T45 and the amended T47 AMENDMENT-DEPENDENT.
+- r13 not reviewed; exact-SHA independent re-review required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `be05a98`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S12 packet, on the IMP-APP-01 branch).
+
+**Reports:** [[2026-12-20_DPT-PLAN-011_WR7_r13_Report]] and [[2026-12-20_DPT-PLAN-011_WR7_r13_Summary]].
+
+### 2026-12-20 — DPT-PLAN-011 W-R7 standalone: PUB-S12 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #44 updated by fast-forward push `be05a98..b7aa2a992fc39ad1f2c5811626eca0abc0774776` (r13 `e256008`; 3 new commits; PR now 18 commits, 16 files, +2,046 / −0); title and body updated to r13 (update 2026-12-20T14:31:01Z UTC).
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `4adbfa4`; Draft PR #44 (W-R7) to `b7aa2a9`; Draft PR #45 (M6-PX) to `69a610e`.
+
+Authority: fresh one-time Owner exception PUB-S12 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs, `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (8 / 3 / 3), secret and privacy scan of all newly exposed patches and commit messages (0 hits), migrations 001–008 and receipts unchanged, existing PRs reused (one PR per branch) and no new PR. Push: one non-forced push of the three exact SHAs (2026-12-20T14:29Z UTC); titles and bodies updated (2026-12-20T14:31Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, no review; each PR's changed-file list equals the local diff to `main` (168 / 16 / 15); each PR body equals the prepared text. CI: no workflow is configured in the repository (0 runs, 0 check runs, 0 statuses on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** W-R7 BLOCKED (PB-1..3 unresolved); independent review of r13 pending; nothing implemented.
+
+**Next action:**
+1. Qualified independent review of r13 at `e256008` (exact-SHA handoff on Draft #43).
+2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-21 (W-R7 r14, S13): S12 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S13 Root-Cause Remediation and Acceptance Closure", §6 (Workstream C). **Classification:** A, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Status:** IN PROGRESS → author work complete; **W-R7 BLOCKED**.
+
+**Starting point:** local records head `9001c1b` (PUB-S12 records; parent `b7aa2a9`, which is Draft #44's published head).
+
+**Review:** the S12 consolidated independent runtime verification and delta review of r13 at `e2560089` (records `b7aa2a9`; held privately, 49,895 bytes, SHA-256 `8d58ec55…c55c7`). Verdict on W-R7 r13: REJECT, with findings S12-W7-01 to S12-W7-03 (HIGH). S11-W7-04 was found CLOSED.
+
+**Work:** r14 at `2adcda7`, with the corrections made in place:
+- §6.17 (a) (4): per-reference multisets;
+- §6.17 (b) and §11: the guard inventory, the control kinds, IL-42 / NC-W7-24 without a bypass, and IL-6 to IL-8 as (P), (F1) and (F2);
+- §12, §12.1 and §12.2: R-r phase by phase with the offset t_N + V_N; R-e, R-l and R-o option-conditional;
+- §6.18: the topic map;
+- §14.1: design readiness, operational qualification and the acceptance order;
+- §10.7: disposable run `wr7-exp7`, 6 of 6 checks.
+
+**Checks:** copied blocks byte-identical; validator 35 = baseline; table parity 0; `git diff --check` clean; privacy and secret scan clean.
+
+**Unchanged:** A1-core, IDX-1, the history, OD-W7-1 to OD-W7-7, and C-PROV's status (not authorized). No runtime implementation.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- T45 and the amended T47 AMENDMENT-DEPENDENT.
+- r14 not reviewed; exact-SHA independent re-review required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `b7aa2a9`; `AGENT_CREDENTIAL_REQUIRED` (PUB-S13 packet, on the IMP-APP-01 branch).
+
+**Reports:** [[2026-12-21_DPT-PLAN-011_WR7_r14_Report]] and [[2026-12-21_DPT-PLAN-011_WR7_r14_Summary]].
+
+### 2026-12-21 — DPT-PLAN-011 W-R7 standalone: PUB-S13 publication event (records only)
+
+**Status:** published as Draft; not reviewed by a qualified independent reviewer; not merged.
+
+**Event:** Draft PR #44 updated by fast-forward push `b7aa2a9..248f51749e3b950e440c749e7efca4b63e58e8ed` (r14 `2adcda7`; 4 new commits; PR now 22 commits, 18 files, +2,446 / −0); title and body updated to r14.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `fad5856`; Draft PR #44 (W-R7) to `248f517`; Draft PR #45 (M6-PX) to `7a39324`.
+
+Authority: fresh one-time Owner exception PUB-S13 (option (a)) for account `kraveerachat`, the three branches and exact SHAs only; it expired when this operation ended. Pre-push checks: identity, exact local and remote SHAs (remote #43 `4adbfa48`, #44 `b7aa2a99`, #45 `69a610ee` as expected), `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`, ancestry from `main` and fast-forward eligibility for #43–#45, scope and changed files of every newly exposed commit (5 / 4 / 3), secret and privacy scan of the newly exposed diffs (0 hits), validators at baseline (44 / 35 / 35), `git diff --check` clean, migrations 001–008, receipts and accepted normative documents unchanged, existing PRs reused and no new PR. Push: three non-forced fast-forward pushes of the exact SHAs; titles and bodies updated to S13, W-R7 r14 and M6-PX r9 (completed by 2026-12-21T12:16:35Z UTC). Post-push: every remote head equals the authorized SHA; PRs #43–#45 are OPEN and Draft, base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge; each PR's changed-file list equals the local diff to `main` (176 / 18 / 17); each PR body equals the prepared text. CI: none configured (0 checks on each head). `main`, PR #8 and PR #46 (still `cf186b4`) unchanged. No merge, no Ready for Review, no privilege change, no private evidence published, no Docker volume cleanup. This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers (unchanged):** W-R7 BLOCKED (PB-1..3 unsatisfied); successor independent review of r14 pending; nothing implemented.
+
+**Next action:**
+1. Qualified independent review of r14 at `2adcda7` (handoff on Draft #43).
+2. No later commit is pushed without a new authorization.
+
+## Session 2026-12-21 (W-R7 r15, S14): S13 consolidated independent review
+
+**Authority:** Owner instruction "DoomParfum By TK — S14 Targeted Remediation and M6-PX Planning Closeout", Workstream C. **Classification:** A, a continuation on the same branch and Draft PR #44, with no new task or PR.
+
+**Status:** IN PROGRESS → author work complete; **W-R7 BLOCKED**.
+
+**Starting point:** local records head `32bb2c7` (PUB-S13 records; parent `248f517`, which is Draft #44's published head).
+
+**Review:** the S13 consolidated independent runtime verification and delta review of r14 at `2adcda7` (held privately, 41,431 bytes, SHA-256 `cdb1928b…6b11`; manifest of 196 entries re-verified). Verdict on W-R7 r14: REJECT. S12-W7-01 is resolved; S12-W7-02 and S12-W7-03 are partly resolved, with named residuals.
+
+**Owner decision (S14):** the disclosed continuing non-author lead reviewer provenance is accepted, subject to the governing independent-review requirements and the verified fresh isolated reviewer scopes. No strict fresh-lead eligibility and no formal G-IND are claimed.
+
+**Work:** r15 at `27e144b`, with the corrections made in place:
+- §6.6: C's order;
+- §6.17 (b): first actual refusal; target weakening and collateral bypass; the void rule; (F1); (F2) with PR-1a; IL-8's survivor; NC-W7-25 under B-H;
+- §11: the IL, NC and per-check rows;
+- §6.1, §6.4 (vi), §6.18 (c) and §12.2 (5): a fresh trusted epoch after refusal and recovery;
+- §12: R-s item (8).
+
+**Checks:** copied blocks byte-identical; 49 IL rows bound; NC-W7-1 to NC-W7-28 with NC-W7-17b present; 62 T47 rows; validator 35 = baseline; `git diff --check` clean; privacy and secret scan clean.
+
+**Unchanged:** §6.17 (a) (4), A1-core, IDX-1, the history, OD-W7-1 to OD-W7-7, and C-PROV's status. No runtime implementation.
+
+**Gates:**
+- W-R7 BLOCKED.
+- PB-1 to PB-3 unsatisfied.
+- T45 and the amended T47 AMENDMENT-DEPENDENT.
+- r15 not reviewed; a focused successor review is required.
+
+**Git:** `LOCAL_ONLY` / `NOT_PUSHED`; Draft PR #44 still at `248f517`; publication needs a fresh authorization (PUB-S14 packet, on the IMP-APP-01 branch).
+
+**Reports:** [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]] and [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].
+
+### 2026-12-22 — DPT-PLAN-011 W-R7: PUB-S14 publication event (records only)
+
+**Status:** published as Draft. r15 is not yet reviewed by a qualified independent reviewer; nothing is merged.
+
+**Event:** Draft PR #44 updated by a fast-forward push, `248f517..87be1cc50563e1687d37551d15bd3bddd65f659a`: r15 `27e144bd3d4e78581adccabdf6feafe623c38156` and 3 new commits. The PR now has 20 files, +2,705 / −0. The title and body were updated to r15.
+
+Same operation: Draft PR #43 (IMP-APP-01) updated to `84513e7`; Draft PR #44 (W-R7) to `87be1cc`; PR #45 (M6-PX) to `8a4aa0f` and marked Ready for Review.
+
+**Authority:** a fresh one-time Owner exception, PUB-S14 option (a). It covers the account `kraveerachat`, the three branches and the exact SHAs only. For #45 the Owner chose merge-preparation option (i), with Ready for Review allowed only once every planning-readiness requirement is verified. The exception expired when this operation ended.
+
+**Pre-push checks:**
+- the publishing identity;
+- remote heads #43 `fad5856`, #44 `248f517`, #45 `7a39324`, all as expected;
+- `main` = `fdd6c415f5a52ba5243674ea0aed6641c6c948a0`;
+- fast-forward eligibility: 3 / 3 / 2 new commits, no merges;
+- the path scope of every newly exposed commit;
+- the secret and privacy scan of the newly exposed added lines: 0 hits. The one pattern match is a synthetic `class C:` fixture string in a test;
+- migrations 001–008 and the existing receipts unchanged; `git diff --check` clean;
+- `validate_docs.py` reports 44 / 35 / 57 diagnostics. **These are not clean results.** Every diagnostic was traced to `main`: an unresolved wiki link whose text is on `main` and in no added line, or one of 2 stale-evidence diagnostics that `main` itself produces. For #45, an untouched `main` checkout with only Project_Status, Decision_Log and Backlog in the validator's scope reproduced exactly the 22 extra diagnostics.
+
+**#45 readiness, verified:**
+- the r9 normative and fixture blobs (`9cad72ed…` / `0de4fb23…`) are identical at `c8203ed`, `7a39324` and `8a4aa0f`;
+- since r9 there are records-only insertions: +714 / −0;
+- exactly one new receipt, with FINAL_REVIEW_SHA `c8203ed` and every §4.6 minimum field;
+- the sanitized review record contains no agent ID or private location;
+- the Owner decisions and the checklist are present, and every Planning PR template section is in the live body;
+- no unresolved planning blocker.
+
+**Push:** one atomic, non-forced fast-forward push of the exact SHAs. Titles and bodies were then updated, and #45 was marked Ready for Review at 2026-12-21T18:23:02Z UTC.
+
+**Post-push:**
+- every remote head equals the authorized SHA;
+- #43 and #44 are OPEN and Draft; #45 is OPEN and Ready for Review;
+- base `main` `fdd6c41`, MERGEABLE/CLEAN, no auto-merge, not merged;
+- each PR's changed-file list equals the local diff to `main`: 183 / 20 / 25;
+- each live body equals the prepared text.
+
+**Not done:** no merge, no new PR, no privilege change, no private evidence published, no Docker volume cleanup. `main`, PR #8 and PR #46 (still `cf186b4`) are unchanged.
+
+This records commit is LOCAL_ONLY and is not covered by the exception.
+
+**Blockers:** W-R7 BLOCKED; PB-1, PB-2 and PB-3 unchanged and unsatisfied; C-PROV unchanged and not authorized; T45 and the amended T47 amendment-dependent; a focused successor review of r15 is pending.
+
+**Next action:**
+1. Owner commissions the focused successor review of r15 at `27e144b`.
+2. PB-1..3 only under separate Owner authorization.
+3. No later commit is pushed without a new authorization.
+
+### 2026-12-22 — DPT-PLAN-011 W-R7: integration of `main` after PR #45 and PR #49 (records only)
+
+**Status:** Draft PR #44, published head `87be1cc50563e1687d37551d15bd3bddd65f659a`. Not independently reviewed at r15; not merged.
+
+- `main` `de3e1906668012c405116e5b28c156cfe760b57b` merged into the branch at `969a1eaac918dc922d22c3adf366355e5630b4c6` (parents `997b3b9`, `de3e190`). No rebase.
+- Conflicts only in this note, Agent_Run_Log and Change_Log, where both sides had added entries. All entries of both sides kept; 0 lines lost, 0 existing lines changed.
+- The W-R7 amendment r15, migrations 001 to 008 and all receipts have the same blobs as before.
+- M6-PX is effective since the merge of PR #45. It does not change W-R7.
+
+**Blockers (unchanged):** W-R7 BLOCKED; PB-1, PB-2 and PB-3 unsatisfied; C-PROV not authorized; T45 and the amended T47 depend on this amendment; the focused successor review of r15 is pending.
+
+**Next action:** the Owner commissions the focused successor review of r15 at `27e144b`. LOCAL_ONLY; publication needs a new authorization.
+
+### 2026-12-25 — DPT-PLAN-011 W-R7 S16: integration of `main` (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `cb34a1f219a16c34af3d20bad0fd36704e24ab73`. Class A, part of a sprint (§4.8).
+
+- **Work:** `main` `88576b24f4ec5b0d827b0a86b7161b12e33d32e3` taken in at `e06310eeca6777361f87bb3e34294eb6e286c714`. This note and both logs conflicted; both sides are kept in full.
+- **Unchanged:** W-R7 r15 (`27e144bd3d4e78581adccabdf6feafe623c38156`, blob `9e562e135aae0c3f73fefafb277531ccaa6da7ec`), migrations, receipts. No new revision.
+- **Review request:** part A1 of `2026-12-25_IMP-APP-01_S16_Consolidated_Review_Handoff`, on the branch of #43, commit `03c5975735438ff3bf065ccc0af363c0938c5d73`, LOCAL_ONLY. It asks only about S12-W7-02 and S12-W7-03. Its part P asks about the order of W-R7 and C-PROV.
+- **Checks:** validator tests 27 of 27; documentation validator 35/34 messages, known from before, not a clean result; privacy scan 0 hits. **Not run:** any experiment.
+- **Blockers:** r15 not reviewed; PB-1, PB-2 and PB-3 unsatisfied; C-PROV not authorized; T45 and the amended T47 wait for this amendment.
+- **Next action:** the Owner sends the request.
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `38ecea41399922709c76ee9ec4c5fc40bed42529`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Report.md` | `9695390e625c6b0185a79b7f61600e43a2c24581e3c0cad61ea26510aeea54b7` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S31_Summary.md` | `97af9bfdf4b4c7cea17634fc68995385857eefb071c71798e4b4a11c6087294c` |
+
+### 2026-12-25 — DPT-PLAN-011 W-R7 S17: proposed answer to the circle with C-PROV (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `5a8d2c76a0008b700f19b2cdce57e3570023586c`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** #44 moved from `cb34a1f` to `5a8d2c7` by one Owner authorization, now ended. Published 2026-12-24T19:31:53Z, read back 19:32:17Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S16.
+- **The circle:** W-R7 may be merged only after C-PROV has shown PB-2, and C-PROV as written uses the W-R7 procedure. **Proposed answer:** `Post_PR30_U03_Amendment_Acceptance_Stages.md`, clause AS-4a, branch `plan/p30-u03-acceptance-stages`, commit `eb0ec509912bb031a1afdcb61fcf7d01aa1fe471`. First a live server without any login, and its evidence for PB-2; then the merge of W-R7; then login and activation. **Not reviewed, not in force.**
+- **Why it is not in this PR:** #44 stays blocked until PB-1 to PB-3 are shown. An answer inside it could not take effect before.
+- **Unchanged:** W-R7 r15 (`27e144bd3d4e78581adccabdf6feafe623c38156`, SHA-256 `3bfac055e1132abb362bb9179a9c81e2eac10783599b5f949840c2c8b4e1f0db`), OD-W7-5 (a), migrations, receipts. No new revision.
+- **Not run:** any experiment.
+- **Conditions for the merge of this PR:** review of S12-W7-02 and S12-W7-03; the Owner accepts r15 as a design; PB-1, PB-2 and PB-3 shown with evidence; a final check; the one receipt; Owner merge. If the amendment is merged, this PR belongs to stage O (operation) and does not hold up stage D of U03.
+- **Next action:** part C of the one review request, `2026-12-25_Core_Sprint_Consolidated_Review_Request.md` (branch of #50, commit `fd1b55c6c876a0a126ab3a600563b5fbb07aca2d`).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-015, branch `docs/dpt-plan-015-live-catalogue-preparation` (Draft [#50](https://github.com/kraveerachat/DoomParfum-By-TK/pull/50)), commit `b2f3c7390e9978475c9e6e295c228204496d0da3`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Report.md` | `8964380f7eaa7ab97ef2c7fd09c0aeab812156db689173a05d0f7dde5d9815c8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-25_DPT-PLAN-015_S32_Summary.md` | `1461cf69f42c87e72c0e2151c4aaa7450acf7bb6cbba508faba309c072250036` |
+
+The overview logs are updated on the branch of the record task only.
+
+### 2026-12-25 — DPT-PLAN-011 W-R7 S18: `main` with #50 taken in (records only)
+
+**State:** CLOSED. Draft PR #44; r15 not reviewed; W-R7 BLOCKED. Agent: Claude Code (author). Starting SHA `d4448b0fa817cc966126c30f0b7be88e20c91f6d`. Class A, part of a sprint (§4.8).
+
+- **Publication event:** #44 moved from `5a8d2c7` to `d4448b0` by one Owner authorization, now ended. Published 2026-12-25T02:44Z, read back 02:45:44Z: Draft, not merged, no conflict. This replaces "LOCAL_ONLY" for S17.
+- **Work:** `main` `a2487cdfa5bcf8cde2993ab7f32a91177e4c8c7f` taken in at `3092956d806c28972652ca3ded11b142e3bc9d13`. Conflicts in this note, Agent_Run_Log and Change_Log; every line of both sides is kept.
+- **The answer to the circle with C-PROV,** clause AS-4a, is now revision 2 of the amendment (`fcc72d02966cb9a28a2ea2ac436fb12275fd7b8a`): ACCEPT AS PLANNING by ChatGPT, accepted by the Owner as planning (S1-P), in force with the merge of #59. **It shows none of PB-1 to PB-3 and does not unblock this PR.**
+- **Unchanged:** W-R7 r15 (SHA-256 `3bfac055e1132abb362bb9179a9c81e2eac10783599b5f949840c2c8b4e1f0db`), OD-W7-5 (a), migrations, receipts. The review of 2026-12-25 was incomplete; S12-W7-02 and S12-W7-03 stay open.
+- **Checks:** validator tests 27 of 27; documentation validator 35/34 messages, all from older text, not a clean result; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** any experiment or security assessment.
+- **Next action:** the Owner names a technical reviewer (S1-R).
+
+**The report and summary are shared (§4.8) and not part of this branch or PR.** Record task DPT-PLAN-011, branch `plan/p30-u03-acceptance-stages` ([#59](https://github.com/kraveerachat/DoomParfum-By-TK/pull/59)). Commit `a717d9b0b842d94e6b3bd4efb3631aa5bd18ee24`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Report.md` | `920a9c9ced843b084eba6aa6156a1dc57165073a747e9130c0e731f23066777e` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-011/2026-12-25_DPT-PLAN-011_AS-S4_Summary.md` | `987411f54fab8d795870891f6fae08ea43a772c75afde38d58d6aa943d2f84cc` |
+
+The dated log row is on the branch of the record task only.
+
 ## 2026-12-23, LR-08 (PR #51): MERGED, post-merge record (records only)
 
 Written in DPT-PLAN-015 S19 on the branch of #50, because the branch of #51 is finished.

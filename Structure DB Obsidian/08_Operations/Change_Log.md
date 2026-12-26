@@ -1295,6 +1295,99 @@ Plan r3 passed the planning review and the one receipt is written. Building wait
 
 A non-author accepted the shared READ-1 test cases with two low findings. The case for old and foreign page tokens now keeps its two scenarios apart, and the case for the search in notes says what it does not show. No answer, expected result or website code is changed. [[2026-12-25_020922_IMP-READ-01_Shared_READ-1_Test_Cases]]
 
+## 2026-12-16 — DPT-PLAN-011 standalone W-R7 successor (r5 to r8)
+
+Docs only, local, PROPOSED. New [[Post_PR30_U03_Amendment_WR7_Standalone]] on `plan/p30-u03-wr7-standalone` (from `main` `6c60de3`), head r8 `bf7e9bc`. Three non-author model review rounds (OpenAI Codex, author-assembled bundles; each REJECT; not independent); r8 handed to independent human review. Gates unchanged (W-R7 BLOCKED; PB-1 to PB-3 open). New: [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Report]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Summary]], [[2026-12-16_DPT-PLAN-011_WR7_Standalone_Review_Handoff]].
+
+## 2026-12-19 — DPT-PLAN-011 W-R7 r9 (S9)
+
+Docs only, local, PROPOSED. r9 `81e3fa8` and `be09ecb` address the Post-PR42 consolidated independent review of r8 (BLOCKED):
+- WAL coverage to one target;
+- authority and epoch boundary;
+- recovery F-0..F-3;
+- one scenario table;
+- PB-2 and PB-3 operational.
+
+W-R7 BLOCKED; A1-core and IDX-1 unchanged. New: [[2026-12-19_DPT-PLAN-011_WR7_r9_Report]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Review_Handoff]], [[2026-12-19_DPT-PLAN-011_WR7_r9_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r10 and r11 (S10)
+
+Docs only, local, PROPOSED. r10 `553ae97` and r11 `bb89973` address two author-commissioned non-author model review rounds (REJECT; not independent):
+- r10: walsender exclusion, the worker profile, WAL fields, IL-27..41 and the Owner matrix;
+- r11: P16 rewritten, the NC-W7-22 isolating fixture, the compare-and-set checks named in full in every acceptance mapping, and `wr7-exp5` inventoried.
+
+W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r10_r11_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S10 publication (records only)
+
+Draft PR #44 created 2026-12-19T20:26:55Z (UTC) from `plan/p30-u03-wr7-standalone` at `bca729af16f692dcc07c1df4aee972ffdadc93f3` (new branch; 11 commits, 12 files, +1,431 / −0). Bounded one-time Owner exception PUB-S10 (expired after the operation); Draft only, no merge. W-R7 BLOCKED; PB-1 to PB-3 unsatisfied; independent review pending; OD-W7-3 to OD-W7-7 open.
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r12 (S11)
+
+Docs only, local, PROPOSED. r12 `30271bc` addresses the S10 consolidated independent review of r11 (REJECT; S10-W7-01..05):
+- locked WAL insertion frontier;
+- C-PROV admission epoch with G-ADM;
+- ledger ownership in every GT;
+- predicate versus full-flow controls;
+- T47 bindings.
+
+Owner directions OD-W7-3..7 recorded. `origin/main` `fdd6c41` merged as `cce037f`. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r12_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r12_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S11 publication (records only)
+
+Draft PR #44 updated by fast-forward push `bca729a..be05a9834817cfed710c58a597d5bec562571722` (r12 `30271bc`; 4 new commits; PR now 15 commits, 14 files, +1,731 / −0); title and body updated to r12 (update 2026-12-20T10:04:07Z UTC). Bounded one-time Owner exception PUB-S11 (expired after the operation); Draft only, no merge, no gate changed. W-R7 BLOCKED (PB-1..3 unresolved); independent review of r12 pending; nothing implemented.
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 r13 (S12)
+
+Docs only, local, PROPOSED. r13 `e256008` addresses the S11 consolidated independent delta review of r12 (REJECT; S11-W7-01..04):
+- WAL coverage from the complete record stream, with the block projection reconciled by record identity;
+- isolated WAL-witness controls under G-ADM; NC-W7-25 order; IL-31 (c);
+- R-r replaced, R-s expanded, 62-row T47 crosswalk;
+- REL_16_16 erratum.
+
+Disposable `wr7-exp6` recorded in §10.6. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-20_DPT-PLAN-011_WR7_r13_Report]], [[2026-12-20_DPT-PLAN-011_WR7_r13_Summary]].
+
+## 2026-12-20 — DPT-PLAN-011 W-R7: PUB-S12 publication (records only)
+
+Draft PR #44 updated by fast-forward push `be05a98..b7aa2a992fc39ad1f2c5811626eca0abc0774776` (r13 `e256008`; 3 new commits; PR now 18 commits, 16 files, +2,046 / −0); title and body updated to r13 (update 2026-12-20T14:31:01Z UTC). Bounded one-time Owner exception PUB-S12 (expired after the operation); Draft only, no merge, no gate changed. W-R7 BLOCKED (PB-1..3 unresolved); independent review of r13 pending; nothing implemented.
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r14 (S13)
+
+W-R7 r14 (`2adcda7`) corrects S12-W7-01 to S12-W7-03 in place, with no new precedence layer:
+- per-record, two-way block-reference multisets (§6.17 (a) (4));
+- one guard inventory with predicate fixtures and full-flow controls, IL-42 / NC-W7-24 isolated without a bypass, and IL-6 to IL-8 as (P), (F1) and (F2) (§6.17 (b), §11);
+- R-r phase by phase with the offset t_N + V_N, and R-e, R-l and R-o option-conditional (§12, §12.1, §12.2);
+- a topic map (§6.18), and readiness separated from qualification with the acceptance order (§14.1).
+
+Disposable `wr7-exp7` is recorded in §10.7. W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r14_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r14_Summary]].
+
+## 2026-12-21 — DPT-PLAN-011 W-R7: PUB-S13 publication (records only)
+
+Draft PR #44 updated by fast-forward push `b7aa2a9..248f51749e3b950e440c749e7efca4b63e58e8ed` (r14 `2adcda7`; 4 new commits); title and body updated to r14. Bounded one-time Owner exception PUB-S13 (expired); Draft only, no merge. W-R7 BLOCKED.
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r15 (S14)
+
+W-R7 r15 (`27e144b`) corrects the S13 review's residuals of S12-W7-02 and S12-W7-03 in place, with no new precedence layer:
+- C's check order (§6.6);
+- first actual refusal, target weakening versus collateral bypass, and a void rule; (F1) refused at or before the first GT; (F2) with PR-1a; IL-8's survivor; NC-W7-25 under B-H (§6.17 (b), §11);
+- a fresh trusted epoch after refusal and recovery (§6.1, §6.4 (vi), §6.18 (c), §12.2 (5));
+- R-s item (8) scoped (§12).
+
+W-R7 BLOCKED; PB-1..PB-3 unsatisfied. New: [[2026-12-21_DPT-PLAN-011_WR7_r15_Report]], [[2026-12-21_DPT-PLAN-011_WR7_r15_Summary]].
+
+## 2026-12-22 — DPT-PLAN-011 W-R7: PUB-S14 publication (records only)
+
+- Draft PR #44 updated by a fast-forward push, `248f517..87be1cc50563e1687d37551d15bd3bddd65f659a` (r15 `27e144b`); title and body updated to r15.
+- Authority: the bounded one-time Owner exception PUB-S14, now expired. #44 stays Draft; nothing was merged.
+
+## 2026-12-22 — DPT-PLAN-011 W-R7: `main` integrated (records only)
+
+- `main` `de3e190` (PRs #45 and #49) merged into the branch of Draft PR #44, locally. The r15 text is unchanged. No gate changed.
+
+## 2026-12-25 — DPT-PLAN-011 W-R7 S16: `main` taken in
+
+Records only. Revision 15 is unchanged and not reviewed.
+
 ## 2026-12-22 — DPT-PLAN-015 S4: PR #49 merged; live catalogue prepared
 
 Documentation only, local. Records the merge of PR #49 (`de3e190`) and adds the live-catalogue preparation, the claim mapping, the milestone roadmap and one Owner decision packet. No claim accepted, no decision row answered. [[2026-12-22_DPT-PLAN-015_S4_Report]]
