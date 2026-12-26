@@ -15,6 +15,8 @@ For the person who listens, on the Owner's computer. **State: NOT RUN, English a
 
 **How it works:** do run 1 in English and run 2 in Thai, and write your answers in section 4. **Write the words you really hear, also when something is wrong.** A wrong or unclear result is a useful result. An empty line means NOT RUN. Only the listener fills this in, never the author or an AI.
 
+**One step at a time instead:** a page on the Owner's computer, `.local/handoffs/2026-12-26-imp-web-05-listening/WALKTHROUGH.html`, shows the same lines singly, keeps what was written and gives one block of answers at the end. It is not in the repository. Answers from it count like answers in section 4.
+
 ## 1. Before you start
 
 Use Edge. The pages are already running; nothing has to be installed or started.
@@ -111,5 +113,6 @@ Program versions on this computer, read on 2026-12-25: Narrator 10.0.26100.10075
 - **S-7, known before the test:** on Thai pages "DoomParfum By TK", the names of fonts and licences, and the short "TH" and "EN" have no language mark of their own.
 - **S-1, Thai Home:** "ส่วนตัว" holds an invisible character that keeps the word on one line. Listen whether the voice breaks it.
 - **S-8:** port 3101 is a test copy of the mock with the new order of a card. The accepted demo on port 3000 still has the old order and is not used here. If port 3101 does not answer: `docker run -d --rm --name doomparfum-web-05-mock -p 127.0.0.1:3101:3000 doomparfum-web:imp-web-05-mock`. After the test it can be stopped with `docker stop doomparfum-web-05-mock`.
+- **S-5, "Menu":** the button appears only when the page is narrower than 1024 px. Half of the Owner's screen is just at that limit, so also press Ctrl and + three times; Ctrl and 0 goes back.
 - **Checked on 2026-12-26 by a script:** the addresses answer, and the words of sections 2 and 3 are on the pages, except the names of the three windows, which appear only when they are opened. **This is not a listening result.**
 - **Corrected in this version:** S-6 now names the sentence "The page you asked for cannot be shown. The link may be incomplete." The plan asks for it (section 10.2); the earlier version left it out.

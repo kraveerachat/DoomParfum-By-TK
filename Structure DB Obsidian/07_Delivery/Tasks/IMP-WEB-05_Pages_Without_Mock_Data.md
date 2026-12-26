@@ -14,11 +14,11 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 ## Current Task
 
-- **State:** ACCEPTANCE PENDING, 2026-12-26, after session S8. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
-- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `c0cb04c491205a5772e3baf62c00e84a3832d961` (S7, 2026-12-25), no conflict. S8 is LOCAL_ONLY; it takes in `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`.
+- **State:** ACCEPTANCE PENDING, 2026-12-26, after session S9. Code complete and unchanged since `b51a976`. Source review: ACCEPT WITH FINDINGS. The three Owner decisions are made. U7A-14 is complete: the Owner approved the pages for Draft V1. Open: the listening test, the second look of the reviewer. No receipt yet.
+- Draft PR [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), published at `e95dead51c09314f2ad831897d4b3ba6864b06bd` (S8, 2026-12-26), no conflict; it holds `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`. S9 is LOCAL_ONLY.
 - Type: IMPLEMENTATION, class B (§3.6). Agent: Claude Code (author). Not an independent acceptance.
 - ID check: no `IMP-WEB-05` branch, PR or task note existed in any ref.
-- Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `c0cb04c`; later commits are local.
+- Branch `feat/imp-web-05-pages-without-mock-data`, worktree `.local/worktrees/imp-web-05-pages-without-mock-data`. Published up to `e95dead`; later commits are local.
 - Starting SHA `c90600ff07617132afad9e1c05c135057b57896c` (merge of #55 by the Owner, 2026-12-24, equal to remote `main`). Starting `web/` tree `2eb8ece744bb2575c8c3457dee821047e7844338`.
 - Approved plan: [[DPT-PLAN-016_Pages_Without_Mock_Data_Plan]] r3, SHA-256 `5c797dd24d5fc30c409e96f929e4951a601e46af736230708a886e550273cc75` (checked on `main`). Start: [[DPT-PLAN-016_Implementation_Entry_Point]].
 - Production mutation allowed: NO.
@@ -50,7 +50,8 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | S5 | U7A-14 closed by the Owner's written confirmation | CLOSED | PARTIAL | `509a8e19a14a36d5517e68ca3e89649ee7e06f39` | [[2026-12-24_IMP-WEB-05_S5_Report]] |
 | S6 | Support work for the listening test taken in; other frontend work checked | CLOSED | PARTIAL | `24c88c73325c435abdfc43d0d75651e0b7ff645a` | [[2026-12-25_IMP-WEB-05_S6_Report]] |
 | S7 | New `main` taken in, three builds tested, other frontend work checked again | CLOSED | PARTIAL | `d389b19b34dbb3ea428d47b5addb50b9af590643` (merge) | [[2026-12-25_IMP-WEB-05_S7_Report]] |
-| S8 | Frontend sprint: `main` taken in, one listening packet, points for the live pages, task map | CLOSED | PARTIAL | `5780f9a55d9bdb0065f09314117d647c8075f030` (merge) | [[2026-12-26_IMP-WEB-05_S8_Report]] |
+| S8 | Frontend sprint: `main` taken in, one listening packet, points for the live pages, task map | CLOSED | PARTIAL | `5780f9a55d9bdb0065f09314117d647c8075f030` (merge), `e95dead51c09314f2ad831897d4b3ba6864b06bd` (published) | [[2026-12-26_IMP-WEB-05_S8_Report]] |
+| S9 | S8 published; second look and new chat prepared; five more points for the live pages | CLOSED | PARTIAL | the commit with the S9 report | [[2026-12-26_IMP-WEB-05_S9_Report]] |
 
 ### Session S1: the whole approved sequence
 
@@ -119,10 +120,19 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 - **Other frontend work:** none may be built now. Next is U07-B, BLOCKED.
 - **Not run:** S-1 to S-8, unit tests, builds and browser suites (same code), any security review.
 
+### Session S9: S8 published, second look prepared
+
+- **Publication:** S8 is on GitHub at `e95dead`, with the Owner's permission, read back. The permission has ended. The records of S8 say LOCAL_ONLY because they were written before.
+- **Listening:** no answer has arrived; 0 of 16 lines. A local page now leads through the test one step at a time.
+- **Prepared:** [[2026-12-26_IMP-WEB-05_Second_Look_Request]] and [[2026-12-26_IMP-WEB-05_Chat_Continuity_Pack]].
+- **Findings for U07-B:** FB-13 to FB-17, from reading #63 and #64 and two small trials outside the repository. None touches the preview or the mock.
+- **Changed:** records only; `web/` is unchanged, so no suite was run again. **Documentation validator:** **not clean,** 57 and 56 messages, the same list before and after.
+- **Not run:** S-1 to S-8, the second look, unit tests, builds and browser suites (same code), any security review.
+
 ## Handoff / Next Action
 
 1. A person with a screen reader fills in [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]].
-2. The reviewer has a short second look (Part C).
+2. The reviewer has a short second look (Part C): [[2026-12-26_IMP-WEB-05_Second_Look_Request]].
 3. Then the results are recorded, the one receipt is written, and the Owner decides about Ready for Review and the merge.
 4. Each publication needs its own permission, with the name of the login.
 
@@ -162,3 +172,10 @@ U7A-01 to U7A-14 of the plan. **10 passed** in the author's tests, supported by 
 | [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] | Open packet for the listener, both languages, one place for the answers, replaces the version of S6, S8 | `408d8ea9e2c7142c47e6d7f051ab1e6c95b51fdadfbb5ee9aca08ed981909e51` | PUBLIC_SAFE |
 | [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist with all 14 criteria in one table, replaces the version of S7, S8 | `c7ff643c58193bae0b87169918bfa6b6dc2552fcf160263e1db1f4c33ed71f79` | PUBLIC_SAFE |
 | [[2026-12-26_U07-B_Frontend_Open_Points]] | For the core workstream and the U07-B plan, S8 | `316f88f0154af2f297d34995aefdefaf5f8709163df182462425d5a2825cc4bb` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_S9_Report]] | Report, S9 | `023be5c5cf46cfee2d302712502c028062344895308b1df29f76f649f7f61d3d` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_S9_Summary]] | Summary, S9 | `c5c3df8e3f14544e4b6ae7e5b96c61a01fc93d5f23a49ccaa0179616ffc16648` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_Second_Look_Request]] | Request for the reviewer; the hash changes when the commit is filled in, S9 | `0bf7a8e0e3f5aedbad08ba2316074ea2e2e6bddeb5315639b9bbf3ee31ad1642` | PUBLIC_SAFE |
+| [[2026-12-26_IMP-WEB-05_Chat_Continuity_Pack]] | For a new chat, S9 | `4ba138479248cb327a7f11b982b318fde9ce1ab02fea7afc1c3bd9c37a9b51ee` | PUBLIC_SAFE |
+| [[2026-12-26_U07-B_Frontend_Open_Points]] | For the U07-B plan, with FB-13 to FB-17, replaces the version of S8, S9 | `759290fca5c12f2846c1dd7d04992aeafcfd6c4f0d4a52db623fcd641ee0bb60` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] | Open packet for the listener, with two notes more, replaces the version of S8, S9 | `047735a1a87ce519cbe4885843856bb2c37fb7e94ec1218c212a03ef152dfedf` | PUBLIC_SAFE |
+| [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]] | Open checklist, names the request, replaces the version of S8, S9 | `9fe523beb34c10e874adbcf8b9236bb562a54988cf8ef0921c60a36e8b59d66e` | PUBLIC_SAFE |

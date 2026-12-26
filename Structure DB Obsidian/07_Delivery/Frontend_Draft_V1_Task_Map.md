@@ -41,7 +41,7 @@ Classes as in `DEVELOPMENT_WORKFLOW.md` §3.6: A continuation of an approved tas
 |---|---|---|---|---|
 | **IMP-WEB-05** | U7A-01 to -14. Open: U7A-09 condition 5, U7A-11 | Nothing | **1.** A person listens, English and Thai. **2.** The reviewer's second look. **3.** The Owner's merge | [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]] |
 | **IMP-WEB-04** | SP-01 to SP-08 for the trial; AC-404-1 to -12 for the live 404 | H-1 and H-2 solved | A specialized review of H-1 and H-2 | Wait. The live 404 is built inside U07-B |
-| **U07-B** | Written in its plan. Already fixed: AC-404-1 to -12, BJ-07, WEB-01 and the points of the handoff | U03 stage D, then U04-NB, U05-NB, U06-NB | Security review of sign-in and UP-G1; H-1, H-2; the Owner's texts; permission to show | **Now:** the U06 plan answers FB-05, FB-06, FB-07 and FB-10. **After that:** the U07-B plan |
+| **U07-B** | Written in its plan. Already fixed: AC-404-1 to -12, BJ-07, WEB-01 and the points of the handoff | U03 stage D, then U04-NB, U05-NB, U06-NB | Security review of sign-in and UP-G1; H-1, H-2; the Owner's texts; permission to show | Wait for the merge of the U06 plan (DPT-PLAN-020, #63). It has answered FB-05, FB-06, FB-07 and FB-10. **After that:** the U07-B plan, with FB-01 to FB-17 and T20-W1 to T20-W11 |
 | **A08** | The test is stable under load, and still finds a target that is too small | Nothing | Nothing | Apply the correction with the next permitted change of the browser tests |
 
 ## 4. The way to the end of Draft V1
@@ -50,7 +50,7 @@ Classes as in `DEVELOPMENT_WORKFLOW.md` §3.6: A continuation of an approved tas
 |---|---|---|---|
 | 1 | Listen, S-1 to S-8 | A person with a screen reader | **Now** |
 | 2 | Record the answers, correct what they show | Frontend workstream | After 1 |
-| 3 | Second look, then the one receipt | Reviewer, then the frontend workstream | After 2 |
+| 3 | Second look, then the one receipt | Reviewer, then the frontend workstream | After 2. The request is ready: [[2026-12-26_IMP-WEB-05_Second_Look_Request]] |
 | 4 | Merge #56 | The Owner | After 3 |
 | 5 | U03 stage D, U04-NB, U05-NB, U06-NB | Core workstream and its reviewers | Not free yet: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]], sections 4 and 8 |
 | 6 | Plan for U07-B, from [[2026-12-26_U07-B_Frontend_Open_Points]] | Frontend workstream; planning review; the Owner | When the U06 plan is merged |
@@ -66,6 +66,7 @@ Steps 1 to 4 and step 5 do not wait for each other. No step before 6 needs a new
 | Point | State |
 |---|---|
 | **A08** (`web/e2e/access.spec.ts`, 375x812, `/about`) | Found in IMP-READ-01: under load the test sometimes measures links that have just been folded away. Correction: wait for the ready mark of the page in `settled()`, one line in `web/e2e/helpers.ts`. Tested in a copy: with artificial delays 4 of 40 runs failed before and 0 of 40 after. Not applied, because IMP-WEB-05 may not adapt a V1.2 test for this reason. LOW, no fault of the website. Evidence: [[2026-12-26_IMP-WEB-05_S8_Report]] |
+| **Status codes** (FB-13) | A page of Next.js cannot answer with 400, 406, 413, 415, 429 or 503, as SUS-1 asks. No matter for the preview. To be decided in the plan of U07-B: [[2026-12-26_U07-B_Frontend_Open_Points]], section 4b |
 | **Experimental 404 function** (`globalNotFound`) | Allowed for the mock and the preview only. Look at it again before an update of Next.js and before `live` |
 | **F-02** | Foreign words without a language mark on Thai pages. Decided by the reviewer after S-7 |
 | **P16-DN01** | Text of a refused search. Kept for the preview; decided again for `live` |
@@ -78,7 +79,9 @@ A real phone, Firefox, Safari, a second screen reader, the picture shortcut Wind
 
 | PR | Head on GitHub | State | Workstream |
 |---|---|---|---|
-| [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) | `c0cb04c` | Draft, no conflict | Frontend |
+| [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) | `e95dead` | Draft, no conflict | Frontend |
+| [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) | `08258e4` | Draft, plan of the read service (DPT-PLAN-020 r4) | Core, not touched |
+| [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) | `d9f9e1e` | Draft, source address in lists (DPT-PLAN-021 r1) | Core, not touched |
 | [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43) | `21f73e9` | Draft, acceptance blocked | Core, not touched |
 | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | `97ebb2a` | Draft, blocked | Core, not touched |
 | [#8](https://github.com/kraveerachat/DoomParfum-By-TK/pull/8) | `84dccb1` | Draft, in conflict, deferred | Core, not touched |

@@ -341,6 +341,9 @@ New S4 records supersede historical publication/decision status without changing
 ## 2026-12-26 — IMP-WEB-05 S8, frontend sprint
 [[Frontend_Draft_V1_Task_Map]], [[2026-12-26_U07-B_Frontend_Open_Points]], [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]], [[2026-12-24_IMP-WEB-05_Acceptance_Checklist]], [[2026-12-26_IMP-WEB-05_S8_Report]], [[2026-12-26_IMP-WEB-05_S8_Summary]]. [[IMP-WEB-05_Pages_Without_Mock_Data]]
 
+## 2026-12-26 — IMP-WEB-05 S9, second look and continuity prepared
+[[2026-12-26_IMP-WEB-05_Second_Look_Request]], [[2026-12-26_IMP-WEB-05_Chat_Continuity_Pack]], [[2026-12-26_IMP-WEB-05_S9_Report]], [[2026-12-26_IMP-WEB-05_S9_Summary]]. [[IMP-WEB-05_Pages_Without_Mock_Data]]
+
 ## 2026-12-24 — DPT-PLAN-017 Shared READ-1 test cases
 [[DPT-PLAN-017_Shared_READ-1_Test_Cases]], [[DPT-PLAN-017_Shared_READ-1_Test_Cases_Plan]]. Planning only.
 

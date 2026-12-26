@@ -16,7 +16,7 @@ source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 | Three decisions | The Owner | **DONE** |
 | A. Look at the four pages (U7A-14) | The Owner | **DONE:** all four pages, both languages, desktop and 375 px, approved for Draft V1 |
 | B. Listen, S-1 to S-8 (U7A-09, U7A-11) | A person with a screen reader | **OPEN, NOT RUN:** [[2026-12-24_IMP-WEB-05_Screen_Reader_Sheet]], one packet with the instructions in both languages and one place for the answers. Voices and pages are ready |
-| C. Short second look | The reviewer | OPEN, after A and B |
+| C. Short second look | The reviewer | OPEN, after A and B. The request is ready, not sent: [[2026-12-26_IMP-WEB-05_Second_Look_Request]] |
 
 An empty field means NOT RUN. Nobody fills in a field for somebody else.
 
@@ -65,6 +65,8 @@ The Owner has inspected the website in desktop and mobile layouts:
 This was phone size, not a real phone. A real phone stays NOT RUN.
 
 ## Part C. The reviewer
+
+Questions and the message to send: [[2026-12-26_IMP-WEB-05_Second_Look_Request]].
 
 - [ ] The listening sheet says who listened, with what and in which language, and has a result for each line
 - [ ] U7A-13: the Owner's decision answers F-01, and the record says that the demo itself was not stopped

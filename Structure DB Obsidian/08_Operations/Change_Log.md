@@ -1295,6 +1295,10 @@ Takes in `main` `508fb9f` and keeps both sides of six shared documents. All thre
 
 Takes in `main` `6816fd1` without a conflict. One packet for the listening test in English and Thai, one table for all 14 criteria, one page for all frontend tasks, and 12 open points between the website and the read service. No website code changed. [[2026-12-26_IMP-WEB-05_S8_Report]]
 
+## 2026-12-26 — IMP-WEB-05 S9: request for the second look, continuity pack, five more points for the live pages
+
+S8 is published in #56. New: the ready request for the reviewer, the pack for a new chat, and FB-13 to FB-17, among them the status codes that a page cannot give and a wrong count after a short list page. No website code changed. [[2026-12-26_IMP-WEB-05_S9_Report]]
+
 ## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
 
 New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]

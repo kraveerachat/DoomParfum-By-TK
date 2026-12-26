@@ -11,7 +11,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # What the website can take from the read service, and what is still missing (PUBLIC_SAFE)
 
-For the core workstream (U03, U05, U06), and later for the author of the U07-B plan. Written by the frontend workstream, IMP-WEB-05 session S8.
+For the core workstream (U03, U05, U06), and later for the author of the U07-B plan. Written by the frontend workstream, IMP-WEB-05 session S8, **completed in S9 on 2026-12-26:** FB-13 to FB-17 and section 4a are new.
 
 **This is the list of open points that [[DPT-PLAN-015_U04_U07_Task_Proposals]], section 11, permits for U07-B. It is not a plan, not a review and no permission to build.** U07-B stays BLOCKED by U03, U06, H-1, H-2, UP-G1 and the permission to show, and it needs its own merged plan. MC-2 changes only the edge from U06.
 
@@ -21,8 +21,9 @@ For the core workstream (U03, U05, U06), and later for the author of the U07-B p
 
 - **The form of the data fits.** An answer with only a name and a brand passes the validator and is shown honestly in both languages.
 - **The connection does not fit yet.** `ReadAdapter` carries the question and the answer, but nothing about the session, the publication check or a cancelled request (FB-07).
-- **For the plan of U06, now:** FB-05, FB-06, FB-07 and FB-10. The other points are work of U07-B.
-- **One correction:** the table "What can be reused" in the task proposals, section 5, says "None" for changes to `read/contract.ts`, `read/validate.ts` and `read/reader.ts`. That holds for `validate.ts`. For `contract.ts` and `reader.ts` it does not (FB-05, FB-07). The page belongs to the core workstream and was not changed here.
+- **The plan of U06 has answered FB-05, FB-06, FB-07 and FB-10** (section 4a). The other points are work of U07-B.
+- **New in S9, the two most important:** a page of Next.js cannot answer with 400, 406, 413, 415, 429 or 503 (FB-13), and after a shortened list page the website counts wrongly (FB-14).
+- **One correction, taken over in [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63):** the table "What can be reused" in the task proposals, section 5, says "None" for changes to `read/contract.ts`, `read/validate.ts` and `read/reader.ts`. That holds for `validate.ts`. For `contract.ts` and `reader.ts` it does not (FB-05, FB-07). The page belongs to the core workstream and was not changed here.
 
 ## 2. Ready to be used
 
@@ -65,6 +66,43 @@ For the core workstream (U03, U05, U06), and later for the author of the U07-B p
 | **FB-10** | The website removes spaces at the edges of a search, and only then the text is normalized (NFKC). 50 characters, for example `´` and `¨`, get a space at the edge only by that | The service must not remove spaces again after normalizing, or P17-1 and T19-18 give another result than the website | **U05 and U06** |
 | **FB-11** | A page link is kept in memory for 10 minutes, 2048 for all visitors together (`server/page-handles.ts`) | BJ-06: bound to the session and checked; cleared at sign-out; a limit for each session | U07-B, with U06 |
 | **FB-12** | `globalNotFound` is experimental and permitted for the preview only; the proxy holds a list of mock references; the search form accepts only this computer as host | Off in `live`; no list (LR-02); the configured host | U07-B |
+| **FB-13** | Every refusal is a page with status 200. **A page in Next.js 16.4.6 can only answer 200, 307, 308, 404 and 500** (401 and 403 with an experimental setting). A status that the proxy gives to a rewrite is dropped: 503 arrives as 200 | SUS-1, section 9 asks for 400, 406, 413, 415, 429 and 503, and 303 to the sign-in. **The plan of U07-B must choose a way or ask for an amendment,** as was done for the 404. Ways: section 4b | U07-B plan; perhaps an amendment of SUS-1 |
+| **FB-14** | The line "showing 11 to 20" is calculated from the number of the page (`server/catalogue-state.ts:104`). **After a page with 8 records the next page says "11 to 20"; right is "9 to 18"** | DPT-PLAN-020, section 6.2 allows a shorter page with a next page. The website must count the records that it has shown, for example in the page memory (FB-11), or give no numbers | U07-B |
+| **FB-15** | One perfume, and the service answers `invalid_request`: the page calls `notFound()` (`views/detail.tsx:129`). **A fault of the website is shown as "this perfume does not exist"** | SUS-1, section 9: a view with 400. Only `unavailable` may lead to the 404 page | U07-B |
+| **FB-16** | When the visitor leaves, a page cannot stop its request to the service: Next.js gives a page no signal for that. A route handler has one | LO-03, T20-W9: "best effort". At least an own time limit; more only if the read moves to a place that has the signal | U07-B |
+| **FB-17** | Good today: no component that runs in the browser gets a record, so a source address stays on the server, also when a list carries it (read in the code, not measured in a live build) | DPT-PLAN-021, section 3 leaves this to U07-B: a test that searches HTML and page data for an address that is not shown. It must stay so when FB-02 is solved | U07-B |
+
+**FB-04 weighs more now:** the service allows 30 reads in 60 seconds. With two reads for each perfume page a visitor reaches the limit after 15 pages, and each read makes a publication handle of its own.
+
+## 4a. What the plans of the core workstream answer
+
+Read on 2026-12-26: DPT-PLAN-020 r4 in [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `08258e43cb62688c01ed8bb025a967af5555a4bc`, and DPT-PLAN-021 r1 in [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) at `d9f9e1e5b38be2f301f4e16c7dd2232c067e6064`. **Both are Drafts and not in force.** If they change before the merge, the merged text counts.
+
+| Point | Answer of DPT-PLAN-020 r4 | What the plan of U07-B takes over |
+|---|---|---|
+| FB-05 | Section 7: a malformed ID is answered like an unknown one, 404 | T20-W3: the website's own check goes |
+| FB-06 | Section 9: the codes stay apart | T20-W2 to T20-W6, together with FB-13 and FB-15 |
+| FB-07 | Section 3: headers, `DPT-Publication-Handle`, `POST /v1/read/confirm`, 5,000 ms. READ-1 does not change | T20-W1, T20-W7 to T20-W9, together with FB-16 |
+| FB-10 | Section 7: spaces are removed once, never after the Unicode forms are made equal | Nothing |
+| FB-02 | DPT-PLAN-021: a list may carry the source address. **Not decided:** the Owner's question P21-1. "An address in an answer fulfils no duty to name a source" | Which credit and which links the list and the page show |
+
+**T20-W1 to T20-W11** (DPT-PLAN-020, section 13.1) are required for U07-B and tested with the real website and the real service. They are no condition of #56 and none of U06. T20-W10 (the encrypted hop) and T20-W11 (UP-G1) have no point of their own here; the list there is complete.
+
+**One detail beside the table in 13.1:** it says for `invalid_request` that the website shows "own views" today. That holds for the list. For a single perfume it is the 404 page (FB-15).
+
+## 4b. FB-13: ways to answer with the right status
+
+Tried in a tiny app of its own with Next.js 16.4.6, on this computer, outside the repository. An observation by the author, no acceptance evidence.
+
+| Way | Result of the trial | Price |
+|---|---|---|
+| The page itself | 200, 307 (`redirect`), 404 (`notFound`) and 500 (an error), both without the text of the page | The six statuses are not possible |
+| The proxy rewrites to a page and sets the status | **The status is lost, 200 arrives** | Not usable |
+| Redirect to a fixed address, there a route handler with complete HTML of its own | 503 and 429 arrive, with text; 303 works too | The address changes, so "reload" does not try again. The page frame has to be made once more for these views |
+| An amendment of SUS-1: these views may have status 200 | Not tried, works today | A changed contract: planning review and the Owner's merge |
+| An own server in front of Next.js | Not tried | A new part that has to be kept and reviewed |
+
+**Which cases a visitor can really meet:** the website's server writes the requests itself, so 406, 413 and 415 mean a fault of the website. 503, 429, 400 and the sign-in remain. This may make the third way small. **The choice belongs to the plan of U07-B;** none is made here.
 
 ## 5. Texts
 
@@ -87,6 +125,6 @@ U03 stage D ──► U04-NB ──► U05-NB ──► U06-NB ──► U07-B �
 
 ## 7. How to use this list
 
-- The author of the U06 plan answers FB-05, FB-06, FB-07 and FB-10 there, or says why not. No answer to the frontend is needed.
+- The author of the U06 plan has answered FB-05, FB-06, FB-07 and FB-10. **For the core workstream nothing new follows from S9;** FB-13 to FB-17 belong to U07-B.
 - The author of the U07-B plan takes over the rest. A point is closed only in a merged plan or by its test.
 - Questions about the website's side: [[IMP-WEB-05_Pages_Without_Mock_Data]]. The way for all frontend tasks: [[Frontend_Draft_V1_Task_Map]].
