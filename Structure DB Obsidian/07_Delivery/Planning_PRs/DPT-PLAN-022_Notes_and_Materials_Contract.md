@@ -148,6 +148,7 @@ All stay as they are: **43 DEFER, 3 UNKNOWN, 0 ACCEPT** for all 46. This table c
 |---|---|
 | **U04-MN,** storing | A word can be renamed only together with an alias for the old word, in one step (T7). A new version of the vocabulary is checked against all stored lists before it is written |
 | | **The permission of a list can end.** Then the visibility rule inside the database hides the whole perfume, its name too (T8). U04-MN must say what is meant to happen, before the first real list: remove the selection of the list in time, or accept that the perfume disappears. It belongs to P18-6a |
+| | **Time.** The database checks the whole stock at every single write and keeps out everybody else meanwhile, the last look of a reader too (DPT-PLAN-020, 8.2, waits 1 second at most). With note lists in the size of the dataset one write took **9.6 seconds,** with one more index 0.95 (T11). U04-MN needs this index and a limit that it measures, before many lists are stored. The checks themselves stay as they are |
 | **U05,** reading | **Count the notes.** If a note cannot be read, its link stays and the note is missing (T9). A reader that only joins the two tables would show a shorter list and nobody would notice. If the numbers differ, the field is `unavailable`. Never a shortened list |
 | **READ-1** | Thai words of notes, aliases and a list of all notes have no place in it. Each needs its own amendment |
 | **U07-B** | The wording in section 5; no hint of a formula |
@@ -184,10 +185,11 @@ Author's trial, 2027-01-01, with invented words, on the unchanged database of `m
 | **T8** | The permission of a selected list ends: an ordinary reader sees **neither the list nor the perfume.** If the list was only kept as an observation, nothing is lost |
 | **T9** | The permission for the word of one note, or only for one alias of it, ends: three links stay, **two notes can be read** |
 | **T10** | The comparison of Python and of the database: 613 letters in 3,177 texts, 5 differences, all with `İ` |
+| **T11** | 1,480 invented perfumes, 417 notes, 13,320 links: one small write took 9.6 to 10.5 seconds; without notes 0.45. With an index on the compared form of `notes.name`: 0.92 to 0.97 seconds. One computer, no load; an order of size, not a promise |
 
 T8 and T9 use the existing function `entity_visible` and the existing reading rules. The reading login of DPT-PLAN-019 has its own rule and looks only at name and brand. So T8 is not a mistake in that plan; U05 for notes has to answer it.
 
-Files, local only: `run.py` SHA-256 `b4f13abdb23f37bc47ab087db2bd669b41e019509a76a6faf2558a5e6604c05a`, `run.out` `77ecfd4fc3e94cb779b2e18e4014e9c00baedb1e81f68084cb31c14b17ec191c`.
+Files, local only: `size.py` `be78866763e69944b531964ad585c6a20bf62a2e70fdd649453a8318fd0d5334`, `size.out` `cc63bb2a0a8566d48cf0f68b20b2ecd38695397de8f704fe3c485188bab0eb0c`, `run.py` SHA-256 `b4f13abdb23f37bc47ab087db2bd669b41e019509a76a6faf2558a5e6604c05a`, `run.out` `77ecfd4fc3e94cb779b2e18e4014e9c00baedb1e81f68084cb31c14b17ec191c`.
 
 **Size of the work,** from the audit of 2026-11-14 ([[Note_Vocabulary_and_Field_Readiness_Audit]]): 420 words in the dataset, 417 of them used, 12,448 uses. Each use fits exactly one entry of the dataset's own dictionary. So most entries are a word taken over as it is. Aliases are needed above all for lists of makers. **First batch: the words of the two pilot perfumes,** not all 420.
 
@@ -210,6 +212,7 @@ For a later program, all **SPECIFIED, NOT RUN:**
 | T22-09 | Renaming, and a new vocabulary against stored lists | U04-MN |
 | T22-10 | One unreadable note: the field is `unavailable`, never shorter | U05 |
 | T22-11 | The permission of a list ends: exactly what U04-MN has decided | U04-MN, U05 |
+| T22-12 | One write with the whole planned stock stays under the limit that U04-MN sets; readers are served meanwhile | U04-MN |
 
 ## 11. Questions
 
