@@ -1,0 +1,59 @@
+REVIEWER: ChatGPT (GPT-6.2). I wrote none of the reviewed DPT-PLAN-021 r2 text: yes. I have prior planning-review involvement in this project.
+
+READ AT:
+- Request: DPT-PLAN-021_r2_Confirmation_Request.md at
+  65e89de36f4a46365e4e1c9da5243e602efb6efd.
+- Amendment r2: 462ede33e11f53009efe2ca6ef9142965b6d4b1e.
+  Sections 2 (R3/C1-C4), 3 (last part), 4, and 7.
+  Computed SHA-256:
+  3d42c2ffd30478856ed84e5491f766d0addb7fff8e509c7e9c57a4264fc5c917
+  Computed Git blob:
+  abc14711ece8097854a87258eeb5af33d74e72ad
+  The published #64 head has the same blob.
+- Relevant comparison: r1 at
+  c725fdd5b889b9efd226b4ec599171490f38c669,
+  DPT-PLAN-019 r4 section 2 (A2/A4, E1-E4) on main
+  6816fd1cb2c3bb72d82627e37aa468a6c77ec598,
+  and DPT-PLAN-020 r4 T20-26 at
+  64e8eae09c24ee80b8a21cb5aab0ddef3b518de2.
+- The requested files opened. This was a bounded delta review.
+
+NOT RUN:
+No implementation, database, service, browser, T19/T20/T21, acceptance,
+runtime, license/permission verification or security review. No new
+size calculation. No owner task approval or merge.
+
+F21-01: CLOSED.
+R3 explicitly preserves the accepted visibility/brand conditions of
+DPT-PLAN-019. C1 requires compatible complete origins; C2 makes the
+brand unavailable rather than falsely combining different origins; C3
+separates a defect only at the brand's own fact from C4 where a defect
+at the shared name/link record makes A2 fail and hides the perfume.
+The points 1-5 remain prerequisites for the whole perfume. T21-01,
+T21-02 and T21-03 now exercise the distinct outcomes in list, search
+and single-perfume reads, including no brand-search match for C2/C3
+and no counted/visible record for C4. Section 3 also assigns actual
+required notice display to U07-B without giving a permission.
+
+Q21-3: SATISFIED.
+Section 4 clearly limits T20-26's "in all cases" to usable fields
+with authorized origins, preserving unavailable and hidden outcomes.
+A separately reviewed, Owner-merged amendment that explicitly states
+the superseding wording is acceptable; it avoids changing the exact
+reviewed DPT-PLAN-020 r4 bytes. The revised wording takes effect only
+when the amendment is merged. Keep an explicit cross-reference in
+future U05/U06 implementation and acceptance records so the older
+standalone wording is not misapplied.
+
+Did r2 weaken Q21-1 or Q21-2? NO.
+The narrow source-address exception, R1/R2/R4 and constraints are
+preserved. The added rules do not authorize a source, waive a required
+credit, change a visibility rule or permit private/unrestricted
+locators. No general re-review or runtime verification is implied.
+
+NEW FINDINGS, only in changed parts: 0.
+
+RESULT: ACCEPT AS PLANNING.
+P21-1 remains an Owner decision. No claim, identity, right,
+implementation start, product acceptance, security approval or merge
+is accepted by this review.

@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning_review_ready
 owner: human-owner
-updated: 2026-12-26
+updated: 2027-01-01
 tags: [doomparfum, planning, service, read, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class B, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-020-read-service`, from `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| PR | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), Draft at `08258e43cb62688c01ed8bb025a967af5555a4bc`. The commits of S4 are LOCAL_ONLY |
-| State | **r4 is accepted as planning** by the reviewer and the Owner (P20-1, P20-2). The receipt is written. In force with the Owner's merge of #63. **No building task may start** |
+| PR | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), **MERGED** by the Owner on 2026-12-26 at 07:17:17 UTC, `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
+| State | **r4 is accepted as planning** by the reviewer and the Owner (P20-1, P20-2). The receipt is written. **In force since the merge of #63.** No building task may start |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-26: no branch, commit, note or PR used `DPT-PLAN-020` or `IMP-READ-02`.
@@ -115,3 +115,9 @@ State: CLOSED. 2026-12-26. Class A, part of a sprint (§4.8). Starting SHA `0825
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Report.md` | `4e946f290276cc3f473c522562e9ffa8997f12555ba2c86f1c796c55f0f5fe9d` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Summary.md` | `8aa39fe6c12a75f14671bc95fd7a605e1ac1755c16188577ba6238720b6f44b6` |
+
+### After the merge (recorded 2027-01-01, DPT-PLAN-015 S47)
+
+- **Publication (Human Owner, "Publish both"):** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `1a4280c`, Ready for Review, 2026-12-26 at 06:28 UTC. The permission has ended.
+- **Merge by the Human Owner:** 2026-12-26 at 07:17:17 UTC, `eb792e6f834034ffb802c25ed70c209c8b0bb875`. P20-1 and P20-2 are in force.
+- **For the later building and acceptance records:** T20-26 is read together with DPT-PLAN-021, section 4, as soon as #64 is merged (wish of the reviewer).

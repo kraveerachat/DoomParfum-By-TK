@@ -1133,3 +1133,15 @@ DPT-PLAN-021 replaces the row "Amendment: source address in lists (no ID yet)". 
 | **DPT-PLAN-021,** amendment to READ-1: source address in lists | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) Draft at `d9f9e1e` | r1: CHANGES REQUIRED, F21-01. r2 `462ede3`, not confirmed, LOCAL_ONLY | Publication; confirmation of r2; P21-1; receipt; Owner merge **after #63** |
 
 All other rows are unchanged.
+
+## 2027-01-01 — PR Workstream Index update: #63 merged, DPT-PLAN-021 accepted, DPT-PLAN-022 and 023 allocated (DPT-PLAN-015 S47)
+
+| Workstream | PR, branch | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-020,** read service for name and brand (U06) | [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) **MERGED** 2026-12-26, `eb792e6` | In force | Building waits for U05-NB, #64 and a security review |
+| **DPT-PLAN-021,** source address in lists | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) Draft at `65e89de` | r2: ACCEPT AS PLANNING; P21-1 yes; receipt written. New commits LOCAL_ONLY | Publication, Ready for Review; Owner merge |
+| **DPT-PLAN-022,** materials and notes (U02-MN) | NOT CREATED; `plan/dpt-plan-022-notes-and-materials`, base `eb792e6` | r1, not reviewed, LOCAL_ONLY | Draft PR; planning review; P22-1 to P22-3; receipt; Owner merge |
+| **DPT-PLAN-023,** My Cart (U12, part 1) | NOT CREATED; `plan/dpt-plan-023-my-cart`, base `eb792e6` | r1, not reviewed, LOCAL_ONLY | Draft PR; planning review; P23-1, P23-2; receipt; Owner merge |
+| **DPT-PLAN-030,** live pages (U07-B), Workstream A | NOT CREATED; `plan/dpt-plan-030-live-pages-connection`, base `eb792e6` | r1, head `5668a89627814df8899d357a1edc02202e4ca46b`, not reviewed, LOCAL_ONLY | Draft PR; planning review; Owner decisions; receipt; Owner merge |
+
+Numbers: Core 022 to 029, Website 030 to 039. All other rows are unchanged.
