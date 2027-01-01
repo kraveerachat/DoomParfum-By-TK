@@ -1011,3 +1011,12 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Human Owner, 2026-12-26: P20-1 yes** (the plan, as planning); **P20-2 yes** (the task of U06-NB also builds the service's side of the encrypted hop). [[Post_PR30_Owner_Decision_Register]], section 24. In force with the merge of #63.
 - **Routine decisions of the agent:** the wording of T20-26 for the time after the amendment stands in DPT-PLAN-021, because the accepted text of DPT-PLAN-020 is not edited; #63 is merged before #64, which then carries the last records.
 - **Not decided:** P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2027-01-01 — P21-1: lists may carry the source address; direction BIG-01 (DPT-PLAN-015 S47)
+
+- **Publication authorization (Human Owner), ended:** "Publish both", 2026-12-26 06:28Z: [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `1a4280c`, Ready for Review; [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) at `65e89de`, Draft.
+- **Merge by the Human Owner:** [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63), 2026-12-26 07:17:17Z, `eb792e6f834034ffb802c25ed70c209c8b0bb875`. P20-1 and P20-2 are in force.
+- **Reviewer (ChatGPT, planning only):** DPT-PLAN-021 r2 `ACCEPT AS PLANNING`, F21-01 closed, no new finding. [[2027-01-01_DPT-PLAN-021_r2_Confirmation]]
+- **Human Owner, 2027-01-01 13:47Z: P21-1 yes.** [[Post_PR30_Owner_Decision_Register]], section 25. In force with the merge of #64.
+- **Human Owner, 2027-01-01: BIG-01,** all of U01 to U13 in scope. No gate and no reserved decision changed.
+- **Routine decisions of the agent,** proposals until the Owner merges: contracts for materials and notes and for My Cart now, because they wait for nobody; U12 in six parts; both workstreams have their own plan numbers.
