@@ -94,7 +94,7 @@ Both take the perfume's ID and go the whole way of DPT-PLAN-020: session, reserv
 | No other use | `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy: same-origin`, a policy of its own that allows nothing |
 | Not signed in | 401 without content. No redirect |
 | Missing, hidden, ended, wrong version, wrong ID | **One and the same 404.** Nobody can tell which |
-| Credit | Stands under the picture as text: title, creator, source with link, licence with link, "unchanged". Without a credit there is no picture |
+| Credit | Stands under the picture as text: credit, creator, source with link, licence with link, "unchanged". Without a credit there is no picture |
 | Text for people who do not see it | A fixed sentence in English or Thai with name and brand, "Bottle of ...". No description is invented |
 | No picture, or it does not arrive | The frame of the accepted design with "No picture available". The page works the same without it |
 | Size on the page | Width and height are known before, so nothing jumps |
@@ -123,7 +123,7 @@ Author's trials, 2027-01-01, invented rows and random bytes, throw-away containe
 | The start-up check of the draft sign-in gives the same with and without the new rules | No new right that U03 would refuse |
 | Reading and comparing 5 MB: 3 to 8 ms. Whole test process: 116 MB at most | Two at a time are possible |
 
-Two first tries failed because of wrong values in my test data. They were corrected, and the results are kept.
+The first runs of the permission part failed because of wrong values in my test data. They were corrected; two of these results are kept.
 
 **Real in the trials:** U03's published code at `21f73e90774f086e163f7de7d345725445820194`, with one number changed for the second part, the pinned server, the migrations 001 to 008. **Not tried:** the two halves together, a real PNG, the website, a browser, a folder mounted for reading only, UP-G1.
 
