@@ -1722,6 +1722,77 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-25 | IMP-READ-01 / S2 | Claude Code (author); ChatGPT (review, read only) | [#57](https://github.com/kraveerachat/DoomParfum-By-TK/pull/57) MERGED | [#58](https://github.com/kraveerachat/DoomParfum-By-TK/pull/58) Draft at `52695b5` | Test, README.md, catalogue.json; review record, receipt, records | Unit 225 of 225; Chrome 329 of 330, then 330 of 330 in a second run (one timing failure of an existing test, explained in the S2 report); Edge 330 of 330; both builds pass | ACCEPT WITH FINDINGS, two LOW resolved; receipt written; LOCAL_ONLY | `3f8e602`, records in this commit |
 
+## 2026-12-16 — DPT-PLAN-011 / W-R7 standalone successor (r5 to r8)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-16 | DPT-PLAN-011 / W-R7 standalone | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (new; r5 to r8); report, summary and review handoff (new); task note, Change_Log, Agent_Run_Log (append) | exact-copy block hashes; disposable PostgreSQL 16.16 runs E-f and E-g (author-run); three Codex read-only reviews on author-assembled bundles (each REJECT; not independent); validator; privacy scan; `git diff --check` | PROPOSED; gates unchanged | `d745dce`, `74bbe74`, `92334c6`, `bf7e9bc`; records commit follows |
+
+## 2026-12-19 — DPT-PLAN-011 / W-R7 r9 (S9)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-19 | DPT-PLAN-011 / W-R7 r9 (S9) | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (r9); r9 report, review handoff and summary (new); task note, Change_Log, Agent_Run_Log (append) | design revision only (no experiment re-run); validator; privacy scan; `git diff --check` | PROPOSED r9; W-R7 BLOCKED | `81e3fa8`, `be09ecb`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r10 and r11 (S10)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r10 and r11 (S10) | Claude Code | NOT CREATED (local branch `plan/p30-u03-wr7-standalone`) | NOT APPLICABLE | amendment (r10, r11); r10/r11 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | two Codex read-only bundle reviews (REJECT; not independent); disposable PostgreSQL 16.16 run `wr7-exp5` (author-run); byte-identity of §4.1/§6.3/§8.1; validator; privacy scan; `git diff --check` | PROPOSED r11; W-R7 BLOCKED | `553ae97`, `bb89973`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 / PUB-S10 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S10 publication | Claude Code | Draft PR #44 (head `bca729af`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, SHA, ancestry, append-only, history secret/privacy scan, validator, `git diff --check`; post-push remote SHA, Draft state and file-list equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r12 (S11)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r12 (S11) | Claude Code | Draft PR #44 (published head `bca729af`; r12 not pushed) | NOT APPLICABLE | amendment (r12); r12 report and summary (new); task note, Change_Log, Agent_Run_Log (append); merge of `origin/main` | byte-identity of §4.1/§6.3/§8.1; validator (35, baseline); `git diff --check`; privacy and secret scan | PROPOSED r12; W-R7 BLOCKED | `30271bc`, `cce037f`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 / PUB-S11 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S11 publication | Claude Code | NOT APPLICABLE | Draft PR #44 (head `be05a98`) | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, PR #42 merge, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 / W-R7 r13 (S12)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 / W-R7 r13 (S12) | Claude Code | Draft PR #44 (published head `be05a98`; r13 not pushed) | NOT APPLICABLE | amendment (r13); r13 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | byte-identity of §4.1/§6.3/§8.1; disposable `wr7-exp6` (7 of 7); REL_16_16 hashes and cited lines; validator (35, baseline); `git diff --check`; privacy and secret scan | PROPOSED r13; W-R7 BLOCKED | `e256008`; records commit follows |
+
+## 2026-12-20 — DPT-PLAN-011 W-R7 / PUB-S12 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-20 | DPT-PLAN-011 W-R7 / PUB-S12 publication | Claude Code | Draft PR #44 (head `b7aa2a9`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope and secret/privacy scan, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r14 (S13)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 / W-R7 r14 (S13) | Claude Code | Draft PR #44 (published head `b7aa2a9`; r14 not pushed) | NOT APPLICABLE | amendment (r14); r14 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | byte-identity of §4.1/§6.3/§8.1; disposable `wr7-exp7` (6 of 6); validator 35 = baseline; table parity; diff-check; privacy/secret scan | author work complete; W-R7 BLOCKED; r14 unreviewed; LOCAL_ONLY | r14 `2adcda7`; records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 / PUB-S13 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 W-R7 / PUB-S13 publication | Claude Code | Draft PR #44 (head `248f517`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, ancestry, fast-forward, newly exposed commit scope, secret/privacy scan, validators, migrations/receipts; post-push remote SHA, Draft state, base, mergeability, file-list and body equality and CI (none configured) verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-21 — DPT-PLAN-011 W-R7 r15 (S14)
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-21 | DPT-PLAN-011 / W-R7 r15 (S14) | Claude Code | Draft PR #44 (published head `248f517`; r15 not pushed) | NOT APPLICABLE | amendment (r15); r15 report and summary (new); task note, Change_Log, Agent_Run_Log (append) | byte-identity of §4.1/§6.3/§8.1; traceability counts (49 IL, NC-W7-1..28 + 17b, 62 T47); validator 35 = baseline; diff-check; privacy/secret scan | author work complete; W-R7 BLOCKED; successor review required | `27e144bd3d4e78581adccabdf6feafe623c38156` (records commit follows) |
+
+## 2026-12-22 — DPT-PLAN-011 W-R7 / PUB-S14 publication
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 W-R7 / PUB-S14 publication | Claude Code | Draft PR #44 (head `87be1cc`) | NOT APPLICABLE | task note, Change_Log, Agent_Run_Log (append) | identity, exact SHAs, `main`, fast-forward, newly exposed scope, secret/privacy scan, migrations/receipts, `git diff --check`, validator diagnostics traced to `main` (44 / 35 / 57, not clean); post-push heads, PR state, file lists and body equality verified | published as Draft; exception expired; this records commit LOCAL_ONLY | records commit follows |
+
+## 2026-12-22 — DPT-PLAN-011 W-R7 / integration of `main`
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | DPT-PLAN-011 W-R7 / integration of `main` | Claude Code | Draft PR #44 (head `87be1cc`) | NOT APPLICABLE | merge of `main` `de3e190`; task note, Change_Log, Agent_Run_Log (append) | r15 blob, migrations and receipts unchanged; no line lost on either side; `git diff --check` clean | INTEGRATED; W-R7 BLOCKED; LOCAL_ONLY | merge `969a1ea`; records commit follows |
+
+## 2026-12-25 — DPT-PLAN-011 W-R7 S16: integration of `main`
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | DPT-PLAN-011 / W-R7 S16 | Claude Code (author) | [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) Draft at `cb34a1f` | N/A | Task note and logs (merge and records) | Validator tests 27/27; validator 35/34, inherited; r15 unchanged | W-R7 BLOCKED; LOCAL_ONLY | `e06310e`, records in this commit |
+
 ## 2026-12-22 — DPT-PLAN-015 S4 (merge record and live-catalogue preparation)
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
 |---|---|---|---|---|---|---|---|---|
