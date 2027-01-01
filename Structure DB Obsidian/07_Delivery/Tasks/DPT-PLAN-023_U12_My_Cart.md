@@ -47,3 +47,10 @@ State: CLOSED. 2027-01-01. Class C, part of a sprint (§4.8). Starting SHA `eb79
 - **Not run:** T23-01 to T23-14; every test of the database, U03 and the website (no code changed); planning review; security review.
 - **Limits:** the trial files lie only on the author's computer; their hashes are in section 8 of the contract.
 - **Next action:** publication as one Draft PR, if the Owner allows it; then the planning review.
+
+**The report and summary are shared (§4.8) and not part of this branch.** Record task DPT-PLAN-015, session S47, branch `plan/dpt-plan-021-read-1-source-address` ([#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64)), commit `d2d45947cc8f8a7f75f8a71c4014eac5628eb64b`. Availability: **LOCAL_ONLY.** The overview pages are updated on that branch only.
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Report.md` | `85841cc2c5a5620c9daace438520ff412840bf70103583d093117007bb71ad29` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Summary.md` | `8a509630b6e0a6b96b73bd817235763f1c1fb10d70acb7c7256e56d329fb4073` |
