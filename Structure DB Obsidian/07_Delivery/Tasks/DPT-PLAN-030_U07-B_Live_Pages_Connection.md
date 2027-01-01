@@ -55,3 +55,8 @@ State: CLOSED. 2026-12-26 to 2027-01-01. Class B. Starting SHA `eb792e6f834034ff
 > **2027-01-01, DPT-PLAN-030 (U07-B, frontend).** Plan r1 is written: live pages through a route handler with the right status, 404 at the record's own address, sign-in relay, proposed map change MC-3. Not reviewed, LOCAL_ONLY. Nothing may be built. UP-G1 stays BLOCKED. #56 stays at 12 of 14: the listening answers, and then the second look, are missing.
 
 Report and summary: [[2027-01-01_DPT-PLAN-030_S1_Report]], [[2027-01-01_DPT-PLAN-030_S1_Summary]]. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 | |
+|---|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-030/2027-01-01_DPT-PLAN-030_S1_Report.md` | `955c1f6636ca38ed42c8f35217439e7f741b73c38e262734d713bfca6e77b508` | PUBLIC_SAFE |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-030/2027-01-01_DPT-PLAN-030_S1_Summary.md` | `82324eef9971852f194810630596729845f2ee91c022185663c4aefaf464163f` | PUBLIC_SAFE |
