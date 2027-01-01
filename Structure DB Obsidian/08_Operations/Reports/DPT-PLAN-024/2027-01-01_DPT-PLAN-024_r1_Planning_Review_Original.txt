@@ -1,0 +1,29 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-024 r1: `0eff22437689262e3d8df2b9ae59f6a79542a833`
+* PR #67 head: `2541d83a0b3e6a11f4cf10550606a2bf185ba113`
+* Git blob: `aada9bc38eb260c055bffe3cb10bf27b257868d6`
+* Baseline main: `eb792e6f834034ffb802c25ed70c209c8b0bb875`
+
+Reviewed the contract, review request, dependency map, P1 storage and recovery plan, U03 r7, SUS-1 r8, DPT-PLAN-023 as an unaccepted proposal, and relevant recovery material from PR #8. The contract Git blob matches at the reviewed commit and PR head.
+NOT RUN: Author trials, T24-01 through T24-15, actual encrypted backups, identity-provider recovery, disaster recovery, security testing, or independent SHA-256 recomputation.
+Q24-1: NOT SATISFIED. The quarantine direction is correct, but the restore procedure must explicitly preserve every U03 activation, authentication and currency barrier. The external permission-end ledger also needs completeness and freshness guarantees.
+Q24-2: NOT SATISFIED. R1–R9 do not yet sufficiently define recovery across independently backed-up components or demonstrate a fail-closed state at every interruption boundary.
+Q24-3: NOT SATISFIED. The proposed five-week retention period is disclosed, but the last-good-backup exception, additional retained copies and restored databases can exceed that period. Acceptability is also a Human Owner decision.
+Q24-4: SATISFIED. The use of PR #8 as historical recovery material, rather than accepted implementation evidence, is appropriate. Existing dependency gates must remain intact. The newly proposed operational conditions still require planning acceptance.
+FINDINGS
+F24-01 — HIGH — Section 5: Restore quarantine.
+Explicitly retain all U03 r7 quarantine conditions: application login restrictions, host authentication refusal, disabled activation records, fresh activation generations and reconciliation with the operator ledger. An interrupted restore must not automatically reopen access.
+F24-02 — HIGH — Section 5: External permission-end ledger.
+A syntactically valid but stale or incomplete ledger must not be treated as current. Define completeness, ordering, integrity, reconciliation, changed or renewed permissions and failure recovery. Include tests for missing, outdated, truncated and partially applied records.
+F24-03 — HIGH — Sections 3 and 5: Backup consistency and identity recovery.
+Specify a consistent recovery boundary for the application database, role state, identity-provider database and stored assets. Define how restored authentication state, sessions, identity bindings and sensitive provider material are handled. Do not permit reopening solely because the application database restored successfully.
+F24-04 — MEDIUM — Section 4 and R9: Retention guarantees.
+The five-week deletion statement must account for last-known-good backups, pre-migration copies, retained old databases and unavailable maintenance periods. Either make the maximum enforceable or explicitly disclose the exceptions. The Owner must decide whether the resulting policy is acceptable before real private data is used.
+F24-05 — LOW — Backup and recovery timing.
+Distinguish a daily backup target from a guaranteed 24-hour recovery point. Define how missed and failed backups affect the reported protection state. Recovery-time claims require a real end-to-end restore exercise.
+RESULT: CHANGES REQUIRED
+Retain the local-only operating scope. Resolve the findings in a revised planning contract without promoting PR #8 or the exploratory trials to acceptance evidence.
+No operation, restore, permission, real-data handling, implementation start or merge is approved.
+SECURITY_APPROVAL=NO
