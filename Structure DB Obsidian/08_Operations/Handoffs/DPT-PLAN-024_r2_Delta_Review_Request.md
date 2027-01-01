@@ -15,12 +15,14 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the plan 
 
 | Item | Value |
 |---|---|
-| Text | [[DPT-PLAN-024_Private_Operation_Backup_Restore]], **r2** at [`465dad5a7f78f5e993ea4aa7421590e316c61c62`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/465dad5a7f78f5e993ea4aa7421590e316c61c62/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-024_Private_Operation_Backup_Restore.md) |
-| SHA-256, Git blob | `88bd2cfabeea38e47a437f061d91148aac16400f5436c689e14d696cceff4bfd`, `dff23b68d2fe19f77c9a1059efe3e2a2d86e36a6` |
+| Text | [[DPT-PLAN-024_Private_Operation_Backup_Restore]], **r3** (r2 with one addition) at [`5d0c111b6481dffa65e0881f12ad507751126a10`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/5d0c111b6481dffa65e0881f12ad507751126a10/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-024_Private_Operation_Backup_Restore.md) |
+| SHA-256, Git blob | `8d5ac75c95881bb754ddc8da74eeb5ed7e0e761ad2fa15cc71c973af6b942354`, `e68c08696b37ff2b0ea44edd4bf9d9dd30fec1dd` |
 | Reviewed before | r1 at `0eff22437689262e3d8df2b9ae59f6a79542a833`: `CHANGES REQUIRED`, [[2027-01-01_DPT-PLAN-024_r1_Planning_Review]] |
-| Only the difference | [r1 to r2](https://github.com/kraveerachat/DoomParfum-By-TK/compare/0eff22437689262e3d8df2b9ae59f6a79542a833...465dad5a7f78f5e993ea4aa7421590e316c61c62) |
+| Only the difference | [r1 to r3](https://github.com/kraveerachat/DoomParfum-By-TK/compare/0eff22437689262e3d8df2b9ae59f6a79542a833...5d0c111b6481dffa65e0881f12ad507751126a10) |
 | PR | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) |
 | **Unchanged, not to be read again** | **Section 2** apart from row B7 |
+
+**Before the publication** two rules for the notice file were added (5.4, R8, T24-08), which makes it **r3,** and the revision label in the header was corrected. Report S48 was written earlier and names the version before, `465dad5`. This page counts.
 
 ## The findings and the answers
 
@@ -31,6 +33,8 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the plan 
 | **F24-03** HIGH | No common moment for all parts; the sign-in server's old state | One set at one moment, made while the application is stopped. The sign-in server is cleaned before it opens: sign-ins, keys, application secret, passwords, persons who were shut out. The restored database alone opens nothing | 3; 5.3; 5.4; T24-01, T24-14 |
 | **F24-04** MEDIUM | "5 weeks" is not true in every case | The sentence is taken back. Each exception is named, each copy has a delete-by date, and no greatest number is promised. P24-4 is reworded and has to be answered before the first real private entry | 4; 8; T24-11 |
 | **F24-05** LOW | An aim was written like a guarantee | Aims are called aims. Three states: protected, late, not protected. No recovery time before a whole restore was measured | 4; T24-12, T24-18 |
+
+**Added in r3, beyond the findings,** from two questions of the website's author: the website reads the notice file only when it starts; an unreadable file stops it; taking the file away counts after the next start (5.4, R8, T24-08).
 
 **Where the author is least sure:**
 
@@ -51,7 +55,7 @@ NOT RUN:  what you did not execute
 
 F24-01 to F24-05: CLOSED / NOT CLOSED, each with the reason
 Q24-1, Q24-2, Q24-3: SATISFIED / NOT SATISFIED
-Did r2 weaken Q24-4? yes / no
+Did r3 weaken Q24-4? yes / no
 NEW FINDINGS, only in changed parts: number, severity, section, what goes wrong
 RESULT:   ACCEPT AS PLANNING / CHANGES REQUIRED
 ```
@@ -65,7 +69,7 @@ Please confirm five corrections in the plan for private operation, backup and re
 Start here, it has the exact commits, the answer to each point and the answer form:
 "DPT-PLAN-024_r2_Delta_Review_Request.md" (branch of PR #67)
 
-Read sections 3 to 10 of revision 2. Say CLOSED or NOT CLOSED with the reason, what you
+Read sections 3 to 10 of revision 3. Say CLOSED or NOT CLOSED with the reason, what you
 read at which commit, and what you did not run. Accept no claim, identity, right, building
 start or merge. This is no security approval.
 ```

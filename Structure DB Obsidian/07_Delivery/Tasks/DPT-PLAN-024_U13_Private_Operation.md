@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-024-private-operation`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), Draft at `2541d83a0b3e6a11f4cf10550606a2bf185ba113`. The commits of S2 are LOCAL_ONLY |
-| State | r1 was reviewed: CHANGES REQUIRED. **r2 answers all findings and waits for the delta review.** Nothing is in force. **Nothing may be set up or built** |
+| PR | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), Draft at `2541d83a0b3e6a11f4cf10550606a2bf185ba113`. The commits of S2 and S3 are LOCAL_ONLY |
+| State | r1 was reviewed: CHANGES REQUIRED. **r3 (r2 with one addition) answers all findings and waits for the delta review.** Nothing is in force. **Nothing may be set up or built** |
 | Production mutation allowed | NO |
 
 ID check on 2027-01-01: no branch, commit or note used `DPT-PLAN-024` for another task, and none used `IMP-OPS-02` or `IMP-OPS-03`.
@@ -69,6 +69,14 @@ State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, part of 
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Report.md` | `6d92461d5078578afc80b5e878ea81aa3058c1bd8aec0ed4c312a14a95b62100` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Summary.md` | `dd16d03f5cec5900d4621515c28faead635f056caaac9c9a9d1551ad6b052af6` |
+
+### Session S3: correction before the publication
+
+State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, small correction; its record is this entry.
+
+- **Work:** two rules for the notice file were added (5.4, R8, T24-08), which makes it **r3,** and the revision label in the header was corrected. **The text to review is now** commit `5d0c111b6481dffa65e0881f12ad507751126a10`, SHA-256 `8d5ac75c95881bb754ddc8da74eeb5ed7e0e761ad2fa15cc71c973af6b942354`. Request and review record follow. The two questions came from Workstream A (handoff number 7). They are a point of the website's author and no review.
+- **Checks:** documentation validator, `git diff --check`, scan for private data: as in S2, 0 messages caused by this branch.
+- **Not run:** the same as in S2. **Next action:** unchanged.
 
 ## For the shared pages
 
