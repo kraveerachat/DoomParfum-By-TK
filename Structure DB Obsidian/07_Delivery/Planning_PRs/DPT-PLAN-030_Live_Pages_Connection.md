@@ -37,7 +37,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Part | Content | Starts when |
 |---|---|---|
 | **U07-B1** | Everything on the website's side, tested with an **invented service** on one computer | This plan is merged, the Owner says yes to P030-3 and gives the task |
-| **U07-B2** | The same website with the real, accepted service | U07-B1 accepted; U03, U06-NB and UP-G1 as in section 13 |
+| **U07-B2** | The same website with the real, accepted service | U07-B1 is accepted, and the conditions in section 13 are fulfilled |
 
 **U07-B1 needs a change of the dependency map.** Today the map allows for U07-B "Only the list of open points" ([[DPT-PLAN-015_U04_U07_Task_Proposals]], section 11). The change is called **MC-3,** is limited, and is a question of its own (P030-3):
 
@@ -185,7 +185,7 @@ The service decides everything. The website passes on and shows (SUS-1, section 
 | **Search** | A form with POST, then 303 to an address with a random page link. The search text is in no address. Without a session cookie: 303 to the sign-in, nothing stored |
 | **Page link** (FB-11, BJ-06) | Bound to the session by a hash of its secret. At most 64 for each session and 2,048 in all, 10 minutes. Of another session: the same answer as an unknown one. The service's own handle inside ends after 60 seconds; then "This page is no longer available" |
 | **Counting** (FB-14) | "Showing items 9 to 18" counts the records really shown. The page link carries the number |
-| **Credits** (FB-01, FB-02, DPT-PLAN-021) | **Every differing credit of a shown value is shown,** on list, search and perfume: publisher, credit text, licence, and both addresses as links if they are there. Equal credits once. **If a demanded notice cannot be shown, the value is not shown.** DPT-PLAN-021 is not merged; if its text changes, the merged one counts |
+| **Credits** (FB-01, FB-02, DPT-PLAN-021) | **Every differing credit of a shown value is shown,** on list, search and perfume: publisher, credit text, licence, and both addresses as links if they are there. Equal credits once. **If a demanded notice cannot be shown, the value is not shown.** DPT-PLAN-021 ([#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64)) is not merged. Until then a list carries no source address and READ-1 applies as written; afterwards the merged text counts, for T20-26 its section 4 |
 | **Address before it becomes a link** | `https` only, a host, no user name, at most 2,048 signs. Otherwise the value is treated as one whose notice cannot be shown. Links open without `Referer` |
 | **Note of changes** | READ-1 has no field for it. If a licence demands one, it has to stand in the credit text that is stored with the permission. **For U04-NB and the permission, not for the website** |
 | **Dates of a brand** (FB-03) | **No dates for the brand.** The dates of the name keep their labels, and a line says that they are for the name |

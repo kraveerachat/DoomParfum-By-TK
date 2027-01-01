@@ -23,7 +23,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | State | r1 written, not reviewed. **No building task may start** |
 | Production mutation allowed | NO |
 
-ID check on 2027-01-01: no branch, note or PR used `DPT-PLAN-030`. `DPT-PLAN-022` and `-023` were taken by the core workstream on the same day. Proposed to it: core 022 to 029, frontend 030 to 039. Not answered yet.
+ID check on 2027-01-01: no branch, note or PR used `DPT-PLAN-030`. `DPT-PLAN-022` and `-023` were taken by the core workstream on the same day. Agreed with it: core 022 to 029, frontend 030 to 039.
 
 ## Goal
 
@@ -47,7 +47,11 @@ State: CLOSED. 2026-12-26 to 2027-01-01. Class B. Starting SHA `eb792e6f834034ff
 - **Checks:** author's trial, 55 of 55 in the last run, Chrome and Edge. **No acceptance evidence.** Documentation checks: see the report.
 - **Not run:** T030-01 to T030-21, T20-W1 to T20-W11, the tests of the website, service and database (no code changed), planning review, security review.
 - **Limits:** UP-G1 stays BLOCKED. The sketch lies only on the author's computer.
-- **Shared pages not changed here:** project status, backlog and logs, as on the branch of #64, so that the open branches do not collide. They are brought up to date with the receipt.
+- **Shared pages not changed here:** project status, backlog and logs, as on the branch of #64, so that the open branches do not collide. The core workstream edits them on that branch and takes over the entry for this task from section "For the shared pages" below.
 - **Next action:** publication as one Draft PR, if the Owner allows it; then the planning review.
+
+## For the shared pages
+
+> **2027-01-01, DPT-PLAN-030 (U07-B, frontend).** Plan r1 is written: live pages through a route handler with the right status, 404 at the record's own address, sign-in relay, proposed map change MC-3. Not reviewed, LOCAL_ONLY. Nothing may be built. UP-G1 stays BLOCKED. #56 stays at 12 of 14: the listening answers, and then the second look, are missing.
 
 Report and summary: [[2027-01-01_DPT-PLAN-030_S1_Report]], [[2027-01-01_DPT-PLAN-030_S1_Summary]]. Availability: **LOCAL_ONLY.**
