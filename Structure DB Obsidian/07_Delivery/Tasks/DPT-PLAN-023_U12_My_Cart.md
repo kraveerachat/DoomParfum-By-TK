@@ -18,7 +18,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-023-my-cart`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft at `ee630625d930dab768089538dd367abbf16e13db`. The commits of S2 are LOCAL_ONLY |
+| PR | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft at `ee630625d930dab768089538dd367abbf16e13db`. The commits of S2 and S3 are LOCAL_ONLY |
 | State | r1 was reviewed: CHANGES REQUIRED. **r2 answers all findings and waits for the delta review.** Nothing is in force. **No building task may start** |
 | Production mutation allowed | NO |
 
@@ -73,3 +73,11 @@ State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, part of 
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Report.md` | `6d92461d5078578afc80b5e878ea81aa3058c1bd8aec0ed4c312a14a95b62100` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Summary.md` | `dd16d03f5cec5900d4621515c28faead635f056caaac9c9a9d1551ad6b052af6` |
+
+### Session S3: correction before the publication
+
+State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, small correction; its record is this entry.
+
+- **Work:** the revision label in the header was corrected (it still said r1); no other line changed. **The text to review is now** commit `8174682baf6a14c732313cc8b624e4234c4db717`, SHA-256 `232cb942370c9899add9af1cf728b46a6200587c9fe7993acb12e412d2947d5d`. Request and review record follow.
+- **Checks:** documentation validator, `git diff --check`, scan for private data: as in S2, 0 messages caused by this branch.
+- **Not run:** the same as in S2. **Next action:** unchanged.
