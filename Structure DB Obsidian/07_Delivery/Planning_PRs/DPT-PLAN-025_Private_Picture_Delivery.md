@@ -5,7 +5,7 @@ type: planning_contract
 status: proposed
 owner: human-owner
 updated: 2027-01-01
-revision: r1
+revision: r2
 tags: [doomparfum, planning, media, rights, service, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
