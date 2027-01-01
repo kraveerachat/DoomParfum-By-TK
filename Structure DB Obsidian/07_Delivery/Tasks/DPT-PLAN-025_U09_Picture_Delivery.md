@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-025-picture-delivery`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | NOT CREATED. The commits are LOCAL_ONLY |
-| State | r1 is ready for the planning review. Nothing is in force. **No picture may be fetched, stored or shown, and nothing built** |
+| PR | [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), Draft at `7c625b9a4213d703d026788d003fb515d30d9297`. The commits of S2 are LOCAL_ONLY |
+| State | r1 was reviewed: CHANGES REQUIRED. **r2 answers all findings and waits for the delta review.** Nothing is in force. **No picture may be fetched, stored or shown, and nothing built** |
 | Production mutation allowed | NO |
 
 ID check on 2027-01-01: no branch or note used `DPT-PLAN-025`, `IMP-MEDIA-01`, `IMP-MEDIA-02` or `IMP-MEDIA-03`.
@@ -51,8 +51,25 @@ Report and summary on this branch, commit `ebc336f5548677c659e45d441817f23d0af9e
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-025/2027-01-01_DPT-PLAN-025_S1_Report.md` | `6d833decc160e123cb17259ce84ec81bfd17f67c6e14163a3fe66c2a301d4d67` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-025/2027-01-01_DPT-PLAN-025_S1_Summary.md` | `883efff28b7f2e306ceb5fc327f2a2f2791a899ad84a66e60ba2b57c11506b71` |
 
+### Session S2: review of r1, r2
+
+State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, part of a sprint (§4.8). Starting SHA `7c625b9a4213d703d026788d003fb515d30d9297`.
+
+- **Publication (Human Owner, "Publish draft PR"), done before this session:** [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) at the starting SHA, Draft, 15:03 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** r1 `CHANGES REQUIRED`: F25-02 HIGH, the other four MEDIUM. Nothing run, no security approval. [[2027-01-01_DPT-PLAN-025_r1_Planning_Review]]
+- **Work:** [[DPT-PLAN-025_Private_Picture_Delivery]] **r2** at `2bc9d67657aa5c58b3a6a155b1b055f227031f79`, SHA-256 `5a0e917fd881e589bd16de2e35b77b118d382c6a1680de8b326bc29047204936`; request [[DPT-PLAN-025_r2_Delta_Review_Request]]. All findings hold. Answered: all touched contracts and limits under load; version bound to link, file, permissions and credit, end date as a deadline; `asset_use_valid` as one condition of several; `Sec-Fetch` only a filter; one permission for each file and step. One page request instead of a second read, from a point of the website's author. `main` `070e1e0` was taken over.
+- **Decisions of the Owner:** none about the content.
+- **Checks:** author's trial for r2: 29 of 29 as expected, **no acceptance evidence;** documents: report, section 6.
+- **Not run:** T25-01 to T25-17; tests of the database, U03 and the website (no code changed); security review.
+- **Next action:** publication of the new commits, if the Owner allows it; the delta review; then P25-1 to P25-3, the one receipt and the Owner's merge.
+
+**Report and summary of S2 are shared (§4.8)** and not part of this branch. Record task DPT-PLAN-015, session S48, branch `plan/dpt-plan-022-notes-and-materials` ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), commit `d117faeca77a0e80adf48bd6212bde5288450ffa`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Report.md` | `6d92461d5078578afc80b5e878ea81aa3058c1bd8aec0ed4c312a14a95b62100` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Summary.md` | `dd16d03f5cec5900d4621515c28faead635f056caaac9c9a9d1551ad6b052af6` |
+
 ## For the shared pages
 
-They are not changed here, because #64 is waiting for its merge with its exact files. To be entered with the next update of the overview pages, after that merge:
-
-> **2027-01-01, DPT-PLAN-025 (U09).** Contract r1 for showing one picture privately: written, not reviewed. U03's sending step (131,072 bytes) is too small for pictures; an amendment after the review of #43 is proposed. Publication of #67 (DPT-PLAN-024, Draft) on the same day at 14:41 UTC.
+**Entered on 2027-01-02** on the branch of DPT-PLAN-022, session S48. Nothing is waiting here.
