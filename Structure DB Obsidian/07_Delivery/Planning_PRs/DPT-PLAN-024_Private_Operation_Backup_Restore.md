@@ -5,14 +5,14 @@ type: planning_contract
 status: proposed
 owner: human-owner
 updated: 2027-01-01
-revision: r1
+revision: r3
 tags: [doomparfum, planning, operations, backup, restore, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Private operation: place, backup and a restore that was really tried (U13)
 
-**PROPOSED, revision 2. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
+**PROPOSED, revision 3. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
 
 ## 1. Goal
 
@@ -183,7 +183,19 @@ If this part of the set is missing or damaged: a new sign-in server and new bind
 | Only image files | The files with the right SHA-256. This is no return to an older state, so nothing else is touched |
 | Only secrets or mounted files | New ones, U03's steps (D6) |
 
-**The notice for the person:** "This is the state of <day, time>. Later changes are missing, deleted entries may be back." The restore writes the time of the set into a small file; **the door does not open without this file.** The website reads it when it starts and shows the notice on every private page until the operator takes the file away. READ-1 is not changed for it. Words, place and the Thai text belong to the frontend, with the Owner's approval.
+**The notice for the person:** "This is the state of <day, time>. Later changes are missing, deleted entries may be back." The restore writes the time of the set into a small file; **the door does not open without this file.** READ-1 is not changed for it. Words, place and the Thai text belong to the frontend, with the Owner's approval.
+
+**The website reads the file only when it starts** *(r3)*:
+
+| The file at the start | What the website does |
+|---|---|
+| There, with a valid time | Shows the notice on every private page |
+| There, but unreadable, without a valid time, or with a time in the future | **Does not start,** like with a missing credential |
+| Not there | Starts without a notice. That is the normal state |
+
+- **Ending the notice takes two acts of the operator:** take the file away, then start the website again. Before the new start the notice stays. Time and reason are written down.
+- **After a restore "not there" must not look like the normal state.** The website cannot tell the two apart. So R8 looks for the file, reads its time and compares it with the note of the set before the refusing rule is replaced.
+- **Said openly:** if the file is lost later by mistake, the notice is gone after the next start and nobody is told. Nothing else depends on it.
 
 ## 6. Bringing it back
 
@@ -196,7 +208,7 @@ If this part of the set is missing or damaged: a new sign-in server and new bind
 | **R5** | Compare: rows of each table, structure, owners, rights, row rules (section 7). Run the full check of the model; the restore itself does not run it |
 | **R6** | Check the list of ends against all witnesses, then apply it (5.2). Run the full check again |
 | **R7** | Clean the sign-in server (5.3). Then U03: new passwords, bindings by R5 to R8 of that contract with a number above the ledger (D4, D5), start checks |
-| **R8** | Write the file with the time of the set. Look with one login, still without the website; for this look and for U03's own checks in R7 the rule lets in only this one login, only from this computer and only as long as the check lasts: number of visible perfumes, one that must be hidden. **Only now** replace the refusing rule by the normal one of U03 and start the service |
+| **R8** | Write the file with the time of the set and read it back *(r3)*. Look with one login, still without the website; for this look and for U03's own checks in R7 the rule lets in only this one login, only from this computer and only as long as the check lasts: number of visible perfumes, one that must be hidden. **Only now** replace the refusing rule by the normal one of U03 and start the service |
 | **R9** | Write down time, duration, set, results. Keep the old databases until their delete-by date (14 days), then delete them with their key |
 
 **Where it may stop, and what is open then** *(r2)*
@@ -280,7 +292,7 @@ For this contract: a verdict of a planning reviewer who is not the author, P24-1
 | T24-05 | *(r2)* During the whole restore no login of the application gets in: each login with a right password tried after every step, **and after a stop and a restart of the server at every step** of R1 to R8. D1 to D7 each broken once: the door does not open |
 | T24-06 | Permission ended after the copy: hidden after the restore, in list, search and single perfume. List applied twice: no change |
 | T24-07 | Login closed, password changed or binding renewed after the copy: the old one does not work (with U03-T45 and the restore cases of U03-T37) |
-| T24-08 | The person sees the notice with the time of the copy on every private page, in both languages. Without the file the door does not open *(r2)* |
+| T24-08 | The person sees the notice with the time of the copy on every private page, in both languages. Without the file the door does not open *(r2)*. Unreadable, without a time or with a time in the future: the website does not start. Taken away: the notice stays until the next start and is gone after it *(r3)* |
 | T24-09 | No secret in a copy, log, note or command line. A copy cannot be read without the key. A wrong key is refused |
 | T24-10 | Crash in the middle of a copy and of a restore: the last good copy and the old database are unharmed |
 | T24-11 | Deletion by the delete-by date for daily, weekly, pre-migration sets and the old database. *(r2)* Computer off for 60 days, disk missing, no newer good set: what section 4 says, and the command shows it |
@@ -321,3 +333,4 @@ The tool for encryption; the exact disk; the sign-in server itself and how its v
 |---|---|
 | r1 | First text, 2027-01-01 |
 | **r2** | After the planning review of r1 (F24-01 to F24-05), 2027-01-01. **F24-01:** U03's conditions one by one, D1 to D7; shut is the normal state; table of stops (5.1, 6; T24-05). **F24-02:** list of ends with numbers, chain and witnesses; changed and renewed permissions; what happens in each bad state (5.2; T24-16, T24-17; new trial). **F24-03:** one set at one moment; sign-in server cleaned; only the whole set opens (3, 5.3, 5.4; T24-01, T24-14). **F24-04:** "5 weeks" taken back, every exception named, delete-by date, P24-4 reworded (4; T24-11). **F24-05:** aims instead of promises, three states of protection, no recovery time before a real restore (4; T24-12, T24-18). **From the website's author:** the file with the time for the notice (5.4), all previews (B7). **Own addition:** language setting of the database (3, R3; T24-19) |
+| **r3** | 2027-01-01, before any publication of r2, from two questions of the website's author: when a removed notice file counts, and what an unreadable one means (5.4; R8; T24-08). Nothing else changed |
