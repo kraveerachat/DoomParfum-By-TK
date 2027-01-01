@@ -1151,10 +1151,10 @@ Numbers: Core 022 to 029, Website 030 to 039. All other rows are unchanged.
 | Workstream | PR, branch | State | Next |
 |---|---|---|---|
 | **DPT-PLAN-021,** source address in lists | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) **MERGED** 2027-01-01, `070e1e0` | In force | Part of U05-NB and U06-NB |
-| **DPT-PLAN-022,** materials and notes (U02-MN) | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) Draft at `1c86785` | r1: CHANGES REQUIRED, F22-01 to F22-04. r2 `0759a93`, not confirmed, LOCAL_ONLY | Publication; delta review; P22-1 to P22-3; receipt; Owner merge, **first of the four** |
-| **DPT-PLAN-023,** My Cart (U12, part 1) | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) Draft at `ee63062` | r1: CHANGES REQUIRED, F23-01 to F23-04. r2 `b5de4ca`, not confirmed, LOCAL_ONLY | The same; P23-1, P23-2 |
-| **DPT-PLAN-024,** private operation (U13) | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) Draft at `2541d83` | r1: CHANGES REQUIRED, F24-01 to F24-05. r2 `465dad5`, not confirmed, LOCAL_ONLY | The same; P24-1 to P24-4 |
-| **DPT-PLAN-025,** showing a picture (U09) | [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) Draft at `7c625b9` | r1: CHANGES REQUIRED, F25-01 to F25-05. r2 `2bc9d67`, not confirmed, LOCAL_ONLY | The same; P25-1 to P25-3 |
+| **DPT-PLAN-022,** materials and notes (U02-MN) | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) Draft at `1c86785` | r1: CHANGES REQUIRED, F22-01 to F22-04. r2 `9e56a90`, not confirmed, LOCAL_ONLY | Publication; delta review; P22-1 to P22-3; receipt; Owner merge, **first of the four** |
+| **DPT-PLAN-023,** My Cart (U12, part 1) | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) Draft at `ee63062` | r1: CHANGES REQUIRED, F23-01 to F23-04. r2 `8174682`, not confirmed, LOCAL_ONLY | The same; P23-1, P23-2 |
+| **DPT-PLAN-024,** private operation (U13) | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) Draft at `2541d83` | r1: CHANGES REQUIRED, F24-01 to F24-05. r3 `5d0c111`, not confirmed, LOCAL_ONLY | The same; P24-1 to P24-4 |
+| **DPT-PLAN-025,** showing a picture (U09) | [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) Draft at `7c625b9` | r1: CHANGES REQUIRED, F25-01 to F25-05. r2 `26e159d`, not confirmed, LOCAL_ONLY | The same; P25-1 to P25-3 |
 | **DPT-PLAN-030,** live pages (U07-B), Workstream A | [#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69) Draft at `5668a89` | r1, not reviewed | Planning review |
 
 Proposed IDs for later building tasks, none started: IMP-VOC-01, IMP-CART-01, IMP-OPS-02, IMP-OPS-03, IMP-MEDIA-01 to 03. All other rows are unchanged.

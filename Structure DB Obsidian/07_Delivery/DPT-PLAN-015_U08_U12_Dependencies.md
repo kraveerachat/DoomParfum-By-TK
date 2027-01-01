@@ -22,7 +22,7 @@ Planning level. It adds to [[DPT-PLAN-015_Data_and_Media_Inventory]] and [[DPT-P
 | **U10** | Data ready for matching | U02, U04 | `perfume_notes`, `note_aliases`, `perfume_accords`, `perfume_families` | Note vocabulary; which records may be matched | DPT-PLAN-022 r2, not confirmed |
 | **U11** | One real matching method | U05, U10 | `matching_results`, `comparison_evidence` | The method and its formula | None yet |
 | **U12** | Cart list, purchases, own bottles | U06, U07 | `user_lists`, `saved_buying_sources`, `purchase_records`, `inventory_items` | One contract for each part | The cart list: DPT-PLAN-023 r2, not confirmed |
-| **U13** | Private deployment | U06, U07 | None of its own | Place, secrets, backup; permission to operate | DPT-PLAN-024 r2, not confirmed |
+| **U13** | Private deployment | U06, U07 | None of its own | Place, secrets, backup; permission to operate | DPT-PLAN-024 r3, not confirmed |
 
 ```text
 first live catalogue (U07) ──► U12 cart list ► purchases ► bottles ► dashboard

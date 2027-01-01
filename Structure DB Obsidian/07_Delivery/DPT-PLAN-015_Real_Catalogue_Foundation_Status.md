@@ -73,7 +73,7 @@ Details: [[DPT-PLAN-015_U04_U07_Task_Proposals]]; DB-1 to DB-10 are in its secti
 | **U10** data ready for matching | NOT STARTED | Proposal for one note vocabulary | Plan | DATA-04; the rule for materials that are not notes | U02, U04; accepted notes |
 | **U11** one real matching method | NOT STARTED | Nothing useful yet | Method, then code | Which method, and what may be shown | U05, U10; two perfumes with accepted notes |
 | **U12** cart list, purchases, bottles | NOT STARTED. Split into six parts; **part 1, My Cart: DPT-PLAN-023 r2,** not confirmed | The later parts, one contract each | The planning review; then code with private data | Which private data is stored | U06, U07 |
-| **U13** private deployment | NOT STARTED. **DPT-PLAN-024 r2** (place, backup, restore), not confirmed | – | Security | Place, cost and the move itself | U06, U07 |
+| **U13** private deployment | NOT STARTED. **DPT-PLAN-024 r3** (place, backup, restore), not confirmed | – | Security | Place, cost and the move itself | U06, U07 |
 
 U04 to U06 may be tested with invented test rows. That does not replace an accepted record.
 

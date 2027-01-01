@@ -32,7 +32,7 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | **U10** data for matching | None. DPT-PLAN-022 is its base for words | No | U02, U04 with notes; DATA-04 | Agent for the text, later |
 | **U11** matching method | None for real data | Only with invented data | U05, U10; two perfumes with accepted notes; the method | Owner, reviewer |
 | **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r2** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r1 reviewed, r2 not confirmed. Parts 2 to 6: none | No | Confirmation of r2, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
-| **U13** private operation | **DPT-PLAN-024 r2** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r1 reviewed, r2 not confirmed | No | Confirmation of r2, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
+| **U13** private operation | **DPT-PLAN-024 r3** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r1 reviewed, r3 not confirmed | No | Confirmation of r3, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
 
 **Waits for nobody:** nothing large. U04-MN and U12 part 2 rest on the texts for notes and for the cart and are written after these are confirmed. **No building task of the core is free.**
 

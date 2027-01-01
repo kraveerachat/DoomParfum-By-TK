@@ -15,12 +15,14 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the plan 
 
 | Item | Value |
 |---|---|
-| Text | [[DPT-PLAN-022_Notes_and_Materials_Contract]], **r2** at [`0759a932a13b841006f77e9390717a04dd425fb3`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/0759a932a13b841006f77e9390717a04dd425fb3/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-022_Notes_and_Materials_Contract.md) |
-| SHA-256, Git blob | `3360e97cb6050aba10b6810c1a3730c5a7747991560a1efb1a7837491144d98b`, `ca32d35acce17b3564af82c2634fa16532e078e0` |
+| Text | [[DPT-PLAN-022_Notes_and_Materials_Contract]], **r2** at [`9e56a90f8caa8a55f69388238238594b6117541a`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/9e56a90f8caa8a55f69388238238594b6117541a/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-022_Notes_and_Materials_Contract.md) |
+| SHA-256, Git blob | `cc774a594a42131b60807a72e88169e77f660616cbe1e27ab1d55a3edc30ef0e`, `d744867a40ac5bdcf9f0d66b580c4ff2d48f82e7` |
 | Reviewed before | r1 at `f5ed370642a5c2f30ab8616e2662c423c1b529c9`: `CHANGES REQUIRED`, [[2027-01-01_DPT-PLAN-022_r1_Planning_Review]] |
-| Only the difference | [r1 to r2](https://github.com/kraveerachat/DoomParfum-By-TK/compare/f5ed370642a5c2f30ab8616e2662c423c1b529c9...0759a932a13b841006f77e9390717a04dd425fb3) |
+| Only the difference | [r1 to r2](https://github.com/kraveerachat/DoomParfum-By-TK/compare/f5ed370642a5c2f30ab8616e2662c423c1b529c9...9e56a90f8caa8a55f69388238238594b6117541a) |
 | PR | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) |
 | **Unchanged, not to be read again** | **Sections 1, 2 and 10 to 12** apart from the new rows and the two marked sentences |
+
+**Before the publication** the revision label in the header was corrected (it still said r1); no other line changed. Report S48 was written earlier and names the version before, `0759a93`. This page counts.
 
 ## The findings and the answers
 
