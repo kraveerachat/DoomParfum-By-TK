@@ -2,7 +2,7 @@
 id: DPT-CORE-CONTINUITY-2026-12-26
 project: DoomParfum By TK
 type: continuity_pack
-status: current
+status: superseded
 owner: human-owner
 updated: 2026-12-26
 tags: [doomparfum, handoff, continuity, public-safe]
@@ -12,6 +12,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 # DOOMPARFUM CHAT CONTINUITY PACK: core catalogue, planning closeout (PUBLIC_SAFE)
 
 For the next agent or chat that has read nothing else. State of 2026-12-26, 13:30 (Bangkok). **Read GitHub again before you act:** heads and states below are a snapshot. This page authorizes nothing.
+
+**Superseded on 2027-01-01 by [[2027-01-01_2130_BIG-01_Core_Continuity_Pack]].** The text below is unchanged.
 
 **It is a partial handoff.** Open for the planning closeout: the merge of #63; the confirmation, decision, receipt and merge of #64. The preview of the website (#56) is still open too.
 

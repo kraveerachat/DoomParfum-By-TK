@@ -796,3 +796,15 @@ State: CLOSED. Agent: Claude Code (author). 2026-12-26. Class A; record task, sh
 - **Checks, not run, limits:** in the entry S4 of [[DPT-PLAN-020_U06_Read_Service]] and in the report.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S46 is LOCAL_ONLY.
 - **Next action:** section M of the continuity pack. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S47: lists accepted, two new contracts, the whole programme mapped
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-01. Class A; record task, shared with DPT-PLAN-021 S3, DPT-PLAN-022 S1 and DPT-PLAN-023 S1 (§4.8). Branch `plan/dpt-plan-021-read-1-source-address`, starting SHA `65e89de36f4a46365e4e1c9da5243e602efb6efd`. Full record: [[2027-01-01_DPT-PLAN-015_S47_Report]]; summary: [[2027-01-01_DPT-PLAN-015_S47_Summary]].
+
+- **Direction of the Owner (BIG-01):** all of U01 to U13 in scope; no gate changed. **Owner:** P21-1 yes; [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) merged on 2026-12-26 (`eb792e6`).
+- **Reviewer decision (ChatGPT, planning only):** DPT-PLAN-021 r2 accepted.
+- **Work:** the three plans in their own tasks; [[BIG-01_Completion_Map]]; register revision 15; [[2027-01-01_2130_BIG-01_Core_Continuity_Pack]]; status page, review set, readiness page, task proposals, later units, backlog, project status and three logs follow. The entry of Workstream A for DPT-PLAN-030 was taken over.
+- **Not touched:** #43 (frozen for its reviewer), #44, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the report, section 8.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S47 is LOCAL_ONLY.
+- **Next action:** section M of the continuity pack. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.

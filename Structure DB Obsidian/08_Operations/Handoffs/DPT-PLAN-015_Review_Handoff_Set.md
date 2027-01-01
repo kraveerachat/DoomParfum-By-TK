@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
 owner: human-owner
-updated: 2026-12-26
+updated: 2027-01-01
 tags: [doomparfum, review, handoff, public-safe]
 source_of_truth: "../../../README.md"
 ---
@@ -32,7 +32,10 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **15** | The rights of the reading login, sections 2, 4, 5 and 7 of that plan, before building starts | r4 `6f4b4d7` | A technical reviewer (S1-R), not the author. Can be done together with number 13 | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]] |
 | **16** | Read service for name and brand, DPT-PLAN-020 | r4 `64e8eae` | ChatGPT, not the author, in the existing conversation | r2: **ANSWERED** 2026-12-26, CHANGES REQUIRED, F20-01 to F20-07, [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]. r3: **ANSWERED** 2026-12-26, all seven closed, one new finding, [[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]. **r4: ANSWERED** 2026-12-26, ACCEPT AS PLANNING, [[2026-12-26_DPT-PLAN-020_r4_Confirmation]]. Nothing to send |
 | **17** | How that service hands over and confirms an answer, sections 4, 5, 8, 9 and 10, before building starts | r4 `64e8eae` | A technical reviewer (S1-R), not the author. Can be done together with numbers 13 and 15 | **PENDING,** nobody named. Request ready: [[2026-12-26_DPT-PLAN-020_Handover_Security_Review_Request]] |
-| **18** | Source address in a list, DPT-PLAN-021, an amendment to READ-1 | r2 `462ede3` | ChatGPT, not the author | r1: **ANSWERED** 2026-12-26, CHANGES REQUIRED, F21-01. **r2: PENDING.** Request `DPT-PLAN-021_r2_Confirmation_Request.md` on the branch of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64). It can be sent after the new commits are published |
+| **18** | Source address in a list, DPT-PLAN-021, an amendment to READ-1 | r2 `462ede3` | ChatGPT, not the author | r1: **ANSWERED** 2026-12-26, CHANGES REQUIRED, F21-01. **r2: ANSWERED,** recorded 2027-01-01, ACCEPT AS PLANNING, [[2027-01-01_DPT-PLAN-021_r2_Confirmation]]. Nothing to send |
+| **19** | Materials and notes, DPT-PLAN-022 (U02-MN) | r1 `f5ed370` | ChatGPT, not the author | **PENDING.** Request `DPT-PLAN-022_r1_Review_Request.md` on its branch. It can be sent after publication |
+| **20** | My Cart, DPT-PLAN-023 (U12, part 1) | r1 `281a150` | ChatGPT, not the author | **PENDING.** Request `DPT-PLAN-023_r1_Review_Request.md` on its branch. It can be sent after publication. The security of its write login is a separate review, before building |
+| – | Live pages, DPT-PLAN-030 (U07-B) | r1 | ChatGPT, not the author | **PENDING,** handled by Workstream A. Request on its branch |
 
 **What to send now to ChatGPT: number 18,** after its publication. Numbers 5, 11, 12, 14 and 16 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Numbers 13, 15 and 17 wait for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
 

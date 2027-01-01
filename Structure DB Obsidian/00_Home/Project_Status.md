@@ -12,6 +12,18 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-01 — Whole programme in scope; lists may carry the source address; two new contracts written
+
+Supersedes the state of DPT-PLAN-020 and DPT-PLAN-021, and "LOCAL_ONLY", in the entry below.
+
+- **The Owner merged [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63)** on 2026-12-26 at 07:17 UTC (`eb792e6`). The plan for the read service is in force.
+- **DPT-PLAN-021 r2 is accepted as planning** by ChatGPT ([[2027-01-01_DPT-PLAN-021_r2_Confirmation]]) and the Owner (P21-1 yes). It is in force with the merge of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64).
+- **Direction of the Owner (BIG-01):** all of U01 to U13. What is left: [[BIG-01_Completion_Map]].
+- **New, not reviewed, each on its own branch:** DPT-PLAN-022 (materials and notes, U02-MN) and DPT-PLAN-023 (My Cart, U12 part 1).
+- **Website (entry of Workstream A):** DPT-PLAN-030 r1, the plan for the live pages (U07-B), is written: live pages through a route handler with the right status, 404 at the record's own address, sign-in relay, proposed map change MC-3. Not reviewed, LOCAL_ONLY. Nothing may be built. UP-G1 stays BLOCKED. #56 stays at 12 of 14: the listening answers, and then the second look, are missing.
+- **Found:** with note lists in the database, one small write takes about 10 seconds, with one more index about 1. Nothing is affected today.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING. The new commits are LOCAL_ONLY. Details: [[2027-01-01_DPT-PLAN-015_S47_Report]].
+
 ## 2026-12-26 — Read service plan accepted; amendment for lists corrected
 
 Supersedes the state of DPT-PLAN-020 and DPT-PLAN-021, and "LOCAL_ONLY", in the entry below.

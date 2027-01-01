@@ -4,14 +4,14 @@ project: DoomParfum By TK
 type: handoff
 status: current
 owner: human-owner
-updated: 2026-12-26
+updated: 2027-01-01
 tags: [doomparfum, handoff, real-data, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Core catalogue: what is ready, what is missing, and the first step of each unit
 
-Checked on 2026-12-26 (Bangkok) against `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` and GitHub. For the Owner, the reviewers and the next agent. States and Owner decisions: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]]. **This page authorizes nothing.**
+Checked on 2027-01-01 (Bangkok) against `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` and GitHub. For the Owner, the reviewers and the next agent. States and Owner decisions: [[DPT-PLAN-015_Real_Catalogue_Foundation_Status]]. **This page authorizes nothing.**
 
 **In one sentence: no core unit may be built today, and each open condition needs the Owner or a reviewer, not more work by an agent.**
 
@@ -73,13 +73,13 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 |---|---|---|---|
 | Stored perfume and brand with evidence, and the rule function "eligible" | IMP-DB-02 | IMP-DB-03, as the second, independent text of the rule | DPT-PLAN-018, section 6; T19-03 |
 | `list_page`, `get_profile`, `final_check`; versions, mark, end date, time of the database | IMP-DB-03 | IMP-READ-02 | DPT-PLAN-019, sections 3, 4, 6 |
-| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r4, **accepted as planning** (reviewer; Owner P20-1, P20-2), in force with the merge of #63. Section 11.1 there lists nine things that IMP-DB-03 must deliver. **Section 13 is what IMP-READ-02 must show; section 13.1 is what U07-B must show** (T20-W1 to T20-W11) |
+| Answers of READ-1, publication handle, confirmation request, encrypted hop | IMP-READ-02 | U07-B | DPT-PLAN-020 r4, **accepted as planning** (reviewer; Owner P20-1, P20-2), in force since the merge of #63. Section 11.1 there lists nine things that IMP-DB-03 must deliver. **Section 13 is what IMP-READ-02 must show; section 13.1 is what U07-B must show** (T20-W1 to T20-W11) |
 | The shared cases in `web/tests/read-1-cases/` | IMP-READ-01 | All three; the only copy | DPT-PLAN-017 |
 
 | Unit | Waits for |
 |---|---|
-| **U05-NB** (IMP-DB-03) | U04-NB on `main`; DATA-04; security review of DPT-PLAN-019, sections 2, 4, 5 and 7 (request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]); **a decision about the source address in lists** (DPT-PLAN-020, section 7), because one of the two ways changes `list_page`. Way A is proposed as DPT-PLAN-021 r2 ([#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64)), not confirmed; an exact task. **MC-2 is met.** T19-18 is not satisfied until this task shows it |
-| **U06-NB** (proposed IMP-READ-02) | U05-NB on `main`; DPT-PLAN-020 merged (reviewed and accepted: done); the same decision. **It does not wait for the website;** security review of its sections 4, 5, 8, 9 and 10 (request ready: [[2026-12-26_DPT-PLAN-020_Handover_Security_Review_Request]]); an exact task. By P20-2 this task also builds the service's side of the encrypted hop |
+| **U05-NB** (IMP-DB-03) | U04-NB on `main`; DATA-04; security review of DPT-PLAN-019, sections 2, 4, 5 and 7 (request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]]); **a decision about the source address in lists** (DPT-PLAN-020, section 7), because one of the two ways changes `list_page`. Way A is accepted as DPT-PLAN-021 r2 (reviewer; Owner P21-1), in force with the merge of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64); its records name section 4 there beside T20-26; an exact task. **MC-2 is met.** T19-18 is not satisfied until this task shows it |
+| **U06-NB** (proposed IMP-READ-02) | U05-NB on `main`; DPT-PLAN-020 merged: done; the merge of #64. **It does not wait for the website;** security review of its sections 4, 5, 8, 9 and 10 (request ready: [[2026-12-26_DPT-PLAN-020_Handover_Security_Review_Request]]); an exact task. By P20-2 this task also builds the service's side of the encrypted hop |
 | **U07-B** | U06-NB on `main`; sign-in; H-1, H-2; UP-G1; an own plan, which takes over T20-W1 to T20-W11 and the duty to show a demanded notice (DPT-PLAN-021, section 3) |
 
 ## 6. For Workstream A (website, IMP-WEB-05)
@@ -88,9 +88,9 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 
 | Point | Effect |
 |---|---|
-| `main` is `6816fd1`. MC-2 is in force | Documents only. The branch of #56 has taken it in locally |
+| `main` is `eb792e6`. MC-2 and DPT-PLAN-020 are in force | Documents only |
 | New branch `plan/dpt-plan-020-read-service` | Changes these shared pages: `Project_Status`, `Backlog`, `Decision_Log`, `Change_Log`, `Agent_Run_Log`. If #56 is merged first, this branch takes in `main` and keeps both sides, and the other way round |
-| For U07-B, later | Every answer that is used must be confirmed within 2 seconds. A list may hold fewer records than asked for, with a next page. The source address in a list is open: without an amendment a perfume may appear in a list only if its permission allows to leave the address out (DPT-PLAN-020, section 7). With DPT-PLAN-021 (proposed) the answer for a list carries the address; that alone does not put it on the page, **but if a licence demands a notice, each page that shows the value must show it, or not show the value.** The wording of test T20-26 for the time after that merge stands in DPT-PLAN-021, section 4. **What the pages must show for each refusal is now listed for you** in section 13.1 of DPT-PLAN-020 r4; it is required, not tested, and nothing of it is needed for the preview without data. FB-05, FB-06, FB-07 and FB-10 of your list are answered in section 11.2 there. For a brand, "Reviewed on" and "Rights checked on" say more than is known (DPT-PLAN-019, section 2) |
+| For U07-B, later | Every answer that is used must be confirmed within 2 seconds. A list may hold fewer records than asked for, with a next page. The source address in a list is open: without an amendment a perfume may appear in a list only if its permission allows to leave the address out (DPT-PLAN-020, section 7). With DPT-PLAN-021 (accepted, in force with the merge of #64) the answer for a list carries the address; that alone does not put it on the page, **but if a licence demands a notice, each page that shows the value must show it, or not show the value.** The wording of test T20-26 for the time after that merge stands in DPT-PLAN-021, section 4. **What the pages must show for each refusal is now listed for you** in section 13.1 of DPT-PLAN-020 r4; it is required, not tested, and nothing of it is needed for the preview without data. FB-05, FB-06, FB-07 and FB-10 of your list are answered in section 11.2 there. For a brand, "Reviewed on" and "Rights checked on" say more than is known (DPT-PLAN-019, section 2) |
 
 ## 7. The way to the first visible perfume
 
@@ -98,7 +98,7 @@ Plan: DPT-PLAN-018 r3, in force. MC-1 in force.
 now, side by side   E2 and E3 ► rest of U03 stage D (S1-R)
                     U01 security review (U1) ► Q-F ► BatchA ► planning PR of U01
                     reviews of the write role, the reading login and the service (S1-R)
-                    merge of DPT-PLAN-020; confirmation of DPT-PLAN-021 r2 (lists)
+                    merge of DPT-PLAN-021 r2 (lists), #64
 then                U04-NB ► U05-NB ► U06-NB ► U07-B, with invented rows
 beside it           seven signed claims, identity by two people, look at the maker's page,
                     permission to store and to show, P18-6a, U03 stage O with W-R7
