@@ -8,7 +8,7 @@ export function CatalogueUnavailable({ locale }: { locale: Locale }) {
   const { catalogue: c } = MESSAGES[locale];
   return (
     <>
-      {UI_MODE === "mock" && <SyntheticNotice />}
+      {UI_MODE !== "live" && <SyntheticNotice />}
       <div className="wrap pt-10 w1024:pt-20" data-state="unavailable">
         <h1 className="type-page max-w-[24ch]">{c.unavailable}</h1>
         <p className="measure mt-4">{c.unavailableText}</p>

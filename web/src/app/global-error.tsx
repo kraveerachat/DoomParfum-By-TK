@@ -1,5 +1,6 @@
 "use client";
 
+import { GLOBAL_ERROR } from "@/i18n/global-error-text";
 import "./globals.css";
 
 /**
@@ -7,6 +8,7 @@ import "./globals.css";
  * languages are shown, each marked with its own language.
  */
 export default function GlobalError({ retry }: { error: Error; retry: () => void }) {
+  const { notice, title, text } = GLOBAL_ERROR;
   return (
     <html lang="en">
       <head>
@@ -15,14 +17,21 @@ export default function GlobalError({ retry }: { error: Error; retry: () => void
       </head>
       <body>
         <main className="page-container">
+          {/* Only the no-data preview has a notice here (DPT-PLAN-016 5.6). */}
+          {notice && (
+            <div className="wrap text-meta pt-4 font-medium">
+              <p>{notice.en}</p>
+              <p lang="th">{notice.th}</p>
+            </div>
+          )}
           <div className="wrap pt-20" role="alert">
-            <h1 className="type-page">This mock could not be shown</h1>
-            <p className="measure mt-4">The local app failed to render. No data was sent anywhere.</p>
+            <h1 className="type-page">{title.en}</h1>
+            <p className="measure mt-4">{text.en}</p>
             <p lang="th" className="type-section mt-10">
-              ไม่สามารถแสดงการจำลองนี้ได้
+              {title.th}
             </p>
             <p lang="th" className="measure mt-3">
-              แอปในเครื่องแสดงผลไม่สำเร็จ ไม่มีข้อมูลถูกส่งออกไปที่ใด
+              {text.th}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <button type="button" className="button-primary" onClick={retry}>

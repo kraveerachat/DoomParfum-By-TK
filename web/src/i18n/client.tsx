@@ -2,7 +2,7 @@
 
 import { createContext, useContext, type ReactNode } from "react";
 import type { Locale } from "./locale";
-import { MESSAGES, type Dictionary } from "./messages";
+import { MESSAGES, type Dictionary } from "@/i18n/messages";
 
 const LocaleContext = createContext<Locale>("en");
 

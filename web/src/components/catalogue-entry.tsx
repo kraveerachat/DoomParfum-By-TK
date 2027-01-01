@@ -23,7 +23,11 @@ export function ScalarValue({ field, locale, t }: { field: Scalar; locale: Local
   );
 }
 
-/** One catalogue record. Placeholder and title share a single link named by the title. */
+/**
+ * One catalogue record. Title and placeholder share a single link. Its spoken name starts with the title
+ * and ends with the visible words of the placeholder ("Image not available"), because the title comes
+ * first in the source; on the screen the placeholder stays above it (WEB-01, DPT-PLAN-016 section 6).
+ */
 export function CatalogueEntry({ item, locale }: { item: CatalogueItem; locale: Locale }) {
   const t = MESSAGES[locale];
   const name = item.name.value;
@@ -33,14 +37,14 @@ export function CatalogueEntry({ item, locale }: { item: CatalogueItem; locale: 
         href={localize(locale, `/perfume/${item.profile_id}`)}
         prefetch={false}
         data-focus-key={`entry-${item.profile_id}`}
-        className="group block"
+        className="group flex flex-col"
       >
-        <ImagePlaceholder name={name} locale={locale} />
         <h3 lang={textLang(name, locale)} className="type-entry entry-title mt-4">
           <span className="underline decoration-transparent decoration-1 underline-offset-[0.25em] transition-[text-decoration-color] duration-(--motion-feedback) group-hover:decoration-gold-500">
             {name}
           </span>
         </h3>
+        <ImagePlaceholder name={name} locale={locale} className="order-first aspect-[4/3] w480:aspect-[4/5]" />
       </Link>
       <p className="text-meta mt-1">
         <span className="font-medium">{t.mock}</span> · <span className="sr-only">{t.catalogue.brand}: </span>

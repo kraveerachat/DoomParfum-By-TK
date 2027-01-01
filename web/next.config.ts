@@ -4,15 +4,24 @@ import type { NextConfig } from "next";
 // file opts in to bounded polling; preview builds never set this variable.
 const poll = Number(process.env.WEB_DEV_POLL_MS ?? 0);
 
-// One server-only mode, fixed at build time (DPT-PLAN-014 5.5). `live` is not implemented and fails closed.
+// One server-only mode, fixed at build time (DPT-PLAN-014 5.5). `nodata` is the local no-data preview
+// (DPT-PLAN-016 section 4); `live` is not implemented and fails closed.
 const mode = process.env.DPT_UI_MODE ?? "mock";
-if (mode !== "mock" && mode !== "live") throw new Error("DPT_UI_MODE must be mock or live");
+if (mode !== "mock" && mode !== "nodata" && mode !== "live") throw new Error("DPT_UI_MODE must be mock, nodata or live");
+const nodata = mode === "nodata";
 
 const config: NextConfig = {
   env: { DPT_UI_MODE: mode },
   output: "standalone",
   outputFileTracingRoot: import.meta.dirname,
-  turbopack: { root: import.meta.dirname },
+  turbopack: {
+    root: import.meta.dirname,
+    // The proxy's one relative import of mock data. Its unit tests run without a bundler, so it has no "@/" path.
+    ...(nodata ? { resolveAlias: { "./mock/refs.ts": "./src/nodata/refs.ts" } } : {}),
+  },
+  // Composition by build (DPT-PLAN-016 section 8): this file maps each module that holds mock content to
+  // its counterpart in src/nodata, for the bundler and the type check alike.
+  ...(nodata ? { typescript: { tsconfigPath: "tsconfig.nodata.json" } } : {}),
   // `next dev` must not write its own AGENTS.md beside the repository's.
   agentRules: false,
   poweredByHeader: false,

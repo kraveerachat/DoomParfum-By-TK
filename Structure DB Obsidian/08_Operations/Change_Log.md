@@ -1263,6 +1263,42 @@ The reviewed text of r5 is in `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` on this 
 
 Both shared logs keep the entries of both sides. `AGENTS.md` and `DEVELOPMENT_WORKFLOW.md` still have the reviewed text; not in force before the Owner's merge. [[2026-12-24_DPT-GOV-WORKFLOW-002_S9_Report]]
 
+## 2026-12-24 — IMP-WEB-05 S1: local preview without mock data
+
+Adds a third website build, `nodata`, for this computer only: Home, Catalogue, Notes, About and 404 in English and Thai, without invented and without real fragrances. In the mock the title of a list card now comes first for a screen reader. `live` stays closed. Not accepted yet. [[2026-12-24_IMP-WEB-05_S1_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S2: source review answered, acceptance prepared
+
+Stores the review (ACCEPT WITH FINDINGS), takes in `main` after #54 and adds one checklist for all checks by people. U7A-13 is corrected from passed to partial. The website code is unchanged. [[2026-12-24_IMP-WEB-05_S2_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S3: Owner decisions and sheets for the checks by people
+
+Records the publication of #56 at `fd74235` and three Owner decisions; adds a one-page sheet for the listening test. No website code changed. [[2026-12-24_IMP-WEB-05_S3_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S4: the Owner's observations and the Version 2 deferral
+
+Records what the Owner saw, puts design and language refinement in the backlog as deferred Version 2 work, and completes the listening sheet. No website code changed. [[2026-12-24_IMP-WEB-05_S4_Report]]
+
+## 2026-12-24 — IMP-WEB-05 S5: U7A-14 complete
+
+Records the Owner's written confirmation of the four pages. No website code changed. [[2026-12-24_IMP-WEB-05_S5_Report]]
+
+## 2026-12-25 — IMP-WEB-05 S6: listening sheet completed
+
+Records the support work of the Claude Desktop session (Thai voice, machine check) and adds window names and simple keys to the listening sheet. No website code changed. [[2026-12-25_IMP-WEB-05_S6_Report]]
+
+## 2026-12-25 — IMP-WEB-05 S7: new `main` taken in
+
+Takes in `main` `508fb9f` and keeps both sides of six shared documents. All three website builds pass with the new READ-1 test cases. Lists what the website expects from the read service. No website code changed. [[2026-12-25_IMP-WEB-05_S7_Report]]
+
+## 2026-12-26 — IMP-WEB-05 S8: listening packet, task map, points for the live pages
+
+Takes in `main` `6816fd1` without a conflict. One packet for the listening test in English and Thai, one table for all 14 criteria, one page for all frontend tasks, and 12 open points between the website and the read service. No website code changed. [[2026-12-26_IMP-WEB-05_S8_Report]]
+
+## 2026-12-26 — IMP-WEB-05 S9: request for the second look, continuity pack, five more points for the live pages
+
+S8 is published in #56. New: the ready request for the reviewer, the pack for a new chat, and FB-13 to FB-17, among them the status codes that a page cannot give and a wrong count after a short list page. No website code changed. [[2026-12-26_IMP-WEB-05_S9_Report]]
+
 ## 2026-12-24 — DPT-PLAN-017 S1: plan for shared READ-1 test cases
 
 New planning task: invented answers that test the website and the future read service against the same expected results. No code, contract or control is changed. [[DPT-PLAN-017_Shared_READ-1_Test_Cases]]

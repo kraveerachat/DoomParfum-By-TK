@@ -1,0 +1,19 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/components/mock-label": ["./src/nodata/notice.tsx"],
+      "@/i18n/global-error-text": ["./src/nodata/global-error-text.ts"],
+      "@/i18n/messages": ["./src/nodata/messages.ts"],
+      "@/server/reader": ["./src/nodata/reader.ts"],
+      "@/views/about": ["./src/nodata/about.tsx"],
+      "@/views/detail": ["./src/nodata/detail.tsx"],
+      "@/views/explore": ["./src/nodata/explore.tsx"],
+      "@/views/home": ["./src/nodata/home.tsx"],
+      "@/views/notes": ["./src/nodata/notes.tsx"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "src/app/**/*.ts", "src/app/**/*.tsx", "src/proxy.ts", "src/nodata/**/*.ts", "src/nodata/**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules", ".artifacts"]
+}

@@ -15,6 +15,25 @@ Run these from `web/`. Both modes use `http://localhost:3000`, the container nam
 
 The preview image build runs type checks, lint, unit tests and fixture validation before `next build`. A failed build leaves the previous image in place.
 
+## Three builds
+
+`DPT_UI_MODE` is set when the image is built. Any other value stops the build.
+
+| Value | What it is | Where |
+|---|---|---|
+| `mock` (default) | The demo with invented records | `http://localhost:3000`, see above |
+| `nodata` | Local preview without invented and without real fragrances (`DPT-PLAN-016`, task `IMP-WEB-05`). Every page says so. Only for this computer, never published | `http://localhost:3100` |
+| `live` | Closed. It shows only "The catalogue is temporarily unavailable" | Not started by a Compose file |
+
+The preview has its own project, container, image and port, so it runs beside the demo:
+
+```text
+docker compose -f compose.nodata.yaml up --build --force-recreate --detach
+docker compose -f compose.nodata.yaml down
+```
+
+`src/nodata/` holds everything that only the preview has. `tsconfig.nodata.json` and `next.config.ts` put these modules in the place of the mock ones, so mock content does not enter the preview, and the preview does not enter the other two builds.
+
 ## Checks
 
 Host checks need Node 24 and an installed Chrome. The browser suite expects the preview to be running.
@@ -29,7 +48,9 @@ npm run test:e2e
 
 To test a candidate build without stopping the preview, serve it on another loopback port and set `E2E_ORIGIN`, for example `E2E_ORIGIN=http://localhost:3100 npm run test:e2e`.
 
-`npm run scan:output -- <directory>` scans a copied-out `/app` directory for forbidden files, secret-like content, host paths and fixture data in immutable assets.
+The browser tests of the other builds are chosen with `E2E_BUILD`: `E2E_BUILD=nodata E2E_ORIGIN=http://localhost:3100 npm run test:e2e`, or `E2E_BUILD=live` with the address of a `live` container.
+
+`npm run scan:output -- <directory>` scans a copied-out `/app` directory for forbidden files, secret-like content, host paths and fixture data in immutable assets. With a second argument, `mock`, `nodata` or `live`, it also checks both directions: the content of each build is found where it belongs and nowhere else.
 
 ## Response headers and their limits
 
@@ -56,6 +77,7 @@ Pages and their links work, and the four routes stay in the header. Search, Prof
 | `src/fixtures/` | Synthetic records, strict validator, view model |
 | `src/catalogue/search.ts` | Shared search, filter and URL rules |
 | `src/server/catalogue.ts` | The only module that loads fixtures (server-only) |
+| `src/nodata/` | Pages, texts and empty source of the no-data preview |
 | `src/proxy.ts` | Nonce CSP, no-store delivery, reads only, trailing-slash redirects, image-optimizer refusal |
 | `src/components/`, `src/app/` | Interface and the five route types |
 | `scripts/build-studies.mjs` | Draws the original SVG studies in `public/studies/` |

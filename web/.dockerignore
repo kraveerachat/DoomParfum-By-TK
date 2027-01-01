@@ -4,6 +4,7 @@
 !package-lock.json
 !.npmrc
 !tsconfig.json
+!tsconfig.nodata.json
 !next.config.ts
 !postcss.config.mjs
 !eslint.config.mjs

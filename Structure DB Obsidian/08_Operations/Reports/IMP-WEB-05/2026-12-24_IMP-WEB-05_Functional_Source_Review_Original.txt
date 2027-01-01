@@ -1,0 +1,67 @@
+# IMP-WEB-05 / PR #56 — Bounded non-author functional source review
+
+Date: 2026-12-24 (Asia/Bangkok)
+Reviewer: ChatGPT (GPT-6.2); continuing the existing project conversation, not a fresh session. I did not author the IMP-WEB-05 implementation. Earlier project discussions and planning reviews may be relevant background. This is a functional source/evidence review, not a specialized security review, not G-IND and not a Human Owner decision.
+
+## 1. Verdict
+
+**ACCEPT WITH FINDINGS — for the bounded source review only. Final implementation acceptance remains PENDING.** The reviewed composition, approved wording and T4 correction are consistent with DPT-PLAN-016 r3 on the inspected source. There is no mandatory source change established by this review. There are open evidence/acceptance conditions, including one additional qualification to the author's 11/14 summary: U7A-13 is supported in part, but the stand-in is not literally the actual accepted demo stop/start operation. The Owner must resolve that evidence equivalence without intentionally interrupting the protected demo.
+
+Do not mark PR #56 Ready for Review, issue an implementation receipt, merge, or claim live/shared/production authorization solely from this verdict.
+
+## 2. Exact scope and identification
+
+Repository: [kraveerachat/DoomParfum-By-TK](https://github.com/kraveerachat/DoomParfum-By-TK)
+- [Draft PR #56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), observed head `ed13eeb495f654b52ef626256d70a7fb55fc9040`, base SHA `b4244759a119996c317bcbb5122ff4a6118e6ff4`; mergeable false when read.
+- Exact code checkpoint `b51a976b85f8cbb553318f5362ee8ef5b4064046`; baseline `c90600ff07617132afad9e1c05c135057b57896c`.
+- GitHub comparison of the code checkpoint to the published head reports two additional commits and nine changed files, all under the Obsidian vault. No web file changed. This confirms source-file scope, not a local git tree calculation.
+- DPT-PLAN-016 r3 at `07b1fa48d6a67d6291bf73bb4b33ee9715829a7d`. Read the normative criteria, pages, separation, human screen-reader and Owner evaluation requirements.
+- Read the published S1 report and functional review handoff; retrieved all 42 changed web files from the exact code checkpoint, inspected relevant implementation and test source, and compared selected baseline files with the changed versions. This is not a line-by-line audit of all repository files.
+- Independent text comparison performed in the review tool: all 44 English/Thai pairs and used flags in `web/tests/nodata-approved-texts.json` equal plan section 12; PN-1 matches section 5.6 in both languages. Parsed the preview text declarations and compared all 37 used pairs plus PN-1 (38 strings per language), without mismatches. This is independent static data comparison, not execution of the application's unit tests.
+
+## 3. Review of criteria
+
+Here “supported on source/author evidence” means that inspected source or test assertions address the criterion and the S1 author reports the result. It does not mean the reviewer independently executed the tests.
+
+| Criterion | Reviewer assessment | Explanation |
+|---|---|---|
+| U7A-01 | Supported on source/author evidence | Four distinct bilingual views; first-response status, locale, title, heading and notice assertions plus no-JS tests. |
+| U7A-02 | Supported on source/author evidence | Independent 44-pair, used-flag and PN-1 comparison; 37 used pairs and PN-1 matched actual preview declarations; 404 and error-state checks. LT-17 deliberately not rendered. Visible/spoken runtime text coverage remains author evidence. |
+| U7A-03 | Supported on source/author evidence | Empty/no-results/expired/filter states share honest empty presentation; refused and unavailable states distinct in the source. Browser cases cover ordinary and window search, retained query, old address, filters and refusal. P16-DN01 remains Owner decision. |
+| U7A-04 | Supported on source/author evidence, bounded | Source/test design for local preview and the reported localized 404 and no-JS tests support the approved plan. No independent HTTP run or security verification; not an approval for live use. |
+| U7A-05 | Supported on source/author evidence, bounded | Mode-specific composition, distinct source/text lists, four intended drawings, bidirectional finished-artifact checks and positive controls are present in the source. The reported counts and planted-content checks were not independently rerun; no claim of exhaustive scanner coverage or specialized security approval. |
+| U7A-06 | Supported on source/author evidence | Closed-live shell retains the unavailable presentation; separate live tests compare it and exclude preview content. |
+| U7A-07 | Supported on source/author evidence | Empty source returns no record; false-source tests distinguish failed answers from valid empty catalogue; view maps failure/unexpected records to unavailable. |
+| U7A-08 | Supported on source/author evidence; T4 change acceptable | Only the changed T4 selector was found in the inspected locale test. The actual image element is now selected instead of the first child. Limit remains 560 px, with the same four locale/width cases. This follows C16-04 and does not relax the measured property. Visual comparison and complete regression remain author evidence. |
+| U7A-09 | NOT RUN in full | Source places title before placeholder; CSS retains visual picture-first order. Accessible-name and keyboard tests are appropriate. Condition 5 requires a person listening, not an accessibility tree. |
+| U7A-10 | Supported on source/author evidence | Both explicitly required V1.2 cases without JavaScript have dedicated tests, including language switching and filter/order preservation and Thai invalid-filter explanation. |
+| U7A-11 | NOT RUN in full | Automatic focus, axe, responsive and no-JS tests are present; S-1–S-8 remain open. See F-02. |
+| U7A-12 | Supported on source/author evidence | Link destination, jump target, language, history, reload and local-use test assertions inspected. No independent browser execution. |
+| U7A-13 | PARTIAL / OWNER EVIDENCE DECISION REQUIRED | Separate Compose project/container/port supports coexistence. Author reports unchanged headers, preview cycle, and substitute-container cycle, but actual protected-demo stop/start not run. See F-01. |
+| U7A-14 | NOT RUN | Only Human Owner can confirm viewing four pages in both languages at desktop/375 px and whether phone-size evidence suffices. P16-DN01 is still open. |
+
+## 4. Findings
+
+### F-01 — Acceptance evidence gap (blocks final acceptance until resolved)
+Plan U7A-13 explicitly names the accepted 3000 demo and 3100 preview, and requires starting/stopping one to leave the other unchanged. The author transparently used another container from the same image for the demo-stop part. That is sensible protection of the accepted demo, but not the literal required operation. The S1 report labels the criterion PASSED with a stand-in while also disclosing NOT RUN for the actual stop. Retain the original report, record the qualification in a successor, and obtain the Owner's explicit acceptance of equivalent stand-in evidence under the governing workflow, or follow the approved amendment/alternative process if needed. Do not deliberately stop the accepted demo just to obtain a green result. Verify both local previews and identities are healthy when doing the human checks. Preserve both reported interruptions and the corrected “untouched” statement; the S1 recovery sequence is disclosed and should not be rewritten as uninterrupted uptime.
+
+### F-02 — Accessibility evidence scope (should change evidence, not a confirmed UI defect)
+In `web/e2e/nodata/access.spec.ts`, the “marked foreign words” assertion checks Thai-character text and its language declaration; it does not establish correct pronunciation or coverage of all foreign-language words in Thai content. The test is useful, but its passing result cannot close section 5.5 or S-7. S-1 through S-8 must be carried out by a person, with the required language/voice metadata, and Thai must remain NOT RUN when no usable voice is installed. Use S-7 to check brand and language-link speech in both languages as specified. If a real failure is found, resolve according to the approved scope and rerun affected tests; do not silently amend approved wording.
+
+### F-03 — Evidence provenance and P16-DN01 (note / Owner decision)
+Runtime tests, build counts, planted-text checks, 66 screenshots and visual parity are reported by the author. I could not inspect the local screenshots/log files or independently run the builds from the Windows workspace. Keep them labelled author evidence. The existing refused-search message mentions options even though this preview has no filter options. That is the disclosed P16-DN01 note, not an unapproved wording change; current code follows the approved copy. If the Owner prefers simpler preview wording, obtain explicit approval and preserve accepted V1.2 wording.
+
+## 5. Required actions before closeout
+
+1. Obtain the Human Owner's U7A-14 written result and P16-DN01 decision. View Home, Explore, Notes and About in each language at desktop and phone width; record phone-size, not real-phone, and whether that is sufficient.
+2. Enter genuine English/Thai screen-reader observations S-1–S-8, including WEB-01 condition 5. Keep anything not performed NOT RUN; do not replace it with axe or AI-generated observations.
+3. Resolve F-01 explicitly and F-02 through the actual human check. If independent execution is required under the project rules, supply it; this source review is not independent execution. Preserve past evidence and report limitations.
+4. Reconcile current main locally in the existing #56 worktree. Keep both shared log additions, verify the reviewed web tree remains unchanged, preserve all immutable receipts and document validation details. If web changes are needed, provide the exact successor code SHA and relevant review/test delta.
+5. Only after all criteria and required reviews are met, prepare the receipt and exact publication packet for the Owner's separate authorization. No automatic publication or merge.
+
+## 6. Evidence and limits
+
+The author reports baseline 215/330/330, new unit 223 per build, mock browser 336/336, preview browser 92/92, closed live 14 Chrome. These are not reviewer-run results. Reported validator 46/45 inherited messages is not a clean pass. No new application/browser/Docker test, planted-output trial, full regression, screenshot review, screen reader, physical phone, Firefox/Safari, database test or security assessment was executed by the reviewer. No private U01 data accessed. No GitHub mutation, deployment or release approval.
+
+`PRODUCTION_MUTATION_PERFORMED=NO`
+

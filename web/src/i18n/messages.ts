@@ -7,7 +7,10 @@
  * on 2026-12-22. Fictional proper names are never translated.
  */
 import { catalogueEn, catalogueTh, type CatalogueMessages } from "./catalogue-messages.ts";
+import { format } from "./format.ts";
 import type { Locale } from "./locale.ts";
+
+export { format };
 
 export const en = {
   site: {
@@ -340,11 +343,6 @@ export const th: Shape<Messages> = {
 /** The approved V1.1 text, with the V1.2 additions under their own key and review state. */
 export type Dictionary = Shape<Messages> & { readonly catalogue: CatalogueMessages };
 export const MESSAGES: Record<Locale, Dictionary> = { en: { ...en, catalogue: catalogueEn }, th: { ...th, catalogue: catalogueTh } };
-
-/** Replaces {name} placeholders. Values are plain text; nothing is parsed as markup. */
-export function format(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (whole, key: string) => (key in values ? String(values[key]) : whole));
-}
 
 export function studies(t: Dictionary, n: number): string {
   return format(n === 1 ? t.count.studyOne : t.count.studyOther, { n });

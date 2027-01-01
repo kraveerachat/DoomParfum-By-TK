@@ -1668,6 +1668,60 @@ Base `main` `31fe9ab`. No push, PR, merge, install, live database, credential or
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-24 | DPT-GOV-WORKFLOW-002 / S9 | Claude Code (author) | [#54](https://github.com/kraveerachat/DoomParfum-By-TK/pull/54) Ready for Review at `5d7fd52` | N/A | Merge of `main` (both logs), task note, report, summary, logs | Both rule files, proposal and receipts unchanged; validator 30/29, none from new text | PLANNING REVIEW READY; NOT IN FORCE; LOCAL_ONLY | `63a9c85` and this commit |
 
+## 2026-12-24 — IMP-WEB-05 S1: pages without mock data
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S1 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | Not created | `web/`, task note, report, summary, review handoff, form for checks by people, logs, status, index | 223 unit tests; V1.2 336/336 and preview 92/92 in Chrome and Edge; live 14/14 | ACCEPTANCE PENDING: U7A-09, U7A-11, U7A-14 open; LOCAL_ONLY | `b51a976` (code) and this commit |
+
+## 2026-12-24 — IMP-WEB-05 S2: source review answered
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S2 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `ed13eeb` | Review record, checklist, report, summary, task note, logs, status, index | `web/` equal to the reviewed tree; suites not run again; demo and preview healthy | ACCEPTANCE PENDING: 10 passed, U7A-13 partial, U7A-09, -11, -14 open; LOCAL_ONLY | `d84223e` (merge) and this commit |
+
+## 2026-12-24 — IMP-WEB-05 S3: Owner decisions recorded
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S3 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Checklist, listening sheet, report, summary, task note, logs, status, index | Publication read back; `web/` equal to the reviewed tree; suites not run again | ACCEPTANCE PENDING: U7A-09, -11, -14 open; S3 LOCAL_ONLY | This commit |
+
+## 2026-12-24 — IMP-WEB-05 S4: the Owner's observations recorded
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S4 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Checklist, listening sheet, backlog, report, summary, task note, logs, status, index | Smoke check of three sites, 0 problems; `web/` equal to the reviewed tree; suites not run again | ACCEPTANCE PENDING: U7A-14 partial, U7A-09 and U7A-11 open; S4 LOCAL_ONLY | This commit |
+
+## 2026-12-24 — IMP-WEB-05 S5: U7A-14 closed by the Owner
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-24 | IMP-WEB-05 / S5 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Checklist, report, summary, task note, logs, status, index | Owner's written confirmation; `web/` equal to the reviewed tree; suites not run again | ACCEPTANCE PENDING: 12 of 14 met; U7A-09 and U7A-11 open; LOCAL_ONLY | This commit |
+
+## 2026-12-25 — IMP-WEB-05 S6: support work taken in, other frontend work checked
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-WEB-05 / S6 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Listening sheet, checklist, report, summary, task note, logs, status, index | Three sites answer; `web/` equal to the reviewed tree; machine check by the Desktop session, not a listening result; suites not run again | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | This commit |
+
+## 2026-12-25 — IMP-WEB-05 S7: new `main` taken in, three builds tested
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-25 | IMP-WEB-05 / S7 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `fd74235` | Merge of `main` `508fb9f`; checklist, report, summary, task note, logs, status, index | 233 of 233 unit tests, type check, lint and build in each of three builds; search in the images passed; browser tests not run again, same finished website | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | `d389b19` (merge); this commit |
+
+## 2026-12-26 — IMP-WEB-05 S8: frontend sprint
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-26 | IMP-WEB-05 / S8 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `c0cb04c` | Merge of `main` `6816fd1`; listening packet, checklist, task map, open points for U07-B, report, summary, task note, backlog, logs, status, index | `web/` byte for byte unchanged, so suites not run again; invented answers through the unchanged pages in a throw-away copy; A08: 4 of 40 failed with delays, 0 of 40 with the correction, not applied | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | `5780f9a` (merge); this commit |
+
+## 2026-12-26 — IMP-WEB-05 S9: publication of S8, second look and continuity prepared
+
+| Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-26 | IMP-WEB-05 / S9 | Claude Code (author) | [#55](https://github.com/kraveerachat/DoomParfum-By-TK/pull/55) MERGED `c90600f` | [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56) Draft at `e95dead` | Second look request, continuity pack, open points FB-13 to FB-17, task map, checklist, sheet, report, summary, task note, backlog, logs, status, index | S8 published with the Owner's permission and read back; two small trials outside the repository (short list pages, status codes); `web/` unchanged, so suites not run again | ACCEPTANCE PENDING: 12 of 14 met; S-1 to S-8 NOT RUN; LOCAL_ONLY | this commit |
+
 ## 2026-12-24 — DPT-PLAN-017 S1: shared READ-1 test cases, plan r1
 
 | Date | Task/Session | Agent | Planning PR | Implementation PR | Changed files | Tests / Evidence | Result | Commit SHA |
