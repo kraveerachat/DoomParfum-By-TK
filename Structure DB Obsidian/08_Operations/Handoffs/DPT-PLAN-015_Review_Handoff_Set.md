@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: review_handoff
 status: ready-to-commission
 owner: human-owner
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [doomparfum, review, handoff, public-safe]
 source_of_truth: "../../../README.md"
 ---
@@ -30,8 +30,11 @@ For the Human Owner, who sends the messages, and for the reviewers. Written by t
 | **13** | The write role of that plan, section 7, before building starts | r3 `e9c1f72` | A technical reviewer (S1-R), not the author. A planning review does not count | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-018_Write_Role_Security_Review_Request]] |
 | **14** | Read contract for name and brand, DPT-PLAN-019, with MC-2 | r4 `6f4b4d7` | ChatGPT, not the author, in the existing conversation | **ANSWERED** 2026-12-25: r4 ACCEPT AS PLANNING, all six findings closed. **Merged by the Owner** on 2026-12-25, [#61](https://github.com/kraveerachat/DoomParfum-By-TK/pull/61). Nothing to send |
 | **15** | The rights of the reading login, sections 2, 4, 5 and 7 of that plan, before building starts | r4 `6f4b4d7` | A technical reviewer (S1-R), not the author. Can be done together with number 13 | **PENDING,** nobody named. Request ready: [[2026-12-25_DPT-PLAN-019_Reading_Login_Security_Review_Request]] |
+| **16** | Read service for name and brand, DPT-PLAN-020 | r4 `64e8eae` | ChatGPT, not the author, in the existing conversation | r2: **ANSWERED** 2026-12-26, CHANGES REQUIRED, F20-01 to F20-07, [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]. r3: **ANSWERED** 2026-12-26, all seven closed, one new finding, [[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]. **r4: ANSWERED** 2026-12-26, ACCEPT AS PLANNING, [[2026-12-26_DPT-PLAN-020_r4_Confirmation]]. Nothing to send |
+| **17** | How that service hands over and confirms an answer, sections 4, 5, 8, 9 and 10, before building starts | r4 `64e8eae` | A technical reviewer (S1-R), not the author. Can be done together with numbers 13 and 15 | **PENDING,** nobody named. Request ready: [[2026-12-26_DPT-PLAN-020_Handover_Security_Review_Request]] |
+| **18** | Source address in a list, DPT-PLAN-021, an amendment to READ-1 | r2 `462ede3` | ChatGPT, not the author | r1: **ANSWERED** 2026-12-26, CHANGES REQUIRED, F21-01. **r2: PENDING.** Request `DPT-PLAN-021_r2_Confirmation_Request.md` on the branch of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64). It can be sent after the new commits are published |
 
-**What to send now to ChatGPT: nothing.** Numbers 5, 11, 12 and 14 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Numbers 13 and 15 wait for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
+**What to send now to ChatGPT: number 18,** after its publication. Numbers 5, 11, 12, 14 and 16 are answered. **To Technical Reviewer 1:** number 10, only E2 and E3; the Owner sends the message. Numbers 13, 15 and 17 wait for a reviewer. **To a person:** message 2 in [[DPT-PLAN-015_U02_A1_Reviewer_Instruction]] for number 4.
 
 **Fresh** means: a new session without earlier conversation, memory or notes about this project. **No other AI model is used or assumed as reviewer** (Owner direction, 2026-12-24): Gemini, Codex and other AI agents need the Owner's explicit authorization. Older pages that call "a model that is neither Claude nor ChatGPT" the cleanest choice are superseded in this point only. The conditions themselves are not changed:
 

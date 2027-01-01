@@ -1,0 +1,192 @@
+# DPT-PLAN-020 r3 — Delta Planning Review
+
+**RESULT: CHANGES REQUIRED — narrow acceptance-specification correction only.**
+
+All seven original findings are CLOSED at the planning level. One consequential inconsistency remains in the allocation of acceptance tests between U06 and U07-B.
+
+## 1. Reviewer and evidence identity
+
+REVIEWER: ChatGPT, GPT-6.2.
+
+This continues the existing DoomParfum By TK review conversation. I issued the seven findings against revision 2 and have reviewed the author's responses in revision 3.
+
+I wrote none of the reviewed repository text. I am a continuing reviewer, not a fresh reviewer unfamiliar with the earlier candidate.
+
+Reviewed:
+
+- PR: #63
+- Published head: `80d6540bb2fabdd77e7ac4aced97dabec1db0902`
+- Plan revision 3: `35204631156e1db6e3c10ce6625f0d2ee5c28c2e`
+- Previous plan revision 2: `8c52488e99a928cbedb653d0c7226d08911a55ee`
+- Base: `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`
+- Git blob: `aad0610682b9ac108ab717c7e7a95b26d20201da`
+- Independently calculated SHA-256: `d24324fe968cd2a15aba1b6feebedce5efcebc64dec2b520580f75644d68802b`
+
+The published plan and the commit-pinned revision have the same Git blob. The calculated hash matches the delta review request.
+
+I read the delta request, the specified revised sections, the acceptance criteria, and relevant provisions of the following documents at the pinned base:
+
+- POST30-U03-CONTRACT-1 r7.
+- SUS-1 r8.
+- READ-1 and READ-BUDGET-1.
+- DPT-PLAN-018.
+- DPT-PLAN-019 r4.
+- U03 acceptance-stages amendment.
+- Principal and Authorization Plan.
+- Backend Stack ADR r4.
+
+I also checked GitHub metadata for PRs #63 and #56.
+
+The unpublished VS Code S8 handoff at `e95dead51c09314f2ad831897d4b3ba6864b06bd` was not independently available on GitHub. I assessed the author's account of its four points against the revised plan, but did not verify the original local handoff file.
+
+## 2. Previous findings
+
+### F20-01 — HIGH — CLOSED as a planning finding
+
+Revision 3 restores the rights and selection epoch requirements and introduces an additional confirmation-time currency check.
+
+Most importantly, sections 8.5, 14 and 17 retain the unresolved technical and security obligations. The proposed mechanism is not represented as independent acceptance evidence.
+
+The suitability of the proposed database coordination mechanism remains subject to the required independent review, including the previously documented R-6 concern.
+
+Closure of this planning finding does not establish runtime correctness or close SUS-1's controlled-publication gate.
+
+### F20-02 — MEDIUM — CLOSED
+
+Section 3 now defines an unambiguous association with the original read.
+
+Sections 8.4 and 9.3, together with T20-14, establish the intended behavior for correct association, wrong association, wrong owner, and repeated confirmation.
+
+The requirement that an unrelated presentation leave the publication record unchanged is preserved.
+
+### F20-03 — MEDIUM — CLOSED as a planning finding
+
+Section 7 no longer assumes that a source address may always be omitted.
+
+It recognizes the conflict between READ-1's list restriction and DPT-PLAN-019's complete-origin requirements, defines a conservative interim state, and expressly identifies a separate amendment as a prerequisite to implementation.
+
+T20-26 distinguishes the relevant permission cases.
+
+No actual permission or amendment is accepted through this closure.
+
+### F20-04 — MEDIUM — CLOSED
+
+Sections 8.6 and 9 provide a substantially clearer failure oracle.
+
+They distinguish authentication failures, internal failures, connection termination and uncertain delivery. T20-08 and T20-25 require corresponding evidence.
+
+The controlling U03 and SUS-1 state-transition rules remain authoritative. Actual transport behavior must still be demonstrated independently.
+
+### F20-05 — MEDIUM — CLOSED
+
+Section 10 establishes the proposed scope and ownership of the encrypted hop, its credential lifecycle, and the distinction between service-side testing and actual website integration.
+
+The affected U03 files remain subject to independent review with own runs. Stage O is not weakened.
+
+P20-2 remains an Owner decision.
+
+### F20-06 — MEDIUM — CLOSED
+
+Section 11.1 makes the required U05 interface explicit, including the additional record used for paging and the required currency information.
+
+Section 13 adds coverage for publication-record capacity, expiry, reclamation, cross-component behavior and required inputs. The normative sources remain the acceptance oracle.
+
+The original interface and evidence omissions are addressed. A new consequential test-allocation inconsistency is recorded below.
+
+### F20-07 — LOW — CLOSED
+
+Language forwarding is now explicitly described as internal request metadata without adding a field to the frozen READ-1 envelope.
+
+Language neutrality remains the required result.
+
+For the associated test, comparison should account for independently generated correlation and provenance metadata rather than requiring unrelated requests to have identical random values.
+
+## 3. Review questions
+
+| Question | Result |
+|---|---|
+| Q20-1 | SATISFIED AS PLANNING, subject to the expressly retained technical review |
+| Q20-3 | SATISFIED as an identification and treatment of the contract conflict |
+| Q20-4 | SATISFIED AS PLANNING ONLY; actual epoch sufficiency and coordination remain unresolved security-review obligations |
+| Q20-6 | NOT SATISFIED in one narrow respect, described below |
+| Q20-7 | WAY A recommended, advice only |
+
+Did revision 3 weaken Q20-2? **No.**
+
+Did revision 3 weaken Q20-5? **No.**
+
+## 4. New finding
+
+### F20-R3-01 — MEDIUM — T20-12 versus sections 10 and 11.2
+
+T20-12 requires the unchanged website reader to accept every good answer and show the listed result for every refusal.
+
+However, section 11.2 explicitly records that the existing frontend does not yet implement all the required refusal behavior or the complete service integration. It assigns the necessary frontend changes to U07-B.
+
+Section 10 likewise assigns actual website-to-service integration testing to U07-B.
+
+Consequently, the current T20-12 wording mixes two different acceptance stages and could make U06 acceptance depend on frontend work that is not eligible until later.
+
+Required correction:
+
+- Distinguish U06 response-format and service-behavior acceptance from U07-B browser-facing presentation and integration acceptance.
+- Preserve every required error class and the corresponding eventual website behavior.
+- Identify which evidence is required before U06 acceptance and which evidence is carried forward to U07-B.
+- Do not remove the frontend requirement or declare the interaction tested.
+- Make the dependency allocation consistent in the acceptance table and the handoff.
+
+This is a narrow documentation correction. It does not require redesigning the seven corrected findings.
+
+## 5. Advice on the source-address amendment
+
+Recommend Way A as the smaller planning change.
+
+Prepare a separate amendment that permits an authorized, bounded source address in catalogue-item provenance where appropriate.
+
+Preserve the complete-origin rules, field limits, authorization conditions, unavailable-field behavior, and prohibition on private or unrestricted evidence locators.
+
+The amendment requires its own review and Owner decision. Existing validator acceptance alone does not amend READ-1.
+
+Do not implement the amendment within the current review correction.
+
+## 6. Requested continuation
+
+1. Record the original seven findings as CLOSED at the planning level.
+2. Correct F20-R3-01 in a narrowly bounded successor revision.
+3. Prepare one short confirmation request covering that correction only.
+4. Prepare the separate Way A amendment as an independently reviewable planning proposal when permitted by the project workflow.
+5. Preserve all existing implementation prerequisites.
+6. Preserve the frontend handoff and keep Workstreams A and B separate.
+7. Do not repeat unchanged database or server experiments merely to produce another report.
+
+The review does not require reopening the seven closed findings unless the successor revision materially changes their treatment.
+
+P20-1 and P20-2 remain pending until the narrow correction is confirmed.
+
+## 7. Limitations
+
+NOT RUN:
+
+- Any local author trial.
+- U03 service tests.
+- U05 or U06 integration tests.
+- PostgreSQL tests.
+- Website or browser tests.
+- Any independent security assessment.
+
+I did not access the author's local trial scripts, private evidence folders or unpublished frontend records.
+
+No repository file, branch, PR, production system or credential was modified.
+
+```text
+ORIGINAL_FINDINGS_CLOSED=7/7
+NEW_FINDINGS=1_MEDIUM
+RESULT=CHANGES_REQUIRED_NARROW_DELTA_ONLY
+SOURCE_ADDRESS_AMENDMENT_RECOMMENDATION=WAY_A
+IMPLEMENTATION_AUTHORIZATION=NO
+SECURITY_APPROVAL=NO
+CLAIM_ACCEPTANCE=NO
+RIGHTS_ACCEPTANCE=NO
+PRODUCTION_MUTATION_PERFORMED=NO
+OWNER_MERGE_ONLY=YES
+```

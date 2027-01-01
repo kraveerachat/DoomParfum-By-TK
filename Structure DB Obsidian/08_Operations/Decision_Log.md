@@ -980,3 +980,34 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** CONFIRMED; U01-PR14-01 to -05 resolved; no new finding; no r15. Nothing run; no security approval; G-IND not satisfied. [[2026-12-25_U01_r14_Delta_Confirmation]]
 - **Publication authorization (Human Owner), ended:** "Publish PR 62": [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) to `3b7bed6a69462379f2c54ed0eb5fc3dfa50386d2`, Draft, read back 15:51Z.
 - **Not decided:** the publication of these records, Ready for Review and the merge of #62, who does the security review of U01 (U1), Q-F, BatchA, a building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — MC-2 in force; DPT-PLAN-020 proposed (DPT-PLAN-015 S43)
+
+- **Publication authorization (Human Owner), ended:** "Publish and set ready": [#62](https://github.com/kraveerachat/DoomParfum-By-TK/pull/62) to `83d6fed3456360237a013e51b09c5a7cdcd9e983`, Ready for Review, read back 2026-12-25 16:26Z.
+- **Merge (Human Owner):** #62 on 2026-12-25 at 16:51:16Z, `6816fd1cb2c3bb72d82627e37aa468a6c77ec598`. Its tree is equal to the tree of the published head. **With it register revision 13 is on `main`, so MC-2 (P19-2) is in force.**
+- **Routine decisions of the agent:** a plan for U06 before U05 is built, because merged texts leave decisions to it ([[DPT-PLAN-020_Read_Service_Name_and_Brand]], section 2); #44 is not touched, because it has no conflict with `main`; one branch for the plan and these records, no PR for records alone.
+- **Proposed, not decided:** P20-1 (accept the read service contract), P20-2 (the encrypted hop belongs to the building task of U06-NB).
+- **Not decided:** publication of these commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — DPT-PLAN-020 r2 reviewed; r3 written (DPT-PLAN-015 S44)
+
+- **Publication authorization (Human Owner), ended:** "Publish draft PR": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) created as Draft at `9137118276ff22d6493414cb8923c68104ee85d1`, 2026-12-25 17:35Z.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** `CHANGES REQUIRED` for DPT-PLAN-020 r2; F20-01 HIGH, F20-02 to F20-06 MEDIUM, F20-07 LOW; Q20-2 and Q20-5 satisfied. Nothing run; no security approval. [[2026-12-26_DPT-PLAN-020_r2_Planning_Review]]
+- **Routine decisions of the agent, proposals until the plan is accepted:** one number for rights and selection for each login, a shared lock and a second look at the confirmation; 401 only if the session has ended; a list shows a perfume without its source address only if that is recorded as allowed.
+- **Named, not decided:** the amendment for the source address in lists, way A (READ-1) or way B (DPT-PLAN-018 and -019).
+- **Not decided:** P20-1, P20-2, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — DPT-PLAN-020 r3 reviewed; r4 and DPT-PLAN-021 r1 written (DPT-PLAN-015 S45)
+
+- **Publication authorization (Human Owner), ended:** "Publish PR 63": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `80d6540bb2fabdd77e7ac4aced97dabec1db0902`, still Draft, 2026-12-25 18:58Z.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** F20-01 to F20-07 closed at the planning level; new F20-R3-01, MEDIUM; `CHANGES REQUIRED` for this point only. Way A for lists, as advice. Nothing run; no security approval. [[2026-12-26_DPT-PLAN-020_r3_Delta_Review]]
+- **Routine decisions of the agent, proposals until the plans are accepted:** the acceptance of U06-NB needs no page of the website, and eleven lines are carried forward to U07-B (DPT-PLAN-020 r4, section 13.1); the amendment is an own task, DPT-PLAN-021, with an own branch, because it changes an accepted contract and has an own verdict.
+- **Not decided:** P20-1, P20-2, P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
+
+## 2026-12-26 — P20-1 and P20-2: DPT-PLAN-020 r4 accepted; DPT-PLAN-021 r2 written (DPT-PLAN-015 S46)
+
+- **Publication authorization (Human Owner), ended:** "Publish both": [#63](https://github.com/kraveerachat/DoomParfum-By-TK/pull/63) at `08258e43cb62688c01ed8bb025a967af5555a4bc`; [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) created as Draft at `d9f9e1e5b38be2f301f4e16c7dd2232c067e6064`, 2026-12-26 05:38Z.
+- **Reviewer decisions (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-020 r4 `ACCEPT AS PLANNING`, F20-R3-01 closed; DPT-PLAN-021 r1 `CHANGES REQUIRED`, F21-01, MEDIUM. Nothing run; no security approval.
+- **Human Owner, 2026-12-26: P20-1 yes** (the plan, as planning); **P20-2 yes** (the task of U06-NB also builds the service's side of the encrypted hop). [[Post_PR30_Owner_Decision_Register]], section 24. In force with the merge of #63.
+- **Routine decisions of the agent:** the wording of T20-26 for the time after the amendment stands in DPT-PLAN-021, because the accepted text of DPT-PLAN-020 is not edited; #63 is merged before #64, which then carries the last records.
+- **Not decided:** P21-1, publication of the new commits, U1, S1-R, U3-P, A1-P, P2, P18-6a, Q-F, BatchA, any building task. DATA-01, DATA-04 and SEQ-01 stay PENDING. Claims stay 43 DEFER, 3 UNKNOWN, 0 ACCEPT.
