@@ -12,7 +12,7 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 
 # Private operation: place, backup and a restore that was really tried (U13)
 
-**PROPOSED, revision 1. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
+**PROPOSED, revision 2. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
 
 ## 1. Goal
 
@@ -40,70 +40,178 @@ The merged map ([[Post_PR30_Dependency_and_Gate_Map]], row P30-U13) asks for an 
 | **B4** | A health check says "running" or "not running", without version, name or number |
 | **B5** | Logs hold times, kinds and counts, no perfume, note, name or secret; at most 14 days |
 | **B6** | At 70 percent of the disk there is a message, at 85 percent nothing new is taken in (from [[P1_Storage_Hosting_and_Recovery]]) |
-| **B7** | The mock previews on ports 3000, 3100 and 3101 stay separate and never see this data |
+| **B7** | All previews with invented data, on whatever port, stay separate and never see this data |
 
 ## 3. What is copied
 
+**A copy is one set, or it is no copy** *(r2)***.** The parts belong together. A database of today with the sign-in server of last week would be a state that never existed.
+
 | Part | How | Why |
 |---|---|---|
-| **Database** of DoomParfum | One file, `pg_dump` in its own format, a complete picture of one moment while the application runs | Facts, sources, permissions, private lists |
+| **Database** of DoomParfum | One file, `pg_dump` in its own format | Facts, sources, permissions, private lists |
 | **Roles,** without passwords | A second file. The first one does not hold them | Without it nothing can be brought back |
-| **Database of the sign-in server** | The same way, a file of its own with a key of its own | It decides who is who. If it is lost, the binding of each person has to be made again |
-| **Images** (from U09 on) | The files with their list of SHA-256 | A database copy holds no image |
-| **Short note** | Time, version of PostgreSQL, last migration, digests of the images, SHA-256 and size of each file, number of rows | To recognise a wrong or damaged copy |
+| **Database of the sign-in server** | The same way, a file of its own with a key of its own | It decides who is who |
+| **Images** (from U09 on) | The files with their list of SHA-256. A file never changes under its name, so only new ones are copied; the list names all | A database copy holds no image |
+| **Short note** | Number of the set, time, versions of PostgreSQL and the sign-in server, **language setting of the databases** *(r2)*, last migration, digests of the images, SHA-256 and size of each file, number of rows, **number and SHA-256 of the last line of the list of ends** (section 5), **highest number in U03's ledger** | To recognise a wrong, damaged or mixed set |
 
-**Never in a copy:** passwords of the database logins, keys, certificates. They are made new.
+**One moment for all parts** *(r2)***:** website, service and sign-in server are stopped while the set is made; the databases run but nobody writes. In the trial the copy of the main database took 0.3 s, so this is a short pause. It fits a computer that is switched off anyway: **a set is made when the application is stopped, or on command.** r1 copied while people work; then four parts would show four moments.
 
-**The list of ends** is kept beside the copies, never inside them (section 5).
+**The set counts only when every part is there,** compared with the note and read back from the place where it lies. Before that it is called "incomplete" and is never used.
+
+**Never in a copy:** passwords of the database logins, TLS keys, certificates, the secrets of the service. They are made new.
+
+**What the copy of the sign-in server does hold** *(r2)***:** the check values of the persons' passwords and second factors, its own signing keys, the secret of this application, and, depending on its version, open sign-ins. That is the most sensitive file of the set. Section 5 says what happens with each.
+
+**The list of ends and U03's ledger** are kept beside the copies, never inside them (section 5).
 
 ## 4. How often, how long, where to
 
-These are the values that [[P1_Storage_Hosting_and_Recovery]] proposed on 2026-11-10. They were never decided (OD-05).
+These are the values that [[P1_Storage_Hosting_and_Recovery]] proposed on 2026-11-10. They were never decided (OD-05). **They are aims, no promises** *(r2)*.
 
 | Point | Proposal P24-3 |
 |---|---|
-| How often | Once a day while the computer runs, and **before every migration** |
-| How long | 7 daily and 4 weekly copies. **So nothing that was deleted lives longer than 5 weeks in a copy** |
-| How much can be lost | The work of 24 hours at most |
-| How long it takes to be back | 2 hours at most |
+| How often | **Aim:** on every day on which the application was used, and **before every migration** |
+| How long | 7 daily and 4 weekly sets |
+| How much can be lost | **Everything since the last complete set.** With the aim reached that is one day. If a set failed or the disk was not connected, it is more |
+| How long it takes to be back | **Aim:** 2 hours. Not known before a whole restore with all parts was done and measured (T24-12) |
 | Where to | A second place that does not fail together with this computer, for example an external disk that is normally unplugged. **Not a cloud** without an own decision |
 | Encryption | Always, before the file leaves the computer. The key is kept in two places, neither beside the copies. The tool is not chosen |
-| If a copy is missing | A message after 26 hours. A failed copy never replaces a good one |
 
 A source whose permission demands earlier deletion is stronger than these values.
 
-## 5. What an old copy must not bring back
+### What is said about the protection *(r2)*
 
-U03 already has the answer for logins ([[Post_PR30_U03_Application_Principal_Contract_r7]], section 5A, points 3 and 4): every restore is a **quarantine event,** and the operator's ledger outside the database is the reference. This text keeps both unchanged and adds the same idea for permissions.
+The operator's command shows one of three words, and the time of the last complete set. Nobody has to work it out.
+
+| State | When | What follows |
+|---|---|---|
+| **Protected** | The last complete set was made and read back after the last use, or less than 26 hours ago; **and** a real restore was done in the last 3 months | – |
+| **Late** | The last set is older, or the last try failed, or the restore is due | A message at every start, with the time since when everything would be lost. Private entries still work |
+| **Not protected** | No complete set at all, or none that can be read, or never a real restore | **No first private entry of a real person, and no migration** |
+
+A failed try never changes the time of the last good set and never replaces it. After three failed tries in a row the message stays until somebody has looked.
+
+### How long something deleted can live on *(r2)*
+
+r1 said "nothing lives longer than 5 weeks". **That was too much.** True is:
+
+| Where | Normally | Longer, when |
+|---|---|---|
+| Daily and weekly sets | At most 35 days | The computer is off or the disk is not connected: nothing is deleted then. It happens at the next connection, **before** a new set is written |
+| The last good set | As above | **No newer good set exists.** It is then kept, because otherwise nothing would be left. The state is "late" |
+| Set before a migration | 35 days, like a daily one | As in the first line |
+| The old database after a restore (R9) | 14 days | The computer is off |
+| **A deleted entry that came back with a restore** | – | **Without limit,** until the person deletes it again. It also goes into all new sets |
+
+Every set and every kept old database carries its own **delete-by date** in the note. The command shows everything that is past it and deletes it, the last good set excepted. **There is no fixed greatest number of days,** and none is promised to the person. Whether this is acceptable is the Owner's decision (P24-4), **before** the first real private entry.
+
+## 5. What an old copy must not bring back
 
 | Comes back with an old copy | What stops it |
 |---|---|
-| **A closed login, an old password, an old binding** | U03: every login is closed (`NOLOGIN`) before the server accepts any connection. A binding returns only by U03's steps R5 to R8 with a higher number than the ledger holds. Passwords are not in the copy |
-| **A permission that has ended** | **The list of ends:** one line for each end of a permission: time, kind, internal ID. No name, no reason. It is written **before** the database is changed. After a restore every line is applied again before anybody is let in |
-| **A session, a page handle, a running answer** | They live only in the memory of the service and end when it stops |
-| **A private text that was deleted** | Nothing. It lives at most 5 weeks in the copies. **After a restore the person is told:** "This is the state of <day, time>. Later changes are missing, deleted entries may be back." (P24-4) |
+| A closed login, an old password, an old binding | The closed door and U03's steps (5.1) |
+| A permission that has ended, a selection that was taken back, an image that was put away | The list of ends (5.2) |
+| An old state of the sign-in server: old passwords, keys, open sign-ins, persons who were shut out | 5.3 |
+| A session of the service, a page handle, a running answer | They live only in the memory of the service and end when it stops |
+| A private text that was deleted | Nothing. See section 4, and the notice in 5.4 |
 
-**Why no list for private deletions:** the list would itself be private data, outside the database, and would have to be written at every click. For a bookmark with a note this is not worth it. Purchases (part 4 of U12) are never deleted, only added to.
+### 5.1 The door stays shut *(r2)*
 
-**If the list of ends is lost or damaged,** the restored database stays closed. Then every permission has to be looked at again by a person.
+U03 r7, section 5A, points 3 and 4, calls every restore a **quarantine event.** r1 said it in short. Each of its conditions is kept, **none is replaced:**
+
+| No. | Condition of U03 | Here |
+|---|---|---|
+| **D1** | Application logins are **refused by the server itself** (host-based authentication) until D2 is done | The new database starts with a rule that refuses every login but the operator's, and without network. Nothing has to be closed, because it was never open |
+| **D2** | Every application login is `NOLOGIN` | The file with the roles is changed first, so each login is created as `NOLOGIN` |
+| **D3** | Every activation record is `DISABLED` | Done and read back **before** the restore begins, outside the database |
+| **D4** | A binding comes back only through fresh steps R5 to R8 of U03 | After everything else, one login at a time |
+| **D5** | The number of the credential is higher than the **highest in the operator's ledger** | Compared with the ledger, not with the restored database. If the ledger is older than the number in the note of the set, or missing: stop |
+| **D6** | The same for a restore of the mounted files, or of both | Every restore of any part is this event |
+| **D7** | The service cannot notice it by itself | So it stays a duty of the operator and is not called a check of the service |
+
+**Interrupted at any point means shut.** "Open" is not a state that remains when something stops; it is the last act and needs all of 5.2, 5.3 and R8. After a power cut the server starts with the refusing rule again (tried). R8 of U03, interrupted: back to `NOLOGIN` and a new number, as U03 says.
+
+### 5.2 The list of ends *(r2)*
+
+One line for each act that takes something out of sight: end of a permission, of a selection, of an image; also later ones of the vocabulary. **Number, time, kind, internal ID, SHA-256 of the line before, own SHA-256.** No name and no reason.
+
+| Point | Rule |
+|---|---|
+| **Order** | Numbers 1, 2, 3 without a gap. First the line, then the database. In the **same** transaction as the change the database stores the number and SHA-256 of the line |
+| **Nothing wrong inside** | A changed, missing or exchanged line breaks the chain |
+| **Nothing missing at the end** | A list that is only too short looks perfect in itself (tried). So its last number and SHA-256 are also kept in **witnesses:** the database, the note of every set, and U03's ledger, which takes them over at every set and at every activation. **The list must contain every witness that can be found** |
+| **Two places** | On the computer and beside the sets. Both are compared; the longer one counts if the shorter one is its beginning. Otherwise: stop |
+| **Changed permission** | The database does not allow a permission to be changed, only to be ended (`dpt_guard.append_only`, migration 005). A shorter time or another use is therefore an end and a new permission. The list holds the end |
+| **Renewed permission** | Has an ID of its own. No line of the list touches it. If it was given after the copy, it is missing after the restore: **less is shown, never more.** It is entered again from its evidence |
+| **End by date** | Needs no line. It needs a right clock: R3 compares it |
+| **Applying** | Line by line from the number that the restored database knows. Each line is done once or not at all. A second time changes nothing |
+
+| State of the list | What happens |
+|---|---|
+| Complete, all applied | The door may be opened, if the rest is done |
+| Complete, partly applied; interrupted | Shut. The next start goes on from the last number |
+| Older than any witness, broken, two different ones, missing, no witness at all | **Shut, and it stays so.** A person looks at every permission again and starts a new list. The old one is kept |
+| In daily work: the line is written, the change failed | The end has **not** taken effect. The command says so and tries again; the service does not start while a line is open. If the second try fails, the service is stopped |
+
+**What remains, said openly:** if list, database, notes of all sets and the ledger are **all** old in the same way, nobody can notice it. That is the same limit as U03's for its own ledger. It is why the list lies in two places.
+
+**No list for deleted private texts:** it would itself be private, outside the database, and would have to be written at every click. Purchases (part 4 of U12) are never deleted, only added to.
+
+### 5.3 The sign-in server *(r2)*
+
+It is restored with the same set, without network, and stays closed like the database.
+
+| Comes back | What is done before it opens |
+|---|---|
+| Open sign-ins, long-lived tokens, started sign-ins | All deleted, in every case, whether this version stores them or not |
+| Its signing keys | New ones. The old ones are removed, not only replaced. The service accepts only the new ones |
+| The secret of this application | New, by the same rule as every secret (B3) |
+| Passwords and second factors of the persons | They may be older than the last change. **Each person sets the password again before the first sign-in,** and the second factor too if it was changed after the set or this is not known |
+| A person who was shut out after the copy | The operator compares the persons with U03's ledger. Who has no valid binding there gets none |
+| The internal number of a person | The same as before, so the binding fits. The **binding itself** comes only from U03, R5 to R8 |
+| Settings: addresses, allowed times | Compared with the recorded ones of SUS-1. Different: stop |
+
+If this part of the set is missing or damaged: a new sign-in server and new bindings for every person. **Never the one from another set.**
+
+### 5.4 Only the whole set opens the door *(r2)*
+
+**The restored database alone opens nothing.** All four have to be true: database and roles compared (R5); list of ends applied and complete (R6); sign-in server clean (5.3); images compared with the list, from U09 on. If images are missing or wrong, the operator may open without them: then no picture is shown, and that is written down.
+
+| What was lost | What is brought back |
+|---|---|
+| One of the two databases, or the roles | **Both databases and the roles,** from one set |
+| Only image files | The files with the right SHA-256. This is no return to an older state, so nothing else is touched |
+| Only secrets or mounted files | New ones, U03's steps (D6) |
+
+**The notice for the person:** "This is the state of <day, time>. Later changes are missing, deleted entries may be back." The restore writes the time of the set into a small file; **the door does not open without this file.** The website reads it when it starts and shows the notice on every private page until the operator takes the file away. READ-1 is not changed for it. Words, place and the Thai text belong to the frontend, with the Owner's approval.
 
 ## 6. Bringing it back
 
 | Step | |
 |---|---|
-| **R1** | Stop service and website. **The old database is not touched,** even if it is damaged |
-| **R2** | Compare the SHA-256 of each file with the note. Different: stop, take the copy before it |
-| **R3** | A **new, empty** database without network, the same version of PostgreSQL. Never into a database that holds something |
-| **R4** | Roles first, **every login as `NOLOGIN`.** Then the database, all or nothing |
+| **R1** | Stop website, service and sign-in server. Activation records on `DISABLED` and read back (D3). **The old databases are not touched,** even if they are damaged |
+| **R2** | Choose one set. Compare the SHA-256 of each file with its note. Different or incomplete: stop, take the set before it |
+| **R3** | **New, empty** databases without network, with the refusing rule of D1. The same version of PostgreSQL **and the same language setting** as in the note *(r2: the comparison of names depends on it, DPT-PLAN-022)*. Compare the clock. Never into a database that holds something |
+| **R4** | Roles first, **every login as `NOLOGIN`** (D2). Then the databases, each all or nothing |
 | **R5** | Compare: rows of each table, structure, owners, rights, row rules (section 7). Run the full check of the model; the restore itself does not run it |
-| **R6** | Apply the whole list of ends. Run the full check again |
-| **R7** | U03: new passwords, bindings by R5 to R8 of that contract, start checks |
-| **R8** | Look with one login: number of visible perfumes, one that must be hidden. Only then open the service |
-| **R9** | Write down time, duration, copy, results. Keep the old database for 14 days, then delete it with its key |
+| **R6** | Check the list of ends against all witnesses, then apply it (5.2). Run the full check again |
+| **R7** | Clean the sign-in server (5.3). Then U03: new passwords, bindings by R5 to R8 of that contract with a number above the ledger (D4, D5), start checks |
+| **R8** | Write the file with the time of the set. Look with one login, still without the website; for this look and for U03's own checks in R7 the rule lets in only this one login, only from this computer and only as long as the check lasts: number of visible perfumes, one that must be hidden. **Only now** replace the refusing rule by the normal one of U03 and start the service |
+| **R9** | Write down time, duration, set, results. Keep the old databases until their delete-by date (14 days), then delete them with their key |
+
+**Where it may stop, and what is open then** *(r2)*
+
+| Stopped after | State | How to go on |
+|---|---|---|
+| R1, R2 | Nothing new exists. The old databases are as they were; their activation records stay `DISABLED` | Continue, or start the old state again **only** by U03's steps with new numbers |
+| R3 to R6 | New databases behind the refusing rule, every login `NOLOGIN` | Throw them away and begin at R3, or go on at R6 from the last number |
+| R7 | Some logins may have a new password. The refusing rule still stands | U03's own rule: back to `NOLOGIN`, new number |
+| R8, before the rule is replaced | Shut | Repeat R8 |
+| R8, after it | Open, and everything was checked before | – |
 
 (R1 to R9 here are the steps of this text. U03 has its own R1 to R8.)
 
-**It may only be called a working backup after a restore was really done,** in a separate database: once before the first private entry of a real person, then every 3 months and after every new version of PostgreSQL.
+**It may only be called a working backup after a restore was really done,** in a separate database: once **with all parts of the set** before the first private entry of a real person, then every 3 months and after every new version of PostgreSQL.
 
 **An update** of an image, of PostgreSQL or a migration is a small task of its own: copy, try on a restored copy, then change, then the start checks of U03 (U03-T46 after each migration). The way back is the copy before it.
 
@@ -121,16 +229,27 @@ Author's trial, 2027-01-01, invented data, migrations 001 to 008, the draft migr
 | Rows of every table, roles and memberships are the same. The text of the structure differs in 48 lines, only in brackets and in the order of role names. A copy of the copy has no difference | The comparison of R5 has to ignore these two things. It must not ignore anything else |
 | One changed bit: in some runs the restore did not complain. The SHA-256 always shows it | R2 |
 | A copy with rows that break a rule is restored without a complaint. The full check finds it | R5 |
-| 1,480 perfumes with 13,320 note links: copy 0.3 s, 2.6 MB; restore 2.2 s; full check 10.0 s | 2 hours are more than enough for the technical part. R7 is done by a person and was not measured |
+| 1,480 perfumes with 13,320 note links: copy 0.3 s, 2.6 MB; restore 2.2 s; full check 10.0 s | The database part is short. **No statement about the 2 hours:** R7, the sign-in server and the disk were not measured |
+
+**Second trial, for r2,** same base, one container: **17 of 17 cases as expected.**
+
+| Seen | Meaning |
+|---|---|
+| A list that was cut off at the end fits together in itself. Only a witness shows that it is too short. A list older than the copy is shown by the number in the restored database | 5.2 |
+| One changed line, two exchanged, one left out, a whole other list, no list, no witness: each refused | 5.2 |
+| Interrupted after the second line: shut, and it went on from there. All lines once more: no change. A stop between list and database: shut until the line was applied | 5.2 |
+| A permission given later is not touched by the list | 5.2 |
+| With the refusing rule a login that **may** log in is refused by the server itself, also after a restart of the server | D1 |
 
 My first expectation for the comparison was wrong (identical text); the case was corrected after the cause was seen, and the first result is kept.
 
-**Not tried:** encryption, the database of the sign-in server, U03's steps with real bindings, images, the external disk, a computer that fails in the middle of a copy.
+**Not tried:** encryption, **the sign-in server and everything in 5.3,** a set of several parts, U03's steps with real bindings, its ledger as a witness, images, the external disk, a computer that fails in the middle of a copy.
 
 | File, local only | SHA-256 |
 |---|---|
 | `run.py`, `run.out` | `eaa0c270ded2c58801d0a8b229ab239cce5f1e6302e59c4ec442afa9956c80bc`, `b4f62d07b7822ff1310c44da9d81a5a42954c6a6d75b084e2f14741649baa8c4` |
 | `run_first.out` (first run, 21 of 22) | `cca44932ec25119ea6e39097c164490d94ce1bb13cc5883fdc781c3a7810ff7f` |
+| *(r2)* `ends.py`, `ends.out` | `7ab98a03cc65247f0417622643658a8372ab8b5a84f687cd8f59a18a405115bb`, `3c22d1b1fdd166d97d446d9a193fa0e3e0a420cb01b8414c05759cc0c88e1582` |
 | `size.py`, `size.out` | `bcea056d0f645b0e87361873bcc69ac92941672b90d21dae4646f7a743559d85`, `af029c0334d199e3d268b51c5db8067945c30e1fc98a6f628500cd8e223824c6` |
 
 **Already there:** Draft #8 holds `database/recovery.py` (roles file, comparison, test of objects) from 2026-11. It is blocked because of an unexplained time error while importing, not because of the restore. **The building task reads it first and takes over what fits, with a review of its own,** instead of writing it again. #8 itself is not touched, its error stays open, and its old good results are no evidence for this contract.
@@ -142,10 +261,11 @@ My first expectation for the comparison was wrong (identical text); the case was
 | **IMP-OPS-02** | Copy, compare, restore, list of ends, as commands for the operator; tried with invented data | U06 and U07 as the map says; this contract; an exact task |
 | **IMP-OPS-03** | Setting up the place A, first start, first copy, first real restore | IMP-OPS-02 accepted; an independent security review of sections 3, 5 and 6; stage O of U03; SEQ-01 answered; **the Owner's own permission for operation** |
 
-**Two conditions are added by this text, none is taken away:**
+**Three conditions are added by this text, none is taken away:**
 
 1. Before the first private entry of a real person (U12 in real use), one restore was really done.
 2. The task that ends a permission (U04 in real use) writes the list of ends from the first day. An end that was not written down cannot be found later.
+3. *(r2)* P24-4 is answered before the first private entry of a real person.
 
 ## 9. Accepted when
 
@@ -153,21 +273,25 @@ For this contract: a verdict of a planning reviewer who is not the author, P24-1
 
 | Test | Shows |
 |---|---|
-| T24-01 | Copy while somebody writes: one moment, nothing half |
+| T24-01 | *(r2)* The set is refused while website, service or sign-in server run. All parts carry the same number and moment. One part missing or from another set: no set |
 | T24-02 | Restore into an empty database: rows, structure, owners, rights, row rules, memberships the same; full check passes |
 | T24-03 | Damaged, half, missing, exchanged and wrong-version file: refused before anything is opened |
 | T24-04 | Restore into a filled database: refused |
-| T24-05 | During the whole restore no login of the application gets in |
-| T24-06 | Permission ended after the copy: hidden after the restore, in list, search and single perfume. List applied twice: no change. List missing or damaged: stays closed |
+| T24-05 | *(r2)* During the whole restore no login of the application gets in: each login with a right password tried after every step, **and after a stop and a restart of the server at every step** of R1 to R8. D1 to D7 each broken once: the door does not open |
+| T24-06 | Permission ended after the copy: hidden after the restore, in list, search and single perfume. List applied twice: no change |
 | T24-07 | Login closed, password changed or binding renewed after the copy: the old one does not work (with U03-T45 and the restore cases of U03-T37) |
-| T24-08 | The person sees the notice with the time of the copy |
+| T24-08 | The person sees the notice with the time of the copy on every private page, in both languages. Without the file the door does not open *(r2)* |
 | T24-09 | No secret in a copy, log, note or command line. A copy cannot be read without the key. A wrong key is refused |
 | T24-10 | Crash in the middle of a copy and of a restore: the last good copy and the old database are unharmed |
-| T24-11 | Deletion after 7 daily and 4 weekly copies; the last good one is never deleted |
-| T24-12 | Time with the planned stock, with R7 |
+| T24-11 | Deletion by the delete-by date for daily, weekly, pre-migration sets and the old database. *(r2)* Computer off for 60 days, disk missing, no newer good set: what section 4 says, and the command shows it |
+| T24-12 | *(r2)* Time of a **whole** restore by a person, all parts, with the planned stock. Before it no recovery time is named anywhere |
 | T24-13 | Ports and networks as SUS-1, APP03-T01; no way to the internet |
-| T24-14 | Sign-in database: restored, old sessions do not work, the person is the same |
+| T24-14 | *(r2)* Each row of 5.3: old session, old token, token signed with an old key, old application secret, old password, old second factor, a person shut out after the copy, changed setting: none works. The right person gets in with a new password and has the same number |
 | T24-15 | Images (from U09): missing, changed and no longer permitted files are not shown |
+| T24-16 *(r2)* | List of ends: missing, old, cut off, one line changed, exchanged or left out, two different lists, no witness, each witness alone newer: the door stays shut and the reason is named to the operator |
+| T24-17 *(r2)* | List partly applied, stopped at each line; line written and database failed; permission shortened, renewed, given after the copy; end by date with a wrong clock |
+| T24-18 *(r2)* | The three states of section 4: each way into and out of them, failed tries, disk full, set that cannot be read back. "Not protected": no first private entry, no migration |
+| T24-19 *(r2)* | Another language setting or version of PostgreSQL than in the note: refused in R3 |
 
 ## 10. Questions
 
@@ -175,22 +299,25 @@ For this contract: a verdict of a planning reviewer who is not the author, P24-1
 |---|---|
 | Q24-1 | Does section 5 keep U03's quarantine and ledger unchanged, and is the list of ends enough for permissions? |
 | Q24-2 | Is the order R1 to R9 safe at every point where it can stop? |
-| Q24-3 | Is it honest and acceptable that a deleted private text can come back with a copy for up to 5 weeks, with the notice? |
+| Q24-3 | Is section 4 honest about how long a deleted private text can live on, with every exception named? |
 | Q24-4 | Does section 8 keep every condition of the merged map, and is the use of #8 right? |
+
+*(r2)* On r1 Q24-4 was answered with SATISFIED, the others with NOT SATISFIED: [[2027-01-01_DPT-PLAN-024_r1_Planning_Review]].
 
 | For the Owner, after the review | | Recommendation |
 |---|---|---|
 | **P24-1** | Is this the planning contract for private operation? | Yes, if the reviewer accepts it |
 | **P24-2** | Does the first version run on this computer only (way A)? | Yes |
-| **P24-3** | Are the values of section 4 right: daily, 7 and 4 copies, 24 hours, 2 hours, an external disk? | Yes |
-| **P24-4** | May a deleted private note come back after a restore, for up to 5 weeks, if the person is told? | Yes |
+| **P24-3** | Are the aims of section 4 right: on every day of use, 7 and 4 sets, 2 hours, an external disk? | Yes |
+| **P24-4** | May a deleted private note live on in copies, normally 35 days and longer in the named cases, and come back after a restore until it is deleted again, if the person is told? | Yes, for bookmarks with a note. It is your decision, and without it no real private entry is made |
 
 ## 11. Not decided
 
-The tool for encryption; the exact disk; who the operator is if not the Owner; ways B and C; a second person; SEQ-01; the amendment that U03 needs for the second login (DPT-PLAN-023).
+The tool for encryption; the exact disk; the sign-in server itself and how its version stores sign-ins; who the operator is if not the Owner; ways B and C; a second person; SEQ-01; the amendment that U03 needs for the second login (DPT-PLAN-023).
 
 ## 12. Revisions
 
 | Revision | Change |
 |---|---|
 | r1 | First text, 2027-01-01 |
+| **r2** | After the planning review of r1 (F24-01 to F24-05), 2027-01-01. **F24-01:** U03's conditions one by one, D1 to D7; shut is the normal state; table of stops (5.1, 6; T24-05). **F24-02:** list of ends with numbers, chain and witnesses; changed and renewed permissions; what happens in each bad state (5.2; T24-16, T24-17; new trial). **F24-03:** one set at one moment; sign-in server cleaned; only the whole set opens (3, 5.3, 5.4; T24-01, T24-14). **F24-04:** "5 weeks" taken back, every exception named, delete-by date, P24-4 reworded (4; T24-11). **F24-05:** aims instead of promises, three states of protection, no recovery time before a real restore (4; T24-12, T24-18). **From the website's author:** the file with the time for the notice (5.4), all previews (B7). **Own addition:** language setting of the database (3, R3; T24-19) |
