@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-023-my-cart`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | NOT CREATED. The commits are LOCAL_ONLY |
-| State | r1 is ready for the planning review. Nothing is in force. **No building task may start** |
+| PR | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft at `ee630625d930dab768089538dd367abbf16e13db`. The commits of S2 are LOCAL_ONLY |
+| State | r1 was reviewed: CHANGES REQUIRED. **r2 answers all findings and waits for the delta review.** Nothing is in force. **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2027-01-01: no branch, commit or note used `DPT-PLAN-023`. Both workstreams agreed that Core uses 022 to 029 and Frontend 030 to 039.
@@ -54,3 +54,22 @@ State: CLOSED. 2027-01-01. Class C, part of a sprint (§4.8). Starting SHA `eb79
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Report.md` | `85841cc2c5a5620c9daace438520ff412840bf70103583d093117007bb71ad29` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Summary.md` | `8a509630b6e0a6b96b73bd817235763f1c1fb10d70acb7c7256e56d329fb4073` |
+
+### Session S2: review of r1, r2
+
+State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, part of a sprint (§4.8). Starting SHA `ee630625d930dab768089538dd367abbf16e13db`.
+
+- **Publication (Human Owner, "Publish all three"), done before this session:** [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at the starting SHA, Draft, 14:13 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** r1 `CHANGES REQUIRED`: F23-01 HIGH, F23-02 to F23-04 MEDIUM. Nothing run, no security approval. [[2027-01-01_DPT-PLAN-023_r1_Planning_Review]]
+- **Work:** [[DPT-PLAN-023_My_Cart_First_Private_Write]] **r2** at `b5de4ca51533831b15f1b5922c5c320b082a6a7d`, SHA-256 `9679a87ff4db618cb55615c0a4d705f572081dddb1fdc3597ae41b27a82fc1de`; request [[DPT-PLAN-023_r2_Delta_Review_Request]]. All findings hold. Answered: every answer about the cart is protected and confirmed, UP-G1 included; numbers against late repeats, as an open amendment for part 1 only; own entry and perfume apart; one boundary for session, permission and commit. `main` `070e1e0` was taken over.
+- **Decisions of the Owner:** none about the content.
+- **Checks:** author's trial for r2: 19 of 19 and 5 of 5 as expected, **no acceptance evidence;** documents: report, section 6.
+- **Not run:** T23-01 to T23-19; tests of the database, U03 and the website (no code changed); security review.
+- **Next action:** publication of the new commits, if the Owner allows it; the delta review; then P23-1 and P23-2, the one receipt and the Owner's merge.
+
+**Report and summary of S2 are shared (§4.8)** and not part of this branch. Record task DPT-PLAN-015, session S48, branch `plan/dpt-plan-022-notes-and-materials` ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), commit `d117faeca77a0e80adf48bd6212bde5288450ffa`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Report.md` | `6d92461d5078578afc80b5e878ea81aa3058c1bd8aec0ed4c312a14a95b62100` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S48_Summary.md` | `dd16d03f5cec5900d4621515c28faead635f056caaac9c9a9d1551ad6b052af6` |
