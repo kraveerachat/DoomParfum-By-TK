@@ -11,7 +11,7 @@ source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 
 # BIG-01: what is left until U01 to U13 are complete
 
-For the Owner, both workstreams and the next agent. State of 2027-01-01. The units, their order and their tests come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged; this page only says what is missing. **It authorizes nothing.** The Owner's direction: [[Post_PR30_Owner_Decision_Register]], section 25.3.
+For the Owner, both workstreams and the next agent. State of 2027-01-02. The units, their order and their tests come from [[Post_PR30_Dependency_and_Gate_Map]] and are unchanged; this page only says what is missing. **It authorizes nothing.** The Owner's direction: [[Post_PR30_Owner_Decision_Register]], section 25.3.
 
 **Complete means:** contract merged, built, all its tests run with evidence, the required independent reviews done, accepted and merged by the Owner. **Today no unit of U01 to U13 is complete.**
 
@@ -20,21 +20,21 @@ For the Owner, both workstreams and the next agent. State of 2027-01-01. The uni
 | Unit | Contract | Built | First thing that is missing | Who can move it |
 |---|---|---|---|---|
 | **U01** claims | r14, frozen; planning review done | – | Security review (U1), then Q-F, G-IND, BatchA | Owner, reviewer |
-| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022, written, not reviewed** | – | Review, P22-1 to P22-3. For real records: A1 (a person), P2 | Reviewer, Owner |
+| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022 r2** ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), r1 reviewed, r2 not confirmed | – | Confirmation of r2, P22-1 to P22-3. For real records: A1 (a person), P2 | Reviewer, Owner |
 | **U03** sign-in | r7, two stages in force | Yes, [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43), not accepted | The answer of Technical Reviewer 1 for E2 and E3; then a reviewer for the rest (S1-R). W-R7 [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | Owner, reviewer |
 | **U04** storing | Name and brand: in force. **Notes (U04-MN): none** | No | For building: U01, U03 stage D, security review of the write role. The text for notes: after DPT-PLAN-022 | Reviewers; agent for the text |
-| **U05** reading | Name and brand: in force. Notes: none | No | U04; security review of the reading login; **merge of [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64)** | Owner, reviewer |
-| **U06** service | Name and brand: in force since the merge of #63 | No | U05; security review of the handing over; **merge of #64** | Owner, reviewer |
+| **U05** reading | Name and brand: in force. Notes: none | No | U04; security review of the reading login | Owner, reviewer |
+| **U06** service | Name and brand: in force since the merge of #63 | No | U05; security review of the handing over | Owner, reviewer |
 | **U07-A** pages without data | In force | Yes, [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), 12 of 14 criteria | The answers of the listening test, then a second look | Owner, a person |
-| **U07-B** live pages | **DPT-PLAN-030, written by Workstream A, not reviewed** | No | U06, H-1, H-2, UP-G1, sign-in, right to show | Workstream A, reviewers, Owner |
+| **U07-B** live pages | **DPT-PLAN-030 r1 by Workstream A** ([#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69)), not reviewed | No | U06, H-1, H-2, UP-G1, sign-in, right to show | Workstream A, reviewers, Owner |
 | **U08** image intake | None | No | U02 to U04; permission for one exact file | Owner |
-| **U09** image delivery | None | No | U06 to U08; a place for the files | Owner; agent for the text |
+| **U09** image delivery | **DPT-PLAN-025 r2** ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)), r1 reviewed, r2 not confirmed | No | Confirmation of r2, P25-1 to P25-3; then an amendment of U03 and of the map's wording, after the review of #43; U06 to U08 | Reviewer, Owner |
 | **U10** data for matching | None. DPT-PLAN-022 is its base for words | No | U02, U04 with notes; DATA-04 | Agent for the text, later |
 | **U11** matching method | None for real data | Only with invented data | U05, U10; two perfumes with accepted notes; the method | Owner, reviewer |
-| **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023, written, not reviewed.** Parts 2 to 6: none | No | Review, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
-| **U13** private operation | None | No | U06, U07; place, backup, SEQ-01 | Owner; agent for the text |
+| **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r2** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r1 reviewed, r2 not confirmed. Parts 2 to 6: none | No | Confirmation of r2, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
+| **U13** private operation | **DPT-PLAN-024 r2** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r1 reviewed, r2 not confirmed | No | Confirmation of r2, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
 
-**Waits for nobody, and is planning only:** U13 (place, backup and a tried restore), then U09 (delivery of an image), then U04-MN and U12 part 2 after the reviews of 022 and 023. **No building task of the core is free.**
+**Waits for nobody:** nothing large. U04-MN and U12 part 2 rest on the texts for notes and for the cart and are written after these are confirmed. **No building task of the core is free.**
 
 ## 2. What each unit has to show
 
@@ -43,14 +43,16 @@ For the Owner, both workstreams and the next agent. State of 2027-01-01. The uni
 | Unit | Shown by |
 |---|---|
 | U01 | Map; the reviewed contract r14; every one of the 46 entries with an answer of a named person |
-| U02 | Policy r4, section 7 (two named persons); T22-01 to T22-12 |
+| U02 | Policy r4, section 7 (two named persons); T22-01 to T22-15 |
 | U03 | E1 to E10 for stage D; list F for stage O ([[Post_PR30_U03_Amendment_Acceptance_Stages]]) |
 | U04 | DPT-PLAN-018, its tests T18; for notes its own text, **with a limit for the time of one write** (section 3) |
 | U05 | T19, with T19-18; T21. **The record names DPT-PLAN-021, section 4, beside T20-26** |
 | U06 | T20-01 to T20-28; the 82 shared cases. **The record names DPT-PLAN-021, section 4, beside T20-26** |
 | U07 | T20-W1 to T20-W11; the live 404; WCAG 2.1 AA with a person |
-| U08 to U11, U13 | Map; exact tests come with their contracts |
-| U12 | Part 1: T23-01 to T23-14. Parts 2 to 6 with their contracts |
+| U08, U10, U11 | Map; exact tests come with their contracts |
+| U09 | Map; T25-01 to T25-17 |
+| U12 | Part 1: T23-01 to T23-19. Parts 2 to 6 with their contracts |
+| U13 | Map; T24-01 to T24-19, with one real restore of all parts |
 
 ## 3. Found on 2027-01-01: one thing that concerns four units
 
@@ -71,4 +73,4 @@ The service waits 1 second at most for this lock (DPT-PLAN-020, 8.2). So notes a
 | **B, core** (Claude Code Desktop) | U01 to U06, U08 to U13, the core part of U07 | DPT-PLAN-022 to 029 |
 | **A, website** (Claude Code in VS Code) | U07-A, U07-B, later pages | DPT-PLAN-030 to 039 |
 
-The overview pages (status, backlog, logs, this page) are changed on one branch at a time. At the moment that is the branch of #64.
+The overview pages (status, backlog, logs, this page) are changed on one branch at a time. At the moment that is the branch of DPT-PLAN-022 (#65).

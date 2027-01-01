@@ -1478,3 +1478,7 @@ New: the unchanged final review of DPT-PLAN-020 r4 with its record; register rev
 ## 2027-01-01 — DPT-PLAN-021 accepted, two new contracts and DPT-PLAN-015 S47
 
 New: the unchanged final review of DPT-PLAN-021 r2 with its record; register revision 15; the receipt; [[BIG-01_Completion_Map]]; a new continuity pack. On their own branches: DPT-PLAN-022 (materials and notes) and DPT-PLAN-023 (My Cart), proposed; from Workstream A DPT-PLAN-030 (live pages), proposed. The amendment itself was not changed. No code, merged contract, claim state or gate changed. [[2027-01-01_DPT-PLAN-015_S47_Report]]
+
+## 2027-01-02 — Revision 2 of DPT-PLAN-022 to 025 and DPT-PLAN-015 S48
+
+New: the four unchanged planning reviews of revision 1 with their records, each on the branch of its contract; revision 2 of the contracts for notes, My Cart, private operation and pictures; four delta requests. DPT-PLAN-024 and 025 appear here for the first time. Merged: #64. No code, merged contract, claim state or gate changed. [[2027-01-01_DPT-PLAN-015_S48_Report]]

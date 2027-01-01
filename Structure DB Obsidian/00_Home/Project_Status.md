@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-02 — Four contracts reviewed, 18 findings, each contract in revision 2
+
+Supersedes the state of DPT-PLAN-021 to DPT-PLAN-025 and DPT-PLAN-030, and "LOCAL_ONLY", in the entry below.
+
+- **The Owner merged [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64)** on 2027-01-01 at 15:15 UTC (`070e1e0`). A list may carry the source address (DPT-PLAN-021, P21-1).
+- **New since the entry below:** DPT-PLAN-024 (private operation, backup and restore, U13) and DPT-PLAN-025 (showing a picture privately, U09).
+- **ChatGPT reviewed r1 of all four:** notes [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), My Cart [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), backup [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), pictures [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68). Each: `CHANGES REQUIRED`; 18 findings, five HIGH. **All hold. Revision 2 of each answers them and is not confirmed yet.**
+- **Website (Workstream A):** DPT-PLAN-030 r1 is a Draft PR, [#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69), not reviewed. #56 stays at 12 of 14.
+- **No core unit is free to build.** Unchanged: what waits for people, 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. The commits with revision 2 are LOCAL_ONLY. Details: [[2027-01-01_DPT-PLAN-015_S48_Report]].
+
 ## 2027-01-01 — Whole programme in scope; lists may carry the source address; two new contracts written
 
 Supersedes the state of DPT-PLAN-020 and DPT-PLAN-021, and "LOCAL_ONLY", in the entry below.
