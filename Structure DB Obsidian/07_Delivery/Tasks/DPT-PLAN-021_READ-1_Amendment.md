@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning_review_ready
 owner: human-owner
-updated: 2026-12-26
+updated: 2027-01-01
 tags: [doomparfum, planning-amendment, read, provenance, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING AMENDMENT, documentation only. Class C, §3.6 and §3.4 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-021-read-1-source-address`, from `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| PR | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), Draft at `d9f9e1e5b38be2f301f4e16c7dd2232c067e6064`. The commits of S2 are LOCAL_ONLY |
-| State | r1: `CHANGES REQUIRED` for one point, F21-01. **r2 answers it and is not confirmed.** Nothing is in force. **No building task may start** |
+| PR | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), Draft at `65e89de36f4a46365e4e1c9da5243e602efb6efd`. The commits of S3 are LOCAL_ONLY |
+| State | **r2 is accepted as planning** by the reviewer and the Owner (P21-1). The receipt is written. In force with the Owner's merge of #64. **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-26: no branch, commit or note used `DPT-PLAN-021`.
@@ -73,3 +73,23 @@ State: CLOSED. 2026-12-26. Class A, part of a sprint (§4.8). Starting SHA `d9f9
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Report.md` | `4e946f290276cc3f473c522562e9ffa8997f12555ba2c86f1c796c55f0f5fe9d` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2026-12-26_DPT-PLAN-015_S46_Summary.md` | `8aa39fe6c12a75f14671bc95fd7a605e1ac1755c16188577ba6238720b6f44b6` |
+
+### Session S3: r2 accepted as planning, Owner decision, receipt
+
+State: CLOSED. 2027-01-01. Class A, part of a sprint (§4.8). Starting SHA `65e89de36f4a46365e4e1c9da5243e602efb6efd`.
+
+- **Publication (Human Owner, "Publish both"), done before this session:** [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) at the starting SHA, still Draft, 2026-12-26 at 06:28 UTC. The permission has ended.
+- **Merge of #63 by the Human Owner:** 2026-12-26 at 07:17:17 UTC, `eb792e6f834034ffb802c25ed70c209c8b0bb875`. `main` was taken into this branch without a conflict.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** r2 (`462ede33e11f53009efe2ca6ef9142965b6d4b1e`) **ACCEPT AS PLANNING.** F21-01 closed, no new finding. Nothing run, no security approval. [[2027-01-01_DPT-PLAN-021_r2_Confirmation]]
+- **Human Owner decision: P21-1 yes.** Exact words and limits: [[Post_PR30_Owner_Decision_Register]], section 25.
+- **Work:** review record, register revision 15, receipt, and the shared records of S47. **The text was not changed after the review.** The one receipt: `08_Operations/Receipts/2027-01-01_210853_DPT-PLAN-021_READ-1_Amendment_Planning.md`.
+- **Checks:** tests of the documentation validator 27 of 27; documentation validator 51 messages (`--task IMP-P1-02`), not a clean result, 0 caused by this branch; `git diff --check` clean; scan for private data and secrets 0 hits.
+- **Not run:** T21-01 to T21-06; tests of the database, U03 and the website (no code changed); security review.
+- **Next action:** publication of the new commits and Ready for Review, if the Owner allows it; then the merge by the Owner. It is recorded on the branch of DPT-PLAN-022 or DPT-PLAN-023, not in a PR of its own.
+
+**The report and summary are shared (§4.8).** Record task DPT-PLAN-015, session S47, on this branch, commit `d2d45947cc8f8a7f75f8a71c4014eac5628eb64b`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Report.md` | `85841cc2c5a5620c9daace438520ff412840bf70103583d093117007bb71ad29` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-01_DPT-PLAN-015_S47_Summary.md` | `8a509630b6e0a6b96b73bd817235763f1c1fb10d70acb7c7256e56d329fb4073` |
