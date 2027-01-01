@@ -40,10 +40,10 @@ U02-MN had no contract. This task writes it: what a note is, when two words are 
 
 State: CLOSED. 2027-01-01. Class C, part of a sprint (§4.8). Starting SHA `eb792e6f834034ffb802c25ed70c209c8b0bb875`.
 
-- **Work:** [[DPT-PLAN-022_Notes_and_Materials_Contract]] r1 at `0f7bb536da2cca1b133142d9a7b0c3b540a91d9a`, SHA-256 `687314592248de27fa2cf86477c0ee1d8fbddba256f9bce4ab3e4178599b2af6`; request [[DPT-PLAN-022_r1_Review_Request]].
+- **Work:** [[DPT-PLAN-022_Notes_and_Materials_Contract]] r1 at `f5ed370642a5c2f30ab8616e2662c423c1b529c9`, SHA-256 `d13166118be4ff3f523bc8ab95ffe9797ffe0b5428ab5bf4db2c7435d9f4d07c`; request [[DPT-PLAN-022_r1_Review_Request]].
 - **Decisions of the Owner:** the direction BIG-01. None about the content. **Routine decisions of the agent,** proposals until the Owner merges: a note is a word, not a plant; in doubt two notes; an own vocabulary file as the source of accepted words; all layers from one source.
-- **Found in a trial with invented words:** a double word is noticed only when a list uses it; the database does not stop a pyramid out of two sources; when the permission of a list ends, the whole perfume disappears for a reader; when the permission of one note's name ends, a simple reader would show a shorter list.
+- **Found in a trial with invented words:** a double word is noticed only when a list uses it; the database does not stop a pyramid out of two sources; when the permission of a list ends, the whole perfume disappears for a reader; when the permission of one note's name ends, a simple reader would show a shorter list; with note lists in the size of the dataset one write takes about 10 seconds and holds up every reader, with one more index about 1 second.
 - **Checks:** author's trial on the unchanged database, 48 of 48 as expected, throw-away container without network, removed afterwards; the comparison of letters in Python and PostgreSQL, 613 letters, 5 differences, all with one letter that the contract excludes. **No acceptance evidence.** The checks of the documents are in the shared report.
-- **Not run:** T22-01 to T22-11; every test of the database, U03 and the website (no code changed); planning review; security review.
+- **Not run:** T22-01 to T22-12; every test of the database, U03 and the website (no code changed); planning review; security review.
 - **Limits:** the trial files lie only on the author's computer; their hashes are in section 9 of the contract. The dataset itself was not read again; the numbers come from the audit of 2026-11-14.
 - **Next action:** publication as one Draft PR, if the Owner allows it; then the planning review.

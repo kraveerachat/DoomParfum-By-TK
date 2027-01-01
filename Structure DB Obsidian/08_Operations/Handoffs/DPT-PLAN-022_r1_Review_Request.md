@@ -15,8 +15,8 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the text 
 
 | Item | Value |
 |---|---|
-| Text | [[DPT-PLAN-022_Notes_and_Materials_Contract]], **r1** at [`0f7bb536da2cca1b133142d9a7b0c3b540a91d9a`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/0f7bb536da2cca1b133142d9a7b0c3b540a91d9a/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-022_Notes_and_Materials_Contract.md) |
-| SHA-256, Git blob | `687314592248de27fa2cf86477c0ee1d8fbddba256f9bce4ab3e4178599b2af6`, `9413963bdc8a3a693eba1327240ca9a82b12c76e` |
+| Text | [[DPT-PLAN-022_Notes_and_Materials_Contract]], **r1** at [`f5ed370642a5c2f30ab8616e2662c423c1b529c9`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/f5ed370642a5c2f30ab8616e2662c423c1b529c9/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-022_Notes_and_Materials_Contract.md) |
+| SHA-256, Git blob | `d13166118be4ff3f523bc8ab95ffe9797ffe0b5428ab5bf4db2c7435d9f4d07c`, `17a818da5dfbd0c4caf6db55afe5b65fb9f85d86` |
 | Base | `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
 | It answers | [[DPT-PLAN-015_U02_Task_Proposal]] r4, section 9, "What U02-MN needs", six points |
 | It rests on | DATA-02, 03 and 05 as accepted designs ([[Post_PR30_Owner_Decision_Register]], [[Post_PR30_Owner_Decision_Packet]]); [[Perfume_and_Note_Taxonomy]]; READ-1; the merged database, `database/migrations` 001 to 008 |
