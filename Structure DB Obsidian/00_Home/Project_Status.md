@@ -12,6 +12,34 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-02 — The plan for taking in one picture is written; storing notes has a PR
+
+Supersedes "LOCAL_ONLY" for `DPT-PLAN-026`, and its last sentence about U08, in the entry below.
+
+- **`DPT-PLAN-027` r1, taking in one picture (U08), is written.** Each step needs a yes of its own, and an ended permission really deletes the file. Its file part was tried with invented pictures, **its database part was not; not reviewed,** LOCAL_ONLY on `plan/dpt-plan-027-picture-intake`. It completes no unit.
+- **No usable picture exists today.** The two candidates of MEDIA-01 show notes, not bottles. **Ordinary programs save a photo in a form that the existing check refuses,** so an own photo needs a decision of the Owner (P27-2).
+- **`DPT-PLAN-026` is published as Draft [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71)** and waits for a planning review and its trial.
+- **Waiting for answers:** the checker ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)), My Cart r3 ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), backup r4 ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), showing pictures r3 ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)).
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of DPT-PLAN-027 S1 on its branch.
+
+## 2027-01-02 — The plan for storing notes is written; the checker has a PR
+
+Supersedes "LOCAL_ONLY" for `IMP-VOC-01` in the entry below.
+
+- **`DPT-PLAN-026` r1, storing notes (U04-MN), is written.** A problem with notes never hides the name of a perfume. **Not tried in a database, not reviewed,** LOCAL_ONLY on `plan/dpt-plan-026-storing-notes`. It completes no unit. The next text that waits for nobody is the contract for taking in one picture (U08).
+- **`IMP-VOC-01` is published as Draft [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)** and waits for a review by somebody who is not the author.
+- **Waiting for answers:** My Cart r3 ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), backup r4 ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), pictures r3 ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)).
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of DPT-PLAN-026 S1 on its branch.
+
+## 2027-01-02 — Contract for notes in force; the checker for vocabulary files is built
+
+Supersedes "in force with the merge" and "LOCAL_ONLY" in the entry below.
+
+- **The Owner merged [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)** on 2027-01-02 at 10:07 UTC (`7d23b7c`). DPT-PLAN-022 and the decisions P22-1 to P22-3 are in force.
+- **`IMP-VOC-01` is built:** a program that checks vocabulary files, with invented words, no database, no network. 73 of 73 tests of the author pass. Not reviewed, LOCAL_ONLY on `impl/imp-voc-01-vocabulary-checker`. It completes no unit.
+- **My Cart r3, backup r4 and pictures r3 are published** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), Drafts) and wait for ChatGPT's answer.
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of IMP-VOC-01 S1 on its branch.
+
 ## 2027-01-02 — Contract for notes accepted; cart, backup and pictures corrected once more
 
 Supersedes the state of DPT-PLAN-022 to DPT-PLAN-025 and DPT-PLAN-030, and "LOCAL_ONLY", in the entry below.

@@ -1035,3 +1035,19 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication authorization (Human Owner), ended:** "Publish all four", 2027-01-01 16:17:13Z: new commits and descriptions for [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) and [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), all stayed Drafts.
 - **Reviewer (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-022 r2 `ACCEPT AS PLANNING`; DPT-PLAN-023 r2, 024 r3 and 025 r2 `CHANGES REQUIRED`, seven points. Nothing run; no security approval.
 - **Routine decisions of the agent,** proposals until the Owner merges: report S49, section 4.
+
+## 2027-01-02 — Merge of #65, publication, IMP-VOC-01
+
+- **Publication authorization (Human Owner), ended:** "Publish all four", 2027-01-02 09:36:33Z: [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) at `44c6beb`, Ready for Review; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) `4bd7a36`, [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) `499555b`, [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) `ecfbece`, Drafts. Read back.
+- **Human Owner, 2027-01-02 10:07:03Z: merged [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)** as `7d23b7ccc33d367829d93f29e03c3280a732e6ae`. DPT-PLAN-022 r2 and P22-1 to P22-3 are in force. P22-3 is used for IMP-VOC-01.
+- **Routine decisions of the agent,** proposals until the Owner merges: E1 to E9 in the task note of IMP-VOC-01.
+
+## 2027-01-02 — Publication of the checker, plan for storing notes
+
+- **Publication authorization (Human Owner), ended:** "Publish both", 2027-01-02 10:24:32Z: new Draft [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) at `1f818c8ecd016ebb1ee6726cf2b534c8f9bb2f9e`; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at `c008768ffa93d83d45e365a22ec0791bd529800a`. Read back.
+- **Decisions of the Owner about DPT-PLAN-026:** none. Its proposals, MC-4 among them, are in force only after the review, the answers to P26-1 to P26-3 and the merge.
+
+## 2027-01-02 — Publication of the plan for storing notes, plan for taking in one picture
+
+- **Publication authorization (Human Owner), ended:** "Publish both", 2027-01-02 10:34:41Z: new Draft [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) at `0d84666a9457df9df943f52562a35b0a444e4593`; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at `015c213e5ae36a75d8ddbc94bec0e1eb201a599a`. Read back.
+- **Decisions of the Owner about DPT-PLAN-027:** none. Its proposals, MC-5 and the exception for own photos among them, are in force only after the review, the answers to P27-1 to P27-4 and the merge. MEDIA-01 and MEDIA-02 are unchanged.

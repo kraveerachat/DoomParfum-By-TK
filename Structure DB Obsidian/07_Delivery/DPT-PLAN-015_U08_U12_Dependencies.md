@@ -17,9 +17,9 @@ Planning level. It adds to [[DPT-PLAN-015_Data_and_Media_Inventory]] and [[DPT-P
 
 | Unit | Feature | Waits for | Database today | Owner decision | First useful step |
 |---|---|---|---|---|---|
-| **U08** | Take in one permitted image | U02, U03, U04 | `image_assets`, `asset_permissions`, `perfume_images`, `note_images` | Each exact file | Permission research for one file |
+| **U08** | Take in one permitted image | U02, U03, U04 | `image_assets`, `asset_permissions`, `perfume_images`, `note_images` | Each exact file | DPT-PLAN-027 r1, not reviewed. Permission research for one file |
 | **U09** | Show it privately | U06, U07, U08 | The same | Display right, storage time | DPT-PLAN-025 r3, not confirmed |
-| **U10** | Data ready for matching | U02, U04 | `perfume_notes`, `note_aliases`, `perfume_accords`, `perfume_families` | Note vocabulary; which records may be matched | DPT-PLAN-022 r2, accepted as planning |
+| **U10** | Data ready for matching | U02, U04 | `perfume_notes`, `note_aliases`, `perfume_accords`, `perfume_families` | Note vocabulary; which records may be matched | DPT-PLAN-022 r2, in force |
 | **U11** | One real matching method | U05, U10 | `matching_results`, `comparison_evidence` | The method and its formula | None yet |
 | **U12** | Cart list, purchases, own bottles | U06, U07 | `user_lists`, `saved_buying_sources`, `purchase_records`, `inventory_items` | One contract for each part | The cart list: DPT-PLAN-023 r3, not confirmed |
 | **U13** | Private deployment | U06, U07 | None of its own | Place, secrets, backup; permission to operate | DPT-PLAN-024 r4, not confirmed |
@@ -97,4 +97,4 @@ U13 does not wait for images, matching or the collection. **It gives no permissi
 
 ## 7. What to do now
 
-**Changed on 2027-01-01 by the Owner's direction BIG-01:** the planning texts for these units are in scope, one at a time. The next is U13 (place, backup, a tried restore), because it waits for nobody and decides how long a deleted private note can live in a backup. Then the delivery of an image (U09). Order and reasons: [[BIG-01_Completion_Map]]. For U08, permission research for one file can start when the Owner asks. **Since then written, not confirmed:** U13 (DPT-PLAN-024) and U09, delivery (DPT-PLAN-025).
+**Changed on 2027-01-01 by the Owner's direction BIG-01:** the planning texts for these units are in scope, one at a time. The next is U13 (place, backup, a tried restore), because it waits for nobody and decides how long a deleted private note can live in a backup. Then the delivery of an image (U09). Order and reasons: [[BIG-01_Completion_Map]]. For U08, permission research for one file can start when the Owner asks. **Since then written, not confirmed:** U13 (DPT-PLAN-024), U09, delivery (DPT-PLAN-025), and U08, intake (DPT-PLAN-027).

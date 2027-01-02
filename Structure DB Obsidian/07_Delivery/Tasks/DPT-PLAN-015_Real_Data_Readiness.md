@@ -832,3 +832,48 @@ State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, sh
 - **Checks, not run, limits:** in the report, section 6, and in the receipt of DPT-PLAN-022.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S49 is LOCAL_ONLY.
 - **Next action:** report, section 7. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S50: #65 merged, checker built
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, together with IMP-VOC-01 S1. Branch `plan/dpt-plan-023-my-cart`, which carries the overview pages since the merge of #65.
+
+- **Recorded once:** publication of four branches (09:36:33 UTC) and the Owner's merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) (10:07:03 UTC, `7d23b7c`). Details: [[Decision_Log]] and the task note of DPT-PLAN-022.
+- **Work:** `main` taken into the branches of DPT-PLAN-023, 024 and 025, their plan texts unchanged; overview pages; the checker IMP-VOC-01 on its own branch.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates.
+
+Report and summary are those of IMP-VOC-01 S1 (§4.8), branch `impl/imp-voc-01-vocabulary-checker`, commit `1f818c8ecd016ebb1ee6726cf2b534c8f9bb2f9e`, **LOCAL_ONLY:**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/IMP-VOC-01/2027-01-02_IMP-VOC-01_S1_Report.md` | `e36af9d11f63bb460b504ab8ea1cd9da6fea055deb34d307adcab1a6fa0b4f10` |
+| `Structure DB Obsidian/08_Operations/Summaries/IMP-VOC-01/2027-01-02_IMP-VOC-01_S1_Summary.md` | `74f901a47404e3e163970112c3a06d540de8e2a61d6dc32b7c286fb262e69bd1` |
+
+### Session S51: #70 opened, plan for storing notes
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, together with DPT-PLAN-026 S1. Branch `plan/dpt-plan-023-my-cart`, which carries the overview pages.
+
+- **Recorded once:** the publication of 10:24:32 UTC ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) new, [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) updated). Details: [[Decision_Log]].
+- **Work:** overview pages; DPT-PLAN-026 r1 on its own branch.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates.
+
+Report and summary are those of DPT-PLAN-026 S1 (§4.8), branch `plan/dpt-plan-026-storing-notes`, commit `0d84666a9457df9df943f52562a35b0a444e4593`, **LOCAL_ONLY:**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-026/2027-01-02_DPT-PLAN-026_S1_Report.md` | `f5d9083b45a2763598bb87c1aa00e488aa6f0eaf28efb1a7b0d57445a040dbc7` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-026/2027-01-02_DPT-PLAN-026_S1_Summary.md` | `994bf1927b4501fb85944bf6837b0f32d3d1af6b5927be2c1745030ff5c38b1d` |
+
+### Session S52: #71 opened, plan for taking in one picture
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, together with DPT-PLAN-027 S1. Branch `plan/dpt-plan-023-my-cart`, which carries the overview pages.
+
+- **Recorded once:** the publication of 10:34:41 UTC ([#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) new, [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) updated). Details: [[Decision_Log]].
+- **Work:** overview pages; DPT-PLAN-027 r1 on its own branch.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates.
+
+Report and summary are those of DPT-PLAN-027 S1 (§4.8), branch `plan/dpt-plan-027-picture-intake`, commit `ba18586059f2b09d4d923451123aa1ed67873144`, **LOCAL_ONLY:**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-027/2027-01-02_DPT-PLAN-027_S1_Report.md` | `f1ebdfe389db4ea6441154c182aecb8f92dff004e2a3dca92fd7ff28b8ba70c1` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-027/2027-01-02_DPT-PLAN-027_S1_Summary.md` | `1600060260700686d3f90ae775aa1b802bb0a476076e57595a327be0dc1a72cf` |

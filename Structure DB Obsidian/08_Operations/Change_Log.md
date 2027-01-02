@@ -1486,3 +1486,15 @@ New: the four unchanged planning reviews of revision 1 with their records, each 
 ## 2027-01-02 — DPT-PLAN-022 accepted, new revisions of DPT-PLAN-023 to 025, DPT-PLAN-015 S49
 
 New: the four unchanged delta reviews with their records, each on the branch of its contract; My Cart r3, private operation r4, pictures r3 with three delta requests; register revision 16; the receipt of DPT-PLAN-022. No code, merged contract, claim state or gate changed. [[2027-01-02_DPT-PLAN-015_S49_Report]]
+
+## 2027-01-02 — #65 merged, checker for vocabulary files
+
+[#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) merged by the Owner (`7d23b7c`). New on its own branch: `database/note_vocabulary.py`, its guide and its tests (IMP-VOC-01). No migration, existing program, contract, claim state or gate changed.
+
+## 2027-01-02 — Plan for storing notes, #70 opened
+
+New on its own branch: DPT-PLAN-026 r1 with task note, review request, report and summary. [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) opened as Draft for IMP-VOC-01. No code, migration, contract in force, claim state or gate changed.
+
+## 2027-01-02 — Plan for taking in one picture, #71 opened
+
+New on its own branch: DPT-PLAN-027 r1 with task note, review request, report and summary. [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) opened as Draft for DPT-PLAN-026. No code, migration, contract in force, claim state or gate changed. No picture fetched.

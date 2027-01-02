@@ -1,0 +1,27 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-023 r1: `281a150f2ecfc9e62c2e13534d64129ab66d5c86`
+* PR #66 head: `ee630625d930dab768089538dd367abbf16e13db`
+* Git blob: `e1e18388757114cc54869946e3dbffec7f84d7b1`
+* Baseline main: `eb792e6f834034ffb802c25ed70c209c8b0bb875`
+
+Reviewed the contract, review request, dependency map, private operation contracts, cart ownership rules, DTO contracts, DPT-PLAN-018/019/020, SUS-1 r8, and relevant database migrations. The reviewed contract has the same Git blob at the contract commit and PR head.
+NOT RUN: Local author trials, database tests, concurrency tests, implementation tests, browser tests, independent security tests, or independent SHA-256 recomputation.
+Q23-1: NOT SATISFIED. W1–W10 provide a useful foundation, but write authorization, replay semantics, visibility changes and private response publication need stronger definitions before downstream parts inherit them.
+Q23-2: NOT SATISFIED. A desired-state operation is not necessarily safe to replay after an intervening operation. A delayed add can recreate a removed entry, while a stale update can affect a replacement entry. The existing DTO idempotency contract must also be reconciled.
+Q23-3: NOT SATISFIED. Returning `perfume: null` can be appropriate for an existing entry owned by the requesting principal. However, the contract must distinguish disclosure of the person's own stored entry from disclosure of a hidden catalogue object.
+Q23-4: NOT SATISFIED. The separate least-privilege write login is a reasonable proposed direction, but the response-publication and transaction-authorization requirements remain incomplete.
+FINDINGS
+F23-01 — HIGH — Section 4: Private response publication.
+The absence of catalogue facts does not make a person's private note non-private. Successful mutations and conflict responses containing private text must retain applicable SUS-1 publication protections. Define the confirmation and session-revocation behavior, including UP-G1. No private write response should receive a blanket exemption.
+F23-02 — MEDIUM — W2/W3: Delayed replay and stale writes.
+Specify behavior for add → remove → delayed retry, concurrent edits, and delete → recreate → stale update. Distinguish an entry's identity or generation from its editable version. A used-key store is not necessarily mandatory, but any replacement must explicitly satisfy or amend existing idempotency requirements.
+F23-03 — MEDIUM — W5 and Section 4: Hidden perfume behavior.
+Separate authorization to inspect or remove an already-owned cart entry from authorization to retrieve the linked perfume. A hidden catalogue object must not become discoverable through a new cart entry, response difference or another person's identifier.
+F23-04 — MEDIUM — Section 5: Transaction and permission ordering.
+Define the authorization boundary when a catalogue permission or session changes between validation and mutation. Explicitly address permission expiry before commit, concurrent logout or revocation, and an uncertain commit outcome. Add corresponding acceptance cases.
+RESULT: CHANGES REQUIRED
+The author may choose the implementation-independent mechanisms that best satisfy these findings. Preserve the scope of U12 Part 1 and all existing dependency gates.
+This review accepts no catalogue claim, identity, right, security control, implementation start, publication or merge. U03 and applicable independent security reviews remain mandatory.
+SECURITY_APPROVAL=NO

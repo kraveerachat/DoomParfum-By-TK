@@ -1,0 +1,28 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-023 r2: `8174682baf6a14c732313cc8b624e4234c4db717`
+* PR #66 head and delta review request: `51e1d11c29eb29e92f2deb98ea35ec1b107b087b`
+* Verified matching Git blob: `a0cb807f43fbb5e8d9626751aba686a74671c9ee`
+
+Reviewed the revised contract against F23-01 to F23-04 and the relevant publication and dependency requirements. No referenced review document was inaccessible. Local trial files were not available for inspection.
+NOT RUN: Author trials, T23 acceptance tests, database concurrency tests, service tests, browser tests, independent security tests or independent SHA-256 recomputation.
+F23-01: CLOSED. Section 4 removes the private-response exemption. Mutation responses require confirmation, and UP-G1 applies without exception.
+F23-02: NOT CLOSED. The cart generation and entry incarnation address the original delayed-replay scenarios. However, an entry's last-change timestamp is not necessarily a unique, strictly advancing revision.
+F23-03: NOT CLOSED. The separation of own-entry authorization and catalogue authorization is correct, but the hidden-existing-entry case contradicts the unconditional visibility check in A3.
+F23-04: CLOSED. A1–A7 specify an authorization boundary, catalogue locking, expiration handling and unknown commit outcomes. This is a planning model only. A5 defines authorization at commit dispatch, not a guarantee of successful persistence.
+Q23-1: NOT SATISFIED.
+Q23-2: NOT SATISFIED. The scoped amendment is reasonable, subject to the revision requirement below.
+Q23-3: NOT SATISFIED.
+Q23-4: SATISFIED AS PLANNING, retaining the independent U03 amendment and security review.
+NEW FINDINGS — changed parts only
+F23-R2-01 — MEDIUM — Section 3.
+Require the entry's revision to change uniquely and monotonically on every effective mutation. An ordinary wall-clock timestamp alone does not establish this property. Include a test for two changes at the same clock value and for a clock adjustment. The author may choose a revision counter or another equivalent mechanism.
+F23-R2-02 — MEDIUM — Sections 4 and 5A.
+Section 4 permits `present` for an existing own entry whose perfume is hidden. A3 requires every add to pass catalogue visibility or return 404. These two rules cannot both determine the same request. Select one exact behavior, preserve privacy, and apply it consistently to A2–A7 and T23-04/T23-19.
+F23-R2-03 — LOW — Sections 4 and 5A.
+After A5, describe a mutation as authorized for commit, but not necessarily persisted. A6 may still produce an unknown outcome. The session-ending table must use the same distinction. Add an explicit case for permission expiry between dispatch and completion of the commit.
+RESULT: CHANGES REQUIRED
+Retain the desired-state approach, own-entry privacy boundary and separate write-login proposal. A new architecture is not required merely to resolve these findings.
+No implementation, identity, right, security control, publication or merge is approved.
+SECURITY_APPROVAL=NO
