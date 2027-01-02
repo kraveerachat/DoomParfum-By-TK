@@ -3,15 +3,15 @@ id: POST30-ODP-1-DECISION-REGISTER
 project: DoomParfum By TK
 type: owner_decision_register
 status: recorded
-register_revision: 15
+register_revision: 16
 owner: human-owner
-updated: 2027-01-01
+updated: 2027-01-02
 timezone: Asia/Bangkok
 tags: [doomparfum, owner-decisions, post30, application, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
 
-# POST30-ODP-1 — Owner decision register (current: register revision 15)
+# POST30-ODP-1 — Owner decision register (current: register revision 16)
 
 > [!NOTE]
 > Register revision 1 is §1 to §5 below, unchanged in substance (its committed bytes, SHA-256 `b46b7bce92571a9b008abd1a922432fa5a4db0d78e8ad71184a488b98896e9d7`, are preserved at commit `39acbbd`). Register revision 2 adds §6 (the Owner direction of 2026-11-30) and §7 (the consolidated decision list) and one history row. No earlier decision row is rewritten. Register revision 3 (DPT-PLAN-011 S5) adds §8 (the Owner's S5 directions and the S4 review intake record), §9 (the current staged gate list, superseding §7 for current use; §7 is kept as history) and §10 (additive clarifications of historical and current candidate references), and one history row; register revision 2's committed bytes (SHA-256 `152a602441d42d892052bbf1424aca7c5742f91712e4fbb12016711542fd0a84`) are preserved at commit `c62e296`. Register revision 4 (DPT-PLAN-011 S6) adds §11 (intake of the S5 delta review, with integrity now verified for both review reports), §12 (the current staged gate list, superseding §9 for current use; §9 is kept as history) and §13 (additive clarifications), and one history row; register revision 3's committed bytes (SHA-256 `0e8ece051944175122c07944e59f2dc05f2a7934f3ca17cfb3df2cade4a693cc`) are preserved at commit `5ebfa5a`. The S6 formal pass appends §14 and one history row to register revision 4. The bytes before that pass (SHA-256 `748d209490743f0cac99511849ef7311970fee8db2308a4c6ea1187bae340697`) are preserved at commit `ca287ce`. Register revision 5 (DPT-PLAN-011 S7) appends §15 (five Data/Media design decisions, label reconciliation, the current 15-row status and the S6 audit intake status) and one history row; register revision 4's final bytes (SHA-256 `90ebee34acd7928d67d9e0f94e6ff19f9aca4b7c7ec1f709f0521c2720646fb8`) are preserved at commit `868e3e7`. Register revision 6 (DPT-PLAN-011 S7 Batch 1) appends §16 (verification of the re-supplied S6 review, the Batch 1 successor candidates and the refined Stage A list) and one history row; §15, including its historical statement that the S6 audit was not received, is unchanged; register revision 5's bytes (SHA-256 `2cf4cf7c0264b19db29b3da2daa0039b6bb2df597889f65fa935947c2b1fcf0a`) are preserved at commit `fcd9215`. Register revision 7 (DPT-PLAN-011 S8) appends §17 (intake status of the Part 1 final review, the Owner's design-only ACCEPT-DESIGN for Stage A items A-2 and A-3, the S8 successor candidates and the current Stage A list) and one history row; §16 is unchanged; register revision 6's bytes (SHA-256 `9344a359f780a804881762754815079fce7102f69bdf177db0ce4f9e1452d8e4`) are preserved at commit `b6b6445`. Register revision 8 adds §18 (DPT-PLAN-011 S9: the S8 focused review and the later verification of the Part 1 final review; corrected candidates U03 revision 7 and SUS-1 revision 8; proposed, unanswered texts for A-1, A-4 and APP-03; **no new Owner decision**). Register revision 9 adds §19 (DPT-PLAN-011 S10: intake of the S9 focused review, the reviewer-eligibility determination, the resolution of its findings F-1 to F-3 in the decision wording, the Owner's coordinated decision set **A-1 and A-4** and the separate **APP-03** disposition) and one history row; §18, including its proposed texts, is unchanged; register revision 8's bytes (SHA-256 `52b161e9006c8bcd9c936a792bfb3e733f34be5f6c84b2f9fc3efedf54ce3dbc`) are preserved at commit `1988e17`. Register revision 10 adds §20 (DPT-PLAN-015 S34: U02-NB accepted) and one history row; register revision 9's bytes (SHA-256 `7474afa36ca2f79533533ce5155811f96979a6c763afaa48c7f378a144e65def`) are preserved at commit `c2a9a80`. Register revision 11 adds §21 (DPT-PLAN-011 AS-S4: the Owner's decisions S1-P, P18-1 and P18-2) and one history row; register revision 10's bytes (SHA-256 `622b12b5a7a48b10fcca26ba0ceeb38cef421af6b4d97711a639f0463aaf6ad5`) are preserved at commit `902f34f`.
@@ -184,6 +184,7 @@ Operational / implementation authorization for every row: **NONE**.
 | 11 | 2026-12-25 | DPT-PLAN-011 AS-S4 (§21): Owner decisions **S1-P** (U03 accepted in two steps, amendment r2), **P18-1** (storage plan DPT-PLAN-018 r3) and **P18-2** (MC-1, a limited exception for U04-NB), all as planning. Packet rows unchanged (12 / 0 / 3); no code, claim, identity, right, release of list F or gate |
 | 12 | 2026-12-25 | IMP-APP-01 (§22): Owner decision **S1-R, first part:** a technical reviewer for the two checks E2 and E3 of U03. No result, no approval and no other review. Packet rows unchanged (12 / 0 / 3); no claim, right or gate changed |
 | 13 | 2026-12-25 | DPT-PLAN-019 (§23): Owner decisions **P19-1** (read contract for name and brand, r4), **P19-2** (MC-2, a limited exception for U05 to U07, name and brand only) and **P19-3** (two named exceptions from P17-1 for U05-NB), all as planning. Packet rows unchanged (12 / 0 / 3); no code, claim, identity, right or gate |
+| 16 | 2027-01-02 | DPT-PLAN-022 (§26): Owner decisions **P22-1** (contract for materials and notes, r2), **P22-2** (one person for a word taken over as it is) and **P22-3** (a checker may be built after the merge, invented words only), all as planning. Revisions 14 and 15 have no row here; they are §24 and §25. Packet rows unchanged (12 / 0 / 3); no claim, identity, right or gate changed |
 
 A later decision is recorded as a new register revision; earlier rows are never rewritten.
 
@@ -1285,5 +1286,36 @@ On 2027-01-01 the Owner put the whole programme U01 to U13 in scope for both wor
 A building start, a claim, an identity, a right to store or show, a source, a security approval, the merge of #64, and every planning text that was written after this decision (DPT-PLAN-022, DPT-PLAN-023).
 
 ### 25.5 Current state
+
+Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. U03 and W-R7 stay BLOCKED.
+
+## 26. Register revision 16 — Owner decisions P22-1 to P22-3: materials and notes (appended 2027-01-02)
+
+§1 to §25 are unchanged. **The Owner merged [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64) on 2027-01-01 at 15:15:19 UTC (`070e1e04fdc9811ea2a215b10536e3c734153f31`). So P21-1 (§25) is in force since then.**
+
+### 26.1 Binding and provenance
+
+| Item | Value |
+|---|---|
+| Exact version | `DPT-PLAN-022_Notes_and_Materials_Contract` **r2** at commit `9e56a90f8caa8a55f69388238238594b6117541a`, SHA-256 `cc774a594a42131b60807a72e88169e77f660616cbe1e27ab1d55a3edc30ef0e` (branch of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)) |
+| Channel and time | Three questions in a dialog of the agent chat, answered 2027-01-02 at 06:50:56Z. The Owner chose prepared answers. As in §1, a chat message is a provisional workflow instruction, not authenticated authority; no signature is claimed |
+| Review before the decision | ChatGPT, not the author: r2 ACCEPT AS PLANNING, no open finding, by reading |
+| Recorded by | Claude Code, author of the text. It records the decision; it did not make or review it |
+
+| No. | Question put to the Owner | Chosen answer, exact words |
+|---|---|---|
+| P22-1 | "P22-1 (PR 65, DPT-PLAN-022 r2): is this the planning contract for materials and notes? It sets when two words are the same note, who decides, and how note lists are taken over. ChatGPT accepted it as planning with no open finding. It accepts no single word, stores nothing and starts no building." | "Yes, accept (Recommended)" |
+| P22-2 | "P22-2 (DPT-PLAN-022, section 3): is one person enough to take over a word exactly as the source writes it, while a second named person is needed when two different words are declared equal (beyond pure spelling form) or a used entry is changed or withdrawn?" | "Yes, one is enough (Recommended)" |
+| P22-3 | "P22-3 (DPT-PLAN-022, section 8): may a small checking program for vocabulary files (IMP-VOC-01) be built after PR 65 is merged, with invented words only and without database, network or real data?" | "Yes, after the merge (Recommended)" |
+
+### 26.2 What it means
+
+All three are in force with the Owner's merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), not before. P22-2 counts for words only: an identity still needs two named persons for every record (policy r4). P22-3 is the yes that section 8 of the contract asks for; the task gets its own branch, plan note and PR, and its merge is a decision of its own.
+
+### 26.3 What is not accepted
+
+Any single word, its source or permission; who fills and who checks the vocabulary; DATA-04; storing, showing or comparing notes; a claim, an identity, a right; a security approval; the merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65); DPT-PLAN-023, 024, 025 and 030.
+
+### 26.4 Current state
 
 Packet rows unchanged: 12 ACCEPT-DESIGN, 0 REQUEST-REVISION, 3 UNANSWERED (DATA-01, DATA-04, SEQ-01). Claims 43 DEFER, 3 UNKNOWN, 0 ACCEPT. U03 and W-R7 stay BLOCKED.

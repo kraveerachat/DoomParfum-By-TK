@@ -1,0 +1,23 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-022 r2: `9e56a90f8caa8a55f69388238238594b6117541a`
+* PR #65 head and delta review request: `9adb3aa32d78c0c3a909164a90b09108ddeb7a4f`
+* Verified matching Git blob: `d744867a40ac5bdcf9f0d66b580c4ff2d48f82e7`
+
+Reviewed the revised contract against the original findings F22-01 to F22-04. No referenced review document was inaccessible. Local author trial files were not available for inspection.
+NOT RUN: Database trials, IMP-VOC-01, T22 acceptance tests, independent security tests, or independent SHA-256 recomputation.
+F22-01: CLOSED. Q2 now requires affirmative evidence, independent human confirmation, and consideration of contradictory evidence. K1–K6 provide explicit whole-vocabulary consistency checks.
+F22-02: CLOSED. V1–V4 preserve per-word provenance, permissions and attribution. The vocabulary cannot expand the permission of underlying records, and the fail-closed fallback is explicitly defined.
+F22-03: CLOSED. Complete pairwise source-list comparisons are required. Unresolved notes and expired note permissions no longer block otherwise eligible name and brand data.
+F22-04: CLOSED. The allowed Unicode repertoire, NFC storage, NFKC comparison, database settings and version-specific acceptance obligations are specified. The listed Unicode ranges contain 522 code points. Production-equivalent comparison testing remains mandatory.
+Q22-2: SATISFIED.
+Q22-3: SATISFIED.
+Q22-4: SATISFIED.
+Did r2 weaken Q22-1 or Q22-5? NO.
+NEW FINDINGS: NONE.
+Reviewer clarification: B2 is evidence of lexical equivalence, not automatic proof of contextual equivalence. The existing "in doubt, two notes" rule must govern if the intended meaning remains uncertain. The owner's reported exploratory comparisons are not acceptance evidence.
+RESULT: ACCEPT AS PLANNING
+Proceed to Owner Decisions P22-1 through P22-3 and the prescribed receipt process, subject to their respective conditions.
+No word, claim, identity, permission, implementation start, publication or merge is approved.
+SECURITY_APPROVAL=NO

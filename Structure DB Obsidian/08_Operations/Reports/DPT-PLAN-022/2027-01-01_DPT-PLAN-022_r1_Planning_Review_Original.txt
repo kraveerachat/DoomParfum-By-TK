@@ -1,0 +1,38 @@
+REVIEWER: ChatGPT (GPT-6.2). I wrote none of the reviewed DPT-PLAN-022 r1 text: YES. Prior involvement: DoomParfum planning reviews and programme coordination.
+READ AT:
+
+* Review request: PR #65 head `1c86785d5ae24d05f7f0aefaa3cb3c3b5ed2153f`.
+* DPT-PLAN-022_Notes_and_Materials_Contract.md, revision r1: `f5ed370642a5c2f30ab8616e2662c423c1b529c9`.
+* Git blob: `17a818da5dfbd0c4caf6db55afe5b65fb9f85d86`. The retrieved text and blob match the published PR head.
+* Relevant baseline at main `eb792e6f834034ffb802c25ed70c209c8b0bb875`: U02 policy r4 sections 5 and 9, DATA-02/03/04/05, Perfume and Note Taxonomy, READ-1, the dependency map, relevant database migration declarations and `database/scento_etl.py`.
+
+NOT RUN:
+No database trials, checker tests, T22-01 to T22-12, independent technical or security tests. Local trial files were not accessible. The reported 48/48 is author evidence. I did not independently recompute the supplied SHA-256.
+Q22-1: SATISFIED.
+The six policy questions are addressed at planning level. The distinction between a fragrance label and an identified botanical or chemical material is appropriate. DATA-04, the 43 normalization proposals, 44 held records and Khamrah remain unresolved. No individual word or existing claim is accepted.
+Q22-2: NOT SATISFIED.
+The conservative default and independent confirmation are sound, but the distinction between an orthographic variant and a different meaning is not sufficiently determinate.
+Q22-3: NOT SATISFIED.
+An independently versioned vocabulary is appropriate. However, its own source record must not obscure the original evidence and applicable authorization conditions of the words it incorporates.
+Q22-4: NOT SATISFIED.
+L1–L10 preserve the principal whole-layer and non-mixing requirements, but the relationship between source comparisons, conflict handling and the independent name-and-brand path needs clarification.
+Q22-5: SATISFIED.
+A checker operating offline on invented files, without catalogue reads, database access or writes, can be a bounded U02 tool rather than U04 implementation. This conclusion requires the exact task, P22-3 and the planning merge. It does not authorize later processing of real vocabulary records.
+FINDINGS:
+F22-01 — MEDIUM — Sections 3, 4 and T22-03/04.
+Q2 can classify two distinct terms as EQUAL merely because they differ by accent, spacing, punctuation or singular/plural form. A surface difference and the existence of two reviewers are not themselves evidence of equivalent meaning.
+Require affirmative evidence of equivalent meaning for Q2. Define how contradictory relations or incompatible subsequent aliases are refused across the vocabulary version. The default must remain OPEN when the evidence is insufficient.
+F22-02 — MEDIUM — Sections 4, 6 and 7.
+The vocabulary is an additional reviewed source, but it cannot replace the underlying evidence or authorize otherwise prohibited uses.
+Explicitly require traceable per-entry and per-alias evidence, applicable storage and display permissions, attribution, scope and current rights under DATA-03. A vocabulary-level grant must not silently override restrictions of the incorporated evidence. Define what happens when one contributing authorization no longer holds. An accepted vocabulary entry is not an accepted U01 claim.
+F22-03 — MEDIUM — Section 5, L3/L6, and section 6.
+U02 policy r4 section 5 requires source-list comparisons with label relations and states that a notes disagreement does not stop an otherwise established perfume identity.
+The new form records the selected list and the L6 comparison, but does not explicitly require the complete comparison between competing source lists. The wording “the perfume waits” also risks blocking the approved independent NB path.
+Specify the comparison between retained source lists, including equal, narrower/more general, different and only-here outcomes. Clarify that an unresolved note-list conflict blocks the affected note selection or matching eligibility, not an otherwise independently authorized name-and-brand projection.
+F22-04 — LOW — Section 4 and T22-05.
+Make the allowed Unicode character set and comparison contract reproducible. The existing ETL function uses NFKC followed by lower(), and the trial already identified a disagreement with PostgreSQL.
+Test the exact permitted text repertoire, relevant combinations and normalization cases against the actual database configuration. Do not treat the author's sampled comparison as a general proof of equivalence.
+RESULT: CHANGES REQUIRED.
+Direction accepted in principle; revision r1 is not yet accepted as planning.
+After the findings are addressed, submit a bounded delta review. Preserve the unresolved Owner decisions and every existing data and implementation gate.
+No word, claim, identity, data right, building start, security approval or merge is accepted by this review.

@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING AMENDMENT, documentation only. Class C, §3.6 and §3.4 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-021-read-1-source-address`, from `main` `6816fd1cb2c3bb72d82627e37aa468a6c77ec598` |
-| PR | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), Draft at `65e89de36f4a46365e4e1c9da5243e602efb6efd`. The commits of S3 are LOCAL_ONLY |
-| State | **r2 is accepted as planning** by the reviewer and the Owner (P21-1). The receipt is written. In force with the Owner's merge of #64. **No building task may start** |
+| PR | [#64](https://github.com/kraveerachat/DoomParfum-By-TK/pull/64), **MERGED by the Human Owner** on 2027-01-01 at 15:15:19 UTC, `070e1e04fdc9811ea2a215b10536e3c734153f31` |
+| State | **r2 is accepted as planning** by the reviewer and the Owner (P21-1). The receipt is written. **In force since the merge.** No building task may start |
 | Production mutation allowed | NO |
 
 ID check on 2026-12-26: no branch, commit or note used `DPT-PLAN-021`.
