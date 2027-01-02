@@ -4,15 +4,15 @@ project: DoomParfum By TK
 type: planning_contract
 status: proposed
 owner: human-owner
-updated: 2027-01-01
-revision: r2
+updated: 2027-01-02
+revision: r3
 tags: [doomparfum, planning, media, rights, service, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Showing a picture of a perfume, privately (U09)
 
-**PROPOSED, revision 2. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-025_U09_Picture_Delivery]]. In force only after an independent planning review, the Owner's answers to P25-1 to P25-3 and the Owner's merge.
+**PROPOSED, revision 3. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-025_U09_Picture_Delivery]]. In force only after an independent planning review, the Owner's answers to P25-1 to P25-3 and the Owner's merge.
 
 **It fetches, stores and permits no picture.** MEDIA-01 and MEDIA-02 stay as the Owner answered them: no acquisition, no media operation. There is no picture in the project today.
 
@@ -124,7 +124,7 @@ The bytes are tied to it by S3: what is sent has the SHA-256 that is part of the
 
 | Rule | |
 |---|---|
-| Credit, creator, licence and source of a picture are shown **only if M1 to M6 hold for the picture now.** The permission for the perfume's name is not enough | No picture, no word about it |
+| Credit, creator, licence and source of a picture are shown **only if M1 to M6 hold for the picture now.** The permission for the perfume's name is not enough | No permitted picture, no word about it. **If only its bytes do not arrive later, the words that were permitted stay** (section 6) *(r3)* |
 | `null` says only "no picture". Not: never had one, hidden, ended, wrong file | The same answer for all causes |
 | Both parts come from one look under one lock, go out in one step, have one handle and one confirmation | The look and the confirmation compare **both** versions and both end dates |
 | The permission of the picture ends before the handing over, or before the confirmation | **The whole answer is refused,** 503, as DPT-PLAN-020 says for every change. Nothing is taken out on the way. The next loading gives the page without the picture |
@@ -159,8 +159,32 @@ The bytes are tied to it by S3: what is sent has the SHA-256 that is part of the
 | All refusals | **No body, the same headers for one status.** Nobody can tell the causes of a 404 from each other |
 | Credit | Stands under the picture as text: credit, creator, source with link, licence with link, "unchanged". Without a credit there is no picture |
 | Text for people who do not see it | A fixed sentence in English or Thai with name and brand, "Bottle of ...". No description is invented |
-| No picture, or it does not arrive | The frame of the accepted design with the approved text "Image not available" / "ไม่มีภาพให้แสดง" *(r2)*. `picture` is null: always the frame. The bytes do not arrive: the frame if scripts run; **without scripts the browser shows the text for people who do not see it,** and that is accepted. The page works the same without it |
+| No picture, or it does not arrive | The frame of the accepted design with the approved text "Image not available" / "ไม่มีภาพให้แสดง" *(r2)*. `picture` is null: always the frame. The bytes do not arrive: the frame if scripts run; **without scripts the browser shows the text for people who do not see it,** and that is accepted. The page works the same without it. What happens to the description: next part *(r3)* |
 | Size on the page | Width and height are known before, so nothing jumps |
+
+### Description permitted, bytes missing *(r3)*
+
+The page and the bytes are two requests. So the page can hold credit, creator, licence, source and size, and the bytes may then be refused or not arrive.
+
+**Decision: the description stays, in every way of showing the page.** Nothing takes it out afterwards, no script either.
+
+| | Picture part of the page is `null` | Description there, bytes do not arrive |
+|---|---|---|
+| With scripts | Frame "Image not available". **No credit, creator, licence, source or size** | The same frame; the description stays under it |
+| Without scripts | The same | The browser shows the text for people who do not see the picture; the description stays |
+| Pictures switched off, screen reader, printed page, browser without `Sec-Fetch` | The same | The same as without scripts |
+| Next loading of the page | Decided anew | Decided anew. If the permission has ended: `null`, and no word |
+
+| Why it may stay | |
+|---|---|
+| **It was permitted** | M1 to M6 held for it, in the same look and with the same confirmation as the page. That is a decision of its own, not a part of the one about the bytes |
+| **It gives nothing away later** | If the permission ends between the two requests, the page that is open keeps what it was allowed to show. The same holds for every name and for a picture that is already seen (C5) |
+| **One rule for all** | Without scripts nobody could take it out. A rule only for pages with scripts would be two behaviours |
+
+- **The other direction has no exception:** a picture is never shown without its credit. The credit stands in the page before the picture is asked for. If it cannot be shown, the page has no picture element and asks for no bytes.
+- The words must be true without the picture too, for example "Credit for this picture: ...". Exact words and place belong to Workstream A, with the Owner's approval.
+- The reason why the bytes are missing is not said.
+- The bytes that belong to another version are refused (404). Then the page keeps the credit of the version that it names, never one of another picture.
 
 **What is expected of the browser's store** *(r2)*
 
@@ -181,7 +205,7 @@ Look and place belong to the frontend (Workstream A). This text adds no colour a
 - No smaller copy, no other format, no removal of data inside the file, also not "only for speed".
 - No fetching from another address at the time of showing.
 - No picture in the repository, in an image of a container, in a log or a test. Tests use pictures made by the test.
-- No picture's credit, size or source on a page without the picture itself *(r2)*.
+- No credit, creator, licence, source or size of a picture that was **not permitted** when the page was decided *(r3; r2 said "without the picture itself", which contradicted section 6)*.
 - After a restore (DPT-PLAN-024, not accepted): first the list of ended permissions, then pictures.
 
 ## 8. What was tried
@@ -266,7 +290,7 @@ For this contract: a verdict of a planning reviewer who is not the author, P25-1
 | Test | Shows |
 |---|---|
 | T25-01 | *(r2)* Every rule M1 to M6 alone: fulfilled, broken. **(a) Shared conditions:** each broken alone: view no, `asset_use_valid` no. **(b) Additional ones:** each broken alone: view no, whatever the function says. **(c)** Never view yes and function no |
-| T25-02 | Permission of name, file, source and record, and the link: withdrawn, **and ended by date without any change of a row,** before S2, between S2 and S4, between S4 and the handing over, before the confirmation. For the page request and for the bytes |
+| T25-02 | Permission of name, file, source and record, and the link: withdrawn, **and ended by date without any change of a row,** before S2, between S2 and S4, between S4 and the handing over, before the confirmation. For the page request and for the bytes, **and between the two: the bytes are refused, the open page keeps its description, the next loading has none** *(r3)* |
 | T25-03 | Another file, credit or licence under the same perfume: the old address gives 404; credit and picture on a page always belong together |
 | T25-04 | File missing, longer, shorter, one bit changed, a link instead of a file: 503, no byte of it leaves |
 | T25-05 | 5,242,880 bytes leave, 5,242,881 do not; every other answer keeps its limit of before, **also if its request calls itself a picture** |
@@ -276,11 +300,11 @@ For this contract: a verdict of a planning reviewer who is not the author, P25-1
 | T25-09 | Each row of "What is expected of the browser's store", in each browser; after signing out nothing is in the store; back and forward show no picture; `/_next/image` answers 404 |
 | T25-10 | 30 and 31 calls in 60 seconds, 1 and 2 for a session, 2 and 3 in all. *(r2)* Two readers that read nothing: memory, time of the step, names, signing out and revocation within the limits of section 2 |
 | T25-11 | No place, file name, SHA-256 or reason in an answer, log or page |
-| T25-12 | The page without a picture, with a picture that fails, at 320 pixels, with a screen reader, in both languages; credit readable |
+| T25-12 | The page without a picture, with a picture that fails, at 320 pixels, with a screen reader, in both languages; credit readable. *(r3)* **Each cell of the table "Description permitted, bytes missing",** with the bytes answered 401, 404, 429 and 503, cut off in the middle, and never answered: description there and true, no picture of another version, no reason named |
 | T25-13 | Old copy restored: an ended picture stays hidden |
 | T25-14 | The service cannot write into the folder; the other parts cannot see it |
 | T25-15 *(r2)* | Page request: part `profile` byte for byte the READ-1 answer, all its recorded cases; one service read, one handle, one confirmation; `picture` null for every cause alike |
-| T25-16 *(r2)* | No credit, licence, source or size of a picture that may not be shown, in any answer, page, title or log |
+| T25-16 *(r2)* | No credit, creator, licence, source or size of a picture that was not permitted when the page was decided, in any answer, page, title or log, with and without scripts *(r3)*. **No picture without its credit, in any way of showing the page** |
 | T25-17 *(r2)* | A file without each single permission of section 9 (fetch, store, backup, link, show): stopped at exactly this step, and the steps after it do not exist |
 
 ## 11. Questions
@@ -293,6 +317,8 @@ For this contract: a verdict of a planning reviewer who is not the author, P25-1
 | Q25-4 | Does the text keep every condition of the merged map and of MEDIA-01 and MEDIA-02? |
 
 *(r2)* On r1 Q25-1 (as a proposal) and Q25-3 were answered with SATISFIED, Q25-2 and Q25-4 with NOT SATISFIED: [[2027-01-01_DPT-PLAN-025_r1_Planning_Review]]. **Q25-3 is asked again,** because section 4 changed.
+
+*(r3)* On r2 F25-01 to F25-05 were CLOSED, Q25-2 to Q25-4 SATISFIED and Q25-1 not weakened, with one new finding, F25-R2-01: [[2027-01-02_DPT-PLAN-025_r2_Delta_Review]].
 
 | For the Owner, after the review | | Recommendation |
 |---|---|---|
@@ -310,3 +336,4 @@ Pictures of notes: a picture shows a thing, a note is a word (DPT-PLAN-022, not 
 |---|---|
 | r1 | First text, 2027-01-01 |
 | **r2** | After the planning review of r1 (F25-01 to F25-05), 2027-01-01. **F25-01:** all texts that the amendment touches, the map's wording included; limits for memory and time under load (section 2; T25-05, T25-10). **F25-02:** what the version binds, link included; end date as a deadline and in the confirmation; own decision for the description (3 to 5; T25-02, T25-16). **F25-03:** the function is one condition of several, one direction only (3; T25-01). **F25-04:** every call decided on its own, `Sec-Fetch` only a filter, missing headers, order of refusals, browser's store, browsers (6; T25-08, T25-09). **F25-05:** MEDIA-01 and MEDIA-02 apart, one permission for each file and step (9; T25-17). **From the website's author:** one page request instead of a second read (4; T25-15), approved text, page without scripts, no body, `HEAD`, the framework's picture service (6). New trial (8) |
+| **r3** | After the delta review of r2 (F25-R2-01), 2027-01-02: a permitted description stays when only the bytes do not arrive, the same with and without scripts; what was not permitted is never there; no picture without its credit (sections 4, 6, 7; T25-02, T25-12, T25-16). Nothing else changed |
