@@ -83,7 +83,7 @@ One sheet may hold several answers. **None is read out of another one,** and a g
 | **B** | – | Result: SHA-256, width, height, or one fixed reason. For extra parts it says which kinds. **Nothing is stored, no database is asked** |
 | **C** | – | People complete the form with this SHA-256 |
 | **D** | `store` | Repeats A and B with the SHA-256 of the form. Writes a temporary file, flushes it, reads it back, checks it again, and only then gives it its name: the SHA-256. **An existing file is never replaced** |
-| **E** | `store` | One step in the database: source record, permission, picture, form number, log. All or nothing |
+| **E** | `store` | One step in the database: each yes is checked again with the clock of the database, then source record, permission, picture, form number, log. All or nothing |
 
 **First the file, then the rows.** If E fails, the file is removed again. If nobody knows whether E worked, the command asks the database before it touches the file. If the program dies in between, a file without a row stays behind. Section 8 finds it.
 
@@ -117,7 +117,7 @@ A check of bytes says nothing about what is in the picture. **A person looks at 
 | The picture itself | The right way up; no person, no mirror image of one, no address, no order number, no other brand |
 | SHA-256, who, when, why | One named person, no agent (P27-4) |
 
-Only with the role `bottle`, and **one picture for one perfume.** For another one the first link has to be removed. A new identity decision of the perfume ends the link, as it hides the notes in DPT-PLAN-026: somebody has to look again.
+Only with the role `bottle`, and **one picture for one perfume.** For another one the first link has to be removed. **The link counts only as long as it names the present identity decision** of the perfume, as for notes in DPT-PLAN-026. After a new one somebody has to look again. The rule stands where the picture is read (section 10), because the role for names cannot touch pictures.
 
 The picture shows a bottle. It proves no name, no edition and no ingredient, and no such fact is taken from it.
 
@@ -127,7 +127,7 @@ The picture shows a bottle. It proves no name, no edition and no ingredient, and
 |---|---|---|
 | `unlink_picture` | The link goes, the decision stays as history | Stays |
 | `end_right` | Permission marked as ended, state `archived`, **the place is taken out (Z4)**, one entry "to be deleted". All in one step | Deleted right after it |
-| The end date passes | U09 refuses at that moment. The daily look then does the same as `end_right` | Deleted at the next look, **at the latest after one day on which the computer runs** |
+| The end date passes | U09 refuses at that moment. The daily look then does the same as `end_right`. It starts together with the daily copy (DPT-PLAN-024) and can be started by hand. If it did not run, the next start of any intake command says so | Deleted at the next look, **at the latest after one day on which the computer runs** |
 | The source's right ends | The same for every picture of this source | The same |
 
 The entry "to be deleted" is closed only when the file is gone. Before each deletion the command asks, with the lock held, whether a valid picture uses this SHA-256. As long as an entry is open, this picture cannot be stored again (Z5).
@@ -162,7 +162,7 @@ Each write waits for the same lock as all others. The limit of 500 milliseconds 
 
 | Text | Point |
 |---|---|
-| **DPT-PLAN-025** | (1) Section 9, "this SHA-256" for fetching: section 4 above. (2) Its credit has a link to the source and to the licence. **An own photo has neither.** The page needs an answer for a credit without links |
+| **DPT-PLAN-025** | (1) Section 9, "this SHA-256" for fetching: section 4 above. (2) Its credit has a link to the source and to the licence. **An own photo has neither.** The page needs an answer for a credit without links. (3) Its rules for showing need one more: the link names the present identity decision (section 7) |
 | **DPT-PLAN-024** | `compare` and deletion before opening after a restore; the folder is part of the set |
 | **The map, row P30-U08** | Only what the Owner accepts with P27-2 and P27-3, as limited exceptions |
 
@@ -230,7 +230,7 @@ For the program, all **SPECIFIED, NOT RUN:**
 | T27-09 | The permission of the picture, its source and its record ends, by function and by date: picture gone, file gone, **name, brand and notes of the perfume unchanged, and names can still be stored** (Z2) |
 | T27-10 | Stored with "show: no", later yes: a new permission, the same file; refused if the licence does not allow it. Ended and stored again with a new permission (Z4). Again while the deletion is open: refused (Z5). The late deletion never hits a valid picture |
 | T27-11 | The deletion fails (file in use, no right): the entry stays open and the command says so each time |
-| T27-12 | Link: each line of section 7 missing once; a second picture; a hidden perfume; a new identity decision ends the link |
+| T27-12 | Link: each line of section 7 missing once; a second picture; a hidden perfume; after a new identity decision the link no longer counts |
 | T27-13 | An old set is brought back: ended pictures are deleted before anything opens |
 | T27-14 | The role and the login can do nothing outside section 9; the other two intake roles have no right on pictures; U03-T46 passes |
 | T27-15 | The service can read the folder and not write; other parts do not see it |
