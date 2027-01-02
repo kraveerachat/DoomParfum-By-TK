@@ -4,15 +4,15 @@ project: DoomParfum By TK
 type: planning_contract
 status: proposed
 owner: human-owner
-updated: 2027-01-01
-revision: r2
+updated: 2027-01-02
+revision: r3
 tags: [doomparfum, planning, private-data, cart, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # My Cart: the first thing a person can write (U12, part 1)
 
-**PROPOSED, revision 2. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-023_U12_My_Cart]]. In force only after an independent planning review, the Owner's answers to P23-1 and P23-2 and the Owner's merge. It gives no permission to build, and no login, right or deployment.
+**PROPOSED, revision 3. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-023_U12_My_Cart]]. In force only after an independent planning review, the Owner's answers to P23-1 and P23-2 and the Owner's merge. It gives no permission to build, and no login, right or deployment.
 
 ## 1. Goal
 
@@ -63,12 +63,20 @@ They are meant for parts 2 to 5 too.
 
 | Number | What it is | When it changes |
 |---|---|---|
-| **Of an entry** | Its own ID, new and random at every adding, and the time of its last change | At every change of the note |
-| **Of the cart** | One number for the whole cart | **Only when something is removed.** Adding and changing leave it as it is |
+| **Of an entry** | Its own ID, new and random at every adding; **a counter; a random mark** *(r3)* | At every change of the note |
+| **Of the cart** | **A counter and a random mark** for the whole cart *(r3)* | **Only when something is removed.** Adding and changing leave it as it is |
+
+**How the two numbers move** *(r3)***.** r2 used the time of the last change. A clock can show the same time twice, and it can be set back; then an old number fits a newer state. The same was true for the number of the cart.
+
+- The counter goes up by exactly one with every change that really changes something. It never goes down and no value is used twice for one entry or one cart. `unchanged`, `present`, `absent`, `stale` and every refusal leave it as it is.
+- Counter and mark are written in the same transaction as the change, under the lock `1900147`, by the function alone. No request can set them.
+- **With every step of the counter the mark is drawn anew.** The counter alone is not enough: after the restore of an old copy (DPT-PLAN-024) it starts again from the old value, and a page from before the restore could fit.
+- A number fits only if **every** part is equal. "Higher" or "newer" is never asked. The website passes it on as it is.
+- No time decides anything here. `updated_at` stays for showing. The columns for counter and mark come with the migration of `IMP-CART-01`.
 
 | What happens | Result |
 |---|---|
-| Add, and the same request again while the entry is there | `present`. The first note stays |
+| Add, and the same request again while the entry is there | `present`. The first note stays. If the perfume is hidden by then: 404, and nothing changes either *(r3)* |
 | **Add, remove, and then the first request arrives late** | The cart has another number now: **`stale`.** The perfume does not come back |
 | The person wants it again | The page has the new number: `added`, as a new entry |
 | Change, and the same request again | `unchanged` |
@@ -104,7 +112,7 @@ One consequence: whoever removes one perfume and has another page open must load
 
 | Result | HTTP | When |
 |---|---|---|
-| `added`, `present`, `changed`, `unchanged`, `removed`, `absent` | 200 | As the word says. `present`, `unchanged` and `absent`: it was so already |
+| `added`, `present`, `changed`, `unchanged`, `removed`, `absent` | 200 | As the word says. `present`, `unchanged` and `absent`: it was so already. **`added`, `changed` and `removed` only after the database has said "stored"** (A6) *(r3)* |
 | `stale` | 409 | Nothing was changed. **Without the present note** *(r2)*; the page loads the cart again |
 | `locked` | 409 | The entry is marked as ordered. That belongs to part 3 |
 | `full` | 409 | 200 entries |
@@ -120,11 +128,12 @@ One consequence: whoever removes one perfume and has another page open must load
 
 | When the session ends, by signing out, revocation or time | What was stored | What the person gets |
 |---|---|---|
-| Before the boundary of section 5A | Nothing | 401 |
-| After it, before the answer is handed over | **The change stays** | 401, without the result |
+| Before the boundary A5 of section 5A | Nothing | 401 |
+| **After A5, before the database has answered (A6)** *(r3)* | **Allowed, but not yet stored.** The database finishes it or not; the end of the session changes nothing about that | 401, without the result, also if the outcome is unknown |
+| After A6 "stored", before the answer is handed over | The change stays | 401, without the result |
 | After the handing over, before the confirmation | The change stays | Confirmation refused, the website throws the answer away: 401 |
 
-The change is not taken back when the session ends: the person wanted it, and it was allowed at that moment. After signing in again the cart shows it.
+A stored change is not taken back when the session ends: the person wanted it, and it was allowed at that moment. After signing in again the cart shows what is true.
 
 ### The own entry, and the perfume behind it *(r2)*
 
@@ -135,15 +144,27 @@ Two permissions, never mixed:
 | Who decides | The session: it is this person's entry | The catalogue, now: source, selection, permission |
 | What it allows | See the note, the state and the times; change the note; remove it | See name, brand and everything else |
 | If the perfume is hidden | **Still allowed** | Not allowed: `perfume` is null |
-| Adding | – | **Needs the perfume to be visible now.** An old entry does not help |
+| Adding | – | **Needs the perfume to be visible now, always.** An entry that is there already does not help *(r3)* |
 
 | Case | Answer |
 |---|---|
 | Add: no such ID, hidden, or of another person | The same 404, **and the same way to it:** the look at the catalogue is made in all three cases, and the slow full check comes only after it (section 5A). So the time tells nothing either, as far as it can be measured (T23-04) |
-| Add a hidden perfume that is in the own cart already | `present`. It says only what the person's own list says |
+| **Add a hidden perfume that is in the own cart already** *(r3)* | **The same 404.** The entry and its note stay as they are. r2 said `present` here and demanded the look in A3; both could not be true |
 | Change or remove with the ID of a perfume that is not in the own cart, whatever it is | `absent`. The same for a missing, a hidden and a foreign perfume. **Nothing of the catalogue is asked** |
 | The number of another person's entry | As if it were wrong: `absent` or `stale`, depending only on the own cart |
 | The list: why `perfume` is null | Not said. "Hidden", "ended" and "gone" look the same |
+
+**The order of the results of `add`** *(r3)***.** The first that fits counts:
+
+| No. | Question | Result |
+|---|---|---|
+| 1 | The perfume is **not** in the own cart, and the number of the cart is not the present one | `stale`. Only the own cart was asked, so it says nothing about the perfume |
+| 2 | **The look A3:** the perfume is missing, hidden or of another person, **whether it is in the own cart or not** | 404 |
+| 3 | It is in the own cart | `present` |
+| 4 | 200 entries are there | `full` |
+| 5 | – | `added` |
+
+So `present` and `full` are said only about a perfume that this person may see now. Why not `present` for a hidden one: it would be the only exception from "adding needs the look", and it gives nothing that the own list does not show anyway.
 
 | Limit | Value |
 |---|---|
@@ -171,7 +192,7 @@ Because the list holds private entries and facts of the catalogue, it takes the 
 
 | Part | Rights |
 |---|---|
-| **Internal role** `dpt_cart`, nobody can log in | In the person's area: read whether an approved perfume with this ID exists; make the one cart; add, read, remove entries; change the note. **Only entries with the state `saved`.** Nothing else |
+| **Internal role** `dpt_cart`, nobody can log in | In the person's area: read whether an approved perfume with this ID exists; make the one cart; add, read, remove entries; change the note; move the two counters with their marks *(r3)*. **Only entries with the state `saved`.** Nothing else |
 | **One function** `change` | Runs with the internal role. The only way in. It takes no table, field, user or SQL |
 | **Write login,** one for each person | May call this function. No table, no other function, no other role |
 | **Table: login, person, area** | Only an administrator writes it. Without an entry: refused |
@@ -189,21 +210,24 @@ Because the list holds private entries and facts of the catalogue, it takes the 
 | Step | What happens | If it fails |
 |---|---|---|
 | **A1** | Session, origin, form, counter | Refused, nothing touched |
-| **A2** | The write login starts a transaction and calls `change`. The function takes the lock `1900147` **for itself** and makes the change, not yet stored | Result of section 4, rolled back |
-| **A3** | **Only for `add`, and then always:** the login for reading looks whether the perfume is visible, and until when. It takes **no** lock: A2 holds it already | Not visible: rolled back, 404 |
-| **A4** | The full check of the database runs now, not at the end (`SET CONSTRAINTS ALL IMMEDIATE`) | Rolled back, 503 |
-| **A5** | **The boundary, in one step in the memory of the service:** U03 still accepts session, login and credential; the deadline of the request and the end date from A3 have not passed. Then, in the same step, `COMMIT` is sent | Rolled back: 401 if the session ended, otherwise 503; end date passed: 404 |
+| **A2** | The write login starts a transaction and calls `change`. The function takes the lock `1900147` **for itself,** finds its result, and makes the change if there is one, not yet stored | `stale`, `absent`, `locked`: nothing is changed; go on with A5 *(r3)* |
+| **A3** | **For every `add` that is not `stale`, whatever A2 has found,** missing perfume and `present` included *(r3)***:** the login for reading looks whether the perfume is visible, and until when. It takes **no** lock: A2 holds it already | Not visible: rolled back, 404. This goes before every result of A2 |
+| **A4** | Only if something is changed: the full check of the database runs now, not at the end (`SET CONSTRAINTS ALL IMMEDIATE`) | Rolled back, 503 |
+| **A5** | **The boundary, in one step in the memory of the service:** U03 still accepts session, login and credential; the deadline of the request and the end date from A3 have not passed. Then, in the same step, `COMMIT` is sent. Without a change: the same questions, then `ROLLBACK` *(r3)* | Rolled back: 401 if the session ended, otherwise 503; end date passed: 404 |
 | **A6** | The database answers "stored" | See "unknown" below |
-| **A7** | The answer is reserved, handed over and confirmed (section 4) | The change stays |
+| **A7** | The answer is reserved, handed over and confirmed (section 4) | What is stored stays |
+
+**What A5 says, and what it does not** *(r3)***.** After A5 a change is **allowed to be stored.** It is stored only when the database has said so (A6). Between the two nobody can stop it any more, and nobody knows yet how it ends.
 
 | What can happen meanwhile | Result |
 |---|---|
 | **A permission of the catalogue is withdrawn** | It needs the same lock. Before A2: A3 sees it. After A2: it waits until after the commit. The entry then shows null |
-| **A permission ends by its date.** No row changes and no lock helps | A3 gives the time that is left, A5 compares. **Left over:** the milliseconds between `COMMIT` being sent and being finished. Then an entry exists whose perfume has just ended. It shows null and discloses nothing |
+| **A permission ends by its date, before A5.** No row changes and no lock helps | A3 gives the time that is left, A5 compares: rolled back, 404 |
+| **A permission ends by its date after `COMMIT` was sent and before the database has answered** *(r3)* | It counted at A5, so the change was allowed. It is not looked at again and not taken back. **Stored:** `added`; the entry shows null from the next loading on, without a name. **Not stored:** 503, no entry. **Unknown:** as below; the list shows which of the two it was. In no case does an answer hold a name |
 | **Signing out or revocation before A5** | Nothing stored, 401 |
-| **Signing out or revocation after A5** | Stored. The answer is not delivered (section 4). Signing out does not wait for it |
+| **Signing out or revocation after A5** | Allowed, and stored if the database finishes it *(r3)*. The answer is not delivered (section 4). Signing out does not wait for it |
 | **The login or its credential is replaced (U03, R1 to R8)** | Before A5: as a revocation. After it: the database either finishes the commit or not; that is "unknown" |
-| **Unknown:** connection lost or time over between A5 and A6 | 503. The service does **not** repeat and does not guess. The page loads the cart. If the person repeats, the numbers of section 3 make it safe: `present`, `unchanged`, `absent` or the change itself |
+| **Unknown:** connection lost or time over between A5 and A6 | 503. The service does **not** repeat and does not guess. The page loads the cart. If the person repeats, the numbers of section 3 make it safe: `present`, `unchanged`, `absent`, `stale`, the change itself, or 404 if the perfume is hidden by then *(r3)* |
 
 **Why A3 has no lock:** the service for reading takes the lock in its shared form before its last look. Here that would wait for A2 of its own request, and never end well (trial). So this look is a request of its own kind, without lock, only inside A2 to A5.
 
@@ -259,6 +283,18 @@ On the same base, with a changed function (`r2/015_cart_sketch.sql`). **19 of 19
 
 **Not tried in r2 either:** the service itself, sessions, signing out in the middle, reservation and confirmation of these answers, two connections under U03, the browser. Files, local only: `015_cart_sketch.sql` `d231bd65c30a1121ac67566c95aa1e8cc2e7412434f3bd9be776bf0ef922ead6`, `run.py` `d6413115f81ea3b15c51ed165a25a55a20c0b2d7b20f3f3e364cb32b8690d6d6`, `run.out` `cfbb4c1c1ddbaa8b7b9653650c36d7b9d5d3f56b782af48ca1e9a40707772e5a`, `order.py` `4b50574f72aeab0de370ec87b7586f15ff57a08f659e2619e10c47de66710a85`, `order.out` `b3ab19fcc34d76bacdfbc8217f6d9285ee5cfe792e03ff7d0867e3dae646eba6`.
 
+### Model for r3, without a database
+
+`r3/number_model.py` plays every sequence of four changes, with and without the restore of an old copy, under five behaviours of the clock (normal, standing still, set back, two changes in one tick, one jump back). Counted are the sequences in which a number from before fits a later, different state. **It is a calculation about the rule. Nothing was run against a database, and it is no acceptance evidence.**
+
+| Number | Without a restore, 81 sequences for each clock | With a restore, 256 for each clock |
+|---|---|---|
+| Time (r2) | 0 with a normal clock, **32 to 80** with the others | 0 with a normal clock, **78 to 240** with the others |
+| Counter alone | 0 | **36 with every clock** |
+| **Counter and mark (r3)** | **0** | **0** |
+
+The trials of r2 used the time; their results about order, look and commit do not depend on it. The changed order of `add`, counter and mark were **not** tried in a database. SHA-256: `number_model.py` `098a83e3b83abfa8bad2426e695140a7ce3ca6f0a410636a0df24baea33ae041`, `number_model.out` `5e4c42b9ac8151121f2e7cedb344425207eae34639ab17198417508fd7171724`.
+
 ## 9. The building task, and what it waits for
 
 `IMP-CART-01` (proposed ID): migration, function, the two requests, tests. The page is a task of the frontend, with its own plan.
@@ -274,10 +310,10 @@ For this contract: a verdict of a planning reviewer who is not the author, P23-1
 | T23-01 | Each result of section 4, through the service |
 | T23-02 | Same request twice, in a row and at the same time: one entry, one change |
 | T23-03 | Two windows, one note: one wins, the other gets `stale` without the text, and the page shows the present one |
-| T23-04 | Adding a missing, hidden and foreign perfume: same status, headers and body, same steps. Times are measured and reported, not promised. Change and removal the same, without any question to the catalogue |
+| T23-04 | Adding a missing, hidden and foreign perfume, **and a hidden one that is in the own cart already** *(r3)*: same status, headers and body, same steps; the look A3 is made in each case. The order of section 4, each pair of reasons at once. Times are measured and reported, not promised. Change and removal the same, without any question to the catalogue |
 | T23-05 | User, area, role or an unknown key in the body: refused before the database |
 | T23-06 | `Origin` missing, foreign, `null`; `GET`; loading ahead: nothing changes |
-| T23-07 | Signing out, revocation, end by time and replaced login **before A2, between A2 and A5, between A5 and A6, between A6 and the handing over, and before the confirmation:** exactly the two tables of sections 4 and 5A |
+| T23-07 | Signing out, revocation, end by time and replaced login **before A2, between A2 and A5, between A5 and A6** (with each outcome: stored, not stored, unknown *(r3)*)**, between A6 and the handing over, and before the confirmation:** exactly the two tables of sections 4 and 5A |
 | T23-08 | The write login can do nothing but the function. The login for reading still cannot write. U03's start check holds for both |
 | T23-09 | A perfume that loses its permission: null in the list, removable, no name anywhere. Visible again afterwards |
 | T23-10 | Limits of section 4 at the limit and one above, Thai text, CR LF |
@@ -285,11 +321,11 @@ For this contract: a verdict of a planning reviewer who is not the author, P23-1
 | T23-12 | With the planned stock: time of a change, and readers served meanwhile |
 | T23-13 | Ordered entry: neither changed nor removed by part 1 |
 | T23-14 | After removal the note is in no table |
-| T23-15 *(r2)* | Every row of the table in section 3, with the late request held back and sent after the others; also after a restart of the service |
-| T23-16 *(r2)* | Permission withdrawn before A2, between A2 and A3, between A3 and the commit; ended by date between A3 and A5: as in section 5A, and the withdrawal is never lost |
+| T23-15 *(r2)* | Every row of the table in section 3, with the late request held back and sent after the others; also after a restart of the service. *(r3)* **Two changes at the same value of the clock; the clock set back between two changes and between two removals; a restored old copy:** no old number fits. Counter: up by one with each real change, unmoved by everything else |
+| T23-16 *(r2)* | Permission withdrawn before A2, between A2 and A3, between A3 and the commit; ended by date between A3 and A5, **and between the sending of `COMMIT` and its end, with the outcomes stored, not stored and unknown** *(r3)*: as in section 5A, and the withdrawal is never lost |
 | T23-17 *(r2)* | Connection lost before, during and after the commit; time limit in A4 and A6: 503, no repeat by the service, and the next loading shows what is true |
 | T23-18 *(r2)* | No answer of `change` reaches the browser without a confirmation. Wrong handle, wrong session, second confirmation: refused. No answer holds a note or a name |
-| T23-19 *(r2)* | Own entry of a hidden perfume: note readable, changeable, removable; after removal it cannot be added. Another person's number and ID: no difference to an invented one |
+| T23-19 *(r2)* | Own entry of a hidden perfume: note readable, changeable, removable; **adding it again gives 404 while the entry is there and after its removal, and changes neither note nor number** *(r3)*. Another person's number and ID: no difference to an invented one |
 
 ## 11. Questions
 
@@ -301,6 +337,8 @@ For this contract: a verdict of a planning reviewer who is not the author, P23-1
 | Q23-4 | Is section 5 right as planning, and does section 9 keep every condition of the merged map? |
 
 *(r2)* On r1 all four were answered with NOT SATISFIED: [[2027-01-01_DPT-PLAN-023_r1_Planning_Review]]. Q23-1 now includes section 5A, Q23-2 the amendment in section 3.
+
+*(r3)* On r2 F23-01 and F23-04 were CLOSED and Q23-4 SATISFIED; F23-02, F23-03 and Q23-1 to Q23-3 were still open, with three new findings: [[2027-01-02_DPT-PLAN-023_r2_Delta_Review]].
 
 | For the Owner, after the review | | Recommendation |
 |---|---|---|
@@ -317,3 +355,4 @@ Parts 2 to 6, and with them how a repeated purchase is recognised; the amendment
 |---|---|
 | r1 | First text, 2027-01-01 |
 | **r2** | After the planning review of r1 (F23-01 to F23-04), 2027-01-01. **F23-01:** the exemption is taken out; every answer about the cart goes the whole private way, UP-G1 included; the answer holds no note (section 4; T23-07, T23-18). **F23-02:** number of the entry with its identity, number of the cart for adding, table of late repeats, open amendment of the older text for part 1 only (section 3; T23-15). **F23-03:** own entry and perfume separated, same way for missing, hidden and foreign (section 4; T23-04, T23-19). **F23-04:** new section 5A with one boundary, end dates, signing out, unknown outcome (T23-07, T23-16, T23-17). New trials (section 8) |
+| **r3** | After the delta review of r2 (F23-R2-01 to F23-R2-03), 2027-01-02. **F23-R2-01:** counter and random mark instead of a time, for the entry **and for the cart** (section 3; model in 8; T23-15). **F23-R2-02:** one rule for a hidden perfume that is in the own cart: 404; one order of the results of `add` (4, 5A; T23-04, T23-19). **F23-R2-03:** after A5 a change is allowed, not stored; own row for an end date between sending and finishing the commit (4, 5A; T23-07, T23-16). Nothing else changed |
