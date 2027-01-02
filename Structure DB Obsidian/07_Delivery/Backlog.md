@@ -1182,3 +1182,13 @@ All other rows are unchanged.
 | **U04-MN,** storing notes | none | No text yet | May be written now |
 
 All other rows are unchanged.
+
+## 2027-01-02 — PR Workstream Index update: #70 opened, plan for storing notes
+
+| Workstream | PR, branch | State | Next |
+|---|---|---|---|
+| **IMP-VOC-01,** checker for vocabulary files (tool for U02) | [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70), Draft, `1f818c8` | Built and tested by the author, not reviewed | Review by somebody who is not the author; receipt; Owner merge |
+| **DPT-PLAN-026,** storing notes (U04-MN) | PR NOT CREATED; `plan/dpt-plan-026-storing-notes`, `0d84666` | r1, not tried, not reviewed, LOCAL_ONLY | Publication as Draft; planning review; trial; P26-1 to P26-3; receipt; Owner merge |
+| **DPT-PLAN-023** | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft | r3 published, not confirmed | Delta review by ChatGPT |
+
+IMP-DB-04 is a proposed ID for building U04-MN. All other rows are unchanged.

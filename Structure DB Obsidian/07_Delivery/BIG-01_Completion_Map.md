@@ -20,9 +20,9 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | Unit | Contract | Built | First thing that is missing | Who can move it |
 |---|---|---|---|---|
 | **U01** claims | r14, frozen; planning review done | – | Security review (U1), then Q-F, G-IND, BatchA | Owner, reviewer |
-| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022 r2** ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), **in force** since the merge on 2027-01-02 | Checker `IMP-VOC-01` (tool), built, not reviewed | Review and merge of the checker; who fills the vocabulary. For real records: A1 (a person), P2 | Reviewer, Owner |
+| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022 r2** ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), **in force** since the merge on 2027-01-02 | Checker `IMP-VOC-01` (tool), built, Draft [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70), not reviewed | Review and merge of the checker; who fills the vocabulary. For real records: A1 (a person), P2 | Reviewer, Owner |
 | **U03** sign-in | r7, two stages in force | Yes, [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43), not accepted | The answer of Technical Reviewer 1 for E2 and E3; then a reviewer for the rest (S1-R). W-R7 [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | Owner, reviewer |
-| **U04** storing | Name and brand: in force. **Notes (U04-MN): none** | No | For building: U01, U03 stage D, security review of the write role. The text for notes: may be written now | Reviewers; agent for the text |
+| **U04** storing | Name and brand: in force. **Notes (U04-MN): DPT-PLAN-026 r1,** not tried, not reviewed, not in force | No | For building: U01, U03 stage D, security review of the write role. For the text on notes: trial in a throw-away database, planning review, P26-1 to P26-3, merge. For its building also U04-NB | Reviewers, Owner |
 | **U05** reading | Name and brand: in force. Notes: none | No | U04; security review of the reading login | Owner, reviewer |
 | **U06** service | Name and brand: in force since the merge of #63 | No | U05; security review of the handing over | Owner, reviewer |
 | **U07-A** pages without data | In force | Yes, [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), 12 of 14 criteria | The answers of the listening test, then a second look | Owner, a person |
@@ -34,7 +34,7 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r3** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r2 reviewed, r3 not confirmed. Parts 2 to 6: none | No | Confirmation of r3, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
 | **U13** private operation | **DPT-PLAN-024 r4** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r3 reviewed, r4 not confirmed | No | Confirmation of r4, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
 
-**Waits for nobody:** the text for U04-MN. The checker `IMP-VOC-01` (a tool for U02, invented words only) is built and waits for its review. U12 part 2 rests on the text for the cart and is written after that is confirmed. **No other building task of the core is free, and no unit is completed by these two.**
+**Waits for nobody:** the trial of the text for U04-MN (DPT-PLAN-026), as soon as a throw-away database may run. The checker `IMP-VOC-01` (a tool for U02, invented words only) is built and waits for its review ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)). U12 part 2 rests on the text for the cart and is written after that is confirmed. **No other building task of the core is free, and no unit is completed by these two.**
 
 ## 2. What each unit has to show
 
@@ -64,7 +64,7 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | The same with 13,320 note links | **about 10 seconds** |
 | The same with one more index on the note names | about 1 second |
 
-The service waits 1 second at most for this lock (DPT-PLAN-020, 8.2). So notes at full size would stop the website at every write. **The index and a measured limit are a duty of U04-MN** (DPT-PLAN-022, section 7). Nothing is wrong today: no note is stored, and the first perfumes are few. The checks are not weakened. U05, U06 and U12 name the same point in their tests.
+The service waits 1 second at most for this lock (DPT-PLAN-020, 8.2). So notes at full size would stop the website at every write. **The index and a measured limit are a duty of U04-MN** (DPT-PLAN-022, section 7; proposed in DPT-PLAN-026, section 9). Nothing is wrong today: no note is stored, and the first perfumes are few. The checks are not weakened. U05, U06 and U12 name the same point in their tests.
 
 ## 4. Who does what
 

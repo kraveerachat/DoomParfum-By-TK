@@ -1490,3 +1490,7 @@ New: the four unchanged delta reviews with their records, each on the branch of 
 ## 2027-01-02 — #65 merged, checker for vocabulary files
 
 [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) merged by the Owner (`7d23b7c`). New on its own branch: `database/note_vocabulary.py`, its guide and its tests (IMP-VOC-01). No migration, existing program, contract, claim state or gate changed.
+
+## 2027-01-02 — Plan for storing notes, #70 opened
+
+New on its own branch: DPT-PLAN-026 r1 with task note, review request, report and summary. [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) opened as Draft for IMP-VOC-01. No code, migration, contract in force, claim state or gate changed.
