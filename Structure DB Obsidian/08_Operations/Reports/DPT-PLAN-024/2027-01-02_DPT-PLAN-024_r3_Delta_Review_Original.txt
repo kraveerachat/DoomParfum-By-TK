@@ -1,0 +1,31 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-024 r3: `5d0c111b6481dffa65e0881f12ad507751126a10`
+* PR #67 head and delta review request: `a00b03c9a3abd44b5ae78b3bd1ca5ae9bb01eb39`
+* Verified matching Git blob: `e68c08696b37ff2b0ea44edd4bf9d9dd30fec1dd`
+* U03 r7, restore quarantine and operator-ledger requirements, at baseline main `eb792e6f834034ffb802c25ed70c209c8b0bb875`.
+
+Reviewed the revised contract, the original five findings and the additional r3 notice-file behavior. Local trial files were not available for inspection.
+NOT RUN: Author trials, T24 acceptance tests, encryption, identity-provider recovery, complete multi-component restore, security testing or independent SHA-256 recomputation.
+F24-01: CLOSED. D1–D7 explicitly retain the U03 quarantine requirements, including credential generations, activation disabling and restrictive host authentication.
+F24-02: CLOSED AS PLANNING. The numbered chain, independent witnesses, reconciliation and interrupted-application rules address the previous finding. The disclosed coherent-rollback limitation is not established as acceptable security evidence.
+F24-03: CLOSED AS PLANNING. The application database, roles, identity provider and media now belong to one consistent recovery set. Restored authentication state cannot independently authorize access.
+F24-04: CLOSED. The unenforceable five-week guarantee is withdrawn. Retention exceptions and potentially indefinite reappearance of deleted private text are explicitly disclosed and reserved for P24-4.
+F24-05: CLOSED. Recovery-point and recovery-time values are identified as targets, not demonstrated guarantees. Protection states and missed backups are defined.
+Q24-1: SATISFIED AS PLANNING.
+Q24-2: NOT SATISFIED, due to the new notice-state inconsistency and the acceptance-test corrections below.
+Q24-3: SATISFIED. The policy is honestly described. Its acceptability remains a Human Owner decision.
+Did r3 weaken Q24-4? NO.
+NEW FINDINGS — changed parts only
+F24-R3-01 — MEDIUM — Section 5.4, R8, T24-08.
+P24-4 conditions restoration of deleted private text on the user being informed. Under the new behavior, accidental loss of the notice file followed by a restart silently removes the notice. This state is indistinguishable from a normal startup.
+Require a durable distinction between normal operation and a restore whose notice has not been deliberately cleared. Unexpected loss or inconsistency must not silently suppress the notice. Deliberate removal remains an operator decision with recorded evidence. The author may choose the appropriate mechanism.
+F24-R3-02 — LOW — Sections 3, 5.3 and T24-09.
+The revised contract explicitly includes sensitive identity-provider material, including signing keys and an application secret, in the encrypted identity-provider backup. T24-09 still requires "No secret in a copy." Amend the test to distinguish authorized encrypted recovery material from secrets whose inclusion is forbidden.
+F24-R3-03 — LOW — R7/R8 and T24-05.
+Distinguish the deliberate, restricted operator verification connection described in R7/R8 from normal application access. T24-05 currently appears to forbid every application login at every restore step, including the explicitly permitted verification step. Define and test both cases without weakening U03's quarantine.
+RESULT: CHANGES REQUIRED
+The original five findings are addressed. A narrow correction of the new notice behavior and contradictory tests is sufficient; there is no reason to redesign the entire recovery plan.
+No operation, real backup, restore, private-data handling, permission, implementation start, publication or merge is approved.
+SECURITY_APPROVAL=NO
