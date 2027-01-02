@@ -16,7 +16,7 @@ source_of_truth: "../../README.md"
 
 Supersedes "LOCAL_ONLY" for `IMP-VOC-01` in the entry below.
 
-- **`DPT-PLAN-026` r1, storing notes (U04-MN):** the last core text that waited for nobody. A problem with notes never hides the name of a perfume. **Not tried in a database, not reviewed,** LOCAL_ONLY on `plan/dpt-plan-026-storing-notes`. It completes no unit.
+- **`DPT-PLAN-026` r1, storing notes (U04-MN), is written.** A problem with notes never hides the name of a perfume. **Not tried in a database, not reviewed,** LOCAL_ONLY on `plan/dpt-plan-026-storing-notes`. It completes no unit. The next text that waits for nobody is the contract for taking in one picture (U08).
 - **`IMP-VOC-01` is published as Draft [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)** and waits for a review by somebody who is not the author.
 - **Waiting for answers:** My Cart r3 ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), backup r4 ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), pictures r3 ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)).
 - **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of DPT-PLAN-026 S1 on its branch.

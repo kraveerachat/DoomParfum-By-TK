@@ -27,14 +27,14 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | **U06** service | Name and brand: in force since the merge of #63 | No | U05; security review of the handing over | Owner, reviewer |
 | **U07-A** pages without data | In force | Yes, [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), 12 of 14 criteria | The answers of the listening test, then a second look | Owner, a person |
 | **U07-B** live pages | **DPT-PLAN-030 r2 by Workstream A** ([#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69)), r1 reviewed, r2 not confirmed | No | U06, H-1, H-2, UP-G1, sign-in, right to show | Workstream A, reviewers, Owner |
-| **U08** image intake | None | No | U02 to U04; permission for one exact file | Owner |
+| **U08** image intake | None | No | The contract text, may be written now. For building U02 to U04; permission for one exact file | Agent for the text; Owner |
 | **U09** image delivery | **DPT-PLAN-025 r3** ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)), r2 reviewed, r3 not confirmed | No | Confirmation of r3, P25-1 to P25-3; then an amendment of U03 and of the map's wording, after the review of #43; U06 to U08 | Reviewer, Owner |
 | **U10** data for matching | None. DPT-PLAN-022 is its base for words | No | U02, U04 with notes; DATA-04 | Agent for the text, later |
 | **U11** matching method | None for real data | Only with invented data | U05, U10; two perfumes with accepted notes; the method | Owner, reviewer |
 | **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r3** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r2 reviewed, r3 not confirmed. Parts 2 to 6: none | No | Confirmation of r3, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
 | **U13** private operation | **DPT-PLAN-024 r4** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r3 reviewed, r4 not confirmed | No | Confirmation of r4, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
 
-**Waits for nobody:** the trial of the text for U04-MN (DPT-PLAN-026), as soon as a throw-away database may run. The checker `IMP-VOC-01` (a tool for U02, invented words only) is built and waits for its review ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)). U12 part 2 rests on the text for the cart and is written after that is confirmed. **No other building task of the core is free, and no unit is completed by these two.**
+**Waits for nobody:** the contract text for U08, taking in one picture (planning only; a real file needs its own permission); the trial of the text for U04-MN (DPT-PLAN-026), as soon as a throw-away database may run. The checker `IMP-VOC-01` (a tool for U02, invented words only) is built and waits for its review ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)). U12 part 2 rests on the text for the cart and is written after that is confirmed. **No other building task of the core is free, and no unit is completed by these two.**
 
 ## 2. What each unit has to show
 
