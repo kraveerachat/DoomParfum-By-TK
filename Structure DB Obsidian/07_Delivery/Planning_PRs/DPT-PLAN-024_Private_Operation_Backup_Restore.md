@@ -4,15 +4,15 @@ project: DoomParfum By TK
 type: planning_contract
 status: proposed
 owner: human-owner
-updated: 2027-01-01
-revision: r3
+updated: 2027-01-02
+revision: r4
 tags: [doomparfum, planning, operations, backup, restore, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
 
 # Private operation: place, backup and a restore that was really tried (U13)
 
-**PROPOSED, revision 3. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
+**PROPOSED, revision 4. Documentation only.** `IMPLEMENTATION_NOT_STARTED=YES`. Task note: [[DPT-PLAN-024_U13_Private_Operation]]. In force only after an independent planning review, the Owner's answers to P24-1 to P24-4 and the Owner's merge. **It sets nothing up, chooses no provider, creates no login, costs nothing and is no permission for Production.**
 
 ## 1. Goal
 
@@ -58,9 +58,14 @@ The merged map ([[Post_PR30_Dependency_and_Gate_Map]], row P30-U13) asks for an 
 
 **The set counts only when every part is there,** compared with the note and read back from the place where it lies. Before that it is called "incomplete" and is never used.
 
-**Never in a copy:** passwords of the database logins, TLS keys, certificates, the secrets of the service. They are made new.
+**Which secret may be in which file** *(r4)*:
 
-**What the copy of the sign-in server does hold** *(r2)***:** the check values of the persons' passwords and second factors, its own signing keys, the secret of this application, and, depending on its version, open sign-ins. That is the most sensitive file of the set. Section 5 says what happens with each.
+| Secret | Allowed | Everywhere else |
+|---|---|---|
+| Check values of the persons' passwords and second factors; the sign-in server's own signing keys; the secret of this application **as the sign-in server keeps it**; open sign-ins, depending on its version | **Only in the encrypted copy of the sign-in server's database,** which has a key of its own. Without them this file cannot be restored. It is the most sensitive file of the set. Section 5.3 says what happens with each before anything opens | Forbidden: the other files of the set, the note, logs, command lines, temporary files |
+| Passwords of the database logins, also as check values; the same application secret **as a setting or file of service and website**; TLS keys and certificates; the service's own keys; the keys of the copies | **Nowhere.** They are made new | Forbidden, also inside an encrypted file |
+
+The copy of the sign-in server is encrypted while it is written. An open version of it never lies on a disk.
 
 **The list of ends and U03's ledger** are kept beside the copies, never inside them (section 5).
 
@@ -131,9 +136,23 @@ U03 r7, section 5A, points 3 and 4, calls every restore a **quarantine event.** 
 
 **Interrupted at any point means shut.** "Open" is not a state that remains when something stops; it is the last act and needs all of 5.2, 5.3 and R8. After a power cut the server starts with the refusing rule again (tried). R8 of U03, interrupted: back to `NOLOGIN` and a new number, as U03 says.
 
+**Two kinds of access, never mixed** *(r4)***.** U03 itself demands checks with a real login (its R8, b), and R8 of this text looks at the result. That is no opening:
+
+| | Normal access | Check by the operator |
+|---|---|---|
+| Who | Website, service, sign-in server, and every login of the application from its normal place | The operator, with **one** named login |
+| When | **Never before the last act of R8** | Only in R7 (the probes of U03) and in R8 (the look), one check at a time |
+| What the server lets in | Nothing | Exactly this login, this database, from this computer, as long as this check lasts |
+| Everybody else at this time | – | Still refused, also with a right password; every other login is still `NOLOGIN` or not let in |
+| The old password of this login | – | Refused. U03 demands that this is tried |
+| End of the check | – | The rule is taken away **and the connections of this login are ended and counted: none.** A changed rule alone does not end a connection that is open |
+| Stop in the middle | – | The exception does not survive: **each start of the server begins with the refusing rule** (D1). U03's own rule applies to the login: back to `NOLOGIN`, new number |
+
+It takes nothing away from D1 to D7: U03 asks for the refusal by the server until D2 is done. Here it stays longer, and the check comes only after D2, D3 and the new password.
+
 ### 5.2 The list of ends *(r2)*
 
-One line for each act that takes something out of sight: end of a permission, of a selection, of an image; also later ones of the vocabulary. **Number, time, kind, internal ID, SHA-256 of the line before, own SHA-256.** No name and no reason.
+One line for each act that takes something out of sight: end of a permission, of a selection, of an image; also later ones of the vocabulary. **Two more kinds** *(r4)***:** "restored", with number and time of the set, and "notice ended" (5.4). They change nothing in the catalogue and are counted, chained and witnessed like the others. **Number, time, kind, internal ID, SHA-256 of the line before, own SHA-256.** No name and no reason.
 
 | Point | Rule |
 |---|---|
@@ -150,7 +169,7 @@ One line for each act that takes something out of sight: end of a permission, of
 |---|---|
 | Complete, all applied | The door may be opened, if the rest is done |
 | Complete, partly applied; interrupted | Shut. The next start goes on from the last number |
-| Older than any witness, broken, two different ones, missing, no witness at all | **Shut, and it stays so.** A person looks at every permission again and starts a new list. The old one is kept |
+| Older than any witness, broken, two different ones, missing, no witness at all | **Shut, and it stays so.** A person looks at every permission again and starts a new list. The old one is kept. **The first line of the new list is "restored"** *(r4)*, with the time of the newest set that is known, otherwise with the day of the new list: nobody can prove that no notice was open |
 | In daily work: the line is written, the change failed | The end has **not** taken effect. The command says so and tries again; the service does not start while a line is open. If the second try fails, the service is stopped |
 
 **What remains, said openly:** if list, database, notes of all sets and the ledger are **all** old in the same way, nobody can notice it. That is the same limit as U03's for its own ledger. It is why the list lies in two places.
@@ -185,17 +204,29 @@ If this part of the set is missing or damaged: a new sign-in server and new bind
 
 **The notice for the person:** "This is the state of <day, time>. Later changes are missing, deleted entries may be back." The restore writes the time of the set into a small file; **the door does not open without this file.** READ-1 is not changed for it. Words, place and the Thai text belong to the frontend, with the Owner's approval.
 
-**The website reads the file only when it starts** *(r3)*:
+**The file always exists and says one of two things** *(r4)***.** In r3 a missing file was the normal state. So a lost file looked like a restore that nobody had to be told about.
 
-| The file at the start | What the website does |
+| Part of the file | Content |
 |---|---|
-| There, with a valid time | Shows the notice on every private page |
-| There, but unreadable, without a valid time, or with a time in the future | **Does not start,** like with a missing credential |
-| Not there | Starts without a notice. That is the normal state |
+| State | `normal`, or `restored` with the time of the set |
+| Where it comes from | Number and SHA-256 of the line in the list of ends that made this state; before the first restore the last line at the time of writing, or "start" |
 
-- **Ending the notice takes two acts of the operator:** take the file away, then start the website again. Before the new start the notice stays. Time and reason are written down.
-- **After a restore "not there" must not look like the normal state.** The website cannot tell the two apart. So R8 looks for the file, reads its time and compares it with the note of the set before the refusing rule is replaced.
-- **Said openly:** if the file is lost later by mistake, the notice is gone after the next start and nobody is told. Nothing else depends on it.
+**The list of ends is the memory, the file is only its copy for the website.** The last line "restored" or "notice ended" says which state is true; if there is none, it is `normal`. The list has numbers, a chain, witnesses and a second place (5.2), so this state cannot get lost quietly. Only the operator's command writes the file. The website may read it, nothing else.
+
+| Found at the start | Result |
+|---|---|
+| List and file both say `normal` | Starts without a notice |
+| Both say `restored`, same line, same time | Starts, notice on every private page |
+| List: "notice ended"; file: still `restored` | Starts **with** the notice, and the command says that the ending is not finished. Too long is harmless |
+| **List: `restored`; file: `normal`, another line or another time** | **Does not start** |
+| **File missing, unreadable, without a valid time, with a time in the future, or from a line that the list does not have** | **Does not start,** whatever the list says |
+| The list itself is missing, older than a witness or broken | Shut (5.2) |
+
+- **Two look at it.** The start command compares file and list before it starts the website. The website looks at the file alone and does not start without a readable one, also when somebody starts it past the command. It is started only by the command; the container program does not start it again by itself.
+- **The website reads the file only when it starts** *(r3)*. If the file is lost while the website runs, the notice stays; the next start stops and says why. The command can write the file again from the list.
+- **Ending the notice is an act of the operator, in this order:** the line "notice ended" into the list, both places and the database, as for every line; then the file `normal`; then a new start of the website. Stopped in between: the notice stays. Who, when and why goes into the record of R9; the line itself says only which set.
+- **Price:** a damaged file stops the website until the operator has run the command. That is wanted.
+- **Said openly:** who puts an older file `normal` in place by hand **and** starts the website past the command, gets it without the notice. The next start by the command finds it. Against the operator's own intention no file helps.
 
 ## 6. Bringing it back
 
@@ -207,8 +238,8 @@ If this part of the set is missing or damaged: a new sign-in server and new bind
 | **R4** | Roles first, **every login as `NOLOGIN`** (D2). Then the databases, each all or nothing |
 | **R5** | Compare: rows of each table, structure, owners, rights, row rules (section 7). Run the full check of the model; the restore itself does not run it |
 | **R6** | Check the list of ends against all witnesses, then apply it (5.2). Run the full check again |
-| **R7** | Clean the sign-in server (5.3). Then U03: new passwords, bindings by R5 to R8 of that contract with a number above the ledger (D4, D5), start checks |
-| **R8** | Write the file with the time of the set and read it back *(r3)*. Look with one login, still without the website; for this look and for U03's own checks in R7 the rule lets in only this one login, only from this computer and only as long as the check lasts: number of visible perfumes, one that must be hidden. **Only now** replace the refusing rule by the normal one of U03 and start the service |
+| **R7** | Clean the sign-in server (5.3). Then U03: new passwords, bindings by R5 to R8 of that contract with a number above the ledger (D4, D5). Its probes are checks by the operator (5.1) *(r4)* |
+| **R8** | **Write the line "restored" into the list, both places and the database; then the file `restored` with the same line and time; read both back and compare them with the note of the set** *(r4)*. Look with one login, as a check by the operator (5.1), still without service and website: number of visible perfumes, one that must be hidden. End this check, no connection left. **Only now** replace the refusing rule by the normal one of U03 and start the service with its own start check; then the website by the start command (5.4) |
 | **R9** | Write down time, duration, set, results. Keep the old databases until their delete-by date (14 days), then delete them with their key |
 
 **Where it may stop, and what is open then** *(r2)*
@@ -218,8 +249,8 @@ If this part of the set is missing or damaged: a new sign-in server and new bind
 | R1, R2 | Nothing new exists. The old databases are as they were; their activation records stay `DISABLED` | Continue, or start the old state again **only** by U03's steps with new numbers |
 | R3 to R6 | New databases behind the refusing rule, every login `NOLOGIN` | Throw them away and begin at R3, or go on at R6 from the last number |
 | R7 | Some logins may have a new password. The refusing rule still stands | U03's own rule: back to `NOLOGIN`, new number |
-| R8, before the rule is replaced | Shut | Repeat R8 |
-| R8, after it | Open, and everything was checked before | – |
+| R8, before the rule is replaced | Shut. If the line "restored" is written and the file is not, the start command refuses too *(r4)* | Repeat R8. A second line "restored" for the same set does no harm |
+| R8, after it | Open, and everything was checked before. **The notice is on until the operator ends it** *(r4)* | – |
 
 (R1 to R9 here are the steps of this text. U03 has its own R1 to R8.)
 
@@ -266,6 +297,8 @@ My first expectation for the comparison was wrong (identical text); the case was
 
 **Already there:** Draft #8 holds `database/recovery.py` (roles file, comparison, test of objects) from 2026-11. It is blocked because of an unexplained time error while importing, not because of the restore. **The building task reads it first and takes over what fits, with a review of its own,** instead of writing it again. #8 itself is not touched, its error stays open, and its old good results are no evidence for this contract.
 
+**Model for r4, without a database.** `r4/notice_model.py` stops after each single act of restoring and of ending the notice, damages or exchanges the file in six ways and then asks the start rule of 5.4: 30 cases. The notice was silently gone although nobody had ended it: **never by the rule of r4, in 2 cases by the rule of r3** (file lost). Without damage the website could be started in every state after the opening. It is a calculation about the rule; command, website and server were not run, and the check by the operator (5.1) was not tried. **No acceptance evidence.** SHA-256: `notice_model.py` `15c58b7508447c1b0b32ff54f9575edf99adae80144013ae4f344224da69430f`, `notice_model.out` `c147320ee8b4ea4df9489fb1a156ac30a6def1c993a0c0658e7c949bd706c30a`.
+
 ## 8. The building tasks, and what they wait for
 
 | Task (proposed IDs) | Content | Waits for |
@@ -289,11 +322,11 @@ For this contract: a verdict of a planning reviewer who is not the author, P24-1
 | T24-02 | Restore into an empty database: rows, structure, owners, rights, row rules, memberships the same; full check passes |
 | T24-03 | Damaged, half, missing, exchanged and wrong-version file: refused before anything is opened |
 | T24-04 | Restore into a filled database: refused |
-| T24-05 | *(r2)* During the whole restore no login of the application gets in: each login with a right password tried after every step, **and after a stop and a restart of the server at every step** of R1 to R8. D1 to D7 each broken once: the door does not open |
+| T24-05 | *(r2, r4)* **(a) Normal access:** website, service, sign-in server and each login from its normal place, with a right password, after every step of R1 to R8 before the last act, **also while a check by the operator runs, and after a stop and a restart of the server at every step:** always refused. **(b) Check by the operator,** only in R7 and R8: the one named login with the new password from this computer gets in. Refused: the same login before and after the check, with the old password, from another place, and every other login at the same time. After the check: no connection left. Stop during the check: after the restart it is refused. **(c)** D1 to D7 each broken once: the door does not open |
 | T24-06 | Permission ended after the copy: hidden after the restore, in list, search and single perfume. List applied twice: no change |
 | T24-07 | Login closed, password changed or binding renewed after the copy: the old one does not work (with U03-T45 and the restore cases of U03-T37) |
-| T24-08 | The person sees the notice with the time of the copy on every private page, in both languages. Without the file the door does not open *(r2)*. Unreadable, without a time or with a time in the future: the website does not start. Taken away: the notice stays until the next start and is gone after it *(r3)* |
-| T24-09 | No secret in a copy, log, note or command line. A copy cannot be read without the key. A wrong key is refused |
+| T24-08 | The person sees the notice with the time of the copy on every private page, in both languages. Without the file the door does not open *(r2)*. *(r4)* Each row of the table in 5.4, by the command and past it. **File lost, damaged, exchanged for an older one or for one of another set, while the website runs and while it stands: never a start without the notice by the command, and no start at all without a readable file.** Stop after each act of writing and of ending. Ended: gone after the next start, and the line is in the list. New list after a lost one: notice on |
+| T24-09 | *(r4)* A known value is planted for each secret of the table in section 3. **(a) Allowed ones:** found in the decrypted copy of the sign-in server's database and nowhere else. **(b) Forbidden ones:** in no file of the set, **also after decryption.** Both: not in the note, logs, command lines or temporary files. No file can be read without its key; the key of another file and a wrong key are refused |
 | T24-10 | Crash in the middle of a copy and of a restore: the last good copy and the old database are unharmed |
 | T24-11 | Deletion by the delete-by date for daily, weekly, pre-migration sets and the old database. *(r2)* Computer off for 60 days, disk missing, no newer good set: what section 4 says, and the command shows it |
 | T24-12 | *(r2)* Time of a **whole** restore by a person, all parts, with the planned stock. Before it no recovery time is named anywhere |
@@ -316,6 +349,8 @@ For this contract: a verdict of a planning reviewer who is not the author, P24-1
 
 *(r2)* On r1 Q24-4 was answered with SATISFIED, the others with NOT SATISFIED: [[2027-01-01_DPT-PLAN-024_r1_Planning_Review]].
 
+*(r4)* On r3 F24-01 to F24-05 were CLOSED, Q24-1 and Q24-3 SATISFIED and Q24-4 not weakened; Q24-2 was still open, with three new findings: [[2027-01-02_DPT-PLAN-024_r3_Delta_Review]].
+
 | For the Owner, after the review | | Recommendation |
 |---|---|---|
 | **P24-1** | Is this the planning contract for private operation? | Yes, if the reviewer accepts it |
@@ -334,3 +369,4 @@ The tool for encryption; the exact disk; the sign-in server itself and how its v
 | r1 | First text, 2027-01-01 |
 | **r2** | After the planning review of r1 (F24-01 to F24-05), 2027-01-01. **F24-01:** U03's conditions one by one, D1 to D7; shut is the normal state; table of stops (5.1, 6; T24-05). **F24-02:** list of ends with numbers, chain and witnesses; changed and renewed permissions; what happens in each bad state (5.2; T24-16, T24-17; new trial). **F24-03:** one set at one moment; sign-in server cleaned; only the whole set opens (3, 5.3, 5.4; T24-01, T24-14). **F24-04:** "5 weeks" taken back, every exception named, delete-by date, P24-4 reworded (4; T24-11). **F24-05:** aims instead of promises, three states of protection, no recovery time before a real restore (4; T24-12, T24-18). **From the website's author:** the file with the time for the notice (5.4), all previews (B7). **Own addition:** language setting of the database (3, R3; T24-19) |
 | **r3** | 2027-01-01, before any publication of r2, from two questions of the website's author: when a removed notice file counts, and what an unreadable one means (5.4; R8; T24-08). Nothing else changed |
+| **r4** | After the delta review of r3 (F24-R3-01 to F24-R3-03), 2027-01-02. **F24-R3-01:** the file always exists with the state `normal` or `restored`; the state itself is kept in the list of ends; a lost or exchanged file never means "no notice" (5.2, 5.4, R8; T24-08; model in section 7). **F24-R3-02:** table of allowed and forbidden secrets for each file (3; T24-09). **F24-R3-03:** normal access and check by the operator apart (5.1, R7, R8; T24-05). Nothing else changed |
