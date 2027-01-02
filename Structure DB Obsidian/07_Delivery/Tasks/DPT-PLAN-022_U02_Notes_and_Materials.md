@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-022-notes-and-materials`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), Draft at `9adb3aa32d78c0c3a909164a90b09108ddeb7a4f`. The commits of S4 are LOCAL_ONLY |
-| State | **r2 is accepted as planning by the reviewer and the Owner (P22-1 to P22-3 yes).** The receipt is written. In force with the Owner's merge, not before. **No building task may start before that** |
+| PR | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), MERGED by the Owner 2027-01-02T10:07:03Z as `7d23b7ccc33d367829d93f29e03c3280a732e6ae` |
+| State | **MERGED, in force.** r2 was accepted as planning by the reviewer and the Owner (P22-1 to P22-3 yes) |
 | Production mutation allowed | NO |
 
 ID check on 2027-01-01: no branch, commit or note used `DPT-PLAN-022`.
@@ -100,3 +100,10 @@ State: CLOSED. 2027-01-02. Class C, part of a sprint (§4.8). Starting SHA `9adb
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-02_DPT-PLAN-015_S49_Report.md` | `b49f9045fc662ee0b65ccce39959c3c48efebf0120e3c1e90fa4358272635de8` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-02_DPT-PLAN-015_S49_Summary.md` | `559675bb162335464f3eeda00fd171e6dcfb3f468411c497ab5bddb4791ad871` |
+
+## Events after the receipt
+
+The receipt is never edited, so they stand here.
+
+- 2027-01-02T09:36:33Z: published at `44c6beb2b06f29d56540854186655e1355e6cc5a` and set Ready for Review, by the Owner's word "Publish all four". That authorization has ended.
+- 2027-01-02T10:07:03Z: merged by the Owner as `7d23b7ccc33d367829d93f29e03c3280a732e6ae`. The plan on `main` is byte for byte the reviewed r2.

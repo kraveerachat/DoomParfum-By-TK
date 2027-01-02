@@ -1171,3 +1171,14 @@ Proposed IDs for later building tasks, none started: IMP-VOC-01, IMP-CART-01, IM
 | **IMP-VOC-01,** checker for vocabulary files (tool for U02) | NOT CREATED | Allowed by P22-3 **after the merge of #65,** invented words only | Own branch and PR |
 
 All other rows are unchanged.
+
+## 2027-01-02 — PR Workstream Index update: #65 merged, IMP-VOC-01 built
+
+| Workstream | PR, branch | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-022,** materials and notes (U02-MN) | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) **MERGED** 2027-01-02, `7d23b7c` | In force | Base for U04-MN and U10 |
+| **IMP-VOC-01,** checker for vocabulary files (tool for U02) | PR NOT CREATED; `impl/imp-voc-01-vocabulary-checker`, code `71b21b5` | Built and tested by the author, not reviewed, LOCAL_ONLY | Publication as Draft; review; receipt; Owner merge |
+| **DPT-PLAN-023, 024, 025** | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), Drafts | r3, r4, r3 published 2027-01-02, not confirmed | Delta reviews by ChatGPT; P23, P24, P25; receipts; Owner merges |
+| **U04-MN,** storing notes | none | No text yet | May be written now |
+
+All other rows are unchanged.

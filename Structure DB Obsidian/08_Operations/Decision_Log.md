@@ -1035,3 +1035,9 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Publication authorization (Human Owner), ended:** "Publish all four", 2027-01-01 16:17:13Z: new commits and descriptions for [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) and [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), all stayed Drafts.
 - **Reviewer (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-022 r2 `ACCEPT AS PLANNING`; DPT-PLAN-023 r2, 024 r3 and 025 r2 `CHANGES REQUIRED`, seven points. Nothing run; no security approval.
 - **Routine decisions of the agent,** proposals until the Owner merges: report S49, section 4.
+
+## 2027-01-02 — Merge of #65, publication, IMP-VOC-01
+
+- **Publication authorization (Human Owner), ended:** "Publish all four", 2027-01-02 09:36:33Z: [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) at `44c6beb`, Ready for Review; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) `4bd7a36`, [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) `499555b`, [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) `ecfbece`, Drafts. Read back.
+- **Human Owner, 2027-01-02 10:07:03Z: merged [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)** as `7d23b7ccc33d367829d93f29e03c3280a732e6ae`. DPT-PLAN-022 r2 and P22-1 to P22-3 are in force. P22-3 is used for IMP-VOC-01.
+- **Routine decisions of the agent,** proposals until the Owner merges: E1 to E9 in the task note of IMP-VOC-01.

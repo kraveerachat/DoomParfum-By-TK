@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-02 — Contract for notes in force; the checker for vocabulary files is built
+
+Supersedes "in force with the merge" and "LOCAL_ONLY" in the entry below.
+
+- **The Owner merged [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)** on 2027-01-02 at 10:07 UTC (`7d23b7c`). DPT-PLAN-022 and the decisions P22-1 to P22-3 are in force.
+- **`IMP-VOC-01` is built:** a program that checks vocabulary files, with invented words, no database, no network. 73 of 73 tests of the author pass. Not reviewed, LOCAL_ONLY on `impl/imp-voc-01-vocabulary-checker`. It completes no unit.
+- **My Cart r3, backup r4 and pictures r3 are published** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), Drafts) and wait for ChatGPT's answer.
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of IMP-VOC-01 S1 on its branch.
+
 ## 2027-01-02 — Contract for notes accepted; cart, backup and pictures corrected once more
 
 Supersedes the state of DPT-PLAN-022 to DPT-PLAN-025 and DPT-PLAN-030, and "LOCAL_ONLY", in the entry below.

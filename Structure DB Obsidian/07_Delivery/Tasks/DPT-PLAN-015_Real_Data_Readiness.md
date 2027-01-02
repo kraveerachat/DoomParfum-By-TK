@@ -832,3 +832,18 @@ State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, sh
 - **Checks, not run, limits:** in the report, section 6, and in the receipt of DPT-PLAN-022.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S49 is LOCAL_ONLY.
 - **Next action:** report, section 7. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S50: #65 merged, checker built
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, together with IMP-VOC-01 S1. Branch `plan/dpt-plan-023-my-cart`, which carries the overview pages since the merge of #65.
+
+- **Recorded once:** publication of four branches (09:36:33 UTC) and the Owner's merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) (10:07:03 UTC, `7d23b7c`). Details: [[Decision_Log]] and the task note of DPT-PLAN-022.
+- **Work:** `main` taken into the branches of DPT-PLAN-023, 024 and 025, their plan texts unchanged; overview pages; the checker IMP-VOC-01 on its own branch.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates.
+
+Report and summary are those of IMP-VOC-01 S1 (§4.8), branch `impl/imp-voc-01-vocabulary-checker`, commit `1f818c8ecd016ebb1ee6726cf2b534c8f9bb2f9e`, **LOCAL_ONLY:**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/IMP-VOC-01/2027-01-02_IMP-VOC-01_S1_Report.md` | `e36af9d11f63bb460b504ab8ea1cd9da6fea055deb34d307adcab1a6fa0b4f10` |
+| `Structure DB Obsidian/08_Operations/Summaries/IMP-VOC-01/2027-01-02_IMP-VOC-01_S1_Summary.md` | `74f901a47404e3e163970112c3a06d540de8e2a61d6dc32b7c286fb262e69bd1` |
