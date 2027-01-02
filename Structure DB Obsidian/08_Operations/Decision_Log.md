@@ -1046,3 +1046,8 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 
 - **Publication authorization (Human Owner), ended:** "Publish both", 2027-01-02 10:24:32Z: new Draft [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) at `1f818c8ecd016ebb1ee6726cf2b534c8f9bb2f9e`; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at `c008768ffa93d83d45e365a22ec0791bd529800a`. Read back.
 - **Decisions of the Owner about DPT-PLAN-026:** none. Its proposals, MC-4 among them, are in force only after the review, the answers to P26-1 to P26-3 and the merge.
+
+## 2027-01-02 — Publication of the plan for storing notes, plan for taking in one picture
+
+- **Publication authorization (Human Owner), ended:** "Publish both", 2027-01-02 10:34:41Z: new Draft [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) at `0d84666a9457df9df943f52562a35b0a444e4593`; [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at `015c213e5ae36a75d8ddbc94bec0e1eb201a599a`. Read back.
+- **Decisions of the Owner about DPT-PLAN-027:** none. Its proposals, MC-5 and the exception for own photos among them, are in force only after the review, the answers to P27-1 to P27-4 and the merge. MEDIA-01 and MEDIA-02 are unchanged.

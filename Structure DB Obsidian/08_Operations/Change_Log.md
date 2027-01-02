@@ -1494,3 +1494,7 @@ New: the four unchanged delta reviews with their records, each on the branch of 
 ## 2027-01-02 — Plan for storing notes, #70 opened
 
 New on its own branch: DPT-PLAN-026 r1 with task note, review request, report and summary. [#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70) opened as Draft for IMP-VOC-01. No code, migration, contract in force, claim state or gate changed.
+
+## 2027-01-02 — Plan for taking in one picture, #71 opened
+
+New on its own branch: DPT-PLAN-027 r1 with task note, review request, report and summary. [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) opened as Draft for DPT-PLAN-026. No code, migration, contract in force, claim state or gate changed. No picture fetched.

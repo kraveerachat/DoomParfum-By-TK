@@ -862,3 +862,18 @@ Report and summary are those of DPT-PLAN-026 S1 (§4.8), branch `plan/dpt-plan-0
 |---|---|
 | `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-026/2027-01-02_DPT-PLAN-026_S1_Report.md` | `f5d9083b45a2763598bb87c1aa00e488aa6f0eaf28efb1a7b0d57445a040dbc7` |
 | `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-026/2027-01-02_DPT-PLAN-026_S1_Summary.md` | `994bf1927b4501fb85944bf6837b0f32d3d1af6b5927be2c1745030ff5c38b1d` |
+
+### Session S52: #71 opened, plan for taking in one picture
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, together with DPT-PLAN-027 S1. Branch `plan/dpt-plan-023-my-cart`, which carries the overview pages.
+
+- **Recorded once:** the publication of 10:34:41 UTC ([#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) new, [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) updated). Details: [[Decision_Log]].
+- **Work:** overview pages; DPT-PLAN-027 r1 on its own branch.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates.
+
+Report and summary are those of DPT-PLAN-027 S1 (§4.8), branch `plan/dpt-plan-027-picture-intake`, commit `ba18586059f2b09d4d923451123aa1ed67873144`, **LOCAL_ONLY:**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-027/2027-01-02_DPT-PLAN-027_S1_Report.md` | `f1ebdfe389db4ea6441154c182aecb8f92dff004e2a3dca92fd7ff28b8ba70c1` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-027/2027-01-02_DPT-PLAN-027_S1_Summary.md` | `1600060260700686d3f90ae775aa1b802bb0a476076e57595a327be0dc1a72cf` |

@@ -12,6 +12,16 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-02 — The plan for taking in one picture is written; storing notes has a PR
+
+Supersedes "LOCAL_ONLY" for `DPT-PLAN-026`, and its last sentence about U08, in the entry below.
+
+- **`DPT-PLAN-027` r1, taking in one picture (U08), is written.** Each step needs a yes of its own, and an ended permission really deletes the file. Its file part was tried with invented pictures, **its database part was not; not reviewed,** LOCAL_ONLY on `plan/dpt-plan-027-picture-intake`. It completes no unit.
+- **No usable picture exists today.** The two candidates of MEDIA-01 show notes, not bottles. **Ordinary programs save a photo in a form that the existing check refuses,** so an own photo needs a decision of the Owner (P27-2).
+- **`DPT-PLAN-026` is published as Draft [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71)** and waits for a planning review and its trial.
+- **Waiting for answers:** the checker ([#70](https://github.com/kraveerachat/DoomParfum-By-TK/pull/70)), My Cart r3 ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), backup r4 ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), showing pictures r3 ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)).
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. Details: the report of DPT-PLAN-027 S1 on its branch.
+
 ## 2027-01-02 — The plan for storing notes is written; the checker has a PR
 
 Supersedes "LOCAL_ONLY" for `IMP-VOC-01` in the entry below.

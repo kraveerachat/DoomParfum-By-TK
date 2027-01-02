@@ -1192,3 +1192,12 @@ All other rows are unchanged.
 | **DPT-PLAN-023** | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft | r3 published, not confirmed | Delta review by ChatGPT |
 
 IMP-DB-04 is a proposed ID for building U04-MN. All other rows are unchanged.
+
+## 2027-01-02 — PR Workstream Index update: #71 opened, plan for taking in a picture
+
+| Workstream | PR, branch | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-026,** storing notes (U04-MN) | [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71), Draft, `0d84666` | r1, not tried, not reviewed | Planning review; trial; P26-1 to P26-3; receipt; Owner merge |
+| **DPT-PLAN-027,** taking in one picture (U08) | PR NOT CREATED; `plan/dpt-plan-027-picture-intake`, `ba18586` | r1, database part not tried, not reviewed, LOCAL_ONLY | Publication as Draft; planning review; trial; P27-1 to P27-4; receipt; Owner merge |
+
+IMP-MEDIA-04 and IMP-MEDIA-05 are proposed IDs for building U08. All other rows are unchanged.
