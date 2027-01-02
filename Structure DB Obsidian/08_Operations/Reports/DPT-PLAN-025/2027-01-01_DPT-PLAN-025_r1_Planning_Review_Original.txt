@@ -1,0 +1,29 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-025 r1: `d97622aaef46829484f561bb5919cee2566cb711`
+* PR #68 head: `7c625b9a4213d703d026788d003fb515d30d9297`
+* Git blob: `64a766022dbdda130b1615650474ec2842803107`
+* Baseline main: `eb792e6f834034ffb802c25ed70c209c8b0bb875`
+
+Reviewed the contract, review request, dependency map, U03 r7, SUS-1 r8, DPT-PLAN-019/020 and relevant database migrations. The contract Git blob matches at the reviewed commit and PR head.
+NOT RUN: Author trials, T25-01 through T25-14, real image validation, browser delivery, load testing, security testing, or independent SHA-256 recomputation. No real image was downloaded.
+Q25-1: SATISFIED AS A PLANNING PROPOSAL. The existing 131,072-byte limit is correctly identified. A bounded, non-streaming image response is a reasonable candidate for a separately reviewed amendment. Its protection and operational performance are not established by this review.
+Q25-2: NOT SATISFIED. The permission and confirmation rules need stronger definitions for the exact perfume-image association, permission expiry, attribution metadata and the image snapshot being released.
+Q25-3: SATISFIED. Keeping READ-1 unchanged and introducing separate metadata and image requests is an appropriate planning direction. Request budgets, error handling and publication barriers must remain applicable.
+Q25-4: NOT SATISFIED. The contract preserves the general gate direction, but per-asset authorization and the boundaries between MEDIA-01 and MEDIA-02 require explicit clarification.
+FINDINGS
+F25-01 — MEDIUM — Sections 2 and 4: Response limit amendment.
+Identify all affected contracts and request-budget rules. Define image-only exceptions, bounded memory and time requirements under concurrent requests, and the separate approval required to reconcile the dependency map's bounded-stream wording with the proposed non-streaming approach. Do not change PR #43 through this plan.
+F25-02 — HIGH — Sections 3 and 5: Exact permission and publication binding.
+Bind publication to the exact authorized perfume-image association, asset version, relevant source and permission records, validated bytes and attribution. Confirmation must account for permission expiry even when no database row changes. Metadata disclosure requires its own authorized boundary.
+F25-03 — MEDIUM — T25-01: Incorrect equivalence requirement.
+The existing `asset_use_valid` function cannot by itself establish all conditions of the proposed original-image delivery contract. Its result must be treated as one prerequisite, not necessarily an equivalent decision. Revise the test to distinguish shared conditions from additional delivery restrictions.
+F25-04 — MEDIUM — Section 6: Browser request restrictions.
+`Sec-Fetch` headers describe request context; they do not establish that an authorized perfume page initiated a particular image request. Every request requires its own authorization. Define missing-header behavior, error ordering, caching expectations and the browser compatibility acceptance cases.
+F25-05 — MEDIUM — Section 9: Media eligibility.
+Explicitly distinguish metadata-only MEDIA-01 permission from MEDIA-02 authorization for each real asset. Acquisition, storage, backup and private display require their applicable rights and approvals. Preserve all U03, UP-G1, U06, U07, U08 and operational dependencies.
+RESULT: CHANGES REQUIRED
+Retain one privately delivered original bottle image on the individual perfume page as the initial scope. The author may refine the architecture or propose a better bounded-delivery mechanism while preserving existing gates.
+No image, copyright permission, storage, acquisition, implementation start, security approval or merge is approved.
+SECURITY_APPROVAL=NO
