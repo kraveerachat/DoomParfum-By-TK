@@ -1,0 +1,26 @@
+REVIEWER: ChatGPT, GPT-6.2. I wrote none of the reviewed text: YES.
+READ AT:
+
+* DPT-PLAN-025 r2: `26e159d642f043bca2d184d79e55015b48fd1c2e`
+* PR #68 head and delta review request: `1c5cf012d83874ef9afaf1a39594c255a041d875`
+* Verified matching Git blob: `d021c7cdaacefc157bc5aaa4cd4718cda1f04ac8`
+
+Reviewed the revised contract, original findings, changed page-request model and relevant dependency requirements. Local trial files were not available for inspection.
+NOT RUN: Author trials, T25 acceptance tests, real image validation, browser delivery, concurrent load testing, security testing or independent SHA-256 recomputation.
+F25-01: CLOSED. The affected contracts, proposed image-only limit, bounded resource usage and separate map amendment are explicitly identified. PR #43 remains untouched.
+F25-02: CLOSED AS PLANNING. The image version binds the perfume-image association, asset identity, authorized bytes, credit, provenance and relevant permissions. Permission deadlines are checked independently of row-version changes.
+F25-03: CLOSED. `asset_use_valid` is now correctly treated as a necessary but insufficient condition, with separate acceptance tests.
+F25-04: CLOSED. Fetch metadata headers are only an additional filter. Every request has its own authorization decision, refusal ordering and browser tests.
+F25-05: CLOSED. MEDIA-01 and MEDIA-02 are explicitly separated, with per-asset conditions for acquisition, storage, backup, association and display.
+Q25-2: SATISFIED AS PLANNING.
+Q25-3: SATISFIED. The combined page response preserves READ-1 and the single-service-read requirement. A later, separately authorized request for the image bytes is compatible with that design. My Cart may use the same extension mechanism through its own reviewed contract.
+Q25-4: SATISFIED.
+Did r2 weaken Q25-1? NO.
+NEW FINDINGS — changed parts only
+F25-R2-01 — MEDIUM — Sections 4, 6 and 7.
+The combined page response may contain authorized image metadata, while the later image-byte request can fail. Section 6 provides a fallback for that failure, including when JavaScript is disabled. Section 7 nevertheless forbids image credit, size or source on a page without the picture itself.
+Specify whether authorized metadata may remain visible when image delivery fails, or how it is suppressed in every supported rendering mode. Preserve attribution requirements and the rule that unauthorized metadata is never disclosed. Align the fallback acceptance tests with that decision.
+RESULT: CHANGES REQUIRED
+All five original findings are closed. Only a narrow clarification of metadata and failed-image delivery is requested.
+No real image, acquisition, storage, display right, implementation start, publication or merge is approved. UP-G1 and the separate image-delivery amendment remain mandatory.
+SECURITY_APPROVAL=NO
