@@ -1,0 +1,381 @@
+{
+ "schema": "dpt.t46.expected_surface.v1",
+ "status": "EXPECTED SURFACE (S5) - independently defined from the contract and the upstream sources named below, not from any observed inventory; NOT an accepted allowlist; U03-T46 NOT PASSED; C-PUBLIC-H BLOCKED; Owner review of the effective privilege/provenance set required before any T46 closure",
+ "server": {
+  "major": 16,
+  "minor": 16,
+  "upstream_tag": "REL_16_16"
+ },
+ "sources": {
+  "contract": "U03 r7 §7.6 G1 rows M1-M13 and residuals R-1/R-2 (PUBLIC CONNECT and TEMPORARY)",
+  "upstream": {
+   "src/backend/catalog/system_functions.sql": "56b935b41d653a9dd7282b7d0871b37a4ecccd72bbfe03e79a89e05e0131347c",
+   "src/backend/catalog/system_views.sql": "1c47b3f1172e7ff8a0736d6747cd4487a3e970cc8f437705b1484baf2aae29e0",
+   "src/backend/catalog/information_schema.sql": "6680d96b4619788df3ca4ad5b4b0c5e946ecb68ea1e80e3782b4f0e1f3c0c5b2"
+  },
+  "initdb_languages": "initdb creates internal, c and sql; plpgsql is installed in template1 by default (REL_16_16)"
+ },
+ "project": {
+  "schemas": [
+   "dpt",
+   "dpt_public",
+   "dpt_ops",
+   "dpt_guard",
+   "public"
+  ],
+  "reachable_routines": [
+   "dpt_guard.principal_id()"
+  ],
+  "reachable_security_definer": [
+   "dpt_guard.principal_id()"
+  ],
+  "reachable_types": [],
+  "principal_id_provenance": [
+   "GROUP"
+  ]
+ },
+ "builtin": {
+  "schemas": [
+   "pg_catalog",
+   "information_schema"
+  ],
+  "rule": "every routine and type of the built-in schemas is usable through the PUBLIC default, except the routines whose EXECUTE the upstream sources revoke from PUBLIC; the LOGIN holds no predefined role, so the upstream re-grants to predefined roles do not reach it",
+  "revoked_from_public": [
+   {
+    "signature": "pg_backup_start(text, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_backup_stop(boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_create_restore_point(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_switch_wal()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_log_standby_snapshot()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_wal_replay_pause()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_wal_replay_resume()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_rotate_logfile()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_reload_conf()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_current_logfile()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_current_logfile(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_promote(boolean, integer)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_shared(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_slru(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_single_table_counters(oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_single_function_counters(oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_replication_slot(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_have_stats(text, oid, oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_reset_subscription_stats(oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "lo_import(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "lo_import(text, oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "lo_export(oid, text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_logdir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_waldir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_archive_statusdir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_tmpdir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_tmpdir(oid)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_file(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_file(text, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_file(text, bigint, bigint)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_file(text, bigint, bigint, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_binary_file(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_binary_file(text, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_binary_file(text, bigint, bigint)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_read_binary_file(text, bigint, bigint, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_advance(text, pg_lsn)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_create(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_drop(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_oid(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_progress(text, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_session_is_setup()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_session_progress(boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_session_reset()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_session_setup(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_xact_reset()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_replication_origin_xact_setup(pg_lsn, timestamp with time zone)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_show_replication_origin_status()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_file(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_stat_file(text, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_dir(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_dir(text, boolean, boolean)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_log_backend_memory_contexts(integer)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_logicalsnapdir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_logicalmapdir()",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_replslotdir(text)",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_show_all_file_settings()",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_hba_file_rules()",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_ident_file_mappings()",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_config()",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_get_shmem_allocations()",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_get_backend_memory_contexts()",
+    "source": "system_views.sql"
+   }
+  ],
+  "regranted_to_predefined_roles": [
+   {
+    "signature": "pg_ls_logdir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_waldir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_archive_statusdir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_tmpdir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_tmpdir(oid)",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_logicalsnapdir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_logicalmapdir()",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_ls_replslotdir(text)",
+    "grantee": "pg_monitor",
+    "source": "system_functions.sql"
+   },
+   {
+    "signature": "pg_get_shmem_allocations()",
+    "grantee": "pg_read_all_stats",
+    "source": "system_views.sql"
+   },
+   {
+    "signature": "pg_get_backend_memory_contexts()",
+    "grantee": "pg_read_all_stats",
+    "source": "system_views.sql"
+   }
+  ],
+  "provenance": [
+   "PUBLIC(default)"
+  ]
+ },
+ "languages": {
+  "usable": [
+   "c",
+   "internal",
+   "plpgsql",
+   "sql"
+  ],
+  "trusted": [
+   "plpgsql",
+   "sql"
+  ],
+  "provenance": [
+   "PUBLIC(default)"
+  ]
+ },
+ "capabilities": {
+  "connect": true,
+  "temporary": true,
+  "create_database": false,
+  "create_schemas": [],
+  "usage_schemas": [
+   "dpt_guard",
+   "information_schema",
+   "pg_catalog",
+   "public"
+  ],
+  "relation_privileges": 0,
+  "member_of": [
+   "dpt_catalogue_reader"
+  ]
+ },
+ "scope_note": "DB-local surface of the run database (all migrations applied). L and G are cluster-level roles created by provisioning and migration 009; database-local migration prefixes before 009 are evaluated with those roles held fixed and are not a fresh-cluster delta."
+}
