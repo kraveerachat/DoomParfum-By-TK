@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: task
 status: planning_review_ready
 owner: human-owner
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [doomparfum, planning, private-data, cart, public-safe]
 source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -18,8 +18,8 @@ source_of_truth: "../../../DEVELOPMENT_WORKFLOW.md"
 | Type | PLANNING, documentation only. Class C, §3.6 |
 | Agent | Claude Code (author) |
 | Branch, base | `plan/dpt-plan-023-my-cart`, from `main` `eb792e6f834034ffb802c25ed70c209c8b0bb875` |
-| PR | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft at `ee630625d930dab768089538dd367abbf16e13db`. The commits of S2 and S3 are LOCAL_ONLY |
-| State | r1 was reviewed: CHANGES REQUIRED. **r2 answers all findings and waits for the delta review.** Nothing is in force. **No building task may start** |
+| PR | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), Draft at `51e1d11c29eb29e92f2deb98ea35ec1b107b087b`. The commits of S4 are LOCAL_ONLY |
+| State | r2 was reviewed: CHANGES REQUIRED. **r3 answers the open points and waits for the delta review.** Nothing is in force. **No building task may start** |
 | Production mutation allowed | NO |
 
 ID check on 2027-01-01: no branch, commit or note used `DPT-PLAN-023`. Both workstreams agreed that Core uses 022 to 029 and Frontend 030 to 039.
@@ -81,3 +81,22 @@ State: CLOSED. 2027-01-01, in Bangkok the night to 2027-01-02. Class C, small co
 - **Work:** the revision label in the header was corrected (it still said r1); no other line changed. **The text to review is now** commit `8174682baf6a14c732313cc8b624e4234c4db717`, SHA-256 `232cb942370c9899add9af1cf728b46a6200587c9fe7993acb12e412d2947d5d`. Request and review record follow.
 - **Checks:** documentation validator, `git diff --check`, scan for private data: as in S2, 0 messages caused by this branch.
 - **Not run:** the same as in S2. **Next action:** unchanged.
+
+### Session S4: delta review of r2, r3
+
+State: CLOSED. 2027-01-02. Class C, part of a sprint (§4.8). Starting SHA `51e1d11c29eb29e92f2deb98ea35ec1b107b087b`.
+
+- **Publication (Human Owner, "Publish all four"), done before this session:** S2 and S3 on [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at the starting SHA, Draft, 2027-01-01 16:17:13 UTC. The permission has ended.
+- **Reviewer decision (ChatGPT, planning only, handed over by the Owner):** CHANGES REQUIRED. F23-01 and F23-04 closed; F23-02 and F23-03 still open; new: F23-R2-01, F23-R2-02 (MEDIUM), F23-R2-03 (LOW). Nothing run, no security approval. [[2027-01-02_DPT-PLAN-023_r2_Delta_Review]]
+- **Work:** [[DPT-PLAN-023_My_Cart_First_Private_Write]] **r3** at `e3846c5bdc1531916ba58359dec8a6e90c59d3e7`, SHA-256 `3222805ec549e991b79b05160b86430511b5101e655c4bc1abef401e3d01e7cf`; request [[DPT-PLAN-023_r3_Delta_Review_Request]]. All open points hold. Answered: counter and random mark instead of a time, for the entry and for the cart; 404 for a hidden perfume also if it is in the own cart, with one order of results; "allowed" and "stored" apart, with a row for an end date while the commit runs.
+- **Decisions of the Owner:** none about the content.
+- **Checks:** documentation validator (`--task IMP-P1-02`) 1 message, not a clean result, about a tool file that this branch does not change; 0 caused by this branch. Its own tests 27 of 27 (run once, on the branch of DPT-PLAN-022; the code is the same). `git diff --check` clean; scan for private data and secrets 0 hits; no conflict with `main` `070e1e0`. Author's trial: calculation over all sequences of four changes, five behaviours of the clock; no database. **No acceptance evidence.**
+- **Not run:** every acceptance test of this contract; tests of the database, U03 and the website (no code changed); security review.
+- **Next action:** publication of the new commits, if the Owner allows it; the delta review; then P23-1 and P23-2, the one receipt and the Owner's merge.
+
+**Report and summary of S4 are shared (§4.8)** and not part of this branch. Record task DPT-PLAN-015, session S49, branch `plan/dpt-plan-022-notes-and-materials` ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), commit `f79b4a89d0fef0710d0797ba28fe98a34903fe77`. Availability: **LOCAL_ONLY.**
+
+| Path from the repository root | SHA-256 |
+|---|---|
+| `Structure DB Obsidian/08_Operations/Reports/DPT-PLAN-015/2027-01-02_DPT-PLAN-015_S49_Report.md` | `b49f9045fc662ee0b65ccce39959c3c48efebf0120e3c1e90fa4358272635de8` |
+| `Structure DB Obsidian/08_Operations/Summaries/DPT-PLAN-015/2027-01-02_DPT-PLAN-015_S49_Summary.md` | `559675bb162335464f3eeda00fd171e6dcfb3f468411c497ab5bddb4791ad871` |
