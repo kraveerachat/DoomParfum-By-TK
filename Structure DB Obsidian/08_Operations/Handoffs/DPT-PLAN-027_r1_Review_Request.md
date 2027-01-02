@@ -15,8 +15,8 @@ For the Human Owner, who sends it to ChatGPT. Written by the author of the text 
 
 | Item | Value |
 |---|---|
-| Text | [[DPT-PLAN-027_Picture_Intake]], **r1** at [`9f862e1a8da6ccf700bc4c28f1e222e91b6efe8b`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/9f862e1a8da6ccf700bc4c28f1e222e91b6efe8b/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-027_Picture_Intake.md) |
-| SHA-256, Git blob | `cf896118289cc70fd9b460d26b0841bd46452ac266b97273707db5bee8799e58`, `31612fc488772b40db5db8114ad7b55f933bfd6f` |
+| Text | [[DPT-PLAN-027_Picture_Intake]], **r1** at [`c5edc3dd75c79562e28b237223d9770126bdad2d`](https://github.com/kraveerachat/DoomParfum-By-TK/blob/c5edc3dd75c79562e28b237223d9770126bdad2d/Structure%20DB%20Obsidian/07_Delivery/Planning_PRs/DPT-PLAN-027_Picture_Intake.md) |
+| SHA-256, Git blob | `d16459fbae86ec6d1ccb1e72d2529410a189076a10285d95fd239c2d6dbbbb67`, `59b69ccc0ca5a2115fcb1c82f9d0a13d613e19bb` |
 | Base | `main` `7d23b7ccc33d367829d93f29e03c3280a732e6ae` |
 | It rests on | [[Post_PR30_Dependency_and_Gate_Map]], row P30-U08; [[Post_PR30_Owner_Decision_Packet]], MEDIA-01 and MEDIA-02; [[Post_PR30_Media_Rights_Readiness]]; [[DPT-PLAN-018_Storage_Contract_Name_and_Brand]], sections 5, 6a, 7 and 8; `database/IMAGE_VALIDATION.md`; `database/migrations` 004 to 006. Not on `main`: DPT-PLAN-025 r3, sections 3, 6 and 9 (branch `plan/dpt-plan-025-picture-delivery`) |
 

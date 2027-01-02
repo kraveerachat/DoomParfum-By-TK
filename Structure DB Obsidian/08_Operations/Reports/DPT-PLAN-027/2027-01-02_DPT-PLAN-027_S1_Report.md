@@ -22,7 +22,7 @@ source_of_truth: "../../../../DEVELOPMENT_WORKFLOW.md"
 | Publication r41, before this session | The Owner's word "Publish both", 2027-01-02T10:34:41Z: new Draft [#71](https://github.com/kraveerachat/DoomParfum-By-TK/pull/71) for DPT-PLAN-026 at `0d84666a9457df9df943f52562a35b0a444e4593`, and [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) at `015c213e5ae36a75d8ddbc94bec0e1eb201a599a`. Read back. **That permission has ended** |
 | Read | The map, row P30-U08; MEDIA-01 and MEDIA-02; the retained list of pictures; the existing check and its guide; migrations 004 to 007; DPT-PLAN-018, 024, 025, 026 |
 | Tried | Section 12 of the text: saving a photo, sizes, storing in a folder |
-| Written | [[DPT-PLAN-027_Picture_Intake]] r1, commit `9f862e1a8da6ccf700bc4c28f1e222e91b6efe8b`, SHA-256 `cf896118289cc70fd9b460d26b0841bd46452ac266b97273707db5bee8799e58`; request [[DPT-PLAN-027_r1_Review_Request]] |
+| Written | [[DPT-PLAN-027_Picture_Intake]] r1, commit `c5edc3dd75c79562e28b237223d9770126bdad2d`, SHA-256 `d16459fbae86ec6d1ccb1e72d2529410a189076a10285d95fd239c2d6dbbbb67`; request [[DPT-PLAN-027_r1_Review_Request]] |
 
 ## 2. What was found
 
