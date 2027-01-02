@@ -1158,3 +1158,16 @@ Numbers: Core 022 to 029, Website 030 to 039. All other rows are unchanged.
 | **DPT-PLAN-030,** live pages (U07-B), Workstream A | [#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69) Draft at `5668a89` | r1, not reviewed | Planning review |
 
 Proposed IDs for later building tasks, none started: IMP-VOC-01, IMP-CART-01, IMP-OPS-02, IMP-OPS-03, IMP-MEDIA-01 to 03. All other rows are unchanged.
+
+## 2027-01-02 — PR Workstream Index update: DPT-PLAN-022 accepted, DPT-PLAN-023 to 025 corrected again (DPT-PLAN-015 S49)
+
+| Workstream | PR, branch | State | Next |
+|---|---|---|---|
+| **DPT-PLAN-022,** materials and notes (U02-MN) | [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65) Draft at `9adb3aa` | r2 `9e56a90`: ACCEPT AS PLANNING; P22-1 to P22-3 yes; receipt written, LOCAL_ONLY | Publication, Ready for Review, Owner merge |
+| **DPT-PLAN-023,** My Cart (U12, part 1) | [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66) Draft at `51e1d11` | r2: CHANGES REQUIRED, three points. r3 `e3846c5`, not confirmed, LOCAL_ONLY | Publication; delta review; P23-1, P23-2; receipt; Owner merge |
+| **DPT-PLAN-024,** private operation (U13) | [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) Draft at `a00b03c` | r3: CHANGES REQUIRED, three points. r4 `444af07`, not confirmed, LOCAL_ONLY | The same; P24-1 to P24-4 |
+| **DPT-PLAN-025,** showing a picture (U09) | [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68) Draft at `1c5cf01` | r2: CHANGES REQUIRED, one point. r3 `55fc9bc`, not confirmed, LOCAL_ONLY | The same; P25-1 to P25-3 |
+| **DPT-PLAN-030,** live pages (U07-B), Workstream A | [#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69) Draft at `5668a89` | r1: CHANGES REQUIRED. r2 `caf705b`, not confirmed, LOCAL_ONLY | Publication; delta review |
+| **IMP-VOC-01,** checker for vocabulary files (tool for U02) | NOT CREATED | Allowed by P22-3 **after the merge of #65,** invented words only | Own branch and PR |
+
+All other rows are unchanged.

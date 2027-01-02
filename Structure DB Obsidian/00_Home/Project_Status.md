@@ -12,6 +12,15 @@ tags:
 source_of_truth: "../../README.md"
 ---
 
+## 2027-01-02 — Contract for notes accepted; cart, backup and pictures corrected once more
+
+Supersedes the state of DPT-PLAN-022 to DPT-PLAN-025 and DPT-PLAN-030, and "LOCAL_ONLY", in the entry below.
+
+- **DPT-PLAN-022 r2 (materials and notes) is accepted as planning** by ChatGPT ([[2027-01-02_DPT-PLAN-022_r2_Delta_Review]]) and the Owner (P22-1 to P22-3 yes). It is in force with the merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65). Then one small program may be built, `IMP-VOC-01`, with invented words.
+- **My Cart [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), backup [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67), pictures [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68):** 12 of their 14 first findings are closed. ChatGPT asked for seven more corrections. All hold; they are answered in r3, r4 and r3, not confirmed yet.
+- **Website (Workstream A):** DPT-PLAN-030 r1 got CHANGES REQUIRED, five findings; r2 is written and not confirmed, [#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69). #56 stays at 12 of 14.
+- **Unchanged:** what waits for people (U01, U03, W-R7), 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; UP-G1 BLOCKED. The commits of this day are LOCAL_ONLY. Details: [[2027-01-02_DPT-PLAN-015_S49_Report]].
+
 ## 2027-01-02 — Four contracts reviewed, 18 findings, each contract in revision 2
 
 Supersedes the state of DPT-PLAN-021 to DPT-PLAN-025 and DPT-PLAN-030, and "LOCAL_ONLY", in the entry below.

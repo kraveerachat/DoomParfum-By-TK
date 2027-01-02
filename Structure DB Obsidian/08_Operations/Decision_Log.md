@@ -1028,3 +1028,10 @@ Owner instruction "IMP-WEB-02 Final Closeout and One-Time Publication Authorizat
 - **Reviewer (ChatGPT, planning only, handed over by the Owner):** r1 of DPT-PLAN-022, 023, 024 and 025: each `CHANGES REQUIRED`. Nothing run; no security approval.
 - **Human Owner:** no decision about the content. P22 to P25 are asked after the confirmation.
 - **Routine decisions of the agent,** proposals until the Owner merges: report S48, section 4. **Two of them change older texts and are named as amendments, not as explanations:** the number in place of a stored key (DPT-PLAN-023, section 3), and the planned change of U03 and of the map's wording for pictures (DPT-PLAN-025, section 2; only a proposal to plan it).
+
+## 2027-01-02 — P22-1 to P22-3; second round of reviews for DPT-PLAN-023 to 025 (DPT-PLAN-015 S49)
+
+- **Human Owner, 2027-01-02 06:50Z: P22-1, P22-2 and P22-3 yes.** [[Post_PR30_Owner_Decision_Register]], section 26. In force with the merge of [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65).
+- **Publication authorization (Human Owner), ended:** "Publish all four", 2027-01-01 16:17:13Z: new commits and descriptions for [#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65), [#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66), [#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67) and [#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68), all stayed Drafts.
+- **Reviewer (ChatGPT, planning only, handed over by the Owner):** DPT-PLAN-022 r2 `ACCEPT AS PLANNING`; DPT-PLAN-023 r2, 024 r3 and 025 r2 `CHANGES REQUIRED`, seven points. Nothing run; no security approval.
+- **Routine decisions of the agent,** proposals until the Owner merges: report S49, section 4.

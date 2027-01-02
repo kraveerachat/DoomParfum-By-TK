@@ -820,3 +820,15 @@ State: CLOSED. Agent: Claude Code (author). 2027-01-01, in Bangkok the night to 
 - **Checks, not run, limits:** in the report, section 6.
 - **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S48 is LOCAL_ONLY.
 - **Next action:** report, section 7. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.
+
+### Session S49: contract for notes accepted, three contracts corrected again
+
+State: CLOSED. Agent: Claude Code (author). 2027-01-02. Class A; record task, shared with S4 of DPT-PLAN-022, 023, 024 and 025 (§4.8). Branch `plan/dpt-plan-022-notes-and-materials`, starting SHA `9adb3aa32d78c0c3a909164a90b09108ddeb7a4f`. Full record: [[2027-01-02_DPT-PLAN-015_S49_Report]]; summary: [[2027-01-02_DPT-PLAN-015_S49_Summary]].
+
+- **Decisions of the Human Owner:** P22-1 to P22-3 yes; register revision 16.
+- **Reviewer (ChatGPT, planning only):** DPT-PLAN-022 r2 accepted; seven points for the other three. All hold; answered, not confirmed.
+- **Work:** the four plans in their own tasks; register, status page, completion map, readiness page, later units, review set, backlog, project status and three logs follow. The newest entry of Workstream A for DPT-PLAN-030 was taken over.
+- **Not touched:** #43 (frozen for its reviewer), #44, #8, #56 and everything of Workstream A.
+- **Checks, not run, limits:** in the report, section 6, and in the receipt of DPT-PLAN-022.
+- **Unchanged:** contract r14; 43 DEFER, 3 UNKNOWN, 0 ACCEPT; DATA-01, DATA-04 and SEQ-01 PENDING; all gates; the one receipt of this task. S49 is LOCAL_ONLY.
+- **Next action:** report, section 7. Beside it: U1, S1-R, and the answer of Technical Reviewer 1.

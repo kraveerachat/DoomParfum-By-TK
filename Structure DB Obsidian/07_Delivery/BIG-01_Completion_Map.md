@@ -4,7 +4,7 @@ project: DoomParfum By TK
 type: planning_support
 status: current
 owner: human-owner
-updated: 2027-01-01
+updated: 2027-01-02
 tags: [doomparfum, planning, roadmap, public-safe]
 source_of_truth: "../../DEVELOPMENT_WORKFLOW.md"
 ---
@@ -20,21 +20,21 @@ For the Owner, both workstreams and the next agent. State of 2027-01-02. The uni
 | Unit | Contract | Built | First thing that is missing | Who can move it |
 |---|---|---|---|---|
 | **U01** claims | r14, frozen; planning review done | – | Security review (U1), then Q-F, G-IND, BatchA | Owner, reviewer |
-| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022 r2** ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), r1 reviewed, r2 not confirmed | – | Confirmation of r2, P22-1 to P22-3. For real records: A1 (a person), P2 | Reviewer, Owner |
+| **U02** identity | Names and brands: in force. **Materials and notes: DPT-PLAN-022 r2** ([#65](https://github.com/kraveerachat/DoomParfum-By-TK/pull/65)), accepted as planning, P22-1 to P22-3 yes, in force with the merge | – | The Owner's merge; then the checker `IMP-VOC-01`; who fills the vocabulary. For real records: A1 (a person), P2 | Reviewer, Owner |
 | **U03** sign-in | r7, two stages in force | Yes, [#43](https://github.com/kraveerachat/DoomParfum-By-TK/pull/43), not accepted | The answer of Technical Reviewer 1 for E2 and E3; then a reviewer for the rest (S1-R). W-R7 [#44](https://github.com/kraveerachat/DoomParfum-By-TK/pull/44) | Owner, reviewer |
-| **U04** storing | Name and brand: in force. **Notes (U04-MN): none** | No | For building: U01, U03 stage D, security review of the write role. The text for notes: after DPT-PLAN-022 | Reviewers; agent for the text |
+| **U04** storing | Name and brand: in force. **Notes (U04-MN): none** | No | For building: U01, U03 stage D, security review of the write role. The text for notes: after the merge of DPT-PLAN-022 | Reviewers; agent for the text |
 | **U05** reading | Name and brand: in force. Notes: none | No | U04; security review of the reading login | Owner, reviewer |
 | **U06** service | Name and brand: in force since the merge of #63 | No | U05; security review of the handing over | Owner, reviewer |
 | **U07-A** pages without data | In force | Yes, [#56](https://github.com/kraveerachat/DoomParfum-By-TK/pull/56), 12 of 14 criteria | The answers of the listening test, then a second look | Owner, a person |
-| **U07-B** live pages | **DPT-PLAN-030 r1 by Workstream A** ([#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69)), not reviewed | No | U06, H-1, H-2, UP-G1, sign-in, right to show | Workstream A, reviewers, Owner |
+| **U07-B** live pages | **DPT-PLAN-030 r2 by Workstream A** ([#69](https://github.com/kraveerachat/DoomParfum-By-TK/pull/69)), r1 reviewed, r2 not confirmed | No | U06, H-1, H-2, UP-G1, sign-in, right to show | Workstream A, reviewers, Owner |
 | **U08** image intake | None | No | U02 to U04; permission for one exact file | Owner |
-| **U09** image delivery | **DPT-PLAN-025 r2** ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)), r1 reviewed, r2 not confirmed | No | Confirmation of r2, P25-1 to P25-3; then an amendment of U03 and of the map's wording, after the review of #43; U06 to U08 | Reviewer, Owner |
+| **U09** image delivery | **DPT-PLAN-025 r3** ([#68](https://github.com/kraveerachat/DoomParfum-By-TK/pull/68)), r2 reviewed, r3 not confirmed | No | Confirmation of r3, P25-1 to P25-3; then an amendment of U03 and of the map's wording, after the review of #43; U06 to U08 | Reviewer, Owner |
 | **U10** data for matching | None. DPT-PLAN-022 is its base for words | No | U02, U04 with notes; DATA-04 | Agent for the text, later |
 | **U11** matching method | None for real data | Only with invented data | U05, U10; two perfumes with accepted notes; the method | Owner, reviewer |
-| **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r2** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r1 reviewed, r2 not confirmed. Parts 2 to 6: none | No | Confirmation of r2, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
-| **U13** private operation | **DPT-PLAN-024 r3** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r1 reviewed, r3 not confirmed | No | Confirmation of r3, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
+| **U12** cart, purchases, bottles, dashboard | **Part 1, My Cart: DPT-PLAN-023 r3** ([#66](https://github.com/kraveerachat/DoomParfum-By-TK/pull/66)), r2 reviewed, r3 not confirmed. Parts 2 to 6: none | No | Confirmation of r3, P23-1, P23-2; U06, U07; a second login in U03 | Reviewer, Owner |
+| **U13** private operation | **DPT-PLAN-024 r4** ([#67](https://github.com/kraveerachat/DoomParfum-By-TK/pull/67)), r3 reviewed, r4 not confirmed | No | Confirmation of r4, P24-1 to P24-4; U06, U07; SEQ-01; permission to operate | Reviewer, Owner |
 
-**Waits for nobody:** nothing large. U04-MN and U12 part 2 rest on the texts for notes and for the cart and are written after these are confirmed. **No building task of the core is free.**
+**After the merge of #65:** the checker `IMP-VOC-01` (a tool for U02, invented words only) and the text for U04-MN. U12 part 2 rests on the text for the cart and is written after that is confirmed. **Until then no building task of the core is free, and no unit is completed by these two.**
 
 ## 2. What each unit has to show
 
@@ -73,4 +73,4 @@ The service waits 1 second at most for this lock (DPT-PLAN-020, 8.2). So notes a
 | **B, core** (Claude Code Desktop) | U01 to U06, U08 to U13, the core part of U07 | DPT-PLAN-022 to 029 |
 | **A, website** (Claude Code in VS Code) | U07-A, U07-B, later pages | DPT-PLAN-030 to 039 |
 
-The overview pages (status, backlog, logs, this page) are changed on one branch at a time. At the moment that is the branch of DPT-PLAN-022 (#65).
+The overview pages (status, backlog, logs, this page) are changed on one branch at a time. At the moment that is the branch of DPT-PLAN-022 (#65), after its merge the branch of DPT-PLAN-023 (#66).
