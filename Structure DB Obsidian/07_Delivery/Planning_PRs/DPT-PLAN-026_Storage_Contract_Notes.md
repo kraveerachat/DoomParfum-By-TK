@@ -133,7 +133,7 @@ With one fixed reason, without a value in the message, and without a row.
 | **Comparison** (L3) | A kept list without a comparison; a word without a line or with two; one open word; no reason. Then there is no list, **and the name stays visible** |
 | **Hold** (L10) | A record on hold |
 | **Vocabulary** | Another version than the one in force |
-| **People** | Missing; a second person where section 11, P26-3, asks for one; the same person twice; an agent |
+| **People** | Missing; a second person where P26-3 asks for one; the same person twice; an agent |
 | **Permission** | For another record; storing or showing not allowed; ended; no licence, address, credit or proof; a number used before |
 | **Size** | More than 64 notes in a layer or 256 in all (READ-1); more links than the limit of section 9 |
 | **Time, retention** | As in DPT-PLAN-018, section 5. Retention: section 7 |
